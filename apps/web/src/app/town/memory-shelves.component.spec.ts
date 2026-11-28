@@ -321,4 +321,14 @@ describe('Memory Shelves page', () => {
     expect(host.textContent).not.toContain('5 Stamps for this Town day.');
     expect(sessionStorage.getItem(memoryPlayKey(4))).toBeNull();
   });
+
+  it('returns to Arcade when that page opened the game', async () => {
+    const { harness, host } = await open();
+    await harness.navigateByUrl('/town/memory?from=arcade');
+    harness.detectChanges();
+    const back = [...host.querySelectorAll('a')].find(item => item.textContent?.trim() === 'Back to Arcade');
+    expect(back?.getAttribute('href')).toBe('/media/library?kind=game&entry=play');
+    expect(host.querySelector('nav')?.textContent).toContain('Arcade');
+    expect(host.textContent).not.toContain('Back to Town');
+  });
 });

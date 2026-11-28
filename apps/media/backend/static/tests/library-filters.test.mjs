@@ -170,8 +170,8 @@ test("an impossible status is a visible normalization, not a silent empty read",
   assert.match(collectionSummary("book"), /This hall does not open the book text/);
   assert.doesNotMatch(collectionSummary("book"), /Go to|Shelf signs choose/);
   assert.match(collectionSummary("game"), /This cabinet is your Media library, not a Town minigame/);
-  assert.match(collectionSummary("game"), /Memory Shelves and Harbor Rhythm are play tables/);
-  assert.match(emptyLibraryCopy("game", false).message, /Memory Shelves and Harbor Rhythm stay available/);
+  assert.doesNotMatch(collectionSummary("game"), /play tables/);
+  assert.doesNotMatch(emptyLibraryCopy("game", false).message, /Memory Shelves|Harbor Rhythm/);
   assert.equal(emptyLibraryCopy("game", false).title, "No games saved yet");
   assert.match(emptyLibraryCopy("game", false).message, /missing box image/);
   assert.match(collectionSummary("tv"), /^Series\. Shows and the episodes/);

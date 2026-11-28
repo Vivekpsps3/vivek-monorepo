@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, InjectionToken, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { UiButtonComponent } from '@vivek/ui';
-import { fromEvent } from 'rxjs';
+import { fromEvent, map } from 'rxjs';
 import { SceneAppearanceService } from '../platform/scene-appearance.service';
 import { SessionService } from '../platform/session.service';
 import { playSceneTone } from './scene-sound';
-import { TownPlaceComponent, type PlaceCrumb } from './town-place.component';
+import { playReturn } from './play-return';
+import { TownPlaceComponent } from './town-place.component';
 import {
   failedReward,
   memoryFinishBody,
@@ -55,6 +57,7 @@ interface MemoryView {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MemoryShelvesComponent {
+  private readonly route = inject(ActivatedRoute);
   private readonly session = inject(SessionService);
   private readonly scene = inject(SceneAppearanceService);
   private readonly destroyRef = inject(DestroyRef);
@@ -67,10 +70,16 @@ export class MemoryShelvesComponent {
   private rewardRun = 0;
   private alive = true;
 
-  readonly crumbs: readonly PlaceCrumb[] = [
-    { label: 'Town', href: '/town' },
-    { label: 'Memory Shelves' },
-  ];
+  protected readonly source = toSignal(
+    this.route.queryParamMap.pipe(map(params => playReturn(params.get('from'), params.get('return'), 'Memory Shelves'))),
+    {
+      initialValue: playReturn(
+        this.route.snapshot.queryParamMap.get('from'),
+        this.route.snapshot.queryParamMap.get('return'),
+        'Memory Shelves',
+      ),
+    },
+  );
   readonly reduced = this.scene.reduced;
   private readonly focusIndex = signal(0);
   private readonly view = signal<MemoryView>({ board: null, lastMoves: null, reward: null });

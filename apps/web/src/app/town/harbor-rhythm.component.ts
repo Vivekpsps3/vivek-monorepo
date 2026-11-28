@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, InjectionToken, computed, effect, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { UiButtonComponent } from '@vivek/ui';
-import { fromEvent } from 'rxjs';
+import { fromEvent, map } from 'rxjs';
 import { SceneAppearanceService } from '../platform/scene-appearance.service';
 import { SessionService } from '../platform/session.service';
-import { TownPlaceComponent, type PlaceCrumb } from './town-place.component';
+import { playReturn } from './play-return';
+import { TownPlaceComponent } from './town-place.component';
 import {
   failedReward,
   harborFinishBody,
@@ -130,6 +132,7 @@ interface RhythmMarker {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HarborRhythmComponent {
+  private readonly route = inject(ActivatedRoute);
   private readonly session = inject(SessionService);
   private readonly scene = inject(SceneAppearanceService);
   private readonly destroyRef = inject(DestroyRef);
@@ -142,10 +145,16 @@ export class HarborRhythmComponent {
   private rewardRun = 0;
   private alive = true;
 
-  readonly crumbs: readonly PlaceCrumb[] = [
-    { label: 'Town', href: '/town' },
-    { label: 'Harbor Rhythm' },
-  ];
+  protected readonly source = toSignal(
+    this.route.queryParamMap.pipe(map(params => playReturn(params.get('from'), params.get('return'), 'Harbor Rhythm'))),
+    {
+      initialValue: playReturn(
+        this.route.snapshot.queryParamMap.get('from'),
+        this.route.snapshot.queryParamMap.get('return'),
+        'Harbor Rhythm',
+      ),
+    },
+  );
   protected readonly lanes = RHYTHM_LANES;
   readonly reduced = this.scene.reduced;
   private readonly clockOn = signal(false);

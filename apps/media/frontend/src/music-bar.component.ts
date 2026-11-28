@@ -2,7 +2,6 @@ import { NgTemplateOutlet } from "@angular/common";
 import {
   Component,
   DestroyRef,
-  ElementRef,
   Injectable,
   inject,
   input,
@@ -11,7 +10,7 @@ import {
 } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FormsModule } from "@angular/forms";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import {
   SESSION_CONTEXT,
   UiButtonComponent,
@@ -26,7 +25,7 @@ import {
   ArtistGroupSummary,
   MediaCard,
 } from "./media.models";
-import { externalMusicUrl } from "./music-bar.mjs";
+import { externalMusicUrl, rhythmReturnQuery } from "./music-bar.mjs";
 
 const LINK_PREFIX = "media-music-link:";
 
@@ -91,21 +90,13 @@ export class MusicLinkDraft {
     <div class="stage-objects">
       <div class="stage-object" data-stage="rhythm">
         <h3>Harbor Rhythm</h3>
-        <p>The original rhythm game. It is not a saved song.</p>
+        <p>The same Harbor Rhythm as the Arcade. It is not a saved song.</p>
         <ui-button
           variant="secondary"
-          [ariaExpanded]="rhythmOpen"
-          [ariaControls]="rhythmOpen ? 'harbor-rhythm' : undefined"
-          (click)="toggleRhythm($event)"
-          >Harbor Rhythm</ui-button
-        >
-        @if (rhythmOpen) {
-          <div id="harbor-rhythm" class="rhythm-panel">
-            <h4 id="harbor-rhythm-heading" tabindex="-1">Harbor Rhythm</h4>
-            <p>This entry stays here. It does not open the music link.</p>
-            <ui-button variant="ghost" (click)="closeRhythm()">Close Harbor Rhythm</ui-button>
-          </div>
-        }
+          href="/town/rhythm"
+          [queryParams]="rhythmQuery()"
+          label="Harbor Rhythm"
+        />
       </div>
       <form class="stage-object" data-stage="external" (ngSubmit)="openExternal()">
         <h3>External music</h3>
@@ -132,18 +123,15 @@ export class MusicStageComponent {
   private readonly drafts = inject(MusicLinkDraft);
   private readonly session = inject(SESSION_CONTEXT);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly router = inject(Router);
   link = "";
   linkError = "";
-  rhythmOpen = false;
-  private returnFocus: HTMLElement | null = null;
 
   constructor() {
     this.link = this.drafts.read();
     this.session.cleared$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       this.link = "";
       this.linkError = "";
-      this.rhythmOpen = false;
     });
   }
 
@@ -151,24 +139,8 @@ export class MusicStageComponent {
     this.drafts.write(value);
   }
 
-  toggleRhythm(event: Event): void {
-    const host = event.currentTarget instanceof HTMLElement ? event.currentTarget : null;
-    const button = host?.querySelector<HTMLElement>("button") ?? host;
-    if (this.rhythmOpen) {
-      this.rhythmOpen = false;
-      button?.focus();
-      return;
-    }
-    this.rhythmOpen = true;
-    this.returnFocus = button;
-    this.focusRhythm();
-  }
-
-  closeRhythm(): void {
-    this.rhythmOpen = false;
-    const focus = this.returnFocus;
-    this.returnFocus = null;
-    focus?.focus();
+  rhythmQuery(): Record<string, string> {
+    return rhythmReturnQuery(this.router.url);
   }
 
   openExternal(): void {
@@ -179,14 +151,6 @@ export class MusicStageComponent {
     }
     this.linkError = "";
     window.open(target, "_blank", "noopener,noreferrer");
-  }
-
-  private focusRhythm(): void {
-    requestAnimationFrame(() => {
-      this.host.nativeElement
-        .querySelector<HTMLElement>("#harbor-rhythm-heading")
-        ?.focus({ preventScroll: true });
-    });
   }
 }
 

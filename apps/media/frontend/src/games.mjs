@@ -49,7 +49,7 @@ export function unopenedCabinet(card) {
   return card.status === "want" || card.status === "anticipating";
 }
 
-/** Playing, Want to play, and Played stay visible. Other states appear only when a game is there. */
+/** Bays with saved games lead. Empty Playing, Want to play, and Played stay on the page. */
 export function visibleBays(items, status) {
   const games = Array.isArray(items) ? items.filter(Boolean) : [];
   const known = new Set(BAYS.map((bay) => bay.status));
@@ -81,5 +81,8 @@ export function visibleBays(items, status) {
       games: stray,
     });
   }
-  return visible;
+  return [
+    ...visible.filter((bay) => bay.games.length > 0),
+    ...visible.filter((bay) => bay.games.length === 0),
+  ];
 }

@@ -341,7 +341,9 @@ export function exteriorBuildings(input: {
       });
     })(),
     ...CULTURE.map(item => {
-      const query = { kind: item.kind };
+      const query: Readonly<Record<string, string>> = item.id === 'arcade'
+        ? { kind: item.kind, entry: 'play' }
+        : { kind: item.kind };
       return withFrame(placed(item.id), item.id, {
         name: item.name,
         label: item.label,

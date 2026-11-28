@@ -1,4 +1,4 @@
-<app-town-place [crumbs]="crumbs" />
+<app-town-place [crumbs]="source().crumbs" />
 <main
   class="rhythm"
   [attr.data-phase]="phase()"
@@ -8,6 +8,9 @@
   [attr.data-elapsed]="elapsed()"
   [attr.data-clock]="clock()"
 >
+  @if (source().label !== 'Back to Town') {
+    <ui-button variant="ghost" [href]="source().href" [queryParams]="source().query" [label]="source().label" />
+  }
   <h1>Harbor Rhythm</h1>
   <p>Lantern Tide is an original four-lane pattern. It is not a recording.</p>
   <p>The timed chart lasts 30 seconds. The untimed sequence uses the same lanes and no clock.</p>
