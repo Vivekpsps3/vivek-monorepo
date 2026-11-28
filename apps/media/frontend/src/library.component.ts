@@ -22,7 +22,7 @@ import {
 } from "rxjs";
 import { BookShelfComponent } from "./book-shelf.component";
 import { EpisodeLoungeComponent } from "./episode-lounge.component";
-import { ArcadeTablesComponent } from "./arcade.component";
+import { ArcadeLaunchComponent } from "./arcade.component";
 import { GameCabinetComponent } from "./game-cabinet.component";
 import { MusicRoomsComponent, MusicStageComponent } from "./music-bar.component";
 import { TheaterComponent } from "./theater.component";
@@ -70,6 +70,11 @@ import {
 } from "./library-filters.mjs";
 const LIBRARY = "/media/library";
 
+function arcadeEntry(search: string): boolean {
+  const params = new URLSearchParams(search);
+  return params.get("entry") === "play" && params.get("kind") === "game";
+}
+
 @Component({
   standalone: true,
   imports: [
@@ -77,7 +82,7 @@ const LIBRARY = "/media/library";
     RouterLink,
     BookShelfComponent,
     EpisodeLoungeComponent,
-    ArcadeTablesComponent,
+    ArcadeLaunchComponent,
     GameCabinetComponent,
     MusicRoomsComponent,
     MusicStageComponent,
@@ -91,7 +96,10 @@ const LIBRARY = "/media/library";
     UiEmptyStateComponent,
   ],
   styleUrl: "./library-filters.css",
-  template: `<main class="page media-page" [attr.data-collection]="collection">
+  template: `<main class="page media-page" [attr.data-collection]="arcadePlay() ? 'arcade' : collection">
+    @if (arcadePlay()) {
+      <media-arcade-launch />
+    } @else {
     <ui-page-header
       [title]="heading"
       titleId="library-heading"
@@ -226,9 +234,6 @@ const LIBRARY = "/media/library";
     }
     @if (loading()) {
       <p role="status">Loading your library…</p>
-    }
-    @if (collection === "game") {
-      <media-arcade-tables />
     }
     @if (data(); as library) {
       <p class="muted library-count">
@@ -432,6 +437,7 @@ const LIBRARY = "/media/library";
     @if (collection === "music") {
       <media-music-stage />
     }
+    }
   </main>`,
 })
 export class LibraryComponent {
@@ -462,6 +468,7 @@ export class LibraryComponent {
     { status: "completed", label: "Played" },
   ];
   readonly notice = signal("");
+  readonly arcadePlay = signal(arcadeEntry(window.location.search));
   private seen: LibraryView | null = null;
   q = "";
   kind = "";
@@ -770,7 +777,10 @@ export class LibraryComponent {
             this.notice.set("");
           }
           this.seen = { kind: transition.kind, status: transition.status };
-          suppressRead = transition.redirect;
+          const play = p.get("entry") === "play" && transition.kind === "game";
+          if (!play && this.arcadePlay()) this.data.set(null);
+          this.arcadePlay.set(play);
+          suppressRead = transition.redirect || play;
           if (transition.redirect) {
             void this.router.navigate([], {
               relativeTo: this.route,
@@ -779,9 +789,15 @@ export class LibraryComponent {
               replaceUrl: true,
             });
           }
-          if (!this.data()) this.loading.set(true);
-          this.refreshing.set(!suppressRead);
-          this.error.set("");
+          if (this.arcadePlay()) {
+            this.loading.set(false);
+            this.refreshing.set(false);
+            this.error.set("");
+          } else {
+            if (!this.data()) this.loading.set(true);
+            this.refreshing.set(!suppressRead);
+            this.error.set("");
+          }
         }),
         switchMap(() => {
           if (suppressRead) return EMPTY;

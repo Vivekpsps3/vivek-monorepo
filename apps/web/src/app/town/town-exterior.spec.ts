@@ -104,7 +104,7 @@ describe('Town exterior model', () => {
       expect(byId(items, 'gym').href).toBe('/town/gym');
       expect(byId(items, 'theater').href).toBe('/media/library?kind=movie');
       expect(byId(items, 'music').href).toBe('/media/library?kind=artist');
-      expect(byId(items, 'arcade').href).toBe('/media/library?kind=game');
+      expect(byId(items, 'arcade').href).toBe('/media/library?kind=game&entry=play');
       expect(byId(items, 'treasury').href).toContain('/finance/');
       expect(byId(items, 'clinic').control).toBe('link');
       expect(byId(items, 'home').control).toBe('link');

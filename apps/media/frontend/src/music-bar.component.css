@@ -84,17 +84,6 @@
   font: inherit;
 }
 
-.rhythm-panel {
-  display: grid;
-  gap: var(--space-2);
-  min-width: 0;
-  padding: var(--space-3);
-  border: 1px dashed var(--border);
-  border-block-start: 8px solid var(--brass);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-}
-
 .artist-wall .media-grid,
 .album-racks .media-grid,
 .songbook .media-grid {
@@ -197,8 +186,7 @@
 .music-stage h2:focus-visible,
 .artist-wall h2:focus-visible,
 .album-racks h2:focus-visible,
-.songbook h2:focus-visible,
-.rhythm-panel h4:focus-visible {
+.songbook h2:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { externalMusicUrl } from "../../../frontend/src/music-bar.mjs";
+import { externalMusicUrl, rhythmReturnQuery } from "../../../frontend/src/music-bar.mjs";
 import { collectionSummary } from "../../../frontend/src/library-filters.mjs";
 
 test("an external music link is http or https and is not a credential or script", () => {
@@ -12,6 +12,29 @@ test("an external music link is http or https and is not a credential or script"
   assert.equal(externalMusicUrl(""), null);
   assert.equal(externalMusicUrl("not a link"), null);
   assert.equal(externalMusicUrl("https://example.com/" + "a".repeat(2000)), null);
+});
+
+test("Harbor Rhythm returns to the music library that opened it", () => {
+  assert.deepEqual(rhythmReturnQuery("/media/library?kind=album&sort=title"), {
+    from: "music",
+    return: "/media/library?kind=album&sort=title",
+  });
+  assert.deepEqual(rhythmReturnQuery("/media/library?kind=artist&entry=play"), {
+    from: "music",
+    return: "/media/library?kind=artist",
+  });
+  assert.deepEqual(rhythmReturnQuery("/media/library?kind=game"), {
+    from: "music",
+    return: "/media/library?kind=artist",
+  });
+  assert.deepEqual(rhythmReturnQuery("https://evil.example/media/library?kind=artist"), {
+    from: "music",
+    return: "/media/library?kind=artist",
+  });
+  assert.deepEqual(rhythmReturnQuery("/media/library?kind=track&q=lantern"), {
+    from: "music",
+    return: "/media/library?kind=track&q=lantern",
+  });
 });
 
 test("music summaries name the saved grouping and leave the stage boundary to the bar", () => {

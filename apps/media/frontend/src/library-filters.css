@@ -31,7 +31,8 @@
   --data-edge: var(--chart-4);
 }
 
-.media-page[data-collection="game"] {
+.media-page[data-collection="game"],
+.media-page[data-collection="arcade"] {
   --data-edge: var(--wood);
 }
 

@@ -11,10 +11,10 @@ Saved reads stay bounded and database-only: do not contact providers
 or repair saved state during a GET. Keep provider I/O outside write transactions.
 Preserve source identity, MusicBrainz release-group versus pressing, and isolation of
 notes, ratings, progress and Undo across owners. A film date is a recorded watch, not completed_on. The Theater and episode lounge do not play video. Public metadata is not a personal save.
-Album and song saves group by canonical artist id, without a follow, a copied rating, or a discography import. The Music bar is an artist wall, album racks, and a songbook; loose songs stay outside an unsaved album. Harbor Rhythm and an external link play no audio.
+Album and song saves group by canonical artist id, without a follow, a copied rating, or a discography import. The Music bar is an artist wall, album racks, and a songbook; loose songs stay outside an unsaved album. Harbor Rhythm opens Town. External links play no audio.
 Compilations, featured credits, unknown credits, and similar names stay distinct.
 A group read is this user's saved rows only.
-Arcade cabinets plus Memory Shelves and Harbor Rhythm. A tracked box opens Media detail. Unopened means no recorded start. Play writes no row. One update does not rewrite another.
+Games cabinet. Arcade opens Memory Shelves and Harbor Rhythm. A box opens Media detail. Unopened means no recorded start. Play writes no row. One update does not rewrite another.
 
 Reuse the shared pacing and client helpers. Do not add a provider plugin
 framework or merge transport and cache semantics. TMDB movie and series detail share

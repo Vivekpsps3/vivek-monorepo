@@ -1,10 +1,13 @@
-<app-town-place [crumbs]="crumbs" />
+<app-town-place [crumbs]="source().crumbs" />
 <main
   class="memory"
   [attr.data-phase]="phase()"
   [attr.data-motion]="reduced() ? 'reduce' : 'ok'"
   [attr.data-sound]="soundOn() ? 'on' : 'off'"
 >
+  @if (source().label !== 'Back to Town') {
+    <ui-button variant="ghost" [href]="source().href" [queryParams]="source().query" [label]="source().label" />
+  }
   <h1>Memory Shelves</h1>
   <p>Match six pairs. Turn two shelves per move.</p>
   <p>The first win each Town day grants 5 Stamps. A replay keeps the score and grants no more. This play does not save a life record.</p>

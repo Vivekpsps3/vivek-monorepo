@@ -370,4 +370,19 @@ describe('Harbor Rhythm page', () => {
     expect(host.textContent).not.toContain('5 Stamps for this Town day.');
     expect(sessionStorage.getItem(rhythmPlayKey(4))).toBeNull();
   });
+
+  it('returns to the music page that opened Harbor Rhythm', async () => {
+    const { harness, host } = await open();
+    const backTo = encodeURIComponent('/media/library?kind=album&sort=title');
+    await harness.navigateByUrl(`/town/rhythm?from=music&return=${backTo}`);
+    harness.detectChanges();
+    const back = [...host.querySelectorAll('a')].find(item => item.textContent?.trim() === 'Back to Music');
+    expect(back?.getAttribute('href')).toBe('/media/library?kind=album&sort=title');
+    expect(host.querySelector('nav')?.textContent).toContain('Music');
+
+    await harness.navigateByUrl('/town/rhythm?from=music&return=' + encodeURIComponent('https://evil.example'));
+    harness.detectChanges();
+    const fallback = [...host.querySelectorAll('a')].find(item => item.textContent?.trim() === 'Back to Music');
+    expect(fallback?.getAttribute('href')).toBe('/media/library?kind=artist');
+  });
 });
