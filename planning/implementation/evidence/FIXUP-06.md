@@ -57,7 +57,7 @@ Commands ran from `/tmp/vivek-fixup-06` on the tree committed as `28557cfd4d3c00
 
 ## Handoff
 
-- PR URL (leaf closure keyword only): opened after this file.
+- PR URL (leaf closure keyword only): https://github.com/Vivekpsps3/vivek-monorepo/pull/662. Body is only `Closes #584`.
 - Roadmap #134 append-only status-note URL: added after merge with this leaf, the PR number, and the merge SHA.
 - Merged/activation status: not merged at the time of this file.
 - Remaining external prerequisites or approved scope decisions: stamp grants, receipt rules, and GAME-14 preferences stay unchanged. No deploy.
