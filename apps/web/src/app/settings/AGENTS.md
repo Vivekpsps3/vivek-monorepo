@@ -20,8 +20,7 @@ November, and December through February. Game writes mute, volume, motion, and
 decoration immediately and does not commit an open season preview. Sound stays
 off and does not autoplay. Reduce motion is a static light or color change.
 Decoration off hides optional marks; rooms, objects, and Today stay usable.
-A failed write keeps the same-session change. Nothing here writes Town XP or a
-server record.
+A failed write keeps the same-session change. Appearance and game preferences stay on the device.
 
 The server composes saved Travel/Media calendars. Settings must not fetch providers,
 copy event data or include Finance/Health. Supported feed URLs require a configured

@@ -6,7 +6,6 @@
 - Dependencies: `SCENE-03`, `PHOTO-04`, `NOTE-04`, `HOME-06`
 - Conflict groups: `private-routes`, `town-ui`
 - Verification profiles: `docs`, `web_front`
-- Design: owner-selected 2026-11-17; planning only, no implementation claimed.
 
 ## Outcome
 
@@ -19,7 +18,7 @@ Author bounded memory frames and day selector.
 - original open returns to selected room/date.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [SCENE-03 / #441](https://github.com/Vivekpsps3/vivek-monorepo/issues/441), [PHOTO-04 / #424](https://github.com/Vivekpsps3/vivek-monorepo/issues/424), [NOTE-04 / #425](https://github.com/Vivekpsps3/vivek-monorepo/issues/425), [HOME-06 / #469](https://github.com/Vivekpsps3/vivek-monorepo/issues/469)
-- Planning package paths: `planning/product-revamp/design.md`, `planning/product-revamp/acceptance.md`; exact packet under `planning/implementation/issues/KEY.md`. These local paths become GitHub source links only after a planning merge.
+- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -56,7 +55,6 @@ Author bounded memory frames and day selector.
 
 ## Non-goals
 
-- No app implementation as part of publishing this issue; this packet authorizes only its future named leaf, not parent completion, merge or deployment.
 - No duplicate domain store/calculation, universal life-event warehouse, new crypto protocol, lowered gate, real private test fixture or unrelated feature expansion.
 
 ## Test scenarios

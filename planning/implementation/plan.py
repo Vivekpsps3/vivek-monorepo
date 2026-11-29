@@ -61,16 +61,13 @@ def errors(data, packets=None, completed=None):
         packets = {path.stem: path.read_text() for path in (BASE / "issues").glob("*.md")}
     if set(packets) != set(by_id):
         found.append("Local packets and queue keys differ")
-    archived_packets = {path.stem for path in (BASE / "completed/issues").glob("*.md")}
-    if archived_packets != set(archived):
-        found.append("Completed packets and registry keys differ")
     for key, task in archived.items():
+        if set(task) != {"id", "issue", "merged_pr", "merge_sha"}:
+            found.append(f"{key}: completion records contain only key, issue, PR and SHA")
         if not task.get("merged_pr") or not re.fullmatch(
             r"[0-9a-f]{40}", task.get("merge_sha", "")
         ):
             found.append(f"{key}: missing merged completion proof")
-        if not (BASE / "evidence" / f"{key}.md").exists():
-            found.append(f"{key}: missing completion evidence")
     for task in tasks:
         key = task["id"]
         if set(task) - META_FIELDS:
@@ -192,7 +189,7 @@ def self_test(data, completed):
         elif mutation == "duplicate-detail":
             bad["tasks"][0]["steps"] = ["A second copy of the work packet"]
         elif mutation == "completed-overlap":
-            bad["tasks"].append(copy.deepcopy(history["tasks"][0]))
+            history["tasks"][0]["id"] = key
         elif mutation == "completion-proof":
             history["tasks"][0].pop("merge_sha")
         else:
@@ -297,7 +294,7 @@ def main():
     if args.command == "validate":
         print(
             f"Planning validation: PASS ({len(data['tasks'])} active packets, {len(data['parents'])} parents, "
-            f"{len(completed['tasks'])} completed packets, forty TD owners)"
+            f"{len(completed['tasks'])} completion records)"
         )
     elif args.command == "list":
         states = None
@@ -333,7 +330,7 @@ def main():
         if task is None:
             if any(task["id"] == args.key for task in completed["tasks"]):
                 raise SystemExit(
-                    f"{args.key} is completed; see completed/issues/{args.key}.md and its evidence"
+                    f"{args.key} is completed; see its merge in completed/registry.json"
                 )
             raise SystemExit("Unknown key; use list")
         print(

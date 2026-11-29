@@ -18,8 +18,7 @@ Town keeps its layout. The visit does not rebuild rooms, levels, or balances. [A
 day's Sunday week, ISO week, and life span, plus a text-only preview of the one
 selected day. They do not score and they do not load thumbnails. Slots list
 saved records and keep empty, absent, expired, unavailable, and locked apart.
-A failed Finance join stays unavailable. Photos, notes, and the weekly review
-stay unconnected.
+An unsuccessful Finance join retains its unavailable state.
 
 Keep calendar-day, Sunday-week and life-span meanings distinct. Preserve leap days,
 partial spans and the existing birthday/privacy contract. Do not expose private
@@ -30,7 +29,7 @@ supported, and prevent stale owner/route results from publication. Keep independ
 source failures and locked/expired/absent states distinguishable. A grid/timeline
 change must preserve its equivalent table, keyboard access, focus and details.
 
-Before removing a seemingly duplicated test import, check Karma discovery: the
-small import under packages/ui/src makes the owned scoring suite discoverable.
+The Karma entry under `packages/ui/src` loads the scoring suite. Preserve its
+discovery when moving tests.
 Run root web/shared gates and affected Pixels browser journeys. Use held-response
 and request-count assertions for loading changes, and pure score/date vectors for math.

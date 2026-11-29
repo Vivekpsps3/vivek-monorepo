@@ -6,7 +6,6 @@
 - Dependencies: `NOTE-01`, `NAV-04`
 - Conflict groups: `notes-connection`, `vault-collections`
 - Verification profiles: `docs`, `web_front`, `server_back`, `finance_front`
-- Design: owner-selected 2026-11-17; planning only, no implementation claimed.
 
 ## Outcome
 
@@ -19,7 +18,7 @@ Implement the surveyed HTTPS bridge/read-only export/browser-import transport.
 - include exclude/disconnect/retry and safe Markdown handling.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [NOTE-01 / #418](https://github.com/Vivekpsps3/vivek-monorepo/issues/418), [NAV-04 / #389](https://github.com/Vivekpsps3/vivek-monorepo/issues/389)
-- Planning package paths: `planning/product-revamp/design.md`, `planning/product-revamp/acceptance.md`; exact packet under `planning/implementation/issues/KEY.md`. These local paths become GitHub source links only after a planning merge.
+- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -56,7 +55,6 @@ Implement the surveyed HTTPS bridge/read-only export/browser-import transport.
 
 ## Non-goals
 
-- No app implementation as part of publishing this issue; this packet authorizes only its future named leaf, not parent completion, merge or deployment.
 - No duplicate domain store/calculation, universal life-event warehouse, new crypto protocol, lowered gate, real private test fixture or unrelated feature expansion.
 
 ## Test scenarios

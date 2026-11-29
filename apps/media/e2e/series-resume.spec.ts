@@ -56,6 +56,7 @@ async function activate(control: Locator, pointer: 'keyboard' | 'touch') {
 }
 
 async function expectInView(page: Page, control: Locator) {
+  await expect(control).toBeVisible();
   const box = await control.boundingBox();
   expect(box).toBeTruthy();
   const viewport = page.viewportSize();
@@ -85,14 +86,21 @@ for (const [width, height, mode, pointer] of faces) {
       const providers = watchProviders(page);
       watchMediaConsole(page, violations);
       await theme(page, mode);
-      const show = await seedShow(request, 'Resume Signal', [
+      const episodes = [
         { season_number: 1, episode_number: 1, title: 'Pilot', air_date: '2000-01-01' },
         { season_number: 1, episode_number: 2, title: 'Second', air_date: '2000-01-08' },
-      ]);
+      ];
+      const show = await seedShow(request, 'Resume Signal', episodes);
+      const note = page.getByLabel('Note (optional)', { exact: true });
+      async function editNote(text: string) {
+        await page.getByRole('button', { name: 'Edit rating and note', exact: true }).click();
+        await expect(note).toBeFocused();
+        await note.fill(text);
+      }
 
       await page.goto('/media/item/' + show.id);
       await expect(page.locator('html')).toHaveAttribute('data-theme', mode);
-      await expect(page.getByRole('heading', { name: 'Resume Signal', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Resume Signal', exact: true, level: 1 })).toBeVisible();
       const action = page.getByRole('button', { name: 'Watched S1E1', exact: true });
       const actionBox = await expectInView(page, action);
       await expect(page.getByText(/Next: S1E1 · Pilot/)).toBeVisible();
@@ -108,10 +116,7 @@ for (const [width, height, mode, pointer] of faces) {
       await expect(page.getByRole('link', { name: '← Calendar' })).toHaveCount(0);
       await expectAxe(page);
 
-      await page.getByRole('button', { name: 'Edit rating and note', exact: true }).click();
-      const note = page.getByLabel('Note (optional)', { exact: true });
-      await expect(note).toBeFocused();
-      await note.fill('Keep the harbor note');
+      await editNote('Keep the harbor note');
       await page.getByRole('radio', { name: '4 out of 10', exact: true }).click();
       await activate(action, pointer);
       await expect(page.locator('.toast').filter({ hasText: 'Marked S1E1 watched' })).toBeVisible();
@@ -126,26 +131,30 @@ for (const [width, height, mode, pointer] of faces) {
       expect((await savedItem(request, show.id)).show.episodes.find((episode: { title: string }) => episode.title === 'Pilot').watched).toBe(false);
       expect(providers).toEqual([]);
 
-      page.once('dialog', (dialog) => dialog.accept());
+      await page.getByRole('button', { name: 'Save changes', exact: true }).click();
+      await expect(page.getByText('Changes saved.', { exact: true })).toBeVisible();
       await page.goto('/media');
       const nowCard = page.locator('media-card').filter({ hasText: 'Resume Signal' });
       const nowLink = nowCard.getByRole('link', { name: 'Resume Signal', exact: true });
       await activate(nowLink, pointer);
-      await expect(page.getByRole('heading', { name: 'Resume Signal', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Resume Signal', exact: true, level: 1 })).toBeVisible();
       await expectInView(page, page.getByRole('button', { name: 'Watched S1E1', exact: true }));
       const nowBack = page.getByRole('link', { name: '← Now', exact: true });
       await expect(nowBack).toHaveAttribute('href', /\/media$/);
+      await editNote('Unsaved note from Now');
       await activate(nowBack, pointer);
       await page.getByRole('button', { name: 'Leave item', exact: true }).click();
       await expect(page).toHaveURL(/\/media\/?$/);
       await expect(nowLink).toBeFocused();
 
+      await seedShow(request, 'Lounge Signal', episodes);
       await page.goto('/media/library?kind=tv&sort=title');
-      const seriesLink = page.locator('.lounge-row').getByRole('link', { name: 'Resume Signal', exact: true });
+      const seriesLink = page.locator('.lounge-row').getByRole('link', { name: 'Lounge Signal', exact: true });
       await activate(seriesLink, pointer);
-      await expect(page.getByRole('heading', { name: 'Resume Signal', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Lounge Signal', exact: true, level: 1 })).toBeVisible();
       await expectInView(page, page.getByRole('button', { name: 'Watched S1E1', exact: true }));
       await expect(page.getByRole('link', { name: '← Library', exact: true })).toBeVisible();
+      await editNote('Unsaved note from Series');
       await activate(page.getByRole('link', { name: '← Library', exact: true }), pointer);
       await page.getByRole('button', { name: 'Leave item', exact: true }).click();
       await expect(page).toHaveURL(/\/media\/library\?kind=tv/);

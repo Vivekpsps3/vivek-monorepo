@@ -3,7 +3,7 @@
 - [Frontend](frontend/src/) owns routes and forms; [backend routers](backend/routers/)
   own API validation and owner-scoped reads/writes.
 - [Leave service](backend/services/leave_math.py) owns exact PTO policy/balance math;
-  [trip PTO service](backend/services/pto.py) owns trip day allocation/backfill.
+  [trip PTO service](backend/services/pto.py) owns trip day allocation.
 - [Public API](frontend/src/public-api.ts) is the supported shell integration.
   Finance data crosses through its public API and the existing spending registry.
   A booked cost links, for this session, to one posted transaction from that
@@ -28,7 +28,7 @@ drafts and chart-only recovery; a failed summary must not hide usable forms.
 FlightAware settings use the same editor from suite Settings, the transport
 dialog, and flight-first planning. Keep that draft mounted and cancel obsolete
 lookups. Draft, PTO, memory, terminal, map, and gallery rules stay in TRAVEL.md.
-The model ferry never completes trips.
+Terminal models are samples.
 
 Read [TRAVEL](../../docs/TRAVEL.md) for the affected journey and root instructions
 for applicable gates. Pure chart/date behavior has Node tests under

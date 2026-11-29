@@ -9,7 +9,7 @@
 
 | Row | Current proof/test | Result | Artifact or command |
 | --- | --- | --- | --- |
-| TUX-01-A1 | UTC today 2026-11-19, departure 2027-05-19. That date is months ahead and its exclusive schedules end 2027-05-20 is on or before today plus one calendar year (2027-11-19). The contract routes it to `GET /schedules/2027-05-19/2027-05-20`. Departure 2027-11-20 is explicit unsupported with no provider call. Departure on today+2 days uses schedules because the operational window cannot be formed. | PASS | [TUX-02 contract](../issues/TUX-02.md) date table. OpenAPI 4.17.1 schedules and flights bounds. No application call. |
+| TUX-01-A1 | UTC today 2026-11-19, departure 2027-05-19. That date is months ahead and its exclusive schedules end 2027-05-20 is on or before today plus one calendar year (2027-11-19). The contract routes it to `GET /schedules/2027-05-19/2027-05-20`. Departure 2027-11-20 is explicit unsupported with no provider call. Departure on today+2 days uses schedules because the operational window cannot be formed. | PASS | [TUX-02 contract](../../../docs/TRAVEL.md) date table. OpenAPI 4.17.1 schedules and flights bounds. No application call. |
 | TUX-01-A2 | No `FLIGHTAWARE_API_KEY` and no saved key is `provider_unconfigured` before HTTP. This leaf did not call AeroAPI and does not record a production success or failure. Account tier and a real key stay outside the repo. | PASS | Contract configuration and error table. `apps/travel/backend/deps.py` `flightaware_key` and `integrations.py` missing-key branch, read on this base and left unchanged. |
 
 Fixture: published AeroAPI documents and the current flight owner on the base SHA. No synthetic itinerary, key, or provider response body was committed.

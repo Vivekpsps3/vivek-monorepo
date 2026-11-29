@@ -1,1 +1,2 @@
-Generic single-database configuration.
+This Alembic configuration owns the standalone Finance database. The site.db
+schema uses apps/server/alembic. See docs/MIGRATIONS.md for supported upgrades.

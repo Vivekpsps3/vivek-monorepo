@@ -34,7 +34,6 @@ Already-enrolled accounts, invitation/bootstrap enrollment and signing-key wraps
 remain supported. Stored migration-only sessions remain denied normal app access.
 The unified startup readiness check validates schema revisions, not account
 enrollment; the historical Finance preflight is not the basis for retirement.
-See [DEL-02 evidence](../planning/implementation/evidence/DEL-02.md).
 
 ## Schema modules
 

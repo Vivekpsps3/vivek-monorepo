@@ -112,11 +112,9 @@ Python currently measures statements. `[tool.coverage.run]` sets `branch = false
 | Media | 68.70% |
 | Server | 61.53% |
 
-The repository-wide test reduction in HUB-03 explicitly accepts lower coverage: Finance and Media floors are one point below their new local measurements. Security, owner-isolation, recovery, and browser journeys remain in the retained suites.
 
-The merged refactor's measurements and command results are preserved in [its final verification](https://github.com/Vivekpsps3/vivek-monorepo/blob/5bc07c2aab4345446f408d6e331cd1bef193f4d6/planning/suite-experience-remediation/evidence/final-verification.md). Those figures are historical. Server composition, database ownership, identity and request-commit behavior now have explicit tests; coverage still includes untested lines rather than omitting modules to inflate the result.
 
-Karma uses Chrome Headless with `--no-sandbox` and writes `coverage-summary.json` for the files the selected specs load. That loaded-source set is Karma's denominator. It is not whole-app coverage. The summary reports statements, branches, functions, and lines for that loaded set only. `scripts/karma-coverage-summary.mjs` appends those run totals to the GitHub step summary. They are that run's measurement, not a historical pin and not full-app proof. A run with `SUITE_KARMA_COVERAGE=0` does not satisfy the floors. `apps/karma.conf.js` owns these current floors. The owner-approved HUB-03 test reduction sets Finance branches one point below the new 49.30% measurement:
+Karma uses Chrome Headless with `--no-sandbox` and writes `coverage-summary.json` for the files the selected specs load. That loaded-source set is Karma's denominator. It is not whole-app coverage. The summary reports statements, branches, functions, and lines for that loaded set only. `scripts/karma-coverage-summary.mjs` appends those run totals to the GitHub step summary. They are that run's measurement, not a historical pin and not full-app proof. A run with `SUITE_KARMA_COVERAGE=0` does not satisfy the floors. `apps/karma.conf.js` owns these current floors.
 
 | App | Statements | Branches | Functions | Lines |
 | --- | ---: | ---: | ---: | ---: |
@@ -138,7 +136,7 @@ CI runs one Backend job, one Frontend job, and one Playwright job. Frontend lint
 
 The production browser check is `SITE_TEST_URL=http://127.0.0.1:PORT node scripts/test-site-browser.mjs` against an initially empty disposable release database. It verifies public content/network isolation, local crypto, real account creation, private SPA transitions, map DOM, allowed images and blocked script/HTML sinks. Tiles/images use deterministic interception. `make docker-build test-suite-routes` and `bash scripts/validate-seeded-adoption.sh` validate the actual immutable image and historical/current entrypoints. These gates supplement the unit/browser suites.
 
-Traces and screenshots are kept on failure (`trace: retain-on-failure`, retries stay 0). Playwright's browser download is cached on the `@playwright/test` version. The Playwright job and the image job install Chromium only. `--with-deps` was spending about 16 minutes downloading fonts on a GitHub-hosted runner.
+Traces and screenshots are kept on failure (`trace: retain-on-failure`, retries stay 0). Playwright's browser download is cached on the `@playwright/test` version. The Playwright job and the image job install Chromium only.
 
 ## Keeping tests small and stable
 
@@ -149,5 +147,3 @@ Run a functional story once. Use `test.step` when validation, correction and sav
 Keep phone/desktop and light/dark combinations in the dedicated screenshot and accessibility suites. Repeat functional tests across widths only when controls actually change, such as the Travel cost row actions or Pixels sheet versus panel. Theme-independent form, filter and episode logic does not need four identical executions.
 
 Wait for a visible result or a specific response. For transient loading/error states, hold a response behind a promise and release it after the assertion, including on failure. For debounce and client timeouts, install a fixed browser clock, let the initial view render, then pause at a known future instant and advance the timer. Avoid host timestamps when pausing: the running browser clock can already be ahead. Do not replace exact business assertions with broad text matches or add retries to mask a race.
-
-The [test speed audit](../planning/test-speed-and-stability.md) records the reviewed suites, coverage ownership and local measurements.
