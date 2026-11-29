@@ -1,6 +1,6 @@
 # Adding a bank CSV import
 
-This file is the bank-import owner. The [feature-addition guide](../planning/technical-debt/feature-addition-playbook.md) links here instead of copying parser, refund, or receipt rules.
+This file is the bank-import owner. The [feature-addition guide](FEATURE_ADDITION.md) links here instead of copying parser, refund, or receipt rules.
 
 Bank CSV import creates encrypted transactions (`source=import`). It does not update Balance sheet liabilities; record balances there separately. Spending follows `transactionEffects` in `apps/finance/frontend/src/app/crypto/client-finance.ts`: a purchase adds spending, a refund subtracts it, and a payment, transfer, or unclassified credit adds neither income nor spending. Amounts are positive; the `kind` carries the direction.
 

@@ -23,7 +23,7 @@ When the selected packet needs this report's evidence, read the relevant entries
    root causes, architecture target, inventory and limitations.
 2. [Detailed remediation plan](2026-11-09-remediation-plan.md): TD-00–TD-39,
    individual steps, dependencies, validation and stop conditions.
-3. [Feature-addition playbook](feature-addition-playbook.md): the desired workflow
+3. [Feature-addition playbook](../../docs/FEATURE_ADDITION.md): the desired workflow
    for UI-only, SQL-backed, encrypted, provider and cross-domain features.
 4. [Independent antagonistic review](2026-11-08-independent-review.md): the separate
    agent's complete findings and probe limitations, preserved as an appendix.

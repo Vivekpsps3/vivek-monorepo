@@ -1,22 +1,8 @@
 # Living World design studies
 
-Town is the place you tend. World is where you revisit its history. Pixels gives
-you perspective and a precise way back into that history. Hall explains the rules
-and opens the one private review editor. These are connected views of existing
-facts, not four new apps.
-
-Prepared for [PLACE-01](../../implementation/completed/issues/PLACE-01.md), 2026-11-14.
-These are editable, rendered vector studies and an implementation handoff.
-Owner visual approval and application implementation are pending. The existing
-[product specification](../README.md) and exact packets still own scope.
-
-Start with the [first garden, desktop](town-first-1280-light.svg),
-[first garden, phone](town-first-390-dark.svg),
-[selected memory](world-memory-390-light.svg) and
-[Pixels atlas](pixels-partial-1280-dark.svg).
-Then read the [interaction storyboard](storyboard.md),
-[visual review](review.md), [measured baseline](baseline.md) and
-[roadmap handoff](next.md).
+The SVGs illustrate Town, World, and Pixels states at several viewport widths
+and font sizes. Use the [product plan](../../product-revamp/README.md) for
+requirements and the [feature reference](../../../FEATURES.md) for app behavior.
 
 ## Compositions
 

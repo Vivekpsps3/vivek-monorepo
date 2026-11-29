@@ -31,7 +31,7 @@ Only `apps/web` composes frontend features through their public entrypoints. Fea
 
 ## Verification
 
-The command table lives in [Verification](VERIFICATION.md). Floors live in [Quality](QUALITY.md). A new field, provider fixture, or private record follows [Feature addition](../planning/technical-debt/feature-addition-playbook.md) and then the verification commands that the diff actually requires.
+The command table lives in [Verification](VERIFICATION.md). Floors live in [Quality](QUALITY.md). A new field, provider fixture, or private record follows [Feature addition](FEATURE_ADDITION.md) and then the verification commands that the diff actually requires.
 
 Backend gates use four workers (whole files stay together); set `PYTEST_WORKERS=0` to debug in process. Browser suites import `test` from `tests/e2e/fixtures.ts`, or Finance's `frozen-clock.ts`. Existing `npm test --prefix apps/finance/frontend` and `--prefix apps/site` commands forward to the root suites; they need no separate installation. Set `CHROME_BIN` for Karma and `PLAYWRIGHT_CHROMIUM_EXECUTABLE` for Playwright when using an existing Chromium installation.
 

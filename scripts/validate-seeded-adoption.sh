@@ -34,10 +34,7 @@ case "$rehearsal" in
     ;;
 esac
 
-# Last commit whose create_all path writes an un-adopted v1 database
-# (PR #4). PR #5 is the first main that stamps site_alembic_version.
-# Pinned so later main commits cannot turn this rehearsal into a stamp of
-# an already-adopted file.
+# Pin the fixture writer to a revision that produces an unstamped v1 database.
 LEGACY_UNADOPTED_SHA="8dc554e8094237419571551ff82b0fbfe115bfbd"
 upgrade_from="${UPGRADE_FROM:-origin/main}"
 if [[ -z "$upgrade_from" || "$upgrade_from" == "0000000000000000000000000000000000000000" ]]; then

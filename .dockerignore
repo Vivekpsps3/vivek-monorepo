@@ -4,14 +4,19 @@
 **/.venv
 **/__pycache__
 **/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.coverage
+**/.coverage.*
 **/.angular
 **/dist
 **/coverage
 **/playwright-report
 **/test-results
 **/tests
-apps/media/e2e
+**/e2e
 **/*.spec.ts
+**/*.test.mjs
 **/.env
 **/.env.*
 **/*.db
@@ -24,6 +29,10 @@ backups
 ops
 planning
 docs
+**/AGENTS.md
+**/README
+**/README.md
+FEATURES.md
 
 **/.local-dev
 **/.local

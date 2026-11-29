@@ -14,17 +14,16 @@ Shared transport must not import app business rules.
 Preserve owner scoping, atomic challenge consumption, canonical origin/purpose,
 commit-before-cookie/response and no sensitive SQL parameters in logs. Credential
 rotation consumes its purpose proof, advances the shared wrap revision, updates both
-wraps and revokes other sessions in one transaction. Independent wrap writes are
-retired (410); legacy KDF wraps remain readable and upgrade through rotation. Runtime state
+wraps and revokes other sessions in one transaction. Only the rotation transaction writes both wraps. Supported older KDF wraps remain
+readable and upgrade through rotation. Runtime state
 and a response cookie must describe the same committed winner. Provider I/O releases
 database transaction ownership before waiting.
 
-[alembic/versions](alembic/versions/) and helpers imported by applied revisions are
-historical. Schema changes extend the single head;
+[alembic/versions](alembic/versions/) and imported helpers own upgrades.
+Schema changes extend the single head.
 read [MIGRATIONS](../../docs/MIGRATIONS.md) and prove upgrade/data preservation.
-A domain reset must not delete another domain or unknown ciphertext.
-Password-only migration endpoints are retired (404). Stored migration-only
-sessions stay denied.
+A domain reset preserves other domains and unknown ciphertext. Reject migration-only
+sessions for normal app access.
 
 The maintenance monitor classifies readiness, TLS expiry, and backup age once.
 Local `/metrics` probes and independent webhook/heartbeat delivery do not share

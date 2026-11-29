@@ -1,4 +1,4 @@
-# Agent handoff
+# Repository guidance
 
 Keep each app's data and behavior in its own folder. Before editing a subtree,
 read its applicable `AGENTS.md`, including when your session started at the root.
@@ -14,6 +14,7 @@ Use the map below to find the owner; read linked detail only when the task needs
 | Public pages | [Site](apps/site/AGENTS.md) |
 | Reusable UI and browser utilities | [Packages](packages/AGENTS.md) |
 | Build, quality, migration and operations scripts | [Scripts](scripts/AGENTS.md) |
+| Roadmap and issue packets | [Planning](planning/AGENTS.md) |
 
 ## Keep changes cheap
 
@@ -31,13 +32,12 @@ sources are in [Agent guidance](docs/AGENT_GUIDANCE.md).
 
 For a roadmap issue, read [planning/AGENTS.md](planning/AGENTS.md), the active
 [implementation queue](planning/implementation/README.md), and that issue's exact
-work packet before editing application files. Those instructions apply by this
-reference even when the changed files are outside `planning/`. Dated reviews and
-completed project records are supporting evidence, not an executable backlog.
+work packet before editing application files. Follow those instructions in app
+folders as well.
 
 ## Before a pull request
 
-Run the tests that cover the change on this machine, and open the pull request only after they pass. CI is the second run, not the first. Leave a failing test failing until the code or the assertion is actually fixed. Do not skip a suite or lower a gate to get the pull request open.
+Pass the applicable local tests before opening the PR. Fix failures in code or in the assertion and keep each required suite and gate enabled.
 
 From the repo root, these are the commands CI runs. Run every one that touches the files you changed:
 
@@ -46,8 +46,8 @@ From the repo root, these are the commands CI runs. Run every one that touches t
 - `./scripts/coverage-gate.sh finance` and `./scripts/coverage-gate.sh server` — Finance and site server
 - `./scripts/coverage-gate.sh travel` and `node --test apps/travel/backend/static/tests/*.test.mjs` — Travel
 - `./scripts/coverage-gate.sh media` and `node --test apps/media/backend/static/tests/*.test.mjs apps/finance/frontend/src/auth-ux.test.mjs` — Media
-- `npm test --prefix apps/finance/frontend -- --watch=false --browsers=ChromeHeadlessCI` — Finance Karma
-- `npm test --prefix apps/site -- --watch=false --browsers=ChromeHeadlessCI` — public site Karma
+- `npm run test:finance -- --watch=false --browsers=ChromeHeadlessCI` — Finance Karma
+- `npm run test:site -- --watch=false --browsers=ChromeHeadlessCI` — public site Karma
 - `npm run test:web -- --watch=false --browsers=ChromeHeadlessCI` — root shell/shared UI Karma
 - `make e2e` — Finance Playwright, after the root production bundle
 - `npx playwright test --config apps/media/e2e/playwright.config.ts` — Media Playwright

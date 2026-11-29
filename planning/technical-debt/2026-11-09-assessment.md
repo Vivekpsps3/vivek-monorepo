@@ -462,7 +462,7 @@ facades/imports, World input/render owners and Travel editors (#200 with existin
 product issues). Retire stale implementations in the same slice that migrates consumers.
 
 **Then demonstrate the payoff:** implement a disposable feature proof using the
-[playbook](feature-addition-playbook.md), record root semantic registrations and
+[playbook](../../docs/FEATURE_ADDITION.md), record root semantic registrations and
 verification cost, and use Cards/Sidequests as future acceptance cases. Keep both
 as proposals until selected; no foundational mega-project should grow indefinitely.
 

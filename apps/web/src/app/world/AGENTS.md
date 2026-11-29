@@ -13,8 +13,8 @@ must not publish later. Keep public Town content separate from private budget/ch
 Preserve deterministic generation/golden vectors, URL reload/back-forward,
 concept invalidation, pointer/keyboard camera, reduced motion and theme redraw.
 The `day=YYYY-MM-DD` query is an exact civil date; legacy `week=` links select
-Monday. Concept notes, sources, understood dates, and archive state stay on
-`/api/world/concepts`. `/town/library/study` opens those same ids. A Town visit
+Monday. The Library study at `/town/library/study` edits concepts, sources, understood
+dates, and archive state through `/api/world/concepts`. A Town visit
 keeps `from` plus the Year or Life span on this URL.
 Explicit visits create history entries; camera movement replaces only
 its settled selection and does not push history. The Pixels link returns
@@ -24,7 +24,7 @@ copy sprite footprints into interaction code. Media occurrence IDs include date.
 The activity overlay marks recorded ground without hiding unrecorded terrain;
 future and failed reads must remain distinct. Private chest/health overlays clear
 on vault lock; session clearing removes the entire previous view.
-Changing habit semantics into Finance budget semantics is not a cleanup.
+Preserve habit and budget-kept activity as distinct source rules.
 
 Measure the whole World subtree when simplifying the component: moving code to new
 classes is not a reduction. Prefer existing pure helpers over new controller layers.

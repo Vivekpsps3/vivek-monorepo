@@ -1,7 +1,7 @@
 # Repository scripts
 
-Scripts are existing workflow entry points, not an invitation to add another task
-runner. Check the root [Makefile](../Makefile) and current caller before adding one.
+Start with the workflow entry point in the root [Makefile](../Makefile) and its
+current script.
 Keep flags, working-directory expectations and failure status explicit.
 
 Quality checks must reject the counterexample and accept supported behavior. Preserve

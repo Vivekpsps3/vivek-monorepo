@@ -1,8 +1,8 @@
 # Practical applications and memory journeys
 
-Detailed journeys following the [audit](audit.md). The [selected design](design.md)
+Workspace and app interaction requirements. The [selected design](design.md)
 settles the earlier alternatives: direct-selection 2.5D scenes, all game systems,
-complete workouts plus PRs, and compact Hub arrival. The [small issue map](issues.md)
+complete workouts plus PRs, and compact Hub arrival. The [active queue](../implementation/README.md)
 and exact packets divide delivery. Application changes below remain planned outcomes,
 not implemented fixes; connector deployment specifics belong to their survey leaves.
 
@@ -141,7 +141,7 @@ maps to current required trip fields before authorizing a schema change.
 
 Advance schedule lookup, near-departure updates and historical recovery are distinct
 capabilities. Date coverage, source, fees, configuration, timeout and manual
-fallback are specified in the [TUX-02 adapter contract](../implementation/issues/TUX-02.md).
+fallback are specified in the [Travel flight lookup](../../docs/TRAVEL.md).
 See [flight discovery](connections.md).
 
 Booking capture candidates: paste a confirmation, upload/select an `.ics` calendar

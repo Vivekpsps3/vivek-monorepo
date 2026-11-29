@@ -15,6 +15,6 @@ node --test apps/media/backend/static/tests/*.test.mjs apps/finance/frontend/src
 npx playwright test --project=media
 ```
 
-The `backend/static/tests` directory is a pure-model test-discovery path, not a served frontend. The journal supports manual entry and saved reads during provider outages. Optional metadata keys stay server-side; see the root `.env.example` and provider capabilities in [Media behavior](../../docs/MEDIA.md).
+Pure-model Node tests live in `backend/static/tests`. The journal supports manual entry and database-only saved reads during provider outages. Town rooms link to saved films, episodes, and music. Optional metadata keys stay server-side; see the root `.env.example` and provider capabilities in [Media behavior](../../docs/MEDIA.md).
 
 See [Development](../../docs/DEVELOPMENT.md), [Backups](../../docs/BACKUP.md), and [Quality gates](../../docs/QUALITY.md).

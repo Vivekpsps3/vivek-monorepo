@@ -83,6 +83,5 @@ updates and upsert/reindex reads held across activation. Old records/indexes and
 pending jobs survive rolled-back activation. The migration regression preserves
 existing ciphertext/revisions and proves older-image account deletion cascades
 new temporary tables. Run `make db-check` on a disposable migrated database and
-`make db-validate-seeded` after building a unique disposable image, plus the
-packet's complete Python/Finance/root/browser gates. Evidence belongs in
-`planning/implementation/evidence/SEC-06.md`.
+`make db-validate-seeded` after building a unique disposable image. Run the
+affected Python, Finance, shared UI, and browser gates.

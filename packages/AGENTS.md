@@ -27,9 +27,9 @@ The compact data table owns dense cell spacing and the narrow row layout. Keep
 column headers and row identity in semantic table markup; let the table attach
 narrow labels. A shared selector change requires inspecting actual consuming apps.
 
-Public reexports and discovery adapters can be compatibility boundaries. Verify
-config, lazy, test and downstream consumers before removing one. In particular,
-the Pixels scoring test import under ui/src loads the owned suite into Karma.
+Verify config, lazy, test, and downstream consumers before changing public exports
+or discovery entry points. The Pixels scoring import under `ui/src` loads its suite
+into Karma.
 
 Use root shared UI/consumer test gates. Read [FRONTEND](../docs/FRONTEND.md) or
 [DESIGN_GUIDE](../docs/DESIGN_GUIDE.md) only for affected UI behavior.

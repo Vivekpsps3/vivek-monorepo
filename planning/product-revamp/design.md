@@ -1,11 +1,6 @@
 # Selected product design
 
-Owner decisions: 2026-11-17. Design and issue planning only; implementation is future
-work. This document settles the earlier discovery alternatives. The queue and exact
-issue packets own delivery scope. Deployment-specific connector access is established
-by its named discovery issue before dependent implementation is claimed ready.
-
-Review the original [Town composition](design/town-overview.svg),
+Review the [Town composition](design/town-overview.svg),
 [Hub layout](design/compact-hub.svg) and [Treasury interior](design/treasury-room.svg).
 These are conceptual design sheets, not implemented screens or final art approval.
 
@@ -120,7 +115,7 @@ schedule with no airport timezone stays unlabeled. A draft may have
 one known leg and no guessed return. After preview, choose an existing trip or
 create a draft, add return/destination and confirm dates/PTO. Advanced schedules,
 operational updates and historical reads use the [TUX-02 adapter
-contract](../implementation/issues/TUX-02.md) and one bounded
+contract](../../docs/TRAVEL.md) and one bounded
 request budget. Calendar import accepts supported flight VEVENTs with preview and
 dedupe; arbitrary email/document parsing is outside this release. Trip detail is a
 styled local-time itinerary with contextual add/edit, maps/text fallback and memories.

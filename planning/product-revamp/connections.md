@@ -122,7 +122,7 @@ projections. A local-only vault has a useful disconnected state on phone.
 ## Flight lookup and travel capture
 
 TUX-01 keeps FlightAware AeroAPI v4 and selects the contract on
-[TUX-02](../implementation/issues/TUX-02.md). The app can configure an API key
+[Travel flight lookup](../../docs/TRAVEL.md). The app can configure an API key
 for `https://aeroapi.flightaware.com/aeroapi`. It cannot select a sunset v2/v3
 key, a tier, or another host. There is no scraper and no second provider.
 

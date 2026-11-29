@@ -6,7 +6,6 @@
 - Dependencies: `NOTE-03`, `PIX-02`
 - Conflict groups: `private-routes`, `town-ui`
 - Verification profiles: `docs`, `web_front`
-- Design: owner-selected 2026-11-17; planning only, no implementation claimed.
 
 ## Outcome
 
@@ -19,7 +18,7 @@ Add private dated note list and selected excerpt.
 - keep existing review and concepts distinct.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [NOTE-03 / #420](https://github.com/Vivekpsps3/vivek-monorepo/issues/420), [PIX-02 / #423](https://github.com/Vivekpsps3/vivek-monorepo/issues/423)
-- Planning package paths: `planning/product-revamp/design.md`, `planning/product-revamp/acceptance.md`; exact packet under `planning/implementation/issues/KEY.md`. These local paths become GitHub source links only after a planning merge.
+- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -56,7 +55,6 @@ Add private dated note list and selected excerpt.
 
 ## Non-goals
 
-- No app implementation as part of publishing this issue; this packet authorizes only its future named leaf, not parent completion, merge or deployment.
 - No duplicate domain store/calculation, universal life-event warehouse, new crypto protocol, lowered gate, real private test fixture or unrelated feature expansion.
 
 ## Test scenarios
@@ -74,6 +72,6 @@ Add private dated note list and selected excerpt.
 - Record tested SHA, current base, acceptance IDs, fixture/source boundaries, exact passed/failed/not-run commands, deletion proof and handoff in `planning/implementation/evidence/NOTE-04.md`.
 - Close only this leaf from its implementation PR. Parent scopes remain open until all retained and expanded requirements have verified outcomes. Owner visual review and actual activation remain distinct.
 
-## Retained scope
+## Scope tracker requirements
 
-- Retains its assigned rows from `PLACE-07` in `planning/product-revamp/requirements.json`; the original packet is preserved under `planning/implementation/scopes/PLACE-07.md`.
+See the assigned rows in the [requirements map](../../product-revamp/requirements.json).

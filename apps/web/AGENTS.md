@@ -8,14 +8,15 @@ Finance trip spend from the Finance public API when a vault is present and stops
 it on lock, sign-out, and owner change.
 
 Read guidance for [Town/Health](src/app/town/AGENTS.md),
-[World](src/app/world/AGENTS.md) or [Pixels](src/app/pixels/AGENTS.md) when editing them.
+[World](src/app/world/AGENTS.md), [Pixels](src/app/pixels/AGENTS.md), or
+[Settings](src/app/settings/AGENTS.md) when editing them.
 
 Keep locked, empty, stale, expired and unavailable sources independent. Invalidate
 old owner, route and query work before publication. Clear private snapshots on lock.
 Dispose subscriptions/listeners when their consumer ends. Search retries Travel/Media
 while keeping current local Finance matches.
 
-Hub Up next, its agenda child route, and app cards share Travel summary, Media
+Hub Up next, its agenda child route, and app cards share the Travel summary, Media
 summary plus saved calendar months, and one browser-only Finance load. Keep the
 Hub component alive across `/hub` and `/hub/agenda`; month/source filters live in
 the URL. Compact Up next retains its 14-day window and overdue rules; the agenda

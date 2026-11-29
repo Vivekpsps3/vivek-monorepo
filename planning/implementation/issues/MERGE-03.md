@@ -6,7 +6,6 @@
 - Dependencies: `MERGE-02`, `SCENE-02`, `SCENE-09`, `ROOM-15`
 - Conflict groups: `private-routes`, `town-ui`
 - Verification profiles: `docs`, `web_front`
-- Design: owner-selected 2026-11-17; planning only, no implementation claimed.
 
 ## Outcome
 
@@ -19,7 +18,7 @@ Inventory actual renderer/controller/route/generation consumers.
 - retain source normalization/migrations and needed deterministic terrain vectors.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [MERGE-02 / #486](https://github.com/Vivekpsps3/vivek-monorepo/issues/486), [SCENE-02 / #440](https://github.com/Vivekpsps3/vivek-monorepo/issues/440), [SCENE-09 / #447](https://github.com/Vivekpsps3/vivek-monorepo/issues/447), [ROOM-15 / #485](https://github.com/Vivekpsps3/vivek-monorepo/issues/485)
-- Planning package paths: `planning/product-revamp/design.md`, `planning/product-revamp/acceptance.md`; exact packet under `planning/implementation/issues/KEY.md`. These local paths become GitHub source links only after a planning merge.
+- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -57,7 +56,6 @@ Inventory actual renderer/controller/route/generation consumers.
 
 ## Non-goals
 
-- No app implementation as part of publishing this issue; this packet authorizes only its future named leaf, not parent completion, merge or deployment.
 - No duplicate domain store/calculation, universal life-event warehouse, new crypto protocol, lowered gate, real private test fixture or unrelated feature expansion.
 
 ## Test scenarios
@@ -75,7 +73,6 @@ Inventory actual renderer/controller/route/generation consumers.
 - Record tested SHA, current base, acceptance IDs, fixture/source boundaries, exact passed/failed/not-run commands, deletion proof and handoff in `planning/implementation/evidence/MERGE-03.md`.
 - Close only this leaf from its implementation PR. Parent scopes remain open until all retained and expanded requirements have verified outcomes. Owner visual review and actual activation remain distinct.
 
-## Retained scope
+## Scope tracker requirements
 
-- Retains its assigned rows from `PLACE-06` in `planning/product-revamp/requirements.json`; the original packet is preserved under `planning/implementation/scopes/PLACE-06.md`.
-- Retains its assigned rows from `PLACE-14` in `planning/product-revamp/requirements.json`; the original packet is preserved under `planning/implementation/scopes/PLACE-14.md`.
+See the assigned rows in the [requirements map](../../product-revamp/requirements.json).

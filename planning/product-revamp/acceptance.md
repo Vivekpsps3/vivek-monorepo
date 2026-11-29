@@ -1,7 +1,6 @@
 # Common acceptance contract
 
-These rules apply to every new revamp leaf in addition to its own concrete rows.
-They are selected delivery requirements, not a claim of completed implementation.
+Apply these requirements alongside each leaf’s acceptance rows.
 
 ## Small issues
 
@@ -31,11 +30,27 @@ amend the split while retaining every requirement before implementing a partial 
 
 ## Source and failure stories
 
-Use F0 first visit/empty/locked, F1 ordinary daily/weekly life, F2 at least three
-years of rich/truncated history, F3 partial/unavailable/stale sources, F4 two owners
-with held operations and unique synthetic markers, F5 long absence, corrected/deleted
-sources and cross-device conflict. The [prior fixture definitions](../living-world/acceptance.md)
-remain useful with World presentation replaced by dated Town/Pixels visits.
+- **F0 First visit:** unfounded Town, one first habit, empty Media/Travel, locked
+  Finance. Found, check, inspect, revisit its date, Undo; no fabricated history.
+- **F1 Ordinary life:** daily/weekly habits, rest day, skipped/pending entries,
+  episode versus completed book, concept understood, planned and completed trips.
+  Exact source-date meanings differ as documented; all are honestly explained.
+- **F2 Rich history:** at least three years, leap day, overlapping trips, many
+  finished items including truncation, archived habit/concept, several milestones.
+  Inspect lazily and navigate without unbounded source fetches.
+- **F3 Uncertainty:** one unavailable source, slow/expired response, no Finance
+  plan, empty source, locked vault, unavailable Health, stale snapshot. Usable
+  sources remain usable; uncertainty is never silently counted as zero activity.
+- **F4 Safety:** two owners with unique synthetic markers; hold load/check/layout
+  save/decrypt, then lock/switch/leave. Resolve old work; nothing repaints or leaks.
+- **F5 Return:** long absence, maximum Town level, source reversal/deletion,
+  cleared local preferences, unsupported layout version and cross-device conflict.
+  Place stays welcoming; errors preserve supported data and offer useful recovery.
+
+Fixtures extend the existing isolated worker/server/clock/reset owners. Use actual
+API/UI workflows for the critical loops; mocks are appropriate for held responses,
+not a substitute for live source integration. Record generated seed revision,
+server/client clocks, viewport, theme, browser and tested commit.
 
 Exercise open/create/edit/delete/Undo/search/filter/sort/page/import/refresh as
 relevant, direct links, reload and Back/Forward. No hidden coverage hole is passed
@@ -85,8 +100,6 @@ tested SHA, acceptance/deletion evidence and handoff in the existing evidence ow
 ## Completion and rollout
 
 Close a leaf only after its own full outcome. Tracking scopes stay open until all
-assigned original and expanded rows have merged proof. Do not reopen historical
-completed deliveries as another backlog. Planning PRs/issue publication authorize
-no production configuration, purchases, notifications, merge or deployment.
+assigned rows have merged proof. Production configuration, purchases, notifications, merge, and deployment require authorization.
 Connector activation, owner art approval and release/rollback evidence remain
 separate concrete outcomes. Do not commit real keys, private notes/photos or CSVs.

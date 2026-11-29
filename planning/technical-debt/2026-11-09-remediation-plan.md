@@ -674,7 +674,7 @@ clean disposable setup. Documentation cleanup is not evidence a runtime fix ship
 
 ### TD-31 — Exercise a reference feature from owner to verification
 
-Use the [feature-addition playbook](feature-addition-playbook.md) to build a disposable
+Use the [feature-addition playbook](../../docs/FEATURE_ADDITION.md) to build a disposable
 reference slice through current contracts: one owner, list/detail/edit, optional
 SQL or encrypted storage, explicit route registration, lifecycle, errors and a user
 journey. Keep the reference small; do not ship a fake production app or dozens of

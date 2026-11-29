@@ -4,7 +4,7 @@ The portfolio is a lazy feature of the root Angular application in `apps/web`. I
 
 Run `make install`, `make build-frontends` and `make dev` from the repository root. Use `npm start` alongside the API for frontend editing at http://127.0.0.1:4200. Run public unit tests with `npm run test:site -- --watch=false --browsers=ChromeHeadlessCI`; `npm test --prefix apps/site` forwards to that suite.
 
-The `/secrets` demo uses ECDH and AES-GCM locally in the browser. It has no chat server and does not access Finance data.
+The `/secrets` demo performs ECDH and AES-GCM locally in the browser with its own demo state.
 
 Content ownership:
 
@@ -13,6 +13,6 @@ Content ownership:
 - `src/app/components/`: Home, Work, About and local encryption demo.
 - `src/app/services/ecdh.service.ts`: browser key exchange and encryption.
 - `src/styles.css`: public feature styles over the shared UI tokens.
-- `apps/web/routes.json`: server route manifest, including `/blog` → `/home` compatibility.
+- `apps/web/routes.json`: server route manifest for public paths and redirects.
 
 See [Development](../../docs/DEVELOPMENT.md), [Frontend conventions](../../docs/FRONTEND.md), and [Verification](../../docs/VERIFICATION.md).
