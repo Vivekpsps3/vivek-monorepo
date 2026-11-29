@@ -644,11 +644,13 @@ export class TripComponent {
   }
   hallBack(): string {
     const origin = this.returns.origin();
-    return origin?.startsWith("/travel/terminal") ? origin : "/travel";
+    return origin?.startsWith("/travel/terminal") || origin?.startsWith("/pixels/day?") ? origin : "/travel";
   }
 
   hallBackLabel(): string {
-    return this.hallBack().startsWith("/travel/terminal") ? "← Terminal" : "← Trips";
+    const origin = this.hallBack();
+    if (origin.startsWith("/travel/terminal")) return "← Terminal";
+    return origin.startsWith("/pixels/day?") ? "← Pixels Day" : "← Trips";
   }
 
   private openSavedLeg(): void {

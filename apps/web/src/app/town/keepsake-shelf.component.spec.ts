@@ -126,6 +126,7 @@ describe('Keepsake shelf', () => {
     const { fixture, el } = open();
     const inspect = [...el.querySelectorAll('button')].find(button => button.textContent?.includes('Inspect Shelf Atlas'));
     inspect?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(inspect?.getAttribute('aria-current')).toBe('true');
     fixture.componentInstance.retry();

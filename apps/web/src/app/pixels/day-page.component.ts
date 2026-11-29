@@ -8,7 +8,10 @@ import { DayDetailComponent } from './day-detail.component';
 import { dayOriginPath, parseDayQuery, type DayQuery } from './day-route';
 import { PixelsDataService } from './pixels-data.service';
 import { withoutFinance, yearScreenState } from './pixels-model';
-import type { AnnotationChange, DayFactsStatus, PixelDayFacts, PixelsSnapshot } from './pixels.types';
+import type { DayFactsStatus, PixelDayFacts, PixelsSnapshot } from './pixels.types';
+
+/** The existing Town shelf reader's dated response. */
+export type DatedKeepsakes = NonNullable<ReturnType<KeepsakeShelfComponent['shelf']>>;
 
 @Component({
   selector: 'app-pixels-day',
@@ -32,9 +35,6 @@ export class DayPageComponent {
   readonly snapshot = signal<PixelsSnapshot | null>(null);
   readonly facts = signal<PixelDayFacts | null>(null);
   readonly factsStatus = signal<DayFactsStatus>('idle');
-  readonly annotationError = signal<string | null>(null);
-  readonly draftEpoch = signal(0);
-  readonly mutating = signal(false);
 
   private requestId = 0;
   private dayRequest = 0;
@@ -94,14 +94,12 @@ export class DayPageComponent {
       this.loadFacts(next.date);
     });
     this.data.financeCleared$.pipe(takeUntilDestroyed()).subscribe(() => {
-      this.draftEpoch.update(value => value + 1);
       this.snapshot.update(current => current ? withoutFinance(current, this.today) : current);
       this.loadedDate = null;
       this.load(true);
       this.loadFacts(this.query()?.date ?? null);
     });
     this.data.userChanged$.pipe(takeUntilDestroyed()).subscribe(() => {
-      this.draftEpoch.update(value => value + 1);
       this.snapshot.set(null);
       this.phase.set('loading');
       this.loadedDate = null;
@@ -122,51 +120,19 @@ export class DayPageComponent {
     this.loadFacts(this.query()?.date ?? null);
   }
 
-  protected onArchive(conceptId: number): void {
-    void this.mutate({ kind: 'archive', conceptId });
+  protected reloadFacts(): void {
+    this.loadFacts(this.query()?.date ?? null);
   }
 
-  protected onRemove(conceptId: number): void {
-    void this.mutate({ kind: 'delete', conceptId });
-  }
-
-  protected onRedate(change: { conceptId: number; understoodOn: string }): void {
-    void this.mutate({ kind: 'redate', conceptId: change.conceptId, understoodOn: change.understoodOn });
-  }
-
-  private async mutate(action: AnnotationChange): Promise<void> {
-    const date = this.query()?.date ?? null;
-    if (!date) return;
-    this.annotationError.set(null);
-    this.mutating.set(true);
-    try {
-      const result = await this.data.changeAnnotation(action);
-      if (this.query()?.date !== date) return;
-      if (result.status === 'dropped') return;
-      if (result.status === 'failed') {
-        this.annotationError.set(result.message);
-        return;
-      }
-      this.loadFacts(date, true);
-    } finally {
-      this.mutating.set(false);
-    }
-  }
-
-  private loadFacts(date: string | null, preserve = false): void {
+  private loadFacts(date: string | null): void {
     const requestId = ++this.dayRequest;
-    this.annotationError.set(null);
     if (!date) {
       this.facts.set(null);
       this.factsStatus.set('idle');
       return;
     }
-    const current = this.facts();
-    const keep = preserve && current?.date === date && this.factsStatus() === 'ready';
-    if (!keep) {
-      this.facts.set(null);
-      this.factsStatus.set('loading');
-    }
+    this.facts.set(null);
+    this.factsStatus.set('loading');
     void this.data.loadDay(date).then(result => {
       if (requestId !== this.dayRequest || this.query()?.date !== date) return;
       if (result.status === 'ready') {

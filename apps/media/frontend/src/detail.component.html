@@ -331,7 +331,7 @@
             /></ui-field>
             @for (episode of show.episodes; track episode.id) {
               @if (episode.season_number === season.season_number) {
-                <div class="episode-row">
+                <div class="episode-row" [id]="'episode-' + episode.id">
                   <div>
                     <strong
                       >E{{ episode.episode_number }} ·

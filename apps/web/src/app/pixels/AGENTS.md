@@ -6,19 +6,18 @@
 Reuse them instead of copying date, dominance, cap or threshold calculations.
 
 `GET /api/pixels/day` projects occurrence ids, civil dates, and coverage for the
-selected day, plus active concept annotations. Archive, delete, or a new
-understood date calls the existing concept routes and retracts that annotation.
+selected day, plus active concept annotations. Day links concepts to the canonical
+Library study. Year corrections use the same API and retract an archived, deleted
+or moved annotation.
 Channel counts stay on `GET /api/pixels`.
 The score engine still reads only those counts.
 
-`/pixels/day` names one civil day. Year and Life stay numerical and link here
-with the originating year or life-week span. Each also opens `/town` with one
-validated visit: that Year day, or the birthday-relative Life span unchanged.
-Town keeps its layout. The visit does not rebuild rooms, levels, or balances. [Atlas labels](atlas.ts) name that
-day's Sunday week, ISO week, and life span, plus a text-only preview of the one
-selected day. They do not score and they do not load thumbnails. Slots list
-saved records and keep empty, absent, expired, unavailable, and locked apart.
-An unsuccessful Finance join retains its unavailable state.
+`/pixels/day` names a civil day. Year and Life stay numerical and carry the
+originating year or Life span. Town visits preserve that date context and the
+current layout. [Atlas labels](atlas.ts) describe Sunday, ISO and Life spans;
+the text previews never request thumbnails. Day joins Town's dated keepsakes by
+trip identity. Completion and Town credit dates stay distinct from scored facts.
+Keep each source's state independent, including unavailable Finance joins.
 
 Keep calendar-day, Sunday-week and life-span meanings distinct. Preserve leap days,
 partial spans and the existing birthday/privacy contract. Do not expose private

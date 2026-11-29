@@ -103,7 +103,7 @@ describe('Atlas coverage and preview', () => {
     expect(preview.composition).toBe('2 activities');
     expect(preview.lines.map(line => line.text)).toEqual([
       'Town check-in · Read synthetic',
-      'Trip span · Leap harbor',
+      'Trip span · Leap harbor, day 2 of 3',
       'Learning · 1 annotation. Separate from the activity score.',
     ]);
     expect(preview.more).toBeNull();

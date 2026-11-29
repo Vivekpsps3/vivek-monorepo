@@ -335,7 +335,7 @@ const FACT_KIND: Record<FactNamespace, FactKind> = {
   trip: 'trip_span',
 };
 
-const FACT_ROUTE = /^\/(?:town\/|media\/|travel\/trips\/\d+)$/;
+const FACT_ROUTE = /^\/(?:town\/|media\/|media\/item\/[1-9]\d*#episode-[1-9]\d*|travel\/trips\/\d+)$/;
 
 /** GET /api/pixels/day. Null means the body is not a supported shape. */
 export function decodePixelDayFacts(value: unknown): PixelDayFacts | null {

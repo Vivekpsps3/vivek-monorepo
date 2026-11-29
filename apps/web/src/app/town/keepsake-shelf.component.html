@@ -1,9 +1,9 @@
+@if (content(); as content) {
+  <ng-container *ngTemplateOutlet="content; context: contentContext()" />
+} @else {
 <section class="keepsake-shelf" aria-labelledby="keepsake-heading">
   <h2 id="keepsake-heading" tabindex="-1">Keepsakes@if (activeDay(); as day) { <span> · {{ day }}</span> }</h2>
   <p>Saved records only. Nothing here is stored as a separate keepsake.</p>
-  @if (!persist()) {
-    <a class="shelf-control" routerLink="/town/keepsakes" [queryParams]="dayLink()">Open the keepsake shelf</a>
-  }
   @if (phase() === 'loading') {
     <p role="status">Loading keepsakes…</p>
   } @else if (phase() === 'idle') {
@@ -140,3 +140,4 @@
     <button type="button" class="shelf-control" (click)="choose(item.id)" [attr.aria-current]="selectedId() === item.id ? 'true' : null">Inspect {{ item.title }}</button>
   </article>
 </ng-template>
+}

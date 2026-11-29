@@ -12,27 +12,27 @@
     [next]="unlockSource()"
     (retry)="reload()"
   >
-    @if (selectedDay(); as current) {
-      <app-day-detail
-        [day]="current"
-        [financeStatus]="readySnapshot()?.financeStatus ?? 'locked'"
-        [today]="today"
-        [pageMode]="true"
-        [originView]="query.from"
-        [originYear]="query.year"
-        [originSpan]="query.span"
-        [unlockSource]="unlockSource()"
-        [facts]="facts()"
-        [factsStatus]="factsStatus()"
-        [annotationError]="annotationError()"
-        [draftEpoch]="draftEpoch()"
-        [mutating]="mutating()"
-        (closed)="leave()"
-        (archive)="onArchive($event)"
-        (remove)="onRemove($event)"
-        (redate)="onRedate($event)"
-      />
-    }
-    <app-keepsake-shelf [day]="query.date" />
+    <ng-template #dayContent let-shelf let-unavailable="unavailable" let-retry="retry">
+      @if (selectedDay(); as current) {
+        <app-day-detail
+          [day]="current"
+          [financeStatus]="readySnapshot()?.financeStatus ?? 'locked'"
+          [today]="today"
+          [pageMode]="true"
+          [originView]="query.from"
+          [originYear]="query.year"
+          [originSpan]="query.span"
+          [unlockSource]="unlockSource()"
+          [facts]="facts()"
+          [shelf]="shelf"
+          [keepsakesUnavailable]="unavailable"
+          (retryKeepsakes)="retry()"
+          (retryFacts)="reloadFacts()"
+          [factsStatus]="factsStatus()"
+          (closed)="leave()"
+        />
+      }
+    </ng-template>
+    <app-keepsake-shelf [day]="query.date" [content]="dayContent" />
   </ui-state>
 }

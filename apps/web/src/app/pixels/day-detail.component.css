@@ -50,8 +50,9 @@
 .header {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .header h2 {
@@ -118,11 +119,6 @@
   padding: var(--space-2) 0;
 }
 
-.slot-label {
-  margin: 0;
-  font-size: 0.875rem;
-}
-
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -157,68 +153,44 @@
   gap: var(--space-1);
 }
 
-.row {
-  display: flex;
-  align-items: center;
+.trail {
+  display: grid;
   gap: var(--space-3);
-  min-height: 44px;
+  margin-block: var(--space-3);
 }
 
-.row p {
-  flex: 1;
-  margin: 0;
-}
-
-.row a {
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: none;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.row--locked {
-  background: color-mix(in srgb, var(--accent) 10%, var(--card-bg));
-  border-radius: 8px;
-  padding: 0 var(--space-3);
-}
-
-.row--locked a {
-  flex: 1;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-.day-facts {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-top: var(--space-4);
-}
-
-.day-facts h3,
-.fact h4,
-.annotation h4,
-.fact p,
-.annotation p {
-  margin: 0;
-}
-
-.day-facts h3:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.fact,
-.annotation {
-  display: flex;
-  flex-direction: column;
+.fact {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: start;
   gap: var(--space-2);
+  width: 100%;
   padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.trail h3,
+.fact h4,
+.fact p,
+.slot p {
+  margin: 0;
+}
+
+.fact h3,
+.fact h4 {
+  font-size: 1rem;
+}
+
+.day-sources {
+  margin: var(--space-3) 0;
+}
+
+.day-sources summary {
+  min-height: 44px;
+  padding-block: var(--space-3);
+  cursor: pointer;
 }
 
 .fact a,

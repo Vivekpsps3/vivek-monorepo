@@ -9,8 +9,9 @@
 
 Saved reads stay bounded and database-only: do not contact providers
 or repair saved state during a GET. Keep provider I/O outside write transactions.
-Preserve source identity, MusicBrainz release-group versus pressing, and isolation of
-notes, ratings, progress and Undo across owners. Use recorded watch dates for films. The Theater and episode lounge link to saved media and recorded activity.
+Preserve source identity, MusicBrainz release-group versus pressing, and owner
+isolation for notes, ratings, progress and Undo. Films use recorded watch dates.
+Theater links saved Media. Pixels Day links the owned Series entry and exact episode.
 Album and song saves group by canonical artist id, without a follow, a copied rating, or a discography import. The Music bar is an artist wall, album racks, and a songbook; loose songs stay outside an unsaved album. The Music bar opens Town’s Harbor Rhythm or an external music link.
 Compilations, featured credits, unknown credits, and similar names stay distinct.
 A group read is this user's saved rows only.

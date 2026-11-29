@@ -17,7 +17,11 @@
     <p data-layout-note>{{ layoutNote }}</p>
     <p data-visit-sentence role="status">{{ sentence() }}</p>
     <div class="actions">
-      <a [routerLink]="originCommands()" [queryParams]="originParams()">{{ originText() }}</a>
+      @if (backToDay(); as source) {
+        <a [uiReturnLink]="source">Back to Pixels Day</a>
+      } @else {
+        <a [routerLink]="originCommands()" [queryParams]="originParams()">{{ originText() }}</a>
+      }
       <a routerLink="/town/world" [queryParams]="worldParams()">Open World for this date</a>
       <button type="button" [attr.aria-pressed]="overlay()" (click)="toggleOverlay()">Activity</button>
       @if (canRetry()) {
@@ -34,10 +38,12 @@
     @if (overlay()) {
       <ul data-activity="shown" aria-label="Recorded facts">
         @for (line of lines(); track line.id) {
-          <li [attr.data-fact-id]="line.id">
+          <li [attr.data-fact-id]="line.id"
+              [attr.aria-current]="selectedCheckin() === line.id ? 'true' : null"
+              [attr.tabindex]="selectedCheckin() === line.id ? -1 : null">
             <span>{{ line.label }}</span>
             @if (line.href) {
-              <a [routerLink]="line.href">Open</a>
+              <a [routerLink]="router.parseUrl(line.href)">Open</a>
             }
           </li>
         }

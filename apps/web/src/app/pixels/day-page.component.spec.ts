@@ -137,27 +137,17 @@ describe('Day page', () => {
     expect(loadDay).not.toHaveBeenCalled();
   });
 
-  it('keeps a failed redate and clears it when the owner changes', async () => {
+  it('links the one annotation to its canonical editor without exposing its internal identifier', async () => {
     const harness = await open('/pixels/day?date=2024-02-29&from=life&year=2024&span=2024-02-29');
     const el = harness.routeNativeElement as HTMLElement;
-    const input = el.querySelector('input');
-    expect(input).not.toBeNull();
-    input!.value = '2026-02-31';
-    input!.dispatchEvent(new Event('input'));
-    harness.detectChanges();
-    changeAnnotation.and.resolveTo({ status: 'failed', message: 'Enter a real date.' });
-    el.querySelector('.redate button')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    await harness.fixture.whenStable();
-    harness.detectChanges();
-    expect(input!.value).toBe('2026-02-31');
-    expect(el.textContent).toContain('Enter a real date.');
+    expect(el.querySelectorAll('[data-annotation-id]')).toHaveSize(1);
+    expect(el.querySelector('[data-annotation-id] a')?.getAttribute('href')).toBe('/town/library/study/7');
+    expect(el.textContent).not.toContain('world_concept:7');
+    expect(changeAnnotation).not.toHaveBeenCalled();
     expect(el.querySelector('.day-detail')?.getAttribute('data-origin-span')).toBe('2024-02-29');
     userChanged$.next();
     await harness.fixture.whenStable();
     harness.detectChanges();
-    await harness.fixture.whenStable();
-    harness.detectChanges();
-    expect(el.querySelector('input')?.value ?? '').toBe('');
     expect(el.textContent).not.toContain('Foreign concept');
   });
 

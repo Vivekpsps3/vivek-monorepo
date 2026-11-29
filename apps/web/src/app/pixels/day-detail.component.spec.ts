@@ -40,11 +40,9 @@ describe('Day detail', () => {
     fixture.detectChanges();
     const vector = dayScoreVector(day);
     expect(el.querySelector('.day-detail')?.getAttribute('data-score-vector')).toBe(vector);
-    const recap = el.querySelector('[data-recap]');
-    expect(recap?.textContent).toContain('Read synthetic');
-    expect(recap?.textContent).toContain('Synthetic concept');
-    expect(recap?.textContent).toContain('Weekly review is not available.');
-    expect(recap?.querySelector('a')).toBeNull();
+    expect(el.querySelectorAll('[data-fact-id]')).toHaveSize(1);
+    expect(el.querySelectorAll('[data-annotation-id]')).toHaveSize(1);
+    expect(el.textContent).not.toContain('Occurrence world_concept:7');
     expect(el.textContent).not.toContain('synthetic private note');
     expect(el.querySelector('[data-source="photos"]')?.getAttribute('data-source-state')).toBe('absent');
     expect(el.querySelector('[data-source="photos"] a')).toBeNull();

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ReturnContext, ReturnLinkDirective } from '@vivek/ui';
 import { distinctUntilChanged, map } from 'rxjs';
 import { SessionService } from '../../platform/session.service';
 import { WorldApi } from '../data/world-api';
@@ -30,12 +31,13 @@ function townToday(value: unknown): string {
 
 @Component({
   selector: 'app-library-study',
-  imports: [RouterLink, ConceptSheetComponent],
+  imports: [RouterLink, ReturnLinkDirective, ConceptSheetComponent],
   templateUrl: './library-study.component.html',
   styleUrl: './library-study.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LibraryStudyComponent {
+  private readonly returns = inject(ReturnContext);
   private readonly api = inject(WorldApi);
   private readonly session = inject(SessionService);
   private readonly route = inject(ActivatedRoute);
@@ -44,6 +46,11 @@ export class LibraryStudyComponent {
   private clock = new AbortController();
   private owner: number | null = null;
 
+  protected readonly backToDay = computed(() => {
+    this.params();
+    const origin = this.returns.origin();
+    return origin?.startsWith('/pixels/day?') ? origin : null;
+  });
   protected readonly today = signal('');
   protected readonly parsed = computed(() => studyConceptId(this.params().get('conceptId')));
   protected readonly focusId = computed(() => {
