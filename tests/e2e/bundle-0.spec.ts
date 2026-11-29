@@ -304,13 +304,13 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await page.keyboard.press('Enter');
   const menu = page.locator('#app-switcher-menu');
   await expect(menu).toBeVisible();
-  for (const name of ['Hub', 'Finance', 'Travel', 'Media', 'Town', 'Pixels']) {
-    await expect(menu.getByRole('link', { name, exact: true })).toBeVisible();
+  for (const name of ['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels']) {
+    await expect(menu.getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
   await page.keyboard.press('ArrowDown');
   await expect(menu.getByRole('link', { name: 'Hub', exact: true })).toBeFocused();
-  await page.keyboard.press('ArrowDown');
-  await expect(menu.getByRole('link', { name: 'Agenda', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(menu.getByRole('link', { name: 'Health', exact: true })).toBeFocused();
   await page.keyboard.press('ArrowUp');
   await expect(menu.getByRole('link', { name: 'Hub', exact: true })).toBeFocused();
   await page.keyboard.press('End');

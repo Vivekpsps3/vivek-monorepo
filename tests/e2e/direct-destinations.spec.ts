@@ -35,25 +35,27 @@ for (const [width, theme, reducedMotion] of [
 
       const apps = page.getByRole('navigation', { name: 'Apps', exact: true });
       const toggle = apps.getByRole('button', { name: /Switch apps and destinations/ });
-      const group = apps.getByRole('group', { name: 'Health', exact: true });
       await expect(toggle).toHaveAccessibleName(/Current app Health/);
-      for (const [label, path] of [['Clinic', '/town/clinic'], ['Gym', '/town/gym']]) {
+      for (const [label, heading, path, group, current] of [
+        ['Health', 'Clinic', '/town/clinic', 'App home pages', 'location'],
+        ['Gym', 'Gym', '/town/gym', 'Health', 'page'],
+      ]) {
         await page.goto('/travel');
         await expect(toggle).toHaveAccessibleName(/Current app Travel/);
         if (width === 390) await toggle.tap();
         else await toggle.press('Enter');
-        const destination = group.getByRole('link', { name: label, exact: true });
+        const destination = apps.getByRole('group', { name: group, exact: true }).getByRole('link', { name: label, exact: true });
         await expect(destination).toBeInViewport({ ratio: 1 });
         await destination.click({ trial: true });
         expect(await destination.evaluate(link => link.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
         if (width === 390) await destination.tap();
         else await destination.press('Enter');
         await expect(page).toHaveURL(url => url.pathname === path);
-        await expect(page.getByRole('heading', { name: label, level: 1 })).toBeFocused();
+        await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeFocused();
         await expect(toggle).toHaveAccessibleName(/Current app Health/);
         await toggle.press('Enter');
-        await expect(destination).toHaveAttribute('aria-current', label === 'Clinic' ? 'location' : 'page');
-        await info.attach(`health-switcher-${label}`, { body: await page.screenshot(), contentType: 'image/png' });
+        await expect(destination).toHaveAttribute('aria-current', current);
+        await info.attach(`health-switcher-${heading}`, { body: await page.screenshot(), contentType: 'image/png' });
         await page.keyboard.press('Escape');
         await expect(toggle).toBeFocused();
         await page.goBack();
@@ -148,3 +150,65 @@ test('app switcher and Search have separate targets at the tablet transition', a
   await search.press('Enter');
   await expect(page.getByRole('combobox')).toBeFocused();
 });
+
+for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '100%'], [320, 'light', '200%']] as const) {
+  test.describe(`${width}px ${theme} ${textSize} text`, () => {
+    test.use({ viewport: { width, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
+
+    test('all app home pages are visible before any section links', async ({ page, request }, info) => {
+      expect((await request.post('/e2e/reset')).ok()).toBeTruthy();
+      await page.addInitScript(([theme, textSize]) => {
+        localStorage.setItem('suite-theme', theme);
+        document.documentElement.style.fontSize = textSize;
+      }, [theme, textSize]);
+      await page.goto('/travel');
+      const apps = page.getByRole('navigation', { name: 'Apps', exact: true });
+      const toggle = apps.getByRole('button', { name: /Switch apps and destinations/ });
+      const menu = apps.getByRole('group', { name: 'App destinations' });
+      const home = menu.getByRole('group', { name: 'App home pages' });
+      const destinations = [
+        ['Hub', '/hub'], ['Health', '/town/clinic'], ['Finance', '/finance'], ['Travel', '/travel'],
+        ['Media', '/media'], ['Town', '/town'], ['Pixels', '/pixels'],
+      ] as const;
+      let current = 'Travel';
+      for (const [label, path] of destinations) {
+        await expect(toggle).toHaveAccessibleName(new RegExp(`Current app ${current}$`));
+        await toggle.tap();
+        await expect(home.getByRole('link')).toHaveText(destinations.map(([name]) => name));
+        await expect(home.locator('[aria-current="location"]')).toHaveText(current);
+        await expect(menu.getByRole('link').nth(7)).toHaveText('Agenda');
+        await expect(menu).toBeInViewport({ ratio: 1 });
+        expect(await menu.evaluate(element => element.scrollTop)).toBe(0);
+        for (const [name, href] of destinations) {
+          const link = home.getByRole('link', { name, exact: true });
+          await expect(link).toHaveAttribute('href', href);
+          await expect(link).toBeInViewport({ ratio: 1 });
+          const box = (await link.boundingBox())!;
+          expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        if (label === 'Hub') {
+          await info.attach('app-home-pages', { body: await page.screenshot(), contentType: 'image/png' });
+        }
+        await home.getByRole('link', { name: label, exact: true }).tap();
+        if (label === 'Finance') {
+          await expect(page).toHaveURL(url => url.pathname === '/finance/vault/setup' && url.searchParams.get('next') === path);
+          await expect(page.getByRole('heading', { name: 'Create your vault' })).toBeVisible();
+        } else {
+          await expect(page).toHaveURL(url => url.pathname === path);
+          await expect(page.locator('#workspace-content main h1').first()).toBeVisible();
+        }
+        await expect(menu).toHaveCount(0);
+        current = label;
+      }
+      await toggle.tap();
+      await expect(home.locator('[aria-current="location"]')).toHaveText('Pixels');
+      await page.keyboard.press('Escape');
+      await expect(toggle).toBeFocused();
+      await page.goBack();
+      await expect(toggle).toHaveAccessibleName(/Current app Town$/);
+      await page.goForward();
+      await expect(toggle).toHaveAccessibleName(/Current app Pixels$/);
+    });
+  });
+}

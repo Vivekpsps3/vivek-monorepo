@@ -87,8 +87,9 @@ test('Health Quick add and app destinations stay usable at 320px with enlarged t
   await expect(quick).toBeFocused();
   const switcher = page.getByRole('button', { name: /Switch apps and destinations. Current app Hub/ });
   await switcher.press('Enter');
+  const homePages = page.getByRole('group', { name: 'App home pages' });
+  await expect(homePages.getByRole('link', { name: 'Health', exact: true })).toBeInViewport({ ratio: 1 });
   const health = page.getByRole('group', { name: 'Health', exact: true });
-  await expect(health.getByRole('link', { name: 'Clinic' })).toBeInViewport({ ratio: 1 });
   const gym = health.getByRole('link', { name: 'Gym' });
   await expect(gym).toBeInViewport({ ratio: 1 });
   await gym.press('Enter');
