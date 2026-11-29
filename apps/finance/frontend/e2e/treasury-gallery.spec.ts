@@ -101,12 +101,11 @@ for (const [width, theme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [1
     await expect(page.locator('[data-ledger-line]')).toHaveCount(1);
     await expect(gallery).not.toContainText('Lighthouse Books');
     const line = page.locator('[data-ledger-line="41"]');
+    await line.scrollIntoViewIfNeeded();
+    if (width !== 390) await line.focus();
     const scrollBefore = await page.evaluate(() => window.scrollY);
     if (width === 390) await line.tap();
-    else {
-      await line.focus();
-      await page.keyboard.press('Enter');
-    }
+    else await page.keyboard.press('Enter');
     const ledger = page.locator('[data-inspector-ledger]');
     await expect(ledger).toContainText('Boardwalk Cafe');
     await expect(ledger).toContainText('Groceries');
