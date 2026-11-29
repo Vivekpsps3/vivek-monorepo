@@ -45,7 +45,7 @@ describe('Life week panel', () => {
     expect(el.textContent).toContain('Finance is locked. Unlock to include budget kept.');
     expect(el.textContent).not.toContain('1 day kept');
     expect(el.textContent).not.toContain('Age 36');
-    expect(el.querySelector('a')?.getAttribute('href')).toContain('/finance/vault/unlock');
+    expect(el.querySelector('.life-lock a')?.getAttribute('href')).toContain('/finance/vault/unlock');
 
     fixture.componentRef.setInput('financeStatus', 'ready');
     fixture.detectChanges();
@@ -78,7 +78,6 @@ describe('Life week panel', () => {
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Age 36');
-    expect(el.textContent).toContain('not an end date');
     expect(el.textContent).not.toContain('4,680');
     expect(el.textContent).not.toContain('4680');
     expect(el.textContent?.toLowerCase()).not.toContain('death');

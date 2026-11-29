@@ -13,7 +13,7 @@ import {
   signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { ReturnContext, dayActivities, vaultReturnQuery } from '@vivek/ui';
+import { ReturnContext, ReturnLinkDirective, dayActivities, vaultReturnQuery } from '@vivek/ui';
 import { pixelsDayActivityPath } from '../../../../finance/frontend/src/public-api';
 import { calendarSpans, compactMemoryPreview, type CalendarSpans, type CompactMemoryPreview } from './atlas';
 import { buildDayMemory, type DayMemory } from './day-memory';
@@ -45,7 +45,7 @@ export function formatDayHeading(iso: string): string {
 @Component({
   selector: 'app-day-detail',
   standalone: true,
-  imports: [MemoryPreviewComponent, RouterLink],
+  imports: [MemoryPreviewComponent, ReturnLinkDirective, RouterLink],
   templateUrl: './day-detail.component.html',
   styleUrls: ['./pixels.css', './atlas.css', './day-detail.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -193,18 +193,9 @@ export class DayDetailComponent implements AfterViewInit, OnDestroy {
     return query ? this.context.link(`/pixels/day?${daySearch(query)}`) : {};
   }
 
-  protected originCommands(): string[] {
+  protected originPath(): string {
     const query = this.coordinates();
-    return query?.from === 'life' && query.span ? ['/pixels/life'] : ['/pixels'];
-  }
-
-  protected originParams(): Record<string, string> {
-    const query = this.coordinates();
-    if (!query) return {};
-    if (query.from === 'life' && query.span) return { span: query.span };
-    return dayOriginPath(query) === `/pixels?year=${query.year}`
-      ? { year: query.year }
-      : { year: query.year, day: query.date };
+    return query ? dayOriginPath(query) : '/pixels';
   }
 
   protected townVisit(): Record<string, string> | null {

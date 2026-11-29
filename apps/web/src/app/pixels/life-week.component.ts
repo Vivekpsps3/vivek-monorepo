@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { formatDateRange, plural } from '@vivek/browser';
+import { plural } from '@vivek/browser';
 import { ReturnContext } from '@vivek/ui';
-import { calendarSpans, civilSpanLabel, civilWeekday, type CompactMemoryPreview } from './atlas';
+import { calendarSpans, civilWeekday, type CompactMemoryPreview } from './atlas';
 import { weekFinanceText } from './day-memory';
 import { formatDayHeading } from './day-detail.component';
 import { MemoryPreviewComponent } from './memory-preview.component';
@@ -10,8 +10,6 @@ import { townVisitQuery } from '../platform/date-visit';
 import { inclusiveIsoDates } from './pixels-dates';
 import type { FinanceJoinStatus } from './pixels.types';
 import type { LifeWeekCell } from './life-model';
-
-export type LifeStep = 'week-prev' | 'week-next' | 'year-prev' | 'year-next';
 
 @Component({
   selector: 'app-life-week',
@@ -35,26 +33,10 @@ export class LifeWeekComponent {
   focusDate = input<string | null>(null);
   preview = input<CompactMemoryPreview | null>(null);
 
-  step = output<LifeStep>();
-
   protected readonly spans = computed(() => calendarSpans(this.focusDate() ?? this.week().start));
 
-  protected range(): string {
-    return formatDateRange(this.week().start, this.week().end);
-  }
-
-  protected summary(): string {
-    const week = this.week();
-    return `${plural(week.activities, 'activity', { zeroIsNo: false })} · level ${week.level} of 4`;
-  }
-
   protected place(): string {
-    if (!this.showAge()) return '';
-    return `Age ${this.week().row}. This row is one year of the poster, not an end date.`;
-  }
-
-  protected lifeLabel(): string {
-    return civilSpanLabel(this.week().start, this.week().end);
+    return this.showAge() ? `Age ${this.week().row}` : '';
   }
 
   protected spanNote(): string {
@@ -96,6 +78,12 @@ export class LifeWeekComponent {
   protected townVisit(): Record<string, string> {
     const start = this.week().start;
     return townVisitQuery({ kind: 'life', span: start, day: start });
+  }
+
+  protected savePosition(event: MouseEvent, date: string): void {
+    if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      this.context.saveView('/pixels/life', date);
+    }
   }
 
   protected dayState(date: string): Record<string, unknown> {

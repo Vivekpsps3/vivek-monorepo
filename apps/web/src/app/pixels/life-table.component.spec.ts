@@ -25,7 +25,7 @@ describe('Life table', () => {
     expect(el.textContent).toContain('Active weeks');
     expect(el.textContent).not.toContain('1990-05-04');
     expect(el.textContent).not.toContain('Age');
-    expect(el.querySelector('tr[aria-selected="true"]')?.textContent).toContain('May 2026 – May 2027');
+    expect(el.querySelector('button[aria-current="true"]')?.textContent).toContain('May 2026 – May 2027');
 
     fixture.componentRef.setInput('showAge', true);
     fixture.detectChanges();

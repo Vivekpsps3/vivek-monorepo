@@ -1,13 +1,4 @@
 <div class="life-page">
-  <div class="life-toolbar">
-    <p>One square per week since the saved birthday. Each row is one year of the poster.</p>
-    @if (grid()) {
-      <ui-button variant="secondary" (clicked)="toggleView()">
-        {{ preferences.view() === 'table' ? 'View as poster' : 'View as table' }}
-      </ui-button>
-    }
-  </div>
-
   @for (banner of banners(); track banner) {
     <p class="life-banner" role="status">
       <span>{{ banner }}</span>
@@ -27,7 +18,35 @@
     next="/pixels/life"
     (retry)="load()">
     @if (grid(); as life) {
-      <app-atlas-note [lines]="coverage()" />
+      @if (selectedCell(); as cell) {
+        <header class="life-header">
+          <p class="life-state">{{ cell.now ? 'This week' : cell.kind === 'future' ? 'Ahead of today' : 'Selected week' }}</p>
+          <h2 id="life-week-heading">{{ selectedRange() }}</h2>
+          @if (selectedSummary(); as summary) {
+            <p class="life-summary">{{ summary }}</p>
+          }
+        </header>
+      }
+      <div class="life-toolbar" aria-label="Find a life week" role="group">
+        <ui-button variant="secondary" (clicked)="goToThisWeek()">This week</ui-button>
+        <ui-button variant="secondary" (clicked)="toggleView()">
+          {{ preferences.view() === 'table' ? 'View as poster' : 'View as table' }}
+        </ui-button>
+        <label class="life-decade">
+          <span>Decade</span>
+          <select #decade (change)="selectDecade(decade.value)">
+            @for (choice of decades(); track choice.row) {
+              <option [value]="choice.row" [selected]="firstRow() === choice.row">{{ choice.label }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      <div class="life-steppers" aria-label="Move from selected week" role="group">
+        <button type="button" aria-label="Previous year" (click)="move(-1, 0)">← Year</button>
+        <button type="button" aria-label="Previous week" (click)="move(0, -1)">← Week</button>
+        <button type="button" aria-label="Next week" (click)="move(0, 1)">Week →</button>
+        <button type="button" aria-label="Next year" (click)="move(1, 0)">Year →</button>
+      </div>
       <div class="life-layout">
         <div
           class="life-keys"
@@ -36,24 +55,21 @@
           [attr.aria-label]="groupLabel()"
           aria-describedby="life-key-help"
           (keydown)="onKey($event)">
-          <p id="life-key-help" class="visually-hidden">
-            Arrow keys move one week or one year. Page Up and Page Down move ten years.
-            Home and End move to the start or end of the row. T jumps to this week.
-          </p>
           @if (preferences.view() === 'table') {
             <app-life-table
-              [years]="life.years"
+              [years]="decadeYears()"
               [showAge]="life.showAge"
               [showTown]="showTown()"
               [selectedRow]="selected()?.row ?? null"
               (pick)="selectRow($event)" />
           } @else {
             <app-life-poster
-              [weeks]="life.cells"
+              [weeks]="decadeWeeks()"
+              [firstRow]="firstRow()"
               [metrics]="metrics()"
               [birthday]="life.birthday"
               [showAge]="life.showAge"
-              [rowCount]="life.rowCount"
+              [rowCount]="visibleRows()"
               [now]="life.now"
               [selected]="selected()"
               (selectedChange)="select($event)" />
@@ -71,31 +87,8 @@
               [showMedia]="showMedia()"
               [showTravel]="showTravel()"
               [focusDate]="loadedPreviewDate()"
-              [preview]="memoryPreview()"
-              (step)="onStep($event)" />
+              [preview]="memoryPreview()" />
           }
-          <section class="life-card" aria-labelledby="life-legend-heading">
-            <h2 id="life-legend-heading">Legend</h2>
-            <ul class="life-legend">
-              <li><span class="life-swatch life-swatch-0" aria-hidden="true"></span> Less</li>
-              <li><span class="life-swatch life-swatch-1" aria-hidden="true"></span><span class="visually-hidden">level 1</span></li>
-              <li><span class="life-swatch life-swatch-2" aria-hidden="true"></span><span class="visually-hidden">level 2</span></li>
-              <li><span class="life-swatch life-swatch-3" aria-hidden="true"></span><span class="visually-hidden">level 3</span></li>
-              <li><span class="life-swatch life-swatch-4" aria-hidden="true"></span> More</li>
-              <li><span class="life-swatch life-swatch-lived" aria-hidden="true"></span> Lived, no suite data</li>
-              <li><span class="life-swatch life-swatch-future" aria-hidden="true"></span> Ahead of today</li>
-              <li><span class="life-swatch life-swatch-now" aria-hidden="true"></span> This week</li>
-              @if (metrics().showDots) {
-                <li><span class="life-swatch life-swatch-trip" aria-hidden="true"></span> Trip week</li>
-                <li><span class="life-swatch life-swatch-plan" aria-hidden="true"></span> Planned trip</li>
-              }
-              @if (snapshot()?.financeStatus === 'locked') {
-                <li>Finance locked <a routerLink="/finance/vault/unlock" [queryParams]="{ next: lifeReturn() }">Unlock</a></li>
-              } @else if (financeLegendText(); as text) {
-                <li>{{ text }}</li>
-              }
-            </ul>
-          </section>
           <section class="life-card" aria-labelledby="life-trips-heading">
             <h2 id="life-trips-heading">Trips</h2>
             @if (trips().length === 0) {
@@ -120,6 +113,31 @@
           }
         </div>
       </div>
+      <details class="atlas-note life-help">
+        <summary>How activity colors work</summary>
+        <p>Each square is a week. Each row begins on a birthday anniversary.</p>
+        @for (line of coverage(); track line.id) {
+          <p [attr.data-coverage-line]="line.id">{{ line.text }}</p>
+        }
+        <p id="life-key-help">
+          Arrow keys move one week or one year. Page Up and Page Down move ten years.
+          Home and End move to the start or end of the row. T jumps to this week.
+        </p>
+        <ul class="life-legend" aria-label="Activity colors and symbols">
+          <li><span class="life-swatch life-swatch-0" aria-hidden="true"></span> Less activity</li>
+          <li><span class="life-swatch life-swatch-1" aria-hidden="true"></span><span class="visually-hidden">level 1</span></li>
+          <li><span class="life-swatch life-swatch-2" aria-hidden="true"></span><span class="visually-hidden">level 2</span></li>
+          <li><span class="life-swatch life-swatch-3" aria-hidden="true"></span><span class="visually-hidden">level 3</span></li>
+          <li><span class="life-swatch life-swatch-4" aria-hidden="true"></span> More activity</li>
+          <li><span class="life-swatch life-swatch-lived" aria-hidden="true"></span> Lived, no suite data</li>
+          <li><span class="life-swatch life-swatch-future" aria-hidden="true"></span> Ahead of today</li>
+          <li><span class="life-swatch life-swatch-now" aria-hidden="true"></span> This week</li>
+          @if (metrics().showDots) {
+            <li><span class="life-swatch life-swatch-trip" aria-hidden="true"></span> Trip week</li>
+            <li><span class="life-swatch life-swatch-plan" aria-hidden="true"></span> Planned trip</li>
+          }
+        </ul>
+      </details>
     }
   </ui-state>
 

@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import type { LifeYearRow } from './life-model';
 
+export type LifeTableYear = Pick<LifeYearRow, 'row' | 'label'> & Partial<Omit<LifeYearRow, 'row' | 'label'>>;
+
 @Component({
   selector: 'app-life-table',
   standalone: true,
@@ -9,7 +11,7 @@ import type { LifeYearRow } from './life-model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LifeTableComponent {
-  years = input.required<readonly LifeYearRow[]>();
+  years = input.required<readonly LifeTableYear[]>();
   showAge = input(false);
   showTown = input(true);
   selectedRow = input<number | null>(null);

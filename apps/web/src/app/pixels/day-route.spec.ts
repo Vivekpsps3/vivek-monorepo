@@ -11,6 +11,7 @@ describe('day route', () => {
     const life = parseDayQuery({ date: '2024-02-29', from: 'life', year: '2024', span: '2024-02-29' });
     expect(life.query).toEqual({ date: '2024-02-29', from: 'life', year: '2024', span: '2024-02-29' });
     expect(dayOriginPath(life.query!)).toBe('/pixels/life?span=2024-02-29');
+    expect(dayOriginPath({ ...life.query!, date: '2024-03-04' })).toBe('/pixels/life?span=2024-02-29&focus=2024-03-04');
     expect(daySearch(life.query!)).toBe('date=2024-02-29&from=life&year=2024&span=2024-02-29');
   });
 

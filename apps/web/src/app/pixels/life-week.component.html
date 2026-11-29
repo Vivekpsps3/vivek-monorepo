@@ -1,10 +1,15 @@
-<section class="life-week" aria-labelledby="life-week-heading" [attr.data-poster-rows]="rowCount()" [attr.data-preview-date]="focusDate()">
-  <p class="life-kicker">{{ week().now ? 'Selected week · this week' : 'Selected week' }}</p>
-  <h2 id="life-week-heading">{{ range() }}</h2>
-  <p class="life-summary">{{ summary() }}</p>
+<section class="life-week" aria-labelledby="life-days-heading" [attr.data-poster-rows]="rowCount()" [attr.data-preview-date]="focusDate()" [attr.data-life-span]="week().start + '/' + week().end">
+  <h3 id="life-days-heading">Open a day</h3>
+  <ul class="life-days">
+    @for (date of dates(); track date) {
+      <li>
+        <a routerLink="/pixels/day" [attr.data-life-day]="date" [queryParams]="dayParams(date)" [state]="dayState(date)" (click)="savePosition($event, date)">{{ dayLabel(date) }}</a>
+      </li>
+    }
+  </ul>
+  <a class="visit-town" routerLink="/town" [queryParams]="townVisit()">Visit this life week</a>
   <ul class="atlas-spans" aria-label="Week spans">
-    <li [attr.data-life-span]="week().start + '/' + week().end">Life week · {{ lifeLabel() }}</li>
-    @if (spans(); as spans) {
+      @if (spans(); as spans) {
       <li [attr.data-sunday-span]="spans.sunday.start + '/' + spans.sunday.end">Sunday week · {{ spans.sunday.label }}</li>
       <li [attr.data-iso-span]="spans.iso.start + '/' + spans.iso.end">ISO week · {{ spans.iso.label }}</li>
     }
@@ -35,18 +40,4 @@
       <li>{{ financeLine() }}</li>
     }
   </ul>
-  <ul class="life-days">
-    @for (date of dates(); track date) {
-      <li>
-        <a routerLink="/pixels/day" [queryParams]="dayParams(date)" [state]="dayState(date)">{{ dayLabel(date) }}</a>
-      </li>
-    }
-  </ul>
-  <a class="visit-town" routerLink="/town" [queryParams]="townVisit()">Visit this life week</a>
-  <div class="life-steppers">
-    <button type="button" aria-label="◀ Wk, previous week" (click)="step.emit('week-prev')">◀ Wk</button>
-    <button type="button" aria-label="Wk ▶, next week" (click)="step.emit('week-next')">Wk ▶</button>
-    <button type="button" aria-label="▲ Yr, previous year" (click)="step.emit('year-prev')">▲ Yr</button>
-    <button type="button" aria-label="Yr ▼, next year" (click)="step.emit('year-next')">Yr ▼</button>
-  </div>
 </section>

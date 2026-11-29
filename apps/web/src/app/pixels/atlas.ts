@@ -94,9 +94,7 @@ export function atlasCoverageLines(input: {
     ? `Recorded since ${civilDate(input.firstActivityOn)}. Earlier days are lived time with no suite data.`
     : 'No suite activity is recorded in this range. That is coverage, not a judgement.';
   const lines: AtlasLine[] = [
-    { id: 'judgement', text: 'Recorded activity, without judgement.' },
     { id: 'recorded', text: recorded },
-    { id: 'quiet', text: 'A quiet square means nothing is recorded here. It does not describe the rest of that day.' },
     { id: 'future', text: 'Days after today are ahead of the calendar. They are not a predicted end.' },
   ];
   if (input.surface === 'life') {
