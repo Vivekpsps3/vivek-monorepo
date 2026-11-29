@@ -20,7 +20,7 @@
     <div class="header">
       <h2 id="day-detail-heading" [class.is-today]="detail.isToday">{{ detail.heading }}</h2>
       @if (pageMode()) {
-        <a class="back" [routerLink]="originCommands()" [queryParams]="originParams()">{{ backLabel() }}</a>
+        <a class="back" [uiReturnLink]="originPath()" [uiReturnSource]="coordinates()?.from === 'life' ? unlockSource() : undefined">{{ backLabel() }}</a>
       } @else {
         <button type="button" class="close" data-day-close aria-label="Close" (click)="close()">Close</button>
       }

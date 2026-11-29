@@ -414,6 +414,7 @@ export function lifeSvgLabels(input: {
   birthday: string;
   rowCount: number;
   showAge: boolean;
+  firstRow?: number;
   metrics: LifePosterMetrics;
   now: { row: number; week: number } | null;
 }): LifeSvgLabel[] {
@@ -422,7 +423,7 @@ export function lifeSvgLabels(input: {
   for (let row = 0; row < input.rowCount; row += 10) {
     const origin = lifeCellOrigin(metrics, row, 0);
     labels.push({
-      text: lifeAxisText(input.birthday, row, input.showAge),
+      text: lifeAxisText(input.birthday, (input.firstRow ?? 0) + row, input.showAge),
       x: metrics.axis - 4,
       y: origin.y + Math.max(metrics.cell - 1, 6),
       anchor: 'end',

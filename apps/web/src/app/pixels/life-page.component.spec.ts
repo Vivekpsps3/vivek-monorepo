@@ -112,11 +112,13 @@ describe('Life page', () => {
     const fixture = render();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Finance · 1 day kept');
-    el.querySelector('button')!.click();
+    [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'View as table')!.click();
     fixture.detectChanges();
     expect(TestBed.inject(PixelsPreferences).view()).toBe('table');
     expect(localStorage.getItem('pixels.view')).toBe('table');
-    expect(el.querySelector('table')?.textContent).toContain('May 1990 – May 1991');
+    const decade = Number(todayIsoDate().slice(0, 4)) - (todayIsoDate().slice(5) < '05-04' ? 1 : 0);
+    const firstYear = Math.floor(decade / 10) * 10;
+    expect(el.querySelector('table')?.textContent).toContain(`May ${firstYear} – May ${firstYear + 1}`);
     expect(el.querySelector('svg')).toBeNull();
     expect(el.textContent).not.toContain('1990-05-04');
 

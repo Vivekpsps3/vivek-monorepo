@@ -160,8 +160,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       if (width === 390) await back.tap();
       else await back.click();
       await expect(page).toHaveURL(/\/pixels\/life\?span=2024-02-29/);
-      await expect(page.getByRole('link', { name: 'Open Thu, Feb 29, 2024' })).toBeVisible();
-      await page.goBack();
+      await expect(open).toBeFocused();
+      await page.goForward();
       await page.reload();
       await expect(page).toHaveURL(url => url.searchParams.get('date') === '2024-02-29'
         && url.searchParams.get('span') === '2024-02-29');

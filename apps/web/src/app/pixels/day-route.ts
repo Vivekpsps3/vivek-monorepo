@@ -31,7 +31,10 @@ export function parseDayQuery(raw: {
 
 /** Year or life URL that still names this day and its originating span. */
 export function dayOriginPath(query: DayQuery): string {
-  if (query.from === 'life' && query.span) return `/pixels/life?span=${query.span}`;
+  if (query.from === 'life' && query.span) {
+    const focus = query.date === query.span ? '' : `&focus=${query.date}`;
+    return `/pixels/life?span=${query.span}${focus}`;
+  }
   const sameYear = Number(query.date.slice(0, 4)) === Number(query.year);
   return sameYear ? `/pixels?year=${query.year}&day=${query.date}` : `/pixels?year=${query.year}`;
 }

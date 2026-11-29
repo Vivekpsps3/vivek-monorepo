@@ -1,15 +1,14 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { formatDate, todayIsoDate } from '@vivek/browser';
-import { UiButtonComponent, UiStateComponent, dayActivities, type HubCardState, type UiIconName } from '@vivek/ui';
+import { formatDate, formatDateRange, plural, todayIsoDate } from '@vivek/browser';
+import { LIFE_WEEK_COUNT, ReturnContext, UiButtonComponent, UiStateComponent, dayActivities, type HubCardState, type UiIconName } from '@vivek/ui';
 import { atlasCoverageLines, compactMemoryPreview, type AtlasLine, type CompactMemoryPreview } from './atlas';
-import { AtlasNoteComponent } from './atlas-note.component';
-import { buildDayMemory, financeReading } from './day-memory';
+import { buildDayMemory } from './day-memory';
 import { isIsoDate } from './pixels-dates';
 import { LifePosterComponent } from './life-poster.component';
-import { LifeTableComponent } from './life-table.component';
-import { LifeWeekComponent, type LifeStep } from './life-week.component';
+import { LifeTableComponent, type LifeTableYear } from './life-table.component';
+import { LifeWeekComponent } from './life-week.component';
 import {
   buildLifeGrid,
   lifeBirthdayState,
@@ -18,6 +17,7 @@ import {
   lifePosterMetrics,
   lifePosterTier,
   lifeWeekAnnouncement,
+  lifeYearSpanLabel,
   type LifeGrid,
 } from './life-model';
 import { buildDay, sourceNotices, withoutFinance } from './pixels-model';
@@ -25,14 +25,16 @@ import { PixelsDataService } from './pixels-data.service';
 import { PixelsPreferences } from './pixels-preferences';
 import type { DayFactsStatus, PixelDayFacts, PixelDayView, PixelsSnapshot } from './pixels.types';
 
+const ROWS_PER_DECADE = 10;
+
 type LifePhase = 'loading' | 'ready' | 'stale' | 'unavailable' | 'expired' | 'missing' | 'future';
 
 @Component({
   selector: 'app-pixels-life',
   standalone: true,
-  imports: [AtlasNoteComponent, RouterLink, UiButtonComponent, UiStateComponent, LifePosterComponent, LifeTableComponent, LifeWeekComponent],
+  imports: [RouterLink, UiButtonComponent, UiStateComponent, LifePosterComponent, LifeTableComponent, LifeWeekComponent],
   templateUrl: './life-page.component.html',
-  styleUrl: './life-page.component.css',
+  styleUrls: ['./life-page.component.css', './atlas.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LifePageComponent {
@@ -40,6 +42,9 @@ export class LifePageComponent {
   private readonly data = inject(PixelsDataService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly context = inject(ReturnContext);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
   protected readonly phase = signal<LifePhase>('loading');
   protected readonly snapshot = signal<PixelsSnapshot | null>(null);
@@ -61,6 +66,40 @@ export class LifePageComponent {
     if (!grid || !selected) return null;
     return lifeCellAt(grid, selected.row, selected.week);
   });
+  protected readonly selectedRange = computed(() => {
+    const cell = this.selectedCell();
+    return cell ? formatDateRange(cell.start, cell.end) : '';
+  });
+  protected readonly selectedSummary = computed(() => {
+    const cell = this.selectedCell();
+    if (!cell) return '';
+    if (cell.kind === 'future') return cell.planned ? 'Planned trip' : '';
+    return `${plural(cell.activities, 'activity', { plural: 'activities', zeroIsNo: false })} · level ${cell.level} of 4`;
+  });
+  protected readonly firstRow = computed(() => Math.floor((this.selected()?.row ?? 0) / ROWS_PER_DECADE) * ROWS_PER_DECADE);
+  protected readonly visibleRows = computed(() => Math.min(ROWS_PER_DECADE, (this.grid()?.rowCount ?? 0) - this.firstRow()));
+  protected readonly decades = computed(() => {
+    const grid = this.grid();
+    if (!grid) return [];
+    return Array.from({ length: Math.ceil(grid.rowCount / ROWS_PER_DECADE) }, (_, index) => {
+      const row = index * ROWS_PER_DECADE;
+      const first = grid.cells[row * LIFE_WEEK_COUNT]!.start.slice(0, 4);
+      const lastRow = Math.min(row + ROWS_PER_DECADE - 1, grid.rowCount - 1);
+      const last = grid.cells[lastRow * LIFE_WEEK_COUNT]!.start.slice(0, 4);
+      return { row, label: first === last ? first : `${first}–${last}` };
+    });
+  });
+  protected readonly decadeYears = computed((): LifeTableYear[] => {
+    const grid = this.grid();
+    if (!grid) return [];
+    return Array.from({ length: this.visibleRows() }, (_, index) => {
+      const row = this.firstRow() + index;
+      return grid.years[row] ?? { row, label: lifeYearSpanLabel(grid.birthday, row) };
+    });
+  });
+  protected readonly decadeWeeks = computed(() => (
+    this.grid()?.cells.slice(this.firstRow() * LIFE_WEEK_COUNT, (this.firstRow() + this.visibleRows()) * LIFE_WEEK_COUNT) ?? []
+  ));
   protected readonly banners = computed(() => {
     const sources = this.snapshot()?.sources;
     if (!sources) return [];
@@ -117,11 +156,7 @@ export class LifePageComponent {
     });
   });
   protected readonly groupLabel = computed(() => {
-    const rows = this.grid()?.rowCount ?? 0;
-    if (this.preferences.view() === 'table') {
-      return `Life in weeks table, ${rows} rows of 52 weeks. Use arrow keys to move. Poster view is available.`;
-    }
-    return `Life in weeks: ${rows} rows of 52 weeks. Use arrow keys to move. Table view is available.`;
+    return this.preferences.view() === 'table' ? 'Life in weeks table' : 'Life in weeks poster';
   });
 
   private generation = 0;
@@ -167,10 +202,17 @@ export class LifePageComponent {
     return start ? `/pixels/life?span=${start}` : '/pixels/life';
   }
 
-  protected financeLegendText(): string | null {
-    const status = this.snapshot()?.financeStatus;
-    if (!status || status === 'locked' || status === 'ready') return null;
-    return financeReading(status, null).text;
+  protected goToThisWeek(): void {
+    const now = this.grid()?.now;
+    if (now) this.select(now);
+  }
+
+  protected selectDecade(value: string): void {
+    const grid = this.grid();
+    const row = Number(value);
+    if (!grid || row === this.firstRow() || !this.decades().some(choice => choice.row === row)) return;
+    const now = grid.now;
+    this.select(now && now.row >= row && now.row < row + ROWS_PER_DECADE ? now : { row, week: 1 });
   }
 
   protected selectRow(row: number): void {
@@ -181,24 +223,13 @@ export class LifePageComponent {
     this.select({ row, week });
   }
 
-  protected onStep(step: LifeStep): void {
-    const delta: Record<LifeStep, [number, number]> = {
-      'week-prev': [0, -1],
-      'week-next': [0, 1],
-      'year-prev': [-1, 0],
-      'year-next': [1, 0],
-    };
-    this.move(delta[step][0], delta[step][1]);
-  }
-
   protected onKey(event: KeyboardEvent): void {
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.target !== event.currentTarget || event.altKey || event.metaKey || event.ctrlKey) return;
     const grid = this.grid();
     const selected = this.selected();
     if (!grid || !selected) return;
     if (event.key === 't' || event.key === 'T') {
-      const now = grid.now;
-      if (now) this.select(now);
+      this.goToThisWeek();
       event.preventDefault();
       return;
     }
@@ -208,7 +239,7 @@ export class LifePageComponent {
       return;
     }
     if (event.key === 'End') {
-      this.move(0, 52 - selected.week);
+      this.move(0, LIFE_WEEK_COUNT - selected.week);
       event.preventDefault();
       return;
     }
@@ -217,8 +248,8 @@ export class LifePageComponent {
       ArrowRight: [0, 1],
       ArrowUp: [-1, 0],
       ArrowDown: [1, 0],
-      PageUp: [-10, 0],
-      PageDown: [10, 0],
+      PageUp: [-ROWS_PER_DECADE, 0],
+      PageDown: [ROWS_PER_DECADE, 0],
     };
     const delta = deltas[event.key];
     if (!delta) return;
@@ -230,10 +261,16 @@ export class LifePageComponent {
     return formatDate(start, 'range');
   }
 
-  private move(rowDelta: number, weekDelta: number): void {
+  protected move(rowDelta: number, weekDelta: number): void {
     const grid = this.grid();
     const selected = this.selected();
     if (!grid || !selected) return;
+    const rowOffset = weekDelta === 1 && selected.week === LIFE_WEEK_COUNT ? 1 : weekDelta === -1 && selected.week === 1 ? -1 : 0;
+    const nextRow = selected.row + rowOffset;
+    if (rowOffset !== 0 && nextRow >= 0 && nextRow < grid.rowCount) {
+      this.select({ row: nextRow, week: weekDelta === 1 ? 1 : LIFE_WEEK_COUNT });
+      return;
+    }
     this.select(lifeMoveSelection(selected, grid.rowCount, rowDelta, weekDelta));
   }
 
@@ -313,10 +350,23 @@ export class LifePageComponent {
       : selected && selected.row < grid.rowCount
         ? selected
         : grid.now ?? { row: 0, week: 1 };
-    this.applySelection(next, true);
+    const returned = this.context.view('/pixels/life');
+    this.applySelection(next, true, returned?.focus ?? focus);
+    if (returned?.focus && this.focus() === returned.focus) this.restoreDayFocus(returned.focus);
   }
 
-  private applySelection(next: { row: number; week: number }, publish: boolean): void {
+  private restoreDayFocus(date: string): void {
+    const generation = this.generation;
+    afterNextRender(() => {
+      if (generation !== this.generation || this.focus() !== date) return;
+      this.host.nativeElement.querySelector<HTMLElement>(`[data-life-day="${date}"]`)?.focus();
+    }, { injector: this.injector });
+  }
+
+  private applySelection(
+    next: { row: number; week: number }, publish: boolean,
+    queryFocus = this.route.snapshot.queryParamMap.get('focus'),
+  ): void {
     const grid = this.grid();
     if (!grid) return;
     const cell = lifeCellAt(grid, next.row, next.week);
@@ -326,7 +376,6 @@ export class LifePageComponent {
       this.selected.set({ row: cell.row, week: cell.week });
       this.queueAnnouncement(lifeWeekAnnouncement(cell, grid.showAge, formatDate(cell.start, 'range')));
     }
-    const queryFocus = this.route.snapshot.queryParamMap.get('focus');
     const kept = queryFocus && isIsoDate(queryFocus) && queryFocus >= cell.start && queryFocus <= cell.end
       ? queryFocus
       : null;
@@ -345,13 +394,7 @@ export class LifePageComponent {
     const spanCell = span && isIsoDate(span) ? grid.cells.find(cell => cell.start === span) : null;
     const cell = focusCell ?? spanCell;
     if (!cell) return;
-    const selected = this.selected();
-    if (selected?.row === cell.row && selected.week === cell.week) {
-      const kept = focusCell ? focus : null;
-      if (this.focus() !== kept) this.focus.set(kept);
-      return;
-    }
-    this.applySelection({ row: cell.row, week: cell.week }, false);
+    this.applySelection({ row: cell.row, week: cell.week }, false, focus);
   }
 
   private publishSpan(start: string): void {

@@ -12,11 +12,6 @@
   margin: var(--space-1) 0;
 }
 
-.pixels .sub {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
 .pixels-tabs {
   display: flex;
   gap: var(--space-1);

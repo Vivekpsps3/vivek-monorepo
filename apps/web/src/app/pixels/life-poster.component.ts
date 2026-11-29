@@ -25,13 +25,21 @@ export class LifePosterComponent {
   birthday = input.required<string>();
   showAge = input(false);
   rowCount = input.required<number>();
+  firstRow = input(0);
   now = input<{ row: number; week: number } | null>(null);
   selected = input<{ row: number; week: number } | null>(null);
 
   selectedChange = output<{ row: number; week: number }>();
 
+  private readonly visibleWeeks = computed(() => {
+    const firstRow = this.firstRow();
+    return this.weeks().map(week => ({ ...week, row: week.row - firstRow }));
+  });
+
+  private readonly visibleNow = computed(() => this.positionInDecade(this.now()));
+
   protected readonly paths = computed(() => {
-    const entries = lifePosterPathStrings(this.weeks(), this.metrics());
+    const entries = lifePosterPathStrings(this.visibleWeeks(), this.metrics());
     const painted: { key: string; d: string; fill: string; stroke: string | null }[] = [];
     for (const key of ['lived', 'future', 'l1', 'l2', 'l3', 'l4'] as const) {
       const d = entries[key];
@@ -42,25 +50,26 @@ export class LifePosterComponent {
     return painted;
   });
 
-  protected readonly dots = computed(() => lifeTripDots(this.weeks(), this.metrics()));
+  protected readonly dots = computed(() => lifeTripDots(this.visibleWeeks(), this.metrics()));
 
   protected readonly labels = computed(() => lifeSvgLabels({
     birthday: this.birthday(),
     rowCount: this.rowCount(),
+    firstRow: this.firstRow(),
     showAge: this.showAge(),
     metrics: this.metrics(),
-    now: this.now(),
+    now: this.visibleNow(),
   }));
 
   protected readonly size = computed(() => lifePosterSize(this.metrics(), this.rowCount()));
 
   protected readonly nowRect = computed(() => {
-    const now = this.now();
+    const now = this.visibleNow();
     return now ? lifeRingRect(this.metrics(), now.row, now.week) : null;
   });
 
   protected readonly selectionRect = computed(() => {
-    const selected = this.selected();
+    const selected = this.positionInDecade(this.selected());
     return selected ? lifeSelectionRect(this.metrics(), selected.row, selected.week) : null;
   });
 
@@ -79,6 +88,13 @@ export class LifePosterComponent {
     if (width === 0 || height === 0) return;
     const x = ((event.clientX - bounds.left) / width) * size.width;
     const y = ((event.clientY - bounds.top) / height) * size.height;
-    this.selectedChange.emit(lifeNearestWeek(this.metrics(), x, y, this.rowCount()));
+    const nearest = lifeNearestWeek(this.metrics(), x, y, this.rowCount());
+    this.selectedChange.emit({ row: this.firstRow() + nearest.row, week: nearest.week });
+  }
+
+  private positionInDecade(position: { row: number; week: number } | null): { row: number; week: number } | null {
+    if (!position) return null;
+    const row = position.row - this.firstRow();
+    return row >= 0 && row < this.rowCount() ? { row, week: position.week } : null;
   }
 }

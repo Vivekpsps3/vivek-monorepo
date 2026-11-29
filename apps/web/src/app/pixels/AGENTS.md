@@ -28,6 +28,7 @@ Bound a user action across all source windows and joins, cancel actual work wher
 supported, and prevent stale owner/route results from publication. Keep independent
 source failures and locked/expired/absent states distinguishable. A grid/timeline
 change must preserve its equivalent table, keyboard access, focus and details.
+Life’s poster and table share decade selection. Day links restore owner-bound focus.
 
 The Karma entry under `packages/ui/src` loads the scoring suite. Preserve its
 discovery when moving tests.

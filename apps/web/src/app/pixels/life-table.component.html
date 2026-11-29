@@ -1,12 +1,12 @@
-<div class="life-table-wrap">
+<div class="life-table-wrap" role="region" aria-label="Life year totals" tabindex="0">
   <table>
-    <caption>Life in weeks by year. Each row sums the 52 weeks of that life year.</caption>
+    <caption>Activity totals by life year</caption>
     <thead>
       <tr>
         @if (showAge()) {
           <th scope="col">Age</th>
         }
-        <th scope="col">Year</th>
+        <th class="life-year-column" scope="col">Year</th>
         <th scope="col">Active weeks</th>
         @if (showTown()) {
           <th scope="col">Town</th>
@@ -17,19 +17,23 @@
     </thead>
     <tbody>
       @for (year of years(); track year.row) {
-        <tr [attr.aria-selected]="selectedRow() === year.row ? 'true' : null">
+        <tr [class.is-selected]="selectedRow() === year.row">
           @if (showAge()) {
             <td>{{ year.row }}</td>
           }
-          <td>
-            <button type="button" (click)="pick.emit(year.row)">{{ year.label }}</button>
-          </td>
-          <td>{{ year.activeWeeks }}</td>
-          @if (showTown()) {
-            <td>{{ year.town }}</td>
+          <th scope="row">
+            <button type="button" [attr.aria-current]="selectedRow() === year.row ? 'true' : null" (click)="pick.emit(year.row)">{{ year.label }}</button>
+          </th>
+          @if (year.activeWeeks !== undefined) {
+            <td>{{ year.activeWeeks }}</td>
+            @if (showTown()) {
+              <td>{{ year.town }}</td>
+            }
+            <td>{{ year.media }}</td>
+            <td>{{ year.travel }}</td>
+          } @else {
+            <td [attr.colspan]="showTown() ? 4 : 3">Ahead of today</td>
           }
-          <td>{{ year.media }}</td>
-          <td>{{ year.travel }}</td>
         </tr>
       }
     </tbody>

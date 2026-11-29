@@ -1,10 +1,11 @@
 .life-table-wrap {
   max-width: 100%;
-  overflow-x: clip;
+  overflow-x: auto;
 }
 
 .life-table-wrap table {
   width: 100%;
+  min-width: 17rem;
   border-collapse: collapse;
   table-layout: fixed;
   font-size: var(--text-sm);
@@ -26,6 +27,7 @@
 
 .life-table-wrap button {
   min-height: 44px;
+  min-width: 44px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -33,4 +35,13 @@
   font: inherit;
   font-weight: 650;
   text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.life-year-column {
+  width: 32%;
+}
+
+.life-table-wrap .is-selected {
+  background: var(--surface-2);
 }
