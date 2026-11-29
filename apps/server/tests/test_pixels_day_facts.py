@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 
+from apps.media.backend.models import UserEntry
 from apps.server.pixels import facts as facts_module
 from apps.server.pixels.facts import (
     CHECKIN_PROVENANCE,
@@ -59,6 +60,12 @@ def _with_concepts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     db = database.sessionmaker()
     _concept(db, 7, 1, "Synthetic concept", "2026-01-03", NOTE)
     _concept(db, 8, 2, FOREIGN, "2026-01-03", "foreign private note")
+    db.add_all(
+        [
+            UserEntry(id=700, user_id=1, catalog_id=100, status="in_progress"),
+            UserEntry(id=701, user_id=2, catalog_id=100, status="in_progress"),
+        ]
+    )
     db.commit()
     db.close()
     return application
@@ -124,8 +131,8 @@ def test_day_facts_retract_without_changing_score_bytes(
                 "date": "2026-01-03",
                 "coverage": "complete",
                 "provenance": EPISODE_PROVENANCE,
-                "title": "Show",
-                "route": "/media/",
+                "title": "Show · S01E01",
+                "route": "/media/item/700#episode-100",
             }
         ]
         assert all(fact["id"] != "episode_progress:101" for fact in jan3["facts"])

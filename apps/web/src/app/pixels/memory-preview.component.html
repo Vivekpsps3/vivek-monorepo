@@ -10,7 +10,7 @@
       @for (line of preview().lines; track line.id) {
         <li>
           @if (line.href) {
-            <a [routerLink]="line.href">{{ line.text }}</a>
+            <a [routerLink]="router.parseUrl(line.href)">{{ line.text }}</a>
           } @else {
             <span>{{ line.text }}</span>
           }

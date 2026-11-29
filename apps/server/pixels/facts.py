@@ -85,9 +85,11 @@ _CHECKINS = (
     "WHERE c.user_id = :me AND c.day = :day ORDER BY c.id LIMIT :limit"
 )
 _EPISODES = (
-    "SELECT p.id AS id, cat.title AS title FROM episode_progress AS p "
+    "SELECT p.id AS id, e.id AS episode_id, e.season_number, e.episode_number, "
+    "cat.title AS title, entry.id AS entry_id FROM episode_progress AS p "
     "LEFT JOIN episodes AS e ON e.id = p.episode_id "
     "LEFT JOIN catalog_items AS cat ON cat.id = e.catalog_id "
+    "LEFT JOIN user_entries AS entry ON entry.catalog_id = e.catalog_id AND entry.user_id = p.user_id "
     "WHERE p.user_id = :me AND p.watched_on = :day ORDER BY p.id LIMIT :limit"
 )
 _TRIPS = (
@@ -195,6 +197,14 @@ def _checkin(row: Any, day: date, coverage: SourceCoverage) -> PixelFact:
 
 
 def _episode(row: Any, day: date, coverage: SourceCoverage) -> PixelFact:
+    title = _text(row.title)
+    if title is not None and row.episode_id is not None:
+        title = f"{title} · S{row.season_number:02d}E{row.episode_number:02d}"
+    route = (
+        f"/media/item/{int(row.entry_id)}#episode-{int(row.episode_id)}"
+        if row.entry_id is not None
+        else "/media/"
+    )
     return PixelFact(
         id=f"episode_progress:{int(row.id)}",
         namespace="episode_progress",
@@ -203,8 +213,8 @@ def _episode(row: Any, day: date, coverage: SourceCoverage) -> PixelFact:
         date=day,
         coverage=_flag(coverage),
         provenance=EPISODE_PROVENANCE,
-        title=_text(row.title),
-        route="/media/",
+        title=title,
+        route=route,
     )
 
 

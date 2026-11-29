@@ -4,6 +4,10 @@ import { NgTemplateOutlet } from "@angular/common";
 import {
   Component,
   DestroyRef,
+  Injector,
+  afterNextRender,
+  computed,
+  effect,
   ElementRef,
   HostListener,
   ViewChild,
@@ -13,7 +17,7 @@ import {
 import { HttpClient } from "@angular/common/http";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, Router } from "@angular/router";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import {
   SESSION_CONTEXT,
   ReturnContext,
@@ -139,6 +143,9 @@ export class DetailComponent {
   private readonly router = inject(Router);
   private readonly source = inject(ReturnContext);
   private readonly destroy = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private readonly fragment = toSignal(this.route.fragment, { initialValue: null });
   private readonly confirm = inject(ConfirmService);
   private readonly drafts = inject(MediaDrafts);
   private readonly undo = inject(NextEpisodeUndoService);
@@ -162,6 +169,13 @@ export class DetailComponent {
   readonly loading = signal(false);
   private skeletonTimer: ReturnType<typeof setTimeout> | undefined;
   readonly item = signal<Detail | null>(null);
+  private readonly episodeTarget = computed(() => {
+    const target = this.fragment();
+    const match = /^episode-([1-9]\d*)$/.exec(target ?? "");
+    if (!match) return null;
+    const episodeId = Number(match[1]);
+    return this.item()?.show?.episodes.some(episode => episode.id === episodeId) ? target : null;
+  });
   readonly error = signal("");
   readonly busy = signal(false);
   readonly message = signal("");
@@ -217,6 +231,17 @@ export class DetailComponent {
   private saved = "";
   readonly statusLabel = statusLabel;
   constructor() {
+    effect(() => {
+      const target = this.episodeTarget();
+      if (!target || !this.ownsSession) return;
+      afterNextRender(() => {
+        if (this.episodeTarget() !== target || !this.ownsSession) return;
+        const row = this.host.nativeElement.querySelector<HTMLElement>(`#${target}`);
+        const season = row?.closest("details");
+        if (season) season.open = true;
+        row?.querySelector<HTMLButtonElement>('button')?.focus();
+      }, { injector: this.injector });
+    });
     this.destroy.onDestroy(() => {
       this.relatedAlive = false;
       clearTimeout(this.skeletonTimer);
@@ -261,18 +286,19 @@ export class DetailComponent {
   /** Calendar and Now keep their own return. A direct link still falls back to the collection. */
   returnSource(): string {
     const origin = this.source.origin();
-    if (origin?.startsWith("/media/calendar") || origin === "/media") return origin;
+    if (origin?.startsWith("/media/calendar") || origin?.startsWith("/pixels/day?") || origin === "/media") return origin;
     return "/media/library";
   }
   returnLabel(): string {
     const source = this.returnSource();
     if (source.startsWith("/media/calendar")) return "← Calendar";
     if (source === "/media") return "← Now";
+    if (source.startsWith("/pixels/day?")) return "← Pixels Day";
     return "← Library";
   }
   returnHref(kind: string): string {
     const source = this.returnSource();
-    if (source.startsWith("/media/calendar") || source === "/media") return source;
+    if (source !== "/media/library") return source;
     return collectionHref(kind);
   }
   resume(entry: Detail): ResumeAction | null {

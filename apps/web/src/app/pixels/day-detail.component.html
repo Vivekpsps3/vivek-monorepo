@@ -20,129 +20,139 @@
     <div class="header">
       <h2 id="day-detail-heading" [class.is-today]="detail.isToday">{{ detail.heading }}</h2>
       @if (pageMode()) {
-        <a class="back" [uiReturnLink]="originPath()" [uiReturnSource]="coordinates()?.from === 'life' ? unlockSource() : undefined">{{ backLabel() }}</a>
+        <a class="back" [uiReturnLink]="originPath()" [uiReturnSource]="unlockSource()">{{ backLabel() }}</a>
       } @else {
         <button type="button" class="close" data-day-close aria-label="Close" (click)="close()">Close</button>
       }
     </div>
-    <p class="meta">
-      <span class="chip">
-        <span [class]="detail.levelClass" aria-hidden="true"></span>
-        Level {{ detail.level }} of 4
-      </span>
-      <span>{{ detail.activityLabel }}</span>
-    </p>
     @if (!pageMode()) {
       <a class="open-day" routerLink="/pixels/day" [queryParams]="dayParams()" [state]="openState()">Open this day</a>
+      @if (preview(); as preview) {
+        <app-memory-preview [preview]="preview" />
+      }
+    }
+    @if (pageMode() && noRecords()) {
+      <p>No saved records for this day.</p>
+    }
+    @if (memory(); as memory) {
+      @for (slot of memory.slots; track slot.id) {
+        @if (slot.records.length > 0) {
+          <section class="slot trail" [attr.aria-label]="slot.label" [attr.data-trail]="slot.id">
+            @for (record of slot.records; track record.id) {
+              <article class="fact" [attr.data-fact-id]="record.id" [attr.data-fact-date]="record.date">
+                <h3>{{ record.label }}</h3>
+                @if (record.detail) {
+                  <p>{{ record.detail }}</p>
+                }
+                @if (sourceLink(record); as link) {
+                  <a [routerLink]="link" [state]="context.link(unlockSource())" [attr.aria-label]="record.action">{{ actionLabel(record) }}</a>
+                }
+              </article>
+            }
+            @if (slot.coverage) {
+              <p>{{ slot.coverage }}</p>
+            }
+          </section>
+        }
+      }
+    }
+    @if (facts(); as loaded) {
+      @if (loaded.annotations.length > 0 || !pageMode()) {
+        <section class="trail" aria-labelledby="day-learning-heading">
+          <h3 id="day-learning-heading" tabindex="-1">Learning annotations</h3>
+          @if (loaded.annotations.length === 0) {
+            <p>No learning annotation on this day.</p>
+          }
+          @for (note of loaded.annotations; track note.id) {
+            <article class="fact" [attr.data-annotation-id]="note.id">
+              <h4>{{ note.name }}</h4>
+              <p>Understood {{ note.understoodOn }}.</p>
+              @if (pageMode()) {
+                <a [routerLink]="['/town/library/study', note.conceptId]" [state]="context.link(unlockSource())" [attr.aria-label]="'Open concept · ' + note.name">Open concept</a>
+              } @else {
+                <p>{{ note.provenance }}</p>
+                <div class="annotation-actions">
+                  <button type="button" [disabled]="mutating()" (click)="archive.emit(note.conceptId)">Archive {{ note.name }}</button>
+                  <button type="button" [disabled]="mutating()" (click)="remove.emit(note.conceptId)">Delete {{ note.name }}</button>
+                </div>
+                <form class="redate" (submit)="submitRedate($event, note)">
+                  <label [attr.for]="redateId(note.conceptId)">New understood date</label>
+                  <input
+                    [id]="redateId(note.conceptId)"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    [value]="draftValue(note.id)"
+                    (input)="onDraft(note.id, $event)"
+                  />
+                  <button type="submit" [disabled]="mutating()">Redate {{ note.name }}</button>
+                </form>
+              }
+            </article>
+          }
+          @if (annotationError(); as message) {
+            <p role="alert">{{ message }}</p>
+          }
+        </section>
+      }
     }
     @if (townVisit(); as visit) {
       <a class="visit-town" routerLink="/town" [queryParams]="visit">Visit this day</a>
     }
-    @if (spans(); as spans) {
-      <ul class="atlas-spans" aria-label="Week spans">
-        <li [attr.data-sunday-span]="spans.sunday.start + '/' + spans.sunday.end">Sunday week · {{ spans.sunday.label }}</li>
-        <li [attr.data-iso-span]="spans.iso.start + '/' + spans.iso.end">ISO week · {{ spans.iso.label }}</li>
-      </ul>
-      <p class="atlas-spans__note">Sunday week and ISO week both include this date. Life uses its own birthday week.</p>
-    }
-    @if (preview(); as preview) {
-      <app-memory-preview [preview]="preview" />
-    }
     @if (memory(); as memory) {
-      <div class="rows">
-        @for (slot of memory.slots; track slot.id) {
-          <section class="slot" [attr.data-source]="slot.id" [attr.data-source-state]="slot.state">
-            <h3 class="slot-label" [id]="'slot-' + slot.id">{{ slot.label }}</h3>
-            @if (slot.id === 'finance' && slot.state === 'locked') {
+      @for (slot of memory.slots; track slot.id) {
+        @if (slot.id === 'finance') {
+          <section class="slot" data-source="finance" [attr.data-source-state]="slot.state" aria-label="Finance">
+            @if (slot.state === 'locked') {
               <a class="slot-link" routerLink="/finance/vault/unlock" [queryParams]="returnQuery(unlockSource())" [state]="context.link(unlockSource())">{{ slot.text }}</a>
             } @else {
               <p>{{ slot.text }}</p>
             }
-            @if (slot.preview) {
-              <p>{{ slot.preview }}</p>
-            }
-            @for (record of slot.records; track record.id) {
-              <article class="fact" [attr.data-fact-id]="record.id" [attr.data-fact-date]="record.date">
-                <h4>{{ record.label }}</h4>
-                @if (record.detail) {
-                  <p>{{ record.detail }}</p>
-                }
-                @if (record.provenance) {
-                  <p>{{ record.provenance }}</p>
-                }
-                @if (record.href) {
-                  <a [routerLink]="record.href">{{ record.action }}</a>
-                }
-              </article>
-            }
-            @if (slot.id === 'finance') {
-              <a class="slot-link" [routerLink]="detail.activityLink" [state]="context.link(unlockSource())">Open Finance Activity</a>
-            }
+            <a class="slot-link" [routerLink]="detail.activityLink" [state]="context.link(unlockSource())">Open Finance Activity</a>
           </section>
         }
-      </div>
-      <p data-recap>{{ memory.recap }}</p>
+      }
     }
-    @if (factsStatus() !== 'idle') {
-      <section class="day-facts" aria-labelledby="day-facts-heading">
-        <h3 id="day-facts-heading">Dated facts</h3>
-        @switch (factsStatus()) {
-          @case ('loading') {
-            <p role="status">Loading dated facts.</p>
-          }
-          @case ('expired') {
-            <p role="status">Sign in again to load dated facts. The score is unchanged.</p>
-          }
-          @case ('unavailable') {
-            <p role="status">Dated facts are unavailable. The score is unchanged.</p>
-          }
-          @case ('ready') {
-            @if (facts(); as loaded) {
-              @for (line of coverageLines(); track line.key) {
-                <p [attr.data-coverage]="line.key">{{ line.text }}</p>
-              }
-              <h3 id="day-learning-heading" tabindex="-1">Learning annotations</h3>
-              @if (loaded.annotations.length === 0) {
-                <p>No learning annotation on this day.</p>
-              }
-              @for (note of loaded.annotations; track note.id) {
-                <article class="annotation" [attr.data-annotation-id]="note.id">
-                  <h4 [id]="'annotation-' + note.conceptId">{{ note.name }}</h4>
-                  <p>Understood {{ note.understoodOn }}. Occurrence {{ note.id }}.</p>
-                  <p>{{ note.provenance }}</p>
-                  <div class="annotation-actions">
-                    <button type="button" [disabled]="mutating()" (click)="archive.emit(note.conceptId)">
-                      Archive {{ note.name }}
-                    </button>
-                    <button type="button" [disabled]="mutating()" (click)="remove.emit(note.conceptId)">
-                      Delete {{ note.name }}
-                    </button>
-                  </div>
-                  <form class="redate" (submit)="submitRedate($event, note)">
-                    <label [attr.for]="redateId(note.conceptId)">New understood date</label>
-                    <input
-                      [id]="redateId(note.conceptId)"
-                      type="text"
-                      autocomplete="off"
-                      spellcheck="false"
-                      [value]="draftValue(note.id)"
-                      (input)="onDraft(note.id, $event)"
-                    />
-                    <button type="submit" [disabled]="mutating()">Redate {{ note.name }}</button>
-                  </form>
-                </article>
-              }
-              @if (annotationError(); as message) {
-                <p role="alert">{{ message }}</p>
-              }
-              <h3 id="day-differences-heading">Why these counts differ</h3>
-              @for (item of loaded.differences; track item.id) {
-                <p [attr.data-difference]="item.id">{{ item.text }}</p>
-              }
-            }
+    <details class="day-sources">
+      <summary>Sources and score</summary>
+      <p class="meta">
+        <span class="chip"><span [class]="detail.levelClass" aria-hidden="true"></span>Level {{ detail.level }} of 4</span>
+        <span>{{ detail.activityLabel }}</span>
+      </p>
+      @if (spans(); as spans) {
+        <ul class="atlas-spans" aria-label="Week spans">
+          <li [attr.data-sunday-span]="spans.sunday.start + '/' + spans.sunday.end">Sunday week · {{ spans.sunday.label }}</li>
+          <li [attr.data-iso-span]="spans.iso.start + '/' + spans.iso.end">ISO week · {{ spans.iso.label }}</li>
+        </ul>
+      }
+      @if (memory(); as memory) {
+        @for (slot of memory.slots; track slot.id) {
+          @if (slot.id !== 'finance') {
+            <p [attr.data-source]="slot.id" [attr.data-source-state]="slot.state">{{ slot.text }}</p>
           }
         }
-      </section>
+      }
+      @if (annotationCoverage(); as coverage) {
+        <p data-coverage="concepts">{{ coverage }}</p>
+      }
+      @for (notice of keepsakeNotices(); track notice) {
+        <p>{{ notice }}</p>
+      }
+      @if (facts(); as loaded) {
+        @for (item of loaded.differences; track item.id) {
+          <p [attr.data-difference]="item.id">{{ item.text }}</p>
+        }
+      }
+    </details>
+    @if (pageMode()) {
+      @if (keepsakesUnavailable()) {
+        <p role="status">Keepsakes are unavailable.</p>
+        <button class="slot-link" type="button" (click)="retryKeepsakes.emit()">Retry keepsakes</button>
+      }
+      @if (factsStatus() === 'unavailable' || factsStatus() === 'expired') {
+        <button class="slot-link" type="button" (click)="retryFacts.emit()">Retry records</button>
+      }
+      <a class="slot-link" routerLink="/town/keepsakes" [queryParams]="{on: day()?.date}">Open the keepsake shelf</a>
     }
   </section>
 }

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { BehaviorSubject, Subject, of } from 'rxjs';
 import { PixelsDataService } from '../pixels/pixels-data.service';
 import type { DayFactsResult, PixelDayFacts } from '../pixels/pixels.types';
 import { SessionService } from '../platform/session.service';
@@ -35,7 +35,7 @@ describe('Date visit', () => {
       imports: [DateVisitComponent],
       providers: [
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { queryParamMap: query } },
+        { provide: ActivatedRoute, useValue: { fragment: of(null), queryParamMap: query } },
         { provide: PixelsDataService, useValue: { loadDay } },
         { provide: SessionService, useValue: session },
       ],

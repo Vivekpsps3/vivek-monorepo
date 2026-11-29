@@ -12,11 +12,12 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, type UrlTree } from '@angular/router';
 import { ReturnContext, ReturnLinkDirective, dayActivities, vaultReturnQuery } from '@vivek/ui';
 import { pixelsDayActivityPath } from '../../../../finance/frontend/src/public-api';
 import { calendarSpans, compactMemoryPreview, type CalendarSpans, type CompactMemoryPreview } from './atlas';
-import { buildDayMemory, type DayMemory } from './day-memory';
+import type { DatedKeepsakes } from './day-page.component';
+import { buildDayMemory, type DayMemory, type MemoryRecord } from './day-memory';
 import { MemoryPreviewComponent } from './memory-preview.component';
 import { townVisitQuery, type DateSelection } from '../platform/date-visit';
 import { dayOriginPath, daySearch, type DayQuery } from './day-route';
@@ -28,7 +29,6 @@ import type {
   PixelAnnotation,
   PixelDayFacts,
   PixelDayView,
-  SourceCoverage,
 } from './pixels.types';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
@@ -64,7 +64,7 @@ export class DayDetailComponent implements AfterViewInit, OnDestroy {
       this.shownAnnotations = ids;
       if (!previous || previous === ids) return;
       const removed = previous.split(',').some(id => id !== '' && !ids.split(',').includes(id));
-      if (!removed) return;
+      if (!removed || this.pageMode()) return;
       queueMicrotask(() => {
         this.host.nativeElement.querySelector<HTMLElement>('#day-learning-heading')?.focus();
       });
@@ -83,11 +83,15 @@ export class DayDetailComponent implements AfterViewInit, OnDestroy {
   originSpan = input<string | null>(null);
   unlockSource = input('/pixels');
   facts = input<PixelDayFacts | null>(null);
+  shelf = input<DatedKeepsakes | null>(null);
+  keepsakesUnavailable = input(false);
   factsStatus = input<DayFactsStatus>('idle');
   annotationError = input<string | null>(null);
   draftEpoch = input(0);
   mutating = input(false);
   closed = output<void>();
+  retryFacts = output<void>();
+  retryKeepsakes = output<void>();
   archive = output<number>();
   remove = output<number>();
   redate = output<{ conceptId: number; understoodOn: string }>();
@@ -97,13 +101,36 @@ export class DayDetailComponent implements AfterViewInit, OnDestroy {
     return day ? dayScoreVector(day) : '';
   });
   protected readonly drafts = signal<ReadonlyMap<string, string>>(new Map());
-  protected readonly coverageLines = computed(() => {
+  protected readonly annotationCoverage = computed(() => {
+    const coverage = this.facts()?.coverage.concepts;
+    if (!coverage) {
+      if (this.factsStatus() === 'expired') return 'Sign in again to load learning annotations.';
+      if (this.factsStatus() === 'unavailable') return 'Learning annotations are unavailable.';
+      return 'Learning annotations are loading.';
+    }
+    if (coverage.status === 'absent') return 'Learning annotations are not set up.';
+    if (coverage.status === 'unavailable') return 'Learning annotations are unavailable.';
+    if (coverage.total === 0) return 'No learning annotation on this day.';
+    return coverage.truncated ? `Showing ${coverage.included} of ${coverage.total} learning annotations.` : '';
+  });
+  protected readonly noRecords = computed(() => {
     const facts = this.facts();
-    if (!facts || this.factsStatus() !== 'ready') return [];
-    return (['town', 'media', 'travel', 'concepts'] as const).map(key => ({
-      key,
-      text: coverageText(key, facts.coverage[key]),
-    }));
+    const shelf = this.shelf();
+    return !!facts && !!shelf && facts.facts.length === 0 && facts.annotations.length === 0
+      && Object.values(facts.coverage).every(source => source.status !== 'unavailable' && source.total === 0)
+      && shelf.media.status !== 'unavailable' && shelf.media.total === 0
+      && shelf.travel.status !== 'unavailable' && shelf.travel.souvenirs.total === 0;
+  });
+  protected readonly keepsakeNotices = computed(() => {
+    const shelf = this.shelf();
+    if (!shelf) return [];
+    const notices = [];
+    if (shelf.media.status === 'unavailable') notices.push('Media completions are unavailable.');
+    if (shelf.media.truncated) notices.push(`Showing ${shelf.media.included} of ${shelf.media.total} Media completions.`);
+    if (shelf.travel.status === 'unavailable') notices.push('Town trip credits are unavailable.');
+    const credits = shelf.travel.souvenirs;
+    if (credits.truncated) notices.push(`Showing ${credits.included} of ${credits.total} Town trip credits.`);
+    return notices;
   });
   private shownAnnotations = '';
 
@@ -126,6 +153,7 @@ export class DayDetailComponent implements AfterViewInit, OnDestroy {
       financeStatus: this.financeStatus(),
       facts: this.facts(),
       factsStatus: this.factsStatus(),
+      shelf: this.shelf(),
     });
   });
   protected readonly spans = computed((): CalendarSpans | null => {
@@ -191,6 +219,26 @@ export class DayDetailComponent implements AfterViewInit, OnDestroy {
   protected openState(): Record<string, unknown> {
     const query = this.coordinates();
     return query ? this.context.link(`/pixels/day?${daySearch(query)}`) : {};
+  }
+
+  protected sourceLink(record: MemoryRecord): UrlTree | null {
+    if (!record.href) return null;
+    if (this.pageMode() && record.id.startsWith('habit_checkin:')) {
+      return this.router.createUrlTree(['/town'], {
+        queryParams: this.townVisit(),
+        fragment: `checkin-${record.id.slice('habit_checkin:'.length)}`,
+      });
+    }
+    const href = record.href.endsWith('/') ? record.href.slice(0, -1) : record.href;
+    const link = this.router.parseUrl(href);
+    if (this.pageMode() && record.href.startsWith('/travel/trips/') && !link.queryParams['day']) {
+      link.queryParams = { day: record.date };
+    }
+    return link;
+  }
+
+  protected actionLabel(record: MemoryRecord): string {
+    return record.action.split(' · ', 1)[0] ?? record.action;
   }
 
   protected originPath(): string {
@@ -263,19 +311,4 @@ export class DayDetailComponent implements AfterViewInit, OnDestroy {
     // The shell moves focus to the page heading while this sheet is still mounting.
     this.focusTimers.push(setTimeout(focus, 0), setTimeout(focus, 50));
   }
-}
-
-const COVERAGE_LABEL = {
-  town: 'Town check-ins',
-  media: 'Watched episodes',
-  travel: 'Trip spans',
-  concepts: 'Learning annotations',
-} as const;
-
-function coverageText(key: keyof typeof COVERAGE_LABEL, coverage: SourceCoverage): string {
-  const label = COVERAGE_LABEL[key];
-  if (coverage.status === 'absent') return `${label} are not set up.`;
-  if (coverage.status !== 'ok') return `${label} are unavailable. The score is unchanged.`;
-  const suffix = coverage.truncated ? ', truncated' : '';
-  return `${label}: ${coverage.included} of ${coverage.total}${suffix}.`;
 }

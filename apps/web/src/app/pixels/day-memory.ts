@@ -1,3 +1,4 @@
+import type { DatedKeepsakes } from './day-page.component';
 import { tripDayLabel } from './pixels-model';
 import type {
   DayFactsStatus,
@@ -17,7 +18,6 @@ export interface MemoryRecord {
   date: string;
   label: string;
   detail: string | null;
-  provenance: string | null;
   href: string | null;
   action: string;
 }
@@ -28,21 +28,12 @@ export interface MemorySlot {
   state: SlotState;
   text: string;
   coverage: string | null;
-  preview: string | null;
   records: MemoryRecord[];
 }
 
 export interface DayMemory {
   slots: MemorySlot[];
-  recap: string;
 }
-
-const SOURCE_LABEL = {
-  town: 'Town',
-  media: 'Media',
-  travel: 'Travel',
-  concepts: 'Learning annotations',
-} as const;
 
 export function financeReading(status: FinanceJoinStatus, fin: number | null): { state: SlotState; text: string } {
   switch (status) {
@@ -87,19 +78,37 @@ export function buildDayMemory(input: {
   financeStatus: FinanceJoinStatus;
   facts: PixelDayFacts | null;
   factsStatus: DayFactsStatus;
+  shelf?: DatedKeepsakes | null;
 }): DayMemory {
   const facts = input.factsStatus === 'ready' ? input.facts : null;
   const coverage = facts?.coverage ?? null;
+  const media = factSlot('media', 'Media', 'episode', input.factsStatus, coverage?.media ?? null, facts);
+  const travel = travelSlot(input.day, input.factsStatus, coverage?.travel ?? null, facts);
+  const shelf = input.shelf;
+  if (shelf?.media.status === 'ok') {
+    for (const item of shelf.keepsakes) {
+      media.records.push({
+        id: item.id,
+        date: item.on,
+        label: item.title,
+        detail: item.date_source === 'completed_on' ? `Completed ${item.on} · Keepsake` : `Experience finished ${item.on} · Keepsake`,
+        href: item.route,
+        action: `Open completion · ${item.title}`,
+      });
+    }
+  }
+  if (shelf?.travel.status === 'ok') {
+    attachTripKeepsakes(travel, shelf);
+  }
   return {
     slots: [
       factSlot('town', 'Town', 'checkin', input.factsStatus, coverage?.town ?? null, facts),
-      factSlot('media', 'Media', 'episode', input.factsStatus, coverage?.media ?? null, facts),
-      travelSlot(input.day, input.factsStatus, coverage?.travel ?? null, facts),
+      media,
+      travel,
       financeSlot(input.financeStatus, input.day.channels.fin),
       connectorSlot('photos', 'Photos'),
       connectorSlot('notes', 'Notes'),
     ],
-    recap: recapText(input.day.date, input.factsStatus, facts),
   };
 }
 
@@ -111,7 +120,6 @@ function financeSlot(status: FinanceJoinStatus, fin: number | null): MemorySlot 
     state: reading.state,
     text: reading.text,
     coverage: null,
-    preview: null,
     records: [],
   };
 }
@@ -123,7 +131,6 @@ function connectorSlot(id: string, label: string): MemorySlot {
     state: 'absent',
     text: `${label} are not connected.`,
     coverage: null,
-    preview: null,
     records: [],
   };
 }
@@ -142,9 +149,8 @@ function factSlot(
     id,
     label,
     state: state === 'ready' && records.length === 0 ? 'empty' : state,
-    text: slotText(label, state, records.length, coverage),
-    coverage: coverage ? coverageLine(label, coverage) : null,
-    preview: null,
+    text: slotText(label, kind, state, records.length),
+    coverage: coverage?.truncated ? coverageLine(label, coverage) : null,
     records,
   };
 }
@@ -158,22 +164,10 @@ function travelSlot(
   const slot = factSlot('travel', 'Travel', 'trip_span', status, coverage, facts);
   const trip = day.trip;
   if (!trip) return slot;
-  // A failed or unconfigured travel read must not repeat the score snapshot as a saved fact.
-  const label = tripDayLabel(trip, day.date);
-  if (slot.state === 'unavailable' || slot.state === 'absent' || slot.state === 'expired') return slot;
-  const matched = slot.records.some(record => record.href === `/travel/trips/${trip.id}` || record.label.includes(trip.title));
-  if (matched) {
-    slot.records = slot.records.map(record => (
-      record.href === `/travel/trips/${trip.id}` || record.label.includes(trip.title)
-        ? { ...record, detail: joinDetail(label, record.detail) }
-        : record
-    ));
-    return slot;
-  }
-  if (slot.state === 'loading') {
-    slot.preview = label;
-    return slot;
-  }
+  const href = `/travel/trips/${trip.id}`;
+  slot.records = slot.records.map(record => record.href === href
+    ? { ...record, label: `Trip span · ${tripDayLabel(trip, day.date)}` }
+    : record);
   return slot;
 }
 
@@ -186,13 +180,15 @@ function sourceState(status: DayFactsStatus, coverage: SourceCoverage | null): S
   return 'ready';
 }
 
-function slotText(label: string, state: SlotState, count: number, coverage: SourceCoverage | null): string {
-  if (state === 'loading') return `${label} records are still loading.`;
-  if (state === 'expired') return `Sign in again to load ${label} records. The score is unchanged.`;
-  if (state === 'unavailable') return `${label} records are unavailable. The score is unchanged.`;
+function slotText(label: string, kind: FactKind, state: SlotState, count: number): string {
+  const source = kind === 'episode' ? 'watched episodes' : kind === 'trip_span' ? 'trip spans' : 'Town check-ins';
+  const subject = source[0].toUpperCase() + source.slice(1);
+  if (state === 'loading') return `${subject} are loading.`;
+  if (state === 'expired') return `Sign in again to load ${source}. The score is unchanged.`;
+  if (state === 'unavailable') return `${subject} are unavailable. The score is unchanged.`;
   if (state === 'absent') return `${label} is not set up.`;
-  if (count === 0) return `Nothing recorded for ${label} on this day.`;
-  return coverage ? coverageLine(label, coverage) : `${label} records on this day.`;
+  if (count === 0) return `No ${source} on this day.`;
+  return `${subject} are available.`;
 }
 
 function coverageLine(label: string, coverage: SourceCoverage): string {
@@ -209,8 +205,7 @@ function recordFrom(fact: PixelFact): MemoryRecord {
     id: fact.id,
     date: fact.date,
     label,
-    detail: span,
-    provenance: fact.provenance,
+    detail: span ?? (fact.kind === 'episode' ? `Watched ${fact.date}` : `Checked in ${fact.date}`),
     href: fact.route,
     action: `Open ${label}`,
   };
@@ -221,23 +216,28 @@ function recordLabel(fact: PixelFact): string {
   return fact.title ? `${kind} · ${fact.title}` : kind;
 }
 
-function joinDetail(dayLabel: string, span: string | null): string {
-  return span ? `${dayLabel}. ${span}` : dayLabel;
+function attachTripKeepsakes(slot: MemorySlot, shelf: DatedKeepsakes): void {
+  const byTrip = new Map([...shelf.planned, ...shelf.ineligible, ...shelf.souvenirs].map(item => [item.route, item]));
+  const represented = new Set(slot.records.map(record => record.href));
+  slot.records = slot.records.map(record => {
+    const item = byTrip.get(record.href ?? '');
+    if (!item) return record;
+    return { ...record, detail: [record.detail, tripCredit(item)].filter(Boolean).join(' · ') };
+  });
+  for (const item of shelf.souvenirs) {
+    if (represented.has(item.route)) continue;
+    slot.records.push({
+      id: item.id,
+      date: item.credit_date ?? item.span_end,
+      label: item.title,
+      detail: `Span ${item.span_start} to ${item.span_end} · ${tripCredit(item)}`,
+      href: `${item.route}?day=${item.span_end}`,
+      action: `Open trip souvenir · ${item.title}`,
+    });
+  }
 }
 
-function recapText(date: string, status: DayFactsStatus, facts: PixelDayFacts | null): string {
-  if (status === 'idle' || status === 'loading') return `Loading the recap for ${date}.`;
-  if (status === 'expired') return `Sign in again to recap ${date}. The score is unchanged.`;
-  if (status !== 'ready' || !facts) return `The recap for ${date} is unavailable. The score is unchanged.`;
-  const names = facts.facts.map(fact => fact.title).filter((title): title is string => !!title);
-  const learned = facts.annotations.map(note => note.name);
-  const parts: string[] = [];
-  if (names.length === 0 && learned.length === 0) parts.push(`No saved records on ${date}.`);
-  if (names.length > 0) parts.push(`Saved records on ${date}: ${names.join(', ')}.`);
-  if (learned.length > 0) parts.push(`Learning: ${learned.join(', ')}.`);
-  for (const key of ['town', 'media', 'travel', 'concepts'] as const) {
-    parts.push(coverageLine(SOURCE_LABEL[key], facts.coverage[key]));
-  }
-  parts.push('Weekly review is not available.');
-  return parts.join(' ');
+function tripCredit(item: DatedKeepsakes['souvenirs'][number]): string {
+  if (item.credit_date) return `Town credit ${item.credit_date} · Souvenir`;
+  return item.mark === 'planned' ? 'Planned · No Town credit' : 'No Town credit';
 }

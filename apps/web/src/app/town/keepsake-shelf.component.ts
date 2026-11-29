@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, TemplateRef, afterNextRender, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription, distinctUntilChanged, map } from 'rxjs';
@@ -19,7 +19,11 @@ type Phase = 'idle' | 'loading' | 'refreshing' | 'ready' | 'unavailable';
 })
 export class KeepsakeShelfComponent {
   readonly day = input<string | null>(null);
-  readonly persist = input(false);
+  readonly content = input<TemplateRef<{
+    $implicit: KeepsakeShelf | null;
+    unavailable: boolean;
+    retry: () => void;
+  }> | null>(null);
 
   private readonly api = inject(TownApiService);
   private readonly session = inject(SessionService);
@@ -35,12 +39,16 @@ export class KeepsakeShelfComponent {
   readonly phase = signal<Phase>('idle');
   readonly notice = signal<string | null>(null);
   private readonly ownerId = signal<number | null>(null);
-  private readonly localSelection = signal<string | null>(null);
   private readonly routeOn = signal(this.route.snapshot.queryParamMap.get('on'));
   private readonly objectParam = signal(this.route.snapshot.queryParamMap.get('object'));
 
   protected readonly activeDay = computed(() => this.day() ?? this.routeOn());
-  protected readonly selectedId = computed(() => this.persist() ? this.objectParam() : this.localSelection());
+  protected readonly selectedId = computed(() => this.content() ? null : this.objectParam());
+  protected readonly contentContext = computed(() => ({
+    $implicit: this.visibleShelf(),
+    unavailable: this.phase() === 'unavailable',
+    retry: this.retry,
+  }));
   protected readonly artifactLabel = artifactLabel;
   protected readonly sceneryFor = sceneryFor;
   protected readonly view = computed(() => {
@@ -112,26 +120,17 @@ export class KeepsakeShelfComponent {
   }
 
   protected choose(id: string): void {
-    if (this.persist()) {
-      void this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: { object: id },
-        queryParamsHandling: 'merge',
-        replaceUrl: true,
-      });
-      return;
-    }
-    this.localSelection.set(id);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { object: id },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
-  protected dayLink(): { on: string } | null {
-    const day = this.day();
-    return day ? { on: day } : null;
-  }
-
-  retry(): void {
+  readonly retry = (): void => {
     this.fetch(this.ownerId(), this.activeDay());
-  }
+  };
 
   private invalidate(): void {
     this.epoch += 1;
@@ -144,9 +143,8 @@ export class KeepsakeShelfComponent {
     this.expanded.set(false);
     this.shelf.set(null);
     this.notice.set(null);
-    this.localSelection.set(null);
     this.returnFocus = true;
-    if (this.persist() && this.objectParam()) {
+    if (!this.content() && this.objectParam()) {
       void this.router.navigate([], {
         relativeTo: this.route,
         queryParams: { object: null },
@@ -194,7 +192,6 @@ export class KeepsakeShelfComponent {
     const current = this.shelf();
     if (current && current.on !== day) {
       this.shelf.set(null);
-      this.localSelection.set(null);
     }
     this.notice.set(null);
     this.phase.set(this.shelf() ? 'refreshing' : 'loading');
@@ -211,22 +208,19 @@ export class KeepsakeShelfComponent {
     this.notice.set(null);
     const selected = this.selectedId();
     if (selected && !this.contains(body, selected)) {
-      this.localSelection.set(null);
-      if (this.persist()) {
-        void this.router.navigate([], {
-          relativeTo: this.route,
-          queryParams: { object: null },
-          queryParamsHandling: 'merge',
-          replaceUrl: true,
-        });
-      }
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { object: null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
       this.focusSoon('heading');
       this.returnFocus = false;
       return;
     }
     if (this.returnFocus) {
       this.returnFocus = false;
-      if (this.persist() && selected) this.focusSoon(selected);
+      if (selected) this.focusSoon(selected);
     }
   }
 

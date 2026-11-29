@@ -73,7 +73,7 @@ describe('day memory', () => {
     expect(weekFinanceText('no_plan', false, 0)).not.toContain('no data');
   });
 
-  it('names saved records and leaves photos, notes, and weekly review unconnected', () => {
+  it('names saved records and keeps disconnected photos and notes independent', () => {
     const memory = buildDayMemory({
       day: day({ trip: { id: 3, title: 'Leap harbor', start: '2024-02-28', end: '2024-03-01' }, channels: { town: 1, media: 0, trip: 1, fin: null } }),
       financeStatus: 'no_plan',
@@ -108,17 +108,12 @@ describe('day memory', () => {
     const notes = memory.slots.find(slot => slot.id === 'notes');
     expect(town?.records[0]?.action).toBe('Open Town check-in · Read synthetic');
     expect(town?.records[0]?.href).toBe('/town/');
-    expect(travel?.records[0]?.detail).toContain('Leap harbor, day 2 of 3');
+    expect(travel?.records[0]?.label).toContain('Leap harbor, day 2 of 3');
+    expect(travel?.records[0]?.detail).toBe('Span 2024-02-28 to 2024-03-01');
     expect(travel?.records[0]?.href).toBe('/travel/trips/3');
     expect(photos).toEqual(jasmine.objectContaining({ state: 'absent', records: [] }));
     expect(photos?.text).toBe('Photos are not connected.');
     expect(notes?.text).toBe('Notes are not connected.');
-    expect(memory.recap).toContain('Read synthetic');
-    expect(memory.recap).toContain('Leap harbor');
-    expect(memory.recap).toContain('Synthetic concept');
-    expect(memory.recap).toContain('Weekly review is not available.');
-    expect(memory.recap).not.toContain('synthetic private note');
-    expect(memory.recap).not.toContain('http');
   });
 
   it('does not turn a failed travel read or an empty day into a story', () => {
@@ -131,10 +126,6 @@ describe('day memory', () => {
     });
     expect(failed.slots.find(slot => slot.id === 'travel')?.text).toContain('unavailable');
     expect(failed.slots.find(slot => slot.id === 'travel')?.records).toEqual([]);
-    expect(failed.slots.find(slot => slot.id === 'travel')?.preview).toBeNull();
-    expect(failed.recap).toContain('The recap for 2024-02-29 is unavailable.');
-    expect(failed.recap).toContain('The score is unchanged.');
-    expect(failed.recap).not.toContain('Leap harbor');
 
     const empty = buildDayMemory({
       day: day({ channels: { town: 0, media: 0, trip: 0, fin: null } }),
@@ -155,7 +146,5 @@ describe('day memory', () => {
     expect(empty.slots.find(slot => slot.id === 'town')?.state).toBe('empty');
     expect(empty.slots.find(slot => slot.id === 'media')?.state).toBe('absent');
     expect(empty.slots.find(slot => slot.id === 'finance')?.text).toBe('Finance has no budget activity in this range.');
-    expect(empty.recap).toContain('No saved records on 2024-02-29.');
-    expect(empty.recap).toContain('Weekly review is not available.');
   });
 });

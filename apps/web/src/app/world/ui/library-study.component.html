@@ -5,6 +5,9 @@
       <a routerLink="/town/library">Reading Hall</a>
       <span aria-current="page">Study</span>
     </nav>
+    @if (backToDay(); as source) {
+      <a [uiReturnLink]="source">Back to Pixels Day</a>
+    }
     <h1>Study</h1>
     <p>Saved concepts keep their notes, sources, understood dates, and archive state.</p>
   </header>

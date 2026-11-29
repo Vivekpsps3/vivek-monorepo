@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, afterNextRender, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router, RouterLink } from '@angular/router';
+import { ReturnContext, ReturnLinkDirective } from '@vivek/ui';
 import { PixelsDataService } from '../pixels/pixels-data.service';
 import { SessionService } from '../platform/session.service';
 import {
@@ -24,7 +25,7 @@ type VisitFact = VisitFacts['facts'][number];
 
 @Component({
   selector: 'app-date-visit',
-  imports: [RouterLink],
+  imports: [ReturnLinkDirective, RouterLink],
   templateUrl: './date-visit.component.html',
   styleUrl: './date-visit.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,7 +38,11 @@ type VisitFact = VisitFacts['facts'][number];
 })
 export class DateVisitComponent {
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
+  protected readonly router = inject(Router);
+  private readonly returns = inject(ReturnContext);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
+  private readonly fragment = toSignal(this.route.fragment, { initialValue: null });
   private readonly session = inject(SessionService);
   private readonly data = inject(PixelsDataService);
   private readonly destroyRef = inject(DestroyRef);
@@ -73,12 +78,31 @@ export class DateVisitComponent {
     });
   });
 
+  protected readonly backToDay = computed(() => {
+    if (!this.params()) return null;
+    const origin = this.returns.origin();
+    return origin?.startsWith('/pixels/day?') ? origin : null;
+  });
+  protected readonly selectedCheckin = computed(() => {
+    const match = /^checkin-([1-9]\d*)$/.exec(this.fragment() ?? '');
+    return match ? `habit_checkin:${match[1]}` : null;
+  });
+
   constructor() {
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(map => this.params.set(map));
     effect(() => {
       const read = this.selection();
       const day = read.status === 'ready' ? read.selection.day : null;
       untracked(() => this.follow(day));
+    });
+    effect(() => {
+      const id = this.selectedCheckin();
+      const facts = this.facts();
+      if (!id || !facts?.facts.some(item => item.id === id)) return;
+      afterNextRender(() => {
+        if (id !== this.selectedCheckin() || facts !== this.facts()) return;
+        this.host.nativeElement.querySelector<HTMLElement>('[aria-current="true"]')?.focus();
+      }, { injector: this.injector });
     });
     this.session.user$.pipe(takeUntilDestroyed()).subscribe(user => this.noteOwner(user?.id ?? null));
     this.session.cleared$.pipe(takeUntilDestroyed()).subscribe(() => this.invalidate());
