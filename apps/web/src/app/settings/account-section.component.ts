@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, Elem
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ToastService, UiButtonComponent, UiCardComponent, UiInputComponent } from '@vivek/ui';
+import { ReturnContext, ToastService, UiButtonComponent, UiCardComponent, UiInputComponent } from '@vivek/ui';
 import { accountErrorMessage } from '../platform/auth/account-error';
 import { UsernameChangeComponent } from '../hub/username-change.component';
 import { SessionService } from '../platform/session.service';
@@ -16,6 +16,7 @@ import { SessionService } from '../platform/session.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AccountSectionComponent implements OnInit {
+  protected readonly returns = inject(ReturnContext);
   private readonly session = inject(SessionService);
   private readonly toast = inject(ToastService);
   private readonly cdr = inject(ChangeDetectorRef);

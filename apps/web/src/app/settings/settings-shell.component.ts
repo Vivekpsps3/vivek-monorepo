@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
+import { ReturnContext, ReturnLinkDirective } from '@vivek/ui';
 import { SETTINGS_GROUPS, SETTINGS_SECTIONS } from './settings.registry';
 
 @Component({
   selector: 'app-settings-shell',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, ReturnLinkDirective],
   templateUrl: './settings-shell.component.html',
   styleUrl: './settings-shell.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,14 +25,25 @@ export class SettingsShellComponent {
     fragment: 'ignored',
   } as const;
   private readonly router = inject(Router);
+  protected readonly returns = inject(ReturnContext);
   private readonly url = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-      map(event => event.urlAfterRedirects),
-      startWith(this.router.url),
+      map(event => ({ path: event.urlAfterRedirects })),
+      startWith({ path: this.router.url }),
     ),
-    { initialValue: this.router.url },
+    { requireSync: true },
   );
+  protected readonly exit = computed(() => {
+    this.url();
+    const path = this.returns.settingsOrigin()?.path ?? '/hub';
+    const pathname = path.split('?')[0];
+    if (/^\/travel\/trips\/\d+$/.test(pathname)) return { path, label: 'Back to trip' };
+    if (pathname === '/media/library') return { path, label: 'Back to Media library' };
+    if (/^\/town\/(?:home\/|hall$|library$)/.test(pathname)) return { path, label: 'Back to Town room' };
+    const area = pathname.split('/')[1] ?? '';
+    return { path, label: `Back to ${area[0]?.toUpperCase() ?? ''}${area.slice(1)}` };
+  });
   /** True on `/settings/:section`. The index stays `/settings` at every width. */
-  readonly sectionActive = computed(() => /^\/settings\/[^/?#]+/.test((this.url() ?? '').split(/[?#]/)[0]));
+  readonly sectionActive = computed(() => /^\/settings\/[^/?#]+/.test(this.url().path.split(/[?#]/)[0]));
 }

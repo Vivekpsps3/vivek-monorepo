@@ -51,12 +51,23 @@
 }
 
 .settings-nav a,
-.settings-back {
+.settings-return a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--text-secondary);
   text-decoration: none;
+}
+
+.settings-return {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+}
+
+.settings-return a:hover {
+  color: var(--text);
+  text-decoration: underline;
 }
 
 .settings-nav a {
@@ -109,7 +120,7 @@
     display: flex;
   }
 
-  .settings-back {
+  .settings-return .settings-back {
     display: none;
   }
 }

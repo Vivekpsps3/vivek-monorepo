@@ -63,7 +63,7 @@
   }
   <div class="game-links">
     <ui-button variant="secondary" href="/town/rhythm" label="Harbor Rhythm" />
-    <ui-button variant="secondary" href="/settings/appearance" label="Color theme" />
+    <a class="btn" routerLink="/settings/appearance" [state]="returns.continueSettings()">Color theme</a>
     <ui-button variant="ghost" href="/town" label="Open Town" />
   </div>
 </ui-card>

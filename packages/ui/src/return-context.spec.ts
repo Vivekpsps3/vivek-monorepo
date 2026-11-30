@@ -11,6 +11,7 @@ describe('return context', () => {
       '/media/library?kind=artist&sort=title&offset=24',
       '/media/calendar?month=2026-11',
       '/travel/calendar?month=2026-11',
+      '/travel/trips/42?day=2024-02-29',
       '/travel/terminal?object=board&trip=4&leg=9&day=2026-12-12',
       '/settings/calendars',
       '/town/clinic?entry=hlt_SyntheticWeightEntryAB&object=weight',
@@ -67,6 +68,7 @@ describe('return context', () => {
     expect(returnPath('/town/review?week=2027-01-03&note=secret')).toBe('/town/review');
     expect(returnPath('/town/hall?object=treasury&weeks=8')).toBe('/town/hall');
     expect(returnPath('/town/cosmetics?item=oak-seat&part=dusk&note=private')).toBe('/town/cosmetics?item=oak-seat');
+    expect(returnPath('/travel/trips/42?day=2026-02-31&title=private#private')).toBe('/travel/trips/42');
     expect(returnPath('/travel/terminal?object=ferry&trip=0&leg=9&day=2026-02-31&note=private'))
       .toBe('/travel/terminal?leg=9');
   });
@@ -75,7 +77,7 @@ describe('return context', () => {
     for (const path of [
       '//example.test', '/finance/%2F%2Fexample.test', '/finance/vault/unlock?next=/pixels',
       '/finance/vault/setup', '/auth/login', '/finance/not-an-app-route',
-      '/travel/trips', '/settings/connectors',
+      '/travel/trips', '/travel/trips/0', '/travel/trips/9999999999999999', '/settings/connectors',
     ]) {
       expect(vaultUnlockHref(path)).withContext(path).toBe('/finance/vault/unlock');
     }

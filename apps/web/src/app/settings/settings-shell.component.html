@@ -1,10 +1,12 @@
 <div class="settings-shell" [class.is-section]="sectionActive()">
   <main class="settings-main">
-    @if (sectionActive()) {
-      <a class="settings-back" routerLink="/settings">← Settings</a>
-    } @else {
-      <h1>Settings</h1>
-    }
+    @if (!sectionActive()) { <h1>Settings</h1> }
+    <div class="settings-return">
+      <a [uiReturnLink]="exit().path" uiReturnFallback="/hub">{{ exit().label }}</a>
+      @if (sectionActive()) {
+        <a class="settings-back" routerLink="/settings" [state]="returns.continueSettings()">← Settings</a>
+      }
+    </div>
     <router-outlet />
   </main>
   <nav class="settings-nav" aria-label="Settings">
@@ -18,6 +20,7 @@
             <li>
               <a
                 [routerLink]="['/settings', section.path]"
+                [state]="returns.continueSettings()"
                 routerLinkActive="is-active"
                 ariaCurrentWhenActive="page"
                 [routerLinkActiveOptions]="activeLinkOptions">{{ section.label }}</a>
