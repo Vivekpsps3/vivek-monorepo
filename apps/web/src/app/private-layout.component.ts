@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, HostListener, Injector, ViewChild, inject, isDevMode, signal } from '@angular/core';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
-import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { filter } from 'rxjs';
-import { UiIconComponent, UiStateComponent, UserMenuContent, currentSectionNavLink, safeNextPathFrom, type UiSectionNavItem } from '@vivek/ui';
+import { ReturnContext, UiIconComponent, UiStateComponent, UserMenuContent, currentSectionNavLink, safeNextPathFrom, type UiSectionNavItem } from '@vivek/ui';
 import { financeSections, startFinanceTripSpend } from '../../../finance/frontend/src/public-api';
 import { mediaSections } from '../../../media/frontend/src/public-api';
 import { travelSections } from '../../../travel/frontend/src/public-api';
@@ -62,6 +61,7 @@ export class PrivateLayoutComponent {
   @ViewChild('switcherButton') private switcherButton?: ElementRef<HTMLButtonElement>;
 
   private readonly router = inject(Router);
+  private readonly returns = inject(ReturnContext);
   readonly apps = [
     { label: 'Hub', href: '/hub', sections: [{ label: 'Agenda', link: '/hub/agenda' }] },
     { label: 'Health', href: '/town/clinic', sections: [
@@ -93,6 +93,9 @@ export class PrivateLayoutComponent {
   /** Drops a heading-focus retry when a newer navigation starts. */
   private focusAttempt = 0;
   private focusTimer: ReturnType<typeof setTimeout> | undefined;
+  private settingsReturn: { navigation: number; path: string; top: number } | null = null;
+  private stopSettingsScroll?: () => void;
+  private popstate = false;
 
   private readonly tripSpend = startFinanceTripSpend(inject(Injector));
 
@@ -101,7 +104,12 @@ export class PrivateLayoutComponent {
     destroy.onDestroy(() => {
       this.focusAttempt += 1;
       clearTimeout(this.focusTimer);
+      this.stopSettingsScroll?.();
       this.tripSpend.stop();
+    });
+    this.session.cleared$?.pipe(takeUntilDestroyed(destroy)).subscribe(() => {
+      this.settingsReturn = null;
+      this.stopSettingsScroll?.();
     });
     this.session.user$.pipe(takeUntilDestroyed(destroy)).subscribe(() => {
       this.closeMenu(false);
@@ -109,7 +117,21 @@ export class PrivateLayoutComponent {
       this.tripSpend.sync();
     });
     if (typeof document === 'undefined') return;
-    this.router.events.pipe(filter(event => event instanceof NavigationEnd), takeUntilDestroyed(destroy)).subscribe(event => {
+    this.router.events.pipe(takeUntilDestroyed(destroy)).subscribe(event => {
+      if (event instanceof NavigationStart) {
+        this.settingsReturn = null;
+        this.stopSettingsScroll?.();
+        this.popstate = event.navigationTrigger === 'popstate';
+        return;
+      }
+      if (event instanceof Scroll) {
+        const returned = this.settingsReturn;
+        if (returned?.navigation !== event.routerEvent.id) return;
+        this.settingsReturn = null;
+        this.restoreSettingsScroll(returned.path, returned.top);
+        return;
+      }
+      if (!(event instanceof NavigationEnd)) return;
       this.closeMenu(false);
       this.closeSwitcher(false);
       this.tripSpend.sync();
@@ -120,19 +142,56 @@ export class PrivateLayoutComponent {
       const path = event.urlAfterRedirects.split(/[?#]/)[0];
       const place = destination ? `${path} ${destination}` : path;
       if (place === this.lastFocusedPlace) return;
+      const fromSettings = this.popstate && /^\/settings(?:\/|$)/.test(this.lastFocusedPlace);
       this.lastFocusedPlace = place;
-      this.focusArrivedHeading(place, path);
+      const view = fromSettings ? this.returns.settingsView(path) : null;
+      if (view) this.settingsReturn = { navigation: event.id, path, top: view.top };
+      this.focusArrivedPlace(place, path, !!view);
+
     });
   }
 
+  /** Angular's in-memory scroll map starts over after a refresh in Settings. */
+  private restoreSettingsScroll(path: string, top: number): void {
+    const content = document.getElementById('workspace-content');
+    if (!content) return;
+    const owner = this.session.currentUser?.id;
+    const stop = () => {
+      observer.disconnect();
+      clearTimeout(timeout);
+      window.removeEventListener('pointerdown', stop);
+      window.removeEventListener('keydown', stop);
+      window.removeEventListener('wheel', stop);
+      this.stopSettingsScroll = undefined;
+    };
+    const restore = () => {
+      if (!owner || this.session.currentUser?.id !== owner || this.router.url.split(/[?#]/)[0] !== path) {
+        stop();
+        return;
+      }
+      if (document.documentElement.scrollHeight - window.innerHeight < top) return;
+      window.scrollTo({ top, behavior: 'instant' });
+      stop();
+    };
+    const observer = new ResizeObserver(restore);
+    const timeout = setTimeout(stop, 1500);
+    this.stopSettingsScroll = stop;
+    observer.observe(content);
+    window.addEventListener('pointerdown', stop);
+    window.addEventListener('keydown', stop);
+    window.addEventListener('wheel', stop);
+    restore();
+  }
+
   /**
-   * Move focus to the new page heading. A confirm dialog often closes in the
+   * Focus the new page heading or the account opener on return from Settings.
+   * A confirm dialog often closes in the
    * same turn and restores focus to its trigger, so one microtask is too early:
    * the dialog is still open (and the page is inert) or its close runs afterwards.
-   * Wait for that close, focus the heading, confirm once, then stop. A longer
+   * Wait for that close, focus the target, confirm once, then stop. A longer
    * loop steals focus from the next keyboard or menu action.
    */
-  private focusArrivedHeading(place: string, path: string): void {
+  private focusArrivedPlace(place: string, path: string, fromSettings: boolean): void {
     clearTimeout(this.focusTimer);
     const attempt = ++this.focusAttempt;
     const started = performance.now();
@@ -146,7 +205,8 @@ export class PrivateLayoutComponent {
       if (attempt !== this.focusAttempt || place !== this.lastFocusedPlace) return;
       if (this.menuOpen() || this.switcherOpen()) return;
       const dialogOpen = !!document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]');
-      const heading = document.querySelector<HTMLElement>('#workspace-content main h1');
+      const account = fromSettings ? this.userButton?.nativeElement : undefined;
+      const target = account ?? document.querySelector<HTMLElement>('#workspace-content main h1');
       const active = document.activeElement;
       const editing = active instanceof HTMLElement
         && !!active.closest('input, textarea, select, [contenteditable="true"]');
@@ -159,13 +219,13 @@ export class PrivateLayoutComponent {
         && !!active.closest('#workspace-content main')
         && !!active.closest('a, button, input, textarea, select, [role="button"], [role="link"], [role="grid"], [tabindex]:not([tabindex="-1"]), [contenteditable="true"]');
       if (inPageControl) return;
-      if (shellToggle(active) && !correctShellToggle) return;
-      if (!dialogOpen && heading) {
+      if (shellToggle(active) && active !== target && !correctShellToggle) return;
+      if (!dialogOpen && target) {
         if (shellToggle(active)) correctShellToggle = false;
-        if (active !== heading) {
+        if (active !== target) {
           if (confirm || performance.now() - started > 400) return;
-          heading.tabIndex = -1;
-          heading.focus({ preventScroll: true, focusVisible: false } as FocusOptions & { focusVisible?: boolean });
+          if (!account) target.tabIndex = -1;
+          target.focus({ preventScroll: true, focusVisible: false } as FocusOptions & { focusVisible?: boolean });
           this.focusTimer = setTimeout(tick, 0);
           return;
         }
@@ -226,6 +286,12 @@ export class PrivateLayoutComponent {
       this.paintMenus();
       this.switcherButton?.nativeElement.focus({ preventScroll: true });
     }
+  }
+
+  openSettings(event: MouseEvent): void {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    void this.router.navigateByUrl('/settings', { state: this.returns.startSettings(this.router.url) });
   }
 
   onMenuAction(event: MouseEvent): void {

@@ -14,6 +14,7 @@ export class ReturnLinkDirective {
 
   readonly uiReturnLink = input.required<string>();
   readonly uiReturnSource = input<string | undefined>(undefined);
+  readonly uiReturnFallback = input<string | undefined>(undefined);
 
   href(): string {
     return this.location.prepareExternalUrl(this.uiReturnLink());
@@ -23,6 +24,8 @@ export class ReturnLinkDirective {
   follow(event: MouseEvent): void {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (!this.context.back(this.uiReturnSource() ?? this.uiReturnLink())) void this.router.navigateByUrl(this.uiReturnLink());
+    if (!this.context.back(this.uiReturnSource() ?? this.uiReturnLink())) {
+      void this.router.navigateByUrl(this.uiReturnFallback() ?? this.uiReturnLink());
+    }
   }
 }

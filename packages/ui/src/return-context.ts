@@ -6,6 +6,7 @@ import { SESSION_CONTEXT } from './session-context';
 
 const spendingTabs = ['activity', 'calendar', 'review', 'imports', 'spend', 'pay'];
 const flag = ['1'];
+const recordId = (value: string) => /^[1-9]\d{0,15}$/.test(value) && Number.isSafeInteger(Number(value));
 const month = (value: string) => /^(?!0000)\d{4}-(?:0[1-9]|1[0-2])$/.test(value);
 
 function isIsoMondayDate(value: string): boolean {
@@ -107,6 +108,7 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   },
   '/travel/calendar': { month },
   '/travel/trips/new': {},
+  '/travel/memories': {},
   '/travel/settings': {},
   '/travel/pto': {},
   '/settings': {},
@@ -137,11 +139,13 @@ export function returnPath(next: string): string | null {
     const id = Number(studyConcept[1]);
     return Number.isSafeInteger(id) ? pathname : null;
   }
-  if (!Object.hasOwn(destinations, pathname)) {
+  const trip = /^\/travel\/trips\/([1-9]\d*)$/.exec(pathname);
+  if (trip && !recordId(trip[1])) return null;
+  if (!trip && !Object.hasOwn(destinations, pathname)) {
     return pathname.startsWith('/finance/') && financeAliases.has(pathname.slice('/finance/'.length))
       ? pathname : null;
   }
-  const allowed = destinations[pathname];
+  const allowed = trip ? { day: isReturnDate } : destinations[pathname];
   const query = new URLSearchParams();
   for (const [key, rule] of Object.entries(allowed)) {
     const [value, ...duplicates] = url.searchParams.getAll(key);
@@ -189,10 +193,23 @@ function focusKey(value: unknown, path: string): string | null {
 
 const SOURCE = 'suiteReturnSource';
 const VIEW = 'suiteReturnView';
+const SETTINGS_LIFETIME_MS = 60 * 60 * 1000;
+
+interface SettingsOrigin {
+  path: string;
+  owner: number;
+  settings: { steps: number; expiresAt: number };
+}
+
+function settingsExpiry(value: unknown): value is number {
+  const now = Date.now();
+  return typeof value === 'number' && Number.isSafeInteger(value)
+    && value > now && value <= now + SETTINGS_LIFETIME_MS;
+}
 
 interface HistoryState {
-  [SOURCE]?: { path?: unknown; owner?: unknown };
-  [VIEW]?: { path?: unknown; owner?: unknown; top?: unknown; focus?: unknown };
+  [SOURCE]?: { path?: unknown; owner?: unknown; settings?: { steps?: unknown; expiresAt?: unknown } };
+  [VIEW]?: { path?: unknown; owner?: unknown; top?: unknown; focus?: unknown; settingsUntil?: unknown };
 }
 
 /** Owner-bound presentation state on the originating browser entry. */
@@ -218,8 +235,48 @@ export class ReturnContext {
 
   back(source: string): boolean {
     if (!Object.hasOwn(this.sourceState(source), SOURCE)) return false;
-    this.location.back();
+    if (this.state()[SOURCE]?.settings !== undefined) {
+      const origin = this.settingsOrigin();
+      if (!origin) return false;
+      this.location.historyGo(-origin.settings.steps);
+    } else {
+      this.location.back();
+    }
     return true;
+  }
+
+  /** Carry this entry through section links while keeping the original browser entry intact. */
+  continueSettings(): Record<string, unknown> {
+    const origin = this.settingsOrigin();
+    if (!origin) return {};
+    return { [SOURCE]: { ...origin, settings: { ...origin.settings, steps: origin.settings.steps + 1 } } };
+  }
+
+  startSettings(source: string): Record<string, unknown> {
+    const path = returnPath(source);
+    const owner = this.owner;
+    if (!path || !owner) return {};
+    const pathname = path.split('?')[0];
+    if (pathname === '/settings' || pathname.startsWith('/settings/')) return this.continueSettings();
+    const expiresAt = Date.now() + SETTINGS_LIFETIME_MS;
+    this.saveView(pathname, null, expiresAt);
+    return { [SOURCE]: { path, owner, settings: { steps: 1, expiresAt } } satisfies SettingsOrigin };
+  }
+
+  settingsOrigin(): SettingsOrigin | null {
+    const saved = this.state()[SOURCE];
+    const owner = this.owner;
+    if (!owner || saved?.owner !== owner || typeof saved.path !== 'string') return null;
+    const path = returnPath(saved.path);
+    if (!path || path !== saved.path || path === '/settings' || path.startsWith('/settings/')) return null;
+    const { steps, expiresAt } = saved.settings ?? {};
+    if (typeof steps !== 'number' || !Number.isSafeInteger(steps) || steps < 1 || steps >= window.history.length
+      || !settingsExpiry(expiresAt)) return null;
+    return { path, owner, settings: { steps, expiresAt } };
+  }
+
+  settingsView(path: string): ViewPosition | null {
+    return settingsExpiry(this.state()[VIEW]?.settingsUntil) ? this.view(path) : null;
   }
 
   finishVault(): Promise<boolean> {
@@ -230,12 +287,15 @@ export class ReturnContext {
     });
   }
 
-  saveView(path: string, focus: string | null = null): void {
+  saveView(path: string, focus: string | null = null, settingsUntil?: number): void {
     if (typeof window === 'undefined' || !this.owner || !this.at(path)) return;
     const current = this.state();
+    const owner = this.owner;
+    const previous = current[VIEW];
+    const expiry = settingsUntil ?? (previous?.owner === owner && previous.path === path ? previous.settingsUntil : undefined);
     window.history.replaceState({
       ...current,
-      [VIEW]: { owner: this.owner, path, top: Math.round(window.scrollY), focus: focusKey(focus, path) },
+      [VIEW]: { owner, path, top: Math.round(window.scrollY), focus: focusKey(focus, path), settingsUntil: expiry },
     }, '');
   }
 

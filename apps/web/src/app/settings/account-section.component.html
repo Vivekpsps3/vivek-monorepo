@@ -23,7 +23,7 @@
   <p><a routerLink="/finance/spending">Export transaction CSV</a></p>
   <p><a routerLink="/finance/portfolio">Export portfolio CSV</a></p>
   <h3>Security and encrypted backups</h3>
-  <a routerLink="/settings/finance">Change your vault passphrase, manage locks, or back up and restore encrypted data</a>
+  <a routerLink="/settings/finance" [state]="returns.continueSettings()">Change your vault passphrase, manage locks, or back up and restore encrypted data</a>
 </ui-card>
 <ui-card>
   <h2>Sessions</h2>
