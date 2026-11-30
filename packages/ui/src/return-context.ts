@@ -218,6 +218,7 @@ export class ReturnContext {
   private readonly location = inject(Location);
   private readonly router = inject(Router);
   private readonly session = inject(SESSION_CONTEXT, { optional: true });
+  private settingsExitOwner?: number;
 
   private get owner(): number | undefined { return this.session?.currentUser?.id; }
 
@@ -238,11 +239,19 @@ export class ReturnContext {
     if (this.state()[SOURCE]?.settings !== undefined) {
       const origin = this.settingsOrigin();
       if (!origin) return false;
+      this.settingsExitOwner = origin.owner;
       this.location.historyGo(-origin.settings.steps);
     } else {
       this.location.back();
     }
     return true;
+  }
+
+  /** The explicit task exit restores its opener. Native Back keeps normal page focus. */
+  consumeSettingsExit(): boolean {
+    const owner = this.settingsExitOwner;
+    this.settingsExitOwner = undefined;
+    return owner !== undefined && owner === this.owner;
   }
 
   /** Carry this entry through section links while keeping the original browser entry intact. */

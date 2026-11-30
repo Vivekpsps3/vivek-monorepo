@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, HostListener, Injector, ViewChild, inject, isDevMode, signal } from '@angular/core';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
-import { NavigationEnd, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
+import { NavigationCancel, NavigationEnd, NavigationError, NavigationSkipped, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReturnContext, UiIconComponent, UiStateComponent, UserMenuContent, currentSectionNavLink, safeNextPathFrom, type UiSectionNavItem } from '@vivek/ui';
 import { financeSections, startFinanceTripSpend } from '../../../finance/frontend/src/public-api';
@@ -109,6 +109,7 @@ export class PrivateLayoutComponent {
     });
     this.session.cleared$?.pipe(takeUntilDestroyed(destroy)).subscribe(() => {
       this.settingsReturn = null;
+      this.returns.consumeSettingsExit();
       this.stopSettingsScroll?.();
     });
     this.session.user$.pipe(takeUntilDestroyed(destroy)).subscribe(() => {
@@ -122,6 +123,11 @@ export class PrivateLayoutComponent {
         this.settingsReturn = null;
         this.stopSettingsScroll?.();
         this.popstate = event.navigationTrigger === 'popstate';
+        if (!this.popstate) this.returns.consumeSettingsExit();
+        return;
+      }
+      if (event instanceof NavigationCancel || event instanceof NavigationError || event instanceof NavigationSkipped) {
+        this.returns.consumeSettingsExit();
         return;
       }
       if (event instanceof Scroll) {
@@ -141,13 +147,13 @@ export class PrivateLayoutComponent {
       this.activeDestination.set(destination);
       const path = event.urlAfterRedirects.split(/[?#]/)[0];
       const place = destination ? `${path} ${destination}` : path;
+      const explicitReturn = this.returns.consumeSettingsExit();
       if (place === this.lastFocusedPlace) return;
       const fromSettings = this.popstate && /^\/settings(?:\/|$)/.test(this.lastFocusedPlace);
       this.lastFocusedPlace = place;
       const view = fromSettings ? this.returns.settingsView(path) : null;
       if (view) this.settingsReturn = { navigation: event.id, path, top: view.top };
-      this.focusArrivedPlace(place, path, !!view);
-
+      this.focusArrivedPlace(place, path, !!view && explicitReturn);
     });
   }
 
