@@ -1,3 +1,4 @@
+import { townTreasuryEntry } from '../../../../finance/frontend/src/public-api';
 import type { TownHealthStages } from './health';
 import {
   REST_CAMERA,
@@ -47,8 +48,8 @@ export interface LotFace {
   readonly label: string;
   readonly sprite: TownSpriteId;
   readonly link: string;
-  readonly external: boolean;
-  readonly control: 'external' | 'link' | 'habit' | 'locked';
+  readonly query: Readonly<Record<string, string>> | null;
+  readonly control: 'link' | 'habit' | 'locked';
 }
 
 /** One face for a fixed lot or habit lot. Treasury uses Finance weeks, never a habit streak. */
@@ -73,9 +74,9 @@ export function lotFace(input: {
       name: 'Treasury',
       label: face.label,
       sprite,
-      link: face.href,
-      external: face.external,
-      control: face.external ? 'external' : 'link',
+      link: townTreasuryEntry.path,
+      query: townTreasuryEntry.query,
+      control: 'link',
     };
   }
   if (kind === 'library' || kind === 'inn') {
@@ -85,7 +86,7 @@ export function lotFace(input: {
       label: building?.source === 'unavailable' ? `Lv — · ${source} unavailable` : `Lv ${building?.level} · ${source}`,
       sprite: buildingSprite(kind, building?.stage ?? 1),
       link: kind === 'library' ? '/town/library' : '/travel/terminal',
-      external: false,
+      query: null,
       control: 'link',
     };
   }
@@ -95,7 +96,7 @@ export function lotFace(input: {
       label: `Lv ${habit.level} · ${habit.streak.current}-${habit.streak.unit === 'days' ? 'day' : 'week'} streak`,
       sprite: buildingSprite(habit.building_style, habit.stage),
       link: '',
-      external: false,
+      query: null,
       control: 'habit',
     };
   }
@@ -105,7 +106,7 @@ export function lotFace(input: {
     label: locked ? `Unlocks at Lv ${lot?.unlock_level}` : 'Build here',
     sprite: locked ? 'lot-locked' : 'lot-empty',
     link: '',
-    external: false,
+    query: null,
     control: locked ? 'locked' : 'habit',
   };
 }
@@ -117,10 +118,9 @@ export interface ExteriorBuilding {
   readonly label: string;
   readonly landmark: LandmarkArt;
   readonly previousLandmark: LandmarkArt | null;
-  readonly control: 'external' | 'link' | 'habit' | 'locked' | 'select';
+  readonly control: 'link' | 'habit' | 'locked' | 'select';
   readonly path: string;
   readonly query: Readonly<Record<string, string>> | null;
-  readonly href: string;
   readonly slot: number | null;
   readonly habitId: number | null;
   readonly layer: number;
@@ -220,12 +220,6 @@ function withFrame(
   };
 }
 
-function hrefOf(path: string, query: Readonly<Record<string, string>> | null): string {
-  if (!query) return path;
-  const params = new URLSearchParams(query);
-  return `${path}?${params.toString()}`;
-}
-
 function previousLandmark(
   swaps: Readonly<Record<string, 1 | 2 | 3>>,
   key: string,
@@ -279,7 +273,6 @@ export function exteriorBuildings(input: {
       control: 'link',
       path: '/town/home/living',
       query: null,
-      href: '/town/home/living',
       slot: null,
       habitId: null,
     }),
@@ -294,9 +287,8 @@ export function exteriorBuildings(input: {
         label: face.label,
         previousLandmark: null,
         control: face.control,
-        path: face.external ? '' : face.link,
-        query: null,
-        href: face.link,
+        path: face.link,
+        query: face.query,
         slot: null,
         habitId: null,
       });
@@ -308,7 +300,6 @@ export function exteriorBuildings(input: {
       control: 'link',
       path: '/town/hall',
       query: null,
-      href: '/town/hall',
       slot: null,
       habitId: null,
     }),
@@ -320,8 +311,7 @@ export function exteriorBuildings(input: {
         previousLandmark: previousLandmark(swaps, 'inn', 'inn'),
         control: face.control,
         path: face.link,
-        query: null,
-        href: face.link,
+        query: face.query,
         slot: null,
         habitId: null,
       });
@@ -334,8 +324,7 @@ export function exteriorBuildings(input: {
         previousLandmark: previousLandmark(swaps, 'library', 'library'),
         control: face.control,
         path: face.link,
-        query: null,
-        href: face.link,
+        query: face.query,
         slot: null,
         habitId: null,
       });
@@ -351,7 +340,6 @@ export function exteriorBuildings(input: {
         control: 'link' as const,
         path: '/media/library',
         query,
-        href: hrefOf('/media/library', query),
         slot: null,
         habitId: null,
       });
@@ -363,7 +351,6 @@ export function exteriorBuildings(input: {
       control: 'link' as const,
       path: kind === 'clinic' ? '/town/clinic' : '/town/gym',
       query: null,
-      href: kind === 'clinic' ? '/town/clinic' : '/town/gym',
       slot: null,
       habitId: null,
     })),
@@ -379,7 +366,6 @@ export function exteriorBuildings(input: {
       control: face.control,
       path: '',
       query: null,
-      href: '',
       slot,
       habitId: lot.habit_id,
     }));

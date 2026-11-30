@@ -1,8 +1,9 @@
 # Town and private Health
 
 The [Town server](../../../../server/town/) owns habits, XP, rewards, and day
-rules. Use its [clock](../../../../server/town/clock.py). Keep habit streak weeks
-and Finance budget-kept weeks distinct in Treasury.
+rules. Use its [clock](../../../../server/town/clock.py). Treasury stages use
+Finance budget-kept weeks. The door always opens the guarded Finance Accounts
+hall, where the Town return restores Civic and its Treasury control.
 
 The [Health store](health/health-store.service.ts) uses the browser vault.
 Check owner and generation before publishing plaintext. Keep owner-scoped

@@ -166,7 +166,7 @@ describe('Town page', () => {
     expect(tile.querySelector('.building-icon')?.getAttribute('data-stage')).toBe('locked');
     expect(tile.textContent).toContain('Finance vault locked');
     expect(tile.textContent).not.toMatch(/\d/);
-    expect(tile.querySelector('a')?.getAttribute('href')).toBe('/finance/vault/unlock?next=%2Ftown');
+    expect(tile.querySelector('a')?.getAttribute('href')).toBe('/finance/have?t=hall&entry=town');
     expect(el.querySelector('.treasury a')?.textContent?.trim()).toBe('Finance vault locked');
     expect(budget).not.toHaveBeenCalled();
     expect(health).not.toHaveBeenCalled();
@@ -218,7 +218,7 @@ describe('Town page', () => {
     release({ status: 'no_plan' });
     await flushBudget(fixture);
     expect(tile().textContent).toContain('No spending plan');
-    expect(tile().querySelector('a')?.getAttribute('href')).toBe('/finance/planning');
+    expect(tile().querySelector('a')?.getAttribute('href')).toBe('/finance/have?t=hall&entry=town');
     expect(el.textContent).toContain(xp);
     localStorage.removeItem(VAULT_PRESENCE);
     session.user = null;

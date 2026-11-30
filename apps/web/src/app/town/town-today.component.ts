@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, effect, inj
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ToastService, UiBadgeComponent, UiButtonComponent, UiEmptyStateComponent } from '@vivek/ui';
+import { townTreasuryEntry } from '../../../../finance/frontend/src/public-api';
 import { SessionService } from '../platform/session.service';
 import {
   EMPTY_FEEDBACK,
@@ -103,6 +104,7 @@ export class TownTodayComponent {
   readonly pendingMs = signal<number | null>(null);
   protected readonly feedbackLabel = feedbackLabel;
   protected readonly feedbackAttr = feedbackAttr;
+  protected readonly treasuryEntry = townTreasuryEntry;
   private book: FeedbackBook = EMPTY_FEEDBACK;
   private boundDay: string | null = null;
   private readonly focusHabit = signal<number | null>(null);

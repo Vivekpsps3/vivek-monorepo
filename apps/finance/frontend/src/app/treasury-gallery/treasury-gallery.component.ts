@@ -19,6 +19,7 @@ import {
   UiPageHeaderComponent,
 } from '@vivek/ui';
 import { VaultService } from '../crypto/vault.service';
+import { townTreasuryEntry } from '../core/layout/finance-navigation';
 import type { Holding, Transaction } from '../models/transaction.model';
 import { FinanceService } from '../services/finance.service';
 import {
@@ -230,12 +231,16 @@ export class TreasuryGalleryComponent implements OnInit, OnDestroy {
     const focused = document.activeElement;
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: writeGalleryQuery({
-        filters: this.filters(),
-        sort: this.sort(),
-        positionId: this.openedPosition(),
-        ledgerId: this.openedLedger(),
-      }),
+      queryParams: {
+        ...writeGalleryQuery({
+          filters: this.filters(),
+          sort: this.sort(),
+          positionId: this.openedPosition(),
+          ledgerId: this.openedLedger(),
+        }),
+        entry: this.route.snapshot.queryParamMap.get('entry') === townTreasuryEntry.query.entry
+          ? townTreasuryEntry.query.entry : null,
+      },
       replaceUrl,
     }).then(() => {
       if (this.destroyed || this.sealed) return;

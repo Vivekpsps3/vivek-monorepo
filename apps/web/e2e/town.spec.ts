@@ -1,11 +1,113 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Route } from '@playwright/test';
-import { expect, test, type Locator } from '../../../tests/e2e/fixtures';
+import { expect, test, type Locator, type Page, type TestInfo } from '../../../tests/e2e/fixtures';
 import type { TownResponse } from '../src/app/town/town.types';
 
 const BUDGET_PASSPHRASE = 'Synthetic town budget passphrase';
+const TREASURY_HALL = '/finance/have?t=hall&entry=town';
+const onTreasuryHall = (url: URL) => url.pathname + url.search === TREASURY_HALL;
+const treasuryVaultGate = (action: 'setup' | 'unlock') => (url: URL) => url.pathname === '/finance/vault/' + action
+  && url.searchParams.get('next') === TREASURY_HALL;
 
 const FOREIGN_HABIT = "Other's habit";
+
+async function treasuryPaint(page: Page): Promise<{ x: number; y: number } | null> {
+  return page.locator('[data-scene-object="treasury"] .landmark').evaluate(svg => {
+    const bounds = svg.getBoundingClientRect();
+    for (let row = 1; row < 10; row += 1) {
+      for (let column = 1; column < 10; column += 1) {
+        const x = bounds.left + bounds.width * column / 10;
+        const y = bounds.top + bounds.height * row / 10;
+        if (document.elementFromPoint(x, y)?.closest('[data-scene-object="treasury"]')) return { x, y };
+      }
+    }
+    return null;
+  });
+}
+
+async function lockTreasuryVault(page: Page): Promise<void> {
+  await page.goto('/settings/finance');
+  await page.getByRole('button', { name: 'Lock Finance', exact: true }).click();
+  await expect(page.getByText('Finance locked.')).toBeVisible();
+}
+
+async function verifyTreasuryRooms(page: Page, info: TestInfo, width: number, theme: string): Promise<void> {
+  await page.setViewportSize({ width, height: width <= 390 ? 844 : 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(choice => localStorage.setItem('suite-theme', choice), theme);
+  await lockTreasuryVault(page);
+  await page.goto('/town');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+  const door = page.locator('[data-building="treasury"]');
+  const civic = page.getByRole('button', { name: 'Civic', exact: true });
+  const rooms = page.getByRole('navigation', { name: 'Treasury rooms' });
+  const activate = (control: Locator) => width <= 390 ? control.tap() : control.press('Enter');
+  await expect(door).toContainText('Finance vault locked');
+  await activate(door);
+  await expect(page).toHaveURL(treasuryVaultGate('unlock'));
+  await expect(page.getByText('Synthetic Civic account')).toHaveCount(0);
+  const passphrase = page.getByLabel('Vault passphrase', { exact: true });
+  const unlock = page.getByRole('button', { name: 'Unlock', exact: true });
+  if (width === 390 && theme === 'light') {
+    await passphrase.fill('Synthetic incorrect passphrase');
+    await activate(unlock);
+    await expect(page.locator('#vault-unlock-error')).toContainText("didn't unlock your vault");
+    await expect(page).toHaveURL(treasuryVaultGate('unlock'));
+    await page.goBack();
+    await expect(door).toBeFocused();
+    await activate(door);
+    await expect(page).toHaveURL(treasuryVaultGate('unlock'));
+  }
+  await passphrase.fill(BUDGET_PASSPHRASE);
+  await activate(unlock);
+  await expect(page).toHaveURL(onTreasuryHall, { timeout: 45_000 });
+  await expect(rooms.getByRole('link', { name: 'Accounts hall', exact: true })).toHaveAttribute('aria-current', 'page');
+  const drawer = page.getByRole('button', { name: /^Synthetic Civic account/ });
+  await expect(drawer).toContainText('Hidden');
+  await activate(drawer);
+  await expect(page.locator('[data-account-detail]')).toContainText('Published balance');
+  await expect(page.locator('[data-account-detail]')).toContainText('4,321.25');
+  await info.attach(`accounts-hall-${width}-${theme}`, { body: await page.screenshot(), contentType: 'image/png' });
+
+  await activate(rooms.getByRole('link', { name: 'Treasury gallery', exact: true }));
+  await expect(page.getByRole('heading', { name: 'Treasury gallery', level: 1 })).toBeVisible();
+  await activate(page.getByText('Activity filters', { exact: true }));
+  await page.getByLabel('From date', { exact: true }).fill('2025-10-01');
+  const line = page.getByRole('button', { name: /^Synthetic Civic receipt/ });
+  await activate(line);
+  const selected = (url: URL) => url.pathname === '/finance/have'
+    && url.searchParams.get('t') === 'gallery' && url.searchParams.get('entry') === 'town'
+    && url.searchParams.get('from') === '2025-10-01' && url.searchParams.has('ledger');
+  await expect(page).toHaveURL(selected);
+  await expect(line).toHaveAttribute('aria-expanded', 'true');
+  await page.reload();
+  await expect(line).toHaveAttribute('aria-expanded', 'true');
+  await expect(page).toHaveURL(selected);
+  const exit = rooms.getByRole('link', { name: 'Return to Town', exact: true });
+  if (width === 320) await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
+  await exit.scrollIntoViewIfNeeded();
+  for (const link of await rooms.getByRole('link').all()) {
+    const bounds = await link.boundingBox();
+    expect(bounds?.height).toBeGreaterThanOrEqual(44);
+    expect(bounds?.width).toBeGreaterThanOrEqual(44);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const scan = await new AxeBuilder({ page }).include('.treasury-rooms').analyze();
+  expect(scan.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+  await info.attach(`gallery-${width}-${theme}`, { body: await page.screenshot(), contentType: 'image/png' });
+  await activate(exit);
+  await expect(page).toHaveURL(/\/town\?building=treasury$/);
+  await expect(civic).toHaveAttribute('aria-pressed', 'true');
+  await expect(door).toBeFocused();
+  await expect(page.locator('app-town')).not.toContainText(/Synthetic Civic account|Synthetic Civic receipt|4,321\.25/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await info.attach(`civic-return-${width}-${theme}`, { body: await page.screenshot(), contentType: 'image/png' });
+  await page.goBack();
+  await expect(page).toHaveURL(selected);
+  await expect(line).toHaveAttribute('aria-expanded', 'true');
+  await page.goForward();
+  await expect(door).toBeFocused();
+}
 
 test.describe('Town', () => {
   test.use({ timezoneId: 'America/Los_Angeles' });
@@ -44,7 +146,7 @@ test.describe('Town', () => {
     expect(html).not.toContain(FOREIGN_HABIT);
     expect(html).not.toContain('Other User');
     const treasury = scene.getByRole('link', { name: /Treasury/ });
-    await expect(treasury).toHaveAttribute('href', '/finance/vault/unlock?next=%2Ftown');
+    await expect(treasury).toHaveAttribute('href', TREASURY_HALL);
     expect(await treasury.innerText()).not.toMatch(/\d/);
   });
   for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const) {
@@ -192,80 +294,120 @@ test.describe('Town', () => {
     await expect(todayPanel).toContainText('Travel · +0/15 XP today');
   });
 
-test('treasury follows completed budget weeks and clears when Finance locks', async ({ page }) => {
-  test.setTimeout(360_000);
-  const records: string[] = [];
-  page.on('request', request => {
-    if (request.url().includes('/vault/records')) records.push(request.url());
+  test.describe('Treasury', () => {
+    test.use({ hasTouch: true });
+    test('treasury follows completed budget weeks and opens the same Finance rooms', async ({ page }, info) => {
+      test.setTimeout(360_000);
+      const records: string[] = [];
+      page.on('request', request => {
+        if (request.url().includes('/vault/records')) records.push(request.url());
+      });
+      await page.goto('/town');
+      const scene = page.getByRole('list', { name: 'Town buildings' });
+      const treasury = scene.getByRole('link', { name: /Treasury/ });
+      const todayTreasury = page.locator('app-town-today .treasury a');
+      await expect(treasury).toContainText('Finance vault locked');
+      await expect(treasury).not.toContainText(/Lv \d/);
+      await expect(todayTreasury).toContainText('Finance vault locked');
+      await expect(scene.getByRole('button', { name: /Read 20 pages/ })).toContainText(/day streak/);
+      expect(records).toEqual([]);
+      const before: TownResponse = await (await page.request.get('/api/town?tz=America%2FLos_Angeles')).json();
+
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.getByRole('button', { name: 'Civic', exact: true }).tap();
+      await page.getByRole('group', { name: 'Town exterior' }).scrollIntoViewIfNeeded();
+      await expect.poll(() => treasuryPaint(page)).not.toBeNull();
+      const point = await treasuryPaint(page);
+      if (!point) throw new Error('Expected visible Treasury paint');
+      await page.touchscreen.tap(point.x, point.y);
+      await expect(page).toHaveURL(treasuryVaultGate('setup'));
+      await expect(page.locator('app-accounts-hall')).toHaveCount(0);
+      await page.getByLabel('Vault passphrase', { exact: true }).fill(BUDGET_PASSPHRASE);
+      await page.getByLabel('Confirm passphrase', { exact: true }).fill(BUDGET_PASSPHRASE);
+      await page.getByRole('button', { name: 'Create vault', exact: true }).click();
+      // 600k PBKDF2 iterations finish after the default expect timeout.
+      await expect(page).toHaveURL(onTreasuryHall, { timeout: 150_000 });
+      await expect(page.getByRole('heading', { name: 'Accounts hall', exact: true })).toBeVisible();
+      const rooms = page.getByRole('navigation', { name: 'Treasury rooms' });
+      await rooms.getByRole('link', { name: 'Planning study', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Planning study', level: 1 })).toBeVisible();
+      await expect(page.locator('app-planning-study').getByRole('link', { name: 'Planning', exact: true }))
+        .toHaveAttribute('href', '/finance/planning');
+      await rooms.getByRole('link', { name: 'Accounts hall', exact: true }).click();
+      await page.getByRole('link', { name: 'Accounts list', exact: true }).click();
+      await expect(rooms).toHaveCount(0);
+      await page.getByRole('button', { name: 'Add asset', exact: true }).click();
+      const asset = page.getByRole('dialog', { name: 'Add asset' });
+      await asset.getByLabel('Name', { exact: true }).fill('Synthetic Civic account');
+      await asset.getByLabel('Value', { exact: true }).fill('4321.25');
+      await asset.getByRole('button', { name: 'Save asset', exact: true }).click();
+      await expect(asset).toBeHidden();
+      await page.goto('/town');
+      await expect(treasury).toContainText('No spending plan');
+      await expect(treasury).toHaveAttribute('href', TREASURY_HALL);
+      await expect(todayTreasury).toHaveAttribute('href', TREASURY_HALL);
+      await expect(treasury).not.toContainText(/Lv \d/);
+      await expect(scene.getByRole('button', { name: /Read 20 pages/ })).toContainText(/day streak/);
+      await treasury.press('Enter');
+      await expect(page).toHaveURL(onTreasuryHall);
+      await expect(page.getByRole('heading', { name: 'Accounts hall', exact: true })).toBeVisible();
+
+      await page.goto('/finance/planning/simulation');
+      await page.getByLabel('Spending basis', { exact: true }).selectOption('manual');
+      await page.getByLabel('Manual annual spending', { exact: true }).fill('36500');
+      const saved = page.locator('ui-card').filter({ has: page.getByRole('heading', { name: 'Saved inputs' }) });
+      await saved.locator('input[name="savedInputName"]').fill('Town budget');
+      await saved.getByRole('button', { name: 'Save', exact: true }).click();
+      await expect(page.getByText('Saved inputs updated.')).toBeVisible();
+      await page.goto('/town');
+      await expect(treasury).toContainText('No budget data');
+      await expect(treasury).toHaveAttribute('href', TREASURY_HALL);
+      await expect(todayTreasury).toHaveAttribute('href', TREASURY_HALL);
+      await treasury.press('Enter');
+      await expect(page).toHaveURL(onTreasuryHall);
+
+      await page.goto('/finance/spending');
+      await page.locator('ui-page-header').getByRole('button', { name: 'Add transaction', exact: true }).click();
+      const dialog = page.getByRole('dialog', { name: 'Add transaction' });
+      await dialog.locator('#tx-date').fill('2025-10-27');
+      await dialog.locator('#tx-type').selectOption('expense');
+      await dialog.locator('#tx-category').fill('Food');
+      await dialog.locator('#tx-desc').fill('Synthetic Civic receipt');
+      await dialog.locator('#tx-amount').fill('1.00');
+      await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+      await expect(dialog).toBeHidden();
+      await page.goto('/town');
+      await expect(treasury).toContainText('Lv 5 · 52+ weeks');
+      await expect(treasury.locator('.building-icon')).toHaveAttribute('data-stage', '3');
+      await expect(treasury.locator('use')).toHaveAttribute('href', '/town/exterior/landmarks.svg#treasury');
+      await expect(todayTreasury).toContainText('Lv 5 · 52+ weeks');
+      await expect(treasury).not.toContainText('$');
+      await expect(todayTreasury).not.toContainText('$');
+      const after: TownResponse = await (await page.request.get('/api/town?tz=America%2FLos_Angeles')).json();
+      expect(after.town.xp).toBe(before.town.xp);
+      await expect(page.locator('app-town header')).toContainText(`Lv ${after.town.level} · ${after.town.xp} / ${after.town.next_level_xp} XP`);
+      await expect(scene.getByRole('button', { name: /Read 20 pages/ })).toContainText(/day streak/);
+      await treasury.press('Enter');
+      await expect(page).toHaveURL(onTreasuryHall);
+
+      for (const [width, theme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [1280, 'dark'], [320, 'light']] as const) {
+        await test.step(`Civic return at ${width} ${theme}`, () => verifyTreasuryRooms(page, info, width, theme));
+      }
+      await page.goto('/finance/have?t=hall');
+      await expect(page.getByRole('heading', { name: 'Accounts hall', exact: true })).toBeVisible();
+      await expect(rooms).toHaveCount(0);
+      await page.goto('/finance/transactions');
+      await expect(page).toHaveURL(/\/finance\/spending/);
+      await lockTreasuryVault(page);
+      await page.goto('/town');
+      await expect(treasury).toContainText('Finance vault locked');
+      await expect(treasury).not.toContainText('52+');
+      await expect(treasury).not.toContainText(/Lv \d/);
+      await expect(todayTreasury).toContainText('Finance vault locked');
+      const locked: TownResponse = await (await page.request.get('/api/town?tz=America%2FLos_Angeles')).json();
+      expect(locked.town.xp).toBe(before.town.xp);
+    });
   });
-  await page.goto('/town');
-  const scene = page.getByRole('list', { name: 'Town buildings' });
-  const treasury = scene.getByRole('link', { name: /Treasury/ });
-  const todayTreasury = page.locator('app-town-today .treasury a');
-  await expect(treasury).toContainText('Finance vault locked');
-  await expect(treasury).not.toContainText(/Lv \d/);
-  await expect(todayTreasury).toContainText('Finance vault locked');
-  await expect(scene.getByRole('button', { name: /Read 20 pages/ })).toContainText(/day streak/);
-  expect(records).toEqual([]);
-  const before: TownResponse = await (await page.request.get('/api/town?tz=America%2FLos_Angeles')).json();
-
-  await page.goto('/finance/vault/setup?next=%2Ffinance%2Fplanning');
-  await page.getByLabel('Vault passphrase', { exact: true }).fill(BUDGET_PASSPHRASE);
-  await page.getByLabel('Confirm passphrase', { exact: true }).fill(BUDGET_PASSPHRASE);
-  await page.getByRole('button', { name: 'Create vault', exact: true }).click();
-  // 600k PBKDF2 iterations finish after the default expect timeout.
-  await expect(page).toHaveURL(/\/finance\/planning/, { timeout: 150_000 });
-  await page.goto('/town');
-  await expect(treasury).toContainText('No spending plan');
-  await expect(treasury).toHaveAttribute('href', '/finance/planning');
-  await expect(todayTreasury).toHaveAttribute('href', '/finance/planning');
-  await expect(treasury).not.toContainText(/Lv \d/);
-  await expect(scene.getByRole('button', { name: /Read 20 pages/ })).toContainText(/day streak/);
-
-  await page.goto('/finance/planning/simulation');
-  await page.getByLabel('Spending basis', { exact: true }).selectOption('manual');
-  await page.getByLabel('Manual annual spending', { exact: true }).fill('36500');
-  const saved = page.locator('ui-card').filter({ has: page.getByRole('heading', { name: 'Saved inputs' }) });
-  await saved.locator('input[name="savedInputName"]').fill('Town budget');
-  await saved.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(page.getByText('Saved inputs updated.')).toBeVisible();
-  await page.goto('/town');
-  await expect(treasury).toContainText('No budget data');
-  await expect(treasury).toHaveAttribute('href', '/finance/spending');
-  await expect(todayTreasury).toHaveAttribute('href', '/finance/spending');
-
-  await page.goto('/finance/spending');
-  await page.locator('ui-page-header').getByRole('button', { name: 'Add transaction', exact: true }).click();
-  const dialog = page.getByRole('dialog', { name: 'Add transaction' });
-  await dialog.locator('#tx-date').fill('2025-10-27');
-  await dialog.locator('#tx-type').selectOption('expense');
-  await dialog.locator('#tx-category').fill('Food');
-  await dialog.locator('#tx-amount').fill('1.00');
-  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
-  await expect(dialog).toBeHidden();
-  await page.goto('/town');
-  await expect(treasury).toContainText('Lv 5 · 52+ weeks');
-  await expect(treasury.locator('.building-icon')).toHaveAttribute('data-stage', '3');
-  await expect(treasury.locator('use')).toHaveAttribute('href', '/town/exterior/landmarks.svg#treasury');
-  await expect(todayTreasury).toContainText('Lv 5 · 52+ weeks');
-  await expect(treasury).not.toContainText('$');
-  await expect(todayTreasury).not.toContainText('$');
-  const after: TownResponse = await (await page.request.get('/api/town?tz=America%2FLos_Angeles')).json();
-  expect(after.town.xp).toBe(before.town.xp);
-  await expect(page.locator('app-town header')).toContainText(`Lv ${after.town.level} · ${after.town.xp} / ${after.town.next_level_xp} XP`);
-  await expect(scene.getByRole('button', { name: /Read 20 pages/ })).toContainText(/day streak/);
-
-  await page.goto('/settings/finance');
-  await page.getByRole('button', { name: 'Lock Finance', exact: true }).click();
-  await expect(page.getByText('Finance locked.')).toBeVisible();
-  await page.goto('/town');
-  await expect(treasury).toContainText('Finance vault locked');
-  await expect(treasury).not.toContainText('52+');
-  await expect(treasury).not.toContainText(/Lv \d/);
-  await expect(todayTreasury).toContainText('Finance vault locked');
-  const locked: TownResponse = await (await page.request.get('/api/town?tz=America%2FLos_Angeles')).json();
-  expect(locked.town.xp).toBe(before.town.xp);
-});
 
 test.describe('Town exterior', () => {
   test.use({ timezoneId: 'America/Los_Angeles', hasTouch: true });

@@ -85,7 +85,7 @@ describe('Today panel', () => {
     expect(el.querySelectorAll('.passive ui-badge')[0]?.textContent?.trim()).toBe('Media');
     expect(el.querySelectorAll('.passive ui-badge')[1]?.textContent?.trim()).toBe('Travel');
     expect(el.querySelector('.treasury a')?.textContent?.trim()).toBe('Finance vault locked');
-    expect(el.querySelector('.treasury a')?.getAttribute('href')).toBe('/finance/vault/unlock?next=%2Ftown');
+    expect(el.querySelector('.treasury a')?.getAttribute('href')).toBe('/finance/have?t=hall&entry=town');
     expect(el.querySelector('ui-skeleton')).toBeNull();
     expect(el.textContent).toContain('Rest days: Forge ✓, Cottage used');
     const button = el.querySelector<HTMLButtonElement>('button')!;
@@ -103,7 +103,7 @@ describe('Today panel', () => {
     expect(el.textContent).toContain('No active habits');
     expect(el.querySelector('ui-skeleton')).toBeNull();
     expect(el.querySelector('.treasury')?.textContent).toContain('Lv 5');
-    expect(el.querySelector('.treasury a')?.getAttribute('href')).toBe('/finance');
+    expect(el.querySelector('.treasury a')?.getAttribute('href')).toBe('/finance/have?t=hall&entry=town');
     expect(el.textContent).not.toContain('Locked');
     expect(el.querySelector('.treasury')?.textContent).not.toMatch(/\$/);
     fixture.componentRef.setInput('treasury', { status: 'unavailable' });
