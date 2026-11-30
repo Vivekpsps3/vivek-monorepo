@@ -80,6 +80,9 @@ for (const [width, theme, reducedMotion] of [
       }
       await expect(toggle).toHaveAttribute('aria-expanded', 'true');
       await expect(menu).toBeVisible();
+      await menu.evaluate(async element => {
+        await Promise.all(element.getAnimations().map(animation => animation.finished));
+      });
       const media = menu.getByRole('group', { name: 'Media', exact: true });
       const books = media.getByRole('link', { name: 'Books', exact: true });
       for (const target of [toggle, books]) {
