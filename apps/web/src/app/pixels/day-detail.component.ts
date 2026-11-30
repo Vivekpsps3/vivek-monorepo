@@ -305,7 +305,9 @@ export class DayDetailComponent implements AfterViewInit, OnDestroy {
     const focus = () => {
       if (!this.day()) return;
       const button = this.host.nativeElement.querySelector('[data-day-close]');
-      if (button instanceof HTMLButtonElement) button.focus({ preventScroll: true });
+      if (!(button instanceof HTMLButtonElement)) return;
+      const active = this.host.nativeElement.ownerDocument.activeElement;
+      if (!this.host.nativeElement.contains(active)) button.focus({ preventScroll: true });
     };
     focus();
     // The shell moves focus to the page heading while this sheet is still mounting.

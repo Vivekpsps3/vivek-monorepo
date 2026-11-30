@@ -38,17 +38,45 @@ thead th {
   font-weight: 600;
 }
 
-tbody tr {
+tbody th {
+  padding-block: var(--space-1);
+}
+
+tbody button {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
   cursor: pointer;
 }
 
-tbody tr:hover {
+tbody button:hover,
+tbody button[aria-current="true"] {
   background: color-mix(in srgb, var(--accent) 8%, var(--card-bg));
+  border-color: var(--border);
 }
 
-tbody tr:focus-visible {
+tbody button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
+}
+
+.day-state,
+.key-help {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.day-state {
+  font-weight: 400;
 }
 
 time {

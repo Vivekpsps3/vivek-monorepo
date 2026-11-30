@@ -114,7 +114,7 @@
 
 @media (max-width: 640px) {
   .year-frame {
-    max-height: calc(100dvh - var(--header-h) - 24rem);
+    max-height: max(140px, calc(100dvh - var(--header-h) - 24rem));
     grid-template-rows: auto minmax(0, 1fr);
   }
 
@@ -153,4 +153,9 @@
     grid-row: 1;
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+}
+
+.key-help {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
 }

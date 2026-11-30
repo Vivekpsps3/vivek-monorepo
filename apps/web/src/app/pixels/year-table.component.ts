@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, output, signal } from '@angular/core';
 import { dayActivities, type PixelApp } from '@vivek/ui';
-import { isIsoDate } from './pixels-dates';
+import { adjacentYearDate, isIsoDate } from './pixels-dates';
 import { tripDayLabel } from './pixels-model';
 import type { PixelDayView } from './pixels.types';
 import { formatDayHeading } from './day-detail.component';
@@ -46,10 +46,21 @@ export function dominantClass(app: PixelApp | null): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class YearTableComponent {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly roving = signal<{ date: string; selection: string | null } | null>(null);
+
   days = input<readonly PixelDayView[]>([]);
+  currentDate = input<string | null>(null);
   selected = output<string>();
 
   readonly rows = computed(() => yearTableDays(this.days()));
+  protected readonly tabDate = computed(() => {
+    const rows = this.rows();
+    const current = this.currentDate();
+    const roving = this.roving();
+    if (roving?.selection === current && rows.some(row => row.date === roving.date)) return roving.date;
+    return current ?? rows.find(row => row.today)?.date ?? rows[0]?.date;
+  });
 
   heading(date: string): string {
     return formatDayHeading(date);
@@ -77,6 +88,30 @@ export class YearTableComponent {
   }
 
   choose(date: string): void {
+    this.roving.set({ date, selection: this.currentDate() });
     this.selected.emit(date);
+  }
+
+  protected onKeydown(event: KeyboardEvent, date: string, index: number): void {
+    const rows = this.rows();
+    let next: string | undefined | null;
+    switch (event.key) {
+      case 'ArrowUp': next = rows[index - 1]?.date; break;
+      case 'ArrowDown': next = rows[index + 1]?.date; break;
+      case 'Home': next = rows[0]?.date; break;
+      case 'End': next = rows.at(-1)?.date; break;
+      case 'PageUp':
+      case 'PageDown': next = adjacentYearDate(date, event.key, 'months-by-day'); break;
+      default: return;
+    }
+    event.preventDefault();
+    if (next) this.focusDate(next);
+  }
+
+  focusDate(date: string, preventScroll = false): void {
+    const button = this.host.nativeElement.querySelector<HTMLButtonElement>(`[data-table-date="${date}"]`);
+    if (!button) return;
+    this.roving.set({ date, selection: this.currentDate() });
+    button.focus({ preventScroll });
   }
 }

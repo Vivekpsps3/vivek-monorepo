@@ -107,6 +107,15 @@ test.describe('Pixels year', () => {
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         const grid = page.getByRole('grid', { name: '2026' });
         await expect(grid).toBeVisible();
+        await expect(grid).toHaveAttribute('aria-rowcount', width === 390 ? '31' : '12');
+        await expect(grid).toHaveAttribute('aria-colcount', width === 390 ? '12' : '31');
+        await expect(grid.getByRole('row')).toHaveCount(width === 390 ? 31 : 12);
+        const index = grid.locator('[data-date="2026-08-15"]');
+        await expect(index).toHaveAttribute('aria-colindex', width === 390 ? '8' : '15');
+        await expect(index.locator('..')).toHaveAttribute('aria-rowindex', width === 390 ? '15' : '8');
+        await expect(grid).toHaveAccessibleDescription(width === 390
+          ? 'Months across, days down. Use arrow keys to move, then Enter or Space to select.'
+          : 'Days across, months down. Use arrow keys to move, then Enter or Space to select.');
         await expect(page.getByRole('button', { name: 'Previous year' })).toBeVisible();
         await expect(page.getByRole('button', { name: 'Next year' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Finance locked · Unlock' })).toHaveAttribute('href', /\/finance\/vault\/unlock\?next=%2Fpixels%3Fyear%3D2026$/);
@@ -235,11 +244,45 @@ test.describe('Pixels year', () => {
         const portland = table.getByRole('row', { name: /Aug 15, 2026/ });
         await expect(portland).toContainText('Portland, day 2 of 4');
         await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveText('Pixels');
-        await portland.focus();
-        await expect(portland).toBeFocused();
-        await page.keyboard.press('Enter');
+        const today = table.getByRole('button', { name: /Oct 29, 2026 Today/ });
+        await expect(table.locator('tbody button[tabindex="0"]')).toHaveCount(1);
+        await expect(table.locator('tbody tr[tabindex]')).toHaveCount(0);
+        await today.focus();
+        await page.keyboard.press('Tab');
+        expect(await table.evaluate(node => node.contains(document.activeElement))).toBe(false);
+        await today.focus();
+        await page.keyboard.press('PageUp');
+        await expect(table.getByRole('button', { name: /Sep 29, 2026/ })).toBeFocused();
+        await page.keyboard.press('End');
+        await expect(table.getByRole('button', { name: /Dec 31, 2026 Future/ })).toBeFocused();
+        await page.keyboard.press('Home');
+        await expect(table.getByRole('button', { name: /Jan 1, 2026/ })).toBeFocused();
+        for (let month = 1; month < 8; month += 1) await page.keyboard.press('PageDown');
+        await expect(table.getByRole('button', { name: /Aug 1, 2026/ })).toBeFocused();
+        for (let day = 1; day < 15; day += 1) await page.keyboard.press('ArrowDown');
+        await page.keyboard.press('ArrowUp');
+        await expect(table.getByRole('button', { name: /Aug 14, 2026/ })).toBeFocused();
+        await page.keyboard.press('ArrowDown');
+        const pickPortland = portland.getByRole('button');
+        await expect(pickPortland).toBeFocused();
+        await expect(pickPortland).toHaveAttribute('tabindex', '0');
+        await page.keyboard.press(width === 390 ? 'Enter' : 'Space');
         await expect(page).toHaveURL(/day=2026-08-15/);
         await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toBeVisible();
+        await expect(pickPortland).toHaveAttribute('aria-current', 'true');
+        if (width === 1280) {
+          const open = page.getByRole('link', { name: 'Open this day' });
+          const detail = page.locator('.day-detail');
+          const vector = await detail.getAttribute('data-score-vector');
+          await expect(open).toBeFocused();
+          await page.keyboard.press('Enter');
+          await expect(page).toHaveURL(/\/pixels\/day\?date=2026-08-15&from=year&year=2026$/);
+          await expect(detail).toHaveAttribute('data-score-vector', vector!);
+          await page.getByRole('link', { name: 'Back to 2026' }).press('Enter');
+          await expect(open).toBeFocused();
+          await expect(pickPortland).toHaveAttribute('aria-current', 'true');
+          await expect(detail).toHaveAttribute('data-score-vector', vector!);
+        }
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
         const scan = await new AxeBuilder({ page }).analyze();
         expect(scan.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
@@ -248,3 +291,69 @@ test.describe('Pixels year', () => {
     }
   }
 });
+
+
+for (const [width, theme] of [[320, 'light'], [320, 'dark'], [390, 'light'], [390, 'dark']] as const) {
+  test.describe(`exact Year date by touch at ${width} ${theme}`, () => {
+    test.use({ viewport: { width, height: 844 }, hasTouch: true, timezoneId: 'America/Los_Angeles' });
+    test('keeps an exact date, table preference, score and focus through Day', async ({ page, request }, testInfo) => {
+      expect((await request.post('/e2e/reset?seed=pixels-facts')).ok()).toBeTruthy();
+      await page.clock.setFixedTime(new Date('2026-10-29T19:00:00Z'));
+      await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
+      await page.goto('/pixels?year=2026');
+      if (width === 320) {
+        await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+        await expect(page.locator('.year-scroll')).toBeVisible();
+        expect((await page.locator('.year-scroll').boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      }
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await page.getByRole('button', { name: 'View as table' }).tap();
+      await page.getByRole('radio', { name: 'By app' }).tap();
+
+      const input = page.getByLabel('Find a date');
+      const show = page.getByRole('button', { name: 'Show day' });
+      for (const control of [input, show]) {
+        const rect = await control.boundingBox();
+        expect(rect?.height).toBeGreaterThanOrEqual(44);
+        expect(rect?.width).toBeGreaterThanOrEqual(44);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await testInfo.attach('Year date finder', { body: await page.screenshot(), contentType: 'image/png' });
+
+      await input.fill('');
+      await show.tap();
+      await expect(page).toHaveURL(/\/pixels\?year=2026$/);
+      await expect(input).toBeFocused();
+
+      for (const date of ['2024-02-29', '2026-10-29', '2026-08-15']) {
+        const year = date.slice(0, 4);
+        await input.fill(date);
+        await show.tap();
+        await expect(page).toHaveURL(url => url.pathname === '/pixels'
+          && url.searchParams.get('year') === year && url.searchParams.get('day') === date);
+        const detail = page.locator('.day-detail');
+        const open = page.getByRole('link', { name: 'Open this day' });
+        await expect(detail).toHaveAttribute('data-score-vector', new RegExp(date));
+        const vector = await detail.getAttribute('data-score-vector');
+        const selected = page.locator(`button[data-table-date="${date}"]`);
+        await expect(selected).toHaveAttribute('aria-current', 'true');
+        await open.tap();
+        await expect(page).toHaveURL(url => url.pathname === '/pixels/day'
+          && url.searchParams.get('date') === date && url.searchParams.get('from') === 'year'
+          && url.searchParams.get('year') === year);
+        await expect(detail).toHaveAttribute('data-score-vector', vector!);
+        if (date === '2024-02-29') await page.reload();
+        await page.getByRole('link', { name: `Back to ${year}` }).tap();
+        await expect(page).toHaveURL(url => url.pathname === '/pixels'
+          && url.searchParams.get('year') === year && url.searchParams.get('day') === date);
+        await expect(open).toBeFocused();
+        await expect(input).toHaveValue(date);
+        await expect(selected).toHaveAttribute('aria-current', 'true');
+        await expect(page.getByRole('radio', { name: 'By app' })).toHaveAttribute('aria-checked', 'true');
+        await expect(detail).toHaveAttribute('data-score-vector', vector!);
+        await page.getByRole('button', { name: 'Close', exact: true }).tap();
+        await expect(detail).toHaveCount(0);
+      }
+    });
+  });
+}

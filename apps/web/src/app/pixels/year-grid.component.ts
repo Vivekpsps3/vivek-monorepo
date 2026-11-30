@@ -20,8 +20,6 @@ interface YearCell {
   className: string;
   label: string;
   today: boolean;
-  gridRow: number;
-  gridColumn: number;
 }
 
 function yearKey(year: number): string {
@@ -106,21 +104,22 @@ export class YearGridComponent {
   picked = output<string>();
 
   /** The one gridcell in the tab order. Arrows move this without changing selection. */
-  private readonly roving = signal<string | null>(null);
+  private readonly roving = signal<{ date: string; selection: string | null } | null>(null);
 
   readonly label = computed(() => String(this.year()));
 
   readonly tabDate = computed(() => {
     const key = yearKey(this.year());
-    const candidates = [this.roving(), this.selected(), this.today()];
+    const selection = this.selected();
+    const roving = this.roving();
+    const candidates = [roving?.selection === selection ? roving.date : null, selection, this.today()];
     for (const candidate of candidates) {
       if (candidate && candidate.startsWith(`${key}-`) && isIsoDate(candidate)) return candidate;
     }
     return `${key}-01-01`;
   });
 
-  readonly rows = computed((): YearCell[][] => {
-    const phone = this.phone();
+  readonly cells = computed((): YearCell[][] => {
     const colorBy = this.colorBy();
     const selected = this.selected();
     return yearSlots(this.year(), this.days()).map(row => row.map(slot => ({
@@ -130,9 +129,12 @@ export class YearGridComponent {
       className: slotClass(slot, colorBy, selected),
       label: slot.date ? slotLabel(slot, colorBy) : '',
       today: slot.view?.today === true,
-      gridRow: phone ? slot.day : slot.month,
-      gridColumn: phone ? slot.month : slot.day,
     })));
+  });
+
+  readonly rows = computed(() => {
+    const months = this.cells();
+    return this.phone() ? months[0].map((_, day) => months.map(month => month[day])) : months;
   });
 
   cellId(date: string): string {
@@ -148,21 +150,21 @@ export class YearGridComponent {
     event.preventDefault();
     const next = adjacentYearDate(date, event.key, this.orientation());
     if (!next || next === date) return;
-    this.roving.set(next);
+    this.roving.set({ date: next, selection: this.selected() });
     const node = this.host.nativeElement.querySelector(`[data-date="${next}"]`) as HTMLElement | null;
     node?.focus();
   }
 
   pick(date: string): void {
-    this.roving.set(date);
+    this.roving.set({ date, selection: this.selected() });
     this.picked.emit(date);
   }
 
   /** Keep this day as the one tab stop, then focus it after the grid repaints. */
   focusDate(date: string, preventScroll = false): void {
-    this.roving.set(date);
+    this.roving.set({ date, selection: this.selected() });
     const focus = () => {
-      if (this.roving() !== date) return;
+      if (this.roving()?.date !== date) return;
       const node = this.host.nativeElement.querySelector(`[data-date="${date}"]`) as HTMLElement | null;
       node?.focus({ preventScroll });
     };
