@@ -22,8 +22,8 @@ Menus fit the viewport and hide before restoring focus. The next keyboard
 command must see the updated expanded state.
 Section navigation wraps its real links. Its current-state match prefers a matching
 query-backed view over the default path and ignores unrelated query parameters.
-ReturnContext validates owner-bound history coordinates for vault and Settings returns.
-Vault return URLs carry allowlisted Treasury rooms and the public Town entry marker.
+ReturnContext validates owner-bound history and allowlisted vault destinations,
+including Treasury rooms and the public Town entry marker.
 The compact data table owns dense cell spacing and the narrow row layout. Keep
 column headers and row identity in semantic table markup; let the table attach
 narrow labels. A shared selector change requires inspecting actual consuming apps.
