@@ -50,8 +50,6 @@ export type TreasuryView =
 
 export interface TreasuryFace {
   label: string;
-  href: string;
-  external: boolean;
   /** Null uses the locked sprite. A number is the treasury building stage. */
   stage: 1 | 2 | 3 | null;
 }
@@ -165,26 +163,19 @@ export function treasuryFromBudget(
 export function treasuryFace(view: TreasuryView): TreasuryFace {
   switch (view.status) {
     case 'locked':
-      return {
-        label: 'Finance vault locked',
-        href: '/finance/vault/unlock?next=%2Ftown',
-        external: true,
-        stage: null,
-      };
+      return { label: 'Finance vault locked', stage: null };
     case 'loading':
-      return { label: 'Loading', href: '/finance', external: false, stage: 1 };
+      return { label: 'Loading', stage: 1 };
     case 'no_plan':
-      return { label: 'No spending plan', href: '/finance/planning', external: false, stage: 1 };
+      return { label: 'No spending plan', stage: 1 };
     case 'no_data':
-      return { label: 'No budget data', href: '/finance/spending', external: false, stage: 1 };
+      return { label: 'No budget data', stage: 1 };
     case 'unavailable':
-      return { label: 'Unavailable', href: '/finance', external: false, stage: 1 };
+      return { label: 'Unavailable', stage: 1 };
     case 'ready': {
       const weeks = view.saturated ? '52+ weeks' : view.run === 1 ? '1 week' : `${view.run} weeks`;
       return {
         label: `Lv ${view.tier} · ${weeks}`,
-        href: '/finance',
-        external: false,
         stage: view.stage,
       };
     }

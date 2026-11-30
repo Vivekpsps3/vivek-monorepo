@@ -27,6 +27,10 @@ describe('return context', () => {
       '/finance/imports?start=fidelity',
       '/finance/planning/retirement',
       '/finance/spending?date=2024-02-29&pixelsDay=2024-02-29',
+      '/finance/have?t=hall&entry=town',
+      '/finance/have?t=gallery&entry=town',
+      '/finance/have?t=study&entry=town',
+      '/town?building=treasury',
     ]) {
       expect(returnPath(path)).withContext(path).toBe(path);
     }
@@ -42,6 +46,8 @@ describe('return context', () => {
     expect(returnPath('/finance/imports?start=bank&reattach=4&reattach_file=statement.csv&account=private'))
       .toBe('/finance/imports?start=bank');
     expect(returnPath('/finance/imports?start=other')).toBe('/finance/imports');
+    expect(returnPath('/finance/have?t=gallery&entry=town&entry=external&from=2026-10-01&q=private&account=private&position=9'))
+      .toBe('/finance/have?t=gallery');
     expect(returnPath('/finance/bills?kind=bill&kind=subscription&order=private&status=inactive&edit=42#private'))
       .toBe('/finance/bills?status=inactive');
     expect(returnPath('/media/library?kind=artist&kind=book&q=private&tag=private&offset=24&expanded=42'))

@@ -98,19 +98,21 @@ describe('Town exterior model', () => {
     for (const kind of ['unfounded', 'rich'] as const) {
       const items = faces(kind);
       expect(items.map(item => item.district)).toEqual(jasmine.arrayContaining([...DISTRICTS.map(district => district.id)]));
-      expect(byId(items, 'library').href).toBe('/town/library');
-      expect(byId(items, 'inn').href).toBe('/travel/terminal');
-      expect(byId(items, 'clinic').href).toBe('/town/clinic');
-      expect(byId(items, 'gym').href).toBe('/town/gym');
-      expect(byId(items, 'theater').href).toBe('/media/library?kind=movie');
-      expect(byId(items, 'music').href).toBe('/media/library?kind=artist');
-      expect(byId(items, 'arcade').href).toBe('/media/library?kind=game&entry=play');
-      expect(byId(items, 'treasury').href).toContain('/finance/');
+      expect(byId(items, 'library').path).toBe('/town/library');
+      expect(byId(items, 'inn').path).toBe('/travel/terminal');
+      expect(byId(items, 'clinic').path).toBe('/town/clinic');
+      expect(byId(items, 'gym').path).toBe('/town/gym');
+      expect(byId(items, 'theater')).toEqual(jasmine.objectContaining({ path: '/media/library', query: { kind: 'movie' } }));
+      expect(byId(items, 'music')).toEqual(jasmine.objectContaining({ path: '/media/library', query: { kind: 'artist' } }));
+      expect(byId(items, 'arcade')).toEqual(jasmine.objectContaining({ path: '/media/library', query: { kind: 'game', entry: 'play' } }));
+      expect(byId(items, 'treasury')).toEqual(jasmine.objectContaining({
+        path: '/finance/have', query: { t: 'hall', entry: 'town' }, control: 'link',
+      }));
       expect(byId(items, 'clinic').control).toBe('link');
       expect(byId(items, 'home').control).toBe('link');
-      expect(byId(items, 'home').href).toBe('/town/home/living');
+      expect(byId(items, 'home').path).toBe('/town/home/living');
       expect(byId(items, 'hall').control).toBe('link');
-      expect(byId(items, 'hall').href).toBe('/town/hall');
+      expect(byId(items, 'hall').path).toBe('/town/hall');
     }
     expect(byId(faces('unfounded'), 'slot-0').control).toBe('habit');
     expect(byId(faces('unfounded'), 'slot-0').name).toBe('Empty lot');
@@ -130,15 +132,15 @@ describe('Town exterior model', () => {
     expect(byId(ready, 'clinic').label).toBe('Open');
     expect(byId(ready, 'clinic').landmark).toEqual({ href: '/town/exterior/landmarks.svg#clinic', state: '2' });
     expect(byId(ready, 'gym').landmark).toEqual({ href: '/town/exterior/landmarks.svg#gym', state: '1' });
-    expect(byId(ready, 'clinic').href).toBe('/town/clinic');
+    expect(byId(ready, 'clinic').path).toBe('/town/clinic');
     expect(`${byId(ready, 'clinic').name} ${byId(ready, 'clinic').label}`).not.toMatch(/\d/);
 
     const unavailable = faces('founded', { state: 'unavailable' });
     expect(byId(unavailable, 'clinic').label).toBe('Unavailable');
     expect(byId(unavailable, 'clinic').landmark).toEqual({ href: '/town/exterior/landmarks.svg#clinic', state: '1' });
     expect(byId(unavailable, 'gym').landmark).toEqual({ href: '/town/exterior/landmarks.svg#gym', state: '1' });
-    expect(byId(unavailable, 'clinic').href).toBe('/town/clinic');
-    expect(byId(unavailable, 'gym').href).toBe('/town/gym');
+    expect(byId(unavailable, 'clinic').path).toBe('/town/clinic');
+    expect(byId(unavailable, 'gym').path).toBe('/town/gym');
     expect(byId(unavailable, 'clinic').label).not.toMatch(/Lv|\d/);
   });
 

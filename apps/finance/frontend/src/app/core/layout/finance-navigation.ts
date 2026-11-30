@@ -12,6 +12,7 @@ export const financeCalendarPath = '/finance/spending?t=calendar';
 export const financeBillsPath = '/finance/bills';
 export const financePayPath = '/finance/pay';
 export const financeImportsPath = '/finance/imports';
+export const townTreasuryEntry = { path: '/finance/have', query: { t: 'hall', entry: 'town' } } as const;
 
 const importStarts = new Set(['bank', 'fidelity']);
 

@@ -6,10 +6,8 @@
   <span class="label name" [title]="view().name">{{ view().name }}</span>
   <span class="label sub-label">{{ view().label }}</span>
 </ng-template>
-@if (view().external) {
-  <a class="tile" [href]="view().link"><ng-container [ngTemplateOutlet]="contents" /></a>
-} @else if (view().link) {
-  <a class="tile" [routerLink]="view().link"><ng-container [ngTemplateOutlet]="contents" /></a>
+@if (view().link) {
+  <a class="tile" [routerLink]="view().link" [queryParams]="view().query"><ng-container [ngTemplateOutlet]="contents" /></a>
 } @else if (lot()?.state === 'locked') {
   <div class="tile"><ng-container [ngTemplateOutlet]="contents" /></div>
 } @else {

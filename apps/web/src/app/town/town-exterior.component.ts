@@ -147,9 +147,14 @@ export class TownExteriorComponent {
     });
     afterNextRender(() => {
       this.watchScene(destroyRef);
-      if (this.returns.view('/town')?.focus !== 'inn') return;
-      this.showDistrict('harbor');
-      this.focusInspected('inn');
+      const saved = this.returns.view('/town')?.focus;
+      if (saved === 'inn') {
+        this.showDistrict('harbor');
+        this.focusInspected(saved);
+      } else if (saved === 'treasury' || (this.params().get('building') === 'treasury' && !this.inspected())) {
+        this.showDistrict('civic');
+        this.focusInspected('treasury');
+      }
     });
     this.session.user$.pipe(
       map(user => user?.id ?? null),
@@ -211,11 +216,7 @@ export class TownExteriorComponent {
       this.showDistrict(building.district);
       return;
     }
-    if (building.control === 'external') {
-      void this.router.navigateByUrl(building.href);
-      return;
-    }
-    this.rememberHarbor(building);
+    this.rememberEntrance(building);
     void this.router.navigate([building.path], {
       queryParams: building.query ?? undefined,
       state: this.harborSource(building),
@@ -226,8 +227,8 @@ export class TownExteriorComponent {
     return building.id === 'inn' ? this.returns.link('/town') : undefined;
   }
 
-  protected rememberHarbor(building: ExteriorBuilding, event?: MouseEvent): void {
-    if (building.id !== 'inn') return;
+  protected rememberEntrance(building: ExteriorBuilding, event?: MouseEvent): void {
+    if (building.id !== 'inn' && building.id !== 'treasury') return;
     if (event && (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
     this.returns.saveView('/town', building.id);
   }

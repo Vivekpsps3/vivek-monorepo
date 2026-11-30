@@ -26,6 +26,8 @@ Use the owning component or service.
 Decrypted financial data stays in the browser. Preserve owner/session/collection
 eligibility at publication, immediate lock clearing, expected revisions and encrypted
 format/AAD compatibility. A timeout or an entry-time unlock check alone is insufficient.
+Town's Treasury enters the guarded Accounts hall. Its room navigation preserves
+the public entry coordinate through the vault gate and gallery selections.
 Keep one authoritative record store and calculation/import engine. Name search, the accounts hall, the treasury gallery, and planning study read published views and do not rebuild the dashboard, keep another ledger, or price a quote.
 
 Before extracting a service, identify duplicated decisions and actual consumers.

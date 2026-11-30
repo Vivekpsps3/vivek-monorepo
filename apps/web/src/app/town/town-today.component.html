@@ -34,11 +34,7 @@
   <div class="row treasury">
     <span>Treasury</span>
     @if (treasuryFace(); as face) {
-      @if (face.external) {
-        <a [href]="face.href">{{ face.label }}</a>
-      } @else {
-        <a [routerLink]="face.href">{{ face.label }}</a>
-      }
+      <a [routerLink]="treasuryEntry.path" [queryParams]="treasuryEntry.query" [attr.aria-label]="'Treasury · ' + face.label">{{ face.label }}</a>
     }
   </div>
 </div>
