@@ -64,7 +64,7 @@ export class PrivateLayoutComponent {
   private readonly router = inject(Router);
   readonly apps = [
     { label: 'Hub', href: '/hub', sections: [{ label: 'Agenda', link: '/hub/agenda' }] },
-    { label: 'Health', href: '/town/clinic', homeLabel: 'Clinic', sections: [
+    { label: 'Health', href: '/town/clinic', sections: [
       { label: 'Clinic', link: '/town/clinic' },
       { label: 'Gym', link: '/town/gym' },
     ] },
@@ -81,7 +81,7 @@ export class PrivateLayoutComponent {
       { label: 'World', link: '/town/world' },
     ] },
     { label: 'Pixels', href: '/pixels', sections: [{ label: 'Life', link: '/pixels/life' }] },
-  ].map((app: { label: string; href: string; homeLabel?: string; sections: readonly UiSectionNavItem[] }) => ({
+  ].map((app: { label: string; href: string; sections: readonly UiSectionNavItem[] }) => ({
     ...app,
     destinations: app.sections
       .filter(item => item.link !== app.href)

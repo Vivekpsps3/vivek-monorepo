@@ -31,7 +31,7 @@ browser-local transaction dates and owner-bound vault return for Health.
 Health checks are admin-only, owner-bound and visibility-throttled. Share source
 responses and test request counts; bounded reuse must preserve result semantics.
 
-The app switcher reuses canonical app-local destinations and respects app guards.
+The app switcher lists app home pages before canonical section links and respects app guards.
 Hub pins store allowlisted destination IDs per owner and device. Reset restores
 the default order.
 Canceled navigation preserves browser history. Verify refresh and keyboard focus.
