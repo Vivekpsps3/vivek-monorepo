@@ -1,9 +1,72 @@
-.theme-choices {
-  border: 0;
+:host {
+  display: grid;
+  gap: var(--space-4);
+}
+
+h1, .scene-panel p {
   margin: 0;
-  padding: 0;
+}
+
+.scene-panel, .season-choice {
   display: grid;
   gap: var(--space-2);
+  min-width: 0;
+}
+
+.scene-choices, .scene-actions, .theme-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.scene-choices {
+  align-items: end;
+  column-gap: var(--space-4);
+}
+
+.season-choice {
+  flex: 1 1 10rem;
+}
+
+.season-choice select {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  background: var(--surface-elevated);
+  font: inherit;
+}
+
+.scene-preview {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface-2);
+}
+
+.scene-help {
+  color: var(--text-secondary);
+}
+
+.scene-help summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.scene-help p + p {
+  margin-top: var(--space-2);
+}
+
+.theme-choices {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  column-gap: var(--space-4);
 }
 
 .theme-choices legend {
@@ -49,39 +112,4 @@
   height: 4px;
   border-radius: var(--radius-sm);
   background: var(--accent);
-}
-
-.season-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-}
-
-.season-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 4px 12px;
-  color: var(--text);
-  font: inherit;
-  font-weight: 600;
-  text-decoration: none;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-sm);
-}
-
-button.season-action { cursor: pointer; }
-.season-action:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
-#town-season-help, #town-sound-help, [data-season-preview] { color: var(--text-secondary); }
-
-@media (max-width: 640px) {
-  .theme-choice input {
-    width: 44px;
-    height: 44px;
-  }
 }
