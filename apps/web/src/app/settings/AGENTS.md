@@ -17,7 +17,7 @@ on a failed operation and use the existing confirmation and button controls.
 
 Town season, sound, volume, motion, and decoration are one owner-keyed device
 preference in [scene appearance](../platform/scene-appearance.ts). Appearance
-previews Automatic, Default, Spring, Summer, Autumn, and Winter until Save.
+keeps season and sound in one device preview until Apply appearance.
 Automatic uses March through May, June through August, September through
 November, and December through February. Game writes mute, volume, motion, and
 decoration immediately and does not commit an open season preview. Sound stays

@@ -46,22 +46,29 @@ test.describe('Town season and ambience', () => {
     expect(me.user.id).toBe(1);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     const season = page.locator('[data-town-season]');
-    await expect(season.getByRole('radio', { name: 'Automatic' })).toBeChecked();
+    const picker = season.getByRole('combobox', { name: 'Town season' });
+    await expect(picker).toHaveValue('automatic');
     await expect(season.locator('[data-season-preview]')).toContainText('Automatic, Spring');
     await expect(season.locator('[data-season-preview]')).toContainText('Day');
-    await expect(season).toContainText('March through May');
-    await expect(season).toContainText('does not change today’s Town date');
+    await expect(season.getByRole('button', { name: 'Apply appearance' })).toBeInViewport({ ratio: 1 });
+    await info.attach('appearance-1280-light', { body: await page.screenshot(), contentType: 'image/png' });
+    const help = season.locator('details');
+    await expect(help).not.toHaveAttribute('open', '');
+    await help.locator('summary').press('Enter');
+    await expect(help.getByText(/March through May/)).toBeVisible();
+    await expect(help).toContainText('Seasons do not change today’s Town date.');
+    await help.locator('summary').press('Enter');
 
-    await season.getByRole('radio', { name: 'Winter' }).focus();
-    await page.keyboard.press('Space');
+    await picker.press('End');
+    await expect(picker).toHaveValue('winter');
     await expect(season.getByText('Unsaved preview')).toBeVisible();
     await expect(season.locator('[data-season-preview]')).toContainText('Winter');
     await page.getByRole('button', { name: 'Discard preview' }).press('Enter');
-    await expect(season.getByRole('radio', { name: 'Automatic' })).toBeChecked();
+    await expect(picker).toHaveValue('automatic');
+    await expect(picker).toBeFocused();
     await expect(season.getByText('Unsaved preview')).toHaveCount(0);
 
-    await season.getByRole('radio', { name: 'Winter' }).focus();
-    await page.keyboard.press('Space');
+    await picker.press('End');
     await page.getByRole('link', { name: 'See on Town' }).click();
     await expect(page).toHaveURL(/\/town$/);
     const viewport = page.locator('.viewport');
@@ -75,18 +82,17 @@ test.describe('Town season and ambience', () => {
     await expect(page.locator('[data-scene-presentation]')).not.toContainText('Unsaved preview');
 
     await page.goto('/settings/appearance');
-    await season.getByRole('radio', { name: 'Winter' }).click();
-    const saveSeason = page.getByRole('button', { name: 'Save season' });
-    await expect(saveSeason).toBeEnabled();
-    await saveSeason.press('Enter');
-    await expect(page.getByText('Season saved on this device.')).toBeFocused();
-    for (const name of ['Winter', 'Save season', 'See on Town']) {
-      const box = await page.locator('[data-town-season]').locator('label, button, a').filter({ hasText: name }).boundingBox();
-      expect(box?.height).toBeGreaterThanOrEqual(44);
+    await picker.press('End');
+    const apply = page.getByRole('button', { name: 'Apply appearance' });
+    await expect(apply).toBeEnabled();
+    await apply.press('Enter');
+    await expect(page.getByText('Appearance applied on this device.')).toBeFocused();
+    for (const control of [picker, apply, season.getByRole('link', { name: 'See on Town' })]) {
+      expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(44);
     }
     await page.clock.setFixedTime(new Date('2026-06-01T19:00:00Z'));
     await page.reload();
-    await expect(season.getByRole('radio', { name: 'Winter' })).toBeChecked();
+    await expect(picker).toHaveValue('winter');
     await expect(season.locator('[data-season-preview]')).toContainText('Winter');
     await expect(season.locator('[data-season-preview]')).not.toContainText('Summer');
     const stored = await page.evaluate(() => ({
@@ -98,7 +104,7 @@ test.describe('Town season and ambience', () => {
     });
     await page.evaluate(() => localStorage.setItem('town.scene.v1.2', JSON.stringify({ season: 'spring', sound: true })));
     await page.reload();
-    await expect(season.getByRole('radio', { name: 'Winter' })).toBeChecked();
+    await expect(picker).toHaveValue('winter');
     expect(await page.evaluate(() => localStorage.getItem('town.scene.v1.2'))).toContain('spring');
 
     await page.getByRole('link', { name: 'See on Town' }).click();
@@ -157,13 +163,42 @@ test.describe('Town season at 390', () => {
     const season = page.locator('[data-town-season]');
     await expect(season.locator('[data-season-preview]')).toContainText('Night');
     await expect(season.locator('[data-season-preview]')).toContainText('Autumn');
-    await season.getByRole('radio', { name: 'Summer' }).tap();
-    await season.getByRole('checkbox', { name: 'Town sound' }).tap();
+    const picker = season.getByRole('combobox', { name: 'Town season' });
+    const sound = season.getByRole('checkbox', { name: 'Town sound' });
+    const apply = season.getByRole('button', { name: 'Apply appearance' });
+    await expect(apply).toBeDisabled();
+    await expect(picker).toBeInViewport({ ratio: 1 });
+    await expect(apply).toBeInViewport({ ratio: 1 });
+    await info.attach('appearance-390-dark', { body: await page.screenshot(), contentType: 'image/png' });
+    await picker.selectOption('summer');
+    await sound.tap();
     await expect(season.getByText('Unsaved preview')).toBeVisible();
-    const save = page.getByRole('button', { name: 'Save season' });
-    expect((await save.boundingBox())?.height).toBeGreaterThanOrEqual(44);
-    await save.tap();
-    await expect(page.getByText('Season saved on this device.')).toBeVisible();
+    await expect(apply).toBeEnabled();
+    await expect(apply).toBeInViewport({ ratio: 1 });
+    expect((await apply.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    await page.evaluate(() => {
+      const setItem = Storage.prototype.setItem;
+      document.documentElement.dataset.blockSceneWrite = 'true';
+      Storage.prototype.setItem = function(key, value) {
+        if (key === 'town.scene.v1.1' && document.documentElement.dataset.blockSceneWrite) {
+          throw new DOMException('Synthetic storage failure', 'QuotaExceededError');
+        }
+        setItem.call(this, key, value);
+      };
+    });
+    await apply.tap();
+    const error = season.getByRole('alert');
+    await expect(error).toBeFocused();
+    await expect(error).toContainText('The preview stays in this session.');
+    await expect(season.getByText('Unsaved preview')).toBeVisible();
+    await expect(picker).toHaveValue('summer');
+    await expect(sound).toBeChecked();
+    expect(await page.evaluate(() => localStorage.getItem('town.scene.v1.1'))).toBeNull();
+    await page.evaluate(() => delete document.documentElement.dataset.blockSceneWrite);
+    await apply.tap();
+    await expect(season.getByRole('status')).toBeFocused();
+    await expect(season.getByRole('status')).toHaveText('Appearance applied on this device.');
+    await expect(error).toHaveCount(0);
     const settingsScan = await new AxeBuilder({ page }).include('app-appearance-section').analyze();
     expect(settingsScan.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
     await info.attach('town-scene-390-appearance', { body: await page.screenshot(), contentType: 'image/png' });
@@ -185,6 +220,67 @@ test.describe('Town season at 390', () => {
     expect(await townFacts(page)).toEqual(before);
     await info.attach('town-scene-390-night', { body: await page.screenshot(), contentType: 'image/png' });
   });
+});
+
+test.describe('Town appearance layout and theme', () => {
+  test.use({ timezoneId: 'America/Los_Angeles', hasTouch: true });
+
+  for (const [width, height, colorScheme, zoom] of [
+    [390, 844, 'light', false],
+    [1280, 800, 'dark', false],
+    [320, 844, 'dark', true],
+  ] as const) {
+    test(`keeps the appearance and theme controls usable at ${width} ${colorScheme}${zoom ? ' with enlarged text' : ''}`, async ({ page, request }, info) => {
+      expect((await request.post('/e2e/reset?seed=town')).ok()).toBeTruthy();
+      await page.clock.setFixedTime(new Date('2026-10-29T19:00:00Z'));
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.addInitScript(theme => localStorage.setItem('suite-theme', theme), colorScheme);
+      await page.setViewportSize({ width, height });
+      await page.goto('/settings/appearance');
+      if (zoom) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      const panel = page.locator('[data-town-season]');
+      const picker = panel.getByRole('combobox', { name: 'Town season' });
+      const sound = panel.getByRole('checkbox', { name: 'Town sound' });
+      const apply = panel.getByRole('button', { name: 'Apply appearance' });
+      const discard = panel.getByRole('button', { name: 'Discard preview' });
+      await expect(picker).toBeInViewport({ ratio: 1 });
+      await expect(apply).toBeDisabled();
+      await expect(discard).toBeDisabled();
+      if (!zoom) await expect(apply).toBeInViewport({ ratio: 1 });
+      for (const control of [picker, apply, discard]) {
+        expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      }
+      expect(await sound.evaluate(el => (el as HTMLInputElement).labels?.[0].getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+      await info.attach(`appearance-${width}-${colorScheme}`, { body: await page.screenshot(), contentType: 'image/png' });
+
+      if (width === 1280) await sound.press('Space');
+      else await sound.tap();
+      await expect(sound).toBeChecked();
+      await expect(apply).toBeEnabled();
+      if (!zoom) await expect(apply).toBeInViewport({ ratio: 1 });
+      if (width === 1280) await discard.press('Enter');
+      else await discard.tap();
+      await expect(picker).toBeFocused();
+      await expect(picker).toHaveValue('automatic');
+      await expect(sound).not.toBeChecked();
+      await expect(apply).toBeDisabled();
+
+      const nextTheme = colorScheme === 'light' ? 'Dark' : 'Light';
+      await page.getByRole('radio', { name: nextTheme }).tap();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', nextTheme.toLowerCase());
+      await expect(picker).toHaveValue('automatic');
+      await expect(sound).not.toBeChecked();
+      expect(await page.evaluate(() => localStorage.getItem('town.scene.v1.1'))).toBeNull();
+      const scan = await new AxeBuilder({ page }).include('app-appearance-section').analyze();
+      expect(scan.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
+
+      await panel.getByRole('link', { name: 'See on Town' }).tap();
+      await expect(page.locator('.viewport')).toHaveAttribute('data-season', 'autumn');
+      await expect(page.locator('.viewport')).toHaveAttribute('data-ambience', 'still');
+      await expect(page.locator('html')).toHaveAttribute('data-theme', nextTheme.toLowerCase());
+    });
+  }
 });
 
 test.describe('Town scene live ambience', () => {
@@ -213,7 +309,7 @@ test.describe('Town scene live ambience', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/settings/appearance');
     await page.locator('[data-town-season]').getByRole('checkbox', { name: 'Town sound' }).check();
-    await page.getByRole('button', { name: 'Save season' }).click();
+    await page.getByRole('button', { name: 'Apply appearance' }).click();
     await page.getByRole('link', { name: 'See on Town' }).click();
     const viewport = page.locator('.viewport');
     await expect(viewport).toHaveAttribute('data-ambience', 'live');

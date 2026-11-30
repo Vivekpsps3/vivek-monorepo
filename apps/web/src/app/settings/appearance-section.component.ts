@@ -1,14 +1,13 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, OnInit, inject, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, effect, OnInit, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { ThemeService, UiCardComponent, type ThemeChoice } from '@vivek/ui';
+import { ThemeService, UiButtonComponent, UiCardComponent, type ThemeChoice } from '@vivek/ui';
 import { SceneAppearanceService } from '../platform/scene-appearance.service';
 import type { SeasonChoice } from '../platform/scene-appearance';
 
 @Component({
   selector: 'app-appearance-section',
   standalone: true,
-  imports: [UiCardComponent, RouterLink],
+  imports: [UiButtonComponent, UiCardComponent],
   templateUrl: './appearance-section.component.html',
   styleUrl: './appearance-section.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,7 +15,7 @@ import type { SeasonChoice } from '../platform/scene-appearance';
 export class AppearanceSectionComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly seasonControl = viewChild<ElementRef<HTMLSelectElement>>('seasonControl');
   private readonly savedNote = viewChild<ElementRef<HTMLElement>>('savedNote');
   private readonly saveError = viewChild<ElementRef<HTMLElement>>('saveError');
 
@@ -37,6 +36,13 @@ export class AppearanceSectionComponent implements OnInit {
     { value: 'winter', label: 'Winter' },
   ];
 
+  constructor() {
+    effect(() => {
+      this.scene.owner();
+      this.notice.set('');
+    });
+  }
+
   ngOnInit(): void {
     this.theme.choice$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.cdr.markForCheck());
   }
@@ -45,9 +51,11 @@ export class AppearanceSectionComponent implements OnInit {
     this.theme.set(theme);
   }
 
-  previewSeason(season: SeasonChoice): void {
+  previewSeason(value: string): void {
+    const choice = this.seasonChoices.find(({ value: season }) => season === value);
+    if (!choice) return;
     this.notice.set('');
-    this.scene.preview({ season });
+    this.scene.preview({ season: choice.value });
   }
 
   previewSoundFrom(event: Event): void {
@@ -59,7 +67,7 @@ export class AppearanceSectionComponent implements OnInit {
   save(): void {
     this.notice.set('');
     const ok = this.scene.save();
-    if (ok) this.notice.set('Season saved on this device.');
+    if (ok) this.notice.set('Appearance applied on this device.');
     this.cdr.detectChanges();
     (ok ? this.savedNote() : this.saveError())?.nativeElement.focus();
   }
@@ -67,7 +75,6 @@ export class AppearanceSectionComponent implements OnInit {
   discard(): void {
     this.notice.set('');
     this.scene.discard();
-    const season = this.scene.effective().season;
-    this.host.nativeElement.querySelector<HTMLInputElement>(`input[name="town-season"][value="${season}"]`)?.focus();
+    this.seasonControl()?.nativeElement.focus();
   }
 }
