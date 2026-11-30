@@ -5,6 +5,7 @@ import { safeNextPathFrom } from './after-auth';
 import { SESSION_CONTEXT } from './session-context';
 
 const spendingTabs = ['activity', 'calendar', 'review', 'imports', 'spend', 'pay'];
+const treasuryTabs = ['hall', 'gallery', 'study'];
 const flag = ['1'];
 const recordId = (value: string) => /^[1-9]\d{0,15}$/.test(value) && Number.isSafeInteger(Number(value));
 const month = (value: string) => /^(?!0000)\d{4}-(?:0[1-9]|1[0-2])$/.test(value);
@@ -36,7 +37,7 @@ const townFurniture = {
 const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>>> = {
   '/finance': {},
   '/finance/embed': {},
-  '/finance/have': { t: ['sheet', 'balance', 'assets', 'liabilities', 'holdings', 'hall', 'gallery', 'study'], entry: ['town'] },
+  '/finance/have': { t: ['sheet', 'balance', 'assets', 'liabilities', 'holdings', ...treasuryTabs], entry: ['town'] },
   '/finance/spending': {
     t: spendingTabs, v: ['all', 'income', 'spending'], month: value => value === 'all' || month(value),
     date: isReturnDate, from: isReturnDate, through: isReturnDate, pixelsDay: isReturnDate,
@@ -151,6 +152,11 @@ export function returnPath(next: string): string | null {
     const [value, ...duplicates] = url.searchParams.getAll(key);
     if (value === undefined || duplicates.length) continue;
     if (typeof rule === 'function' ? rule(value) : rule.includes(value)) query.set(key, value);
+  }
+  if (pathname === '/finance/have') {
+    // Treasury rooms resume after the Town entrance. Direct Finance retains its Accounts fallback.
+    if (!treasuryTabs.includes(query.get('t') ?? '')) query.delete('entry');
+    else if (!query.has('entry')) query.delete('t');
   }
   const suffix = query.toString();
   return suffix ? pathname + '?' + suffix : pathname;
