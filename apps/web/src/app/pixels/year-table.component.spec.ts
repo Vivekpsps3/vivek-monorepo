@@ -14,7 +14,7 @@ describe('Year table', () => {
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
-  it('emits the date from a click or Enter and leaves null finance blank', () => {
+  it('uses one native date button in the tab order and leaves null finance blank', () => {
     const { fixture, el } = render([
       view({ date: '2026-08-15', channels: { town: 2, media: 1, trip: 1, fin: null }, dominant: 'town' }),
       view({ date: '2026-08-16', channels: { town: 0, media: 0, trip: 0, fin: 0 }, dominant: null, level: 0 }),
@@ -23,17 +23,23 @@ describe('Year table', () => {
     const selected = jasmine.createSpy('selected');
     fixture.componentInstance.selected.subscribe(selected);
     const row = el.querySelector('tbody tr') as HTMLTableRowElement;
-    expect(row.tabIndex).toBe(0);
+    expect(row.hasAttribute('tabindex')).toBeFalse();
+    const firstButton = row.querySelector('button')!;
+    expect(firstButton.tabIndex).toBe(0);
     const cells = [...row.children].map(cell => cell.textContent?.trim());
     expect(cells[6]).toBe('');
     expect(cells).toContain('Town');
-    row.click();
-    expect(selected).toHaveBeenCalledOnceWith('2026-08-15');
-    selected.calls.reset();
-    row.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    firstButton.click();
     expect(selected).toHaveBeenCalledOnceWith('2026-08-15');
     const second = el.querySelectorAll('tbody tr')[1];
-    expect(second?.querySelector('td:nth-child(7)')?.textContent?.trim()).toBe('over budget pace');
+    const nextButton = second.querySelector('button')!;
+    expect(nextButton.tabIndex).toBe(-1);
+    firstButton.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(nextButton);
+    expect(firstButton.tabIndex).toBe(-1);
+    expect(nextButton.tabIndex).toBe(0);
+    expect(second.querySelector('td:nth-child(7)')?.textContent?.trim()).toBe('over budget pace');
   });
 
 });

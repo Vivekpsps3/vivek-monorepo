@@ -1,5 +1,5 @@
 <div class="scroll">
-  <table>
+  <table aria-describedby="pixels-year-table-keys">
     <caption>Year in a table</caption>
     <thead>
       <tr>
@@ -15,9 +15,25 @@
     </thead>
     <tbody>
       @for (day of rows(); track day.date) {
-        <tr [attr.data-date]="day.date" tabindex="0" (click)="choose(day.date)" (keydown.enter)="$event.preventDefault(); choose(day.date)">
+        <tr [attr.data-date]="day.date">
           <th scope="row">
-            <time [attr.datetime]="day.date">{{ heading(day.date) }}</time>
+            <button
+              type="button"
+              [attr.data-table-date]="day.date"
+              [attr.tabindex]="tabDate() === day.date ? 0 : -1"
+              [attr.aria-current]="currentDate() === day.date ? 'true' : null"
+              (click)="choose(day.date)"
+              (keydown)="onKeydown($event, day.date, $index)"
+            >
+              <time [attr.datetime]="day.date">{{ heading(day.date) }}</time>
+              @if (day.today) {
+                <span class="day-state">Today</span>
+              } @else if (day.planned) {
+                <span class="day-state">Planned trip</span>
+              } @else if (day.future) {
+                <span class="day-state">Future</span>
+              }
+            </button>
           </th>
           <td>{{ day.level }} of 4</td>
           <td>{{ activities(day) }}</td>
@@ -38,3 +54,7 @@
     </tbody>
   </table>
 </div>
+<p id="pixels-year-table-keys" class="key-help">
+  Use Up and Down for days, Page Up and Page Down for months, or Home and End for the year’s first and last dates.
+  Press Enter or Space to select.
+</p>

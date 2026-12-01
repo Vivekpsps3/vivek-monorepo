@@ -124,7 +124,7 @@ describe('Year page', () => {
     }, 'locked').days.find(day => day.date === date)!);
     expect(el.querySelector('.day-detail')?.getAttribute('data-score-vector')).toBe(expected);
     expect(expected).toContain('"town":1');
-    const input = el.querySelector('input');
+    const input = el.querySelector<HTMLInputElement>('.redate input');
     expect(input).not.toBeNull();
     input!.value = '2026-02-31';
     input!.dispatchEvent(new Event('input'));
@@ -144,7 +144,7 @@ describe('Year page', () => {
     harness.detectChanges();
     await harness.fixture.whenStable();
     harness.detectChanges();
-    expect(el.querySelector('input')?.value ?? '').toBe('');
+    expect(el.querySelector<HTMLInputElement>('.redate input')?.value ?? '').toBe('');
     expect(el.querySelector('.day-detail')?.getAttribute('data-score-vector')).toBe(expected);
     expect(el.textContent).not.toContain('Foreign concept');
   });

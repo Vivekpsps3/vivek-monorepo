@@ -26,7 +26,7 @@
       }
     </div>
     @if (!pageMode()) {
-      <a class="open-day" routerLink="/pixels/day" [queryParams]="dayParams()" [state]="openState()">Open this day</a>
+      <a class="open-day" data-open-year-day routerLink="/pixels/day" [queryParams]="dayParams()" [state]="openState()">Open this day</a>
       @if (preview(); as preview) {
         <app-memory-preview [preview]="preview" />
       }

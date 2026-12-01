@@ -8,7 +8,7 @@ import { AtlasNoteComponent } from './atlas-note.component';
 import { DayDetailComponent } from './day-detail.component';
 import { PixelsLegendComponent } from './pixels-legend.component';
 import { PixelsDataService } from './pixels-data.service';
-import { clampYearDay, yearOf } from './pixels-dates';
+import { clampYearDay, isIsoDate, yearOf } from './pixels-dates';
 import { sourceNotices, withoutFinance, yearScreenState, yearStats } from './pixels-model';
 import { PixelsPreferences } from './pixels-preferences';
 import type { AnnotationChange, DayFactsStatus, PixelDayFacts, PixelsSnapshot } from './pixels.types';
@@ -40,6 +40,8 @@ function yearKey(year: number): string {
 })
 export class YearPageComponent {
   @ViewChild(YearGridComponent) private yearGrid?: YearGridComponent;
+  @ViewChild(YearTableComponent) private yearTable?: YearTableComponent;
+  @ViewChild('exactDate') private exactDate?: ElementRef<HTMLInputElement>;
   private readonly data = inject(PixelsDataService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -51,6 +53,8 @@ export class YearPageComponent {
   readonly today = todayIsoDate();
   readonly year = signal(yearOf(this.today));
   readonly day = signal<string | null>(null);
+  protected readonly pickerValue = computed(() => this.day()
+    ?? (this.year() === yearOf(this.today) ? this.today : yearKey(this.year()) + '-01-01'));
   readonly notice = signal<string | null>(null);
   readonly phone = signal(false);
   private readonly phase = signal<HubCardState>('loading');
@@ -67,6 +71,8 @@ export class YearPageComponent {
   private correcting = false;
   private returnFrame = 0;
   private returnFocus: string | null = null;
+  private pickerSelection: string | null = null;
+  private pendingOpen: string | null = null;
   private returnView: ReturnType<ReturnContext['view']> = null;
 
   protected unlockSource(): string {
@@ -152,12 +158,25 @@ export class YearPageComponent {
     });
   }
 
+  protected submitDate(event: SubmitEvent, date: string): void {
+    event.preventDefault();
+    if (!isIsoDate(date) || yearOf(date) === 0) return;
+    this.pickerSelection = date;
+    this.selectDay(date);
+  }
+
   selectDay(date: string): void {
-    if (date === this.day()) return;
-    const replacing = this.day() !== null;
+    this.pendingOpen = this.phone() ? null : date;
+    if (date === this.day()) {
+      this.restoreView();
+      return;
+    }
+    if (this.pickerSelection !== date) this.pickerSelection = null;
+    const year = yearOf(date);
+    const replacing = this.day() !== null && year === this.year();
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { year: String(this.year()), day: date },
+      queryParams: { year: String(year), day: date },
       replaceUrl: replacing,
       state: replacing ? this.context.sourceState('/pixels') : this.context.link('/pixels'),
     });
@@ -208,8 +227,12 @@ export class YearPageComponent {
   }
 
   private applyYear(year: number, day: string | null): void {
-    if (day === null && year === this.year()) this.returnFocus = this.day() ?? this.returnFocus;
-    else this.returnFocus = null;
+    const previous = this.day();
+    if (!day && (year === this.year() || (previous && previous === this.pickerSelection))) {
+      this.returnFocus = previous ?? this.returnFocus;
+    } else {
+      this.returnFocus = null;
+    }
     if (year !== this.year()) {
       this.snapshot.set(null);
       this.phase.set('loading');
@@ -300,18 +323,28 @@ export class YearPageComponent {
   }
 
   private restoreView(): void {
-    if (!this.readySnapshot() || (!this.returnView && !this.returnFocus)) return;
+    if (!this.readySnapshot() || (!this.returnView && !this.returnFocus && !this.pendingOpen)) return;
     cancelAnimationFrame(this.returnFrame);
     this.returnFrame = requestAnimationFrame(() => {
       const view = this.returnView;
       this.returnView = null;
-      const focus = this.returnFocus ?? (!this.day() ? view?.focus : null);
+      const focus = this.returnFocus ?? view?.focus;
+      const open = this.day() !== null && (focus === this.day() || this.pendingOpen === this.day());
       this.returnFocus = null;
-      if (focus) {
-        if (this.yearGrid) this.yearGrid.focusDate(focus, true);
-        else this.host.nativeElement.querySelector<HTMLElement>(`[data-date="${focus}"]`)?.focus({ preventScroll: true });
-      }
+      this.pendingOpen = null;
       if (view) window.scrollTo({ top: view.top, behavior: 'instant' });
+      if (open) {
+        this.host.nativeElement.querySelector<HTMLElement>('[data-open-year-day]')?.focus({ preventScroll: !!view });
+      } else if (focus && !this.day()) {
+        if (focus === this.pickerSelection || yearOf(focus) !== this.year()) {
+          this.exactDate?.nativeElement.focus({ preventScroll: true });
+          this.pickerSelection = null;
+        } else if (this.yearGrid) {
+          this.yearGrid.focusDate(focus, true);
+        } else {
+          this.yearTable?.focusDate(focus, true);
+        }
+      }
     });
   }
 
@@ -319,7 +352,12 @@ export class YearPageComponent {
     if (typeof matchMedia !== 'function') return;
     const query = matchMedia('(max-width: 640px)');
     this.phone.set(query.matches);
-    const onChange = (event: MediaQueryListEvent) => this.phone.set(event.matches);
+    const onChange = (event: MediaQueryListEvent) => {
+      const focused = this.host.nativeElement.querySelector<HTMLElement>('app-year-grid [data-date]:focus');
+      this.phone.set(event.matches);
+      const date = focused?.dataset['date'];
+      if (date) this.yearGrid?.focusDate(date);
+    };
     query.addEventListener('change', onChange);
     this.destroyRef.onDestroy(() => query.removeEventListener('change', onChange));
   }

@@ -9,6 +9,14 @@
   (shift)="shiftYear($event)"
 />
 
+<form class="exact-date" (submit)="submitDate($event, exactDate.value)">
+  <label for="pixels-exact-date">Find a date</label>
+  <div class="exact-date__controls">
+    <input #exactDate id="pixels-exact-date" type="date" required min="0001-01-01" max="9999-12-31" [value]="pickerValue()" />
+    <button type="submit">Show day</button>
+  </div>
+</form>
+
 <ui-state
   [state]="screen()"
   thing="this year"
@@ -27,7 +35,7 @@
     }
     <div class="year-body">
       @if (preferences.view() === 'table') {
-        <app-year-table [days]="snapshot.days" (selected)="selectDay($event)" />
+        <app-year-table [days]="snapshot.days" [currentDate]="day()" (selected)="selectDay($event)" />
       } @else {
         <app-year-grid
           [year]="year()"
