@@ -106,15 +106,105 @@ test('clear filters keeps search, sort, and the collection', async ({ page, requ
   await expectCleanPage(page, violations);
 });
 
-test('Done returns focus to Filters button', async ({ page, request }) => {
-  const violations: string[] = [];
-  await addItem(request);
-  await openLibrary(page, theme, violations);
-  await openFilters(page);
-  await closeFilters(page);
-  await expect(page.locator('button[aria-controls="library-filters"]')).toBeFocused();
-  await expectCleanPage(page, violations);
-});
+for (const size of [
+  { width: 320, height: 844, theme: 'dark' },
+  { width: 390, height: 844, theme: 'light' },
+  { width: 1280, height: 800, theme: 'dark' },
+]) {
+  const { width, height } = size;
+  test.describe(`Filters on ${width} px`, () => {
+    test.use({ viewport: { width, height }, hasTouch: true });
+
+    for (const withTags of [false, true]) {
+      test(`opens at the first controls ${withTags ? 'with 20 tags' : 'without tags'}`, async ({ page, request }) => {
+        const violations: string[] = [];
+        const first = await addItem(request, { title: 'First tag fixture' });
+        if (withTags) {
+          const second = await addItem(request, { title: 'Last tag fixture' });
+          const tags = Array.from({ length: 20 }, (_, index) => `filter-tag-${String(index + 1).padStart(2, '0')}`);
+          await tagItem(request, first.id, tags.slice(0, 10));
+          await tagItem(request, second.id, tags.slice(10));
+        }
+        await openLibrary(page, size.theme, violations);
+        await expect(page.getByText('First tag fixture', { exact: true })).toBeVisible();
+        const trigger = page.locator('button[aria-controls="library-filters"]');
+        const dialog = page.getByRole('dialog', { name: 'Filters' });
+        const heading = dialog.getByRole('heading', { name: 'Filters' });
+        const state = dialog.getByLabel('State');
+        const sort = dialog.getByLabel('Sort');
+        const done = dialog.getByRole('button', { name: 'Done' });
+        const clear = dialog.getByRole('button', { name: 'Clear filters' });
+        const lastTag = dialog.getByRole('checkbox', { name: 'filter-tag-20' });
+
+        await trigger.tap();
+        await expect(dialog.getByRole('group', { name: 'Tags' }).getByRole('checkbox')).toHaveCount(withTags ? 20 : 0);
+        await expect(heading).toBeFocused();
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        await expect(state).toBeInViewport({ ratio: 1 });
+        await expect(sort).toBeInViewport({ ratio: 1 });
+        if (!withTags) {
+          await expect(dialog.getByText("No tags yet. Add tags from an item's page.")).toBeVisible();
+        }
+
+        // Tab wraps at both ends and scrolls the lower actions into view.
+        await page.keyboard.press('Shift+Tab');
+        await expect(done).toBeFocused();
+        await expect(done).toBeInViewport({ ratio: 1 });
+        await page.keyboard.press('Tab');
+        await expect(state).toBeFocused();
+        await page.keyboard.press('Tab');
+        await expect(sort).toBeFocused();
+
+        if (withTags) {
+          await sort.selectOption('title');
+          await expect(page).toHaveURL(/sort=title/);
+          await page.keyboard.press('Shift+Tab');
+          await expect(state).toBeFocused();
+          await page.keyboard.press('Shift+Tab');
+          await expect(done).toBeFocused();
+          await page.keyboard.press('Shift+Tab');
+          await expect(lastTag).toBeFocused();
+          await expect(lastTag).toBeInViewport({ ratio: 1 });
+          await page.keyboard.press('Space');
+          await expect(lastTag).toBeChecked();
+          await expect(trigger).toHaveText('Filters (1)');
+          await expect(page).toHaveURL(/tag=filter-tag-20/);
+          await page.goBack();
+          await expect(lastTag).not.toBeChecked();
+          await expect(sort).toHaveValue('title');
+          await page.goForward();
+          await expect(lastTag).toBeChecked();
+          await expect(trigger).toHaveText('Filters (1)');
+          await expect(sort).toHaveValue('title');
+        }
+
+        await page.keyboard.press('Escape');
+        await expect(dialog).toHaveCount(0);
+        await expect(trigger).toBeFocused();
+        await page.keyboard.press('Enter');
+        await expect(heading).toBeFocused();
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        await expect(state).toBeInViewport({ ratio: 1 });
+        await expect(sort).toBeInViewport({ ratio: 1 });
+        await page.keyboard.press('Shift+Tab');
+        await expect(done).toBeFocused();
+        if (withTags) {
+          await page.keyboard.press('Shift+Tab');
+          await expect(clear).toBeFocused();
+          await expect(clear).toBeInViewport({ ratio: 1 });
+          await page.keyboard.press('Enter');
+          await expect(trigger).toHaveText('Filters');
+          await expect(page).not.toHaveURL(/tag=/);
+          await expect(sort).toHaveValue('title');
+        }
+        await done.tap();
+        await expect(dialog).toHaveCount(0);
+        await expect(trigger).toBeFocused();
+        await expectCleanPage(page, violations);
+      });
+    }
+  });
+}
 
 test('old fav=1 link still works', async ({ page, request }) => {
   const violations: string[] = [];
@@ -243,15 +333,6 @@ test('Escape flushes a pending filter and returns focus', async ({ page, request
   expect(reads).toBe(before + 1);
   await page.clock.runFor(1000);
   expect(reads).toBe(before + 1);
-  await expectCleanPage(page, violations);
-});
-
-test('no tags shows hint', async ({ page, request }) => {
-  const violations: string[] = [];
-  await addItem(request);
-  await openLibrary(page, theme, violations);
-  await openFilters(page);
-  await expect(page.getByRole('dialog').getByText("No tags yet. Add tags from an item's page.")).toBeVisible();
   await expectCleanPage(page, violations);
 });
 

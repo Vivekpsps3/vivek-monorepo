@@ -150,7 +150,7 @@ function arcadeEntry(search: string): boolean {
       labelledBy="filters-title"
       (closed)="closeFilters()"
     >
-      <h2 id="filters-title">Filters</h2>
+      <h2 id="filters-title" tabindex="-1" data-dialog-initial-focus>Filters</h2>
       <ui-field label="State"
         ><select
           uiFieldControl
@@ -216,7 +216,6 @@ function arcadeEntry(search: string): boolean {
         <button
           type="button"
           class="btn btn-primary"
-          data-dialog-initial-focus
           (click)="closeFilters()"
         >
           Done
