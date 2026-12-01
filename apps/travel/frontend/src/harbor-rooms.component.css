@@ -4,30 +4,13 @@
   overflow-wrap: anywhere;
 }
 
-.harbor-scene {
-  height: 4.5rem;
-  margin: 0 0 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background:
-    linear-gradient(180deg, transparent 0 58%, var(--brass, var(--accent)) 58% 64%, transparent 64%),
-    var(--card-bg, var(--surface));
-}
-
-.harbor-toolbar,
 .harbor-room section {
   margin: 0 0 1.25rem;
 }
 
-.harbor-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.harbor-toolbar h2 {
-  margin-right: auto;
+#harbor-selection-title {
+  margin-top: 0;
+  scroll-margin-block-start: calc(var(--header-h) + var(--space-3));
 }
 
 .harbor-grid {

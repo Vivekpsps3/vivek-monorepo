@@ -184,22 +184,22 @@ export function cardKind(memory) {
   return "souvenir";
 }
 
-export function postcardLabel(memory) {
+export function postcardLabel(memory, showSpan = true) {
   const kind = cardKind(memory);
   const name = kind === "completed" ? "completed" : kind === "planned" ? "planned" : "saved";
   return [
     `Select ${name} postcard ${text(memory?.title) || "trip"}`,
     text(memory?.mark_label),
-    text(memory?.span_text),
+    showSpan ? text(memory?.span_text) : "",
   ].filter(Boolean).join(" ");
 }
 
-export function souvenirLabel(memory) {
+export function souvenirLabel(memory, showSpan = true) {
   return [
     "Saved souvenir",
     text(memory?.mark_label),
     text(memory?.title) || "trip",
-    text(memory?.span_text),
+    showSpan ? text(memory?.span_text) : "",
   ].filter(Boolean).join(" ");
 }
 
@@ -228,7 +228,7 @@ export function postcardFacts(memory, trip) {
     markLabel: text(memory?.mark_label),
     spanStart,
     spanEnd,
-    spanText: text(memory?.span_text),
+    spanText: text(memory?.span_text) || tripSpan({ start_date: spanStart, end_date: spanEnd }).text,
     agrees,
   };
 }

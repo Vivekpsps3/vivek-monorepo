@@ -26,7 +26,6 @@ export interface HallQuery {
 }
 export function hallDate(value: unknown): string;
 export function hallTrips(home: { in_progress?: unknown[]; upcoming?: unknown[]; past?: unknown[] } | null): unknown[];
-export function hallIsEmpty(home: { in_progress?: unknown[]; upcoming?: unknown[]; past?: unknown[] } | null): boolean;
 export function departureRows(home: unknown): HallLeg[];
 export function itineraryRows(home: unknown): HallDay[];
 export function legActionLabel(row: HallLeg): string;

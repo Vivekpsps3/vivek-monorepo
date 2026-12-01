@@ -91,12 +91,14 @@ describe("TerminalHallComponent", () => {
 
   afterEach(() => httpMock?.verify());
 
-  it("starts an empty hall on the flight desk and keeps manual entry", () => {
+  it("shows the hall choices and manual flight entry when there are no trips", () => {
     const { fixture } = mount();
     httpMock.expectOne("/travel/api/home").flush({ in_progress: [], upcoming: [], past: [] });
     fixture.detectChanges();
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain("No saved departures");
+    expect(text).toContain("Map room");
+    expect(text).toContain("Souvenir gallery");
     expect(text).toContain("type the times manually");
     expect(text).toContain("No trip days yet");
     expect(text).toContain("Edit times manually");

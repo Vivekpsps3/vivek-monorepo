@@ -113,8 +113,8 @@ export function ordinarySouvenirs(memories: unknown): RoomSouvenir[];
 export function plannedPostcards(memories: unknown): RoomSouvenir[];
 export function completedPostcards(memories: unknown): RoomSouvenir[];
 export function cardKind(memory: unknown): "" | "planned" | "completed" | "souvenir";
-export function postcardLabel(memory: RoomSouvenir | null | undefined): string;
-export function souvenirLabel(memory: RoomSouvenir | null | undefined): string;
+export function postcardLabel(memory: RoomSouvenir | null | undefined, showSpan?: boolean): string;
+export function souvenirLabel(memory: RoomSouvenir | null | undefined, showSpan?: boolean): string;
 export function matchingPostcard(
   memories: unknown,
   query: { trip?: number | null; card?: string } | null,

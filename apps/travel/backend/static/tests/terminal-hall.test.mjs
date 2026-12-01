@@ -6,7 +6,6 @@ import {
   clearHallDesk,
   dayActionLabel,
   departureRows,
-  hallIsEmpty,
   hallReturnPath,
   hallTrips,
   itineraryRows,
@@ -111,11 +110,10 @@ test("itinerary rows are the saved local days only", () => {
 
 test("an empty home starts with no board and no table rows", () => {
   const empty = homeWith(null);
-  assert.equal(hallIsEmpty(empty), true);
   assert.deepEqual(hallTrips(empty), []);
   assert.deepEqual(departureRows(empty), []);
   assert.deepEqual(itineraryRows(empty), []);
-  assert.equal(hallIsEmpty(null), true);
+  assert.deepEqual(hallTrips(null), []);
 });
 
 test("the same saved trip is listed once", () => {

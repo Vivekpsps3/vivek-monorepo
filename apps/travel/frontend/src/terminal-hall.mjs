@@ -39,10 +39,6 @@ export function hallTrips(home) {
   return rows;
 }
 
-export function hallIsEmpty(home) {
-  return hallTrips(home).length === 0;
-}
-
 /**
  * One row per saved leg. A missing return is not invented, and a departure
  * time is not turned into a trip end.

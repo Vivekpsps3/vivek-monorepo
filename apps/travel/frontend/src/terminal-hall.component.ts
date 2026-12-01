@@ -29,7 +29,6 @@ import {
   clearHallDesk,
   dayActionLabel,
   departureRows,
-  hallIsEmpty,
   hallReturnPath,
   itineraryRows,
   legActionLabel,
@@ -53,13 +52,12 @@ export class TerminalHallComponent {
   readonly formatDay = formatDay;
   readonly legActionLabel = legActionLabel;
   readonly dayActionLabel = dayActionLabel;
-  readonly hallIsEmpty = hallIsEmpty;
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroy = inject(DestroyRef);
   private readonly injector = inject(Injector);
-  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly confirm = inject(ConfirmService);
   private readonly returns = inject(ReturnContext);
   private readonly session = inject(SESSION_CONTEXT);
@@ -69,7 +67,6 @@ export class TerminalHallComponent {
   private handingOff = false;
   private homeEpoch = 0;
   private actionEpoch = 0;
-  private welcomed = false;
   private homeRequest?: Subscription;
   private actionRequest?: Subscription;
   @ViewChild(FlightStartComponent) private flightStart?: FlightStartComponent;
@@ -92,9 +89,17 @@ export class TerminalHallComponent {
       // A pending Back briefly selects the previous entry before the guard settles.
       // Read the source when the Terminal route is active.
       this.enteredFromHarbor = this.returns.origin() === "/town";
+      const previousRoom = this.room();
+      const room = readRoomQuery(params).room;
       this.selection.set(readHallQuery(params));
-      this.room.set(readRoomQuery(params).room);
+      this.room.set(room);
+      if (room) {
+        if (previousRoom !== room) this.focusRoomTitle();
+      } else if (previousRoom) {
+        this.focusAfterRender(previousRoom === "gallery" ? "terminal-souvenir-gallery" : "terminal-map-room", room);
+      }
     });
+    if (this.room()) this.focusRoomTitle();
     this.load();
   }
 
@@ -156,12 +161,11 @@ export class TerminalHallComponent {
   }
 
   focusObject(object: "board" | "desk" | "table"): void {
-    void this.updateQuery({ object, room: null, card: null, place: null }, true);
-    if (object === "desk") {
-      this.flightField()?.focus();
-      return;
-    }
-    document.getElementById(object === "board" ? "terminal-board" : "terminal-table")?.focus();
+    const coordinates = this.selection().object === object ? {} : { leg: null, day: null };
+    void this.updateQuery({ ...coordinates, object, room: null, card: null, place: null }, true).then(() => {
+      if (!this.ownsSession || this.room() || this.selection().object !== object) return;
+      this.focusSelectedObject();
+    });
   }
 
   async openLeg(row: HallLeg): Promise<void> {
@@ -262,7 +266,7 @@ export class TerminalHallComponent {
   }
 
   openRoom(room: "map" | "gallery"): void {
-    this.updateRoomSelection({ room, object: null, leg: null, day: null });
+    this.updateRoomSelection({ room, object: null, trip: null, leg: null, day: null });
   }
 
   updateRoomSelection(query: Params): void {
@@ -270,14 +274,7 @@ export class TerminalHallComponent {
   }
 
   closeRoom(): void {
-    const room = this.room();
-    void this.updateQuery({ room: null, card: null, place: null }, true).then(() => {
-      afterNextRender(() => {
-        if (this.destroy.destroyed) return;
-        const id = room === "gallery" ? "terminal-souvenir-gallery" : "terminal-map-room";
-        document.getElementById(id)?.focus();
-      }, { injector: this.injector });
-    });
+    this.updateRoomSelection({ room: null, trip: null, card: null, place: null });
   }
 
   whenText(row: HallLeg): string {
@@ -304,31 +301,43 @@ export class TerminalHallComponent {
     this.flightStart?.clear();
   }
 
-  private focusAfterLoad(): void {
-    const query = this.selection();
-    const rowId =
-      query.object === "board" && query.leg
-        ? "terminal-leg-" + query.leg
-        : query.object === "table" && query.trip && query.day
-          ? "terminal-day-" + query.trip + "-" + query.day
-          : "";
-    if (this.room()) return;
-    const empty = !this.error() && hallIsEmpty(this.home());
-    const failed = Boolean(this.error());
+  private focusRoomTitle(): void {
+    this.focusAfterRender("terminal-title", this.room());
+  }
+
+  private focusAfterRender(id: string, room: string): void {
     afterNextRender(() => {
-      if (this.destroy.destroyed || !this.sessionActive) return;
-      if (rowId) {
-        document.getElementById(rowId)?.focus();
-        return;
-      }
-      if (failed) {
-        document.getElementById("terminal-retry")?.focus();
-        return;
-      }
-      if (empty && !this.welcomed) {
-        this.welcomed = true;
-        this.flightField()?.focus();
-      }
+      if (this.destroy.destroyed || !this.ownsSession || this.room() !== room) return;
+      this.host.nativeElement.querySelector<HTMLElement>("#" + id)?.focus();
+    }, { injector: this.injector });
+  }
+
+  private focusSelectedObject(): void {
+    const query = this.selection();
+    if (query.object === "desk") {
+      this.flightField()?.focus();
+    } else if (query.object === "board") {
+      const row = this.chosenLeg();
+      const target = row ? "terminal-leg-" + row.transportId : "terminal-board";
+      this.host.nativeElement.querySelector<HTMLElement>("#" + target)?.focus();
+    } else if (query.object === "table") {
+      const row = this.chosenDay();
+      const target = row ? "terminal-day-" + row.tripId + "-" + row.day : "terminal-table";
+      this.host.nativeElement.querySelector<HTMLElement>("#" + target)?.focus();
+    }
+  }
+
+  private focusAfterLoad(): void {
+    if (this.room()) return;
+    if (this.error()) {
+      this.focusAfterRender("terminal-retry", "");
+      return;
+    }
+    const query = this.selection();
+    if (!query.object) return;
+    afterNextRender(() => {
+      if (this.destroy.destroyed || !this.ownsSession || this.room() || this.selection() !== query) return;
+      this.focusSelectedObject();
     }, { injector: this.injector });
   }
 }
