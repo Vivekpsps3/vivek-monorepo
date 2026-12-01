@@ -2,6 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import {
   Component,
   DestroyRef,
+  ElementRef,
   Injector,
   ViewChild,
   afterNextRender,
@@ -60,10 +61,8 @@ import type { Home } from "./travel.models";
 })
 export class HarborRoomsComponent {
   readonly room = input.required<"map" | "gallery">();
-  readonly leave = output<void>();
   readonly queryChange = output<Params>();
   readonly formatMoney = formatMoney;
-  readonly souvenirKind = cardKind;
   readonly destinationLabel = destinationLabel;
   readonly postcardLabel = postcardLabel;
   readonly souvenirLabel = souvenirLabel;
@@ -72,12 +71,12 @@ export class HarborRoomsComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly destroy = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly session = inject(SESSION_CONTEXT);
   private readonly tripSpend = inject(FinanceTripSpendRegistry);
   private readonly links = inject(TripCostLinkStore);
   private readonly ownerId = this.session.currentUser?.id;
   private sessionActive = true;
-  private welcomed = false;
   private homeEpoch = 0;
   private memoryEpoch = 0;
   private homeRequest?: Subscription;
@@ -103,11 +102,6 @@ export class HarborRoomsComponent {
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       this.selection.set(readRoomQuery(params));
     });
-    afterNextRender(() => {
-      if (this.welcomed || this.destroy.destroyed || !this.sessionActive) return;
-      this.welcomed = true;
-      document.getElementById("harbor-room-title")?.focus();
-    }, { injector: this.injector });
     this.load();
   }
 
@@ -124,7 +118,8 @@ export class HarborRoomsComponent {
   }
 
   souvenirs(): RoomSouvenir[] {
-    return ordinarySouvenirs(this.memories()?.memories);
+    const rows = ordinarySouvenirs(this.memories()?.memories);
+    return this.room() === "map" ? rows : rows.filter((memory) => cardKind(memory) === "souvenir");
   }
 
   selectedTrip(): RoomTrip | null {
@@ -133,6 +128,11 @@ export class HarborRoomsComponent {
 
   selectedMemory(): RoomSouvenir | null {
     return matchingPostcard(this.memories()?.memories, this.selection());
+  }
+
+  sameMemory(memory: RoomSouvenir): boolean {
+    const selected = this.selection();
+    return selected.trip === memory.trip_id && selected.card === cardKind(memory);
   }
 
   facts(): PostcardFacts | null {
@@ -241,6 +241,7 @@ export class HarborRoomsComponent {
     this.chosenDay.set("");
     this.selection.set({ room: this.room(), trip: row.tripId, place: row.label, card: "" });
     this.queryChange.emit({ trip: row.tripId, place: row.label || null, card: null });
+    this.focusFacts(row.tripId);
     this.reveal(row);
   }
 
@@ -250,6 +251,7 @@ export class HarborRoomsComponent {
     if (!card) return;
     this.selection.set({ room: this.room(), trip: memory.trip_id, place: "", card });
     this.queryChange.emit({ trip: memory.trip_id, card, place: null });
+    this.focusFacts(memory.trip_id);
   }
 
   selectDay(tripId: number, day: string): void {
@@ -270,13 +272,24 @@ export class HarborRoomsComponent {
     this.ferry.set(ferryRing(this.selectedTrip()));
   }
 
+  private focusFacts(tripId: number): void {
+    const room = this.room();
+    afterNextRender(() => {
+      if (this.destroy.destroyed || !this.sessionActive || this.room() !== room || this.selection().trip !== tripId) return;
+      const heading = this.host.nativeElement.querySelector<HTMLElement>("#harbor-selection-title");
+      if (!heading) return;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: "nearest" });
+    }, { injector: this.injector });
+  }
+
   private reveal(row: MapDestination): void {
     afterNextRender(() => {
       if (this.destroy.destroyed || this.room() !== "map") return;
       const index = this.mapPlaces().findIndex(
         (place) => place.label === row.label && place.kindLabel === row.kindLabel,
       );
-      if (index >= 0) this.mapView?.show(index);
+      if (index >= 0) this.mapView?.show(index, false);
     }, { injector: this.injector });
   }
 

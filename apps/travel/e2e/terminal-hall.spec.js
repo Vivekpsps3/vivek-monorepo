@@ -25,12 +25,9 @@ function tripIds(home) {
   return [...home.in_progress, ...home.upcoming, ...home.past].map((trip) => trip.id);
 }
 
-async function press(page, locator, touch) {
+async function press(locator, touch) {
   if (touch) await locator.tap();
-  else {
-    await locator.focus();
-    await page.keyboard.press('Enter');
-  }
+  else await locator.press('Enter');
 }
 
 async function expectTarget(locator) {
@@ -71,9 +68,11 @@ for (const view of views) {
       await page.goto('/travel/terminal');
       await expect(page.getByRole('heading', { level: 1, name: 'Terminal', exact: true })).toBeVisible();
       await expect(page.getByText('No saved departures', { exact: false })).toBeVisible();
-      await expect(page.getByLabel('Flight number')).toBeFocused();
       await chooseColorTheme(page, view.theme);
-      await expect(page.getByLabel('Flight number')).toBeFocused();
+      await expect(page.getByRole('heading', { level: 1, name: 'Terminal', exact: true })).toBeInViewport();
+      await expect(page.getByRole('button', { name: 'Map room', exact: true })).toBeInViewport();
+      await expect(page.getByRole('button', { name: 'Souvenir gallery', exact: true })).toBeInViewport();
+      await expect(page.getByLabel('Flight number')).not.toBeFocused();
       await expect(page.getByRole('button', { name: 'Edit times manually', exact: true })).toBeVisible();
       await expect(page.getByRole('heading', { level: 2, name: 'Departure board', exact: true })).toBeVisible();
       await expect(page.getByRole('heading', { level: 2, name: 'Itinerary table', exact: true })).toBeVisible();
@@ -82,6 +81,9 @@ for (const view of views) {
       const desk = page.getByRole('button', { name: 'Booking desk', exact: true });
       const table = page.getByRole('button', { name: 'Itinerary table', exact: true });
       await expectTarget(board);
+      await press(desk, view.hasTouch);
+      await expect(page.getByLabel('Flight number')).toBeFocused();
+      await expect(page.getByLabel('Flight number')).toBeInViewport();
       await expectTarget(page.getByLabel('Flight number'));
       await expectTarget(page.getByRole('button', { name: 'Edit times manually', exact: true }));
       expect(await page.locator('.terminal-hall').evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
@@ -93,18 +95,18 @@ for (const view of views) {
       await page.getByLabel('Flight number').fill('UA 837');
       await page.getByLabel('Flight date').fill('2026-11-02');
       await expect(page.locator('.flight-preview')).toContainText('SFO → NRT');
-      await press(page, page.getByRole('button', { name: 'Add to an existing trip', exact: true }), view.hasTouch);
+      await press(page.getByRole('button', { name: 'Add to an existing trip', exact: true }), view.hasTouch);
       await expect(page.getByText('No saved trips yet. Plan this as a new trip.', { exact: true })).toBeVisible();
-      await press(page, page.getByRole('button', { name: 'Edit times manually', exact: true }), view.hasTouch);
+      await press(page.getByRole('button', { name: 'Edit times manually', exact: true }), view.hasTouch);
       await page.getByLabel('Your departure local date and time').fill('2026-11-02T09:15');
-      await press(page, page.getByRole('button', { name: 'Plan as a new trip', exact: true }), view.hasTouch);
+      await press(page.getByRole('button', { name: 'Plan as a new trip', exact: true }), view.hasTouch);
       await expect(page).toHaveURL(/\/travel\/trips\/new$/);
       await expect(page.getByText('This flight is on the new trip.')).toBeVisible();
       await expect(page.getByLabel('Departure date')).toHaveValue('2026-11-02');
       await expect(page.getByLabel('Return date')).toHaveValue('');
 
       const posted = page.waitForRequest((req) => req.method() === 'POST' && req.url().includes('/travel/api/trip-drafts'));
-      await press(page, page.getByRole('button', { name: 'Save draft', exact: true }), view.hasTouch);
+      await press(page.getByRole('button', { name: 'Save draft', exact: true }), view.hasTouch);
       const body = (await posted).postDataJSON();
       expect(body.start_date).toBe('2026-11-02');
       expect(body.end_date).toBeNull();
@@ -173,6 +175,9 @@ for (const view of views) {
       });
 
       await page.goto('/travel/terminal');
+      await expect(page.getByRole('heading', { level: 1, name: 'Terminal', exact: true })).toBeInViewport();
+      await expect(page.getByRole('button', { name: 'Souvenir gallery', exact: true })).toBeInViewport();
+      await expect(page.getByLabel('Flight number')).not.toBeFocused();
       const departure = page.getByRole('button', { name: 'Open departure UA100, SFO to HND, 2026-12-12, Harbor week', exact: true });
       const returning = page.getByRole('button', { name: 'Open return UA200, HND to SFO, 2026-12-14, Harbor week', exact: true });
       const day = page.getByRole('button', { name: 'Open day 2026-12-13, Harbor week, Harbor', exact: true });
@@ -183,7 +188,7 @@ for (const view of views) {
       await expectTarget(day);
       await expectTarget(table);
 
-      await press(page, departure, view.hasTouch);
+      await press(departure, view.hasTouch);
       const outbound = page.getByRole('dialog', { name: 'Transport' });
       await expect(outbound.getByRole('heading', { name: 'Edit transport', exact: true })).toBeVisible();
       await expect(outbound.getByLabel('From', { exact: true })).toHaveValue('SFO');
@@ -195,11 +200,11 @@ for (const view of views) {
       await discardEditor(page);
       const back = page.getByRole('link', { name: '← Terminal', exact: true });
       await expectTarget(back);
-      await press(page, back, view.hasTouch);
+      await press(back, view.hasTouch);
       await expect(page).toHaveURL(new RegExp(`/travel/terminal\\?object=board&trip=${trip.id}&leg=\\d+&day=2026-12-12`));
       await expect(departure).toBeFocused();
 
-      await press(page, returning, view.hasTouch);
+      await press(returning, view.hasTouch);
       const inbound = page.getByRole('dialog', { name: 'Transport' });
       await expect(inbound.getByLabel('From', { exact: true })).toHaveValue('HND');
       await expect(inbound.getByLabel('To', { exact: true })).toHaveValue('SFO');
@@ -207,19 +212,19 @@ for (const view of views) {
       await expect(inbound.getByLabel('Departure local date and time')).toHaveValue('2026-12-14T18:10');
       await expect(inbound.getByLabel('Leg', { exact: true })).toHaveValue('inbound');
       await discardEditor(page);
-      await press(page, page.getByRole('link', { name: '← Terminal', exact: true }), view.hasTouch);
+      await press(page.getByRole('link', { name: '← Terminal', exact: true }), view.hasTouch);
       await expect(page).toHaveURL(new RegExp(`/travel/terminal\\?object=board&trip=${trip.id}&leg=\\d+&day=2026-12-14`));
       await expect(returning).toBeFocused();
 
-      await press(page, desk, view.hasTouch);
+      await press(desk, view.hasTouch);
       await expect(page.locator('#terminal-desk input[name="flightIdent"]')).toBeFocused();
-      await press(page, table, view.hasTouch);
+      await press(table, view.hasTouch);
       await expect(page.locator('#terminal-table')).toBeFocused();
-      await press(page, day, view.hasTouch);
+      await press(day, view.hasTouch);
       await expect(page).toHaveURL(new RegExp(`/travel/trips/${trip.id}\\?day=2026-12-13`));
       await expect(page.getByRole('tab', { name: /December 13, 2026/ })).toHaveAttribute('aria-selected', 'true');
       await expect(page.locator('#itinerary-day-2026-12-13')).toBeVisible();
-      await press(page, page.getByRole('link', { name: '← Terminal', exact: true }), view.hasTouch);
+      await press(page.getByRole('link', { name: '← Terminal', exact: true }), view.hasTouch);
       await expect(page).toHaveURL(new RegExp(`/travel/terminal\\?object=table&trip=${trip.id}&day=2026-12-13`));
       await expect(day).toBeFocused();
       await page.reload();
@@ -241,12 +246,13 @@ for (const view of views) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.screenshot({ path: test.info().outputPath(`terminal-hall-${view.name}.png`), fullPage: true });
       const tripsBack = page.getByRole('link', { name: '← Trips', exact: true });
-      await press(page, tripsBack, view.hasTouch);
+      await press(tripsBack, view.hasTouch);
       await expect(page).toHaveURL(/\/travel$/);
-      await press(page, page.getByRole('link', { name: 'Terminal', exact: true }), view.hasTouch);
+      await expect(page.getByRole('heading', { level: 1, name: 'Trips', exact: true })).toBeFocused();
+      await press(page.getByRole('link', { name: 'Terminal', exact: true }), view.hasTouch);
       await expect(page).toHaveURL(/\/travel\/terminal$/);
       await expect(tripsBack).toHaveAttribute('href', '/travel');
-      await press(page, tripsBack, view.hasTouch);
+      await press(tripsBack, view.hasTouch);
       await expect(page).toHaveURL(/\/travel$/);
     });
   });

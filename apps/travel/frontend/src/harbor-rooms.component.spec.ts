@@ -152,7 +152,7 @@ describe("HarborRoomsComponent", () => {
     const planned = fixture.nativeElement.querySelector("#harbor-facts").textContent as string;
     expect(planned).toContain("Status planning.");
     expect(planned).toContain("December 1, 2026 through December 3, 2026");
-    expect(planned).toContain("2026-12-01 through 2026-12-03");
+    expect(planned).not.toContain("2026-12-01 through 2026-12-03");
     expect(planned).not.toContain("Status done.");
     expect(planned).toContain("PTO charge 0 days.");
     expect(planned).toContain("This room does not add a PTO charge.");
@@ -163,7 +163,7 @@ describe("HarborRoomsComponent", () => {
     const completed = fixture.nativeElement.querySelector("#harbor-facts").textContent as string;
     expect(completed).toContain("Status done.");
     expect(completed).toContain("October 1, 2026 through October 3, 2026");
-    expect(completed).toContain("2026-10-01 through 2026-10-03");
+    expect(completed).not.toContain("2026-10-01 through 2026-10-03");
     expect(completed).not.toContain("Status planning.");
     expect(completed).not.toContain("December 1, 2026 through December 3, 2026");
   });
@@ -177,9 +177,26 @@ describe("HarborRoomsComponent", () => {
     button(fixture, "Select planned postcard").click();
     fixture.detectChanges();
     const facts = fixture.nativeElement.querySelector("#harbor-facts").textContent as string;
-    expect(facts).toContain("December 1, 2026 through December 9, 2026");
+    expect(facts).toContain("Saved trip · 2026-12-01 through 2026-12-03");
+    expect(facts).toContain("Souvenir · December 1, 2026 through December 9, 2026");
     expect(facts).toContain("The saved trip dates do not match this souvenir.");
     expect(facts).toContain("Status planning.");
+  });
+
+  it("states a missing return once for an incomplete trip selection", () => {
+    const { fixture, params } = mount();
+    params.next(convertToParamMap({ room: "gallery", trip: "4", card: "planned" }));
+    const home = paperHome();
+    const memories = paperMemories();
+    home.upcoming[0].end_date = "";
+    memories.memories[0].span_end = "";
+    memories.memories[0].span_text = "December 1, 2026";
+    flushBoth(fixture, home, memories);
+    const facts = fixture.nativeElement.querySelector("#harbor-facts").textContent as string;
+    expect(facts).toContain("Leaves 2026-12-01. Return date is not saved.");
+    expect(facts.match(/Return date is not saved/g)?.length).toBe(1);
+    expect(facts).not.toContain("December 1, 2026");
+    expect(facts).not.toContain("do not match");
   });
 
   it("keeps the trip and the private note when a later trip load fails", () => {
@@ -226,7 +243,8 @@ describe("HarborRoomsComponent", () => {
     fixture.detectChanges();
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain("Trip status remains planning.");
-    expect(text).toContain("does not complete a trip");
+    expect(text.match(/does not complete a trip/g)?.length).toBe(1);
+    expect(fixture.nativeElement.querySelector("#harbor-ferry-status").textContent).toContain("The model ferry bell rang.");
     httpMock.expectNone((req) => req.method !== "GET");
   });
 

@@ -46,6 +46,7 @@ export interface TravelPlace {
     <div
       #canvas
       class="map-canvas"
+      role="group"
       tabindex="0"
       aria-label="Interactive trip map. Use arrow keys to pan and plus or minus to zoom."
     ></div>
@@ -314,13 +315,13 @@ export class MapComponent implements OnChanges {
       ),
     );
   }
-  show(index: number): void {
+  show(index: number, focusMap = true): void {
     const pin = this.pins.get(index);
     if (!pin || !this.map) return;
     this.map.invalidateSize();
     this.map.setView(pin.getLatLng(), 12);
     pin.openPopup();
-    this.focusCanvas();
+    if (focusMap) this.focusCanvas();
     this.selected = `Showing ${this.places[index].label}.`;
   }
   private focusCanvas(): void {

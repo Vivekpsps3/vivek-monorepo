@@ -1,56 +1,58 @@
 <main class="page travel-page terminal-hall">
   <ui-page-header [backLabel]="harborSource() ? '← Town harbor' : '← Trips'"
-    [backLink]="harborSource() ?? '/travel'" [backSource]="harborSource()" title="Terminal" eyebrow="Harbor">
-    <p>
-      The departure board opens a saved leg. The booking desk starts with a
-      flight number. The itinerary table opens a saved day. The map room and
-      souvenir gallery read those same trips.
-    </p>
+    [backLink]="harborSource() ?? '/travel'" [backSource]="harborSource()"
+    [title]="room() === 'map' ? 'Map room' : room() === 'gallery' ? 'Souvenir gallery' : 'Terminal'"
+    titleId="terminal-title">
+    @if (room()) {
+      <button uiPageActions class="terminal-exit" type="button" (click)="closeRoom()">← Terminal</button>
+    }
   </ui-page-header>
-  <nav class="terminal-objects" aria-label="Terminal hall">
-    <button
-      type="button"
-      [attr.aria-pressed]="selection().object === 'board'"
-      (click)="focusObject('board')"
-    >
-      Departure board
-    </button>
-    <button
-      type="button"
-      [attr.aria-pressed]="selection().object === 'desk'"
-      (click)="focusObject('desk')"
-    >
-      Booking desk
-    </button>
-    <button
-      type="button"
-      [attr.aria-pressed]="selection().object === 'table'"
-      (click)="focusObject('table')"
-    >
-      Itinerary table
-    </button>
-    <button
-      id="terminal-map-room"
-      type="button"
-      [attr.aria-pressed]="room() === 'map'"
-      (click)="openRoom('map')"
-    >
-      Map room
-    </button>
-    <button
-      id="terminal-souvenir-gallery"
-      type="button"
-      [attr.aria-pressed]="room() === 'gallery'"
-      (click)="openRoom('gallery')"
-    >
-      Souvenir gallery
-    </button>
-  </nav>
+  @if (!room() && !closed()) {
+    <nav class="terminal-objects" aria-label="Terminal hall">
+      <button
+        type="button"
+        [attr.aria-pressed]="selection().object === 'board'"
+        (click)="focusObject('board')"
+      >
+        Departure board
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="selection().object === 'desk'"
+        (click)="focusObject('desk')"
+      >
+        Booking desk
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="selection().object === 'table'"
+        (click)="focusObject('table')"
+      >
+        Itinerary table
+      </button>
+      <button
+        id="terminal-map-room"
+        type="button"
+        [attr.aria-pressed]="room() === 'map'"
+        (click)="openRoom('map')"
+      >
+        Map room
+      </button>
+      <button
+        id="terminal-souvenir-gallery"
+        type="button"
+        [attr.aria-pressed]="room() === 'gallery'"
+        (click)="openRoom('gallery')"
+      >
+        Souvenir gallery
+      </button>
+    </nav>
+  }
   @if (closed()) {
     <p>Sign in to see this terminal.</p>
   } @else {
     @if (room(); as active) {
-      <travel-harbor-rooms [room]="active" (leave)="closeRoom()" (queryChange)="updateRoomSelection($event)" />
+      <travel-harbor-rooms [room]="active" (queryChange)="updateRoomSelection($event)" />
     }
     <div [hidden]="!!room()">
     @if (error()) {
