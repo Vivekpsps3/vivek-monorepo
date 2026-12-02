@@ -83,7 +83,7 @@ describe('PlanningStudyComponent', () => {
     const runs = new Subject<PlanningRun>();
     let unlocked = true;
     let session = 1;
-    const fail = options?.fail ?? false;
+    let fail = options?.fail ?? false;
     const planning = {
       createRun: jasmine.createSpy('createRun').and.returnValue(runs.asObservable()),
     };
@@ -122,15 +122,15 @@ describe('PlanningStudyComponent', () => {
       fixedExpenses$,
       lock: () => { unlocked = false; unlocked$.next(false); harness.detectChanges(); },
       changeOwner: () => { session = 2; },
+      allowLoad: () => { fail = false; },
     };
   }
 
   it('labels a due bill and opens the bill editor without showing other amounts', async () => {
     const { host, harness } = await setup();
     expect(host.textContent).toContain('Harbor rent');
-    expect(host.textContent).toContain('Hidden');
+    expect(host.querySelector('[data-study-inspector]')).toBeNull();
     expect(host.textContent).not.toContain('$');
-    expect(host.textContent).toContain('does not keep another ledger');
 
     (host.querySelector('[data-bill="bill:80:2026-10-05"]') as HTMLButtonElement).click();
     harness.detectChanges();
@@ -142,10 +142,13 @@ describe('PlanningStudyComponent', () => {
     expect(projected?.textContent).toContain('Projected');
     expect(projected?.textContent).toContain('Scheduled commitment');
     expect(projected?.textContent).toContain('1,200.00');
-    expect(host.textContent).toContain('Edit bill');
-    expect(host.querySelector('[data-bill="bill:81:2026-10-12"]')?.textContent).toContain('Hidden');
+    expect(host.querySelector('[role="dialog"]')).toBeNull();
+    (host.querySelector('[data-study-inspector] button') as HTMLButtonElement).click();
+    harness.detectChanges();
+    expect(host.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Edit bill');
+    expect(host.querySelector('[data-bill="bill:81:2026-10-12"]')?.getAttribute('aria-expanded')).toBe('false');
     expect(host.querySelector('[data-bill="bill:81:2026-10-12"]')?.textContent).not.toContain('$');
-    expect(host.querySelector('[data-pay="66"]')?.textContent).toContain('Hidden');
+    expect(host.querySelector('[data-pay="66"]')?.getAttribute('aria-expanded')).toBe('false');
   });
 
   it('labels recorded deposits and the projected paycheck in the pay editor', async () => {
@@ -158,7 +161,10 @@ describe('PlanningStudyComponent', () => {
     expect(host.querySelector('[data-pay-projected]')?.textContent).toContain('Projected');
     expect(host.querySelector('[data-pay-projected]')?.textContent).toContain('Scheduled paycheck');
     expect(host.querySelector('[data-pay-projected]')?.textContent).toContain('5,000.00');
-    expect(host.textContent).toContain('Edit job');
+    expect(host.querySelector('[role="dialog"]')).toBeNull();
+    (host.querySelector('[data-study-inspector] button') as HTMLButtonElement).click();
+    harness.detectChanges();
+    expect(host.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Edit job');
     expect(host.querySelector('[data-bill-actual]')).toBeNull();
   });
 
@@ -181,18 +187,27 @@ describe('PlanningStudyComponent', () => {
     expect(planning.createRun).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the month when bills fail to load', async () => {
-    const { host } = await setup({ fail: true });
+  it('keeps the month and shows the actual choices after retrying a failed read', async () => {
+    const { host, harness, allowLoad } = await setup({ fail: true });
     expect((host.querySelector('input[type="month"]') as HTMLInputElement).value).toBe('2026-10');
     expect(host.textContent).toContain("Couldn't load bills and pay.");
+    expect(host.textContent).not.toContain('No bills this month.');
+    expect(host.textContent).not.toContain('No jobs yet.');
     expect(host.textContent).not.toContain('$');
+    allowLoad();
+    (host.querySelector('.load-error button') as HTMLButtonElement).click();
+    harness.detectChanges();
+    expect(host.querySelector('.load-error')).toBeNull();
+    expect(host.querySelector('[data-bill="bill:80:2026-10-05"]')?.textContent).toContain('Harbor rent');
+    expect(host.querySelector('[data-pay="66"]')?.textContent).toContain('Northwind');
+    expect((host.querySelector('input[type="month"]') as HTMLInputElement).value).toBe('2026-10');
   });
 
   it('keeps a simulation draft when the run fails', async () => {
     writeSimulationDraft({
       horizonYears: 18, nPaths: 400, seed: 7, spendingMode: 'manual', annualSpending: 1000,
     });
-    const { host, harness, planning } = await setup();
+    const { host, harness, planning, runs } = await setup();
     planning.createRun.and.returnValue(throwError(() => new Error('down')));
     (host.querySelector('[data-model="simulation"]') as HTMLButtonElement).click();
     harness.detectChanges();
@@ -204,6 +219,12 @@ describe('PlanningStudyComponent', () => {
     expect(host.textContent).toContain("Couldn't project this model.");
     expect(host.querySelector('[data-model-projected]')?.textContent).not.toContain('$');
     expect((host.querySelector('input[type="month"]') as HTMLInputElement).value).toBe('2026-10');
+    planning.createRun.and.returnValue(runs.asObservable());
+    (host.querySelector('[data-study-inspector] button') as HTMLButtonElement).click();
+    runs.next({ result_summary: { terminal_p50: 4000 } } as PlanningRun);
+    harness.detectChanges();
+    expect(planning.createRun).toHaveBeenCalledTimes(2);
+    expect(host.querySelector('[data-model-projected]')?.textContent).toContain('4,000.00');
   });
 
   it('drops a late projection after the vault locks', async () => {

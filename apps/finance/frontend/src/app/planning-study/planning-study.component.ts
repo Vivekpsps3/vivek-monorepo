@@ -1,11 +1,12 @@
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ElementRef,
   OnDestroy,
   OnInit,
   ViewChild,
+  afterRenderEffect,
   computed,
   inject,
   signal,
@@ -19,6 +20,7 @@ import {
   UiPageHeaderComponent,
 } from '@vivek/ui';
 import { todayIsoDate } from '@vivek/browser';
+import { townTreasuryEntry } from '../core/layout/finance-navigation';
 import { VaultService } from '../crypto/vault.service';
 import { FixedExpensesComponent } from '../fixed-expenses/fixed-expenses.component';
 import { IncomeComponent } from '../income/income.component';
@@ -55,7 +57,8 @@ import {
   styleUrl: './planning-study.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy {
+export class PlanningStudyComponent implements OnInit, OnDestroy {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly finance = inject(FinanceService);
   private readonly vault = inject(VaultService);
   private readonly planning = inject(PlanningService);
@@ -65,11 +68,10 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
   private readonly destroy$ = new Subject<void>();
   private destroyed = false;
   private sealed = false;
-  private viewReady = false;
   private loadGeneration = 0;
   private runGeneration = 0;
   private boundSession = 0;
-  private editorKey: string | null = null;
+  private restoreSelection = false;
 
   @ViewChild('billEditor') private billEditor?: FixedExpensesComponent;
   @ViewChild('subscriptionEditor') private subscriptionEditor?: SubscriptionsComponent;
@@ -108,6 +110,20 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
     vaultOpen: this.exposed(),
   }));
 
+  constructor() {
+    afterRenderEffect(() => {
+      const { openedBill, openedPay, openedModel } = this.projection();
+      const loading = this.loading();
+      const loadFailed = this.loadFailed();
+      if (!this.restoreSelection || !this.exposed() || this.destroyed) return;
+      if (!openedModel && (loading || loadFailed)) return;
+      this.restoreSelection = false;
+      if (openedBill || openedPay || openedModel) {
+        this.host.nativeElement.querySelector<HTMLButtonElement>('.study-row[aria-expanded="true"]')?.focus();
+      }
+    });
+  }
+
   ngOnInit(): void {
     this.boundSession = this.finance.sessionToken;
     this.route.queryParamMap.pipe(takeUntil(this.destroy$)).subscribe(params => {
@@ -117,19 +133,16 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
     this.finance.fixedExpenses$.pipe(takeUntil(this.destroy$)).subscribe(rows => {
       if (!this.acceptsPublication()) return;
       this.bills.set(rows);
-      this.syncEditors();
       this.cdr.markForCheck();
     });
     this.finance.subscriptions$.pipe(takeUntil(this.destroy$)).subscribe(rows => {
       if (!this.acceptsPublication()) return;
       this.subscriptions.set(rows);
-      this.syncEditors();
       this.cdr.markForCheck();
     });
     this.finance.jobIncomes$.pipe(takeUntil(this.destroy$)).subscribe(rows => {
       if (!this.acceptsPublication()) return;
       this.jobs.set(rows);
-      this.syncEditors();
       this.cdr.markForCheck();
     });
     this.finance.netWorth$.pipe(takeUntil(this.destroy$)).subscribe(worth => {
@@ -141,11 +154,6 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
       if (!open) this.seal();
     });
     this.loadRecords();
-  }
-
-  ngAfterViewInit(): void {
-    this.viewReady = true;
-    this.syncEditors();
   }
 
   ngOnDestroy(): void {
@@ -175,50 +183,52 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
 
   openBill(key: string): void {
     if (!this.acceptsPublication() || !this.projection().bills.some(bill => bill.key === key)) return;
-    this.openedBillKey.set(key);
-    this.openedPayId.set(null);
-    this.openedModelId.set(null);
-    this.cancelRun();
-    this.writeRoute(false);
-    this.syncEditors();
-    this.showInspector();
-    this.cdr.markForCheck();
+    this.select(this.openedBillKey() !== key ? key : null, null, null);
   }
 
   openPay(id: number): void {
     if (!this.acceptsPublication() || !this.projection().pay.some(drawer => drawer.id === id)) return;
-    this.openedBillKey.set(null);
-    this.openedPayId.set(id);
-    this.openedModelId.set(null);
-    this.cancelRun();
-    this.writeRoute(false);
-    this.syncEditors();
-    this.showInspector();
-    this.cdr.markForCheck();
+    this.select(null, this.openedPayId() !== id ? id : null, null);
   }
 
   openModel(id: string): void {
     if (!this.acceptsPublication() || !this.projection().models.some(model => model.id === id)) return;
-    const enteringSimulation = id === 'simulation' && this.openedModelId() !== 'simulation';
-    this.openedBillKey.set(null);
-    this.openedPayId.set(null);
-    this.openedModelId.set(id);
-    if (id === 'simulation' && (enteringSimulation || this.projectionState() === 'idle' || this.projectionState() === 'failed')) {
-      this.startRun();
-    } else if (id !== 'simulation') {
-      this.cancelRun();
+    this.select(null, null, this.openedModelId() !== id ? id : null);
+  }
+
+  editBill(): void {
+    if (!this.acceptsPublication()) return;
+    const bill = this.projection().openedBill;
+    if (bill?.kind === 'bill') {
+      const row = this.bills().find(item => item.id === bill.id);
+      if (row) this.billEditor?.openEditModal(row);
+    } else if (bill?.kind === 'subscription') {
+      const row = this.subscriptions().find(item => item.id === bill.id);
+      if (row) this.subscriptionEditor?.openEditModal(row);
     }
+  }
+
+  editPay(): void {
+    if (!this.acceptsPublication()) return;
+    const pay = this.projection().openedPay;
+    const row = this.jobs().find(item => item.id === pay?.id);
+    if (row) this.jobEditor?.openEditModal(row);
+  }
+
+  private select(bill: string | null, pay: number | null, model: string | null): void {
+    this.restoreSelection = false;
+    this.openedBillKey.set(bill);
+    this.openedPayId.set(pay);
+    this.openedModelId.set(model);
+    if (model === 'simulation') this.startRun();
+    else this.cancelRun();
     this.writeRoute(false);
-    this.syncEditors();
-    this.showInspector();
-    this.cdr.markForCheck();
   }
 
   setMonth(value: string): void {
     if (!this.acceptsPublication()) return;
     this.month.set(studyMonth(value, this.defaultMonth));
     this.writeRoute(true);
-    this.syncEditors();
     this.cdr.markForCheck();
   }
 
@@ -239,6 +249,8 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
       && query.pay === this.openedPayId()
       && query.model === this.openedModelId();
     if (same) return;
+    this.closeEditors();
+    this.restoreSelection = query.bill != null || query.pay != null || query.model != null;
     const wasSimulation = this.openedModelId() === 'simulation';
     this.month.set(query.month);
     this.openedBillKey.set(query.bill);
@@ -246,7 +258,6 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
     this.openedModelId.set(query.model);
     if (query.model === 'simulation' && !wasSimulation) this.startRun();
     else if (query.model !== 'simulation') this.cancelRun();
-    this.syncEditors();
     this.cdr.markForCheck();
   }
 
@@ -301,12 +312,16 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
     if (!this.acceptsPublication()) return;
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: writeStudyQuery({
-        month: this.month(),
-        bill: this.openedBillKey(),
-        pay: this.openedPayId(),
-        model: this.openedModelId(),
-      }, this.defaultMonth),
+      queryParams: {
+        ...writeStudyQuery({
+          month: this.month(),
+          bill: this.openedBillKey(),
+          pay: this.openedPayId(),
+          model: this.openedModelId(),
+        }, this.defaultMonth),
+        entry: this.route.snapshot.queryParamMap.get('entry') === townTreasuryEntry.query.entry
+          ? townTreasuryEntry.query.entry : null,
+      },
       replaceUrl,
     });
   }
@@ -338,40 +353,13 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
     }
     this.loading.set(false);
     this.loadFailed.set(failed);
-    this.syncEditors();
     this.cdr.markForCheck();
   }
 
-  private syncEditors(): void {
-    if (!this.viewReady || this.destroyed || this.sealed || !this.vault.isUnlocked) return;
-    if (this.finance.sessionToken !== this.boundSession) return;
-    const bill = this.projection().openedBill;
-    const pay = this.projection().openedPay;
-    const nextKey = bill ? bill.key : pay ? `pay:${pay.id}` : null;
-    if (nextKey === this.editorKey) return;
+  private closeEditors(): void {
     this.billEditor?.closeModal();
     this.subscriptionEditor?.closeModal();
     this.jobEditor?.closeModal();
-    if (bill?.kind === 'bill') {
-      const row = this.bills().find(item => item.id === bill.id);
-      if (!row || !this.billEditor) return;
-      this.billEditor.openEditModal(row);
-    } else if (bill?.kind === 'subscription') {
-      const row = this.subscriptions().find(item => item.id === bill.id);
-      if (!row || !this.subscriptionEditor) return;
-      this.subscriptionEditor.openEditModal(row);
-    } else if (pay) {
-      const row = this.jobs().find(item => item.id === pay.id);
-      if (!row || !this.jobEditor) return;
-      this.jobEditor.openEditModal(row);
-    }
-    this.editorKey = nextKey;
-    this.cdr.markForCheck();
-  }
-
-  private showInspector(): void {
-    if (this.destroyed || this.sealed) return;
-    document.querySelector('[data-study-inspector]')?.scrollIntoView({ block: 'start', inline: 'nearest' });
   }
 
   private acceptsPublication(): boolean {
@@ -399,10 +387,7 @@ export class PlanningStudyComponent implements OnInit, AfterViewInit, OnDestroy 
     this.openedBillKey.set(null);
     this.openedPayId.set(null);
     this.openedModelId.set(null);
-    this.editorKey = null;
-    this.billEditor?.closeModal();
-    this.subscriptionEditor?.closeModal();
-    this.jobEditor?.closeModal();
+    this.closeEditors();
     this.loading.set(false);
     this.loadFailed.set(false);
     this.cdr.markForCheck();
