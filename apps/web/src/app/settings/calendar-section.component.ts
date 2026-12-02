@@ -75,7 +75,7 @@ export class CalendarSectionComponent implements OnInit {
   async rotate(feed: Feed): Promise<void> {
     const owner = this.session.currentUser?.id;
     const generation = this.generation;
-    const accepted = await this.confirm.ask('Rotate calendar URL?', 'The previous URL will stop working. Update your calendar app with the new URL.', 'Rotate URL');
+    const accepted = await this.confirm.ask('Rotate calendar URL?', 'The previous URL will stop working. Keep the new URL private and update your calendar app.', 'Rotate URL');
     if (!accepted || !this.current(generation, owner)) return;
     await this.perform(async () => {
       const row = await firstValueFrom(this.http.post<RevealedFeed>(`/api/account/calendar-feeds/${feed.id}/rotate`, {}, {context: silentErrorToast()}).pipe(timeout(8000), takeUntilDestroyed(this.destroy)));
