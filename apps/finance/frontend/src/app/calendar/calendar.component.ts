@@ -26,7 +26,7 @@ import {
   Transaction,
 } from '../models/transaction.model';
 import { computeCashflowSummary, monthEnd, transactionEffects } from '../crypto/client-finance';
-import { WEEK_STARTS_ON, formatDate, formatMoney, formatPercent, fromDollars, plural, todayIsoDate, weekStartIndex } from '@vivek/browser';
+import { WEEK_STARTS_ON, formatDate, formatMoney, formatPercent, fromDollars, parseDateOnly, plural, todayIsoDate, weekStartIndex } from '@vivek/browser';
 import { financeCalendarPath } from '../core/layout/finance-navigation';
 import { monthKeyFromDate, MonthSpendSummary, summarizeMonthSpend } from '../utils/spend-summary.util';
 import {
@@ -103,6 +103,7 @@ export class CalendarComponent implements OnInit, AfterViewInit, OnDestroy {
   countedOccurrences: CashflowOccurrence[] = [];
   cashflowSummary: CashflowSummary | null = null;
   selectedDate: string | null = null;
+  dateDraft = '';
   selectedTransactions: Transaction[] = [];
   selectedPlans: CashflowOccurrence[] = [];
   selectedIncomeOccurrences: IncomeCashflowOccurrence[] = [];
@@ -168,6 +169,7 @@ export class CalendarComponent implements OnInit, AfterViewInit, OnDestroy {
       const viewDate = selected ?? (isReturnDate(month + '-01') ? month + '-01' : null);
       this.currentDate = viewDate ? new Date(viewDate + 'T12:00:00') : new Date();
       this.generateCalendar();
+      this.focusedDate = selected;
       if (selected) this.applySelectedDay(selected);
       else this.clearSelectedDay();
       this.cdr.markForCheck();
@@ -342,13 +344,28 @@ export class CalendarComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
+  submitDate(event: Event) {
+    event.preventDefault();
+    const date = parseDateOnly(this.dateDraft);
+    if (!date) return;
+    if (monthKeyFromDate(date) !== this.monthKey) {
+      this.currentDate = date;
+      this.generateCalendar();
+    }
+    this.selectDate(this.dateDraft, true);
+  }
+
   selectDay(day: CalendarDay) {
-    if (!day.date) return;
-    this.applySelectedDay(day.date);
-    this.focusedDate = day.date;
+    if (day.date) this.selectDate(day.date, window.matchMedia('(max-width: 1023px)').matches);
+  }
+
+  private selectDate(date: string, revealDetail: boolean) {
+    this.dateDraft = date;
+    this.applySelectedDay(date);
+    this.focusedDate = date;
     this.cdr.detectChanges();
-    this.writeViewDate(day.date);
-    if (window.matchMedia('(max-width: 1023px)').matches) {
+    this.writeViewDate(date, revealDetail);
+    if (revealDetail) {
       this.dayDetail?.nativeElement.scrollIntoView({ block: 'start' });
       this.dayHeading?.nativeElement.focus({ preventScroll: true });
     }
@@ -381,6 +398,7 @@ export class CalendarComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private applySelectedDay(date: string) {
+    if (this.selectedDate !== date) this.dateDraft = date;
     this.selectedDate = date;
     this.selectedTransactions = this.transactions.filter(t => t.date === date);
     this.selectedPlans = this.countedOccurrences.filter(row => row.date === date);
@@ -463,12 +481,13 @@ export class CalendarComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private clearSelectedDay(): void {
     this.selectedDate = null;
+    this.dateDraft = '';
     this.selectedTransactions = [];
     this.selectedPlans = [];
     this.selectedIncomeOccurrences = [];
   }
 
-  private writeViewDate(date: string | null): void {
+  private writeViewDate(date: string | null, revealDetail = false): void {
     if (this.route.snapshot.queryParamMap.get('t') !== 'calendar') return;
     const top = window.scrollY;
     void this.router.navigate([], {
@@ -476,11 +495,11 @@ export class CalendarComponent implements OnInit, AfterViewInit, OnDestroy {
       queryParams: { t: 'calendar', month: this.monthKey, date },
     }).then(done => {
       if (done && !this.destroy.destroyed) {
-        // The router's scroll event follows activation. Keep the freshly
-        // selected phone detail or the current month controls in view.
+        // The router's scroll event follows activation. Keep the selected
+        // detail or the current month controls in view.
         cancelAnimationFrame(this.restoreFrame);
         this.restoreFrame = requestAnimationFrame(() => {
-          if (date && window.matchMedia('(max-width: 1023px)').matches) {
+          if (revealDetail) {
             this.dayDetail?.nativeElement.scrollIntoView({ block: 'start' });
           } else {
             window.scrollTo({ top, behavior: 'instant' });

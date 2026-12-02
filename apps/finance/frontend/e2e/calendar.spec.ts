@@ -2,9 +2,8 @@ import { expect, test } from './frozen-clock';
 import { syntheticVault } from './synthetic-vault';
 import { moneyText } from './money-text';
 
-// Suite UX v2 F13: the calendar leads with its grid, day cells carry one
-// signed net and a scheduled dot under exact spoken labels, and the day
-// detail is a panel that takes focus below desktop widths.
+// Day cells carry one signed net and a scheduled dot under exact spoken labels.
+// Grid selection takes focus to the day detail below desktop widths.
 const calendarSeed = {
   subscriptions: [
     // $40, not $45: a bill within $1 of the day's $45.67 purchase would be
@@ -123,3 +122,118 @@ test('calendar keyboard: arrows move by a day and Tab leaves the grid in one ste
   const focusedDate = await page.evaluate(() => document.activeElement?.getAttribute('data-date'));
   expect(focusedDate).toBeNull();
 });
+
+const leapDay = '2024-02-29';
+const emptyDay = '2024-02-28';
+const leapMonthSeed = {
+  subscriptions: [{
+    name: 'Leap month bill', amount: 40, category: 'Entertainment', frequency: 'monthly',
+    next_bill_date: leapDay, is_active: true,
+  }],
+  job_incomes: [{
+    employer: 'Leap month payroll', pay_frequency: 'annual', base_pay: 60000,
+    payday_frequency: 'monthly', first_pay_date: leapDay, is_active: true, effective_date: '2024-01-01',
+  }],
+  transactions: [{
+    date: leapDay, type: 'expense', category: 'Groceries', description: 'Leap day groceries',
+    amount: 45.67, kind: 'purchase',
+  }],
+};
+
+for (const { width, height, theme, touch } of [
+  { width: 320, height: 844, theme: 'light', touch: true },
+  { width: 390, height: 844, theme: 'light', touch: true },
+  { width: 390, height: 844, theme: 'dark', touch: true },
+  { width: 1280, height: 800, theme: 'light', touch: false },
+  { width: 1280, height: 800, theme: 'dark', touch: false },
+]) {
+  test.describe(`exact Calendar date at ${width} ${theme}`, () => {
+    test.use({ viewport: { width, height }, hasTouch: touch });
+
+    test('shows the chosen day and restores it after editing and adding', async ({ page }, info) => {
+      await page.addInitScript(mode => localStorage.setItem('suite-theme', mode), theme);
+      const vault = await syntheticVault(page, leapMonthSeed);
+      await vault.open('/spending?t=calendar');
+      const picker = page.getByLabel('Find a date', { exact: true });
+      const showDay = page.getByRole('button', { name: 'Show day', exact: true });
+      for (const control of [picker, showDay]) {
+        await expect(control).toBeInViewport({ ratio: 1 });
+        const box = await control.boundingBox();
+        expect(box!.width).toBeGreaterThanOrEqual(44);
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await page.screenshot({ path: info.outputPath('date-finder.png') });
+
+      const selectDate = async (date: string) => {
+        if (touch) await picker.tap();
+        await picker.fill(date);
+        if (touch) await showDay.tap();
+        else {
+          // Native date fields can tab across month, day, year and the picker affordance.
+          await picker.focus();
+          for (let tab = 0; tab < 4 && await picker.evaluate(input => input === document.activeElement); tab++) {
+            await page.keyboard.press('Tab');
+          }
+          await expect(showDay).toBeFocused();
+          await showDay.press('Enter');
+        }
+        await expect(page).toHaveURL(url => url.searchParams.get('t') === 'calendar'
+          && url.searchParams.get('date') === date && url.searchParams.get('month') === date.slice(0, 7));
+        await expect(page.locator(`button[data-date="${date}"]`)).toHaveAttribute('aria-selected', 'true');
+        await expect(picker).toHaveValue(date);
+        await expect(page.locator('#day-detail-heading')).toBeFocused();
+        await expect(page.locator('#day-detail-heading')).toBeInViewport();
+      };
+      await selectDate(leapDay);
+      const febGrid = page.getByRole('grid', { name: 'February 2024', exact: true });
+      await expect(febGrid).toBeVisible();
+      const leapCell = febGrid.locator(`button[data-date="${leapDay}"]`);
+      await expect(leapCell).toHaveAttribute('tabindex', '0');
+      const totals = page.getByRole('region', { name: 'February 2024 totals', exact: true });
+      await expect(totals.locator('.month-total--expense')).toContainText(moneyText('$45.67'));
+      const detail = page.getByRole('region', { name: 'Thursday, Feb 29', exact: true });
+      for (const label of ['Posted', 'Scheduled', 'Income']) {
+        await expect(detail.getByRole('heading', { name: label, exact: true })).toBeVisible();
+      }
+      await expect(detail).toContainText('Not posted');
+      await expect(detail).toContainText('Leap month bill');
+      await expect(detail).toContainText('Projected paycheck');
+      await expect(detail).toContainText('Leap month payroll');
+      await page.screenshot({ path: info.outputPath('leap-day.png') });
+
+      await detail.getByRole('link', { name: /^Edit Leap day groceries/ }).click();
+      const edit = page.getByRole('dialog', { name: 'Edit transaction', exact: true });
+      await expect(edit.getByLabel('Date', { exact: true })).toHaveValue(leapDay);
+      await edit.getByLabel('Amount', { exact: true }).fill('47');
+      await edit.getByRole('button', { name: 'Save', exact: true }).click();
+      await expect(leapCell).toHaveAttribute('aria-selected', 'true');
+      await expect(picker).toHaveValue(leapDay);
+      await expect(detail.getByRole('heading', { level: 3 })).toBeFocused();
+      await expect(totals.locator('.month-total--expense')).toContainText(moneyText('$47.00'));
+
+      await selectDate(emptyDay);
+      const empty = page.getByRole('region', { name: 'Wednesday, Feb 28', exact: true });
+      await expect(empty).toContainText('Nothing on Feb 28, 2024.');
+      await empty.getByRole('link', { name: 'Add transaction on Feb 28, 2024', exact: true }).click();
+      const add = page.getByRole('dialog', { name: 'Add transaction', exact: true });
+      await expect(add.getByLabel('Date', { exact: true })).toHaveValue(emptyDay);
+      await add.getByLabel('Category', { exact: true }).fill('Food');
+      await add.getByLabel('Amount', { exact: true }).fill('12.00');
+      await add.getByLabel('Description (optional)', { exact: true }).fill('Calendar entry');
+      await add.getByRole('button', { name: 'Save', exact: true }).click();
+      await expect(empty.getByRole('heading', { level: 3 })).toBeFocused();
+      await expect(picker).toHaveValue(emptyDay);
+      await expect(empty.getByRole('link', { name: /^Edit Calendar entry/ })).toBeVisible();
+      await expect(totals.locator('.month-total--expense')).toContainText(moneyText('$59.00'));
+
+      await page.getByRole('button', { name: 'Next month', exact: true }).click();
+      await expect(page.getByRole('grid', { name: 'March 2024', exact: true })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'March 2024 totals', exact: true })).toBeVisible();
+      await expect(picker).toHaveValue('');
+      await page.goBack();
+      await expect(picker).toHaveValue(emptyDay);
+      await expect(febGrid.locator(`button[data-date="${emptyDay}"]`)).toHaveAttribute('aria-selected', 'true');
+    });
+  });
+}
