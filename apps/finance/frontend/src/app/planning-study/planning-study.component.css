@@ -39,6 +39,10 @@
 }
 
 .inspector p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
   margin: 0;
 }
 
@@ -81,7 +85,6 @@
 .fact-label,
 .projection-label {
   display: inline-block;
-  margin-inline-end: var(--space-2);
   color: var(--text);
   font-weight: 650;
 }
