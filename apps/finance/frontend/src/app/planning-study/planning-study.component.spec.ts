@@ -187,17 +187,22 @@ describe('PlanningStudyComponent', () => {
     expect(planning.createRun).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the month and shows the actual choices after retrying a failed read', async () => {
+  it('keeps the month and published choices, then restores posted facts on retry', async () => {
     const { host, harness, allowLoad } = await setup({ fail: true });
     expect((host.querySelector('input[type="month"]') as HTMLInputElement).value).toBe('2026-10');
     expect(host.textContent).toContain("Couldn't load bills and pay.");
     expect(host.textContent).not.toContain('No bills this month.');
     expect(host.textContent).not.toContain('No jobs yet.');
     expect(host.textContent).not.toContain('$');
+    (host.querySelector('[data-bill="bill:80:2026-10-05"]') as HTMLButtonElement).click();
+    harness.detectChanges();
+    expect(host.querySelector('[data-bill-actual]')?.textContent).toContain('Posted payment unavailable');
+    expect(host.querySelector('[data-bill-projected]')?.textContent).toContain('1,200.00');
     allowLoad();
     (host.querySelector('.load-error button') as HTMLButtonElement).click();
     harness.detectChanges();
     expect(host.querySelector('.load-error')).toBeNull();
+    expect(host.querySelector('[data-bill-actual]')?.textContent).toContain('1,200.00');
     expect(host.querySelector('[data-bill="bill:80:2026-10-05"]')?.textContent).toContain('Harbor rent');
     expect(host.querySelector('[data-pay="66"]')?.textContent).toContain('Northwind');
     expect((host.querySelector('input[type="month"]') as HTMLInputElement).value).toBe('2026-10');

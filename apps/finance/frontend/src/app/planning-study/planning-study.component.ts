@@ -116,7 +116,7 @@ export class PlanningStudyComponent implements OnInit, OnDestroy {
       const loading = this.loading();
       const loadFailed = this.loadFailed();
       if (!this.restoreSelection || !this.exposed() || this.destroyed) return;
-      if (!openedModel && (loading || loadFailed)) return;
+      if (!openedBill && !openedPay && !openedModel && (loading || loadFailed)) return;
       this.restoreSelection = false;
       if (openedBill || openedPay || openedModel) {
         this.host.nativeElement.querySelector<HTMLButtonElement>('.study-row[aria-expanded="true"]')?.focus();

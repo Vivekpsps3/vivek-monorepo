@@ -28,93 +28,97 @@
         <span>Bill month</span>
         <input type="month" [value]="study.month" (change)="setMonth(inputValue($event))" />
       </label>
-      @if (recordsReady) {
-        @if (study.bills.length === 0) {
-          <p class="empty-note">No bills this month.</p>
-        } @else {
-          <ul class="row-list" aria-label="Bill calendar">
-            @for (bill of study.bills; track bill.key) {
-              <li>
-                <button type="button" class="study-row" [attr.data-bill]="bill.key"
-                  [attr.aria-expanded]="bill.opened" [attr.aria-controls]="bill.opened ? 'study-details' : null"
-                  (click)="openBill(bill.key)">
-                  <span class="line-title">{{ bill.name }}</span>
-                  @let due = bill.date | appDate;
-                  <span class="line-meta">{{ due === 'No date' ? 'No due date' : due }}</span>
-                </button>
-                @if (bill.opened) {
-                  <div class="inspector" id="study-details" role="region" aria-label="Bill details" data-study-inspector>
-                    <p data-bill-actual>
-                      <span class="fact-label">{{ actualLabel }}</span>
-                      @if (bill.actual === null) {
-                        <span>No posted payment</span>
-                      } @else {
-                        <span class="money">{{ bill.actual | money }}</span>
-                        <span class="line-meta">Posted payment</span>
-                      }
-                    </p>
-                    <p data-bill-projected>
-                      <span class="projection-label">{{ projectedLabel }}</span>
-                      @if (bill.projected === null) {
-                        <span>No scheduled commitment</span>
-                      } @else {
-                        <span class="money">{{ bill.projected | money }}</span>
-                        <span class="line-meta">Scheduled commitment</span>
-                      }
-                    </p>
-                    <ui-button variant="secondary" (clicked)="editBill()">
-                      {{ bill.kind === 'subscription' ? 'Edit subscription' : 'Edit bill' }}
-                    </ui-button>
-                  </div>
-                }
-              </li>
-            }
-          </ul>
-        }
+      @if (study.bills.length) {
+        <ul class="row-list" aria-label="Bill calendar">
+          @for (bill of study.bills; track bill.key) {
+            <li>
+              <button type="button" class="study-row" [attr.data-bill]="bill.key"
+                [attr.aria-expanded]="bill.opened" [attr.aria-controls]="bill.opened ? 'study-details' : null"
+                (click)="openBill(bill.key)">
+                <span class="line-title">{{ bill.name }}</span>
+                @let due = bill.date | appDate;
+                <span class="line-meta">{{ due === 'No date' ? 'No due date' : due }}</span>
+              </button>
+              @if (bill.opened) {
+                <div class="inspector" id="study-details" role="region" aria-label="Bill details" data-study-inspector>
+                  <p data-bill-actual>
+                    <span class="fact-label">{{ actualLabel }}</span>
+                    @if (loadFailed()) {
+                      <span>Posted payment unavailable</span>
+                    } @else if (loading()) {
+                      <span>Loading posted payment…</span>
+                    } @else if (bill.actual === null) {
+                      <span>No posted payment</span>
+                    } @else {
+                      <span class="money">{{ bill.actual | money }}</span>
+                      <span class="line-meta">Posted payment</span>
+                    }
+                  </p>
+                  <p data-bill-projected>
+                    <span class="projection-label">{{ projectedLabel }}</span>
+                    @if (bill.projected === null) {
+                      <span>No scheduled commitment</span>
+                    } @else {
+                      <span class="money">{{ bill.projected | money }}</span>
+                      <span class="line-meta">Scheduled commitment</span>
+                    }
+                  </p>
+                  <ui-button variant="secondary" (clicked)="editBill()">
+                    {{ bill.kind === 'subscription' ? 'Edit subscription' : 'Edit bill' }}
+                  </ui-button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      } @else if (recordsReady) {
+        <p class="empty-note">No bills this month.</p>
       }
     </section>
 
     <section class="panel" aria-labelledby="study-pay-heading">
       <h2 id="study-pay-heading">Pay drawer</h2>
-      @if (recordsReady) {
-        @if (study.pay.length === 0) {
-          <p class="empty-note">No jobs yet.</p>
-        } @else {
-          <ul class="row-list" aria-label="Pay drawer">
-            @for (drawer of study.pay; track drawer.id) {
-              <li>
-                <button type="button" class="study-row" [attr.data-pay]="drawer.id"
-                  [attr.aria-expanded]="drawer.opened" [attr.aria-controls]="drawer.opened ? 'study-details' : null"
-                  (click)="openPay(drawer.id)">
-                  <span class="line-title">{{ drawer.name }}</span>
-                </button>
-                @if (drawer.opened) {
-                  <div class="inspector" id="study-details" role="region" aria-label="Pay details" data-study-inspector>
-                    <p data-pay-actual>
-                      <span class="fact-label">{{ actualLabel }}</span>
-                      @if (drawer.actual === null) {
-                        <span>No recorded deposits</span>
-                      } @else {
-                        <span class="money">{{ drawer.actual | money }}</span>
-                        <span class="line-meta">Recorded deposits this month</span>
-                      }
-                    </p>
-                    <p data-pay-projected>
-                      <span class="projection-label">{{ projectedLabel }}</span>
-                      @if (drawer.projected === null) {
-                        <span>No projected paycheck</span>
-                      } @else {
-                        <span class="money">{{ drawer.projected | money }}</span>
-                        <span class="line-meta">Scheduled paycheck</span>
-                      }
-                    </p>
-                    <ui-button variant="secondary" (clicked)="editPay()">Edit job</ui-button>
-                  </div>
-                }
-              </li>
-            }
-          </ul>
-        }
+      @if (study.pay.length) {
+        <ul class="row-list" aria-label="Pay drawer">
+          @for (drawer of study.pay; track drawer.id) {
+            <li>
+              <button type="button" class="study-row" [attr.data-pay]="drawer.id"
+                [attr.aria-expanded]="drawer.opened" [attr.aria-controls]="drawer.opened ? 'study-details' : null"
+                (click)="openPay(drawer.id)">
+                <span class="line-title">{{ drawer.name }}</span>
+              </button>
+              @if (drawer.opened) {
+                <div class="inspector" id="study-details" role="region" aria-label="Pay details" data-study-inspector>
+                  <p data-pay-actual>
+                    <span class="fact-label">{{ actualLabel }}</span>
+                    @if (loadFailed()) {
+                      <span>Recorded deposits unavailable</span>
+                    } @else if (loading()) {
+                      <span>Loading recorded deposits…</span>
+                    } @else if (drawer.actual === null) {
+                      <span>No recorded deposits</span>
+                    } @else {
+                      <span class="money">{{ drawer.actual | money }}</span>
+                      <span class="line-meta">Recorded deposits this month</span>
+                    }
+                  </p>
+                  <p data-pay-projected>
+                    <span class="projection-label">{{ projectedLabel }}</span>
+                    @if (drawer.projected === null) {
+                      <span>No projected paycheck</span>
+                    } @else {
+                      <span class="money">{{ drawer.projected | money }}</span>
+                      <span class="line-meta">Scheduled paycheck</span>
+                    }
+                  </p>
+                  <ui-button variant="secondary" (clicked)="editPay()">Edit job</ui-button>
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      } @else if (recordsReady) {
+        <p class="empty-note">No jobs yet.</p>
       }
     </section>
 
@@ -134,13 +138,15 @@
                 @if (model.id === 'simulation') {
                   <p data-model-actual>
                     <span class="fact-label">{{ actualLabel }}</span>
-                    @if (study.actualBalance !== null && recordsReady) {
+                    @if (study.actualBalance !== null) {
                       <span class="money">{{ study.actualBalance | money }}</span>
                       <span class="line-meta">Current net worth</span>
-                    } @else if (recordsReady) {
-                      <span>No published net worth</span>
-                    } @else {
+                    } @else if (loadFailed()) {
                       <span>Current net worth unavailable</span>
+                    } @else if (loading()) {
+                      <span>Loading current net worth…</span>
+                    } @else {
+                      <span>No published net worth</span>
                     }
                   </p>
                   <p data-model-projected>
