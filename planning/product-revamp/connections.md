@@ -46,44 +46,109 @@ checks on the authoritative write path.
 
 ## Immich discovery and proposed flow
 
-The owner already uses Immich. Its official docs describe date/time-frame search
-and API keys with selectable permissions. These support a connector investigation;
-they do not establish the owner's installed endpoint/version or remote reachability.
-Sources: [searching](https://docs.immich.app/features/searching/),
-[API-key setup](https://docs.immich.app/features/command-line-interface/).
+Observed facts below are from this host on 2026-12-03. The contract is not a live
+API result. No key was read or created. Database credentials in the host env were
+not used. Nothing in this repo configures Immich.
 
-1. Establish Immich server URL/version, whether it is reachable from the app/server
-   and phone, whose account/assets are in scope, and whether selected albums or all
-   eligible timeline assets should appear. Do not request the owner to paste a key
-   into an issue or committed document.
-2. Define the minimum read permissions and credential lifecycle. Compare a scoped
-   authenticated server adapter with a browser/local bridge depending on deployment.
-   Keep revocation, owner isolation and app recovery in the design.
-3. Inspect the installed version's search/date and thumbnail/original-link contract.
-   Query a bounded selected day/span and page through results. Decide date grouping
-   explicitly: photo's original local capture date vs a user-selected timezone.
-4. Render thumbnails in Pixels and selected rooms, preserving asset identity and
-   original metadata. Open in Immich; selection for a display creates a reference,
-   not a second full-resolution photo library.
-5. Handle renamed/deleted assets, videos, missing capture dates, duplicates/stacks,
-   huge days, pagination, thumbnails that fail and a disconnected home server.
-   Cached titles/images clear on disconnect/owner change according to the selected
-   privacy/cache policy.
+### Observed deployment
 
-Visibility needs a deliberate contract: archived, hidden, locked, trashed and
-partner-shared assets are not interchangeable. Proposed default is the owner's
-ordinary allowed timeline subset; make inclusion changes explicit. Immich docs
-show that archived assets can still appear in searches and that partner sharing
-does not include all metadata/features. A generic search call is insufficient as
-a visibility policy. Sources: [FAQ](https://docs.immich.app/FAQ/),
-[partner sharing](https://docs.immich.app/features/partner-sharing/),
-[locked folder](https://docs.immich.app/features/locked-folder/).
+A compose project named `immich` lives outside this repo. The server image tag is
+`ghcr.io/immich-app/immich-server:release`. The image present locally is v3.3.5,
+OCI revision `8303cb117e197c700332b33b61b45314c9cc5bb4`, created 2026-10-21,
+digest `sha256:485d546a2e31d6a8b4db8423fcba5c109de8c218d93410af115fd1ccfc4352a6`.
+`IMMICH_VERSION` is the floating tag `release`, so a later pull is not this
+survey. `immich_server` is stopped: exit 255 at 2026-10-31T15:59:38Z, error
+`mkdir /mnt/2tb_hdd: file exists` while mounting `/mnt/2tb_hdd/data`. Port 2283
+was not listening. `GET http://127.0.0.1:2283/api/server/ping` and
+`/api/server/version` failed to connect. Postgres, Redis, and machine-learning
+containers were up and were not queried. The env file sets no API key and leaves
+`TZ` commented. No phone path was tested.
 
-Acceptance: correct source/civil date; pagination without duplicate assets;
-unavailable differs from zero photos; excluded assets absent; no cross-owner reuse;
-asset selection does not duplicate originals; a revoked key disables further reads;
-return from Immich preserves the selected Pixels/Town context where the platform
-allows it. Test fixtures are synthetic; a real connection requires separate evidence.
+**External prerequisite (PHOTO-01-A2).** The owner brings the server back and
+creates a read-only API key with the permissions in the contract. Next actor: the
+owner. PHOTO-02 must not start the container or invent a key. A successful public
+version response is still not production activation.
+
+### Contract for v3.3.5 source (not observed live)
+
+Pinned to [v3.3.5](https://github.com/immich-app/immich/tree/v3.3.5). PHOTO-02
+calls public `GET /api/server/version` and continues only for `3.3.x`. Any other
+minor version stops and reopens this survey. `GET /api/server/ping` and
+`GET /api/server/version` are public on this tag. They do not prove a key.
+
+**Permissions.** The key is not `all`. Minimum is `asset.read`, `asset.view`, and
+`user.read`. `asset.read` is the timeline route permission. `asset.view` is
+`GET /api/assets/{id}/thumbnail`. `user.read` exists only so `GET /api/users/me`
+can return the key owner's id. That same permission also allows `GET /api/users`;
+the adapter must not call it. Omit download, upload, update, delete, archive,
+partner, pin, session, and admin permissions. `asset.read` can reach more routes
+than this contract uses. The adapter's filters are the subset, not the key alone.
+
+**Eligible subset.** One owner, all of that owner's timeline, not a chosen album.
+`GET /api/timeline/bucket` with `userId` set to that id, `visibility=timeline`,
+`isTrashed=false`, `withStacked=true`, `orderBy` omitted or `takenAt`, and
+`withPartners` omitted. Omitting `userId` does not filter `ownerId`. Omitting
+`visibility` uses `withDefaultVisibility`, which is archive plus timeline.
+`withStacked=true` keeps unstacked assets and stack primaries only. Do not send
+`withCoordinates`. Do not call `POST /api/search/metadata` for the day: its
+`takenAt` field is `fileCreatedAt` (UTC), and the v3.2 scope adds partner ids
+unless the filter is album-confined.
+
+The timeline bucket is a month (`date_trunc('month', localDateTime)`), not a day.
+Request `YYYY-MM-01T00:00:00.000Z`. A 10-character `YYYY-MM-DD` key is the wrong
+shape. The `Z` marks the bucket key; it is not a claim that captures happened at
+UTC midnight. This route returns the whole month in one body and has no cursor.
+That is not permission to thumbnail every asset in the month.
+
+**Visibility.** Synthetic rows, not returned by a server. `hidden` on v3.3.5 is
+the Live/Motion video part, not a separate privacy folder.
+
+| Fixture | State | Disposition |
+| --- | --- | --- |
+| hidden-motion-1 | `visibility=hidden`, owner, not trashed | Exclude. The timeline still is the card. Never request `visibility=hidden`. |
+| archive-1 | `visibility=archive`, owner, not trashed | Exclude until the owner opts in. Opt-in is a second request with `visibility=archive` and `withPartners` omitted. This version rejects that pair. |
+| partner-1 | `visibility=timeline`, other owner, not trashed | Exclude until the owner opts in. Opt-in adds `withPartners=true` and still sets `visibility=timeline` and `isTrashed=false`. Label `ownerId` that is not the key owner as partner. Keep that asset's own civil date. |
+| locked-1 | `visibility=locked` | Always exclude. Do not send `visibility=locked` and do not open a PIN session. |
+| trash-1 | timeline, trashed | Always exclude. `isTrashed=false` on every request. |
+| timeline-1 | timeline, key owner, not trashed, offset placing 2024-03-10 00:30 | Include on 2024-03-10 only. |
+| missing-date-1 | timeline, key owner, `localOffsetHours` absent | `missing-capture-date`. Not on any day. Not the same as a successful empty day or an unreachable server. |
+
+**Civil date.** For each bucket row, add `localOffsetHours` to `fileCreatedAt`
+and read the UTC calendar date of that sum. The timeline defines the offset as
+`localDateTime` interpreted as UTC minus `fileCreatedAt`. Do not parse either
+timestamp with the browser zone. Do not use upload `createdAt`, file modification,
+the server zone, or the viewer zone. The host env does not set `TZ`.
+
+`fileCreatedAt` `2024-03-10T08:30:00.000Z` and `localOffsetHours` `-8` is
+2024-03-10 even in a browser set to `Asia/Kolkata`. Offset `0` stays on the
+resulting date; it is not a missing zone. A 02:30 local time on a DST gap or
+overlap keeps the stored offset. The connector does not pick another one. Two
+captures whose dates are 2024-03-10 and 2024-03-11 stay on those dates when a
+trip crosses the date line. Trip dates are a different field. Inside one day,
+order by `fileCreatedAt`, then the original file name, as the bucket already does.
+
+The bucket row has no `dateTimeOriginal`. A present offset is the day, including
+when Immich filled it from file time. A later detail read may label the clock as
+file time instead of camera time. That label must not move the day. An absent
+`localOffsetHours` is `missing-capture-date`. Assets with no exif row never enter
+this bucket; do not scan the library for them.
+
+**Transport.** The browser does not store the key and does not call Immich. The
+server adapter calls only the configured base URL. Thumbnails use header
+`x-api-key` and `size=thumbnail` with `edited=false`. Never put the key in a query
+(`apiKey` is accepted by Immich), a URL, a log, or browser storage. Do not request
+`size=original` or the original-file route. Open-in-Immich is navigation to the
+Immich UI without the key. Loopback port 2283 is not assumed to work from a phone.
+Disconnect, lock, and owner change drop cached thumbnails. Those controls are
+PHOTO-02.
+
+Rows still proposed, not done: PHOTO-02 stores the key in the existing vault and
+checks the version before any asset read. PHOTO-03 applies this filter, thumbnails
+only the selected day's ids, and keeps unreachable, zero photos, missing date, a
+failed thumbnail, and an excluded visibility as different states. PHOTO-04 shows
+that strip and opens Immich. A photo count does not change an activity score.
+Unavailable is not zero photos. A revoked key stops further reads. The fixture
+above is synthetic.
 
 ## Obsidian discovery and proposed flow
 
@@ -158,10 +223,12 @@ alone. Scheduled times can change; preserve user overrides and explain updates.
 
 ## Dates and cross-source memories
 
-- Photo capture, trip's local civil dates, episode air dates, Media completion,
-  habit day, note date and logged/modified timestamp remain separate fields.
-- Select and document a grouping policy for Pixels; show original local times/zones
-  when relevant. Midnight, DST, date-line travel and missing offsets need examples.
+- Photo capture uses the Immich civil-date contract above. Trip local dates,
+  episode air dates, Media completion, habit day, note date and logged/modified
+  timestamp remain separate fields.
+- Show the capture clock from `fileCreatedAt` plus `localOffsetHours` when the
+  offset is present. Midnight, DST, date-line travel and a missing offset are
+  the examples in that contract. Do not regroup photos onto a trip date.
 - Exact-date links carry a validated date and enough return context. Unlock and
   settings return to the chosen trip/day/category without losing the draft.
 - A past-day view only displays available historical facts. Current holdings or
