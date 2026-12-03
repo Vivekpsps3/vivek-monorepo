@@ -72,22 +72,6 @@
       ]
     },
     {
-      "id": "PHOTO-01",
-      "title": "Survey Immich version, reachability, permissions and date visibility",
-      "parent_issues": [
-        304
-      ],
-      "kind": "discovery",
-      "issue": 415,
-      "dependencies": [],
-      "conflict_groups": [
-        "planning-discovery"
-      ],
-      "verification_profiles": [
-        "docs"
-      ]
-    },
-    {
       "id": "PHOTO-02",
       "title": "Add owner-scoped Immich connection and revoke/retry controls",
       "parent_issues": [
