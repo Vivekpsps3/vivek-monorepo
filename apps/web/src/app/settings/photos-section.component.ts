@@ -5,6 +5,7 @@ import { UiButtonComponent, UiCardComponent, UiInputComponent } from '@vivek/ui'
 import { ConfirmService } from '@vivek/ui';
 import { bindLockSnapshots, financeVaultExists, openFinanceVault } from '../../../../finance/frontend/src/public-api';
 import { SessionService } from '../platform/session.service';
+import { PhotoDayComponent } from './photo-day.component';
 import { PhotoConnectionService, type ProbeOutcome } from './photo-connection.service';
 
 @Injectable({ providedIn: 'root' })
@@ -23,7 +24,7 @@ export class PhotoVaultGate {
 @Component({
   selector: 'app-photos-section',
   standalone: true,
-  imports: [FormsModule, UiButtonComponent, UiCardComponent, UiInputComponent],
+  imports: [FormsModule, PhotoDayComponent, UiButtonComponent, UiCardComponent, UiInputComponent],
   templateUrl: './photos-section.component.html',
   styleUrl: './photos-section.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -148,4 +148,130 @@ describe('Photo connection lifecycle', () => {
     expect(service.capability()).toBeNull();
     http.verify();
   }));
+
+  function connect(service: PhotoConnectionService, http: HttpTestingController): void {
+    void service.probe(ORIGIN, KEY_A);
+    http.expectOne(PROBE).flush({ state: 'connected', origin: ORIGIN, version: '3.3.5', immich_user_id: 'user-a' });
+    flushMicrotasks();
+  }
+
+  it('pages a day without putting the key in the url and ignores a losing response', fakeAsync(() => {
+    const { service, http, users } = setup();
+    connect(service, http);
+    const first = service.readDay('2024-03-10', null);
+    flushMicrotasks();
+    const request = http.expectOne('/api/photos/immich/day');
+    expect(request.request.url).not.toContain(KEY_A);
+    expect(request.request.url).not.toContain('2283');
+    expect(request.request.body).toEqual({ origin: ORIGIN, api_key: KEY_A, date: '2024-03-10' });
+    request.flush({
+      state: 'ready',
+      version: '3.3.5',
+      assets: [{
+        id: 'asset-a',
+        file_created_at: '2024-03-10T08:30:00.000Z',
+        local_offset_hours: -8,
+        capture_clock: '00:30',
+      }],
+      next_cursor: 'cursor-2',
+      total: 2,
+      missing_capture_date: 1,
+      excluded: { locked: 1, trash: 0, hidden: 0, archive: 0, partner: 0 },
+    });
+    flushMicrotasks();
+    let page: Awaited<typeof first> | undefined;
+    void first.then(value => { page = value; });
+    flushMicrotasks();
+    expect(page?.published).toBeTrue();
+    expect(page?.empty).toBeFalse();
+    expect(page?.assets.map(asset => asset.captureClock)).toEqual(['00:30']);
+    expect(page?.missingCaptureDate).toBe(1);
+    expect(page?.excluded.locked).toBe(1);
+    expect(service.photos()).toEqual([]);
+    const held = service.readDay('2024-03-11', 'cursor-2');
+    flushMicrotasks();
+    const pending = http.expectOne('/api/photos/immich/day');
+    users.next({ id: 2 });
+    pending.flush({
+      state: 'ready',
+      assets: [{ id: 'secret-photo', file_created_at: '2024-03-11T00:00:00.000Z', local_offset_hours: 0, capture_clock: '00:00' }],
+      next_cursor: null,
+      total: 1,
+      missing_capture_date: 0,
+      excluded: { locked: 0, trash: 0, hidden: 0, archive: 0, partner: 0 },
+    });
+    flushMicrotasks();
+    let published = true;
+    void held.then(value => { published = value.published; });
+    flushMicrotasks();
+    expect(published).toBeFalse();
+    expect(service.photos()).toEqual([]);
+    expect(service.capability()).toBeNull();
+    http.verify();
+  }));
+
+  it('keeps the selected day when the server echoes the key or is unreachable', fakeAsync(() => {
+    const { service, http } = setup();
+    connect(service, http);
+    const failed = service.readDay('2024-03-10', null);
+    flushMicrotasks();
+    http.expectOne('/api/photos/immich/day').flush(
+      { detail: KEY_A },
+      { status: 422, statusText: 'Unprocessable' },
+    );
+    flushMicrotasks();
+    let failure: Awaited<typeof failed> | undefined;
+    void failed.then(value => { failure = value; });
+    flushMicrotasks();
+    expect(failure?.published).toBeTrue();
+    expect(failure?.keepDate).toBeTrue();
+    expect(failure?.empty).toBeFalse();
+    expect(failure?.message).not.toContain(KEY_A);
+    expect(failure?.message).not.toContain('No photos');
+    const down = service.readDay('2024-03-10', null);
+    flushMicrotasks();
+    http.expectOne('/api/photos/immich/day').flush({ state: 'unreachable', version: null });
+    flushMicrotasks();
+    let outage: Awaited<typeof down> | undefined;
+    void down.then(value => { outage = value; });
+    flushMicrotasks();
+    expect(outage?.state).toBe('unreachable');
+    expect(outage?.empty).toBeFalse();
+    expect(outage?.message).toContain('not an empty day');
+    http.verify();
+  }));
+
+  it('loads one thumbnail and drops a late image after disconnect', fakeAsync(() => {
+    const { service, http } = setup();
+    connect(service, http);
+    const thumb = service.thumbnail('asset-a');
+    flushMicrotasks();
+    const request = http.expectOne('/api/photos/immich/thumbnail');
+    expect(request.request.url).not.toContain(KEY_A);
+    expect(request.request.url).not.toContain('original');
+    expect(request.request.body).toEqual({ origin: ORIGIN, api_key: KEY_A, asset_id: 'asset-a' });
+    request.flush(new Blob([Uint8Array.from([1, 2, 3])], { type: 'image/png' }), {
+      headers: { 'content-type': 'image/png' },
+    });
+    flushMicrotasks();
+    let ready: Awaited<typeof thumb> | undefined;
+    void thumb.then(value => { ready = value; });
+    flushMicrotasks();
+    expect(ready?.state).toBe('ready');
+    const held = service.thumbnail('asset-b');
+    flushMicrotasks();
+    const pending = http.expectOne('/api/photos/immich/thumbnail');
+    void service.disconnect();
+    flushMicrotasks();
+    pending.flush(new Blob([Uint8Array.from([9])], { type: 'image/png' }), {
+      headers: { 'content-type': 'image/png' },
+    });
+    flushMicrotasks();
+    let dropped: Awaited<typeof held> | undefined;
+    void held.then(value => { dropped = value; });
+    flushMicrotasks();
+    expect(dropped?.state).toBe('disconnected');
+    expect(service.photos()).toEqual([]);
+    http.verify();
+  }));
 });

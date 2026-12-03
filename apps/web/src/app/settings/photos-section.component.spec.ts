@@ -16,10 +16,12 @@ describe('Photos settings section', () => {
     const users = new BehaviorSubject<{ id: number } | null>({ id: 7 });
     const cleared = new Subject<void>();
     const invalidated = new Subject<void>();
+    const changed = new Subject<void>();
     const unlocked$ = new BehaviorSubject(unlocked);
     const session = { user$: users, cleared$: cleared, get currentUser() { return users.value; } };
     const photos = {
       invalidated$: invalidated,
+      changed$: changed,
       capability: () => null as { origin: string; version: string } | null,
       savedOrigin: () => Promise.resolve(null as string | null),
       readSavedKey: () => Promise.resolve(null as { origin: string; apiKey: string } | null),
