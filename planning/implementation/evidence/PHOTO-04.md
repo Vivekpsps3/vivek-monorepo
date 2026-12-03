@@ -49,6 +49,8 @@ The live Immich API was not called. Playwright uses scripted responses. The day 
 
 `CHROME_BIN` and `PLAYWRIGHT_CHROMIUM_EXECUTABLE` were `/home/vivek/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`. The worktree used the shared checkout's `.venv` and `node_modules` via gitignored symlinks. Those symlinks were not committed.
 
+CI Playwright on `4331dd4775e17e01c96fc12eacdeb3bf416e4bc8` failed one suite case: `settings-navigation.spec.ts` at 1280 light stayed on `/settings` after Enter on Account. The same file's dark desktop trip-return passed. Cause: arrival focus places the Settings heading, then one confirm frame still moved focus off a Settings nav link. Those links sit outside `main`, so the in-main guard did not apply, and Enter reached the heading. Phone uses tap, which does not depend on that focus. Header section links stay outside `#workspace-content`, so the first placement still moves to the new heading. Once the heading is placed, a control inside `#workspace-content` keeps the keyboard. The pre-fix bundle passed the same four collection-return viewports locally, which matches a one-frame race. After `e8b6b7e7c86b93e82cdf8960a388c05f6b257803`: `make lint-web` and `make typecheck-web` PASS, private-layout Karma 10 SUCCESS, `tests/e2e/settings-navigation.spec.ts` 13 passed, and `pixels-photos.spec.ts` 4 passed. `make test-fast` was re-run after this paragraph named that commit.
+
 ## Handoff
 
 - PR URL (leaf closure keyword only): opened after this file. Body is `Closes #424` only.
