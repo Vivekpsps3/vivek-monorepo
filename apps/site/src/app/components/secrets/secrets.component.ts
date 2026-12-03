@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, PLATFORM_ID, inject, viewChild } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UiButtonComponent } from '@vivek/ui';
@@ -12,12 +12,15 @@ import { EcdhService } from '../../services/ecdh.service';
 })
 export class SecretsComponent implements OnInit {
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly messageField = viewChild<ElementRef<HTMLTextAreaElement>>('messageField');
   decryptedMessage = '';
-  encryptedData: any = null;
+  encryptedData: Awaited<ReturnType<EcdhService['encryptMessage']>> | null = null;
   message = '';
+  messageMissing = false;
   isEncrypting = false;
   isDecrypting = false;
   errorMessage = '';
+  decryptError = '';
   keyExchangeComplete = false;
 
   constructor(private ecdhService: EcdhService, private change: ChangeDetectorRef) {}
@@ -34,17 +37,20 @@ export class SecretsComponent implements OnInit {
   }
 
   async encryptMessage() {
+    if (this.isEncrypting || this.isDecrypting) return;
+    this.errorMessage = '';
     if (!this.message) {
-      this.errorMessage = 'Please enter a message to encrypt';
+      this.messageMissing = true;
+      this.messageField()?.nativeElement.focus();
       return;
     }
     this.isEncrypting = true;
-    this.errorMessage = '';
     try {
       this.encryptedData = await this.ecdhService.encryptMessage(this.message);
       this.decryptedMessage = '';
-    } catch (error: any) {
-      this.errorMessage = `Encryption failed: ${error.message || error}`;
+      this.decryptError = '';
+    } catch (error) {
+      this.errorMessage = `Encryption failed: ${error instanceof Error ? error.message : error}`;
     } finally {
       this.isEncrypting = false;
       this.change.markForCheck();
@@ -52,28 +58,17 @@ export class SecretsComponent implements OnInit {
   }
 
   async decryptMessage() {
-    if (!this.encryptedData) {
-      this.errorMessage = 'No encrypted data to decrypt';
-      return;
-    }
+    if (!this.encryptedData || this.isEncrypting || this.isDecrypting) return;
     this.isDecrypting = true;
-    this.errorMessage = '';
+    this.decryptError = '';
     try {
       this.decryptedMessage = await this.ecdhService.decryptMessage(this.encryptedData);
-    } catch (error: any) {
-      this.errorMessage = `Decryption failed: ${error.message || error}`;
+    } catch (error) {
+      this.decryptError = `Decryption failed: ${error instanceof Error ? error.message : error}`;
       this.decryptedMessage = '';
     } finally {
       this.isDecrypting = false;
       this.change.markForCheck();
     }
-  }
-
-  displayCiphertext(): string {
-    if (!this.encryptedData?.ciphertext?.length) return 'No ciphertext available';
-    const prefix = this.encryptedData.ciphertext.slice(0, 20).join(',');
-    return this.encryptedData.ciphertext.length > 20
-      ? `${prefix}... (${this.encryptedData.ciphertext.length} bytes)`
-      : prefix;
   }
 }
