@@ -36,7 +36,7 @@ for (const [width, height] of [[390, 844], [1280, 800]] as const) {
         await page.getByRole('button', { name: 'Unlock', exact: true }).click();
       }
       await expect(page).toHaveURL(url => url.pathname === '/finance/spending' && url.searchParams.get('date') === date);
-      const history = width === 390 ? page.locator('.tx-mobile-list') : page.getByRole('table', { name: 'Transactions history' });
+      const history = page.getByRole('table', { name: 'Transactions history' });
       await expect(history).toContainText('Portland day marker');
       await expect(history).not.toContainText('Next day marker');
       await expect(page.getByRole('button', { name: /Remove filter Day:/ })).toBeVisible();
