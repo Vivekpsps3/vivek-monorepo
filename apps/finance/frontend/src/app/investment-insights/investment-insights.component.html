@@ -251,10 +251,10 @@
 
             <ui-card [title]="'Scenario comparison'">
               <ui-data-table ariaLabel="Scenario comparison">
-                <thead><tr><th>Scenario</th><th>{{ projectionYears }} year value</th><th>Monthly income</th></tr></thead>
+                <thead><tr><th scope="col">Scenario</th><th scope="col">{{ projectionYears }} year value</th><th scope="col">Monthly income</th></tr></thead>
                 <tbody>
                   @for (row of scenarioRows; track row.rate) {
-                    <tr><td>{{ row.label }}</td><td class="money">{{ row.value | money }}</td><td class="money">{{ row.monthlyIncome | money }}</td></tr>
+                    <tr><th scope="row">{{ row.label }}</th><td class="money">{{ row.value | money }}</td><td class="money">{{ row.monthlyIncome | money }}</td></tr>
                   }
                 </tbody>
               </ui-data-table>

@@ -120,16 +120,18 @@
     min-width: 0 !important;
   }
 
-  /* display:none is not enough in every engine; also take thead out of table sizing. */
-  .ui-data-table__table ::ng-deep thead,
-  .ui-data-table__table ::ng-deep thead tr,
+  /* Keep column headers available to assistive technology without reserving space. */
+  .ui-data-table__table ::ng-deep thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .ui-data-table__table ::ng-deep colgroup {
-    display: none !important;
-    position: absolute !important;
-    width: 0 !important;
-    height: 0 !important;
-    overflow: hidden !important;
-    clip: rect(0, 0, 0, 0) !important;
+    display: none;
   }
 
   .ui-data-table__table ::ng-deep tbody {
@@ -180,6 +182,8 @@
 
   .ui-data-table__table ::ng-deep tbody td::before {
     content: attr(data-label);
+    /* Assistive technology gets the label from the column header. */
+    content: attr(data-label) / "";
     color: var(--text-tertiary);
     font-size: 0.68rem;
     font-weight: 700;
@@ -188,6 +192,7 @@
   }
 
   .ui-data-table__table ::ng-deep tbody td[data-label=""]::before,
+  .ui-data-table__table ::ng-deep tbody td[data-label="Actions"]::before,
   .ui-data-table__table ::ng-deep tbody td:not([data-label])::before {
     content: none;
   }
@@ -214,12 +219,6 @@
     align-items: center;
     gap: var(--space-2);
     white-space: normal;
-  }
-
-  .ui-data-table__table ::ng-deep tbody td.actions::before,
-  .ui-data-table__table ::ng-deep tbody td.actions--row::before,
-  .ui-data-table__table ::ng-deep tbody td.row-actions::before {
-    flex: 1 0 100%;
   }
 
   .ui-data-table__table ::ng-deep tbody td .ui-btn,
