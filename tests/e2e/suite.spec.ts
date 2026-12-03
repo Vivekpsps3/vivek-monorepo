@@ -1,5 +1,5 @@
 import { chooseColorTheme } from './user-menu.mjs';
-import { expect, test } from './fixtures';
+import { expect, test, type Locator, type Page } from './fixtures';
 import AxeBuilder from '@axe-core/playwright';
 
 test('public pages prerender meaningful HTML and never request private APIs', async ({ page, request }) => {
@@ -18,25 +18,161 @@ test('public pages prerender meaningful HTML and never request private APIs', as
   expect((await request.get('/unknown-page')).status()).toBe(404);
 });
 
-for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const) {
-  test(`shared demo buttons encrypt and decrypt at ${width}px ${theme}`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/secrets');
-    await page.getByRole('button', { name: `Use ${theme} theme` }).click();
-    const encrypt = page.getByRole('button', { name: 'Encrypt message', exact: true });
-    await expect(encrypt).toBeEnabled();
-    await page.getByLabel('Message', { exact: true }).fill('A browser-local round trip.');
-    await encrypt.click();
-    const decrypt = page.getByRole('button', { name: 'Decrypt message', exact: true });
-    await expect(decrypt).toBeEnabled();
-    await decrypt.click();
-    await expect(page.locator('.decrypted-message')).toHaveText('A browser-local round trip.');
-    await expect(page.getByLabel('Message', { exact: true })).toHaveValue('A browser-local round trip.');
-    for (const button of [encrypt, decrypt]) {
-      const size = await button.boundingBox();
-      expect(size?.height).toBeGreaterThanOrEqual(44);
+type CryptoOperation = 'keys' | 'encrypt' | 'decrypt';
+
+async function holdDemoCrypto(page: Page) {
+  await page.addInitScript(() => {
+    function waitForRelease(operation: string) {
+      document.documentElement.dataset.demoCrypto = operation;
+      return new Promise<void>((resolve, reject) => {
+        window.addEventListener('test-demo-' + operation, event => {
+          delete document.documentElement.dataset.demoCrypto;
+          if ((event as CustomEvent<boolean>).detail) reject(new Error('Synthetic browser failure'));
+          else resolve();
+        }, { once: true });
+      });
     }
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+    const subtle = crypto.subtle;
+    const deriveBits = subtle.deriveBits.bind(subtle);
+    const encrypt = subtle.encrypt.bind(subtle);
+    const decrypt = subtle.decrypt.bind(subtle);
+    let firstDerivation = true;
+    subtle.deriveBits = async (...args) => {
+      if (firstDerivation) {
+        firstDerivation = false;
+        await waitForRelease('keys');
+      }
+      return deriveBits(...args);
+    };
+    subtle.encrypt = async (...args) => {
+      await waitForRelease('encrypt');
+      return encrypt(...args);
+    };
+    subtle.decrypt = async (...args) => {
+      await waitForRelease('decrypt');
+      return decrypt(...args);
+    };
+  });
+
+  return async (operation: CryptoOperation, fail = false) => {
+    await expect(page.locator('html')).toHaveAttribute('data-demo-crypto', operation);
+    await page.evaluate(({ operation, fail }) => {
+      window.dispatchEvent(new CustomEvent('test-demo-' + operation, { detail: fail }));
+    }, { operation, fail });
+  };
+}
+
+const demoViewports = [
+  { width: 320, height: 844 },
+  { width: 390, height: 844 },
+  { width: 1280, height: 800 },
+];
+
+for (const viewport of demoViewports) for (const input of ['keyboard', 'touch'] as const) {
+  const keyboard = input === 'keyboard';
+  const theme = keyboard ? 'light' : 'dark';
+  test.describe('encryption demo at ' + viewport.width + 'px with ' + input, () => {
+    test.use({ viewport, hasTouch: !keyboard, colorScheme: theme });
+
+    test('keeps actions visible and verifies a long message locally', async ({ page }) => {
+      const releaseCrypto = await holdDemoCrypto(page);
+      const requests: string[] = [];
+      page.on('request', request => {
+        if (['fetch', 'xhr'].includes(request.resourceType()) || request.method() !== 'GET') {
+          requests.push(request.url());
+        }
+      });
+      await page.goto('/secrets');
+
+      const alert = page.getByRole('main').getByRole('alert');
+      const editor = page.getByRole('textbox', { name: 'Message', exact: true });
+      const encrypt = page.getByRole('button', { name: 'Encrypt message', exact: true });
+      const decrypt = page.getByRole('button', { name: 'Decrypt message', exact: true });
+      const details = page.locator('summary').filter({ hasText: 'IV and ciphertext' });
+      const help = page.locator('summary').filter({ hasText: 'How the demo works' });
+      const ciphertext = page.locator('.ciphertext code');
+      const message = 'Synthetic browser-local text 🌊.\n'.repeat(64);
+      const activate = async (control: Locator) => {
+        if (keyboard) {
+          await expect(control).toBeFocused();
+          await page.keyboard.press('Enter');
+        } else {
+          await control.tap();
+        }
+      };
+
+      await expect(editor).toBeInViewport({ ratio: 1 });
+      await expect(encrypt).toBeInViewport({ ratio: 1 });
+      await expect(encrypt).toBeDisabled();
+      await expect(page.getByText('Deriving keys…')).toBeVisible();
+      await releaseCrypto('keys');
+      await expect(encrypt).toBeEnabled();
+      await expect(editor).toHaveAccessibleDescription('Your message and keys stay in this browser.');
+      await expect(page.getByText('Two independent key pairs', { exact: false })).toBeHidden();
+
+      if (keyboard) {
+        await editor.focus();
+        await page.keyboard.press('Tab');
+      }
+      await activate(encrypt);
+      await expect(editor).toBeFocused();
+      await expect(alert).toHaveText('Enter a message to encrypt.');
+      if (keyboard) {
+        await page.keyboard.insertText(message);
+        await page.keyboard.press('Tab');
+      } else {
+        await editor.fill(message);
+      }
+
+      await activate(encrypt);
+      const encrypting = page.getByRole('button', { name: 'Encrypting…' });
+      await expect(encrypting).toBeDisabled();
+      await expect(editor).toHaveAttribute('readonly', '');
+      if (keyboard) await expect(encrypting).toBeFocused();
+      await releaseCrypto('encrypt', true);
+      await expect(alert).toContainText('Encryption failed');
+      await expect(editor).toHaveValue(message);
+      await expect(editor).toBeEditable();
+
+      await activate(encrypt);
+      await releaseCrypto('encrypt');
+      await expect(decrypt).toBeInViewport({ ratio: 1 });
+      await expect(ciphertext.first()).toBeHidden();
+      if (keyboard) await page.keyboard.press('Tab');
+
+      await activate(decrypt);
+      const decrypting = page.getByRole('button', { name: 'Decrypting…' });
+      await expect(decrypting).toBeDisabled();
+      await expect(encrypt).toBeDisabled();
+      if (keyboard) await expect(decrypting).toBeFocused();
+      await releaseCrypto('decrypt', true);
+      await expect(alert).toContainText('Decryption failed');
+      await expect(page.getByRole('heading', { name: 'Decrypted message' })).toBeHidden();
+
+      await activate(decrypt);
+      await releaseCrypto('decrypt');
+      await expect(page.getByText('Authentication tag verified.')).toBeVisible();
+      expect(await page.locator('.decrypted-message').textContent()).toBe(message);
+      await expect(editor).toHaveValue(message);
+
+      if (keyboard) await page.keyboard.press('Tab');
+      await activate(details);
+      await expect(ciphertext.first()).toBeVisible();
+      expect((await ciphertext.first().textContent())?.split(', ')).toHaveLength(12);
+      expect((await ciphertext.last().textContent())?.split(', ')).toHaveLength(new TextEncoder().encode(message).length);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await activate(details);
+      if (keyboard) await page.keyboard.press('Tab');
+      await activate(help);
+      await expect(page.getByText('Two independent key pairs', { exact: false })).toBeVisible();
+
+      for (const button of [encrypt, decrypt, details, help]) {
+        expect((await button.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      }
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+      expect(requests).toEqual([]);
+    });
   });
 }
 
