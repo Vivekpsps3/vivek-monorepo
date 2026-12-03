@@ -736,4 +736,16 @@ export class EncryptedStoreService {
     const generation = this.generation;
     return this.runRecordUpdate('stock_lab_scenarios', id, generation, () => this.remove('stock_lab_scenarios', id, options));
   }
+
+  readImmichConnection(): Promise<{ id: number; origin: string; api_key: string } | null> {
+    return this.persistence.readImmichConnection();
+  }
+
+  saveImmichConnection(origin: string, apiKey: string, options?: VaultWriteOptions): Promise<{ id: number; origin: string; api_key: string }> {
+    return this.persistence.saveImmichConnection(origin, apiKey, options);
+  }
+
+  deleteImmichConnection(options?: VaultWriteOptions): Promise<void> {
+    return this.persistence.deleteImmichConnection(options);
+  }
 }

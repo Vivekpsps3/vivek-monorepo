@@ -70,6 +70,12 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     loadComponent: () => import('./calendar-section.component').then(m => m.CalendarSectionComponent),
   },
   {
+    path: 'photos',
+    group: 'Connections',
+    label: 'Photos',
+    loadComponent: () => import('./photos-section.component').then(m => m.PhotosSectionComponent),
+  },
+  {
     path: 'about',
     group: null,
     label: 'About',

@@ -14,6 +14,7 @@ describe('return context', () => {
       '/travel/trips/42?day=2024-02-29',
       '/travel/terminal?object=board&trip=4&leg=9&day=2026-12-12',
       '/settings/calendars',
+      '/settings/photos',
       '/town/clinic?entry=hlt_SyntheticWeightEntryAB&object=weight',
       '/town/gym?entry=hlt_SyntheticLiftEntryABCD&object=desk&up=cabinet',
       '/town/cosmetics?item=oak-seat&part=night',

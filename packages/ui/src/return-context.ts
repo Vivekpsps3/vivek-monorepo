@@ -121,6 +121,7 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   '/settings/finance': {},
   '/settings/travel': {},
   '/settings/calendars': {},
+  '/settings/photos': {},
   '/settings/about': {},
 };
 

@@ -17,7 +17,7 @@ rotation consumes its purpose proof, advances the shared wrap revision, updates 
 wraps and revokes other sessions in one transaction. Only the rotation transaction writes both wraps. Supported older KDF wraps remain
 readable and upgrade through rotation. Runtime state
 and a response cookie must describe the same committed winner. Provider I/O releases
-database transaction ownership before waiting.
+database transaction ownership before waiting. Immich probes are allowlisted and store no API key.
 
 [alembic/versions](alembic/versions/) and imported helpers own upgrades.
 Schema changes extend the single head.
@@ -26,11 +26,11 @@ A domain reset preserves other domains and unknown ciphertext. Reject migration-
 sessions for normal app access.
 
 The maintenance monitor classifies readiness, TLS expiry, and backup age once.
-Local `/metrics` probes and independent webhook/heartbeat delivery do not share
-an execution path. `SITE_ALERT_MODE` defaults to off. Off and dry-run send
-nothing. No recipient is hardcoded, and a synthetic transport is not activation.
+Local `/metrics` probes and webhook/heartbeat delivery do not share
+a path. `SITE_ALERT_MODE` defaults to off. Off and dry-run send
+nothing. No recipient is hardcoded, and a transport is not activation.
 
 Use root Python lint/type/coverage gates plus affected domain suites. Use
 [SECURITY_MODEL](../../docs/SECURITY_MODEL.md) for auth/vault protocol changes and
 [OPERATIONS](../../docs/OPERATIONS.md) for release/restore work. Test with disposable
-synthetic databases; a merge alone does not activate runtime.
+synthetic databases; a merge does not activate runtime.
