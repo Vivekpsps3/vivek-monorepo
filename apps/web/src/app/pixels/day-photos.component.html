@@ -1,0 +1,64 @@
+<section
+  class="day-photos"
+  data-source="photos"
+  data-photo-filter="timeline"
+  [attr.data-source-state]="sourceState()"
+  [attr.data-color-filter]="colorFilter()"
+  aria-label="Photos"
+>
+  <h3>Photos</h3>
+  <p #photoStatus class="status" role="status" tabindex="-1">{{ status() }}</p>
+  @if (kind() !== 'disconnected' && kind() !== 'loading' && kind() !== 'ready') {
+    <button type="button" class="slot-link" [disabled]="busy()" (click)="retry()">Read this day again</button>
+  }
+  <div class="notes">
+    @if (excluded().locked > 0) {
+      <p data-kind="locked">Locked assets stay excluded.</p>
+    }
+    @if (excluded().trash > 0) {
+      <p data-kind="trash">Trash assets stay excluded.</p>
+    }
+    @if (excluded().hidden > 0) {
+      <p data-kind="hidden">Hidden motion parts stay excluded.</p>
+    }
+    @if (excluded().archive > 0) {
+      <p data-kind="archive">Archived assets stay excluded.</p>
+    }
+    @if (excluded().partner > 0) {
+      <p data-kind="partner">Partner assets stay excluded.</p>
+    }
+    @if (missing() > 0) {
+      <p>{{ missingLabel() }}</p>
+    }
+  </div>
+  @if (assets().length) {
+    <ul #grid class="day-grid">
+      @for (asset of assets(); track asset.id) {
+        <li #tile class="tile" tabindex="-1" [attr.data-asset-id]="asset.id">
+          <p>{{ asset.captureClock }}</p>
+          <div class="thumb">
+            @if (asset.thumbUrl) {
+              <img [src]="asset.thumbUrl" [alt]="'Photo at ' + asset.captureClock" />
+            } @else if (asset.thumb === 'failed') {
+              <p>Thumbnail failed.</p>
+            } @else {
+              <p>Thumbnail waiting.</p>
+            }
+          </div>
+          @if (openUrl(asset.id); as href) {
+            <a
+              class="slot-link"
+              [href]="href"
+              target="_blank"
+              rel="noopener noreferrer"
+              (click)="remember()"
+            >Open photo at {{ asset.captureClock }} in Immich</a>
+          }
+        </li>
+      }
+    </ul>
+  }
+  @if (nextCursor()) {
+    <button type="button" class="slot-link" [disabled]="busy() || halted()" (click)="showMore()">Show more photos</button>
+  }
+</section>

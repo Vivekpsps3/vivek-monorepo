@@ -15,9 +15,9 @@ revealed URLs on session clearing, identity change and route destruction; obsole
 requests and scheduled focus must not publish into a new owner. Preserve selection
 on a failed operation and use the existing confirmation and button controls.
 
-Photos stores the Immich key in the Finance vault. Reads omit it from URLs,
-logs, and storage. Disconnect, lock, and owner change drop the cache. Failure
-keeps the day and the draft.
+Platform's Immich reader stores the key in the Finance vault. Reads omit it
+from URLs, logs, and storage. Disconnect, lock, and owner change drop the cache.
+Failure keeps the day and draft.
 
 Town season, sound, volume, motion, and decoration are one owner-keyed device
 preference in [scene appearance](../platform/scene-appearance.ts). Appearance
