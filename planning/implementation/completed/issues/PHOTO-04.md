@@ -18,7 +18,7 @@ Add source-filtered thumbnail strip/grid and explicit Immich open.
 - photo counts never alter activity score.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [PHOTO-03 / #417](https://github.com/Vivekpsps3/vivek-monorepo/issues/417), [PIX-02 / #423](https://github.com/Vivekpsps3/vivek-monorepo/issues/423)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -74,4 +74,4 @@ Add source-filtered thumbnail strip/grid and explicit Immich open.
 
 ## Scope tracker requirements
 
-See the assigned rows in the [requirements map](../../product-revamp/requirements.json).
+See the assigned rows in the [requirements map](../../../product-revamp/requirements.json).
