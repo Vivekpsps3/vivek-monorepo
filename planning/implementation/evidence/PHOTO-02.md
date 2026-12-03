@@ -2,7 +2,7 @@
 
 - Leaf issue and parent(s): [#416](https://github.com/Vivekpsps3/vivek-monorepo/issues/416) PHOTO-02; parent [#304](https://github.com/Vivekpsps3/vivek-monorepo/issues/304). Roadmap [#134](https://github.com/Vivekpsps3/vivek-monorepo/issues/134) stays open. #277 was not edited.
 - Agent/context, branch/worktree: sole implementer; `agent/photo-02`; `/tmp/vivek-photo-02`. The shared checkout was not edited.
-- Base main SHA, current tested SHA: base `b1705571c2125d74f441ff8ebc8656ff4236bc1f`. The commands below passed on this worktree before the commit that adds this file. The follow-up commit names that SHA.
+- Base main SHA, current tested SHA: base `b1705571c2125d74f441ff8ebc8656ff4236bc1f`. `make test-fast` passed on `3bf8f21229c2a56bb6a32f9f205404c28b70338e` before this sentence named that commit. The follow-up that names it was rechecked with the same command.
 - Fresh-main/prerequisite/active-PR checks: `git fetch origin main` on 2026-12-03 returned `b1705571c2125d74f441ff8ebc8656ff4236bc1f`. PHOTO-01 merge `90c60ceca0e8b4fab76a9b674b67cf7f269a8320` is an ancestor. NAV-04's Connections group and settings deep links were already on that base and were extended, not recreated. Claim comment: https://github.com/Vivekpsps3/vivek-monorepo/issues/416#issuecomment-7386245188. No other open PR claimed #416.
 
 ## Acceptance
@@ -40,19 +40,19 @@ The live Immich API was not called. Playwright and the server tests use scripted
 
 | Command | Tested SHA | Result |
 | --- | --- | --- |
-| `make test-fast` | worktree before the evidence commit; follow-up names it | PASS. Doc paths OK. Planning validation PASS (25 active packets, 12 parents, 194 completion records). 135 unittest tests OK. Node tests 21 pass / 0 fail. |
-| `make lint-web` | same worktree | PASS. eslint-finance 344, eslint-site 6, eslint-packages 1, eslint-world-engine 0, all matching baselines. |
-| `make typecheck-web` | same worktree | PASS. |
-| `npm test --prefix apps/finance/frontend -- --watch=false --browsers=ChromeHeadlessCI` | same worktree | PASS. 568 SUCCESS. Statements 65.73% (8682/13207). |
-| `npm run test:web -- --watch=false --browsers=ChromeHeadlessCI` | same worktree | PASS. 817 SUCCESS. Statements 77.8% (14008/18005). |
-| `make build-frontends` | same worktree | PASS. Production budget warning only: initial bundle 737.88 kB versus a 650 kB warning budget. Exit 0. |
-| `npx playwright test --config apps/web/e2e/playwright.config.ts` | same worktree | PASS on the rerun: 372 passed (3.8m). The first run, in parallel with Karma and coverage, had 371 passed and 1 failed: `town-review.spec.ts:305` stayed on the vault unlock URL for 90s. That file was not edited. The isolated rerun passed, including that test (1.4s). |
-| `npx playwright test --project=suite` | same worktree | PASS. 102 passed (1.7m), including four `photos-connection.spec.ts` viewports. |
-| `make lint-python` | same worktree | PASS. 282 files formatted. Ruff 90 and suppressions 6 match the baselines. |
-| `make typecheck-python` | same worktree | PASS. Mypy 79 findings match the baseline. |
-| `./scripts/coverage-gate.sh server` | same worktree | PASS. 536 passed, 1 skipped. Total coverage 83.22% versus floor 61.53%. Notice: rose from the pinned 61.87%. The floor was not lowered and was not re-pinned. Perf gate passed. |
-| `./scripts/coverage-gate.sh finance` | same worktree | PASS. 161 passed. Total coverage 81.41% versus floor 81.03%. |
-| `make e2e` | same worktree | PASS. 322 passed, 5 skipped (2.6m). |
+| `make test-fast` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. Doc paths OK. Planning validation PASS (25 active packets, 12 parents, 194 completion records). 135 unittest tests OK. Node tests 21 pass / 0 fail. The same command was re-run after this table named that SHA. |
+| `make lint-web` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. eslint-finance 344, eslint-site 6, eslint-packages 1, eslint-world-engine 0, all matching baselines. |
+| `make typecheck-web` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. |
+| `npm test --prefix apps/finance/frontend -- --watch=false --browsers=ChromeHeadlessCI` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. 568 SUCCESS. Statements 65.73% (8682/13207). |
+| `npm run test:web -- --watch=false --browsers=ChromeHeadlessCI` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. 817 SUCCESS. Statements 77.8% (14008/18005). |
+| `make build-frontends` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. Production budget warning only: initial bundle 737.88 kB versus a 650 kB warning budget. Exit 0. |
+| `npx playwright test --config apps/web/e2e/playwright.config.ts` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS on the rerun: 372 passed (3.8m). The first run, in parallel with Karma and coverage, had 371 passed and 1 failed: `town-review.spec.ts:305` stayed on the vault unlock URL for 90s. That file was not edited. The isolated rerun passed, including that test (1.4s). |
+| `npx playwright test --project=suite` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. 102 passed (1.7m), including four `photos-connection.spec.ts` viewports. |
+| `make lint-python` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. 282 files formatted. Ruff 90 and suppressions 6 match the baselines. |
+| `make typecheck-python` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. Mypy 79 findings match the baseline. |
+| `./scripts/coverage-gate.sh server` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. 536 passed, 1 skipped. Total coverage 83.22% versus floor 61.53%. Notice: rose from the pinned 61.87%. The floor was not lowered and was not re-pinned. Perf gate passed. |
+| `./scripts/coverage-gate.sh finance` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. 161 passed. Total coverage 81.41% versus floor 81.03%. |
+| `make e2e` | `3bf8f21229c2a56bb6a32f9f205404c28b70338e` | PASS. 322 passed, 5 skipped (2.6m). |
 
 `CHROME_BIN` and `PLAYWRIGHT_CHROMIUM_EXECUTABLE` were `/home/vivek/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`. The worktree used the shared checkout's `.venv` and `node_modules` via gitignored symlinks. Those symlinks were not committed.
 
