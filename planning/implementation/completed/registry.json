@@ -691,6 +691,12 @@
       "merge_sha": "fe1a8377306bf5091ac834fd62b190aab4255513"
     },
     {
+      "id": "PHOTO-01",
+      "issue": 415,
+      "merged_pr": 687,
+      "merge_sha": "90c60ceca0e8b4fab76a9b674b67cf7f269a8320"
+    },
+    {
       "id": "PIX-01",
       "issue": 421,
       "merged_pr": 543,
