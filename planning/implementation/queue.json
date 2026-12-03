@@ -133,28 +133,6 @@
       ]
     },
     {
-      "id": "PHOTO-04",
-      "title": "Show dated photos in Pixels and open the original asset",
-      "parent_issues": [
-        304,
-        311
-      ],
-      "kind": "implementation",
-      "issue": 424,
-      "dependencies": [
-        "PHOTO-03",
-        "PIX-02"
-      ],
-      "conflict_groups": [
-        "private-routes",
-        "town-ui"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front"
-      ]
-    },
-    {
       "id": "NOTE-04",
       "title": "Display dated note excerpts in Pixels with exact Obsidian open",
       "parent_issues": [
