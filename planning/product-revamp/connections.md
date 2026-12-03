@@ -157,37 +157,135 @@ above is synthetic.
 
 ## Obsidian discovery and proposed flow
 
-Obsidian remains the editor and knowledge authority. The official URI protocol can
-open a vault/note, and Daily Notes defines a configurable date format/folder.
-Neither feature makes local note contents readable by a remote web server.
-Sources: [Obsidian URI](https://obsidian.md/help/uri),
-[Daily notes](https://obsidian.md/help/Plugins/Daily%2Bnotes).
+Observed facts below are from this host and this repo on 2026-12-03. The date
+convention and the exact-open rules are a contract. They were not read from a
+live vault. No note body was opened. No sync account, plugin, or hosted note
+service was created.
 
-Start by identifying vault location, desktop/phone sync, daily-note naming/folder,
-frontmatter conventions and whether excerpts may be cached outside the vault.
-Compare these integration shapes before choosing one:
+### Observed access
+
+This host has no Obsidian install and no vault the hosted app can read.
+
+- No `obsidian` binary on `PATH`, and no apt, snap, or Flatpak package.
+- No Obsidian process. No `~/.config/obsidian` registry.
+- No `.obsidian` directory under the home directory, `/mnt`, `/opt`, or `/srv`.
+  The only `obsidian.json` paths were game data, not a vault list, and were not
+  read as notes. One unreadable database directory under Deployments was
+  skipped. It is not a vault.
+- No environment variable and no `.env.example` key names a vault, a sync
+  endpoint, or a note token.
+- Docker has no Obsidian, Sync, or note-bridge container. Nothing listened on
+  ports 27123 or 27124. Checking those ports does not mean a local REST plugin
+  is installed.
+- Syncthing is not configured. Official Obsidian Sync and Publish were not
+  configured. Sync help describes device sync, not a read API this app called.
+- A phone-only vault would not appear here. None was assumed.
+
+The repo's only Obsidian behavior is the weekly review's optional link in
+`apps/web/src/app/town/health/review.ts`. The owner can type an `http`,
+`https`, or `obsidian:` URI. The encrypted review stores that string. It does
+not list, read, or create notes. This survey leaves that field alone.
+
+**External prerequisite (NOTE-01-A1).** A local-only vault is not readable by
+the hosted app. `obsidian://` and an absolute `path=` URI are device
+navigation. They do not return note text to a remote server. No HTTPS bridge,
+mounted read-only export, or browser import was found, so none is selected.
+The hosted state is `unavailable`. That is not an empty day and not a missing
+note. Next actor: the owner, to name a vault and one authorized read path.
+NOTE-02 must not invent a plugin, a port, a key, or a filesystem mount.
+
+### Contract (not observed on a live vault)
+
+Public help, read 2026-12-03, not executed against a vault:
+[Obsidian URI](https://obsidian.md/help/uri),
+[Daily notes](https://obsidian.md/help/Plugins/Daily%2Bnotes),
+[Properties](https://obsidian.md/help/properties),
+[Settings](https://obsidian.md/help/settings),
+[Sync settings](https://obsidian.md/help/sync/settings).
+
+Obsidian stays the editor. This app does not write notes. Do not call
+`obsidian://new` or `obsidian://daily`. `daily` creates or opens today's note
+and can append. `new` creates or adds. Community write URIs are out of scope.
+
+**Date convention.** Civil-date memberships add. They do not override each
+other. Creation time, modification time, and `file.ctime` / `file.mtime` are
+never the date a memory happened. No Daily Notes folder or format was stored
+in a vault. The published unset default (format `YYYY-MM-DD`, new-file
+location the vault root, file `YYYY-MM-DD.md`) is only the synthetic
+configuration for the rows below. It is not this owner's setting. A filename
+that merely looks like a date stays `undated` until the owner confirms that
+format and folder. NOTE-03 must not ship the default as if it had been read.
+
+A property value counts only when it is a date `YYYY-MM-DD` or a date-time
+`YYYY-MM-DDTHH:mm:ss`, which is how Obsidian stores those property types. The
+help's keys `date` and `time` are examples, not required names. The civil date
+of a date-time is its date part. Do not shift it by a browser or server zone.
+No zone was observed. Prose, tags, and wiki-links are not dates. One note may
+belong to several dates. A list of those values is several memberships, not a
+range.
+
+**Exact open.** The only open form is
+`obsidian://open?vault=<name-or-id>&file=<vault-relative-path>`.
+Percent-encode reserved characters. A trailing `.md` may be omitted. Do not
+send `path=`. That parameter overrides `vault` and `file`, searches a local
+disk, and is not a hosted read. Documented `open` assumes the file exists, and
+this survey did not test a missing file. Do not emit `open` for `missing-note`.
+The URI returns no body. `x-success` requires Allow URI callbacks and is not a
+content channel. Pixels return context stays in this app. The weekly review
+link remains a typed URI, not this opener.
+
+**Private and excluded notes (NOTE-01-A2).** No folder and no frontmatter key
+were selected. The owner-selected set is empty. A note outside that set is
+`private-unselected` and is not excerpted. That is the private disposition
+until the owner names folders. Excluded files (Settings, Files and links),
+Sync excluded folders, and any path segment that starts with `.` (including
+`.obsidian`) are `excluded`. Do not excerpt them and do not offer them in the
+app open list. `publish: false` is an Obsidian Publish flag. It was not
+observed, and it is not this app's exclusion key. No boolean frontmatter key
+is inferred. A key such as `exclude` neither excludes nor includes by itself.
+
+The rows are synthetic. They were not loaded from a vault.
+
+| Fixture | State | Disposition |
+| --- | --- | --- |
+| daily-filename-1 | `2024-03-10.md` at the vault root, no date property | `daily-filename` on 2024-03-10 only |
+| frontmatter-date-1 | `notes/trip.md`, one date property `2024-03-10`, not a daily path | `frontmatter` on 2024-03-10 only |
+| two-dates-1 | daily path for 2024-03-10 and a date property `2024-03-11` | both dates, two sources |
+| datetime-1 | date-time property `2024-03-10T23:30:00` | civil date 2024-03-10; no zone shift |
+| missing-note-1 | no file and no date property for 2024-03-12 | `missing-note`; do not create a note |
+| undated-1 | `notes/loose.md`, no date value, modification time 2024-03-10 | `undated`; not on 2024-03-10 |
+| excluded-files-1 | path matches Excluded files | `excluded`; no excerpt and no app open |
+| sync-excluded-1 | folder listed under Sync excluded folders | `excluded`; no excerpt |
+| dot-config-1 | `.obsidian` or any dot-segment path | `excluded`; config is not a note |
+| unselected-1 | outside the owner-selected folders; none are selected | `private-unselected`; no excerpt |
+| unavailable-1 | no authorized read path, as on this host | `unavailable`; not an empty day and not `missing-note` |
+
+`missing-note`, `undated`, `excluded`, `private-unselected`, and `unavailable`
+stay different. Disconnect, lock, and owner change drop cached excerpts. They
+do not delete vault files. Those controls are NOTE-02. NOTE-02 also must not
+render an excluded or unselected note, and it must not write the original.
+
+### Proposed flow (not selected)
+
+The shapes below were already proposed. This survey did not choose one.
 
 | Shape | Enables | Tradeoff to settle |
 | --- | --- | --- |
-| Link only | Open the exact existing note from a date/record | No in-app text/photos/graph read; missing notes cannot be reliably detected remotely |
-| Owner-selected read bridge or export | Dated excerpts, titles, tags and explicit relation references | Requires an authorized way to make selected vault data available; sync/conflict/privacy design needed |
-| Always-available sync/adapter | Rich dated views across devices | More operational and credential surface; choose only if it matches existing hosting/sync |
+| Link only | Open the exact existing note from a date/record | No in-app text or graph read; a remote server cannot see that the file is missing |
+| Owner-selected read bridge or export | Dated excerpts, titles, tags, and explicit relation references | Needs an authorized way to expose selected vault data, plus sync, conflict, and privacy rules |
+| Always-available sync/adapter | Rich dated views across devices | More operational and credential surface; choose only if it matches a real host |
 
-Proposed first content scope is daily-note titles/excerpts and explicitly dated
-notes. Define date precedence: configured daily-note path, explicit date property,
-or owner-assigned link. Filesystem modified time does not establish the date a
-memory happened. A note may belong to several dates; an undated note stays undated.
-Do not invent people/place connections from names in prose.
+Once a vault and a read path exist, the first content scope is still daily-note
+titles and excerpts plus explicitly dated notes. The contract above is the date
+precedence. Do not invent people or place links from names in prose.
 
-Preserve Markdown links and handle safe excerpts, embeds, attachments, wiki-links,
-frontmatter, renamed/moved/deleted notes and unavailable vault access. Sanitize
-rendered content. The connector does not write back or silently create notes when
-opening a nonexistent date. A URI deep link is a navigation tool, not two-way sync.
-
-Acceptance: a configured dated note appears on the intended civil date; rename or
-missing-note state is explainable; exact path opens on supported devices; excluded
-folders/frontmatter remain excluded; disconnect/owner change removes private
-projections. A local-only vault has a useful disconnected state on phone.
+Keep Markdown links. Sanitize excerpts. Handle embeds, attachments,
+wiki-links, renamed or deleted notes, and `unavailable` without writing back.
+A URI is navigation, not two-way sync. What still needs a live vault: a
+configured note on its civil date, an explainable rename or missing note, an
+exact open on a device that has the vault, excluded notes staying out, and a
+disconnected phone state when the only copy is local. Fixtures above are
+synthetic. A real vault needs separate evidence.
 
 ## Flight lookup and travel capture
 
