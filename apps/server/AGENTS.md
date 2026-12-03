@@ -17,7 +17,7 @@ rotation consumes its purpose proof, advances the shared wrap revision, updates 
 wraps and revokes other sessions in one transaction. Only the rotation transaction writes both wraps. Supported older KDF wraps remain
 readable and upgrade through rotation. Runtime state
 and a response cookie must describe the same committed winner. Provider I/O releases
-database transaction ownership before waiting. Immich probes are allowlisted and store no API key.
+database transaction ownership before waiting. Immich reads are allowlisted and store no key or library.
 
 [alembic/versions](alembic/versions/) and imported helpers own upgrades.
 Schema changes extend the single head.

@@ -144,11 +144,14 @@ PHOTO-02.
 
 PHOTO-02 stores the key in the existing Finance vault and checks the version
 before any asset read. That storage is vault ciphertext, and the version check
-in this tree is synthetic: the live Immich server was not reached. Rows still
-proposed, not done: PHOTO-03 applies this filter, thumbnails
-only the selected day's ids, and keeps unreachable, zero photos, missing date, a
-failed thumbnail, and an excluded visibility as different states. PHOTO-04 shows
-that strip and opens Immich. A photo count does not change an activity score.
+in this tree is synthetic: the live Immich server was not reached. PHOTO-03
+reads one selected civil day from this filter. The month bucket is not stored.
+The day is paged by stable asset id. Thumbnails use `size=thumbnail` and
+`edited=false` for ids on the requested page only. Unreachable, zero photos, a
+missing capture zone, a failed thumbnail, and excluded locked or trash assets
+stay different states. The live Immich API was not called. PHOTO-04 still shows
+that strip in Pixels and opens Immich. A photo count does not change an activity
+score.
 Unavailable is not zero photos. A revoked key stops further reads. The fixture
 above is synthetic.
 

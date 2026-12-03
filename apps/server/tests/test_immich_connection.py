@@ -217,9 +217,9 @@ def test_default_client_does_not_open_a_socket(monkeypatch):
         def __exit__(self, *args):
             return False
 
-        def get(self, url, headers):
+        def get(self, url, headers=None, params=None):
             seen["url"] = url
-            seen["header"] = headers.get("x-api-key")
+            seen["header"] = (headers or {}).get("x-api-key")
             if url.endswith(immich.VERSION_PATH):
                 return httpx.Response(200, json={"major": 3, "minor": 3, "patch": 5})
             return httpx.Response(200, json={"id": OWNER, "email": "hidden@example.test"})

@@ -1,0 +1,57 @@
+<ui-card title="Selected day" [headingLevel]="2">
+  <ui-input
+    label="Photo day"
+    inputId="photo-day"
+    type="date"
+    autocomplete="off"
+    hint="Uses the capture time zone, not this device."
+    [value]="day()"
+    (valueChange)="day.set($event)"
+    [disabled]="busy()" />
+  <div class="actions">
+    <ui-button type="button" [disabled]="busy()" [busy]="busy()" (clicked)="showDay()">Show this day</ui-button>
+    @if (kind() === 'invalid' || kind() === 'unreachable' || kind() === 'unreadable' || kind() === 'rejected') {
+      <ui-button type="button" variant="secondary" [disabled]="busy()" (clicked)="showDay()">Read this day again</ui-button>
+    }
+  </div>
+  <p #dayStatus id="photo-day-status" class="status" role="status" tabindex="-1">{{ status() }}</p>
+  <div class="notes">
+    @if (excluded().locked > 0) {
+      <p data-kind="locked">Locked assets stay excluded.</p>
+    }
+    @if (excluded().trash > 0) {
+      <p data-kind="trash">Trash assets stay excluded.</p>
+    }
+    @if (excluded().hidden > 0) {
+      <p data-kind="hidden">Hidden motion parts stay excluded.</p>
+    }
+    @if (excluded().archive > 0) {
+      <p data-kind="archive">Archived assets stay excluded.</p>
+    }
+    @if (excluded().partner > 0) {
+      <p data-kind="partner">Partner assets stay excluded.</p>
+    }
+    @if (missing() > 0) {
+      <p id="photo-missing-zone">{{ missingLabel() }}</p>
+    }
+  </div>
+  @if (assets().length) {
+    <ul class="day-grid">
+      @for (asset of assets(); track asset.id) {
+        <li #tile class="tile" tabindex="-1" [attr.data-asset-id]="asset.id">
+          <p>{{ asset.captureClock }}</p>
+          @if (asset.thumbUrl) {
+            <img [src]="asset.thumbUrl" [alt]="'Photo at ' + asset.captureClock" />
+          } @else if (asset.thumb === 'failed') {
+            <p>Thumbnail failed.</p>
+          } @else {
+            <p>Thumbnail waiting.</p>
+          }
+        </li>
+      }
+    </ul>
+  }
+  @if (nextCursor()) {
+    <ui-button type="button" variant="secondary" [disabled]="busy() || halted()" (clicked)="showMore()">Show more photos</ui-button>
+  }
+</ui-card>

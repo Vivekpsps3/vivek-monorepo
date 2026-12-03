@@ -34,6 +34,72 @@ interface ProbeResponse {
   photos?: unknown;
 }
 
+export interface DayAsset {
+  id: string;
+  fileCreatedAt: string;
+  localOffsetHours: number;
+  captureClock: string;
+}
+
+export interface DayExclusions {
+  locked: number;
+  trash: number;
+  hidden: number;
+  archive: number;
+  partner: number;
+}
+
+export type DayState =
+  | 'ready'
+  | 'disconnected'
+  | 'rejected'
+  | 'unreachable'
+  | 'unsupported_version'
+  | 'invalid'
+  | 'unreadable';
+
+export interface DayRead {
+  published: boolean;
+  keepDate: boolean;
+  state: DayState;
+  date: string;
+  assets: DayAsset[];
+  nextCursor: string | null;
+  total: number;
+  empty: boolean;
+  missingCaptureDate: number;
+  excluded: DayExclusions;
+  message: string;
+}
+
+export type ThumbResult =
+  | { state: 'ready'; blob: Blob }
+  | { state: 'failed' }
+  | { state: 'rejected' }
+  | { state: 'disconnected' };
+
+interface DayResponse {
+  state?: string;
+  version?: string | null;
+  assets?: unknown;
+  next_cursor?: unknown;
+  total?: unknown;
+  missing_capture_date?: unknown;
+  excluded?: unknown;
+}
+
+const DAY_URL = '/api/photos/immich/day';
+const THUMB_URL = '/api/photos/immich/thumbnail';
+const DAY_BAD_TEXT = 'Enter a day as YYYY-MM-DD.';
+const PAGE_BAD_TEXT = 'Show this day again.';
+const DAY_FIELDS_TEXT = 'Enter a photo server address, API key, and day.';
+const ASSET_TOKEN = /^[A-Za-z0-9-]{1,64}$/;
+const CLOCK = /^\d{2}:\d{2}$/;
+
+export function emptyExclusions(): DayExclusions {
+  return { locked: 0, trash: 0, hidden: 0, archive: 0, partner: 0 };
+}
+
 export const photoLockBinding = {
   bind(drop: () => void): () => void {
     return bindLockSnapshots(drop);
@@ -48,6 +114,8 @@ export class PhotoConnectionService {
   private readonly destroy = inject(DestroyRef);
   private readonly invalidated = new Subject<void>();
   readonly invalidated$ = this.invalidated.asObservable();
+  private readonly changed = new Subject<void>();
+  readonly changed$ = this.changed.asObservable();
   private generation = 0;
   private seenOwner: number | null = null;
   private tail: Promise<void> = Promise.resolve();
@@ -147,6 +215,152 @@ export class PhotoConnectionService {
     });
   }
 
+  async readDay(date: string, cursor: string | null): Promise<DayRead> {
+    const owner = this.session.currentUser?.id;
+    const generation = this.generation;
+    if (!owner || !this.capability()) return this.plainDay(date, 'disconnected', 'Photos are not connected.');
+    const saved = await this.readSavedKey();
+    if (!this.current(generation, owner)) return this.hiddenDay(date);
+    if (!saved) return this.plainDay(date, 'disconnected', 'Photos are not connected.');
+    let key = saved.apiKey;
+    const body: { origin: string; api_key: string; date: string; cursor?: string } = {
+      origin: saved.origin,
+      api_key: key,
+      date,
+    };
+    if (cursor) body.cursor = cursor;
+    try {
+      const response = await firstValueFrom(this.http.post<DayResponse>(
+        DAY_URL,
+        body,
+        { context: silentErrorToast() },
+      ).pipe(timeout(20000)));
+      key = '';
+      if (!this.current(generation, owner)) return this.hiddenDay(date);
+      return this.pageFrom(date, response);
+    } catch (error) {
+      key = '';
+      if (!this.current(generation, owner)) return this.hiddenDay(date);
+      return this.failedDay(date, error);
+    } finally {
+      key = '';
+    }
+  }
+
+  async thumbnail(assetId: string): Promise<ThumbResult> {
+    const owner = this.session.currentUser?.id;
+    const generation = this.generation;
+    if (!owner || !this.capability() || !ASSET_TOKEN.test(assetId)) return { state: 'disconnected' };
+    const saved = await this.readSavedKey();
+    if (!this.current(generation, owner) || !saved) return { state: 'disconnected' };
+    let key = saved.apiKey;
+    try {
+      const response = await firstValueFrom(this.http.post(
+        THUMB_URL,
+        { origin: saved.origin, api_key: key, asset_id: assetId },
+        { context: silentErrorToast(), responseType: 'blob', observe: 'response' },
+      ).pipe(timeout(15000)));
+      key = '';
+      if (!this.current(generation, owner)) return { state: 'disconnected' };
+      const type = response.headers.get('content-type') ?? '';
+      if (response.body && type.startsWith('image/')) return { state: 'ready', blob: response.body };
+      return await this.thumbBodyState(response.body);
+    } catch (error) {
+      key = '';
+      if (!this.current(generation, owner)) return { state: 'disconnected' };
+      if (error instanceof HttpErrorResponse && error.error instanceof Blob) {
+        return this.thumbBodyState(error.error);
+      }
+      return { state: 'failed' };
+    } finally {
+      key = '';
+    }
+  }
+
+  private hiddenDay(date: string): DayRead {
+    return this.plainDay(date, 'invalid', 'Not connected.', false, false);
+  }
+
+  private plainDay(date: string, state: DayState, message: string, published = true, keepDate = true): DayRead {
+    return {
+      published,
+      keepDate,
+      state,
+      date,
+      assets: [],
+      nextCursor: null,
+      total: 0,
+      empty: false,
+      missingCaptureDate: 0,
+      excluded: emptyExclusions(),
+      message,
+    };
+  }
+
+  private failedDay(date: string, error: unknown): DayRead {
+    if (error instanceof HttpErrorResponse && error.status === 422) {
+      const detail = typeof error.error?.detail === 'string' ? error.error.detail : '';
+      if (detail === DAY_BAD_TEXT || detail === PAGE_BAD_TEXT || detail === DAY_FIELDS_TEXT) {
+        const message = detail === PAGE_BAD_TEXT
+          ? 'Show this day again. Photos already shown stay here.'
+          : detail;
+        return this.plainDay(date, 'invalid', message);
+      }
+      return this.plainDay(date, 'invalid', 'Could not read this day. The selected day is still here.');
+    }
+    return this.plainDay(date, 'unreachable', dayMessage('unreachable', null));
+  }
+
+  private pageFrom(date: string, response: DayResponse): DayRead {
+    const version = typeof response.version === 'string' ? response.version : null;
+    if (response.state !== 'ready') {
+      const state = knownDayState(response.state);
+      return this.plainDay(date, state, dayMessage(state, version));
+    }
+    const assets = parseAssets(response.assets);
+    const excluded = parseExcluded(response.excluded);
+    const total = response.total;
+    const missing = response.missing_capture_date;
+    const next = response.next_cursor;
+    if (
+      !assets
+      || !excluded
+      || typeof total !== 'number'
+      || !Number.isInteger(total)
+      || total < 0
+      || typeof missing !== 'number'
+      || !Number.isInteger(missing)
+      || missing < 0
+      || (next !== null && typeof next !== 'string')
+    ) {
+      return this.plainDay(date, 'unreadable', dayMessage('unreadable', version));
+    }
+    return {
+      published: true,
+      keepDate: true,
+      state: 'ready',
+      date,
+      assets,
+      nextCursor: typeof next === 'string' && next ? next : null,
+      total,
+      empty: assets.length === 0 && total === 0,
+      missingCaptureDate: missing,
+      excluded,
+      message: '',
+    };
+  }
+
+  private async thumbBodyState(body: Blob | null): Promise<ThumbResult> {
+    if (!body) return { state: 'failed' };
+    try {
+      const parsed = JSON.parse(await body.text()) as { state?: string };
+      if (parsed.state === 'rejected') return { state: 'rejected' };
+    } catch {
+      return { state: 'failed' };
+    }
+    return { state: 'failed' };
+  }
+
   private credentials() {
     return openImmichCredential(this.injector);
   }
@@ -166,6 +380,7 @@ export class PhotoConnectionService {
     this.cached = null;
     this.cachedPhotos = [];
     this.invalidated.next();
+    this.changed.next();
   }
 
   private hidden(origin: string): ProbeOutcome {
@@ -205,6 +420,7 @@ export class PhotoConnectionService {
       if (!this.current(generation, owner)) return this.hidden(origin);
       this.cached = { ownerId: owner, origin, version, immichUserId: userId };
       this.cachedPhotos = [];
+      this.changed.next();
       return {
         published: true,
         keepDraft: false,
@@ -265,4 +481,60 @@ function httpMessage(error: unknown): string {
     return 'Could not test the photo server. The saved draft is still here.';
   }
   return 'The photo server did not respond. The saved draft is still here.';
+}
+
+function knownDayState(state: string | undefined): DayState {
+  if (
+    state === 'rejected'
+    || state === 'unreachable'
+    || state === 'unsupported_version'
+    || state === 'unreadable'
+    || state === 'disconnected'
+    || state === 'invalid'
+  ) return state;
+  return 'unreadable';
+}
+
+function dayMessage(state: string, version: string | null): string {
+  if (state === 'rejected') return 'The photo server rejected the key. This is not an empty day.';
+  if (state === 'unreachable') return 'The photo server did not respond. This is not an empty day.';
+  if (state === 'unsupported_version') {
+    return version
+      ? `Immich ${version} is not supported. This is not an empty day.`
+      : 'This Immich version is not supported. This is not an empty day.';
+  }
+  if (state === 'unreadable') return 'The photo server response could not be read. This is not an empty day.';
+  return 'Could not read this day. The selected day is still here.';
+}
+
+function parseAssets(value: unknown): DayAsset[] | null {
+  if (!Array.isArray(value)) return null;
+  const assets: DayAsset[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== 'object') return null;
+    const row = item as Record<string, unknown>;
+    const offset = row['local_offset_hours'];
+    if (typeof row['id'] !== 'string' || !ASSET_TOKEN.test(row['id'])) return null;
+    if (typeof row['file_created_at'] !== 'string' || typeof row['capture_clock'] !== 'string') return null;
+    if (!CLOCK.test(row['capture_clock']) || typeof offset !== 'number') return null;
+    assets.push({
+      id: row['id'],
+      fileCreatedAt: row['file_created_at'],
+      localOffsetHours: offset,
+      captureClock: row['capture_clock'],
+    });
+  }
+  return assets;
+}
+
+function parseExcluded(value: unknown): DayExclusions | null {
+  if (!value || typeof value !== 'object') return null;
+  const row = value as Record<string, unknown>;
+  const excluded = emptyExclusions();
+  for (const key of Object.keys(excluded) as (keyof DayExclusions)[]) {
+    const count = row[key];
+    if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) return null;
+    excluded[key] = count;
+  }
+  return excluded;
 }

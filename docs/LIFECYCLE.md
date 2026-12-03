@@ -58,7 +58,7 @@ enrollment; the historical Finance preflight is not the basis for retirement.
 | Name | Lifecycle | Semantics |
 |------|-----------|-----------|
 | vault collection `stock_lab_scenarios` | active | Encrypted speculative scenarios; non-mutating |
-| vault collection `immich_connections` | active | Encrypted photo-server origin and API key; not a photo library |
+| vault collection `immich_connections` | active | Encrypted photo-server origin and API key; not a photo library. Day reads are not stored. |
 
 `planning_runs` is not an allowed collection. Monte Carlo is ephemeral in the browser.
 

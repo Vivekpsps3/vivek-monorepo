@@ -218,7 +218,7 @@ Stock Lab scenarios do not mutate holdings, assets, liabilities, transactions, r
 
 ### Photo connection
 
-`immich_connections` is an encrypted vault collection. It holds one owner's photo server origin and API key ciphertext. It is not a photo library. The server probe does not persist the key.
+`immich_connections` is an encrypted vault collection. It holds one owner's photo server origin and API key ciphertext. It is not a photo library. The server probe and selected-day read do not persist the key or the photos.
 
 ## Site schema revisions
 
