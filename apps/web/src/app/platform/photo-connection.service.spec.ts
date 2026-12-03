@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed, fakeAsync, flushMicrotasks } from '@angular/core/testing';
 import { BehaviorSubject, Subject } from 'rxjs';
-import { SessionService } from '../platform/session.service';
+import { SessionService } from './session.service';
 import { PhotoConnectionService } from './photo-connection.service';
 
 const PROBE = '/api/photos/immich/probe';

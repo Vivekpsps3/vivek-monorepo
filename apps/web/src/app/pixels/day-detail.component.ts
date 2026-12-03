@@ -18,6 +18,7 @@ import { pixelsDayActivityPath } from '../../../../finance/frontend/src/public-a
 import { calendarSpans, compactMemoryPreview, type CalendarSpans, type CompactMemoryPreview } from './atlas';
 import type { DatedKeepsakes } from './day-page.component';
 import { buildDayMemory, type DayMemory, type MemoryRecord } from './day-memory';
+import { DayPhotosComponent } from './day-photos.component';
 import { MemoryPreviewComponent } from './memory-preview.component';
 import { townVisitQuery, type DateSelection } from '../platform/date-visit';
 import { dayOriginPath, daySearch, type DayQuery } from './day-route';
@@ -45,7 +46,7 @@ export function formatDayHeading(iso: string): string {
 @Component({
   selector: 'app-day-detail',
   standalone: true,
-  imports: [MemoryPreviewComponent, ReturnLinkDirective, RouterLink],
+  imports: [DayPhotosComponent, MemoryPreviewComponent, ReturnLinkDirective, RouterLink],
   templateUrl: './day-detail.component.html',
   styleUrls: ['./pixels.css', './atlas.css', './day-detail.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

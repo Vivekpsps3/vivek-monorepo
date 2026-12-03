@@ -190,55 +190,65 @@ export class PrivateLayoutComponent {
   }
 
   /**
-   * Focus the new page heading or the account opener on return from Settings.
-   * A confirm dialog often closes in the
-   * same turn and restores focus to its trigger, so one microtask is too early:
-   * the dialog is still open (and the page is inert) or its close runs afterwards.
-   * Wait for that close, focus the target, confirm once, then stop. A longer
-   * loop steals focus from the next keyboard or menu action.
+   * Focus the new page heading or the account opener once.
+   * A confirm dialog often closes in the same turn and restores focus to its
+   * trigger, so the first microtask can be too early. Retry until that dialog
+   * is gone and the heading exists. The first heading can also be the index
+   * heading still in the DOM; a later tick may move once when that element is
+   * replaced. It must not focus the same heading again. A Settings link
+   * outside main keeps Enter for the rest of the 400ms window. The link that
+   * opened this arrival is a new route and still receives its heading.
    */
   private focusArrivedPlace(place: string, path: string, fromSettings: boolean): void {
     clearTimeout(this.focusTimer);
     const attempt = ++this.focusAttempt;
     const started = performance.now();
-    let confirm = false;
+    let placed: HTMLElement | null = null;
     const shellToggle = (node: EventTarget | null): boolean =>
       node === this.switcherButton?.nativeElement || node === this.userButton?.nativeElement;
+    const pageControl = (node: EventTarget | null): boolean =>
+      node instanceof HTMLElement
+      && !!node.closest('#workspace-content')
+      && !!node.closest('a, button, input, textarea, select, [role="button"], [role="link"], [role="grid"], [tabindex]:not([tabindex="-1"]), [contenteditable="true"]');
+    const settingsNavLink = (node: EventTarget | null): boolean =>
+      node instanceof Element && !!node.closest('.settings-nav a, .settings-nav button');
+    // The link that opened this route may stay focused until its heading
+    // exists. Any other Settings link focused during the wait owns Enter.
+    const carriedNav = settingsNavLink(document.activeElement) ? document.activeElement : null;
     // Navigation can begin with focus still on a shell toggle. Move to the
     // heading once, then stop if the user returns to that toggle.
     let correctShellToggle = shellToggle(document.activeElement);
     const tick = (): void => {
       if (attempt !== this.focusAttempt || place !== this.lastFocusedPlace) return;
-      if (this.menuOpen() || this.switcherOpen()) return;
+      const active = document.activeElement;
       const dialogOpen = !!document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]');
       const account = fromSettings ? this.userButton?.nativeElement : undefined;
       const target = account ?? document.querySelector<HTMLElement>('#workspace-content main h1');
-      const active = document.activeElement;
+      // This heading was already placed. A queued tick must not call focus().
+      if (placed && placed.isConnected && target === placed) return;
+      if (settingsNavLink(active) && active !== carriedNav) return;
+      if (placed && (!placed.isConnected || target !== placed)) placed = null;
+      if (this.menuOpen() || this.switcherOpen()) return;
       const editing = active instanceof HTMLElement
         && !!active.closest('input, textarea, select, [contenteditable="true"]');
       if (editing) return;
-      // A control inside the arrived page owns the keyboard. Section links sit
-      // outside main, so choosing Net worth or Trips still moves focus to the
-      // new heading. Chasing that heading after the user reaches Add
-      // transaction, Edit, the year grid or a focusable table row steals Enter.
       const inPageControl = active instanceof HTMLElement
         && !!active.closest('#workspace-content main')
-        && !!active.closest('a, button, input, textarea, select, [role="button"], [role="link"], [role="grid"], [tabindex]:not([tabindex="-1"]), [contenteditable="true"]');
+        && pageControl(active);
       if (inPageControl) return;
       if (shellToggle(active) && active !== target && !correctShellToggle) return;
       if (!dialogOpen && target) {
         if (shellToggle(active)) correctShellToggle = false;
-        if (active !== target) {
-          if (confirm || performance.now() - started > 400) return;
+        if (active !== target && performance.now() - started <= 400) {
           if (!account) target.tabIndex = -1;
           target.focus({ preventScroll: true, focusVisible: false } as FocusOptions & { focusVisible?: boolean });
-          this.focusTimer = setTimeout(tick, 0);
-          return;
         }
-        if (!confirm) {
-          confirm = true;
+        if (document.activeElement === target) {
+          placed = target;
+          // One follow-up observes a heading replaced after this tick.
+          // The same element returns above and does not take focus again.
           this.focusTimer = setTimeout(tick, 0);
-        }
+        } else if (performance.now() - started < 400) this.focusTimer = setTimeout(tick, 16);
         return;
       }
       if (performance.now() - started < 400) {

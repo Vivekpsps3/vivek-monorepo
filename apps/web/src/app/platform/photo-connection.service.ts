@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, firstValueFrom, timeout } from 'rxjs';
 import { silentErrorToast } from '@vivek/ui';
 import { bindLockSnapshots, openImmichCredential } from '../../../../finance/frontend/src/public-api';
-import { SessionService } from '../platform/session.service';
+import { SessionService } from './session.service';
 
 export interface ImmichCapability {
   ownerId: number;

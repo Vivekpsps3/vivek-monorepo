@@ -8,7 +8,7 @@ import {
   type DayExclusions,
   type DayRead,
   type ThumbResult,
-} from './photo-connection.service';
+} from '../platform/photo-connection.service';
 
 interface ShownAsset extends DayAsset {
   thumb: 'pending' | 'loading' | 'ready' | 'failed';

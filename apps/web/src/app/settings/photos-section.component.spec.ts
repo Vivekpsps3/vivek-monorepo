@@ -3,7 +3,7 @@ import { TestBed, fakeAsync, flushMicrotasks } from '@angular/core/testing';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { ConfirmService } from '@vivek/ui';
 import { SessionService } from '../platform/session.service';
-import { PhotoConnectionService } from './photo-connection.service';
+import { PhotoConnectionService } from '../platform/photo-connection.service';
 import { PhotoVaultGate, PhotosSectionComponent } from './photos-section.component';
 
 const ORIGIN = 'https://photos.synthetic.test';

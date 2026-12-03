@@ -1,12 +1,27 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { Subject } from 'rxjs';
+import { PhotoConnectionService, emptyExclusions, type DayRead } from '../platform/photo-connection.service';
 import { DayDetailComponent } from './day-detail.component';
-import { dayScoreVector } from './pixels-model';
+import { buildDay, dayScoreVector } from './pixels-model';
 import type { PixelDayFacts, PixelDayView } from './pixels.types';
 
 describe('Day detail', () => {
+  const photos = {
+    changed$: new Subject<void>(),
+    capability: () => null as { ownerId: number; origin: string; version: string; immichUserId: string } | null,
+    readDay: jasmine.createSpy('readDay'),
+    thumbnail: jasmine.createSpy('thumbnail').and.resolveTo({ state: 'disconnected' }),
+    rememberPhotos: jasmine.createSpy('rememberPhotos'),
+  };
+
   beforeEach(() => {
-    TestBed.configureTestingModule({ imports: [DayDetailComponent], providers: [provideRouter([])] });
+    photos.capability = () => null;
+    photos.readDay.calls.reset();
+    TestBed.configureTestingModule({
+      imports: [DayDetailComponent],
+      providers: [provideRouter([]), { provide: PhotoConnectionService, useValue: photos }],
+    });
   });
 
   afterEach(() => {
@@ -132,7 +147,79 @@ describe('Day detail', () => {
     expect(el.querySelector('input')?.hasAttribute('disabled')).toBeFalse();
   });
 
+  it('shows dated photos on a quiet day without changing the activity score', async () => {
+    const day = buildDay('2024-03-10', { town: 0, media: 0, trip: 0, fin: null }, '2026-12-03', []);
+    const vector = dayScoreVector(day);
+    expect(vector).toContain('"score":0');
+    expect(vector).not.toContain('photo');
+    photos.capability = () => ({ ownerId: 1, origin: 'https://photos.synthetic.test', version: '3.3.5', immichUserId: 'user-a' });
+    const page: DayRead = {
+      published: true,
+      keepDate: true,
+      state: 'ready',
+      date: '2024-03-10',
+      assets: [{ id: 'asset-a', fileCreatedAt: '2024-03-10T08:30:00.000Z', localOffsetHours: -8, captureClock: '00:30' }],
+      nextCursor: null,
+      total: 1,
+      empty: false,
+      missingCaptureDate: 0,
+      excluded: emptyExclusions(),
+      message: '',
+    };
+    photos.readDay.and.resolveTo(page);
+    const { fixture, el } = render(day, {
+      pageMode: true,
+      originYear: '2024',
+      facts: quietFacts('2024-03-10'),
+      factsStatus: 'ready',
+      shelf: quietShelf(),
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.querySelector('.day-detail')?.getAttribute('data-score-vector')).toBe(vector);
+    expect(el.textContent).toContain('0 activities');
+    expect(el.textContent).toContain('Photos on 2024-03-10.');
+    expect(el.textContent).toContain('00:30');
+    expect(el.querySelector('[data-photo-filter="timeline"]')).not.toBeNull();
+    expect(el.querySelector('a[href="https://photos.synthetic.test/photos/asset-a"]')?.textContent).toContain(
+      'Open photo at 00:30 in Immich',
+    );
+    expect(el.querySelector('a[href="https://photos.synthetic.test/photos/asset-a"]')?.getAttribute('href')).toBe(
+      'https://photos.synthetic.test/photos/asset-a',
+    );
+    expect(el.textContent).not.toContain('No photos on this day.');
+    expect(day.score).toBe(0);
+    expect(day.level).toBe(0);
+  });
+
 });
+
+function quietFacts(date: string): PixelDayFacts {
+  const row = { status: 'ok' as const, included: 0, total: 0, truncated: false };
+  return {
+    date,
+    facts: [],
+    annotations: [],
+    coverage: { town: row, media: row, travel: row, concepts: row },
+    differences: [],
+    counts: {},
+  };
+}
+
+function quietShelf() {
+  const none = { status: 'ok' as const, included: 0, total: 0, truncated: false };
+  return {
+    on: '2024-03-10',
+    cap: 50,
+    media: none,
+    travel: { status: 'ok' as const, souvenirs: none, planned: none, ineligible: none },
+    keepsakes: [],
+    souvenirs: [],
+    planned: [],
+    ineligible: [],
+    differences: [],
+  };
+}
 
 function factsFor(date: string): PixelDayFacts {
   const row = { status: 'ok' as const, included: 1, total: 1, truncated: false };

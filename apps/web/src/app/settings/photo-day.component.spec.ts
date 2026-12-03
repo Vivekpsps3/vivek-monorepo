@@ -1,7 +1,7 @@
 import { TestBed, fakeAsync, flushMicrotasks } from '@angular/core/testing';
 import { Subject } from 'rxjs';
 import { PhotoDayComponent } from './photo-day.component';
-import { PhotoConnectionService, emptyExclusions, type DayRead } from './photo-connection.service';
+import { PhotoConnectionService, emptyExclusions, type DayRead } from '../platform/photo-connection.service';
 
 const DATE = '2024-03-10';
 

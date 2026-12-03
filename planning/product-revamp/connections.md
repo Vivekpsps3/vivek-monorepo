@@ -149,9 +149,9 @@ reads one selected civil day from this filter. The month bucket is not stored.
 The day is paged by stable asset id. Thumbnails use `size=thumbnail` and
 `edited=false` for ids on the requested page only. Unreachable, zero photos, a
 missing capture zone, a failed thumbnail, and excluded locked or trash assets
-stay different states. The live Immich API was not called. PHOTO-04 still shows
-that strip in Pixels and opens Immich. A photo count does not change an activity
-score.
+stay different states. The live Immich API was not called. The Pixels day shows
+this same strip and opens an asset in the Immich UI without the key. A photo
+count does not change an activity score.
 Unavailable is not zero photos. A revoked key stops further reads. The fixture
 above is synthetic.
 

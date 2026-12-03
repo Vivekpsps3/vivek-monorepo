@@ -25,6 +25,11 @@
         <button type="button" class="close" data-day-close aria-label="Close" (click)="close()">Close</button>
       }
     </div>
+    @if (pageMode()) {
+      @if (day(); as current) {
+        <app-day-photos [date]="current.date" />
+      }
+    }
     @if (!pageMode()) {
       <a class="open-day" data-open-year-day routerLink="/pixels/day" [queryParams]="dayParams()" [state]="openState()">Open this day</a>
       @if (preview(); as preview) {
@@ -127,7 +132,7 @@
       }
       @if (memory(); as memory) {
         @for (slot of memory.slots; track slot.id) {
-          @if (slot.id !== 'finance') {
+          @if (slot.id !== 'finance' && !(pageMode() && slot.id === 'photos')) {
             <p [attr.data-source]="slot.id" [attr.data-source-state]="slot.state">{{ slot.text }}</p>
           }
         }

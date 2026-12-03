@@ -6,7 +6,7 @@ import { ConfirmService } from '@vivek/ui';
 import { bindLockSnapshots, financeVaultExists, openFinanceVault } from '../../../../finance/frontend/src/public-api';
 import { SessionService } from '../platform/session.service';
 import { PhotoDayComponent } from './photo-day.component';
-import { PhotoConnectionService, type ProbeOutcome } from './photo-connection.service';
+import { PhotoConnectionService, type ProbeOutcome } from '../platform/photo-connection.service';
 
 @Injectable({ providedIn: 'root' })
 export class PhotoVaultGate {
