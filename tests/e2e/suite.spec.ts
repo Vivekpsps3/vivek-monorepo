@@ -75,10 +75,13 @@ for (const viewport of demoViewports) for (const input of ['keyboard', 'touch'] 
   test.describe('encryption demo at ' + viewport.width + 'px with ' + input, () => {
     test.use({ viewport, hasTouch: !keyboard, colorScheme: theme });
 
-    test('keeps actions visible and verifies a long message locally', async ({ page }) => {
+    test('keeps actions visible and verifies a long message locally', async ({ page, serverURL }) => {
       const releaseCrypto = await holdDemoCrypto(page);
       const requests: string[] = [];
+      const releaseManifest = new URL('/version.json', serverURL).href;
       page.on('request', request => {
+        // The production shell checks release freshness independently of the demo.
+        if (request.method() === 'GET' && request.url() === releaseManifest && request.postData() === null) return;
         if (['fetch', 'xhr'].includes(request.resourceType()) || request.method() !== 'GET') {
           requests.push(request.url());
         }
