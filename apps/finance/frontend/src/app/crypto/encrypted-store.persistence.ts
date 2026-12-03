@@ -23,6 +23,7 @@ export const FINANCE_COLLECTIONS = [
   'import_batches',
   'planning_profiles',
   'stock_lab_scenarios',
+  'immich_connections',
 ] as const;
 
 export type EncryptedCollection = (typeof FINANCE_COLLECTIONS)[number];
@@ -628,5 +629,57 @@ export class EncryptedRecordPersistence {
       for (const row of batch) this.bags[collection].delete(row.client_id);
       this.changesSubject.next({ collection, source: 'local' });
     }
+  }
+
+  private immichRecord(data: unknown): { id: number; origin: string; api_key: string } | null {
+    if (!data || typeof data !== 'object') return null;
+    const row = data as { id?: unknown; origin?: unknown; api_key?: unknown };
+    const id = Number(row.id);
+    if (!Number.isInteger(id) || id <= 0) return null;
+    if (typeof row.origin !== 'string' || !row.origin.trim()) return null;
+    if (typeof row.api_key !== 'string' || !row.api_key) return null;
+    return { id, origin: row.origin, api_key: row.api_key };
+  }
+
+  async readImmichConnection(): Promise<{ id: number; origin: string; api_key: string } | null> {
+    await this.ensureLoaded();
+    const bag = this.bags['immich_connections'];
+    const preferred = bag?.get('immich_connection');
+    const envelope = preferred ?? (bag ? Array.from(bag.values())[0] : undefined);
+    return envelope ? this.immichRecord(envelope.data) : null;
+  }
+
+  async saveImmichConnection(
+    origin: string,
+    apiKey: string,
+    options?: VaultWriteOptions,
+  ): Promise<{ id: number; origin: string; api_key: string }> {
+    const payload: { id?: number; origin: string; api_key: string } = { origin, api_key: apiKey };
+    const saved = await this.upsert('immich_connections', payload, 'immich_connection', undefined, options);
+    const generation = this.getSessionToken();
+    const stray = Array.from(this.bags['immich_connections'].values())
+      .filter(row => row.client_id !== 'immich_connection');
+    if (stray.length) {
+      this.assertSession(generation);
+      await firstValueFrom(this.vault.deleteRecords(stray.map(row => ({
+        collection: 'immich_connections' as const,
+        client_id: row.client_id,
+        expected_revision: row.revision,
+      })), options));
+      this.assertSession(generation);
+      for (const row of stray) this.bags['immich_connections'].delete(row.client_id);
+      this.bumpCollectionVersion('immich_connections');
+      this.changesSubject.next({ collection: 'immich_connections', source: 'local' });
+    }
+    const record = this.immichRecord(saved);
+    if (!record) throw new Error('Photo connection could not be saved.');
+    return record;
+  }
+
+  async deleteImmichConnection(options?: VaultWriteOptions): Promise<void> {
+    await this.ensureLoaded({ ...options, reportRewriteFailure: true });
+    const ids = Array.from(this.bags['immich_connections'].values()).map(row => row.id);
+    if (!ids.length) return;
+    await this.deleteMany('immich_connections', ids, options);
   }
 }

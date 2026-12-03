@@ -6,6 +6,7 @@ import { BehaviorSubject, Subject, firstValueFrom, takeUntil, timeout } from 'rx
 import { isoDateInZone } from '@vivek/browser';
 import { authNavigation } from '@vivek/ui';
 import { SESSION_CONTEXT } from '@vivek/ui';
+import { FINANCE_COLLECTIONS } from '../crypto/encrypted-store.persistence';
 import { EncryptedCollection } from '../crypto/encrypted-store.service';
 import { financeTabId, lockedHere, wipeDek } from '../crypto/dek-holder';
 import { acceptLockNotice, VAULT_SYNC_CHANNEL, type LockSessionNotice } from '../crypto/lock-notice';
@@ -464,8 +465,6 @@ function isValidDate(value: string): boolean {
 function isInvalidateMessage(value: unknown): value is TabMessage {
   const item = value as Partial<TabMessage> | null;
   return !!item && item.version === 1 && Number.isInteger(item.userId) && item.kind === 'invalidate'
-    && Array.isArray(item.collections) && item.collections.every(collection => [
-      'transactions', 'assets', 'liabilities', 'holdings', 'job_incomes', 'fixed_expenses', 'subscriptions',
-      'bank_accounts', 'brokerage_accounts', 'import_batches', 'planning_profiles', 'stock_lab_scenarios',
-    ].includes(collection));
+    && Array.isArray(item.collections) && item.collections.every(collection =>
+      (FINANCE_COLLECTIONS as readonly string[]).includes(collection));
 }

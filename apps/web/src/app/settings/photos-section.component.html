@@ -1,0 +1,42 @@
+<h1>Photos</h1>
+<p #statusText id="photo-status" class="status" [class.error]="statusError()" role="status" tabindex="-1">{{ status() }}</p>
+@if (phase() === 'locked') {
+  <ui-button variant="primary" href="/finance/vault/unlock" [queryParams]="returnParams" label="Unlock Finance" />
+}
+@if (phase() === 'absent') {
+  <ui-button variant="primary" href="/finance/vault/setup" [queryParams]="returnParams" label="Create a Finance vault" />
+}
+@if (phase() === 'unknown') {
+  <ui-button variant="secondary" (clicked)="refresh()">Retry</ui-button>
+}
+@if (phase() === 'ready') {
+  <ui-card title="Connection" [headingLevel]="2">
+    <form novalidate (ngSubmit)="testConnection()">
+      <ui-input
+        #originField
+        label="Photo server"
+        inputId="photo-origin"
+        autocomplete="off"
+        [value]="origin()"
+        (valueChange)="origin.set($event)"
+        [disabled]="busy()" />
+      <ui-input
+        label="API key"
+        inputId="photo-api-key"
+        type="password"
+        autocomplete="off"
+        [showPasswordToggle]="false"
+        hint="A saved key is not shown again. Leave the key blank to test the saved one."
+        [value]="apiKey()"
+        (valueChange)="apiKey.set($event)"
+        [disabled]="busy()" />
+      <div class="actions">
+        <ui-button type="submit" [disabled]="busy()" [busy]="busy()">Test connection</ui-button>
+        @if (showRetry()) {
+          <ui-button type="button" variant="secondary" [disabled]="busy()" (clicked)="testConnection()">Retry</ui-button>
+        }
+        <ui-button type="button" variant="danger" (clicked)="disconnect()">Disconnect</ui-button>
+      </div>
+    </form>
+  </ui-card>
+}

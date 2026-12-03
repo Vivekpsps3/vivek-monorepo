@@ -46,6 +46,36 @@ export type {
 export async function openVaultRecords(injector: Injector): Promise<VaultRecordCapability> {
   return (await import('./app/crypto/vault-record-capability')).openVaultRecords(injector);
 }
+
+/** Photo settings only. The API key stays inside the existing vault record. */
+export async function openImmichCredential(injector: Injector): Promise<{
+  read(): Promise<{ origin: string; apiKey: string } | null>;
+  savedOrigin(): Promise<string | null>;
+  save(origin: string, apiKey: string): Promise<void>;
+  remove(): Promise<void>;
+}> {
+  const store = injector.get((await import('./app/crypto/encrypted-store.service')).EncryptedStoreService);
+  return {
+    async read() {
+      const row = await store.readImmichConnection();
+      return row ? { origin: row.origin, apiKey: row.api_key } : null;
+    },
+    async savedOrigin() {
+      const row = await store.readImmichConnection();
+      if (!row) return null;
+      const copy = { origin: row.origin, apiKey: row.api_key };
+      const origin = copy.origin;
+      copy.apiKey = '';
+      return origin;
+    },
+    async save(origin: string, apiKey: string) {
+      await store.saveImmichConnection(origin, apiKey);
+    },
+    async remove() {
+      await store.deleteImmichConnection();
+    },
+  };
+}
 export async function loadFinanceHubSnapshot(injector: Injector, signal: AbortSignal, deadlineMs?: number) {
   return (await import('./app/hub/finance-hub-facade')).loadFinanceHubSnapshot(injector, signal, deadlineMs);
 }

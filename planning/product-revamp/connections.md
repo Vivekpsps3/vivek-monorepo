@@ -142,8 +142,10 @@ Immich UI without the key. Loopback port 2283 is not assumed to work from a phon
 Disconnect, lock, and owner change drop cached thumbnails. Those controls are
 PHOTO-02.
 
-Rows still proposed, not done: PHOTO-02 stores the key in the existing vault and
-checks the version before any asset read. PHOTO-03 applies this filter, thumbnails
+PHOTO-02 stores the key in the existing Finance vault and checks the version
+before any asset read. That storage is vault ciphertext, and the version check
+in this tree is synthetic: the live Immich server was not reached. Rows still
+proposed, not done: PHOTO-03 applies this filter, thumbnails
 only the selected day's ids, and keeps unreachable, zero photos, missing date, a
 failed thumbnail, and an excluded visibility as different states. PHOTO-04 shows
 that strip and opens Immich. A photo count does not change an activity score.

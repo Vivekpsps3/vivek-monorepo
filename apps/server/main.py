@@ -257,13 +257,15 @@ def create_app(settings: Settings, dependencies: Dependencies | None = None) -> 
             )
         return {"status": "ok", "release": release}
 
-    from apps.server import calendar
+    from apps.server import calendar, immich_connection
     from apps.server.identity import account, birthday, calendar_feeds
     from apps.server.identity import routes as identity_routes
     from apps.server.search import router as search_router
 
     calendar_feeds.redact_capability_logs()
+    immich_connection.redact_immich_logs()
     application.include_router(calendar_feeds.router)
+    application.include_router(immich_connection.router)
     application.include_router(calendar.router)
     application.include_router(identity_routes.router, prefix="/api")
     application.include_router(account.router, prefix="/api")

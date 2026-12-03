@@ -552,4 +552,34 @@ describe('EncryptedStoreService', () => {
     await store.updateTransaction(created.id, { trip_id: null });
     expect((await store.getTransactions()).find(row => row.id === created.id)?.trip_id).toBeNull();
   });
+
+  it('stores an Immich key as ciphertext and drops it from memory on clear', async () => {
+    const key = 'synthetic-photo-key-photo02';
+    const { store, database, vault } = createStoreHarness();
+    await store.saveImmichConnection('https://photos.synthetic.test', key);
+    expect(JSON.stringify(database)).not.toContain(key);
+    const saved = await store.readImmichConnection();
+    expect(saved).toEqual(jasmine.objectContaining({ origin: 'https://photos.synthetic.test', api_key: key }));
+    await vault.encryptPayload({ id: 8, origin: 'https://other.example.test', api_key: 'stray-secret' }, 'immich_connections', 'stray_immich_1', 2, 1).then(cipher => {
+      database.push({
+        collection: 'immich_connections', client_id: 'stray_immich_1', ciphertext_b64: cipher,
+        schema_version: 2, key_version: 1, revision: 1, updated_at: '',
+      });
+    });
+    store.clear();
+    await store.saveImmichConnection('https://photos.synthetic.test', key);
+    expect(database.filter(row => row.collection === 'immich_connections').map(row => row.client_id)).toEqual(['immich_connection']);
+    expect(JSON.stringify(database)).not.toContain(key);
+    expect(JSON.stringify(database)).not.toContain('stray-secret');
+    store.clear();
+    expect((await store.readImmichConnection())?.api_key).toBe(key);
+    await store.deleteImmichConnection();
+    expect(await store.readImmichConnection()).toBeNull();
+    const other = createStoreHarness();
+    expect(await other.store.readImmichConnection()).toBeNull();
+    expect(JSON.stringify(other.database)).not.toContain(key);
+    const broken = createStoreHarness();
+    await broken.injectRemote('immich_connections', { id: 1, origin: 'https://photos.synthetic.test', api_key: 5 }, 'immich_connection');
+    expect(await broken.store.readImmichConnection()).toBeNull();
+  });
 });
