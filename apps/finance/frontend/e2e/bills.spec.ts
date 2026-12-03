@@ -23,10 +23,10 @@ const posted = {
 };
 const seed = { fixed_expenses: [rent, gas], subscriptions: [archive], transactions: [posted] };
 
-for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+for (const viewport of [{ width: 320, height: 844 }, { width: 390, height: 844 }, { width: 1280, height: 800 }]) {
   for (const theme of ['light', 'dark'] as const) {
     test.describe(`${viewport.width} ${theme}`, () => {
-      const touch = viewport.width === 390;
+      const touch = viewport.width < 769;
       test.use({ viewport, hasTouch: touch, reducedMotion: 'reduce' });
 
       test('opens the direct Bills workspace and saves each record through its real editor', async ({ page }, info) => {
@@ -49,6 +49,16 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
         const rentRow = list.getByRole('row', { name: /Harbor rent/ });
         const gasRow = list.getByRole('row', { name: /Pier gas/ });
         const archiveRow = list.getByRole('row', { name: /Maritime archives/ });
+        await expect(list.getByRole('columnheader')).toHaveText(['Commitment', 'Due date', 'Payment', 'Amount', 'Actions']);
+        await expect(rentRow.getByRole('rowheader')).toHaveText(/Harbor rent/);
+        const dueDate = rentRow.locator('td[data-label="Due date"]');
+        const actions = rentRow.locator('td.actions');
+        await expect(dueDate.getByText('Upcoming')).toBeVisible();
+        expect(await dueDate.ariaSnapshot()).not.toContain('Due date');
+        expect(await actions.ariaSnapshot()).not.toContain('Actions');
+        expect(await dueDate.evaluate(cell => getComputedStyle(cell, '::before').content))
+          .toBe(touch ? '"Due date" / ""' : 'none');
+        expect(await actions.evaluate(cell => getComputedStyle(cell, '::before').content)).toBe('none');
         await expect(gasRow).toContainText('Possibly overdue');
         await expect(gasRow).toContainText('Manual');
         await expect(rentRow).toContainText('Autopay');
@@ -70,6 +80,11 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 800 
         await info.attach('bills-list', { path: listCapture, contentType: 'image/png' });
 
         const editBill = rentRow.getByRole('button', { name: 'Edit', exact: true });
+        await editBill.focus();
+        await page.keyboard.press('Tab');
+        await expect(rentRow.getByRole('button', { name: 'Delete', exact: true })).toBeFocused();
+        await page.keyboard.press('Shift+Tab');
+        await expect(editBill).toBeFocused();
         if (touch) await editBill.tap();
         else {
           await editBill.focus();

@@ -217,7 +217,8 @@ test('phone commitments use one responsive row per obligation and stay keyboard 
   await vault.open('/bills');
   const table = page.getByRole('table', { name: 'Bills and subscriptions' });
   await expect(table.locator('tbody tr')).toHaveCount(2);
-  await expect(table.locator('thead')).toBeHidden();
+  await expect(table.locator('thead')).toHaveCSS('clip-path', 'inset(50%)');
+  await expect(table.getByRole('columnheader', { name: 'Due date' })).toBeAttached();
   await expect(table.getByRole('row').filter({ hasText: 'Internet bill' }).locator('td[data-label="Due date"]')).toBeVisible();
   const width = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: innerWidth }));
   expect(width.document).toBeLessThanOrEqual(width.viewport);
