@@ -72,29 +72,6 @@
       ]
     },
     {
-      "id": "PHOTO-02",
-      "title": "Add owner-scoped Immich connection and revoke/retry controls",
-      "parent_issues": [
-        304
-      ],
-      "kind": "implementation",
-      "issue": 416,
-      "dependencies": [
-        "PHOTO-01",
-        "NAV-04"
-      ],
-      "conflict_groups": [
-        "connections",
-        "vault-collections"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front",
-        "server_back",
-        "finance_front"
-      ]
-    },
-    {
       "id": "PHOTO-03",
       "title": "Read a selected Immich day with bounded metadata and thumbnails",
       "parent_issues": [
