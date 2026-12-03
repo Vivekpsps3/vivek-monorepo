@@ -159,6 +159,39 @@ describe('Shared private shell', () => {
     main.remove();
   }));
 
+  it('keeps a settings link after the heading is placed and still moves on the next page', fakeAsync(() => {
+    const events = new Subject<NavigationEnd>();
+    let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;
+    render(false, events).then(result => { fixture = result.fixture; });
+    flushMicrotasks();
+    const workspace = fixture!.nativeElement.querySelector('#workspace-content') as HTMLElement;
+    const main = document.createElement('main');
+    const heading = document.createElement('h1');
+    heading.textContent = 'Settings';
+    main.append(heading);
+    const account = document.createElement('a');
+    account.href = '/settings/account';
+    account.textContent = 'Account';
+    workspace.append(main, account);
+    spyOn(performance, 'now').and.returnValue(0);
+    events.next(new NavigationEnd(1, '/settings', '/settings'));
+    flushMicrotasks();
+    tick(0);
+    expect(document.activeElement).toBe(heading);
+    account.focus();
+    tick(0);
+    expect(document.activeElement).toBe(account);
+    const game = document.createElement('h1');
+    game.textContent = 'Game';
+    heading.replaceWith(game);
+    events.next(new NavigationEnd(2, '/settings/game', '/settings/game'));
+    flushMicrotasks();
+    tick(0);
+    expect(document.activeElement).toBe(game);
+    main.remove();
+    account.remove();
+  }));
+
   it('cancels pending heading focus when the shell is destroyed', fakeAsync(() => {
     const events = new Subject<NavigationEnd>();
     let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;

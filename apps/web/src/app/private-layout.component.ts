@@ -202,8 +202,13 @@ export class PrivateLayoutComponent {
     const attempt = ++this.focusAttempt;
     const started = performance.now();
     let confirm = false;
+    let placed = false;
     const shellToggle = (node: EventTarget | null): boolean =>
       node === this.switcherButton?.nativeElement || node === this.userButton?.nativeElement;
+    const pageControl = (node: EventTarget | null): boolean =>
+      node instanceof HTMLElement
+      && !!node.closest('#workspace-content')
+      && !!node.closest('a, button, input, textarea, select, [role="button"], [role="link"], [role="grid"], [tabindex]:not([tabindex="-1"]), [contenteditable="true"]');
     // Navigation can begin with focus still on a shell toggle. Move to the
     // heading once, then stop if the user returns to that toggle.
     let correctShellToggle = shellToggle(document.activeElement);
@@ -217,14 +222,14 @@ export class PrivateLayoutComponent {
       const editing = active instanceof HTMLElement
         && !!active.closest('input, textarea, select, [contenteditable="true"]');
       if (editing) return;
-      // A control inside the arrived page owns the keyboard. Section links sit
-      // outside main, so choosing Net worth or Trips still moves focus to the
-      // new heading. Chasing that heading after the user reaches Add
-      // transaction, Edit, the year grid or a focusable table row steals Enter.
+      // A control inside main owns the keyboard immediately. Settings links sit
+      // outside main, so the first placement still moves to the new heading.
+      // Once that heading is placed, those links keep Enter; another chase
+      // would send it to the heading instead of opening Account.
       const inPageControl = active instanceof HTMLElement
         && !!active.closest('#workspace-content main')
-        && !!active.closest('a, button, input, textarea, select, [role="button"], [role="link"], [role="grid"], [tabindex]:not([tabindex="-1"]), [contenteditable="true"]');
-      if (inPageControl) return;
+        && pageControl(active);
+      if (inPageControl || (placed && pageControl(active))) return;
       if (shellToggle(active) && active !== target && !correctShellToggle) return;
       if (!dialogOpen && target) {
         if (shellToggle(active)) correctShellToggle = false;
@@ -232,6 +237,7 @@ export class PrivateLayoutComponent {
           if (confirm || performance.now() - started > 400) return;
           if (!account) target.tabIndex = -1;
           target.focus({ preventScroll: true, focusVisible: false } as FocusOptions & { focusVisible?: boolean });
+          placed = true;
           this.focusTimer = setTimeout(tick, 0);
           return;
         }
