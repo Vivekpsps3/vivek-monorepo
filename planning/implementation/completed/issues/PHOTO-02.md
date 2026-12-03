@@ -18,7 +18,7 @@ Use existing vault protection for credential configuration and a narrow authenti
 - expose status, test, disconnect and no-secret logging.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [PHOTO-01 / #415](https://github.com/Vivekpsps3/vivek-monorepo/issues/415), [NAV-04 / #389](https://github.com/Vivekpsps3/vivek-monorepo/issues/389)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
