@@ -2,7 +2,7 @@
 
 - Leaf issue and parent(s): [#415](https://github.com/Vivekpsps3/vivek-monorepo/issues/415) PHOTO-01; parent [#304](https://github.com/Vivekpsps3/vivek-monorepo/issues/304). Roadmap [#134](https://github.com/Vivekpsps3/vivek-monorepo/issues/134) stays open. #277 was not edited.
 - Agent/context, branch/worktree: sole implementer; `agent/photo-01`; `/tmp/vivek-photo-01`. The shared checkout was not edited.
-- Base main SHA, current tested SHA: base `e1385af62fa5178ebc4b6f1c50dbfc3935d44346`. `make test-fast` passed on that base plus this diff before the commit. The commit SHA is filled in the verification table after that commit.
+- Base main SHA, current tested SHA: base `e1385af62fa5178ebc4b6f1c50dbfc3935d44346`. `make test-fast` passed on `0d44eb087aebf70b18cac9da50d62ae7a65cf58a` before this sentence named that commit. The follow-up that names it was rechecked with the same command.
 - Fresh-main/prerequisite/active-PR checks: `git fetch origin main` on 2026-12-03 returned `e1385af62fa5178ebc4b6f1c50dbfc3935d44346`. Packet dependencies: none. #415 was open with no comments before the claim. Open pull requests at claim: #686 only (`agent/fixup-669`), which does not edit this packet or `connections.md`. No competing PHOTO-01 claim.
 
 ## Acceptance
@@ -52,9 +52,10 @@ The server was not started. The database was not queried. No photo file was open
 
 | Command | Tested SHA | Result |
 | --- | --- | --- |
-| `make test-fast` | base `e1385af62fa5178ebc4b6f1c50dbfc3935d44346` plus this diff, before commit | PASS |
+| `make test-fast` | `0d44eb087aebf70b18cac9da50d62ae7a65cf58a` | PASS |
+| `make test-fast` | same worktree after this table named that SHA | PASS |
 
-Passing worktree run: doc paths OK; planning validation PASS (26 active packets, 12 parents, 193 completion records); blame-ignore revisions OK; shared boundaries OK; Finance UX F1 OK; 135 Python unittest tests OK; e2e discovery guard OK (projects listed, not executed); Node tests 21 pass / 0 fail. `git diff --check` reported no whitespace errors. The worktree used the shared checkout's `.venv` and `node_modules` via symlinks. Those symlinks are gitignored and were not committed.
+Passing worktree run on `0d44eb087aebf70b18cac9da50d62ae7a65cf58a`: doc paths OK; planning validation PASS (26 active packets, 12 parents, 193 completion records); blame-ignore revisions OK; shared boundaries OK; Finance UX F1 OK; 135 Python unittest tests OK; e2e discovery guard OK (projects listed, not executed); Node tests 21 pass / 0 fail. `git diff --check` reported no whitespace errors. The same command was re-run after this paragraph named that SHA. The worktree used the shared checkout's `.venv` and `node_modules` via symlinks. Those symlinks are gitignored and were not committed. Main gained #686 after the claim base; those Town files are not in this diff.
 
 App Karma, Playwright, Python coverage, Ruff, and mypy were not required. The diff has no `apps/`, `packages/`, or `scripts/` file.
 
