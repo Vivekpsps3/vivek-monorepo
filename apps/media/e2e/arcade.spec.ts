@@ -153,7 +153,11 @@ for (const [width, height, theme, pointer] of [
       await activate(page.getByRole('link', { name: 'Memory Shelves', exact: true }), pointer);
       await expect(page).toHaveURL(/\/town\/memory\?from=arcade$/);
       const memory = page.locator('app-memory-shelves');
+      const memoryHelp = memory.locator('details summary');
+      await expect(memory.getByText('grants 5 Stamps')).toBeHidden();
+      await activate(memoryHelp, pointer);
       await expect(memory.getByText('grants 5 Stamps')).toBeVisible();
+      await activate(memoryHelp, pointer);
       await activate(memory.getByRole('button', { name: 'Play Memory Shelves', exact: true }), pointer);
       await expect(memory.getByRole('status')).toHaveText('0 moves.');
       await activate(memory.getByRole('button', { name: 'Pause', exact: true }), pointer);
@@ -169,7 +173,11 @@ for (const [width, height, theme, pointer] of [
       await activate(page.getByRole('link', { name: 'Harbor Rhythm', exact: true }), pointer);
       await expect(page).toHaveURL(/\/town\/rhythm\?from=arcade$/);
       const rhythm = page.locator('app-harbor-rhythm');
+      const rhythmHelp = rhythm.locator('details summary');
+      await expect(rhythm.getByText('grants 5 Stamps')).toBeHidden();
+      await activate(rhythmHelp, pointer);
       await expect(rhythm.getByText('grants 5 Stamps')).toBeVisible();
+      await activate(rhythmHelp, pointer);
       await activate(rhythm.getByRole('button', { name: 'Play untimed sequence', exact: true }), pointer);
       await expect(rhythm.getByRole('status')).toHaveText('0 of 16. Next Bell. Accuracy not scored yet.');
       if (pointer === 'touch') await rhythm.getByRole('button', { name: 'Pause', exact: true }).tap();

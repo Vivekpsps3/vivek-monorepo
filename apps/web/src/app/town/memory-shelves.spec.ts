@@ -113,7 +113,7 @@ describe('Memory Shelves', () => {
     expect(matchToneAllowed(false, false)).toBeFalse();
     expect(matchToneAllowed(true, true)).toBeFalse();
     expect(matchToneAllowed(true, false)).toBeTrue();
-    expect(memoryStatus(null, null)).toContain('not timed');
+    expect(memoryStatus(null, null)).toBe('Match six pairs, two shelves per move. There is no timer.');
     expect(memoryStatus(null, 6)).toBe('Last game finished in 6 moves. This game is not timed.');
   });
 

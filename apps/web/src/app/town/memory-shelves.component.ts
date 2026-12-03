@@ -9,6 +9,7 @@ import { playSceneTone } from './scene-sound';
 import { playReturn } from './play-return';
 import { TownPlaceComponent } from './town-place.component';
 import {
+  REWARD_RULE,
   failedReward,
   memoryFinishBody,
   nextRewardAction,
@@ -80,6 +81,7 @@ export class MemoryShelvesComponent {
       ),
     },
   );
+  protected readonly rewardRule = REWARD_RULE;
   readonly reduced = this.scene.reduced;
   private readonly focusIndex = signal(0);
   private readonly view = signal<MemoryView>({ board: null, lastMoves: null, reward: null });

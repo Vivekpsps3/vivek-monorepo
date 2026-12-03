@@ -72,10 +72,12 @@ describe('Memory Shelves page', () => {
   it('finishes seed 10, restarts without a matched shelf, and quits to the same score', async () => {
     const { harness, host } = await open();
     expect(host.querySelector('h1')?.textContent).toContain('Memory Shelves');
-    expect(host.textContent).toContain('Enter or Space turns a shelf');
-    expect(host.textContent).toContain('not timed');
-    expect(host.textContent).toContain('grants 5 Stamps');
-    expect(host.textContent).toContain('does not save a life record');
+    const help = host.querySelector('details');
+    expect(help?.open).toBeFalse();
+    expect(help?.textContent).toContain('Enter or Space turns a shelf');
+    expect(host.querySelector('#memory-status')?.textContent).toContain('There is no timer.');
+    expect(help?.textContent).toContain('grants 5 Stamps');
+    expect(help?.textContent).toContain('does not save a life record');
     expect(host.textContent).not.toMatch(/Buy|Grant/);
     button(host, 'Play Memory Shelves').click();
     harness.detectChanges();

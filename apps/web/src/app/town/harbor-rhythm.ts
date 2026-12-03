@@ -183,7 +183,7 @@ export function laneStep(key: string): number | null {
 
 export function rhythmStatus(board: RhythmBoard | null, last: RhythmResult | null): string {
   if (!board) {
-    if (!last) return 'Play the 30-second chart or the untimed sequence.';
+    if (!last) return 'Play the highlighted lane.';
     const kind = last.mode === 'timed' ? '30-second chart' : 'untimed sequence';
     return `Last ${kind} finished at ${last.accuracy}% accuracy.`;
   }

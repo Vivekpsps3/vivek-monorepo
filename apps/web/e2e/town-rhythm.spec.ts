@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '../../../tests/e2e/fixtur
 import { RHYTHM_CHART } from '../src/app/town/harbor-rhythm';
 
 async function prepare(page: Page, width: number, theme: 'light' | 'dark', reduced = true): Promise<void> {
-  await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+  await page.setViewportSize({ width, height: width <= 390 ? 844 : 800 });
   await page.emulateMedia({ colorScheme: theme, reducedMotion: reduced ? 'reduce' : 'no-preference' });
   await page.addInitScript(value => {
     localStorage.setItem('suite-theme', value);
@@ -75,6 +75,8 @@ test.describe('Harbor Rhythm', () => {
   test.use({ timezoneId: 'America/Los_Angeles', hasTouch: true });
 
   for (const [width, theme, touch] of [
+    [320, 'light', true],
+    [320, 'dark', true],
     [390, 'light', true],
     [390, 'dark', true],
     [1280, 'light', false],
@@ -88,20 +90,21 @@ test.describe('Harbor Rhythm', () => {
         writes.push(`${request.method()} ${new URL(request.url()).pathname}`);
       });
       await prepare(page, width, theme);
-      await page.goto('/town/rhythm');
+      await page.goto('/town/rhythm?from=arcade');
       const game = page.locator('app-harbor-rhythm');
       await expect(game.getByRole('heading', { name: 'Harbor Rhythm', level: 1 })).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(game.locator('[data-motion="reduce"]')).toBeVisible();
       await expect(game.locator('[data-sound="off"]')).toBeVisible();
       await expect(game.locator('[data-clock="off"]')).toBeVisible();
-      await expect(game.getByRole('status')).toHaveText('Play the 30-second chart or the untimed sequence.');
-      await expect(game).toContainText('does not play recorded music');
+      await expect(game.getByRole('status')).toHaveText('Play the highlighted lane.');
       await expect(game.getByRole('button', { name: /Buy|Grant/ })).toHaveCount(0);
       await expect(game.locator('audio, video, iframe')).toHaveCount(0);
 
       for (const name of ['Play 30-second chart', 'Play untimed sequence']) {
-        const box = await game.getByRole('button', { name }).boundingBox();
+        const play = game.getByRole('button', { name });
+        await expect(play).toBeInViewport({ ratio: 1 });
+        const box = await play.boundingBox();
         expect(box?.width, name).toBeGreaterThanOrEqual(44);
         expect(box?.height, name).toBeGreaterThanOrEqual(44);
       }
@@ -109,12 +112,26 @@ test.describe('Harbor Rhythm', () => {
       expect(sound?.width).toBeGreaterThanOrEqual(44);
       expect(sound?.height).toBeGreaterThanOrEqual(44);
 
+      const help = game.locator('details');
+      const summary = help.locator('summary');
+      const keys = help.getByText('P plays, pauses, or resumes. R restarts. Q quits.');
+      await expect(keys).toBeHidden();
+      await activate(page, summary, touch);
+      await expect(keys).toBeVisible();
+      await expect(help.getByText('grants 5 Stamps')).toBeVisible();
+      await expect(help.getByText('It does not play recorded music.', { exact: false })).toBeVisible();
+      await activate(page, summary, touch);
+      await expect(keys).toBeHidden();
+
       await activate(page, game.getByRole('button', { name: 'Play untimed sequence' }), touch);
       await expect(game.getByRole('status')).toHaveText('0 of 16. Next Bell. Accuracy not scored yet.');
       await expect(game.locator('main')).toHaveAttribute('data-clock', 'off');
       await expect(game.locator('.note')).toHaveCount(0);
+      await expect(game.locator('.lanes')).toBeInViewport({ ratio: 1 });
       for (const name of ['Pause', 'Restart', 'Quit']) {
-        const box = await game.getByRole('button', { name, exact: true }).boundingBox();
+        const target = game.getByRole('button', { name, exact: true });
+        await expect(target).toBeInViewport({ ratio: 1 });
+        const box = await target.boundingBox();
         expect(box?.width, name).toBeGreaterThanOrEqual(44);
         expect(box?.height, name).toBeGreaterThanOrEqual(44);
       }
@@ -329,7 +346,7 @@ test.describe('Harbor Rhythm', () => {
       expect(retryBox?.height).toBeGreaterThanOrEqual(44);
       expect((await (await page.request.get('/api/town/stamps')).json()).balance).toBe(0);
       await activate(page, retry, touch);
-      await expect(game.locator('#rhythm-reward')).toHaveText('5 Stamps for this Town day. A replay keeps the score and adds none.');
+      await expect(game.locator('#rhythm-reward')).toHaveText('5 Stamps for this Town day.');
       await expect(game.getByRole('status')).toHaveText('Win. Untimed sequence complete. Accuracy 100%.');
       expect((await (await page.request.get('/api/town/stamps')).json()).balance).toBe(5);
 

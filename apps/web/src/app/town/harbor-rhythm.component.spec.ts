@@ -131,9 +131,11 @@ describe('Harbor Rhythm page', () => {
   it('finishes the untimed sequence, restarts, and quits to that accuracy', async () => {
     const { harness, host } = await open();
     expect(host.querySelector('h1')?.textContent).toContain('Harbor Rhythm');
-    expect(host.textContent).toContain('not a recording');
-    expect(host.textContent).toContain('grants 5 Stamps');
-    expect(host.textContent).toContain('does not save a life record');
+    const help = host.querySelector('details');
+    expect(help?.open).toBeFalse();
+    expect(help?.textContent).toContain('It does not play recorded music.');
+    expect(help?.textContent).toContain('grants 5 Stamps');
+    expect(help?.textContent).toContain('does not save a life record');
     expect(host.textContent).not.toMatch(/Buy|Grant/);
     expect(host.querySelector('[data-clock]')?.getAttribute('data-clock')).toBe('off');
     expect(host.querySelector('[data-sound]')?.getAttribute('data-sound')).toBe('off');
@@ -301,7 +303,7 @@ describe('Harbor Rhythm page', () => {
     localStorage.setItem(scenePreferenceKey(4), JSON.stringify({ season: 'default', sound: true }));
     const reduced = await open();
     expect(reduced.host.querySelector('[data-motion]')?.getAttribute('data-motion')).toBe('reduce');
-    expect(reduced.host.textContent).toContain('Notes do not travel');
+    expect(reduced.host.querySelector('#rhythm-sound-state')?.textContent).toBe('Silent with reduced motion.');
     button(reduced.host, 'Play untimed sequence').click();
     reduced.harness.detectChanges();
     lane(reduced.host, 0).click();

@@ -8,6 +8,7 @@ import { SessionService } from '../platform/session.service';
 import { playReturn } from './play-return';
 import { TownPlaceComponent } from './town-place.component';
 import {
+  REWARD_RULE,
   failedReward,
   harborFinishBody,
   nextRewardAction,
@@ -156,6 +157,7 @@ export class HarborRhythmComponent {
     },
   );
   protected readonly lanes = RHYTHM_LANES;
+  protected readonly rewardRule = REWARD_RULE;
   readonly reduced = this.scene.reduced;
   private readonly clockOn = signal(false);
   private readonly view = signal<RhythmView>({ board: null, last: null, reward: null });
@@ -173,11 +175,6 @@ export class HarborRhythmComponent {
   protected readonly due = computed(() => {
     const board = this.board();
     return board ? dueLane(board) : null;
-  });
-  protected readonly soundCopy = computed(() => {
-    if (this.reduced()) return 'Reduced motion keeps original tones silent. Notes do not travel, and the untimed sequence has no clock. This game does not play recorded music.';
-    if (this.soundOn()) return 'Original tones are on. A hit can play a short tone. This game does not play recorded music.';
-    return 'Original tones are off. Turn them on to hear a short tone. This game does not play recorded music.';
   });
 
   constructor() {
