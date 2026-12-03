@@ -38,3 +38,41 @@ test('projection answer, legend and yearly table', async ({ page }) => {
   await growthInput.fill('6');
   await expect(page.getByText(/6% a year/)).toBeVisible();
 });
+
+for (const viewport of [{ width: 320, height: 844 }, { width: 390, height: 844 }, { width: 1280, height: 800 }]) {
+  test.describe(`scenario comparison at ${viewport.width}px`, () => {
+    const touch = viewport.width < 769;
+    test.use({ viewport, hasTouch: touch });
+
+    test('keeps row and column context when projection values change', async ({ page }) => {
+      const vault = await syntheticVault(page, {
+        holdings: [{ id: 1, symbol: 'VOO', shares: 1, cost_basis: 500, position_date: '2026-01-01' }],
+      });
+      vault.setQuote('VOO', { price: 700.86 });
+      await vault.open('/planning/projection');
+
+      const disclosure = page.getByText('Milestones and scenarios', { exact: true });
+      if (touch) await disclosure.tap();
+      else await disclosure.press('Enter');
+      const table = page.getByRole('table', { name: 'Scenario comparison' });
+      await expect(table.getByRole('columnheader')).toHaveText(['Scenario', '30 year value', 'Monthly income']);
+      const row = table.getByRole('row').filter({ has: page.getByRole('rowheader', { name: '6% growth' }) });
+      const numericCells = row.getByRole('cell', { name: /^\$\u2060?[\d,.]+$/ });
+      await expect(numericCells).toHaveCount(2);
+      const projected = numericCells.first();
+      const original = await projected.innerText();
+      expect(await projected.evaluate(cell => getComputedStyle(cell, '::before').content))
+        .toBe(touch ? '"30 year value" / ""' : 'none');
+
+      const length = page.getByRole('spinbutton', { name: /Projection length/ });
+      if (touch) await length.tap();
+      await length.press('ArrowDown');
+      await expect(table.getByRole('columnheader', { name: '29 year value' })).toBeAttached();
+      await expect(projected).toHaveAttribute('data-label', '29 year value');
+      await expect(projected).not.toHaveText(original);
+      await expect(numericCells).toHaveCount(2);
+      await expect(length).toBeFocused();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
+    });
+  });
+}

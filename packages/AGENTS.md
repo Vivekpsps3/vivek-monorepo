@@ -24,9 +24,9 @@ Section navigation wraps its real links. Its current-state match prefers a match
 query-backed view over the default path and ignores unrelated query parameters.
 ReturnContext validates owner-bound history and allowlisted vault destinations,
 including Treasury rooms and the public Town entry marker.
-The compact data table owns dense cell spacing and the narrow row layout. Keep
-column headers and row identity in semantic table markup; let the table attach
-narrow labels. A shared selector change requires inspecting actual consuming apps.
+The compact data table owns cell spacing and stacked rows. Use semantic column and
+row headers. At narrow widths the table clips headers and shows visual-only value
+labels. Inspect actual consumers before changing shared selectors.
 
 Verify config, lazy, test, and downstream consumers before changing public exports
 or discovery entry points. The Pixels scoring import under `ui/src` loads its suite
