@@ -18,12 +18,28 @@ p {
   margin: 0;
 }
 
-.rhythm > p:not(#rhythm-status):not(#rhythm-reward) {
+.sound-settings,
+details {
   color: var(--text-secondary);
+}
+
+summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}
+
+details p + p {
+  margin-block-start: 8px;
 }
 
 #rhythm-status {
   font-weight: 650;
+}
+
+.sound-settings {
+  align-items: center;
 }
 
 .sound-choice {

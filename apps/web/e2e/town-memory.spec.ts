@@ -13,7 +13,7 @@ function pairs(): number[][] {
 }
 
 async function prepare(page: Page, width: number, theme: 'light' | 'dark', reduced = true): Promise<void> {
-  await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
+  await page.setViewportSize({ width, height: width <= 390 ? 844 : 800 });
   await page.emulateMedia({ colorScheme: theme, reducedMotion: reduced ? 'reduce' : 'no-preference' });
   await page.addInitScript(value => {
     localStorage.setItem('suite-theme', value);
@@ -54,6 +54,8 @@ test.describe('Memory Shelves', () => {
   test.use({ timezoneId: 'America/Los_Angeles', hasTouch: true });
 
   for (const [width, theme, touch] of [
+    [320, 'light', true],
+    [320, 'dark', true],
     [390, 'light', true],
     [390, 'dark', true],
     [1280, 'light', false],
@@ -67,27 +69,40 @@ test.describe('Memory Shelves', () => {
         writes.push(`${request.method()} ${new URL(request.url()).pathname}`);
       });
       await prepare(page, width, theme);
-      await page.goto('/town/memory');
+      await page.goto('/town/memory?from=arcade');
       const game = page.locator('app-memory-shelves');
       await expect(game.getByRole('heading', { name: 'Memory Shelves', level: 1 })).toBeVisible();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(game.locator('[data-motion="reduce"]')).toBeVisible();
       await expect(game.locator('[data-sound="off"]')).toBeVisible();
       await expect(game).not.toContainText('Seed 10.');
-      await expect(game.getByRole('status')).toHaveText('Turn two shelves. This game is not timed.');
+      await expect(game.getByRole('status')).toHaveText('Match six pairs, two shelves per move. There is no timer.');
       await expect(game).toContainText('Town sound is off.');
       await expect(game.getByText(/\d:\d\d/)).toHaveCount(0);
       await expect(game.getByRole('button', { name: /Buy|Grant/ })).toHaveCount(0);
 
       const playButton = game.getByRole('button', { name: 'Play Memory Shelves' });
+      await expect(playButton).toBeInViewport({ ratio: 1 });
       const playBox = await playButton.boundingBox();
       expect(playBox?.width).toBeGreaterThanOrEqual(44);
       expect(playBox?.height).toBeGreaterThanOrEqual(44);
+      const help = game.locator('details');
+      const summary = help.locator('summary');
+      const keys = help.getByText('P plays, pauses, or resumes. R restarts. Q quits.');
+      await expect(keys).toBeHidden();
+      await activate(page, summary, touch);
+      await expect(keys).toBeVisible();
+      await expect(help.getByText('grants 5 Stamps')).toBeVisible();
+      await activate(page, summary, touch);
+      await expect(keys).toBeHidden();
+
       await activate(page, playButton, touch);
       await expect(game.getByRole('status')).toHaveText('0 moves.');
 
+      await expect(game.locator('.board')).toBeInViewport({ ratio: 1 });
       for (const name of ['Pause', 'Restart', 'Quit']) {
         const target = game.getByRole('button', { name, exact: true });
+        await expect(target).toBeInViewport({ ratio: 1 });
         const box = await target.boundingBox();
         expect(box?.width, name).toBeGreaterThanOrEqual(44);
         expect(box?.height, name).toBeGreaterThanOrEqual(44);
@@ -367,7 +382,7 @@ test.describe('Memory Shelves', () => {
       expect(retryBox?.height).toBeGreaterThanOrEqual(44);
       expect((await (await page.request.get('/api/town/stamps')).json()).balance).toBe(0);
       await activate(page, retry, touch);
-      await expect(game.locator('#memory-reward')).toHaveText('5 Stamps for this Town day. A replay keeps the score and adds none.');
+      await expect(game.locator('#memory-reward')).toHaveText('5 Stamps for this Town day.');
       await expect(game.getByRole('status')).toHaveText('All six pairs matched in 6 moves.');
       expect((await (await page.request.get('/api/town/stamps')).json()).balance).toBe(5);
 

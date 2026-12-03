@@ -5,7 +5,7 @@ import type { RhythmBoard } from './harbor-rhythm';
 
 export const REWARD_RULE =
   'The first win each Town day grants 5 Stamps. A replay keeps the score and grants no more. This play does not save a life record.';
-export const REWARD_SAVED = '5 Stamps for this Town day. A replay keeps the score and adds none.';
+export const REWARD_SAVED = '5 Stamps for this Town day.';
 export const REWARD_REPLAY = 'Score kept. No extra Stamps for this game today.';
 export const REWARD_UNSAVED = 'This win is still here. The reward was not saved.';
 

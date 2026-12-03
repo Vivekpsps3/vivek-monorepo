@@ -142,7 +142,7 @@ export function shelfLabel(tile: MemoryTile): string {
 
 export function memoryStatus(board: MemoryBoard | null, lastMoves: number | null): string {
   if (!board) {
-    if (lastMoves == null) return 'Turn two shelves. This game is not timed.';
+    if (lastMoves == null) return 'Match six pairs, two shelves per move. There is no timer.';
     const noun = lastMoves === 1 ? 'move' : 'moves';
     return `Last game finished in ${lastMoves} ${noun}. This game is not timed.`;
   }

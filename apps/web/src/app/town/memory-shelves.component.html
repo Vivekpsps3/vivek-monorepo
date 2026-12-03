@@ -9,14 +9,14 @@
     <ui-button variant="ghost" [href]="source().href" [queryParams]="source().query" [label]="source().label" />
   }
   <h1>Memory Shelves</h1>
-  <p>Match six pairs. Turn two shelves per move.</p>
-  <p>The first win each Town day grants 5 Stamps. A replay keeps the score and grants no more. This play does not save a life record.</p>
-  <p>{{ soundOn() ? 'Town sound is on. A match can play a short tone.' : 'Town sound is off. The game stays silent.' }}</p>
-  <p id="memory-keys">Arrow keys move. Enter or Space turns a shelf. P plays, pauses, or resumes. R restarts. Q quits.</p>
-  <p id="memory-status" role="status">{{ status() }}</p>
-  @if (rewardNote(); as note) {
-    <p id="memory-reward">{{ note }}</p>
-  }
+  <div>
+    <p id="memory-status" role="status">{{ status() }}</p>
+    <div aria-live="polite" aria-atomic="true">
+      @if (rewardNote(); as note) {
+        <p id="memory-reward">{{ note }}</p>
+      }
+    </div>
+  </div>
   @if (board(); as board) {
     <div class="board" role="group" aria-label="Shelves" aria-describedby="memory-keys">
       @for (tile of board.tiles; track tile.index) {
@@ -53,4 +53,11 @@
   } @else {
     <ui-button variant="primary" (clicked)="play()">Play Memory Shelves</ui-button>
   }
+  <p class="sound-status">{{ soundOn() && reduced() ? 'Town sound is quiet with reduced motion.' : soundOn() ? 'Town sound is on.' : 'Town sound is off.' }}</p>
+  <details>
+    <summary>How to play and rewards</summary>
+    <p id="memory-keys">Arrow keys move. Enter or Space turns a shelf.</p>
+    <p>P plays, pauses, or resumes. R restarts. Q quits.</p>
+    <p>{{ rewardRule }}</p>
+  </details>
 </main>
