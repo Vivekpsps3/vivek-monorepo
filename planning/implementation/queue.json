@@ -34,10 +34,6 @@
       "title": "Make World objects inspectable and unrecorded landscapes welcoming — retained scope tracker"
     },
     {
-      "number": 311,
-      "title": "Turn Pixels into an informative, orientable memory atlas — retained scope tracker"
-    },
-    {
       "number": 312,
       "title": "Persist and edit a bounded personal Town layout with revision safety — retained scope tracker"
     },
@@ -65,28 +61,6 @@
       ],
       "verification_profiles": [
         "docs"
-      ]
-    },
-    {
-      "id": "NOTE-04",
-      "title": "Display dated note excerpts in Pixels with exact Obsidian open",
-      "parent_issues": [
-        304,
-        311
-      ],
-      "kind": "implementation",
-      "issue": 425,
-      "dependencies": [
-        "NOTE-03",
-        "PIX-02"
-      ],
-      "conflict_groups": [
-        "private-routes",
-        "town-ui"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front"
       ]
     },
     {
