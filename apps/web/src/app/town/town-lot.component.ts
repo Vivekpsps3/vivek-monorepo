@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { buildingSprite, townSpriteUrl } from './town-sprites';
+import { buildingSprite, knownBuildingStyle, townSpriteUrl } from './town-sprites';
 import { lotFace } from './town-exterior';
 import type { TreasuryView } from './weeks-kept';
 import type { Building, Habit, TownResponse } from './town.types';
@@ -42,8 +42,8 @@ export class TownLotComponent {
     if (old == null) return null;
     const kind = this.kind();
     if (kind === 'library' || kind === 'inn') return townSpriteUrl(buildingSprite(kind, old));
-    const style = this.habit()?.building_style;
-    return style ? townSpriteUrl(buildingSprite(style, old)) : null;
+    const style = knownBuildingStyle(this.habit()?.building_style);
+    return this.habit() ? townSpriteUrl(buildingSprite(style, old)) : null;
   }
   readonly view = computed(() => {
     const face = lotFace({

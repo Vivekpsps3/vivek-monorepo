@@ -143,4 +143,35 @@ describe('History dialog', () => {
     expect(dirty).not.toHaveBeenCalled();
   });
 
+  it('loads each habit once, prefers days on a best-streak tie, and reloads only after a yesterday save', () => {
+    const fixture = TestBed.createComponent(HistoryDialogComponent);
+    fixture.componentRef.setInput('data', snapshot());
+    fixture.detectChanges();
+    expect(api.getCheckins).toHaveBeenCalledTimes(2);
+    fixture.detectChanges();
+    expect(api.getCheckins).toHaveBeenCalledTimes(2);
+    const tie = { id: 9, name: 'Floss', xp: 120, level: 2, best_days: 4, best_weeks: 4, created_on: '2026-09-01', archived_on: '2026-10-20' };
+    const weeks = { ...tie, best_days: 1, best_weeks: 3 };
+    expect(fixture.componentInstance.bestText(tie)).toBe('Lv 2 · 120 XP · best 4 days');
+    expect(fixture.componentInstance.bestText(weeks)).toBe('Lv 2 · 120 XP · best 3 weeks');
+    const unchanged = jasmine.createSpy();
+    fixture.componentInstance.closed.subscribe(unchanged);
+    [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')].find(button => button.textContent?.trim() === 'Close')!.click();
+    expect(unchanged).toHaveBeenCalledWith(false);
+
+    const again = TestBed.createComponent(HistoryDialogComponent);
+    again.componentRef.setInput('data', snapshot());
+    again.detectChanges();
+    checks.next({ days: [] });
+    again.detectChanges();
+    const el = again.nativeElement as HTMLElement;
+    const closed = jasmine.createSpy();
+    again.componentInstance.closed.subscribe(closed);
+    [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Mark yesterday')!.click();
+    checkin.next({} as CheckinResult);
+    again.detectChanges();
+    [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Close')!.click();
+    expect(closed).toHaveBeenCalledWith(true);
+  });
+
 });

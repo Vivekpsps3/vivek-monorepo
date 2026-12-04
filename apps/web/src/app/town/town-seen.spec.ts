@@ -39,6 +39,10 @@ describe('town seen levels', () => {
     const blocked = applySeen(storage, 7, town({ library: building(1, 'unavailable') }));
     expect(blocked.toast).toBeNull();
     expect(blocked.write).toBeFalse();
+    const innOnly = memory();
+    const innBlocked = applySeen(innOnly, 7, town({ inn: building(2, 'unavailable'), library: building(4) }));
+    expect(innBlocked.write).toBeFalse();
+    expect(innOnly.getItem(seenKey(7))).toBeNull();
     expect(storage.getItem(seenKey(7))).toContain('h99');
     const dropped = applySeen(memory(), 7, current);
     memory();

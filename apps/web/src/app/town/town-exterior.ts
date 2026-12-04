@@ -11,7 +11,7 @@ import {
   type ScenePlacement,
   type SceneSize,
 } from './library-room.scene';
-import { buildingSprite, type TownSpriteId } from './town-sprites';
+import { buildingSprite, knownBuildingStyle, type TownSpriteId } from './town-sprites';
 import { formatTownDay } from './town-text';
 import type { Building, Habit, TownResponse } from './town.types';
 import { treasuryFace, type TreasuryView } from './weeks-kept';
@@ -94,7 +94,7 @@ export function lotFace(input: {
     return {
       name: habit.name,
       label: `Lv ${habit.level} · ${habit.streak.current}-${habit.streak.unit === 'days' ? 'day' : 'week'} streak`,
-      sprite: buildingSprite(habit.building_style, habit.stage),
+      sprite: buildingSprite(knownBuildingStyle(habit.building_style), habit.stage),
       link: '',
       query: null,
       control: 'habit',
@@ -362,7 +362,7 @@ export function exteriorBuildings(input: {
     buildings.push(withFrame(placed(`slot-${slot}`), face.sprite, {
       name: face.name,
       label: face.label,
-      previousLandmark: habit ? previousLandmark(swaps, `h${habit.id}`, habit.building_style) : null,
+      previousLandmark: habit ? previousLandmark(swaps, `h${habit.id}`, knownBuildingStyle(habit.building_style)) : null,
       control: face.control,
       path: '',
       query: null,

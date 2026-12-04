@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TownLotComponent } from './town-lot.component';
 
@@ -59,6 +59,18 @@ describe('Town tiles', () => {
     expect(el.textContent).toContain('Finance vault locked');
     expect(el.textContent).not.toContain('Lv 5');
   });
+  it('clears the stage swap timer when the tile is destroyed', fakeAsync(() => {
+    spyOn(window, 'matchMedia').and.returnValue({ matches: false } as MediaQueryList);
+    const playing = render({ kind: 'library', swapFrom: 1 });
+    expect(playing.fixture.componentInstance.oldStage()).toBe(1);
+    tick(240);
+    expect(playing.fixture.componentInstance.oldStage()).toBeNull();
+    const leaving = render({ kind: 'library', swapFrom: 2 });
+    expect(leaving.fixture.componentInstance.oldStage()).toBe(2);
+    leaving.fixture.destroy();
+    expect(() => tick(240)).not.toThrow();
+  }));
+
   it('keeps locked lots non-focusable', () => {
     const { el } = render({ lot: { state: 'locked', unlock_level: 5 } });
     expect(el.querySelector('.tile')?.tagName).toBe('DIV');

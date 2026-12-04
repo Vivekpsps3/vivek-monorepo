@@ -61,6 +61,35 @@ describe('Habit dialog', () => {
     expect(api.createHabit).not.toHaveBeenCalled();
   });
 
+  it('posts the normalized name on the selected empty lot and ignores cancel while saving', () => {
+    const data = snapshot();
+    for (const lot of data.lots) {
+      if (lot.slot === 1 || lot.slot === 2) lot.state = 'empty';
+    }
+    const { fixture, el } = render(data, { slot: 2 });
+    const select = el.querySelector<HTMLSelectElement>('#habit-lot')!;
+    expect(select.options[select.selectedIndex].textContent).toBe('Slot 2');
+    select.value = '1';
+    select.dispatchEvent(new Event('change'));
+    const input = el.querySelector<HTMLInputElement>('#habit-name')!;
+    input.value = '  Walk   pages ';
+    input.dispatchEvent(new Event('input'));
+    const closed = jasmine.createSpy();
+    fixture.componentInstance.closed.subscribe(closed);
+    el.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    fixture.detectChanges();
+    expect(api.createHabit).toHaveBeenCalledTimes(1);
+    expect(api.createHabit).toHaveBeenCalledWith(jasmine.objectContaining({ name: 'Walk pages', slot: 1, per_week: 7, building_style: 'cottage' }));
+    [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Cancel')!.click();
+    el.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    expect(closed).not.toHaveBeenCalled();
+    expect(api.createHabit).toHaveBeenCalledTimes(1);
+    const next = snapshot();
+    fixture.componentRef.setInput('data', next);
+    fixture.detectChanges();
+    expect(input.value).toBe('  Walk   pages ');
+  });
+
   it('keeps the typed name when create fails', () => {
     const { fixture, el } = render(snapshot(), { slot: 2 });
     const input = el.querySelector<HTMLInputElement>('#habit-name')!;
@@ -134,5 +163,19 @@ describe('Habit dialog', () => {
     await Promise.resolve();
     expect(api.patchHabit).not.toHaveBeenCalled();
     expect(closed).not.toHaveBeenCalled();
+  });
+
+  it('does not archive when the confirm is cancelled', async () => {
+    const { el } = render(snapshot([habit()]), { habitId: 15 });
+    const confirm = TestBed.inject(ConfirmService);
+    let answer: (ok: boolean) => void = () => undefined;
+    spyOn(confirm, 'ask').and.returnValue(new Promise(resolve => { answer = resolve; }));
+    const archive = () => [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Archive habit')!;
+    archive().click();
+    answer(false);
+    await Promise.resolve();
+    expect(api.patchHabit).not.toHaveBeenCalled();
+    archive().click();
+    expect(confirm.ask).toHaveBeenCalledTimes(2);
   });
 });

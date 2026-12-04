@@ -24,6 +24,16 @@ describe('TownApiService', () => {
     expect(error).toHaveBeenCalled();
     expect(req.cancelled).toBeTrue();
   }));
+  it('encodes the check-in day in the undo URL', () => {
+    api.undoCheckin(4, '2026-10-29').subscribe();
+    const plain = http.expectOne(request => request.method === 'DELETE');
+    expect(plain.request.url).toBe('/api/town/habits/4/checkins/2026-10-29');
+    plain.flush({});
+    api.undoCheckin(4, '2026-10-29/extra').subscribe();
+    const encoded = http.expectOne(request => request.method === 'DELETE');
+    expect(encoded.request.url).toBe('/api/town/habits/4/checkins/2026-10-29%2Fextra');
+    encoded.flush({});
+  });
   it('asks for one keepsake shelf and omits an empty day', () => {
     api.getKeepsakes('2026-10-01').subscribe();
     const dated = http.expectOne(request => request.url === '/api/town/keepsakes');
