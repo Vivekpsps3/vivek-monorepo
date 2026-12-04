@@ -6,7 +6,7 @@ grouped index at `/settings` and its deep links in the document manifest.
 Flight schedules mount the Travel-owned settings editor used by transport.
 Account-menu entry carries the allowlisted, owner-bound ReturnContext through
 section links. Keep the explicit task return alongside section navigation.
-Direct or expired entries return to Hub. Keep connector and scene links distinct.
+Direct or expired entries return to Hub.
 
 [Calendar subscriptions](calendar-section.component.ts) manage the identity-owned
 `/api/account/calendar-feeds` lifecycle. Raw URLs are one-time disclosures: keep
@@ -18,7 +18,7 @@ on a failed operation and use the existing confirmation and button controls.
 The Finance vault stores the Immich key and a note directory. Reads omit them
 from URLs, logs, and storage. Disconnect, lock, and owner change drop caches
 and excerpts. Failure keeps the draft. Excluded and dot paths stay hidden.
-A filename is not a confirmed date.
+A confirmed daily folder or date property counts, not file time. Missing dates create nothing.
 
 Town season, sound, volume, motion, and decoration are one owner-keyed device
 preference in [scene appearance](../platform/scene-appearance.ts). Appearance
@@ -31,4 +31,4 @@ A failed write keeps the change. Preferences stay on the device.
 
 The server composes saved Travel/Media calendars. Settings must not fetch providers,
 copy event data or include Finance/Health. Supported feed URLs require a configured
-HTTPS origin. Browser fixtures use synthetic capabilities only.
+HTTPS origin. Fixtures stay synthetic.

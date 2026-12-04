@@ -23,6 +23,7 @@ LINKED = "linked-dir-marker"
 TAIL = "TAILMARKER-not-excerpted"
 PROBE = "/api/notes/vault/probe"
 READ = "/api/notes/vault/read"
+DAY = "/api/notes/vault/day"
 
 
 def _fingerprint(root: Path) -> list[tuple[str, int, int, int, str | None]]:
@@ -153,6 +154,12 @@ def test_selected_notes_drop_excluded_markup_and_outside_files(client, monkeypat
     assert "click" in by_id["notes/markup.md"]["excerpt"]
     assert by_id["Excluded.md"]["title"] == "Kept"
     assert TAIL not in by_id["notes/huge.md"]["excerpt"]
+    assert "[[" not in by_id["notes/markup.md"]["excerpt"]
+    assert "]]" not in by_id["notes/markup.md"]["excerpt"]
+    assert by_id["Daily Notes/2026-12-04.md"]["dates"] == []
+    assert by_id["notes/trip.md"]["dates"] == [{"day": "2026-12-03", "source": "frontmatter"}]
+    assert "2026-12-03" not in by_id["notes/trip.md"]["excerpt"]
+    assert "2026-12-03" not in by_id["notes/trip.md"]["title"]
     rendered = read.text
     for marker in (
         SECRET,
@@ -164,12 +171,24 @@ def test_selected_notes_drop_excluded_markup_and_outside_files(client, monkeypat
         "javascript",
         "<",
         "onerror",
-        "2026-12-03",
     ):
         assert marker not in rendered
     for note in body["notes"]:
-        assert set(note) == {"id", "title", "excerpt"}
+        assert set(note) == {"id", "identity", "title", "excerpt", "dates"}
+        assert note["identity"].count(":") == 1
+        assert note["identity"].replace(":", "").isdigit()
     assert "date" not in body
+    assert "mtime" not in rendered
+    dated = _post(test_client, READ, str(vault), daily="Daily Notes").json()
+    dated_by = {note["id"]: note for note in dated["notes"]}
+    assert dated_by["Daily Notes/2026-12-04.md"]["dates"] == [
+        {"day": "2026-12-04", "source": "daily-filename"}
+    ]
+    assert dated_by["notes/trip.md"]["dates"] == [{"day": "2026-12-03", "source": "frontmatter"}]
+    assert (
+        dated_by["Daily Notes/2026-12-04.md"]["identity"]
+        == by_id["Daily Notes/2026-12-04.md"]["identity"]
+    )
     assert before == _fingerprint(vault)
     assert opened
     assert b"vault-note-02" not in database_path.read_bytes()
@@ -352,14 +371,39 @@ def test_owner_vault_is_read_only(client, monkeypatch, caplog):
     assert set(by_id) == {"Daily Notes/2026-12-04.md", "notes/trip.md"}
     assert by_id["notes/trip.md"]["title"] == "Trip"
     assert by_id["Daily Notes/2026-12-04.md"]["title"] == "2026-12-04"
-    assert "2026-12-03" not in read.text
+    assert by_id["Daily Notes/2026-12-04.md"]["dates"] == []
+    assert by_id["notes/trip.md"]["dates"] == [{"day": "2026-12-03", "source": "frontmatter"}]
+    assert "2026-12-03" not in by_id["notes/trip.md"]["excerpt"]
+    configured = _post(test_client, READ, str(OWNER_VAULT), daily="Daily Notes").json()
+    configured_by = {note["id"]: note for note in configured["notes"]}
+    assert configured_by["Daily Notes/2026-12-04.md"]["dates"] == [
+        {"day": "2026-12-04", "source": "daily-filename"}
+    ]
+    assert configured_by["notes/trip.md"]["dates"] == [
+        {"day": "2026-12-03", "source": "frontmatter"}
+    ]
+    assert configured_by["notes/trip.md"]["identity"] == by_id["notes/trip.md"]["identity"]
+    present = _post(test_client, DAY, str(OWNER_VAULT), day="2026-12-03", daily="Daily Notes")
+    assert [note["id"] for note in present.json()["notes"]] == ["notes/trip.md"]
+    assert present.json()["created"] is False
+    absent = _post(test_client, DAY, str(OWNER_VAULT), day="1999-01-01", daily="Daily Notes")
+    assert absent.json() == {
+        "state": "missing-note",
+        "notes": [],
+        "created": False,
+        "truncated": False,
+    }
+    assert not (OWNER_VAULT / "Daily Notes" / "1999-01-01.md").exists()
     assert SECRET not in read.text
+    assert SECRET not in present.text
+    assert SECRET not in absent.text
     assert "vaultName" not in read.text
     assert "<" not in read.text
     assert "date" not in body
+    assert "mtime" not in read.text
     assert body["excluded"] is True
     for note in body["notes"]:
-        assert set(note) == {"id", "title", "excerpt"}
+        assert set(note) == {"id", "identity", "title", "excerpt", "dates"}
     assert before == _fingerprint(OWNER_VAULT)
     assert opened
     assert str(OWNER_VAULT).encode() not in database_path.read_bytes()
@@ -367,3 +411,144 @@ def test_owner_vault_is_read_only(client, monkeypatch, caplog):
     assert SECRET not in caplog.text
     assert "Synthetic daily note" not in caplog.text
     assert str(OWNER_VAULT) not in caplog.text
+
+
+def _dated_tree(tmp_path: Path) -> Path:
+    vault = tmp_path / "vault-note-03"
+    (vault / "Daily Notes").mkdir(parents=True)
+    (vault / "notes").mkdir()
+    (vault / "Excluded").mkdir()
+    (vault / "Daily Notes" / "2024-03-10.md").write_text(
+        "---\ndate: 2024-03-11\n---\n\n# Tenth\n\nBoth dates stay visible.\n",
+        encoding="utf-8",
+    )
+    (vault / "notes" / "alpha.md").write_text(
+        "---\ndate:\n  - 2024-03-10\n  - 2024-03-11\n---\n\n# Alpha\n\n"
+        "See [[missing-page|the page]]. The meeting on 2024-03-12 is prose.\n",
+        encoding="utf-8",
+    )
+    (vault / "notes" / "2024-03-10.md").write_text(
+        "# 2024-03-10\n\nA filename outside the daily folder is not a date.\n",
+        encoding="utf-8",
+    )
+    (vault / "2024-03-10.md").write_text(
+        "# Root\n\nThe published vault-root default is not configured.\n",
+        encoding="utf-8",
+    )
+    loose = vault / "notes" / "loose.md"
+    loose.write_text(
+        "---\nwhen: 2024-03-10T23:30:00\nzoned: 2024-03-10T23:30:00Z\n"
+        'link: "[[2024-03-12]]"\n---\n\n# Loose\n\nNo modification date.\n',
+        encoding="utf-8",
+    )
+    os.utime(loose, (1577836800, 1577836800))
+    (vault / "Excluded" / "2024-03-12.md").write_text(
+        f"---\ndate: 2024-03-12\n---\n\n{SECRET}\n",
+        encoding="utf-8",
+    )
+    return vault
+
+
+def _by_id(body: dict) -> dict:
+    return {note["id"]: note for note in body["notes"]}
+
+
+def test_rename_keeps_identity_and_a_missing_day_creates_nothing(client, monkeypatch, tmp_path):
+    test_client, _, _ = client
+    vault = _dated_tree(tmp_path)
+    source = Path(notes.__file__).read_text(encoding="utf-8")
+    assert "st_mtime" not in source
+    assert "getmtime" not in source
+    opened: list[str] = []
+    real_open = os.open
+
+    def spy(path, flags, *args, **kwargs):
+        text = os.fsdecode(path) if isinstance(path, (bytes, bytearray)) else str(path)
+        if text.startswith(str(vault)):
+            opened.append(text)
+            assert flags & os.O_NOFOLLOW
+            assert flags & (os.O_WRONLY | os.O_RDWR | os.O_APPEND | os.O_CREAT) == 0
+            assert "Excluded" not in text
+        return real_open(path, flags, *args, **kwargs)
+
+    monkeypatch.setattr(notes.os, "open", spy)
+    plain = _by_id(_post(test_client, READ, str(vault)).json())
+    assert plain["Daily Notes/2024-03-10.md"]["dates"] == [
+        {"day": "2024-03-11", "source": "frontmatter"}
+    ]
+    assert plain["notes/2024-03-10.md"]["dates"] == []
+    assert plain["2024-03-10.md"]["dates"] == []
+    assert plain["notes/loose.md"]["dates"] == [{"day": "2024-03-10", "source": "frontmatter"}]
+    assert "2020-01-01" not in str(plain["notes/loose.md"]["dates"])
+    configured = _by_id(_post(test_client, READ, str(vault), daily="Daily Notes").json())
+    assert configured["Daily Notes/2024-03-10.md"]["dates"] == [
+        {"day": "2024-03-10", "source": "daily-filename"},
+        {"day": "2024-03-11", "source": "frontmatter"},
+    ]
+    assert configured["notes/alpha.md"]["dates"] == [
+        {"day": "2024-03-10", "source": "frontmatter"},
+        {"day": "2024-03-11", "source": "frontmatter"},
+    ]
+    assert configured["notes/2024-03-10.md"]["dates"] == []
+    assert configured["2024-03-10.md"]["dates"] == []
+    assert "[[" not in configured["notes/alpha.md"]["excerpt"]
+    assert "the page" in configured["notes/alpha.md"]["excerpt"]
+    assert "2024-03-12" in configured["notes/alpha.md"]["excerpt"]
+    assert all(item["day"] != "2024-03-12" for item in configured["notes/alpha.md"]["dates"])
+    rooted = _by_id(_post(test_client, READ, str(vault), daily=".").json())
+    assert rooted["2024-03-10.md"]["dates"] == [{"day": "2024-03-10", "source": "daily-filename"}]
+    assert rooted["Daily Notes/2024-03-10.md"]["dates"] == [
+        {"day": "2024-03-11", "source": "frontmatter"}
+    ]
+    identity = configured["notes/alpha.md"]["identity"]
+    os.rename(vault / "notes" / "alpha.md", vault / "notes" / "beta.md")
+    (vault / "notes" / "beta.md").write_text(
+        "---\ndate:\n  - 2024-03-10\n  - 2024-03-11\n---\n\n# Renamed\n\n"
+        "See [[missing-page|the page]].\n",
+        encoding="utf-8",
+    )
+    renamed = _by_id(_post(test_client, READ, str(vault), daily="Daily Notes").json())
+    assert "notes/alpha.md" not in renamed
+    assert renamed["notes/beta.md"]["identity"] == identity
+    assert renamed["notes/beta.md"]["title"] == "Renamed"
+    assert renamed["notes/beta.md"]["dates"] == [
+        {"day": "2024-03-10", "source": "frontmatter"},
+        {"day": "2024-03-11", "source": "frontmatter"},
+    ]
+    assert "[[" not in renamed["notes/beta.md"]["excerpt"]
+    day = _post(test_client, DAY, str(vault), day="2024-03-10", daily="Daily Notes").json()
+    assert day["created"] is False
+    assert day["state"] == "ready"
+    ids = {note["id"] for note in day["notes"]}
+    assert ids == {"Daily Notes/2024-03-10.md", "notes/beta.md", "notes/loose.md"}
+    beta = next(note for note in day["notes"] if note["id"] == "notes/beta.md")
+    assert beta["identity"] == identity
+    assert beta["dates"] == renamed["notes/beta.md"]["dates"]
+    before_missing = _fingerprint(vault)
+    missing_path = vault / "Daily Notes" / "2024-03-12.md"
+    assert not missing_path.exists()
+    missing = _post(test_client, DAY, str(vault), day="2024-03-12", daily="Daily Notes")
+    assert missing.json() == {
+        "state": "missing-note",
+        "notes": [],
+        "created": False,
+        "truncated": False,
+    }
+    assert not missing_path.exists()
+    assert not (vault / "notes" / "alpha.md").exists()
+    assert SECRET not in missing.text
+    assert before_missing == _fingerprint(vault)
+    assert (
+        _post(test_client, DAY, str(vault), day="2023-02-29", daily="Daily Notes").status_code
+        == 422
+    )
+    assert _post(test_client, DAY, str(vault), day="2024-02-31").status_code == 422
+    assert _post(test_client, READ, str(vault), daily="../notes").status_code == 422
+    assert not missing_path.exists()
+    assert opened
+    monkeypatch.setattr(notes, "MAX_NOTES", 1)
+    incomplete = _post(test_client, DAY, str(vault), day="2024-03-11", daily="Daily Notes").json()
+    assert incomplete["state"] == "incomplete"
+    assert incomplete["created"] is False
+    assert incomplete["notes"] == []
+    assert incomplete["truncated"] is True

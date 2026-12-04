@@ -749,12 +749,16 @@ export class EncryptedStoreService {
     return this.persistence.deleteImmichConnection(options);
   }
 
-  readNoteConnection(): Promise<{ id: number; path: string } | null> {
+  readNoteConnection(): Promise<{ id: number; path: string; daily: string } | null> {
     return this.persistence.readNoteConnection();
   }
 
-  saveNoteConnection(path: string, options?: VaultWriteOptions): Promise<{ id: number; path: string }> {
-    return this.persistence.saveNoteConnection(path, options);
+  saveNoteConnection(
+    path: string,
+    daily = '',
+    options?: VaultWriteOptions,
+  ): Promise<{ id: number; path: string; daily: string }> {
+    return this.persistence.saveNoteConnection(path, daily, options);
   }
 
   deleteNoteConnection(options?: VaultWriteOptions): Promise<void> {

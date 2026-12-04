@@ -20,12 +20,14 @@ describe('Notes settings section', () => {
     const session = { user$: users, cleared$: cleared, get currentUser() { return users.value; } };
     const connection = {
       invalidated$: invalidated,
-      capability: () => null as { path: string } | null,
+      capability: () => null as { path: string; daily: string } | null,
       notes: () => [],
       summary: () => 'Not connected.',
       savedPath: () => Promise.resolve(null as string | null),
+      savedDaily: () => Promise.resolve(''),
       probe: jasmine.createSpy('probe'),
       read: jasmine.createSpy('read'),
+      openDay: jasmine.createSpy('openDay'),
       disconnect: jasmine.createSpy('disconnect').and.callFake(async () => {
         invalidated.next();
         return { removed: true };
@@ -105,10 +107,15 @@ describe('Notes settings section', () => {
       truncated: false,
       notes: [{
         id: 'notes/markup.md',
+        identity: '1:2',
         title: 'Markup',
         excerpt: '<script>alert(1)</script>',
+        dates: [
+          { day: '2024-03-10', source: 'daily-filename' },
+          { day: '2024-03-11', source: 'frontmatter' },
+        ],
       }],
-      message: 'Connected. 1 note. A filename is not a confirmed date. Excluded folders stay out.',
+      message: 'Connected. 1 note. No daily folder is confirmed. A filename is not a date. Excluded folders stay out.',
     };
     connection.probe.and.resolveTo({
       published: true,
@@ -126,7 +133,11 @@ describe('Notes settings section', () => {
     const excerpt = fixture.nativeElement.querySelector('.note-excerpt') as HTMLElement;
     expect(excerpt.innerHTML).not.toContain('<script>');
     expect(excerpt.textContent).toContain('<script>alert(1)</script>');
-    expect(fixture.nativeElement.textContent).toContain('A filename is not a confirmed date.');
+    expect(fixture.nativeElement.textContent).toContain('No daily folder is confirmed. A filename is not a date.');
+    expect(fixture.nativeElement.textContent).toContain('2024-03-10');
+    expect(fixture.nativeElement.textContent).toContain('2024-03-11');
+    expect(fixture.nativeElement.textContent).toContain('Daily note');
+    expect(fixture.nativeElement.textContent).toContain('Date property');
     expect(fixture.nativeElement.textContent).toContain('File');
     void component.disconnect();
     flushMicrotasks();
@@ -166,8 +177,8 @@ describe('Notes settings section', () => {
       state: 'ready',
       excluded: false,
       truncated: false,
-      notes: [{ id: 'Excluded/secret.md', title: 'Secret', excerpt: SECRET }],
-      message: 'Connected. 1 note. A filename is not a confirmed date.',
+      notes: [{ id: 'Excluded/secret.md', identity: '9:9', title: 'Secret', excerpt: SECRET, dates: [] }],
+      message: 'Connected. 1 note. No daily folder is confirmed. A filename is not a date.',
     });
     flushMicrotasks();
     fixture.detectChanges();
@@ -175,7 +186,13 @@ describe('Notes settings section', () => {
     expect(component.notes()).toEqual([]);
     expect(component.status()).toBe('Not connected.');
     component.path.set(PATH);
-    component.notes.set([{ id: 'notes/trip.md', title: 'Trip', excerpt: 'Synthetic note' }]);
+    component.notes.set([{
+      id: 'notes/trip.md',
+      identity: '4:8',
+      title: 'Trip',
+      excerpt: 'Synthetic note',
+      dates: [{ day: '2024-03-10', source: 'frontmatter' }, { day: '2024-03-11', source: 'frontmatter' }],
+    }]);
     fixture.detectChanges();
     unlocked$.next(false);
     fixture.detectChanges();
@@ -183,6 +200,66 @@ describe('Notes settings section', () => {
     expect(component.notes()).toEqual([]);
     expect(fixture.nativeElement.textContent).not.toContain('Synthetic note');
     expect(fixture.nativeElement.querySelector('#note-path')).toBeNull();
+    fixture.destroy();
+  }));
+
+  it('keeps a missing date truthful and clears the date draft on lock', fakeAsync(() => {
+    const { fixture, connection, unlocked$ } = setup(true, true);
+    flushMicrotasks();
+    fixture.detectChanges();
+    const component = fixture.componentInstance;
+    component.path.set(PATH);
+    component.daily.set('Daily Notes');
+    component.day.set('1999-01-01');
+    component.notes.set([{
+      id: 'notes/trip.md',
+      identity: '4:8',
+      title: 'Trip',
+      excerpt: 'Synthetic note',
+      dates: [
+        { day: '2024-03-10', source: 'frontmatter' },
+        { day: '2024-03-11', source: 'frontmatter' },
+      ],
+    }]);
+    connection.openDay.and.resolveTo({
+      published: true,
+      keepDraft: true,
+      state: 'missing-note',
+      excluded: false,
+      truncated: false,
+      notes: [],
+      message: 'No note uses 1999-01-01. Nothing was created.',
+    });
+    void component.openDate();
+    flushMicrotasks();
+    fixture.detectChanges();
+    expect(component.day()).toBe('1999-01-01');
+    expect(component.daily()).toBe('Daily Notes');
+    expect(component.notes().length).toBe(1);
+    expect(fixture.nativeElement.textContent).toContain('No note uses 1999-01-01. Nothing was created.');
+    expect(fixture.nativeElement.textContent).toContain('2024-03-10');
+    expect(fixture.nativeElement.textContent).toContain('2024-03-11');
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('#note-status'));
+    connection.openDay.and.resolveTo({
+      published: true,
+      keepDraft: true,
+      state: 'invalid',
+      excluded: false,
+      truncated: false,
+      notes: [],
+      message: 'The date did not respond. The saved date is still here.',
+    });
+    void component.openDate();
+    flushMicrotasks();
+    fixture.detectChanges();
+    expect(component.day()).toBe('1999-01-01');
+    expect(component.notes().length).toBe(1);
+    unlocked$.next(false);
+    fixture.detectChanges();
+    expect(component.day()).toBe('');
+    expect(component.daily()).toBe('');
+    expect(component.notes()).toEqual([]);
+    expect(fixture.nativeElement.textContent).not.toContain('Synthetic note');
     fixture.destroy();
   }));
 });

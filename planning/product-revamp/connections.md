@@ -208,8 +208,12 @@ plugin, and not a browser import. NOTE-02 reads that directory. It does not
 invent a port, a key, or a plugin, and it does not write the directory.
 Dot-segment paths and the `Excluded` folder stay out of excerpts. Notes
 outside that directory are not read. The published `YYYY-MM-DD` Daily Notes
-default was not read from an Obsidian config. A filename is not a confirmed
-memory date. Date membership stays NOTE-03. Disconnect, lock, and owner
+default was not read from an Obsidian config. Obsidian is not installed, so
+this is not an observed Daily Notes setting. For this directory only, the
+owner said a file under `Daily Notes/` named `YYYY-MM-DD.md` and an explicit
+`date:` property of `YYYY-MM-DD` are memory dates. A filename elsewhere that
+looks like a date stays undated. Modification time is not a date. NOTE-03
+applies a daily folder only when the connection sends one. Disconnect, lock, and owner
 change drop cached excerpts and do not change the files. The directory path
 is stored as Finance vault ciphertext, the same way the photo connection
 stores its key. The path is configuration, not a note body.
@@ -235,6 +239,8 @@ location the vault root, file `YYYY-MM-DD.md`) is only the synthetic
 configuration for the rows below. It is not this owner's setting. A filename
 that merely looks like a date stays `undated` until the owner confirms that
 format and folder. NOTE-03 must not ship the default as if it had been read.
+The owner folder above is that confirmation for one directory, not the
+published vault-root default.
 
 A property value counts only when it is a date `YYYY-MM-DD` or a date-time
 `YYYY-MM-DDTHH:mm:ss`, which is how Obsidian stores those property types. The

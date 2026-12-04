@@ -684,16 +684,17 @@ export class EncryptedRecordPersistence {
     await this.deleteMany('immich_connections', ids, options);
   }
 
-  private noteRecord(data: unknown): { id: number; path: string } | null {
+  private noteRecord(data: unknown): { id: number; path: string; daily: string } | null {
     if (!data || typeof data !== 'object') return null;
-    const row = data as { id?: unknown; path?: unknown };
+    const row = data as { id?: unknown; path?: unknown; daily?: unknown };
     const id = Number(row.id);
     if (!Number.isInteger(id) || id <= 0) return null;
     if (typeof row.path !== 'string' || !row.path.trim()) return null;
-    return { id, path: row.path };
+    const daily = typeof row.daily === 'string' ? row.daily.trim() : '';
+    return { id, path: row.path, daily };
   }
 
-  async readNoteConnection(): Promise<{ id: number; path: string } | null> {
+  async readNoteConnection(): Promise<{ id: number; path: string; daily: string } | null> {
     await this.ensureLoaded();
     const bag = this.bags['note_connections'];
     const preferred = bag?.get('note_connection');
@@ -703,9 +704,11 @@ export class EncryptedRecordPersistence {
 
   async saveNoteConnection(
     path: string,
+    daily = '',
     options?: VaultWriteOptions,
-  ): Promise<{ id: number; path: string }> {
-    const payload: { id?: number; path: string } = { path };
+  ): Promise<{ id: number; path: string; daily: string }> {
+    const payload: { id?: number; path: string; daily?: string } = { path };
+    if (daily.trim()) payload.daily = daily.trim();
     const saved = await this.upsert('note_connections', payload, 'note_connection', undefined, options);
     const generation = this.getSessionToken();
     const stray = Array.from(this.bags['note_connections'].values())
