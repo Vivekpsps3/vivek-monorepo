@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { Subject } from 'rxjs';
+import { NoteConnectionService, type NoteRead } from '../platform/note-connection.service';
 import { PhotoConnectionService, emptyExclusions, type DayRead } from '../platform/photo-connection.service';
 import { DayDetailComponent } from './day-detail.component';
 import { buildDay, dayScoreVector } from './pixels-model';
@@ -14,13 +15,24 @@ describe('Day detail', () => {
     thumbnail: jasmine.createSpy('thumbnail').and.resolveTo({ state: 'disconnected' }),
     rememberPhotos: jasmine.createSpy('rememberPhotos'),
   };
+  const noteConnection = {
+    invalidated$: new Subject<void>(),
+    capability: () => null as { ownerId: number; path: string; daily: string } | null,
+    openDay: jasmine.createSpy('openDay'),
+  };
 
   beforeEach(() => {
     photos.capability = () => null;
     photos.readDay.calls.reset();
+    noteConnection.capability = () => null;
+    noteConnection.openDay.calls.reset();
     TestBed.configureTestingModule({
       imports: [DayDetailComponent],
-      providers: [provideRouter([]), { provide: PhotoConnectionService, useValue: photos }],
+      providers: [
+        provideRouter([]),
+        { provide: PhotoConnectionService, useValue: photos },
+        { provide: NoteConnectionService, useValue: noteConnection },
+      ],
     });
   });
 
@@ -190,6 +202,53 @@ describe('Day detail', () => {
     expect(el.textContent).not.toContain('No photos on this day.');
     expect(day.score).toBe(0);
     expect(day.level).toBe(0);
+  });
+
+  it('shows a selected note excerpt without scoring it or mixing it into concepts', async () => {
+    const day = buildDay('2024-03-10', { town: 0, media: 0, trip: 0, fin: null }, '2026-12-03', []);
+    const vector = dayScoreVector(day);
+    const page: NoteRead = {
+      published: true,
+      keepDraft: true,
+      state: 'ready',
+      notes: [{
+        id: 'notes/trip.md',
+        identity: '4:8',
+        title: 'Trip',
+        excerpt: 'See the page',
+        dates: [{ day: '2024-03-10', source: 'frontmatter' }],
+      }],
+      excluded: false,
+      truncated: false,
+      message: 'Notes for 2024-03-10.',
+    };
+    noteConnection.capability = () => ({ ownerId: 1, path: '/tmp/synthetic-note-vault', daily: 'Daily Notes' });
+    noteConnection.openDay.and.resolveTo(page);
+    const { fixture, el } = render(day, {
+      pageMode: true,
+      originYear: '2024',
+      facts: factsFor('2024-03-10'),
+      factsStatus: 'ready',
+      shelf: quietShelf(),
+    });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.querySelector('.day-detail')?.getAttribute('data-score-vector')).toBe(vector);
+    expect(vector).not.toContain('See the page');
+    expect(el.querySelector('[data-source="notes"]')?.getAttribute('data-source-state')).toBe('ready');
+    const notes = el.querySelector('app-day-notes');
+    const learning = el.querySelector('#day-learning-heading')?.parentElement;
+    (notes?.querySelector('button') as HTMLButtonElement | null)?.click();
+    fixture.detectChanges();
+    expect(notes?.querySelector('[data-note-excerpt]')?.textContent).toBe('See the page');
+    expect(notes?.textContent).not.toContain('Understood');
+    expect(notes?.textContent).not.toContain('Synthetic concept');
+    expect(learning?.textContent).not.toContain('See the page');
+    expect(learning?.textContent).not.toContain('notes/trip.md');
+    expect(el.querySelector('a[href^="obsidian://open?"]')?.getAttribute('href')).toBe(
+      'obsidian://open?vault=synthetic-note-vault&file=notes%2Ftrip.md',
+    );
+    expect(el.querySelector('.day-detail')?.getAttribute('data-score-vector')).toBe(vector);
   });
 
 });

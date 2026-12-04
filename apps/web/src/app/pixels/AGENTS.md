@@ -3,19 +3,18 @@
 [Data service](pixels-data.service.ts) owns source loading;
 [pure score engine](../../../../../packages/ui/pixels/pixels-score.ts) owns scoring.
 [Year model](pixels-model.ts) and [life model](life-model.ts) own their projections.
-Reuse them instead of copying date, dominance, cap or threshold calculations.
+Reuse them instead of copying those calculations.
 
 `GET /api/pixels/day` projects occurrence ids, civil dates, and coverage for the
 selected day, plus active concept annotations. Day links concepts to the canonical
 Library study. Year corrections use the same API and retract an archived, deleted
 or moved annotation.
-Channel counts stay on `GET /api/pixels`.
-The score engine still reads only those counts.
+Channel counts stay on `GET /api/pixels`, which is all the score engine reads.
 
 `/pixels/day` names a civil day. Year and Life stay numerical and carry the
 originating year or Life span. Town visits preserve that date context and the
 current layout. [Atlas labels](atlas.ts) describe Sunday, ISO and Life spans;
-text previews never request thumbnails. The day page shows that timeline and opens Immich explicitly. Photo counts do not score. Day joins Town's dated keepsakes by
+text previews never request thumbnails. The day page lists dated notes and opens Immich or Obsidian. Neither scores, and opening creates nothing. Concepts and review stay separate. Day joins Town's dated keepsakes by
 trip identity. Completion and Town credit dates stay distinct from scored facts.
 Keep each source's state independent, including unavailable Finance joins.
 

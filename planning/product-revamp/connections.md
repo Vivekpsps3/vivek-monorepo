@@ -257,8 +257,9 @@ send `path=`. That parameter overrides `vault` and `file`, searches a local
 disk, and is not a hosted read. Documented `open` assumes the file exists, and
 this survey did not test a missing file. Do not emit `open` for `missing-note`.
 The URI returns no body. `x-success` requires Allow URI callbacks and is not a
-content channel. Pixels return context stays in this app. The weekly review
-link remains a typed URI, not this opener.
+content channel. Pixels return context stays in this app. The day page emits
+this URI only for a note the day query already returned, and the day stays on
+this page. The weekly review link remains a typed URI, not this opener.
 
 **Private and excluded notes (NOTE-01-A2).** On 2026-12-03 no folder and no
 frontmatter key were selected, so the owner-selected set was empty. A note

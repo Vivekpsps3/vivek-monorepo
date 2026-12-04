@@ -1,0 +1,31 @@
+:host { display: block; min-width: 0; }
+.day-notes { display: grid; gap: var(--space-2); min-width: 0; justify-items: start; }
+.day-notes h3, .day-notes h4, .status, .file, .source, .excerpt { margin: 0; overflow-wrap: anywhere; }
+.note-list, .excerpt-block { display: grid; gap: var(--space-2); width: 100%; min-width: 0; justify-items: start; }
+.note-list { margin: 0; padding: 0; list-style: none; }
+.excerpt { max-width: 65ch; }
+.slot-link {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  white-space: normal;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.slot-link[aria-pressed='true'] { border-color: var(--accent); }
+.slot-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-notes, .note-list { scroll-behavior: auto; animation: none; transition: none; }
+}

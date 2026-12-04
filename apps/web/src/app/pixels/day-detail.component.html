@@ -28,6 +28,7 @@
     @if (pageMode()) {
       @if (day(); as current) {
         <app-day-photos [date]="current.date" />
+        <app-day-notes [date]="current.date" />
       }
     }
     @if (!pageMode()) {
@@ -132,7 +133,7 @@
       }
       @if (memory(); as memory) {
         @for (slot of memory.slots; track slot.id) {
-          @if (slot.id !== 'finance' && !(pageMode() && slot.id === 'photos')) {
+          @if (slot.id !== 'finance' && !(pageMode() && (slot.id === 'photos' || slot.id === 'notes'))) {
             <p [attr.data-source]="slot.id" [attr.data-source-state]="slot.state">{{ slot.text }}</p>
           }
         }
