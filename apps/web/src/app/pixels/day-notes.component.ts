@@ -23,7 +23,7 @@ import {
   type NoteIdentity,
   type NoteRead,
 } from '../platform/note-connection.service';
-import { obsidianNoteUrl } from './note-open';
+import { obsidianNoteUrl } from '../platform/note-open';
 
 type DayKind = 'disconnected' | 'loading' | 'ready' | 'missing' | 'unavailable';
 type NoteSource = NoteIdentity['dates'][number]['source'];

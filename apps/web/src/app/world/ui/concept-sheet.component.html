@@ -1,6 +1,6 @@
 @if (open()) {
-<section class="concept-study" aria-labelledby="concept-sheet-title">
-  <h2 id="concept-sheet-title">{{ copy.concepts }}</h2>
+<section class="concept-study" aria-labelledby="concept-shelf-title">
+  <h2 id="concept-shelf-title">Concept shelf</h2>
   <div class="concept-tabs" role="tablist" aria-label="Concepts">
     <button type="button" role="tab" class="world-tab" [attr.aria-selected]="tab() === 'notyet'" (click)="tab.set('notyet')">{{ copy.notYet }}</button>
     <button type="button" role="tab" class="world-tab" [attr.aria-selected]="tab() === 'understood'" (click)="tab.set('understood')">{{ copy.understood }}</button>
@@ -25,13 +25,13 @@
       <label for="concept-understood">Understood</label>
       <input id="concept-understood" type="date" min="2000-01-01" [attr.max]="today() || null" [value]="draft().understood_on" (input)="onDraft('understood_on', $event)">
       @if (fieldErrors().understood_on) { <p role="alert">{{ fieldErrors().understood_on }}</p> }
-      @if (formError()) { <p role="alert">{{ formError() }}</p> }
       <div class="concept-actions">
         <ui-button type="submit" [busy]="busy()" [disabled]="busy()">Save</ui-button>
         <ui-button type="button" variant="secondary" (clicked)="showForm.set(false)">Cancel</ui-button>
       </div>
     </form>
   }
+  @if (formError()) { <p role="alert">{{ formError() }}</p> }
   <div class="concept-cards">
     @for (concept of visibleConcepts(); track concept.id) {
       <article class="concept-card" [id]="'concept-' + concept.id" tabindex="-1">
@@ -63,6 +63,21 @@
       </article>
     }
   </div>
+</section>
+<section class="learning-timeline" aria-labelledby="learning-timeline-title">
+  <h2 id="learning-timeline-title">Learning timeline</h2>
+  @if (timeline().length === 0) {
+    <p>No dated annotation yet.</p>
+  } @else {
+    <ol aria-label="Dated annotations">
+      @for (concept of timeline(); track concept.id) {
+        <li [attr.data-annotation]="concept.id" [attr.data-understood]="concept.understood_on">
+          <a [routerLink]="['/town/library/study', concept.id]">{{ concept.understood_on }} · {{ concept.name }}</a>
+          @if (concept.note) { <p>{{ concept.note }}</p> }
+        </li>
+      }
+    </ol>
+  }
 </section>
 }
 <ui-confirm-dialog />

@@ -1,0 +1,35 @@
+<section class="notebook-desk" aria-labelledby="notebook-desk-title" [attr.data-notebook]="kind()">
+  <h2 id="notebook-desk-title">Notebook desk</h2>
+  <p>Concepts stay on the shelf when notes cannot be read. A missing date does not create a note.</p>
+  <p #deskStatus id="notebook-status" class="desk-status" role="status" tabindex="-1">{{ status() }}</p>
+  <label class="desk-field" for="notebook-day">Look up a date</label>
+  <input id="notebook-day" type="text" inputmode="numeric" autocomplete="off" [value]="day()" [disabled]="busy()" (input)="onDay($event)" (keydown.enter)="lookup()">
+  <div class="desk-actions">
+    <button type="button" class="desk-control" [disabled]="busy()" (click)="lookup()">Show this date</button>
+    @if (retryable()) {
+      <button type="button" class="desk-control" [disabled]="busy()" (click)="lookup()">Try this date again</button>
+    }
+  </div>
+  @if (truncated()) {
+    <p>Not every note was loaded.</p>
+  }
+  @if (notes().length) {
+    <ul class="desk-notes" aria-label="Notes for this date">
+      @for (note of notes(); track note.identity) {
+        <li [attr.data-note-id]="note.id" [attr.data-note-identity]="note.identity">
+          <p class="desk-title">{{ note.title }}</p>
+          <p class="desk-file">{{ note.id }}</p>
+          @for (source of daySources(note, day()); track source) {
+            <p class="desk-source" [attr.data-note-source]="source">{{ sourceLabel(source) }}</p>
+          }
+          <p class="desk-excerpt">{{ note.excerpt }}</p>
+          @if (openHref(note); as href) {
+            <a class="desk-control" [href]="href" target="_blank" rel="noopener noreferrer">Open {{ note.title }} in Obsidian</a>
+          }
+        </li>
+      }
+    </ul>
+  }
+  <p><a class="desk-control" routerLink="/town/review">Weekly review</a> stays the only general reflection.</p>
+  <p><a class="desk-control" routerLink="/settings/notes">Note settings</a></p>
+</section>

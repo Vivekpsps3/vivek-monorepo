@@ -1,0 +1,60 @@
+:host { display: block; min-width: 0; max-width: 100%; }
+.notebook-desk {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 24px;
+}
+.notebook-desk h2,
+.notebook-desk p { margin: 0; overflow-wrap: anywhere; }
+.desk-field { font-weight: 600; }
+.desk-notes {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.desk-notes li { display: grid; gap: 4px; justify-items: start; min-width: 0; max-width: 100%; }
+#notebook-day,
+.desk-control {
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+}
+#notebook-day {
+  width: 100%;
+  padding: 8px;
+  color: var(--text);
+  background: var(--card-bg, transparent);
+  border: 1px solid var(--border, currentColor);
+  border-radius: 8px;
+  font: inherit;
+}
+.desk-actions { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+.desk-control {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--border, currentColor);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.desk-control:focus-visible,
+#notebook-day:focus-visible {
+  outline: 2px solid var(--focus-ring, currentColor);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :host, .notebook-desk, .desk-control, #notebook-day { animation: none; transition: none; }
+}
