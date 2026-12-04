@@ -175,6 +175,18 @@
       "merge_sha": "404c19f66f2b4999970184956516ea80c450fd0c"
     },
     {
+      "id": "FIXUP-07",
+      "issue": 585,
+      "merged_pr": 674,
+      "merge_sha": "62c0aaaa13efa184ab085725937bcb96090603f6"
+    },
+    {
+      "id": "FIXUP-08",
+      "issue": 586,
+      "merged_pr": 675,
+      "merge_sha": "f9172df964aff6e282b1ce542c0c9b9318b784c1"
+    },
+    {
       "id": "FIXUP-09",
       "issue": 587,
       "merged_pr": 639,
@@ -223,6 +235,30 @@
       "merge_sha": "9ce004408698a75460c1f6fcf533731febdf025b"
     },
     {
+      "id": "FIXUP-17",
+      "issue": 605,
+      "merged_pr": 676,
+      "merge_sha": "843237aff5b4833b2ed96e601baa8427b4736e4f"
+    },
+    {
+      "id": "FIXUP-18",
+      "issue": 606,
+      "merged_pr": 677,
+      "merge_sha": "645823759c175b6473f0fdf99ad055efa2af70ac"
+    },
+    {
+      "id": "FIXUP-19",
+      "issue": 607,
+      "merged_pr": 678,
+      "merge_sha": "04e9178ebc648a9185cfa53afbec8c0866e44323"
+    },
+    {
+      "id": "FIXUP-20",
+      "issue": 608,
+      "merged_pr": 679,
+      "merge_sha": "e0746ea5546e1e679fc82ec8afaa2357622a63bf"
+    },
+    {
       "id": "FIXUP-21",
       "issue": 609,
       "merged_pr": 645,
@@ -263,6 +299,12 @@
       "issue": 615,
       "merged_pr": 650,
       "merge_sha": "a60cd5fb4dfe3f2c66bda1e682f3385c07dd07fd"
+    },
+    {
+      "id": "FIXUP-28",
+      "issue": 616,
+      "merged_pr": 680,
+      "merge_sha": "a4483032f00bf9dae9e9254096ac1feba77c7314"
     },
     {
       "id": "FIXUP-29",
