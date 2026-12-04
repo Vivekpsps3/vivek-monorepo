@@ -1,0 +1,53 @@
+<section class="frame-binding" [attr.data-frame-id]="frameId()" [attr.data-frame-state]="face().state" aria-label="Frame binding">
+  @if (face(); as shown) {
+    @if (shown.state === 'note') {
+      <article>
+        <h3 data-frame-title>{{ shown.title }}</h3>
+        <p data-frame-excerpt>{{ shown.excerpt }}</p>
+      </article>
+    } @else if (shown.state === 'photo') {
+      <figure>
+        @if (shown.art) {
+          <img class="art" [src]="shown.art" [alt]="'Photo at ' + shown.clock" />
+        }
+        <figcaption data-frame-title>Photo at {{ shown.clock }}</figcaption>
+      </figure>
+    } @else if (shown.state === 'empty') {
+      <p data-frame-empty>This frame is empty. The source is gone.</p>
+    } @else {
+      <figure class="sample">
+        <svg class="art" viewBox="0 0 96 72" aria-hidden="true" data-neutral-art>
+          <rect x="4" y="4" width="88" height="64" fill="none" stroke="currentColor" stroke-width="4"></rect>
+          <rect x="16" y="14" width="64" height="44" fill="none" stroke="currentColor" stroke-width="2"></rect>
+        </svg>
+        <figcaption>{{ neutralTitle() }}</figcaption>
+        <p>{{ neutralCaption() }}</p>
+      </figure>
+    }
+  }
+  @if (unlocked()) {
+    <form novalidate (submit)="save($event)">
+      <label [attr.for]="'frame-kind-' + frameId()">Source kind</label>
+      <select [id]="'frame-kind-' + frameId()" [disabled]="busy()" [value]="kind()" (change)="onKind($event)">
+        <option value="note">Note</option>
+        <option value="photo">Photo</option>
+      </select>
+      <label [attr.for]="'frame-source-' + frameId()">Source id</label>
+      <input [id]="'frame-source-' + frameId()" [disabled]="busy()" autocomplete="off" [value]="sourceId()" (input)="onSource($event)" />
+      @if (kind() === 'photo') {
+        <label [attr.for]="'frame-day-' + frameId()">Photo day</label>
+        <input [id]="'frame-day-' + frameId()" [disabled]="busy()" autocomplete="off" inputmode="numeric" [value]="sourceDay()" (input)="onDay($event)" />
+      }
+      <div class="actions">
+        <button type="submit" class="action" [disabled]="busy()">Save binding</button>
+        @if (binding()) {
+          <button type="button" class="action" [disabled]="busy()" (click)="check()">Check source</button>
+          <button type="button" class="action" [disabled]="busy()" (click)="remove()">Remove binding</button>
+        }
+      </div>
+    </form>
+  } @else {
+    <p>Unlock Finance to bind a photo or note.</p>
+  }
+  <p #statusLine class="status" role="status" tabindex="-1" data-frame-status>{{ status() }}</p>
+</section>

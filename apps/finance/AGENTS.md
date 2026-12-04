@@ -12,24 +12,26 @@ Use the owning component or service.
   Restore stages are temporary ciphertext; only atomic activation changes active
   records. Successful activation locks participating tabs before normal reload.
   [Lock service](frontend/src/app/core/finance-lock.service.ts) owns validated
-  remote lock delivery, including Settings-only tabs.
+  remote lock delivery, including Settings tabs.
 - [Import service](frontend/src/app/services/finance-import.service.ts) and existing
   bank/brokerage import modules own preview, deduplication, receipts and Undo.
   The Imports page is the history and recovery surface; those actions stay here.
 - [Public API](frontend/src/public-api.ts) is the cross-app entry point. Consumers
   receive narrow projections.
   `openNoteCredential` stores a directory and daily folder, not notes.
-  The private shell starts one trip-spend producer when a vault is present. The
-  producer publishes through the spend registry and clears on lock.
-  That lookup also exposes id, cents, date, and category for one explicit Travel
-  link. Travel does not receive descriptions, merchants, accounts, or a second ledger.
+  `openFrameBindings` stores a frame id and a photo or note reference, not a
+  title, excerpt, or thumbnail.
+  One trip-spend producer starts with a vault, publishes through the
+  spend registry, and clears on lock.
+  That lookup exposes id, cents, date, and category for one Travel link.
+  Travel does not receive descriptions, merchants, accounts, or a second ledger.
 
 Decrypted financial data stays in the browser. Preserve owner/session/collection
 eligibility at publication, immediate lock clearing, expected revisions and encrypted
-format/AAD compatibility. A timeout or an entry-time unlock check alone is insufficient.
+format/AAD compatibility. A timeout alone is insufficient.
 Keep one authoritative record store and calculation/import engine. Name search
-and Treasury rooms read published views without rebuilding the dashboard, copying
-the ledger, or pricing quotes. Town enters the guarded Accounts hall with a
+and Treasury rooms read published views without a second ledger or live quotes.
+Town enters the guarded Accounts hall with a
 public return coordinate.
 
 Before extracting a service, identify duplicated decisions and actual consumers.

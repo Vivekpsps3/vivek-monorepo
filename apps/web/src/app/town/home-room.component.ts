@@ -47,6 +47,7 @@ import {
   withHomeItem, type HomeLayoutItem,
 } from './home-layout';
 import { HOME_MILESTONES, homeMilestoneEligible, type HomeMilestone } from './home-milestones';
+import { FrameBindingComponent } from './health/frame-binding.component';
 import { TownApiService, type RoomLayout } from './town.api';
 import { formatTownDay } from './town-text';
 import type { TownResponse } from './town.types';
@@ -78,7 +79,7 @@ interface LayoutLoad {
 
 @Component({
   selector: 'app-town-home',
-  imports: [RouterLink, UiButtonComponent],
+  imports: [RouterLink, UiButtonComponent, FrameBindingComponent],
   templateUrl: './home-room.component.html',
   styleUrls: ['./library-room.component.css', './home-room.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

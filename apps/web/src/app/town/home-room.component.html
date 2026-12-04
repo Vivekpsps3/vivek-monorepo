@@ -248,10 +248,7 @@
                 <button type="button" class="action" (click)="closeSheet()">Close details</button>
               </div>
               @if (object.action.kind === 'sample') {
-                <figure class="sample">
-                  <figcaption>{{ object.action.title }}</figcaption>
-                  <p>{{ object.action.caption }}</p>
-                </figure>
+                <app-frame-binding [frameId]="object.id" [neutralTitle]="object.action.title" [neutralCaption]="object.action.caption" />
               } @else if (object.action.kind === 'media') {
                 <ui-button [href]="object.action.href" [queryParams]="object.action.query" [label]="object.action.label" />
               } @else if (object.action.kind === 'note') {

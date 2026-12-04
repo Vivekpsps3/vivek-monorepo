@@ -224,6 +224,10 @@ Stock Lab scenarios do not mutate holdings, assets, liabilities, transactions, r
 
 `note_connections` is an encrypted vault collection. It holds one owner's vault directory path and, when confirmed, a daily-note folder. It is not a note. The server read does not persist the path, the folder, or any excerpt, and it does not write the directory. A filename is a memory date only in that folder. An explicit date property is a memory date. Modification time is not. A missing date does not create a note.
 
+### Decorative frames
+
+`frame_bindings` is an encrypted vault collection. It holds one owner's opaque frame id and a photo or note source id. It does not store a title, excerpt, thumbnail, path, or API key. The public room layout keeps the frame id only. A lock clears the live title, excerpt, and thumbnail. Removing a frame does not delete the photo or note. A missing source leaves an empty frame.
+
 ## Site schema revisions
 
 Unified SQL changes are Alembic revisions under `apps/server/alembic`, applied by `python -m apps.server.migrations`. Startup does not apply them. An older image serves a newer revision only when `site_revision_compatibility` lists that image's head for the database revision. The procedure and the reason the historical Finance chain is not reused are in [MIGRATIONS.md](./MIGRATIONS.md).

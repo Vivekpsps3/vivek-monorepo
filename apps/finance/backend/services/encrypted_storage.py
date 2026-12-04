@@ -60,6 +60,7 @@ FINANCE_OWNER_COLLECTIONS = frozenset(
         "stock_lab_scenarios",
         "immich_connections",
         "note_connections",
+        "frame_bindings",
     }
 )
 HEALTH_OWNER_COLLECTIONS = frozenset(
