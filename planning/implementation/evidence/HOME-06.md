@@ -1,7 +1,7 @@
 # HOME-06 — implementation evidence
 
 - Leaf [#469](https://github.com/Vivekpsps3/vivek-monorepo/issues/469). Parent scopes [#304](https://github.com/Vivekpsps3/vivek-monorepo/issues/304) and [#312](https://github.com/Vivekpsps3/vivek-monorepo/issues/312).
-- Sole issue worker on `agent/home-06` in `/tmp/vivek-home-06`. Base `93299f832a7d6c3853cb4f4163277874ef642fdb` (NOTE-03 merge, PR #706). Tested product SHA is named in the follow-up commit. These checks ran on that tree.
+- Sole issue worker on `agent/home-06` in `/tmp/vivek-home-06`. Base `93299f832a7d6c3853cb4f4163277874ef642fdb` (NOTE-03 merge, PR #706). Tested product `4eac4877fc874cfe4198a592174e17f13814b873`. These checks ran on that tree.
 - Fresh `origin/main` also contains the NOTE-03 archive `868be302` (PR #707). This branch was not rebased onto it. Open PR #708 is NOTE-04 and does not edit these files. [Claim](https://github.com/Vivekpsps3/vivek-monorepo/issues/469#issuecomment-7419491653).
 
 ## Acceptance
