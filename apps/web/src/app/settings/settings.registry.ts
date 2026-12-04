@@ -76,6 +76,12 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     loadComponent: () => import('./photos-section.component').then(m => m.PhotosSectionComponent),
   },
   {
+    path: 'notes',
+    group: 'Connections',
+    label: 'Notes',
+    loadComponent: () => import('./notes-section.component').then(m => m.NotesSectionComponent),
+  },
+  {
     path: 'about',
     group: null,
     label: 'About',

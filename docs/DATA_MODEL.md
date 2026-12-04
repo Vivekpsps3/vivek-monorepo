@@ -220,6 +220,10 @@ Stock Lab scenarios do not mutate holdings, assets, liabilities, transactions, r
 
 `immich_connections` is an encrypted vault collection. It holds one owner's photo server origin and API key ciphertext. It is not a photo library. The server probe and selected-day read do not persist the key or the photos.
 
+### Note connection
+
+`note_connections` is an encrypted vault collection. It holds one owner's vault directory path. It is not a note. The server read does not persist the path or any excerpt, and it does not write the directory. A filename is not a confirmed memory date.
+
 ## Site schema revisions
 
 Unified SQL changes are Alembic revisions under `apps/server/alembic`, applied by `python -m apps.server.migrations`. Startup does not apply them. An older image serves a newer revision only when `site_revision_compatibility` lists that image's head for the database revision. The procedure and the reason the historical Finance chain is not reused are in [MIGRATIONS.md](./MIGRATIONS.md).

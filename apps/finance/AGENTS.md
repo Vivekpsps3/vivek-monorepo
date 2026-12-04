@@ -17,7 +17,8 @@ Use the owning component or service.
   bank/brokerage import modules own preview, deduplication, receipts and Undo.
   The Imports page is the history and recovery surface; those actions stay here.
 - [Public API](frontend/src/public-api.ts) is the cross-app entry point. Consumers
-  receive narrow projections through the public API.
+  receive narrow projections.
+  `openNoteCredential` stores a directory, not a note or cipher.
   The private shell starts one trip-spend producer when a vault is present. The
   producer publishes through the spend registry and clears on lock.
   That lookup also exposes id, cents, date, and category for one explicit Travel

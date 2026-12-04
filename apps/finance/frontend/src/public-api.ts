@@ -76,6 +76,33 @@ export async function openImmichCredential(injector: Injector): Promise<{
     },
   };
 }
+
+/** Note settings only. The vault directory stays inside the existing vault record. */
+export async function openNoteCredential(injector: Injector): Promise<{
+  read(): Promise<{ path: string } | null>;
+  savedPath(): Promise<string | null>;
+  save(path: string): Promise<void>;
+  remove(): Promise<void>;
+}> {
+  const store = injector.get((await import('./app/crypto/encrypted-store.service')).EncryptedStoreService);
+  return {
+    async read() {
+      const row = await store.readNoteConnection();
+      return row ? { path: row.path } : null;
+    },
+    async savedPath() {
+      const row = await store.readNoteConnection();
+      return row ? row.path : null;
+    },
+    async save(path: string) {
+      await store.saveNoteConnection(path);
+    },
+    async remove() {
+      await store.deleteNoteConnection();
+    },
+  };
+}
+
 export async function loadFinanceHubSnapshot(injector: Injector, signal: AbortSignal, deadlineMs?: number) {
   return (await import('./app/hub/finance-hub-facade')).loadFinanceHubSnapshot(injector, signal, deadlineMs);
 }
