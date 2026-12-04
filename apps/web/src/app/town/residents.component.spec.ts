@@ -77,6 +77,14 @@ describe('Residents', () => {
     });
   });
 
+  afterEach(() => {
+    localStorage.removeItem(VAULT_PRESENCE);
+    localStorage.removeItem(DEK_STORE);
+    localStorage.removeItem(LOCK_SIGNAL);
+    localStorage.removeItem('synthetic-review');
+    localStorage.removeItem('synthetic-concept');
+  });
+
   async function open(page = '/town/residents?resident=mara', initial = directory()) {
     const harness = await RouterTestingHarness.create(page);
     loads[0].next(initial);
