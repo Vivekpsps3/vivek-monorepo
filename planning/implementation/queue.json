@@ -34,10 +34,6 @@
       "title": "Make World objects inspectable and unrecorded landscapes welcoming — retained scope tracker"
     },
     {
-      "number": 312,
-      "title": "Persist and edit a bounded personal Town layout with revision safety — retained scope tracker"
-    },
-    {
       "number": 318,
       "title": "Prove integrated beauty, interaction, information and release readiness — retained scope tracker"
     }
@@ -61,30 +57,6 @@
       ],
       "verification_profiles": [
         "docs"
-      ]
-    },
-    {
-      "id": "HOME-06",
-      "title": "Bind private photos and records to decorative frames safely",
-      "parent_issues": [
-        304,
-        312
-      ],
-      "kind": "implementation",
-      "issue": 469,
-      "dependencies": [
-        "HOME-04",
-        "PHOTO-03",
-        "NOTE-03"
-      ],
-      "conflict_groups": [
-        "health-store",
-        "health-ui"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front",
-        "finance_front"
       ]
     },
     {

@@ -18,7 +18,7 @@ Store private source bindings through the vault separately from opaque public fr
 - clear on lock and honor source deletion.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [HOME-04 / #467](https://github.com/Vivekpsps3/vivek-monorepo/issues/467), [PHOTO-03 / #417](https://github.com/Vivekpsps3/vivek-monorepo/issues/417), [NOTE-03 / #420](https://github.com/Vivekpsps3/vivek-monorepo/issues/420)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -74,4 +74,4 @@ Store private source bindings through the vault separately from opaque public fr
 
 ## Scope tracker requirements
 
-See the assigned rows in the [requirements map](../../product-revamp/requirements.json).
+See the assigned rows in the [requirements map](../../../product-revamp/requirements.json).
