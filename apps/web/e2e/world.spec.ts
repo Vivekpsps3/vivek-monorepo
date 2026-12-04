@@ -680,6 +680,98 @@ test.describe('Library study', () => {
   }
 });
 
+test('redates, archives, and deletes the dated annotation', async ({ page, request }, info) => {
+  expect((await request.post('/e2e/reset?seed=pixels-facts')).ok()).toBeTruthy();
+  const owner = await ownerConcept(request);
+  await paintStudy(page, 1280, 800, 'light');
+  await page.goto(`/town/library/study/${owner.id}`);
+  const study = page.locator('app-library-study');
+  const timeline = study.locator('.learning-timeline');
+  const mark = timeline.locator(`[data-annotation="${owner.id}"]`);
+  await expect(mark).toHaveAttribute('data-understood', '2026-08-15');
+  await expect(mark).toContainText('synthetic private note');
+  const link = mark.getByRole('link');
+  await atLeast44(link);
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`/town/library/study/${owner.id}$`));
+  const card = page.locator(`#concept-${owner.id}`);
+  const date = card.getByLabel('Change date');
+  await date.fill('2026-08-01');
+  await expect(mark).toHaveAttribute('data-understood', '2026-08-01');
+  await expect(timeline).not.toContainText('2026-08-15');
+  await page.reload();
+  await expect(mark).toHaveAttribute('data-understood', '2026-08-01');
+  await expect(mark).toContainText('synthetic private note');
+  await page.goto('/pixels?year=2026&day=2026-08-01');
+  await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toBeVisible();
+  await page.goto('/pixels?year=2026&day=2026-08-15');
+  await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toHaveCount(0);
+  await page.goto(`/town/library/study/${owner.id}`);
+  const archive = page.locator(`#concept-${owner.id}`).getByRole('button', { name: 'Archive', exact: true });
+  await archive.focus();
+  await page.keyboard.press('Enter');
+  await expect(timeline.locator('[data-annotation]')).toHaveCount(0);
+  await study.getByRole('tab', { name: 'Archived', exact: true }).click();
+  await expect(page.locator(`#concept-${owner.id}`)).toContainText('synthetic private note');
+  await expect(page.locator(`#concept-${owner.id}`)).toContainText('2026-08-01');
+  await page.goto('/pixels?year=2026&day=2026-08-01');
+  await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toHaveCount(0);
+  await page.goto('/town/world?day=2026-08-01');
+  await expect(page.getByRole('list', { name: 'Recorded items for this day' })).toContainText('Synthetic concept');
+  await page.goto(`/town/library/study/${owner.id}`);
+  await study.getByRole('tab', { name: 'Archived', exact: true }).click();
+  await page.locator(`#concept-${owner.id}`).getByRole('button', { name: 'Delete', exact: true }).click();
+  await page.locator('ui-confirm-dialog[scrolltarget=".main-content"]').getByRole('button', { name: 'Delete concept', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toHaveCount(0);
+  await expect(timeline).toContainText('No dated annotation yet.');
+  const active = await (await page.request.get('/api/world/concepts')).json() as StudyConcept[];
+  const archived = await (await page.request.get('/api/world/concepts?archived=1')).json() as StudyConcept[];
+  expect(active.some(row => row.id === owner.id)).toBe(false);
+  expect(archived.some(row => row.id === owner.id)).toBe(false);
+  await page.goto('/town/world?day=2026-08-01');
+  await expect(page.getByRole('button', { name: /Synthetic concept/ })).toHaveCount(0);
+  await page.goto('/pixels?year=2026&day=2026-08-01');
+  await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toHaveCount(0);
+  await page.goto(`/town/library/study/${owner.id}`);
+  expect(await study.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
+  const scan = await new AxeBuilder({ page }).include('app-library-study').analyze();
+  expect(scan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
+  await info.attach('study-1280-annotation', { body: await study.screenshot(), contentType: 'image/png' });
+});
+
+test('keeps the concept when the notebook cannot read notes', async ({ page, request }) => {
+  expect((await request.post('/e2e/reset?seed=pixels-facts')).ok()).toBeTruthy();
+  const owner = await ownerConcept(request);
+  const notes: string[] = [];
+  page.on('request', seen => {
+    if (new URL(seen.url()).pathname.startsWith('/api/notes/')) notes.push(seen.url());
+  });
+  await paintStudy(page, 1280, 800, 'light');
+  await page.goto(`/town/library/study/${owner.id}`);
+  const study = page.locator('app-library-study');
+  await expect(study.locator('#notebook-status')).toHaveText('Notes are not connected.');
+  await expect(study.locator(`#concept-${owner.id}`)).toContainText('synthetic private note');
+  await expect(study.locator(`[data-annotation="${owner.id}"]`)).toHaveAttribute('data-understood', '2026-08-15');
+  const day = study.locator('#notebook-day');
+  await day.fill('1999-01-01');
+  const show = study.getByRole('button', { name: 'Show this date', exact: true });
+  await atLeast44(show);
+  await show.focus();
+  await page.keyboard.press('Enter');
+  await expect(study.locator('#notebook-status')).toHaveText('Notes are not connected.');
+  await expect(day).toHaveValue('1999-01-01');
+  await expect(study.locator(`#concept-${owner.id}`)).toContainText('Synthetic concept');
+  await expect(study.locator('a[href^="obsidian://"]')).toHaveCount(0);
+  await expect(study.locator('textarea')).toHaveCount(0);
+  await expect(study.locator('#review-obsidian')).toHaveCount(0);
+  await expect(study.getByRole('link', { name: 'Weekly review', exact: true })).toHaveAttribute('href', '/town/review');
+  expect(notes).toEqual([]);
+  expect(await page.locator('body').innerText()).not.toMatch(/Obsidian|import notes/i);
+  const scan = await new AxeBuilder({ page }).include('app-library-study').analyze();
+  expect(scan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
+});
+
 test.describe('Library study on a phone', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
 
@@ -713,5 +805,32 @@ test.describe('Library study on a phone', () => {
     expect(scan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
     await page.goto('/town/library/study/999999');
     await expect(page.locator('#concept-missing')).toHaveText("That concept doesn't exist.");
+  });
+
+  test('redates the annotation at 390 night with touch', async ({ page, request }, info) => {
+    expect((await request.post('/e2e/reset?seed=pixels-facts')).ok()).toBeTruthy();
+    const owner = await ownerConcept(request);
+    await paintStudy(page, 390, 844, 'dark');
+    await page.goto(`/town/library/study/${owner.id}`);
+    const study = page.locator('app-library-study');
+    const mark = study.locator(`[data-annotation="${owner.id}"]`);
+    await expect(mark).toContainText('synthetic private note');
+    await atLeast44(mark.getByRole('link'));
+    await page.locator(`#concept-${owner.id}`).getByLabel('Change date').fill('2026-08-02');
+    await expect(mark).toHaveAttribute('data-understood', '2026-08-02');
+    await expect(study.locator('.learning-timeline')).not.toContainText('2026-08-15');
+    await page.reload();
+    await expect(mark).toHaveAttribute('data-understood', '2026-08-02');
+    await expect(mark).toContainText('synthetic private note');
+    const show = study.getByRole('button', { name: 'Show this date', exact: true });
+    await atLeast44(show);
+    await show.tap();
+    await expect(study.locator('#notebook-status')).toHaveText('Notes are not connected.');
+    await expect(page.locator(`#concept-${owner.id}`)).toContainText('Synthetic concept');
+    expect(await study.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBeTruthy();
+    const scan = await new AxeBuilder({ page }).include('app-library-study').analyze();
+    expect(scan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
+    await info.attach('study-390-redate', { body: await study.screenshot(), contentType: 'image/png' });
   });
 });

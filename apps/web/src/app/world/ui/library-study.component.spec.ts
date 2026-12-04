@@ -1,6 +1,7 @@
 import { BehaviorSubject, Subject } from 'rxjs';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { NoteConnectionService } from '../../platform/note-connection.service';
 import { SessionService } from '../../platform/session.service';
 import { WorldApi } from '../data/world-api';
 import { LibraryStudyComponent, studyConceptId } from './library-study.component';
@@ -38,6 +39,11 @@ describe('Library study clock', () => {
         } },
         { provide: WorldApi, useValue: api },
         { provide: SessionService, useValue: { user$: users, cleared$: cleared, currentUser: { id: 1 } } },
+        { provide: NoteConnectionService, useValue: {
+          invalidated$: new Subject<void>(),
+          capability: () => null,
+          openDay: () => Promise.reject(new Error('notes stay unread')),
+        } },
       ],
     }).compileComponents();
     const fixture: ComponentFixture<LibraryStudyComponent> = TestBed.createComponent(LibraryStudyComponent);

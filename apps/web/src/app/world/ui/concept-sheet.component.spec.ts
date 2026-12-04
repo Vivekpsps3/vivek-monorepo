@@ -1,10 +1,11 @@
 import { BehaviorSubject, Subject } from 'rxjs';
 import { ComponentFixture,TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { ConfirmService } from '@vivek/ui';
 import { SessionService } from '../../platform/session.service';
 import { WorldApi } from '../data/world-api';
 import { WORLD_COPY,type ConceptRecord } from '../world.types';
-import { ConceptSheetComponent } from './concept-sheet.component';
+import { ConceptSheetComponent, learningTimeline } from './concept-sheet.component';
 
 const concept: ConceptRecord = {
   id: 4,
@@ -161,6 +162,92 @@ describe('ConceptSheetComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).not.toContain('Held private concept');
     expect(fixture.nativeElement.textContent).not.toContain('Held private note');
+  });
+
+  it('updates the learning timeline on redate, archive, and delete', async () => {
+    const rivers: ConceptRecord = { ...concept, id: 4, name: 'Rivers', note: 'Dated annotation', understood_on: '2026-08-15' };
+    const tides: ConceptRecord = { ...concept, id: 5, name: 'Tides', note: 'Earlier tide', source: null, understood_on: '2026-08-01' };
+    let rows = [rivers, tides];
+    api.listConcepts.and.callFake((archived: boolean) => Promise.resolve(rows.filter(row => row.archived === archived)));
+    api.patchConcept.and.callFake((id: number, body: { understood_on?: string | null; archived?: boolean }) => {
+      rows = rows.map(row => row.id === id
+        ? {
+          ...row,
+          understood_on: body.understood_on === undefined ? row.understood_on : body.understood_on,
+          archived: body.archived ?? row.archived,
+        }
+        : row);
+      return Promise.resolve(rows.find(row => row.id === id)!);
+    });
+    await open();
+    fixture.componentInstance.tab.set('understood');
+    fixture.detectChanges();
+    const timeline = () => fixture.nativeElement.querySelector('.learning-timeline') as HTMLElement;
+    const mark = (id: number) => timeline().querySelector(`[data-annotation="${id}"]`);
+    expect(learningTimeline(rows).map(row => row.id)).toEqual([5, 4]);
+    expect(mark(5)?.getAttribute('data-understood')).toBe('2026-08-01');
+    expect(mark(4)?.getAttribute('data-understood')).toBe('2026-08-15');
+    expect(timeline().textContent).toContain('Dated annotation');
+    expect(timeline().textContent).toContain('Earlier tide');
+
+    const input = fixture.nativeElement.querySelector('#concept-4 input[type="date"]') as HTMLInputElement;
+    input.value = '2026-07-04';
+    input.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(mark(4)?.getAttribute('data-understood')).toBe('2026-07-04');
+    expect(timeline().textContent).not.toContain('2026-08-15');
+    expect(mark(5)?.getAttribute('data-understood')).toBe('2026-08-01');
+    expect(api.patchConcept).toHaveBeenCalledWith(4, jasmine.objectContaining({ understood_on: '2026-07-04' }), jasmine.anything());
+
+    await fixture.componentInstance.archive(rows.find(row => row.id === 4)!, true);
+    fixture.detectChanges();
+    expect(mark(4)).toBeNull();
+    expect(mark(5)?.getAttribute('data-understood')).toBe('2026-08-01');
+    expect(timeline().textContent).not.toContain('Dated annotation');
+    fixture.componentInstance.tab.set('archived');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#concept-4')?.textContent).toContain('Dated annotation');
+    expect(fixture.nativeElement.querySelector('#concept-4')?.textContent).toContain('2026-07-04');
+
+    spyOn(TestBed.inject(ConfirmService), 'ask').and.resolveTo(true);
+    await fixture.componentInstance.remove(rows.find(row => row.id === 4)!);
+    fixture.detectChanges();
+    expect(mark(4)).toBeNull();
+    expect(fixture.nativeElement.querySelector('#concept-4')).toBeNull();
+    expect(mark(5)?.getAttribute('data-understood')).toBe('2026-08-01');
+    expect(timeline().textContent).toContain('Earlier tide');
+    expect(api.deleteConcept).toHaveBeenCalledWith(4, jasmine.anything());
+  });
+
+  it('restores the dated annotation when redate fails and drops a late patch after lock', async () => {
+    const dated = { ...concept, understood_on: '2026-08-15', note: 'Dated annotation' };
+    api.listConcepts.and.callFake((archived: boolean) => Promise.resolve(archived ? [] : [dated]));
+    api.patchConcept.and.rejectWith({ status: 409, message: 'That date was not saved.' });
+    await open();
+    fixture.componentInstance.tab.set('understood');
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('#concept-4 input[type="date"]') as HTMLInputElement;
+    input.value = '2026-08-01';
+    input.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const mark = () => fixture.nativeElement.querySelector('[data-annotation="4"]') as HTMLElement | null;
+    expect(mark()?.getAttribute('data-understood')).toBe('2026-08-15');
+    expect(fixture.nativeElement.textContent).toContain('That date was not saved.');
+    expect((fixture.nativeElement.querySelector('#concept-4 input[type="date"]') as HTMLInputElement).value).toBe('2026-08-01');
+
+    let release: ((value: ConceptRecord) => void) | undefined;
+    api.patchConcept.and.callFake(() => new Promise(resolve => { release = resolve; }));
+    input.value = '2026-08-01';
+    input.dispatchEvent(new Event('change'));
+    cleared.next();
+    release?.({ ...dated, understood_on: '2026-08-01', note: 'Late annotation' });
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).not.toContain('Late annotation');
+    expect(fixture.nativeElement.textContent).not.toContain('2026-08-01');
+    expect(fixture.nativeElement.querySelector('[data-annotation]')).toBeNull();
   });
 
 });

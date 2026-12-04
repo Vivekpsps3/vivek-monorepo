@@ -4,6 +4,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  computed,
   effect,
   inject,
   input,
@@ -12,6 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { distinctUntilChanged, map, skip } from 'rxjs';
 import { ConfirmService, UiButtonComponent, UiConfirmDialogComponent } from '@vivek/ui';
 import { SessionService } from '../../platform/session.service';
@@ -48,6 +50,20 @@ function hasControl(value: string): boolean {
   });
 }
 
+/** Active understood concepts, oldest date first. Archived rows stay off this timeline. */
+export function learningTimeline(concepts: readonly ConceptRecord[]): ConceptRecord[] {
+  return concepts
+    .filter(concept => !concept.archived && !!concept.understood_on)
+    .slice()
+    .sort((left, right) => {
+      const byDate = (left.understood_on ?? '').localeCompare(right.understood_on ?? '');
+      if (byDate !== 0) return byDate;
+      const byName = left.name.localeCompare(right.name);
+      if (byName !== 0) return byName;
+      return left.id - right.id;
+    });
+}
+
 function problemOf(error: unknown): ConceptProblem {
   if (error instanceof HttpErrorResponse) {
     const body = error.error as { message?: string; detail?: string; fieldErrors?: ConceptFieldErrors } | null;
@@ -67,7 +83,7 @@ function problemOf(error: unknown): ConceptProblem {
 
 @Component({
   selector: 'app-concept-sheet',
-  imports: [UiButtonComponent, UiConfirmDialogComponent],
+  imports: [RouterLink, UiButtonComponent, UiConfirmDialogComponent],
   templateUrl: './concept-sheet.component.html',
   styleUrl: './concept-sheet.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -90,6 +106,7 @@ export class ConceptSheetComponent {
   readonly copy = WORLD_COPY;
   readonly tab = signal<ConceptTab>('notyet');
   readonly concepts = signal<ConceptRecord[]>([]);
+  readonly timeline = computed(() => learningTimeline(this.concepts()));
   readonly showForm = signal(false);
   readonly editingId = signal<number | null>(null);
   readonly draft = signal<ConceptDraft>({ name: '', note: '', source: '', understood_on: '' });
@@ -277,16 +294,16 @@ export class ConceptSheetComponent {
       return;
     }
     const previous = concept.understood_on;
-    this.replace({ ...concept, understood_on: value });
+    this.formError.set('');
     const signal = this.requests.signal;
     try {
       const saved = await this.api.patchConcept(concept.id, { understood_on: value, tz: this.api.timezone() }, signal);
       if (signal.aborted) return;
       if (saved) this.replace(saved);
+      else this.replace({ ...concept, understood_on: value });
       this.changed.emit({ kind: 'weeks', id: concept.id, weeks: [previous ?? '', value].filter(Boolean) });
     } catch (error) {
       if (signal.aborted) return;
-      this.replace({ ...concept, understood_on: previous });
       this.formError.set(problemOf(error).message);
     }
   }

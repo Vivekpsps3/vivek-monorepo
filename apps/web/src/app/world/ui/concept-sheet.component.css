@@ -76,6 +76,36 @@
   outline-offset: 2px;
 }
 
+.learning-timeline {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.learning-timeline h2,
+.learning-timeline p { margin: 0; overflow-wrap: anywhere; }
+
+.learning-timeline ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learning-timeline a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  color: inherit;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :host, .concept-study, .world-tab, input, textarea { animation: none; transition: none; }
+  :host, .concept-study, .learning-timeline, .world-tab, input, textarea { animation: none; transition: none; }
 }

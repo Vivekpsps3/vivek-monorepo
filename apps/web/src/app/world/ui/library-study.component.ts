@@ -6,6 +6,7 @@ import { distinctUntilChanged, map } from 'rxjs';
 import { SessionService } from '../../platform/session.service';
 import { WorldApi } from '../data/world-api';
 import { ConceptSheetComponent } from './concept-sheet.component';
+import { StudyNotebookComponent } from './study-notebook.component';
 
 const MAX_CONCEPT_ID = 9223372036854775807n;
 
@@ -31,7 +32,7 @@ function townToday(value: unknown): string {
 
 @Component({
   selector: 'app-library-study',
-  imports: [RouterLink, ReturnLinkDirective, ConceptSheetComponent],
+  imports: [RouterLink, ReturnLinkDirective, ConceptSheetComponent, StudyNotebookComponent],
   templateUrl: './library-study.component.html',
   styleUrl: './library-study.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
