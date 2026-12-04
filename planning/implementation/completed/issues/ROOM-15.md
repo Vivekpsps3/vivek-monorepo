@@ -18,7 +18,7 @@ Author concept shelf, learning timeline and notebook desk.
 - no second general note editor.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [SCENE-03 / #441](https://github.com/Vivekpsps3/vivek-monorepo/issues/441), [MERGE-01 / #484](https://github.com/Vivekpsps3/vivek-monorepo/issues/484), [NOTE-03 / #420](https://github.com/Vivekpsps3/vivek-monorepo/issues/420)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
