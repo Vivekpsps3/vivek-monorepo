@@ -2,7 +2,7 @@
 
 - Leaf issue and parent(s): [#420](https://github.com/Vivekpsps3/vivek-monorepo/issues/420) NOTE-03; parent [#304](https://github.com/Vivekpsps3/vivek-monorepo/issues/304). Roadmap [#134](https://github.com/Vivekpsps3/vivek-monorepo/issues/134) stays open. #277 was not edited.
 - Agent/context, branch/worktree: sole implementer; `agent/note-03`; `/tmp/vivek-note-03`. The shared checkout was not edited. `/tmp/vivek-note-02` was not touched.
-- Base main SHA, current tested SHA: base `961d5db7c9180f28a5acf06e76b0c4c1c1a17adc` is the merge of #705, fast-forwarded onto this branch before the implementation commit. `make test-fast` passed on the worktree before this file named the implementation commit. The follow-up that names that commit was rechecked with the same command.
+- Base main SHA, current tested SHA: base `961d5db7c9180f28a5acf06e76b0c4c1c1a17adc` is the merge of #705. `make test-fast` passed on `bedd0904013ded644659b91e04e8bd8297f40139` before this sentence named that commit. The follow-up that names it was rechecked with the same command.
 - Fresh-main/prerequisite/active-PR checks: NOTE-02 is on this base (PR #704, merge `27c63f28b4395af7b6a5a2f1e49dbb7645963fd1`). NOTE-02 archive PR #705 is merged (`961d5db7c9180f28a5acf06e76b0c4c1c1a17adc`). Claim comment: https://github.com/Vivekpsps3/vivek-monorepo/issues/420#issuecomment-7417913553
 
 ## Acceptance
@@ -37,7 +37,7 @@ Obsidian is not installed. The owner rule for `/home/vivek/Deployments/obsidian-
 
 | Command | Tested SHA | Result |
 | --- | --- | --- |
-| `make test-fast` | worktree before the implementation commit; PATH used `/tmp/vivek-note-03/.venv/bin` | PASS. 135 unittest tests, doc paths, planning validation |
+| `make test-fast` | `bedd0904013ded644659b91e04e8bd8297f40139` | PASS. 135 unittest tests, doc paths, planning validation. PATH used `/tmp/vivek-note-03/.venv/bin` |
 | `make lint-web` | same worktree | PASS. eslint baselines unchanged |
 | `make typecheck-web` | same worktree | PASS |
 | `npm run test:web -- --watch=false --browsers=ChromeHeadlessCI` | same worktree | PASS. 854 SUCCESS. Statements 77.76%, branches 66%, functions 80.95%, lines 83.33% |
@@ -49,7 +49,7 @@ Obsidian is not installed. The owner rule for `/home/vivek/Deployments/obsidian-
 | `./scripts/coverage-gate.sh server` | same worktree | PASS. 553 passed, 1 skipped. Total 83.50%. Floor 61.53. Pin left at 61.87 |
 | `npm test --prefix apps/finance/frontend -- --watch=false --browsers=ChromeHeadlessCI` | same worktree | PASS. 569 SUCCESS. Statements 65.71%, branches 53.37%, functions 62.47%, lines 69.25% |
 | `make e2e` | same worktree | PASS. 326 passed, 4 skipped |
-| `make test-fast` | after the follow-up names the implementation commit | recorded in that follow-up |
+| `make test-fast` | same worktree after this table named that SHA | PASS |
 
 `python3 planning/implementation/plan.py launch NOTE-03` printed the commands above. Finance Python coverage was not in that list and `encrypted_storage.py` did not change. Focused notes Karma was 10 SUCCESS before the full web suite. The real-vault test ran inside the server coverage gate and passed.
 
