@@ -83,28 +83,6 @@
       ]
     },
     {
-      "id": "ROOM-15",
-      "title": "Make the Library study the home of saved concepts and notes",
-      "parent_issues": [
-        304
-      ],
-      "kind": "implementation",
-      "issue": 485,
-      "dependencies": [
-        "SCENE-03",
-        "MERGE-01",
-        "NOTE-03"
-      ],
-      "conflict_groups": [
-        "private-routes",
-        "town-ui"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front"
-      ]
-    },
-    {
       "id": "MERGE-02",
       "title": "Redirect legacy World date and week links with useful return",
       "parent_issues": [

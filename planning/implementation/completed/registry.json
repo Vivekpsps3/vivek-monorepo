@@ -937,6 +937,12 @@
       "merge_sha": "26dc5f33dffdd384b34d089d150dd3d8e1f71159"
     },
     {
+      "id": "ROOM-15",
+      "issue": 485,
+      "merged_pr": 712,
+      "merge_sha": "a4c315a87ace07c8c0c6336e1b522fbcb573c149"
+    },
+    {
       "id": "SAFE-01",
       "issue": 201,
       "merged_pr": 279,
