@@ -4,6 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { todayIsoDate } from '@vivek/browser';
 import { Subject, of } from 'rxjs';
 import { SessionService } from '../platform/session.service';
+import { NoteConnectionService } from '../platform/note-connection.service';
 import { PhotoConnectionService } from '../platform/photo-connection.service';
 import { TownApiService } from '../town/town.api';
 import { DayPageComponent } from './day-page.component';
@@ -89,6 +90,11 @@ describe('Day page', () => {
           readDay: jasmine.createSpy('readDay'),
           thumbnail: jasmine.createSpy('thumbnail').and.resolveTo({ state: 'disconnected' }),
           rememberPhotos: jasmine.createSpy('rememberPhotos'),
+        } },
+        { provide: NoteConnectionService, useValue: {
+          invalidated$: new Subject<void>(),
+          capability: () => null,
+          openDay: jasmine.createSpy('openDay'),
         } },
         { provide: TownApiService, useValue: { getKeepsakes: () => of({
           on: '2024-02-29', cap: 50,

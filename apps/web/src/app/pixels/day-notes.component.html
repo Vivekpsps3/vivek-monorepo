@@ -1,0 +1,48 @@
+<section
+  class="day-notes"
+  data-source="notes"
+  [attr.data-source-state]="sourceState()"
+  [attr.data-selected-file]="selected()?.id ?? null"
+  [attr.data-selected-source]="selectedSource()"
+  aria-label="Notes"
+>
+  <h3>Notes</h3>
+  <p #noteStatus class="status" role="status" tabindex="-1">{{ status() }}</p>
+  @if (retryable()) {
+    <button type="button" class="slot-link" [disabled]="busy()" (click)="retry()">Read this day again</button>
+  }
+  @if (truncated()) {
+    <p>Not every note was loaded.</p>
+  }
+  @if (notes().length) {
+    <ul class="note-list">
+      @for (note of notes(); track note.identity) {
+        <li [attr.data-note-id]="note.id" [attr.data-note-identity]="note.identity">
+          <button
+            type="button"
+            class="slot-link"
+            [attr.aria-pressed]="selected()?.identity === note.identity"
+            (click)="select(note.identity)"
+          >{{ note.title }}</button>
+          <p class="file">{{ note.id }}</p>
+          @for (source of daySources(note); track source) {
+            <p class="source" [attr.data-note-source]="source">{{ sourceLabel(source) }}</p>
+          }
+        </li>
+      }
+    </ul>
+  }
+  @if (selected(); as note) {
+    <article class="excerpt-block" [attr.data-note-id]="note.id" [attr.data-note-identity]="note.identity">
+      <h4>{{ note.title }}</h4>
+      <p class="file">{{ note.id }}</p>
+      @for (source of daySources(note); track source) {
+        <p class="source" [attr.data-note-source]="source">{{ sourceLabel(source) }}</p>
+      }
+      <p class="excerpt" data-note-excerpt>{{ note.excerpt }}</p>
+      @if (openHref(note); as href) {
+        <a class="slot-link" [href]="href" target="_blank" rel="noopener noreferrer" (click)="remember()">Open {{ note.title }} in Obsidian</a>
+      }
+    </article>
+  }
+</section>
