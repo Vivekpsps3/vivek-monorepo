@@ -172,10 +172,9 @@ test.describe('cost reconcile touch night', () => {
     await expectView(page, section);
 
     await visit(page, '/finance/spending?t=activity&month=2026-11');
-    const row = page.locator('details.tx-mobile-row').filter({ hasText: 'Travel' });
+    const row = page.getByRole('table', { name: 'Transactions history' }).getByRole('row').filter({ hasText: 'Travel' });
     await expect(row).toBeVisible({ timeout: 15_000 });
-    await row.locator('summary').tap();
-    await row.locator('.tx-mobile-details').getByRole('button', { name: 'Delete', exact: true }).tap();
+    await row.getByRole('button', { name: 'Delete', exact: true }).tap();
     const dialog = page.getByRole('dialog', { name: 'Delete transaction?' });
     await dialog.getByRole('button', { name: 'Delete', exact: true }).tap();
     await expect(page.getByText('Transaction deleted', { exact: true })).toBeVisible();

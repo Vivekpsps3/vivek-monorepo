@@ -514,13 +514,23 @@ test('phone Activity rows expand with the original description and keyboard acce
   await page.setViewportSize({ width: 390, height: 844 });
   const vault = await syntheticVault(page, seed());
   await vault.open('/spending?t=activity');
-  const row = page.locator('details').filter({ hasText: 'SOURCE GROCERY' });
+  const row = page.getByRole('table', { name: 'Transactions history' }).locator('tbody tr').filter({
+    has: page.getByText('SOURCE GROCERY', { exact: true }),
+  });
+  const memo = row.getByText('SOURCE GROCERY', { exact: true });
+  const edit = row.getByRole('button', { name: 'Edit', exact: true });
+  const remove = row.getByRole('button', { name: 'Delete', exact: true });
   await expect(row).toBeVisible();
-  await expect(row.getByText('SOURCE GROCERY', { exact: true })).toBeHidden();
+  await expect(memo).toBeHidden();
+  await expect(edit).toBeVisible();
+  await expect(remove).toBeVisible();
   await row.locator('summary').focus();
   await page.keyboard.press('Enter');
-  await expect(row.getByText('SOURCE GROCERY', { exact: true })).toBeVisible();
-  await expect(row.getByRole('button', { name: 'Edit', exact: true })).toBeVisible();
+  await expect(memo).toBeVisible();
+  await page.keyboard.press('Tab');
+  await expect(edit).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(remove).toBeFocused();
   const width = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: innerWidth }));
   expect(width.document).toBeLessThanOrEqual(width.viewport);
   await page.evaluate(() => window.scrollTo(0, 0));

@@ -6,8 +6,8 @@ import { moneyText } from './money-text';
 
 /**
  * F12 acceptance: header action order, the period summary with per-type
- * counts, the Filters panel and chips, the four-column table and the
- * mobile row details. FUX-03 exercises the shared row actions and dated filters.
+ * counts, the Filters panel and chips, the responsive four-column table,
+ * row details, and corrections through shared actions and dated filters.
  */
 
 const activitySeed = {
@@ -141,38 +141,40 @@ for (const width of [390, 1280]) {
         const violations = watchConsole(page);
         await setup(page);
         const table = page.getByRole('table', { name: 'Transactions history' });
-        await expect(table.getByRole('columnheader')).toHaveText([
-          /Date/, 'Description', /Amount/, 'Actions',
-        ]);
+        await expect(table.getByRole('columnheader')).toHaveCount(4);
+        for (const name of ['Date', 'Description', 'Amount', 'Actions']) {
+          await expect(table.getByRole('columnheader', { name, exact: true })).toBeVisible();
+        }
         const cafeRow = table.getByRole('row').filter({ hasText: 'Corner Cafe' });
-        await expect(cafeRow).toContainText('Food and Drink · Daily card');
+        await expect(cafeRow).toContainText('Food and Drink');
         await expect(cafeRow).toContainText('Imported');
         const refundRow = table.getByRole('row').filter({ hasText: 'HARDWARE STORE 22 REFUND' });
         await expect(refundRow).toContainText('Refund');
         await expect(refundRow).toContainText(moneyText('+$5.00'));
         await expectCleanPage(page, violations);
-        await page.setViewportSize({ width: 1024, height: 768 });
-        await expectCleanPage(page, violations);
+        for (const desktopWidth of [1280, 1024]) {
+          await page.setViewportSize({ width: desktopWidth, height: 768 });
+          const sortAmount = table.getByRole('columnheader', { name: 'Amount' });
+          await sortAmount.getByRole('button', { name: 'Amount' }).press('Enter');
+          await expect(sortAmount).toHaveAttribute('aria-sort', 'descending');
+          await expect(table.locator('tbody tr').first()).toContainText('Paycheck');
+          const sortDate = table.getByRole('columnheader', { name: 'Date' });
+          await sortDate.getByRole('button', { name: 'Date' }).press('Enter');
+          await expect(sortDate).toHaveAttribute('aria-sort', 'descending');
+          await expect(table.locator('tbody tr').first()).toContainText('HARDWARE STORE 22 REFUND');
+          await expectCleanPage(page, violations);
+        }
       });
 
-      test('mobile row', async ({ page }) => {
-        test.skip(width !== 390, 'phone layout only');
-        const violations = watchConsole(page);
-        await setup(page);
-        const row = page.locator('.tx-mobile-row').filter({ hasText: 'Corner Cafe' });
-        await expect(row).toContainText('Imported');
-        await row.locator('summary').click();
-        await expect(row.getByRole('button', { name: 'Edit', exact: true })).toBeVisible();
-        await expectCleanPage(page, violations);
-      });
     });
   }
 }
 
-for (const [width, height] of [[390, 844], [1280, 800]] as const) {
+for (const [width, height] of [[320, 844], [390, 844], [1280, 800]] as const) {
   for (const theme of ['light', 'dark'] as const) {
     test.describe(`Activity filters and correction at ${width} in ${theme}`, () => {
-      test.use({ viewport: { width, height }, hasTouch: width === 390, reducedMotion: 'reduce' });
+      const touch = width < 769;
+      test.use({ viewport: { width, height }, hasTouch: touch, reducedMotion: 'reduce' });
 
       test('combines date, range, account, category and trip on one ledger', async ({ page }, info) => {
         await page.addInitScript(choice => localStorage.setItem('suite-theme', choice), theme);
@@ -190,7 +192,7 @@ for (const [width, height] of [[390, 844], [1280, 800]] as const) {
         await vault.open('/spending?month=all');
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         const filter = page.getByRole('button', { name: 'Filters', exact: true });
-        if (width === 390) await filter.tap();
+        if (touch) await filter.tap();
         else await filter.press('Enter');
         const panel = page.getByRole('group', { name: 'Filters', exact: true });
         const exact = panel.getByLabel('Exact day');
@@ -200,9 +202,7 @@ for (const [width, height] of [[390, 844], [1280, 800]] as const) {
         await expect(trip.locator('option')).toHaveText(['All trips', 'No trip', 'Coast field trip', 'Trip #8']);
         await exact.fill('2026-10-05');
         await expect(page).toHaveURL(url => url.searchParams.get('date') === '2026-10-05');
-        const visibleRows = width === 390
-          ? page.locator('.tx-mobile-row')
-          : page.getByRole('table', { name: 'Transactions history' }).locator('tbody tr');
+        const visibleRows = page.getByRole('table', { name: 'Transactions history' }).locator('tbody tr');
         await expect(visibleRows).toHaveCount(1);
         await expect(visibleRows.first()).toContainText('Corner Cafe');
 
@@ -221,7 +221,6 @@ for (const [width, height] of [[390, 844], [1280, 800]] as const) {
         await expect(panel).toBeHidden();
 
         const row = visibleRows.first();
-        if (width === 390) await row.locator('summary').tap();
         const edit = row.getByRole('button', { name: 'Edit', exact: true });
         const remove = row.getByRole('button', { name: 'Delete', exact: true });
         const editBox = await edit.boundingBox();
@@ -231,7 +230,7 @@ for (const [width, height] of [[390, 844], [1280, 800]] as const) {
           expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
         }
         expect(editBox?.y).toBe(deleteBox?.y);
-        if (width === 390) await edit.tap();
+        if (touch) await edit.tap();
         else await edit.press('Enter');
         const editor = page.getByRole('dialog', { name: 'Edit transaction' });
         await expect(editor.getByLabel('Amount')).toHaveValue('10');
@@ -248,4 +247,103 @@ for (const [width, height] of [[390, 844], [1280, 800]] as const) {
       });
     });
   }
+}
+
+for (const [width, height] of [[320, 844], [390, 844], [1280, 800]] as const) {
+  test.describe(`Activity record details and actions at ${width}`, () => {
+    const touch = width < 769;
+    test.use({ viewport: { width, height }, hasTouch: touch });
+
+    test('shows source details and corrects a credit without changing its import identity', async ({ page }, info) => {
+      const ambiguous = {
+        ...activitySeed.transactions[0], id: 6, amount: 29, kind: 'ambiguous_credit',
+        merchant: 'Statement credit', description: 'UNCODED STATEMENT CREDIT', account_display: null,
+        import_receipt_id: 42, review_reason: 'The statement did not provide a credit type.',
+      };
+      const imported = { ...activitySeed.transactions[0], import_receipt_id: 42 };
+      const manual = { ...activitySeed.transactions[1], source: 'manual' };
+      const vault = await syntheticVault(page, {
+        bank_accounts: activitySeed.bank_accounts,
+        transactions: [imported, manual, ambiguous],
+      });
+      await vault.open('/spending?t=activity&month=2026-10');
+      const history = page.getByRole('table', { name: 'Transactions history' });
+      const rows = history.locator('tbody tr');
+      await expect(rows).toHaveCount(3);
+      const cafe = history.getByRole('row').filter({ hasText: 'Corner Cafe' });
+      const credit = history.getByRole('row').filter({ hasText: 'Statement credit' });
+      const manualRow = history.getByRole('row').filter({ hasText: manual.description });
+      const details = cafe.locator('summary');
+      const cafeEdit = cafe.getByRole('button', { name: 'Edit', exact: true });
+      const cafeDelete = cafe.getByRole('button', { name: 'Delete', exact: true });
+      await expect(cafe.getByText('CORNER CAFE 123', { exact: true })).toBeHidden();
+      await expect(cafe.getByText('Imported', { exact: true })).toHaveCount(1);
+      for (const control of [details, cafeEdit, cafeDelete]) {
+        await expect(control).toBeVisible();
+        const box = await control.boundingBox();
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+        expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+      }
+      if (touch) await details.tap();
+      else await details.press('Enter');
+      await expect(cafe.getByText('CORNER CAFE 123', { exact: true })).toBeVisible();
+      await expect(cafe.getByText('Daily card', { exact: true })).toBeVisible();
+      await expect(page.getByRole('dialog')).toHaveCount(0);
+      await cafe.screenshot({ path: info.outputPath('imported-row.png') });
+
+      await expect(manualRow.locator('summary')).toHaveCount(0);
+      const manualEdit = manualRow.getByRole('button', { name: 'Edit', exact: true });
+      const manualDelete = manualRow.getByRole('button', { name: 'Delete', exact: true });
+      if (touch) await manualEdit.tap();
+      else await manualEdit.press('Enter');
+      const editor = page.getByRole('dialog', { name: 'Edit transaction' });
+      const cancelEdit = editor.getByRole('button', { name: 'Cancel' });
+      if (touch) await cancelEdit.tap();
+      else await cancelEdit.press('Enter');
+      await expect(manualEdit).toBeFocused();
+      if (touch) await manualDelete.tap();
+      else await manualDelete.press('Enter');
+      const confirmation = page.getByRole('dialog', { name: 'Delete transaction?' });
+      const cancelDelete = confirmation.getByRole('button', { name: 'Cancel' });
+      await expect(confirmation).toBeVisible();
+      if (touch) await cancelDelete.tap();
+      else await cancelDelete.press('Enter');
+      await expect(manualDelete).toBeFocused();
+      await expect(rows).toHaveCount(3);
+      expect(vault.mutations).toHaveLength(0);
+
+      const search = page.getByLabel('Search transactions');
+      await search.fill('UNCODED STATEMENT CREDIT');
+      await expect(rows).toHaveCount(1);
+      await expect(page).toHaveURL(url => url.searchParams.get('q') === ambiguous.description);
+      const creditDetails = credit.locator('summary');
+      if (touch) await creditDetails.tap();
+      else await creditDetails.press('Enter');
+      await expect(credit.getByText(ambiguous.review_reason, { exact: true })).toBeVisible();
+      await expect(credit.getByText('Daily card', { exact: true })).toBeVisible();
+      await expect(credit.getByText('Credit type needed', { exact: true })).toBeVisible();
+      const creditEdit = credit.getByRole('button', { name: 'Edit', exact: true });
+      if (touch) await creditEdit.tap();
+      else await creditEdit.press('Enter');
+      await expect(page).toHaveURL(url => url.searchParams.get('edit') === String(ambiguous.id));
+      const originalDescription = editor.getByLabel('Description (optional)');
+      await expect(originalDescription).toHaveValue(ambiguous.description);
+      await expect(originalDescription).toHaveAttribute('readonly', '');
+      await editor.getByLabel('Activity kind').selectOption('refund');
+      const save = editor.getByRole('button', { name: 'Save', exact: true });
+      if (touch) await save.tap();
+      else await save.press('Enter');
+      await expect(editor).toHaveCount(0);
+      await expect(creditEdit).toBeFocused();
+      await expect(page).toHaveURL(url => url.searchParams.get('q') === ambiguous.description
+        && url.searchParams.get('month') === '2026-10' && !url.searchParams.has('edit'));
+      await expect(credit.getByText('Refund', { exact: true })).toBeVisible();
+      await expect(credit.getByText(ambiguous.review_reason, { exact: true })).toHaveCount(0);
+      await expect(credit.getByText('Imported', { exact: true })).toBeVisible();
+      expect(vault.data('transactions').find(row => row.id === ambiguous.id)).toMatchObject({
+        ...ambiguous, kind: 'refund', import_edited: true,
+      });
+      await expectCleanPage(page, []);
+    });
+  });
 }
