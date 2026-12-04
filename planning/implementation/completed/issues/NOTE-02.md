@@ -18,7 +18,7 @@ Implement the surveyed HTTPS bridge/read-only export/browser-import transport.
 - include exclude/disconnect/retry and safe Markdown handling.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [NOTE-01 / #418](https://github.com/Vivekpsps3/vivek-monorepo/issues/418), [NAV-04 / #389](https://github.com/Vivekpsps3/vivek-monorepo/issues/389)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 

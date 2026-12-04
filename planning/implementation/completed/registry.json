@@ -709,6 +709,12 @@
       "merge_sha": "7cdd23a6085e62eaae184251ce8b66f25b5fa022"
     },
     {
+      "id": "NOTE-02",
+      "issue": 419,
+      "merged_pr": 704,
+      "merge_sha": "27c63f28b4395af7b6a5a2f1e49dbb7645963fd1"
+    },
+    {
       "id": "OPS-01",
       "issue": 272,
       "merged_pr": 323,
