@@ -517,6 +517,12 @@
       "merge_sha": "a5d9c1319ceb8587264389fc9fece505850e2760"
     },
     {
+      "id": "HOME-06",
+      "issue": 469,
+      "merged_pr": 709,
+      "merge_sha": "bbe4f6db8564ec8803dbac0d467f3c67a31c6d8b"
+    },
+    {
       "id": "HUB-01",
       "issue": 243,
       "merged_pr": 379,
