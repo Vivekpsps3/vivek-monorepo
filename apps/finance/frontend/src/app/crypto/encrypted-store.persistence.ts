@@ -1,5 +1,12 @@
 import { recordIndexes } from './record-indexes';
 import { firstValueFrom, Subject } from 'rxjs';
+import {
+  frameBindingClientId,
+  frameBindingPayload,
+  frameSourceBinding,
+  type FrameBindingInput,
+  type FrameSourceBinding,
+} from './frame-binding';
 import { randomClientId } from './vault-crypto';
 import { VaultService, type VaultWriteOptions } from './vault.service';
 
@@ -25,6 +32,7 @@ export const FINANCE_COLLECTIONS = [
   'stock_lab_scenarios',
   'immich_connections',
   'note_connections',
+  'frame_bindings',
 ] as const;
 
 export type EncryptedCollection = (typeof FINANCE_COLLECTIONS)[number];
@@ -735,5 +743,52 @@ export class EncryptedRecordPersistence {
     const ids = Array.from(this.bags['note_connections'].values()).map(row => row.id);
     if (!ids.length) return;
     await this.deleteMany('note_connections', ids, options);
+  }
+
+  async readFrameBindings(): Promise<FrameSourceBinding[]> {
+    await this.ensureLoaded();
+    const rows: FrameSourceBinding[] = [];
+    for (const envelope of this.bags['frame_bindings'].values()) {
+      const binding = frameSourceBinding(envelope.data, envelope.revision);
+      if (binding) rows.push(binding);
+    }
+    return rows.sort((left, right) => left.frameId.localeCompare(right.frameId));
+  }
+
+  async saveFrameBinding(input: FrameBindingInput, options?: VaultWriteOptions): Promise<FrameSourceBinding> {
+    const payload = frameBindingPayload(input);
+    const clientId = payload ? frameBindingClientId(payload.frame_id) : null;
+    if (!payload || !clientId) throw new Error('Frame binding was not saved.');
+    const saved = await this.upsert('frame_bindings', payload, clientId, undefined, options);
+    const generation = this.getSessionToken();
+    const stray = Array.from(this.bags['frame_bindings'].values()).filter(row => {
+      if (row.client_id === clientId) return false;
+      return frameSourceBinding(row.data, row.revision)?.frameId === payload.frame_id;
+    });
+    if (stray.length) {
+      this.assertSession(generation);
+      await firstValueFrom(this.vault.deleteRecords(stray.map(row => ({
+        collection: 'frame_bindings' as const,
+        client_id: row.client_id,
+        expected_revision: row.revision,
+      })), options));
+      this.assertSession(generation);
+      for (const row of stray) this.bags['frame_bindings'].delete(row.client_id);
+      this.bumpCollectionVersion('frame_bindings');
+      this.changesSubject.next({ collection: 'frame_bindings', source: 'local' });
+    }
+    const envelope = this.bags['frame_bindings'].get(clientId);
+    const binding = envelope ? frameSourceBinding(saved, envelope.revision) : null;
+    if (!binding) throw new Error('Frame binding could not be saved.');
+    return binding;
+  }
+
+  async deleteFrameBinding(frameId: string, options?: VaultWriteOptions): Promise<void> {
+    const clientId = frameBindingClientId(frameId.trim());
+    if (!clientId) return;
+    await this.ensureLoaded({ ...options, reportRewriteFailure: true });
+    const row = this.bags['frame_bindings'].get(clientId);
+    if (!row) return;
+    await this.deleteMany('frame_bindings', [row.id], options);
   }
 }

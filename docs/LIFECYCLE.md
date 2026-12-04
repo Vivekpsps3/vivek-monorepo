@@ -60,6 +60,7 @@ enrollment; the historical Finance preflight is not the basis for retirement.
 | vault collection `stock_lab_scenarios` | active | Encrypted speculative scenarios; non-mutating |
 | vault collection `immich_connections` | active | Encrypted photo-server origin and API key; not a photo library. Day reads are not stored. |
 | vault collection `note_connections` | active | Encrypted vault directory and optional daily folder; not a note body. Reads are not stored and do not write the directory. |
+| vault collection `frame_bindings` | active | Encrypted frame id and photo or note source id. Not a title, excerpt, or thumbnail. Lock clears the live view. Removing a frame does not delete the source. |
 
 `planning_runs` is not an allowed collection. Monte Carlo is ephemeral in the browser.
 

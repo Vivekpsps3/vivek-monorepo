@@ -28,6 +28,7 @@ import {
 import { randomClientId } from './vault-crypto';
 import { EncryptedBankImportStore } from './encrypted-store.bank-imports';
 import { EncryptedBrokerageStageStore } from './encrypted-store.brokerage-stages';
+import type { FrameBindingInput, FrameSourceBinding } from './frame-binding';
 import { EncryptedRecordPersistence } from './encrypted-store.persistence';
 import type { CollectionName, EncryptedCollection } from './encrypted-store.persistence';
 export type { EncryptedCollection, EncryptedStoreChange } from './encrypted-store.persistence';
@@ -763,5 +764,17 @@ export class EncryptedStoreService {
 
   deleteNoteConnection(options?: VaultWriteOptions): Promise<void> {
     return this.persistence.deleteNoteConnection(options);
+  }
+
+  readFrameBindings(): Promise<FrameSourceBinding[]> {
+    return this.persistence.readFrameBindings();
+  }
+
+  saveFrameBinding(input: FrameBindingInput, options?: VaultWriteOptions): Promise<FrameSourceBinding> {
+    return this.persistence.saveFrameBinding(input, options);
+  }
+
+  deleteFrameBinding(frameId: string, options?: VaultWriteOptions): Promise<void> {
+    return this.persistence.deleteFrameBinding(frameId, options);
   }
 }

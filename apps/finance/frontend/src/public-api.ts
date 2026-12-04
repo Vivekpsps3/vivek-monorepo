@@ -77,6 +77,25 @@ export async function openImmichCredential(injector: Injector): Promise<{
   };
 }
 
+/**
+ * Decorative frame references only. The record is a frame id plus a photo or note
+ * source id. It does not store a title, excerpt, thumbnail, path, or API key.
+ */
+export async function openFrameBindings(injector: Injector): Promise<{
+  list(): Promise<import('./app/crypto/frame-binding').FrameSourceBinding[]>;
+  save(input: import('./app/crypto/frame-binding').FrameBindingInput): Promise<import('./app/crypto/frame-binding').FrameSourceBinding>;
+  remove(frameId: string): Promise<void>;
+}> {
+  const store = injector.get((await import('./app/crypto/encrypted-store.service')).EncryptedStoreService);
+  return {
+    list: () => store.readFrameBindings(),
+    save: input => store.saveFrameBinding(input),
+    remove: frameId => store.deleteFrameBinding(frameId),
+  };
+}
+
+export type { FrameBindingInput, FrameSourceBinding, FrameSourceKind } from './app/crypto/frame-binding';
+
 /** Note settings only. The directory and optional daily folder stay inside the existing vault record. */
 export async function openNoteCredential(injector: Injector): Promise<{
   read(): Promise<{ path: string; daily: string } | null>;

@@ -1,4 +1,5 @@
 export { FinanceService } from './app/services/finance.service';
+export { EncryptedStoreService } from './app/crypto/encrypted-store.service';
 export { VaultService } from './app/crypto/vault.service';
 export { hasDek } from './app/crypto/dek-holder';
 export { createVaultMaterial } from './app/crypto/vault-crypto';

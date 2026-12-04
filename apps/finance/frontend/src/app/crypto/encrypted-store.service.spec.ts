@@ -616,4 +616,35 @@ describe('EncryptedStoreService', () => {
     await broken.injectRemote('note_connections', { id: 1, path: 5 }, 'note_connection');
     expect(await broken.store.readNoteConnection()).toBeNull();
   });
+
+  it('stores a frame source id without a title and drops it from memory on clear', async () => {
+    const title = 'Harbor morning note';
+    const { store, database, vault } = createStoreHarness();
+    const saved = await store.saveFrameBinding({
+      frameId: 'living-frame', sourceKind: 'note', sourceId: '12:34',
+    });
+    expect(saved).toEqual({
+      frameId: 'living-frame', sourceKind: 'note', sourceId: '12:34', sourceDay: '', revision: 1,
+    });
+    const cipher = database.find(row => row.collection === 'frame_bindings')?.ciphertext_b64;
+    const plain = await vault.decryptPayload(cipher, 'frame_bindings', 'framebind_living-frame', 2, 1);
+    expect(plain).toEqual(jasmine.objectContaining({ frame_id: 'living-frame', source_id: '12:34' }));
+    expect(Object.keys(plain as object)).not.toContain('title');
+    expect(JSON.stringify(database)).not.toContain(title);
+    expect(JSON.stringify(plain)).not.toContain(title);
+    await store.saveFrameBinding({
+      frameId: 'bedroom-frame', sourceKind: 'photo', sourceId: 'asset-a', sourceDay: '2024-03-10',
+    });
+    await store.deleteFrameBinding('living-frame');
+    expect((await store.readFrameBindings()).map(row => row.frameId)).toEqual(['bedroom-frame']);
+    store.clear();
+    expect((await store.readFrameBindings()).map(row => row.frameId)).toEqual(['bedroom-frame']);
+    const hidden = createStoreHarness();
+    await hidden.injectRemote('frame_bindings', {
+      id: 3, frame_id: 'living-frame', source_kind: 'note', source_id: '12:34', title,
+    }, 'framebind_living-frame');
+    expect(await hidden.store.readFrameBindings()).toEqual([]);
+    await expectAsync(store.saveFrameBinding({ frameId: 'Frame', sourceKind: 'note', sourceId: '12:34' }))
+      .toBeRejectedWithError('Frame binding was not saved.');
+  });
 });
