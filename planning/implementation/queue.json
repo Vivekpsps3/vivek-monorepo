@@ -72,22 +72,6 @@
       ]
     },
     {
-      "id": "NOTE-01",
-      "title": "Survey Obsidian vault access, sync and date conventions",
-      "parent_issues": [
-        304
-      ],
-      "kind": "discovery",
-      "issue": 418,
-      "dependencies": [],
-      "conflict_groups": [
-        "planning-discovery"
-      ],
-      "verification_profiles": [
-        "docs"
-      ]
-    },
-    {
       "id": "NOTE-02",
       "title": "Connect a read-only selected Obsidian projection safely",
       "parent_issues": [
