@@ -42,6 +42,7 @@ import {
   zoomToward,
   type SceneCamera,
 } from './library-room.scene';
+import { galleryDay } from './memory-gallery';
 import {
   homeFloorPoint, homeItemKnown, homeItemLabel, homePlacementProblem, reapplyHomeChanges, sameHomeLayout,
   withHomeItem, type HomeLayoutItem,
@@ -338,8 +339,16 @@ export class HomeRoomComponent {
     return this.occluded().has(id);
   }
 
+  protected preservedDate(): string | null {
+    return galleryDay(this.query().get('date'));
+  }
+
+  protected roomQuery(): Record<string, string | null> {
+    return { ...this.furnitureQuery(), date: this.preservedDate() };
+  }
+
   protected linkQuery(id: string): Record<string, string | null> {
-    return { ...sceneQuery(id, this.camera()), ...this.furnitureQuery() };
+    return { ...sceneQuery(id, this.camera()), ...this.furnitureQuery(), date: this.preservedDate() };
   }
 
   protected atMaxZoom(): boolean {
@@ -891,7 +900,7 @@ export class HomeRoomComponent {
     const owner = this.owner;
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { ...query, ...this.furnitureQuery() },
+      queryParams: { ...query, ...this.furnitureQuery(), date: this.preservedDate() },
       replaceUrl: true,
       scroll: 'manual',
     }).then(() => {

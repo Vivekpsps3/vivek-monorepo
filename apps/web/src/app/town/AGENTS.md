@@ -21,10 +21,11 @@ review has one editor at `/town/review`.
 Use the y-down [frame](library-room.scene.ts) for paint and pick bounds. Home
 projects one layout and checks revision and entitlement before writes. Preserve
 unsupported records. Clear check-in marks on Undo, owner, or day change where
-the lot no longer applies. Chairs, models, and other samples create no records. Decorative frame
-references live in `frame_bindings`. The public layout keeps only the opaque
-frame id. Titles and excerpts clear on lock, and removing a frame does not
-delete its photo or note.
+the lot no longer applies. Chairs, models, and other samples create no records.
+Decorative frame references live in `frame_bindings`. Dated Home and Terminal
+galleries read the same photo and note projections. The public layout keeps
+only the opaque frame id. Lock or disconnection clears titles, excerpts, and
+thumbnails without deleting the layout or source.
 
 Town game state owns chapters, residents, discoveries, the Hall journal, and
 play receipts. Welcome grants 2 Stamps once. A finished chapter grants 10 and a

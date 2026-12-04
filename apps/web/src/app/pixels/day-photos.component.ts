@@ -26,8 +26,8 @@ import {
   type DayRead,
   type ThumbResult,
 } from '../platform/photo-connection.service';
+import { immichPhotoUrl } from '../platform/photo-open';
 import { PixelsPreferences } from './pixels-preferences';
-import { immichPhotoUrl } from './photo-open';
 
 interface ShownAsset extends DayAsset {
   thumb: 'pending' | 'loading' | 'ready' | 'failed';

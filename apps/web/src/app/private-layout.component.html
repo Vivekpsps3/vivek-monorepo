@@ -64,6 +64,9 @@
 <div id="workspace-content" tabindex="-1">
   @if (session.user$ | async; as user) {
     @for (identity of [user]; track identity.id) { <router-outlet /> }
+    @if (galleryPlace(); as place) {
+      <app-memory-gallery [place]="place" />
+    }
   }
   @else {
     <main class="page">

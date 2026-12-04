@@ -9,11 +9,13 @@ import { travelSections } from '../../../travel/frontend/src/public-api';
 import { SessionService } from './platform/session.service';
 import { HealthChipComponent } from './hub/health-chip.component';
 import { SearchDialogComponent } from './search/search-dialog.component';
+import { MemoryGalleryComponent } from './town/memory-gallery.component';
+import { galleryPlaceFor } from './town/memory-gallery';
 
 @Component({
   selector: 'suite-private-layout',
   standalone: true,
-  imports: [RouterLink, RouterOutlet, AsyncPipe, NgTemplateOutlet, UiIconComponent, SearchDialogComponent, UiStateComponent, HealthChipComponent],
+  imports: [RouterLink, RouterOutlet, AsyncPipe, NgTemplateOutlet, UiIconComponent, SearchDialogComponent, UiStateComponent, HealthChipComponent, MemoryGalleryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './private-layout.component.html',
   styleUrl: './private-layout.component.css',
@@ -61,6 +63,7 @@ export class PrivateLayoutComponent {
   @ViewChild('switcherButton') private switcherButton?: ElementRef<HTMLButtonElement>;
 
   private readonly router = inject(Router);
+  protected readonly galleryPlace = signal(galleryPlaceFor(this.router.url));
   private readonly returns = inject(ReturnContext);
   readonly apps = [
     { label: 'Hub', href: '/hub', sections: [{ label: 'Agenda', link: '/hub/agenda' }] },
@@ -138,6 +141,7 @@ export class PrivateLayoutComponent {
         return;
       }
       if (!(event instanceof NavigationEnd)) return;
+      this.galleryPlace.set(galleryPlaceFor(event.urlAfterRedirects));
       this.closeMenu(false);
       this.closeSwitcher(false);
       this.tripSpend.sync();
