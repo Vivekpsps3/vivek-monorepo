@@ -419,32 +419,6 @@
       ]
     },
     {
-      "id": "QA-01",
-      "title": "Reconcile all twenty Town findings and thirty-one mutation survivors",
-      "parent_issues": [
-        304,
-        252,
-        318,
-        81
-      ],
-      "kind": "implementation",
-      "issue": 488,
-      "dependencies": [
-        "SCENE-04",
-        "SCENE-05",
-        "SCENE-06"
-      ],
-      "conflict_groups": [
-        "town-models",
-        "private-routes"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front",
-        "server_back"
-      ]
-    },
-    {
       "id": "QA-02",
       "title": "Review integrated visual, keyboard and touch acceptance",
       "parent_issues": [
