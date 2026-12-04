@@ -721,6 +721,12 @@
       "merge_sha": "93299f832a7d6c3853cb4f4163277874ef642fdb"
     },
     {
+      "id": "NOTE-04",
+      "issue": 425,
+      "merged_pr": 708,
+      "merge_sha": "6105463a4200d4c048c922160e27be50ee035df5"
+    },
+    {
       "id": "OPS-01",
       "issue": 272,
       "merged_pr": 323,

@@ -18,7 +18,7 @@ Add private dated note list and selected excerpt.
 - keep existing review and concepts distinct.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [NOTE-03 / #420](https://github.com/Vivekpsps3/vivek-monorepo/issues/420), [PIX-02 / #423](https://github.com/Vivekpsps3/vivek-monorepo/issues/423)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -74,4 +74,4 @@ Add private dated note list and selected excerpt.
 
 ## Scope tracker requirements
 
-See the assigned rows in the [requirements map](../../product-revamp/requirements.json).
+See the assigned rows in the [requirements map](../../../product-revamp/requirements.json).
