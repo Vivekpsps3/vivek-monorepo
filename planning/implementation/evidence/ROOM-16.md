@@ -2,7 +2,7 @@
 
 - Leaf issue and parent(s): [#470](https://github.com/Vivekpsps3/vivek-monorepo/issues/470) ROOM-16; parent [#304](https://github.com/Vivekpsps3/vivek-monorepo/issues/304). Roadmap [#134](https://github.com/Vivekpsps3/vivek-monorepo/issues/134) stays open. #277 was not edited.
 - Agent/context, branch/worktree: sole implementer for this leaf; `agent/room-16`; `/tmp/vivek-room-16`. The shared checkout was not edited. `/tmp/vivek-room-15-archive` and `agent/room-15-archive` were not touched. `queue.json`, `completed/registry.json`, and `roadmap.md` were not edited.
-- Base main SHA, current tested SHA: implementation base `a4c315a87ace07c8c0c6336e1b522fbcb573c149` is the merge of #712. Local gates below passed on this worktree before the implementation commit. The follow-up that names the tested SHA was rechecked with `make test-fast`.
+- Base main SHA, current tested SHA: implementation base `a4c315a87ace07c8c0c6336e1b522fbcb573c149` is the merge of #712. `make test-fast` passed on `e1a77c717dcf3a3df4387814ac053795c4404e0c` before this sentence named that commit. The follow-up that names it was rechecked with the same command.
 - Fresh-main/prerequisite/active-PR checks: SCENE-03, PHOTO-04, NOTE-04, HOME-06, and ROOM-15 are on this base. After the worktree was created, origin/main moved to `ae76377efd5ff70ac91ffe31ae38d09401c59d26` (PR #713), which only archives ROOM-15. That commit touches `queue.json`, `completed/registry.json`, and `completed/issues/ROOM-15.md`. This branch was not rebased. Claim comment: https://github.com/Vivekpsps3/vivek-monorepo/issues/470#issuecomment-7424332688
 
 ## Acceptance
@@ -42,7 +42,7 @@ Date membership for `/home/vivek/Deployments/obsidian-vault` is the owner's inst
 
 | Command | Tested SHA | Result |
 | --- | --- | --- |
-| `make test-fast` | worktree before the implementation commit, parent `a4c315a87ace07c8c0c6336e1b522fbcb573c149` | PASS. 135 unittest tests, doc paths, shared boundaries, e2e discovery. PATH used `/tmp/vivek-room-16/.venv/bin` |
+| `make test-fast` | `e1a77c717dcf3a3df4387814ac053795c4404e0c` | PASS. 135 unittest tests, doc paths, shared boundaries, e2e discovery. PATH used `/tmp/vivek-room-16/.venv/bin` |
 | `make lint-web` | same worktree | PASS |
 | `make typecheck-web` | same worktree | PASS |
 | `npm run test:web -- --watch=false --browsers=ChromeHeadlessCI` | same worktree | PASS. 884 SUCCESS |
@@ -51,7 +51,7 @@ Date membership for `/home/vivek/Deployments/obsidian-vault` is the owner's inst
 | `npx playwright test --config apps/web/e2e/playwright.config.ts` | same worktree | PASS. 383 passed |
 | `npx playwright test --project=suite` | same worktree | PASS. 118 passed |
 | `npx playwright test --project=travel apps/travel/e2e/harbor-rooms.spec.js` | same worktree | PASS. 5 passed |
-| `make test-fast` | follow-up that names the implementation SHA | recorded in that follow-up |
+| `make test-fast` | follow-up that names `e1a77c717dcf3a3df4387814ac053795c4404e0c` | PASS. Same 135 unittest tests after this sentence |
 
 `python3 planning/implementation/plan.py launch ROOM-16` names the docs and web_front commands. Server production files were not changed, so the server coverage gate was not required. The owner-vault pytest was not run. Browser proof stays on the synthetic vault. The real vault directory was not opened for a write.
 
