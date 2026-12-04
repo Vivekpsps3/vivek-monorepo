@@ -1,0 +1,46 @@
+<h1>Notes</h1>
+<p #statusText id="note-status" class="status" [class.error]="statusError()" role="status" tabindex="-1">{{ status() }}</p>
+@if (phase() === 'locked') {
+  <ui-button variant="primary" href="/finance/vault/unlock" [queryParams]="returnParams" label="Unlock Finance" />
+}
+@if (phase() === 'absent') {
+  <ui-button variant="primary" href="/finance/vault/setup" [queryParams]="returnParams" label="Create a Finance vault" />
+}
+@if (phase() === 'unknown') {
+  <ui-button variant="secondary" (clicked)="refresh()">Retry</ui-button>
+}
+@if (phase() === 'ready') {
+  <ui-card title="Connection" [headingLevel]="2">
+    <form novalidate (ngSubmit)="connect()">
+      <ui-input
+        #pathField
+        label="Vault directory"
+        inputId="note-path"
+        autocomplete="off"
+        hint="The directory is saved in Finance. Notes stay where they are."
+        [value]="path()"
+        (valueChange)="path.set($event)"
+        [disabled]="busy()" />
+      <div class="actions">
+        <ui-button type="submit" [disabled]="busy()" [busy]="busy()">Connect</ui-button>
+        @if (showRetry()) {
+          <ui-button type="button" variant="secondary" [disabled]="busy()" (clicked)="connect()">Retry</ui-button>
+        }
+        <ui-button type="button" variant="danger" (clicked)="disconnect()">Disconnect</ui-button>
+      </div>
+    </form>
+  </ui-card>
+  @if (notes().length) {
+    <ui-card title="Selected notes" [headingLevel]="2">
+      <ul class="notes">
+        @for (note of notes(); track note.id) {
+          <li [attr.data-note-id]="note.id">
+            <p class="note-title">{{ note.title }}</p>
+            <p class="note-file"><span class="label">File</span> {{ note.id }}</p>
+            <p class="note-excerpt">{{ note.excerpt }}</p>
+          </li>
+        }
+      </ul>
+    </ui-card>
+  }
+}

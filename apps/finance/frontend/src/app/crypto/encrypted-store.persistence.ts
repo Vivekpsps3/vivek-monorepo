@@ -24,6 +24,7 @@ export const FINANCE_COLLECTIONS = [
   'planning_profiles',
   'stock_lab_scenarios',
   'immich_connections',
+  'note_connections',
 ] as const;
 
 export type EncryptedCollection = (typeof FINANCE_COLLECTIONS)[number];
@@ -681,5 +682,55 @@ export class EncryptedRecordPersistence {
     const ids = Array.from(this.bags['immich_connections'].values()).map(row => row.id);
     if (!ids.length) return;
     await this.deleteMany('immich_connections', ids, options);
+  }
+
+  private noteRecord(data: unknown): { id: number; path: string } | null {
+    if (!data || typeof data !== 'object') return null;
+    const row = data as { id?: unknown; path?: unknown };
+    const id = Number(row.id);
+    if (!Number.isInteger(id) || id <= 0) return null;
+    if (typeof row.path !== 'string' || !row.path.trim()) return null;
+    return { id, path: row.path };
+  }
+
+  async readNoteConnection(): Promise<{ id: number; path: string } | null> {
+    await this.ensureLoaded();
+    const bag = this.bags['note_connections'];
+    const preferred = bag?.get('note_connection');
+    const envelope = preferred ?? (bag ? Array.from(bag.values())[0] : undefined);
+    return envelope ? this.noteRecord(envelope.data) : null;
+  }
+
+  async saveNoteConnection(
+    path: string,
+    options?: VaultWriteOptions,
+  ): Promise<{ id: number; path: string }> {
+    const payload: { id?: number; path: string } = { path };
+    const saved = await this.upsert('note_connections', payload, 'note_connection', undefined, options);
+    const generation = this.getSessionToken();
+    const stray = Array.from(this.bags['note_connections'].values())
+      .filter(row => row.client_id !== 'note_connection');
+    if (stray.length) {
+      this.assertSession(generation);
+      await firstValueFrom(this.vault.deleteRecords(stray.map(row => ({
+        collection: 'note_connections' as const,
+        client_id: row.client_id,
+        expected_revision: row.revision,
+      })), options));
+      this.assertSession(generation);
+      for (const row of stray) this.bags['note_connections'].delete(row.client_id);
+      this.bumpCollectionVersion('note_connections');
+      this.changesSubject.next({ collection: 'note_connections', source: 'local' });
+    }
+    const record = this.noteRecord(saved);
+    if (!record) throw new Error('Note connection could not be saved.');
+    return record;
+  }
+
+  async deleteNoteConnection(options?: VaultWriteOptions): Promise<void> {
+    await this.ensureLoaded({ ...options, reportRewriteFailure: true });
+    const ids = Array.from(this.bags['note_connections'].values()).map(row => row.id);
+    if (!ids.length) return;
+    await this.deleteMany('note_connections', ids, options);
   }
 }

@@ -582,4 +582,34 @@ describe('EncryptedStoreService', () => {
     await broken.injectRemote('immich_connections', { id: 1, origin: 'https://photos.synthetic.test', api_key: 5 }, 'immich_connection');
     expect(await broken.store.readImmichConnection()).toBeNull();
   });
+
+  it('stores a note vault directory as ciphertext and drops it from memory on clear', async () => {
+    const directory = '/tmp/synthetic-note-vault';
+    const { store, database, vault } = createStoreHarness();
+    await store.saveNoteConnection(directory);
+    expect(JSON.stringify(database)).not.toContain(directory);
+    const saved = await store.readNoteConnection();
+    expect(saved).toEqual(jasmine.objectContaining({ path: directory }));
+    await vault.encryptPayload({ id: 8, path: '/tmp/other-note-vault' }, 'note_connections', 'stray_note_1', 2, 1).then(cipher => {
+      database.push({
+        collection: 'note_connections', client_id: 'stray_note_1', ciphertext_b64: cipher,
+        schema_version: 2, key_version: 1, revision: 1, updated_at: '',
+      });
+    });
+    store.clear();
+    await store.saveNoteConnection(directory);
+    expect(database.filter(row => row.collection === 'note_connections').map(row => row.client_id)).toEqual(['note_connection']);
+    expect(JSON.stringify(database)).not.toContain(directory);
+    expect(JSON.stringify(database)).not.toContain('other-note-vault');
+    store.clear();
+    expect((await store.readNoteConnection())?.path).toBe(directory);
+    await store.deleteNoteConnection();
+    expect(await store.readNoteConnection()).toBeNull();
+    const other = createStoreHarness();
+    expect(await other.store.readNoteConnection()).toBeNull();
+    expect(JSON.stringify(other.database)).not.toContain(directory);
+    const broken = createStoreHarness();
+    await broken.injectRemote('note_connections', { id: 1, path: 5 }, 'note_connection');
+    expect(await broken.store.readNoteConnection()).toBeNull();
+  });
 });

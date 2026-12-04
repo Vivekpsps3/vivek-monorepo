@@ -164,7 +164,8 @@ service was created.
 
 ### Observed access
 
-This host has no Obsidian install and no vault the hosted app can read.
+This host has no Obsidian install. On 2026-12-03 no vault the hosted app could
+read was known. The owner named a directory on 2026-12-04; see Owner selection.
 
 - No `obsidian` binary on `PATH`, and no apt, snap, or Flatpak package.
 - No Obsidian process. No `~/.config/obsidian` registry.
@@ -181,18 +182,37 @@ This host has no Obsidian install and no vault the hosted app can read.
   configured. Sync help describes device sync, not a read API this app called.
 - A phone-only vault would not appear here. None was assumed.
 
-The repo's only Obsidian behavior is the weekly review's optional link in
+The bullets above are the 2026-12-03 install survey. On 2026-12-04 the owner
+named `/home/vivek/Deployments/obsidian-vault`. That directory contains
+`.obsidian/app.json`. It is still not an Obsidian installation: there is no
+`obsidian` binary or process. The config file stays excluded.
+
+The repo's only Obsidian behavior before NOTE-02 is the weekly review's optional link in
 `apps/web/src/app/town/health/review.ts`. The owner can type an `http`,
 `https`, or `obsidian:` URI. The encrypted review stores that string. It does
 not list, read, or create notes. This survey leaves that field alone.
 
-**External prerequisite (NOTE-01-A1).** A local-only vault is not readable by
-the hosted app. `obsidian://` and an absolute `path=` URI are device
-navigation. They do not return note text to a remote server. No HTTPS bridge,
-mounted read-only export, or browser import was found, so none is selected.
-The hosted state is `unavailable`. That is not an empty day and not a missing
-note. Next actor: the owner, to name a vault and one authorized read path.
-NOTE-02 must not invent a plugin, a port, a key, or a filesystem mount.
+**External prerequisite (NOTE-01-A1).** On 2026-12-03 a local-only vault was
+not readable by the hosted app. `obsidian://` and an absolute `path=` URI are
+device navigation. They do not return note text to a remote server. No HTTPS
+bridge, plugin, or browser import was found. None of those is selected.
+Obsidian itself is still not installed.
+
+**Owner selection (2026-12-04).** The owner named this local directory and
+selected it as the vault root:
+
+`/home/vivek/Deployments/obsidian-vault`
+
+It is a filesystem read-only export, not an Obsidian install, not an HTTPS
+plugin, and not a browser import. NOTE-02 reads that directory. It does not
+invent a port, a key, or a plugin, and it does not write the directory.
+Dot-segment paths and the `Excluded` folder stay out of excerpts. Notes
+outside that directory are not read. The published `YYYY-MM-DD` Daily Notes
+default was not read from an Obsidian config. A filename is not a confirmed
+memory date. Date membership stays NOTE-03. Disconnect, lock, and owner
+change drop cached excerpts and do not change the files. The directory path
+is stored as Finance vault ciphertext, the same way the photo connection
+stores its key. The path is configuration, not a note body.
 
 ### Contract (not observed on a live vault)
 
@@ -234,10 +254,11 @@ The URI returns no body. `x-success` requires Allow URI callbacks and is not a
 content channel. Pixels return context stays in this app. The weekly review
 link remains a typed URI, not this opener.
 
-**Private and excluded notes (NOTE-01-A2).** No folder and no frontmatter key
-were selected. The owner-selected set is empty. A note outside that set is
-`private-unselected` and is not excerpted. That is the private disposition
-until the owner names folders. Excluded files (Settings, Files and links),
+**Private and excluded notes (NOTE-01-A2).** On 2026-12-03 no folder and no
+frontmatter key were selected, so the owner-selected set was empty. A note
+outside the selected set is `private-unselected` and is not excerpted. On
+2026-12-04 the owner selected the vault root named above. Paths outside that
+directory stay unread. Excluded files (Settings, Files and links),
 Sync excluded folders, and any path segment that starts with `.` (including
 `.obsidian`) are `excluded`. Do not excerpt them and do not offer them in the
 app open list. `publish: false` is an Obsidian Publish flag. It was not
@@ -267,7 +288,10 @@ render an excluded or unselected note, and it must not write the original.
 
 ### Proposed flow (not selected)
 
-The shapes below were already proposed. This survey did not choose one.
+The shapes below were already proposed. The 2026-12-03 survey did not choose
+one. The 2026-12-04 owner selection is the local directory above. It is not a
+choice of these shapes as the product architecture. Obsidian itself is still
+not installed.
 
 | Shape | Enables | Tradeoff to settle |
 | --- | --- | --- |
