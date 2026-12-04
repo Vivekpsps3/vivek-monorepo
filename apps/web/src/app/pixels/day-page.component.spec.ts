@@ -1,5 +1,6 @@
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { todayIsoDate } from '@vivek/browser';
 import { Subject, of } from 'rxjs';
@@ -56,6 +57,9 @@ function dayFacts(date: string, name = 'Synthetic concept'): PixelDayFacts {
   };
 }
 
+@Component({ selector: 'app-legacy-return-room', standalone: true, template: 'Room after return' })
+class LegacyReturnRoom {}
+
 describe('Day page', () => {
   let load: jasmine.Spy<(request: PixelsLoadRequest) => Promise<PixelsLoadResult>>;
   let loadDay: jasmine.Spy<(date: string) => Promise<DayFactsResult>>;
@@ -81,6 +85,8 @@ describe('Day page', () => {
           { path: 'pixels/day', component: DayPageComponent },
           { path: 'pixels/life', component: DayPageComponent },
           { path: 'pixels', component: DayPageComponent },
+          { path: 'town/home/living', component: LegacyReturnRoom },
+          { path: 'town', component: LegacyReturnRoom },
         ]),
         { provide: PixelsDataService, useValue: { load, loadDay, changeAnnotation, financeCleared$, userChanged$ } },
         { provide: SessionService, useValue: { user$: of({ id: 1 }), cleared$: new Subject() } },
@@ -220,5 +226,54 @@ describe('Day page', () => {
     expect(el.textContent).not.toContain('Late harbor');
     expect(page?.snapshot()?.trips.map(trip => trip.title)).toEqual(['Leap harbor']);
     expect(page?.query()?.date).toBe('2024-03-01');
+  });
+
+  it('returns to the original room even when the day is invalid or the read fails', async () => {
+    const room = '/town/home/living?object=living-frame&date=2024-03-10';
+    const harness = await open(`/pixels/day?date=2024-02-31&next=${encodeURIComponent(room + '&note=vault-secret-marker')}`);
+    const el = harness.routeNativeElement as HTMLElement;
+    const link = el.querySelector('[data-legacy-return]') as HTMLAnchorElement;
+    expect(el.textContent).toContain('2024-02-31 is not a date.');
+    expect(el.textContent).toContain('Back to Living');
+    expect(link.getAttribute('href')).toContain('/town/home/living');
+    expect(link.getAttribute('href')).toContain('date=2024-03-10');
+    expect(link.getAttribute('href')).not.toContain('vault-secret-marker');
+    expect(el.querySelector('app-day-detail')).toBeNull();
+    expect(load).not.toHaveBeenCalled();
+
+    load.and.resolveTo({ status: 'unavailable' });
+    loadDay.and.resolveTo({ status: 'unavailable' });
+    await harness.navigateByUrl(`/pixels/day?date=2024-02-29&from=year&year=2024&next=${encodeURIComponent('/town')}`);
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    expect(el.querySelector('[data-legacy-return]')?.textContent).toContain('Back to Town');
+    expect(TestBed.inject(Router).url).toContain('date=2024-02-29');
+    userChanged$.next();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    expect(el.querySelector('[data-legacy-return]')?.getAttribute('href')).not.toContain('vault-secret-marker');
+    expect(el.querySelector('[data-legacy-return]')?.getAttribute('href')).toContain('/town');
+  });
+
+  it('ignores a day response that arrives after the legacy return', async () => {
+    const pending: Array<(result: DayFactsResult) => void> = [];
+    const lateLoads: Array<(result: PixelsLoadResult) => void> = [];
+    load.and.callFake(() => new Promise(resolve => { lateLoads.push(resolve); }));
+    loadDay.and.callFake(() => new Promise(resolve => { pending.push(resolve); }));
+    const harness = await open('/pixels/day?date=2024-02-29&from=year&year=2024&next=' + encodeURIComponent('/town'));
+    const el = harness.routeNativeElement as HTMLElement;
+    expect(el.querySelector('[data-legacy-return]')?.textContent).toContain('Back to Town');
+    expect(pending).toHaveSize(1);
+    (el.querySelector('[data-legacy-return]') as HTMLAnchorElement).click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    pending[0]!({ status: 'ready', facts: dayFacts('2024-02-29', 'Foreign concept vault-secret-marker') });
+    lateLoads[0]!({ status: 'ready', snapshot: snapshotFor({ from: '2024-02-29', to: '2024-02-29', profile: false, includeTrips: true, today: todayIsoDate() }) });
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+    const landed = harness.routeNativeElement as HTMLElement;
+    expect(landed.textContent).toContain('Room after return');
+    expect(landed.textContent).not.toContain('Foreign concept');
+    expect(landed.textContent).not.toContain('vault-secret-marker');
   });
 });

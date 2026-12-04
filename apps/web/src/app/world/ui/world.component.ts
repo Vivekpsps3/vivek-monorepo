@@ -28,7 +28,7 @@ import {
   financeVaultPresent,
   loadFinanceBudgetKept,
 } from '../../../../../finance/frontend/src/public-api';
-import { originRoute, readDateSelection } from '../../platform/date-visit';
+import { originRoute, queryValue, readDateSelection, worldVisitStays } from '../../platform/date-visit';
 import { SessionService } from '../../platform/session.service';
 import { FIXED_LOTS, weeksKeptRun, type TownResponse } from '../../town';
 import { loadTownHealthStages, type TownHealthStages } from '../../town/health';
@@ -501,7 +501,7 @@ export class WorldComponent {
     this.dateWork = new AbortController();
     const signal = AbortSignal.any([this.dateWork.signal, this.work.signal]);
     this.dateBusy.set(true);
-    this.writeSelectionQuery(week, includeDay ? date : null, replace);
+    this.writeSelectionQuery(week, includeDay ? date : null, replace, date);
     try {
       if (!this.weeksOldest().some(item => item.week === week)) {
         await this.controller.ensureWeek?.(week, signal);
@@ -525,7 +525,7 @@ export class WorldComponent {
       const index = this.weeksOldest().findIndex(item => item.week === week);
       this.selectedTile.set(tileOfDay(index, dayIndex(week, date)));
       if (recenter) this.move({ type: 'jump', week, day: dayIndex(week, date) });
-      this.writeSelectionQuery(week, includeDay ? date : null, replace);
+      this.writeSelectionQuery(week, includeDay ? date : null, replace, date);
       this.paint();
     } finally {
       if (id === this.navigationId) this.dateBusy.set(false);
@@ -761,11 +761,23 @@ export class WorldComponent {
   }
 
   private async restoreQuery(): Promise<void> {
-    const day = this.readDayQuery();
-    const week = this.readWeekQuery();
-    const validWeek = week && this.validDate(week);
-    const date = day && this.validDate(day) ? day : validWeek ? isoMonday(week) : this.serverToday();
-    await this.visitDate(date, true, day !== null || !validWeek);
+    const params = new URLSearchParams(this.location.path().split('?')[1] ?? '');
+    if (worldVisitStays(params)) {
+      const day = this.readDayQuery();
+      const week = this.readWeekQuery();
+      const validWeek = week && this.validDate(week);
+      const date = day && this.validDate(day) ? day : validWeek ? isoMonday(week) : this.serverToday();
+      await this.visitDate(date, true, day !== null || !validWeek);
+      return;
+    }
+    const visit = queryValue(params, 'visit');
+    const day = queryValue(params, 'day');
+    const week = queryValue(params, 'week');
+    const date = visit && this.validDate(visit) ? visit
+      : day && this.validDate(day) ? day
+      : week && this.validDate(week) ? isoMonday(week)
+      : this.serverToday();
+    await this.visitDate(date, true, true);
   }
 
   private move(command: CameraCommand): void {
@@ -877,11 +889,18 @@ export class WorldComponent {
     return new URLSearchParams(path.split('?')[1] ?? '').get('day');
   }
 
-  private writeSelectionQuery(week: string, day: string | null, replace: boolean): void {
+  private writeSelectionQuery(week: string, day: string | null, replace: boolean, civil = ''): void {
     const params = new URLSearchParams(this.location.path().split('?')[1] ?? '');
-    params.set('week', week);
-    if (day) params.set('day', day);
-    else params.delete('day');
+    if (worldVisitStays(params)) {
+      params.set('week', week);
+      if (day) params.set('day', day);
+      else params.delete('day');
+    } else {
+      params.delete('week');
+      params.delete('day');
+      const visit = civil || day || week;
+      if (visit) params.set('visit', visit);
+    }
     const query = params.toString();
     if (this.location.path() === `/town/world?${query}`) return;
     if (replace) this.location.replaceState('/town/world', query);

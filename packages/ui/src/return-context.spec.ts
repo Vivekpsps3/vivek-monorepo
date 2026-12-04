@@ -1,4 +1,4 @@
-import { isHealthEntryId, returnPath, vaultSetupHref, vaultUnlockHref } from './return-context';
+import { isHealthEntryId, isReturnTarget, returnPath, vaultSetupHref, vaultUnlockHref } from './return-context';
 
 describe('return context', () => {
   it('carries known date, collection and pagination coordinates', () => {
@@ -37,6 +37,8 @@ describe('return context', () => {
       '/finance/have?t=gallery&entry=town',
       '/finance/have?t=study&entry=town',
       '/town?building=treasury',
+      '/town?visit=2024-02-29&from=year&year=2024',
+      '/town?visit=2024-02-29&from=life&span=2024-02-26',
     ]) {
       expect(returnPath(path)).withContext(path).toBe(path);
     }
@@ -91,6 +93,20 @@ describe('return context', () => {
     expect(returnPath('/town/home/living?date=2024-03-10&room=gallery')).toBe('/town/home/living?date=2024-03-10');
     expect(returnPath('/travel/terminal?room=ferry&day=2024-03-10')).toBe('/travel/terminal?day=2024-03-10');
     expect(returnPath('/town/home/exterior?date=2024-03-10')).toBeNull();
+    expect(returnPath('/town?visit=2024-02-31&from=year&year=2024&note=secret')).toBe('/town?from=year&year=2024');
+    expect(returnPath('/town?visit=2024-02-29&note=secret')).toBe('/town?visit=2024-02-29');
+    const living = '/town/home/living?object=living-frame&date=2024-03-10';
+    const day = '/pixels/day?date=2024-02-29&from=year&year=2024&next=' + encodeURIComponent(living);
+    expect(returnPath(day)).toBe(day);
+    expect(new URL(returnPath(day)!, 'http://localhost').searchParams.get('next')).toBe(living);
+    expect(isReturnTarget(living)).toBeTrue();
+    expect(isReturnTarget('/town/world?day=2024-02-29')).toBeFalse();
+    expect(isReturnTarget('/pixels/day?date=2024-02-29&from=year&year=2024')).toBeFalse();
+    expect(isReturnTarget('/pixels/day?date=2024-02-29&next=' + encodeURIComponent('/town'))).toBeFalse();
+    expect(returnPath('/pixels/day?date=2024-02-31&from=year&year=2024')).toBe('/pixels/day?date=2024-02-31&from=year&year=2024');
+    expect(returnPath('/pixels/day?date=2024-02-29&next=/town&next=/hub')).toBe('/pixels/day?date=2024-02-29');
+    expect(returnPath('/pixels/day?date=2024-02-29&next=' + encodeURIComponent('/town/home/living?note=secret&date=2024-03-10')))
+      .toBe('/pixels/day?date=2024-02-29&next=' + encodeURIComponent('/town/home/living?date=2024-03-10'));
   });
 
   it('rejects external, unknown, and recursive authentication destinations', () => {

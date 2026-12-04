@@ -1,6 +1,11 @@
+import { returnPath } from '@vivek/ui';
+import { isoMonday } from '../world/logic/paging';
 import {
   LAYOUT_NOTE,
   formatVisitDay,
+  isoMondayDate,
+  legacyReturnLabel,
+  legacyWorldDestination,
   originLabel,
   originRoute,
   readDateSelection,
@@ -70,5 +75,139 @@ describe('date visit selection', () => {
     expect(visitSentence('future', '2026-12-01')).not.toContain('Nothing recorded');
     expect(visitSentence('unavailable', '2024-02-29')).not.toContain('Nothing recorded');
     expect(LAYOUT_NOTE).toContain('not reconstructed');
+  });
+});
+
+describe('legacy world dates', () => {
+  function destination(query: string, previous = '/'): string | null {
+    return legacyWorldDestination(new URLSearchParams(query), previous);
+  }
+
+  function params(path: string): URLSearchParams {
+    return new URL(path, 'http://localhost').searchParams;
+  }
+
+  it('uses the UTC Monday of World paging across leap, Sunday, year, and DST boundaries', () => {
+    const dates = [
+      '2024-02-25', '2024-02-26', '2024-02-29', '2000-02-29', '2026-01-01',
+      '2025-12-29', '2026-03-08', '2026-03-09', '2024-02-19',
+    ];
+    for (const iso of dates) expect(isoMondayDate(iso)).withContext(iso).toBe(isoMonday(iso));
+    expect(isoMondayDate('2024-02-29')).toBe('2024-02-26');
+    expect(isoMondayDate('2024-02-25')).toBe('2024-02-19');
+    expect(isoMondayDate('2026-01-01')).toBe('2025-12-29');
+    expect(isoMondayDate('2026-03-08')).toBe('2026-03-02');
+    expect(isoMondayDate('2026-03-09')).toBe('2026-03-09');
+  });
+
+  it('redirects a day to that Pixels day and a week to its Monday without a loop or a clock', () => {
+    const clock = Date.now;
+    Date.now = () => { throw new Error('legacy redirect read the clock'); };
+    try {
+      const leap = destination('day=2024-02-29')!;
+      expect(params(leap).get('date')).toBe('2024-02-29');
+      expect(params(leap).get('from')).toBe('year');
+      expect(params(leap).get('year')).toBe('2024');
+      expect(params(leap).get('next')).toBe('/town?visit=2024-02-29&from=year&year=2024');
+      expect(returnPath(leap)).toBe(leap);
+      expect(leap).not.toContain('/town/world');
+      expect(leap).not.toContain('2026-12-04');
+
+      const monday = destination('week=2026-03-09')!;
+      expect(params(monday).get('date')).toBe('2026-03-09');
+      expect(params(monday).get('year')).toBe('2026');
+      expect(monday).not.toContain('2026-03-02');
+
+      const yearBoundary = destination('week=2026-01-01')!;
+      expect(params(yearBoundary).get('date')).toBe('2025-12-29');
+      expect(params(yearBoundary).get('year')).toBe('2025');
+      expect(yearBoundary).not.toContain('year=2026');
+
+      expect(params(destination('week=2024-02-29')!).get('date')).toBe('2024-02-26');
+      expect(params(destination('week=2024-02-25')!).get('date')).toBe('2024-02-19');
+      expect(params(destination('week=2000-02-29')!).get('date')).toBe('2000-02-28');
+    } finally {
+      Date.now = clock;
+    }
+  });
+
+  it('keeps a valid day over a conflicting week and does not repair an invalid day', () => {
+    const conflict = destination('day=2024-02-29&week=2026-01-01')!;
+    expect(params(conflict).get('date')).toBe('2024-02-29');
+    expect(params(conflict).get('year')).toBe('2024');
+    expect(conflict).not.toContain('2025-12-29');
+
+    const invalid = destination('day=2023-02-29&week=2024-02-26')!;
+    expect(params(invalid).get('date')).toBe('2023-02-29');
+    expect(params(invalid).get('from')).toBeNull();
+    expect(params(invalid).get('year')).toBeNull();
+    expect(params(invalid).get('next')).toBe('/town');
+    expect(invalid).not.toContain('2024-02-26');
+    expect(returnPath(invalid)).toBe(invalid);
+
+    const leapCentury = destination('day=1900-02-29')!;
+    expect(params(leapCentury).get('date')).toBe('1900-02-29');
+    expect(params(leapCentury).get('from')).toBeNull();
+
+    const repeated = new URLSearchParams();
+    repeated.append('day', '2024-02-29');
+    repeated.append('day', '2024-03-01');
+    repeated.append('week', '2024-02-26');
+    const duplicate = legacyWorldDestination(repeated, '/')!;
+    expect(duplicate.startsWith('/pixels/day')).toBeTrue();
+    expect(params(duplicate).has('date')).toBeFalse();
+    expect(duplicate).not.toContain('2024-02-26');
+
+    const empty = destination('day=&week=2024-02-26')!;
+    expect(params(empty).has('date')).toBeFalse();
+    expect(empty).not.toContain('2024-02-26');
+
+    const unsafe = destination('day=../vault-secret-marker&note=vault-secret-marker')!;
+    expect(unsafe).not.toContain('vault-secret-marker');
+    expect(unsafe).not.toContain('note=');
+    expect(params(unsafe).has('date')).toBeFalse();
+  });
+
+  it('stays for a scene visit and returns to the original room without private fields', () => {
+    expect(destination('day=2024-02-29&from=year&year=2024&visit=2024-02-29')).toBeNull();
+    expect(destination('day=2024-02-29&from=life&span=2024-02-29&visit=2024-02-29')).toBeNull();
+    expect(destination('visit=2026-10-12')).toBeNull();
+    expect(destination('note=vault-secret-marker')).toBeNull();
+    expect(destination('')).toBeNull();
+
+    const both = new URLSearchParams();
+    both.append('from', 'year');
+    both.append('from', 'life');
+    both.append('day', '2024-02-29');
+    expect(legacyWorldDestination(both, '/')).not.toBeNull();
+    expect(destination('day=2024-02-29&from=Year')).not.toBeNull();
+
+    const room = '/town/home/living?object=living-frame&date=2024-03-10';
+    const opened = destination('day=2024-02-29&note=vault-secret-marker', `${room}&note=vault-secret-marker`)!;
+    expect(params(opened).get('date')).toBe('2024-02-29');
+    expect(params(opened).get('next')).toBe(room);
+    expect(opened).not.toContain('vault-secret-marker');
+    expect(returnPath(opened)).toBe(opened);
+
+    const explicit = destination(
+      `day=2024-02-29&next=${encodeURIComponent(room + '&note=vault-secret-marker')}`,
+      '/',
+    )!;
+    expect(params(explicit).get('next')).toBe(room);
+    expect(explicit).not.toContain('vault-secret-marker');
+
+    const inAppWins = destination(`week=2026-01-01&next=${encodeURIComponent('/town')}`, room)!;
+    expect(params(inAppWins).get('date')).toBe('2025-12-29');
+    expect(params(inAppWins).get('next')).toBe(room);
+
+    expect(legacyReturnLabel(room)).toBe('Back to Living');
+    expect(legacyReturnLabel('/town/home/study?date=2024-03-10')).toBe('Back to Study');
+    expect(legacyReturnLabel('/town/home/bedroom')).toBe('Back to Bedroom');
+    expect(legacyReturnLabel('/town/home/courtyard')).toBe('Back to Courtyard');
+    expect(legacyReturnLabel('/travel/terminal?room=gallery&day=2024-03-10')).toBe('Back to Terminal');
+    expect(legacyReturnLabel('/pixels/life?span=2024-02-29')).toBe('Back to this life week');
+    expect(legacyReturnLabel('/pixels?year=2024')).toBe('Back to Pixels');
+    expect(legacyReturnLabel('/town?visit=2024-02-29&from=year&year=2024')).toBe('Back to Town');
+    expect(legacyReturnLabel('/hub')).toBe('Back');
   });
 });

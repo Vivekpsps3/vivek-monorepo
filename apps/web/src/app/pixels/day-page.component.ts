@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, type ParamMap } from '@angular/router';
 import { todayIsoDate } from '@vivek/browser';
-import { ReturnContext, UiStateComponent, returnPath, type HubCardState } from '@vivek/ui';
+import { ReturnContext, ReturnLinkDirective, UiStateComponent, isReturnTarget, returnPath, type HubCardState } from '@vivek/ui';
+import { legacyReturnLabel } from '../platform/date-visit';
 import { KeepsakeShelfComponent } from '../town/keepsake-shelf.component';
 import { DayDetailComponent } from './day-detail.component';
 import { dayOriginPath, parseDayQuery, type DayQuery } from './day-route';
@@ -16,7 +17,7 @@ export type DatedKeepsakes = NonNullable<ReturnType<KeepsakeShelfComponent['shel
 @Component({
   selector: 'app-pixels-day',
   standalone: true,
-  imports: [DayDetailComponent, KeepsakeShelfComponent, UiStateComponent],
+  imports: [DayDetailComponent, KeepsakeShelfComponent, ReturnLinkDirective, UiStateComponent],
   templateUrl: './day-page.component.html',
   styleUrl: './pixels.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,6 +32,8 @@ export class DayPageComponent {
   readonly today = todayIsoDate();
   readonly notice = signal<string | null>(null);
   readonly query = signal<DayQuery | null>(null);
+  readonly returnTo = signal<string | null>(null);
+  readonly returnLabel = computed(() => legacyReturnLabel(this.returnTo() ?? ''));
   private readonly phase = signal<HubCardState>('loading');
   readonly snapshot = signal<PixelsSnapshot | null>(null);
   readonly facts = signal<PixelDayFacts | null>(null);
@@ -64,6 +67,7 @@ export class DayPageComponent {
       this.dayRequest += 1;
     });
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
+      this.returnTo.set(this.legacyReturn(params));
       const parsed = parseDayQuery({
         date: params.get('date'),
         from: params.get('from'),
@@ -122,6 +126,15 @@ export class DayPageComponent {
 
   protected reloadFacts(): void {
     this.loadFacts(this.query()?.date ?? null);
+  }
+
+  private legacyReturn(params: ParamMap): string | null {
+    const values = params.getAll('next');
+    if (values.length !== 1) return null;
+    const raw = values[0].trim();
+    if (!raw) return null;
+    const path = returnPath(raw.split('#')[0] ?? '');
+    return path && isReturnTarget(path) ? path : null;
   }
 
   private loadFacts(date: string | null): void {

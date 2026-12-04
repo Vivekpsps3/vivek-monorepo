@@ -1,3 +1,5 @@
+import { isReturnTarget, returnPath } from '@vivek/ui';
+
 /** One visit: a Year day, or a birthday-relative Life week. Not both. */
 export type DateSelection =
   | { kind: 'year'; year: string; day: string }
@@ -147,4 +149,112 @@ function readYear(dated: string | null, year: string | null): SelectionRead {
   if (year !== null && !YEAR.test(year)) return { status: 'invalid', notice: `${year} is not a year.` };
   const yearText = year && YEAR.test(year) ? year : dated.slice(0, 4);
   return { status: 'ready', selection: { kind: 'year', year: yearText, day: dated } };
+}
+
+const DAY_MS = 86_400_000;
+const LEGACY_TOKEN = /^[A-Za-z0-9._:-]{1,40}$/;
+
+/** ISO Monday (UTC). Matches World paging; kept here so this redirect does not import World. */
+export function isoMondayDate(iso: string): string {
+  const utc = Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)));
+  const weekday = new Date(utc).getUTCDay();
+  return new Date(utc - ((weekday + 6) % 7) * DAY_MS).toISOString().slice(0, 10);
+}
+
+/** One trimmed value, or null when the key is missing, blank, or repeated. */
+export function queryValue(params: URLSearchParams, key: string): string | null {
+  const values = params.getAll(key).map(value => value.trim());
+  if (values.length !== 1 || values[0] === '') return null;
+  return values[0];
+}
+
+/** Scene-10 visits stay on World. `from` must be exactly `year` or `life` once. */
+export function worldVisitStays(params: URLSearchParams): boolean {
+  const from = queryValue(params, 'from');
+  return from === 'year' || from === 'life';
+}
+
+/**
+ * Legacy `/town/world?day=` or `week=` destination, or null when World should stay.
+ * A valid day wins over week. An invalid day does not fall through to week.
+ * The result is a canonical Pixels path, never World, and carries no private fields.
+ */
+export function legacyWorldDestination(params: URLSearchParams, previous: string): string | null {
+  if (worldVisitStays(params)) return null;
+  if (params.getAll('day').length === 0 && params.getAll('week').length === 0) return null;
+  const { date, token } = legacyDate(params);
+  return pixelsDayUrl(date, token, chosenReturn(params, previous, date));
+}
+
+export function legacyReturnLabel(path: string): string {
+  switch (path.split(/[?#]/)[0]) {
+    case '/town/home/living': return 'Back to Living';
+    case '/town/home/study': return 'Back to Study';
+    case '/town/home/bedroom': return 'Back to Bedroom';
+    case '/town/home/courtyard': return 'Back to Courtyard';
+    case '/travel/terminal': return 'Back to Terminal';
+    case '/pixels/life': return 'Back to this life week';
+    case '/pixels': return 'Back to Pixels';
+    case '/town': return 'Back to Town';
+    default: return 'Back';
+  }
+}
+
+function legacyDate(params: URLSearchParams): { date: string | null; token: string | null } {
+  if (params.getAll('day').length > 0) {
+    const day = queryValue(params, 'day');
+    if (day && isIsoDate(day)) return { date: day, token: null };
+    if (day && LEGACY_TOKEN.test(day)) return { date: null, token: day };
+    return { date: null, token: null };
+  }
+  const week = queryValue(params, 'week');
+  if (week && isIsoDate(week)) return { date: isoMondayDate(week), token: null };
+  if (week && LEGACY_TOKEN.test(week)) return { date: null, token: week };
+  return { date: null, token: null };
+}
+
+function canonicalReturn(value: string): string | null {
+  const path = returnPath(value.split('#')[0] ?? '');
+  return path && isReturnTarget(path) ? path : null;
+}
+
+function chosenReturn(params: URLSearchParams, previous: string, date: string | null): string | null {
+  const fromPrevious = canonicalReturn(previous);
+  if (fromPrevious) return fromPrevious;
+  if (params.getAll('next').length === 1) {
+    const raw = params.get('next')?.trim() ?? '';
+    const fromNext = raw ? canonicalReturn(raw) : null;
+    if (fromNext) return fromNext;
+  }
+  return townFallback(date);
+}
+
+function townFallback(date: string | null): string | null {
+  if (date && isIsoDate(date)) {
+    const params = new URLSearchParams();
+    params.set('visit', date);
+    params.set('from', 'year');
+    const year = date.slice(0, 4);
+    if (YEAR.test(year)) params.set('year', year);
+    const path = returnPath(`/town?${params.toString()}`);
+    if (path && isReturnTarget(path) && new URL(path, 'http://localhost').searchParams.get('visit') === date) return path;
+  }
+  return isReturnTarget('/town') ? '/town' : null;
+}
+
+function pixelsDayUrl(date: string | null, token: string | null, next: string | null): string {
+  const params = new URLSearchParams();
+  if (date && isIsoDate(date)) {
+    params.set('date', date);
+    params.set('from', 'year');
+    const year = date.slice(0, 4);
+    if (YEAR.test(year)) params.set('year', year);
+  } else if (token && LEGACY_TOKEN.test(token)) {
+    params.set('date', token);
+  }
+  if (next) params.set('next', next);
+  const built = params.toString() ? `/pixels/day?${params.toString()}` : '/pixels/day';
+  const canonical = returnPath(built);
+  if (!canonical || canonical.split('?')[0] === '/town/world') return '/pixels/day';
+  return canonical;
 }

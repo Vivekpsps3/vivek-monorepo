@@ -99,5 +99,5 @@ export {
   type PixelApp,
   type SundayWeekScore,
 } from '../pixels/pixels-score';
-export { ReturnContext, currentVaultReturn, isHealthEntryId, isReturnDate, returnPath, vaultReturnQuery, vaultSetupHref, vaultUnlockHref } from './return-context';
+export { ReturnContext, currentVaultReturn, isHealthEntryId, isReturnDate, isReturnTarget, returnPath, vaultReturnQuery, vaultSetupHref, vaultUnlockHref } from './return-context';
 export { ReturnLinkDirective } from './ui-page-header/return-link.directive';
