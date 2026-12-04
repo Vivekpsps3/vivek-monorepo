@@ -2,7 +2,7 @@
 
 - Leaf issue and parent(s): [#486](https://github.com/Vivekpsps3/vivek-monorepo/issues/486) MERGE-02; parents [#304](https://github.com/Vivekpsps3/vivek-monorepo/issues/304), [#307](https://github.com/Vivekpsps3/vivek-monorepo/issues/307), [#310](https://github.com/Vivekpsps3/vivek-monorepo/issues/310). Roadmap [#134](https://github.com/Vivekpsps3/vivek-monorepo/issues/134) stays open. #277 was not edited.
 - Agent/context, branch/worktree: sole implementer for this leaf; `agent/merge-02`; `/tmp/vivek-merge-02`. The shared checkout was not edited. `/tmp/vivek-room-16-archive` and `agent/room-16-archive` were not touched. `queue.json`, `completed/registry.json`, and `roadmap.md` were not edited.
-- Base main SHA, current tested SHA: implementation base `18edefa6bedfa149a515417db54ef0cdfdf69c3d` is the merge of #714. The gates below ran on that working tree before the implementation commit. The follow-up names that commit.
+- Base main SHA, current tested SHA: implementation base `18edefa6bedfa149a515417db54ef0cdfdf69c3d` is the merge of #714. `make test-fast` passed on `ba057fb59602d1b4102b8b2afc541cddb9c1b516` before this sentence named that commit. The follow-up that names it was rechecked with the same command.
 - Fresh-main/prerequisite/active-PR checks: MERGE-01, SCENE-10, PIX-02, ROOM-15, and ROOM-16 are on this base. After the worktree was created, origin/main moved to `96d3bcaf6561e3e6622af4e52f9ea1a8bfbb86a9` (PR #715), which only archives ROOM-16. That commit touches `queue.json`, `completed/registry.json`, and moves `issues/ROOM-16.md` into `completed/issues/`. This branch was not rebased. Claim comment: https://github.com/Vivekpsps3/vivek-monorepo/issues/486#issuecomment-7426506398
 
 ## Acceptance
@@ -45,14 +45,14 @@ No layout room and no migration were added. The Library study and the Home and T
 
 | Command | Tested SHA | Result |
 | --- | --- | --- |
-| `make test-fast` | working tree before the implementation commit | PASS. 135 unittest tests, doc paths, shared boundaries, e2e discovery. Town files=33. PATH used `/tmp/vivek-merge-02/.venv/bin` |
-| `make lint-web` | same working tree | PASS |
-| `make typecheck-web` | same working tree | PASS |
+| `make test-fast` | `ba057fb59602d1b4102b8b2afc541cddb9c1b516` | PASS. 135 unittest tests, doc paths, shared boundaries, e2e discovery. Town files=33. PATH used `/tmp/vivek-merge-02/.venv/bin` |
+| `make lint-web` | same product tree | PASS |
+| `make typecheck-web` | same product tree | PASS |
 | `npm run test:web -- --watch=false --browsers=ChromeHeadlessCI` | same product tree | PASS. 892 SUCCESS |
 | `npx ng build web --configuration production` and `node scripts/write-release-manifest.mjs` | same product tree | PASS. Initial total 782.25 kB. Budget was not raised. Release `109b12a220c9d82682dbe756c6856a0d4772f4dcf7a0cacfcc52cd856c26799a` |
 | `npx playwright test --config apps/web/e2e/playwright.config.ts` | same product tree | PASS. 392 passed (3.8m), including 9 legacy redirect tests |
 | `npx playwright test --project=suite` | same product tree | PASS. 118 passed (1.2m) |
-| `make test-fast` | follow-up that names the implementation commit | recorded by that follow-up |
+| `make test-fast` | follow-up that names `ba057fb59602d1b4102b8b2afc541cddb9c1b516` | PASS. Same 135 unittest tests after this sentence |
 
 `python3 planning/implementation/plan.py launch MERGE-02` names the docs and web_front commands. Server production files were not changed, so the server coverage gate was not required. `make build-frontends` passed earlier on this product tree. The last web production rebuild after the redirect tests wrote the same release id. The owner vault was not opened for a write.
 
