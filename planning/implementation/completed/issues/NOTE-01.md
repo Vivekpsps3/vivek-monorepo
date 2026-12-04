@@ -18,7 +18,7 @@ Determine read-only bridge/export/import capability on the owner's devices.
 - keep Obsidian authoritative.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. No new leaf prerequisite.
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
