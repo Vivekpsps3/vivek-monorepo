@@ -22,7 +22,7 @@
           @for (entry of rooms; track entry.id) {
             <li>
               <a class="action" [attr.data-home-link]="entry.id" [routerLink]="['/town/home', entry.id]"
-                [queryParams]="furnitureQuery()"
+                [queryParams]="roomQuery()"
                 [attr.aria-current]="entry.id === room()?.id ? 'page' : null">{{ entry.label }}</a>
             </li>
           }

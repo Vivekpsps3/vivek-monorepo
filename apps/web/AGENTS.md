@@ -24,7 +24,7 @@ uses bounded summary windows and authoritative saved dates. Reminder PATCH uses
 every ReminderIn field.
 
 Account forms share `platform/auth/account-error.ts` for safe copy and Retry-After;
-keep username validation with `@vivek/auth`. Note open links live in platform.
+keep username validation with `@vivek/auth`. Note and photo links live in platform.
 
 The shell owns global shortcuts. Hub Quick add opens existing editors and uses
 browser-local transaction dates and owner-bound vault return for Health.

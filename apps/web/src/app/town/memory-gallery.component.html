@@ -1,0 +1,85 @@
+<section
+  class="memory-gallery"
+  data-memory-gallery
+  [attr.data-gallery-place]="place()"
+  [attr.data-gallery-day]="selectedDay()"
+  aria-labelledby="dated-memories-title"
+>
+  <h2 id="dated-memories-title">Dated memories</h2>
+  <p class="status" role="status">{{ tripStatus() }}</p>
+  <button type="button" [disabled]="tripBusy()" (click)="retryTrips()">Retry trip days</button>
+  @if (tripDays().length) {
+    <ul class="days">
+      @for (day of tripDays(); track day.tripId + day.day) {
+        <li>
+          <button type="button" [attr.aria-pressed]="pressed(day) ? 'true' : 'false'" (click)="choose(day)">{{ dayLabel(day) }}</button>
+        </li>
+      }
+    </ul>
+  }
+  @if (!selectedDay()) {
+    <p>Choose a saved trip day.</p>
+  } @else {
+    <section aria-label="Photos">
+      <h3>Photos</h3>
+      <p #photoStatusLine class="status" role="status" tabindex="-1">{{ photoStatus() }}</p>
+      @if (photoActions()) {
+        <button type="button" [disabled]="photoBusy()" (click)="retryPhotos()">Read photos again</button>
+      }
+      <ul class="frames" data-photo-frames>
+        @for (frame of photoFrames(); track trackPhoto($index, frame)) {
+          <li data-memory-frame [attr.data-frame-state]="frame.kind" [attr.data-photo-id]="frame.kind === 'photo' ? frame.id : null">
+            @if (frame.kind === 'photo') {
+              <p>{{ frame.clock }}</p>
+              @if (frame.thumbUrl) {
+                <img [src]="frame.thumbUrl" [alt]="'Photo at ' + frame.clock" />
+              }
+              @if (photoHref(frame.id); as href) {
+                <a [href]="href" target="_blank" rel="noopener noreferrer" (click)="remember()">Open photo at {{ frame.clock }} in Immich</a>
+              }
+            } @else if (frame.kind === 'empty') {
+              <p>No photos on this day.</p>
+            } @else {
+              <p>Neutral frame</p>
+              <p>No photo is saved.</p>
+            }
+          </li>
+        }
+      </ul>
+      @if (photoCursor()) {
+        <button type="button" [disabled]="photoBusy()" (click)="showMorePhotos()">Show more photos</button>
+      }
+    </section>
+    <section aria-label="Notes">
+      <h3>Notes</h3>
+      <p #noteStatusLine class="status" role="status" tabindex="-1">{{ noteStatus() }}</p>
+      @if (noteTruncated()) {
+        <p>Not every note was loaded.</p>
+      }
+      @if (noteActions()) {
+        <button type="button" [disabled]="noteBusy()" (click)="retryNotes()">Read notes again</button>
+      }
+      <ul class="frames" data-note-frames>
+        @for (frame of noteFrames(); track trackNote($index, frame)) {
+          <li data-memory-frame [attr.data-frame-state]="frame.kind" [attr.data-note-id]="frame.kind === 'note' ? frame.id : null">
+            @if (frame.kind === 'note') {
+              <p data-frame-title>{{ frame.title }}</p>
+              <p data-frame-excerpt>{{ frame.excerpt }}</p>
+              @if (frame.href; as href) {
+                <a [href]="href" target="_blank" rel="noopener noreferrer" (click)="remember()">Open {{ frame.title }} in Obsidian</a>
+              }
+            } @else if (frame.kind === 'empty') {
+              <p>No note is saved for this day. Nothing was created.</p>
+            } @else {
+              <p>Neutral frame</p>
+              <p>No note is saved.</p>
+            }
+          </li>
+        }
+      </ul>
+      @if (moreNotes()) {
+        <button type="button" (click)="showMoreNotes()">Show more notes</button>
+      }
+    </section>
+  }
+</section>

@@ -245,5 +245,236 @@ for (const { width, height, theme, touch } of [
       expect(layoutPuts).toEqual([]);
       await page.screenshot({ path: info.outputPath(`missing-${theme}.png`) });
     });
+
+    test('pages a trip day and clears private frames without deleting the layout', async ({ page }, info) => {
+      test.setTimeout(240_000);
+      const cursors: Array<string | null> = [];
+      let noteDays = 0;
+      let noteDeletes = 0;
+      const layoutPuts: string[] = [];
+      const excluded = { locked: 0, trash: 0, hidden: 0, archive: 0, partner: 0 };
+      await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
+      await page.route('**/api/notes/vault/**', async route => {
+        const request = route.request();
+        if (request.method() === 'DELETE') noteDeletes += 1;
+        const url = request.url();
+        const body = request.postData() ?? '';
+        expect(url).not.toContain(PATH);
+        expect(url).not.toContain(KEY);
+        expect(body).not.toContain('Cedar note');
+        if (url.includes('/probe')) {
+          await route.fulfill({ json: { state: 'connected' } });
+          return;
+        }
+        if (url.includes('/day')) {
+          noteDays += 1;
+          const day = (JSON.parse(body) as { day?: string }).day ?? '2024-03-10';
+          const notes = Array.from({ length: 10 }, (_, index) => {
+            const name = String(index + 1).padStart(2, '0');
+            return {
+              id: `notes/cedar-${name}.md`,
+              identity: `21:${index + 1}`,
+              title: `Cedar note ${name}`,
+              excerpt: `Synthetic cedar ${name}`,
+              dates: [{ day, source: 'frontmatter' }],
+            };
+          });
+          await route.fulfill({ json: { state: 'ready', created: false, truncated: true, notes } });
+          return;
+        }
+        await route.fulfill({
+          json: {
+            state: 'ready',
+            excluded: false,
+            truncated: false,
+            notes: [{
+              id: 'notes/harbor.md',
+              identity: '12:34',
+              title: 'Harbor morning note',
+              excerpt: 'Synthetic cedar excerpt',
+              dates: [{ day: '2024-03-10', source: 'frontmatter' }],
+            }],
+          },
+        });
+      });
+      await page.route('**/api/photos/immich/**', async route => {
+        const request = route.request();
+        const url = request.url();
+        expect(url).not.toContain(KEY);
+        if (url.includes('/probe')) {
+          await route.fulfill({
+            json: { state: 'connected', origin: ORIGIN, version: '3.3.5', immich_user_id: 'abc' },
+          });
+          return;
+        }
+        if (url.includes('/day')) {
+          const payload = JSON.parse(request.postData() ?? '{}') as { cursor?: string };
+          const cursor = typeof payload.cursor === 'string' ? payload.cursor : null;
+          cursors.push(cursor);
+          const assets = cursor === 'page-2'
+            ? [{ id: 'asset-c', file_created_at: '2024-03-10T18:05:00.000Z', local_offset_hours: -8, capture_clock: '10:05' }]
+            : [
+              { id: 'asset-a', file_created_at: '2024-03-10T16:15:00.000Z', local_offset_hours: -8, capture_clock: '08:15' },
+              { id: 'asset-b', file_created_at: '2024-03-10T17:20:00.000Z', local_offset_hours: -8, capture_clock: '09:20' },
+            ];
+          await route.fulfill({
+            json: {
+              state: 'ready',
+              assets,
+              next_cursor: cursor === 'page-2' ? null : 'page-2',
+              total: 3,
+              empty: false,
+              missing_capture_date: 0,
+              excluded,
+            },
+          });
+          return;
+        }
+        await route.fulfill({ status: 200, contentType: 'image/png', body: PNG });
+      });
+      await page.route('**/api/town/layouts/**', async route => {
+        if (route.request().method() === 'PUT') layoutPuts.push(route.request().postData() ?? '');
+        await route.fulfill({
+          json: { room_id: 'living', revision: 1, items: starterHomeLayout('living') },
+        });
+      });
+      await page.route('**/travel/api/home**', async route => {
+        await route.fulfill({
+          json: {
+            in_progress: [{
+              id: 4,
+              title: 'Paper coast',
+              start_date: '2024-03-10',
+              end_date: '2024-03-11',
+              status: 'planning',
+              days: [
+                { on_date: '2024-03-10', city: 'Harbor' },
+                { on_date: '2024-03-11', city: 'Harbor' },
+              ],
+            }],
+            upcoming: [],
+            past: [],
+          },
+        });
+      });
+      await page.route('**/travel/api/memories**', async route => {
+        await route.fulfill({
+          json: {
+            source: 'travel', zone: 'UTC', cap: 50, total: 0, included: 0,
+            truncated: false, notice: '', differences: [], memories: [],
+          },
+        });
+      });
+      const vault = await syntheticVault(page);
+      await vault.open('/hub');
+      await connectNotes(page, touch);
+      await connectPhotos(page, touch);
+      await push(page, '/town/home/living?date=2024-03-10');
+      const gallery = page.locator('app-memory-gallery');
+      await expect(gallery.getByRole('heading', { name: 'Dated memories' })).toBeVisible({ timeout: 20_000 });
+      const dayButton = gallery.getByRole('button', { name: 'Show memory day 2024-03-10, Paper coast, Harbor', exact: true });
+      await expect(dayButton).toHaveAttribute('aria-pressed', 'true');
+      await atLeast44(dayButton);
+      await expect(gallery.getByText('Not every note was loaded.')).toBeVisible();
+      await expect(gallery.locator('[data-photo-id="asset-c"]')).toHaveCount(0);
+      await expect(gallery.locator('[data-note-id="notes/cedar-09.md"]')).toHaveCount(0);
+      expect(cursors.every(cursor => cursor == null)).toBeTruthy();
+      const noted = noteDays;
+      const photoLink = gallery.getByRole('link', { name: 'Open photo at 08:15 in Immich', exact: true });
+      const noteLink = gallery.getByRole('link', { name: 'Open Cedar note 01 in Obsidian', exact: true });
+      await expect(photoLink).toHaveAttribute('href', `${ORIGIN}/photos/asset-a`);
+      await expect(photoLink).toHaveAttribute('target', '_blank');
+      await expect(noteLink).toHaveAttribute('href', 'obsidian://open?vault=synthetic-note-vault&file=notes%2Fcedar-01.md');
+      await atLeast44(photoLink);
+      expect((await new AxeBuilder({ page }).include('app-memory-gallery').analyze()).violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+      const motion = await gallery.evaluate(node => getComputedStyle(node).animationName);
+      expect(motion === 'none' || motion === '').toBeTruthy();
+      await page.screenshot({ path: info.outputPath(`gallery-home-${theme}.png`), fullPage: true });
+
+      await activate(gallery.getByRole('button', { name: 'Show more photos', exact: true }), touch);
+      await expect(gallery.locator('[data-photo-id="asset-c"]')).toBeVisible();
+      await expect(gallery.getByRole('link', { name: 'Open photo at 10:05 in Immich' })).toHaveAttribute('href', `${ORIGIN}/photos/asset-c`);
+      expect(cursors).toContain('page-2');
+      await activate(gallery.getByRole('button', { name: 'Show more notes', exact: true }), touch);
+      await expect(gallery.locator('[data-note-id="notes/cedar-09.md"]')).toBeVisible();
+      await expect(gallery.locator('[data-note-id="notes/cedar-10.md"]')).toBeVisible();
+      expect(noteDays).toBe(noted);
+
+      await activate(page.locator('[data-home-link="study"]'), touch);
+      await expect(page).toHaveURL(/\/town\/home\/study/);
+      expect(new URL(page.url()).searchParams.get('date')).toBe('2024-03-10');
+      await activate(page.locator('[data-home-link="living"]'), touch);
+      await activate(page.locator('[data-object="living-frame"]'), touch);
+      expect(new URL(page.url()).searchParams.get('date')).toBe('2024-03-10');
+      expect(new URL(page.url()).searchParams.get('object')).toBe('living-frame');
+
+      await push(page, '/travel/terminal?room=gallery&day=2024-03-10&trip=4');
+      await expect(gallery.locator('[data-memory-gallery]')).toHaveAttribute('data-gallery-place', 'terminal', { timeout: 20_000 });
+      await expect(page.getByRole('heading', { level: 1, name: 'Souvenir gallery', exact: true })).toBeVisible();
+      expect(new URL(page.url()).searchParams.get('room')).toBe('gallery');
+      const nextDay = gallery.getByRole('button', { name: 'Show memory day 2024-03-11, Paper coast, Harbor', exact: true });
+      await atLeast44(nextDay);
+      await activate(nextDay, touch);
+      await expect(page).toHaveURL(/room=gallery/);
+      expect(new URL(page.url()).searchParams.get('day')).toBe('2024-03-11');
+      expect(new URL(page.url()).searchParams.get('room')).toBe('gallery');
+      const terminalPhoto = gallery.getByRole('link', { name: 'Open photo at 08:15 in Immich', exact: true });
+      await expect(terminalPhoto).toHaveAttribute('href', `${ORIGIN}/photos/asset-a`);
+      const popupPromise = page.waitForEvent('popup', { timeout: 3_000 }).catch(() => null);
+      await activate(terminalPhoto, touch);
+      const popup = await popupPromise;
+      expect(new URL(page.url()).searchParams.get('room')).toBe('gallery');
+      expect(new URL(page.url()).searchParams.get('day')).toBe('2024-03-11');
+      if (popup) await popup.close().catch(() => undefined);
+      expect((await new AxeBuilder({ page }).include('app-memory-gallery').analyze()).violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+      await page.screenshot({ path: info.outputPath(`gallery-terminal-${theme}.png`), fullPage: true });
+
+      await push(page, '/settings/photos');
+      await activate(page.getByRole('button', { name: 'Disconnect', exact: true }), touch);
+      const photoDialog = page.getByRole('dialog', { name: 'Disconnect photos?' });
+      await activate(photoDialog.getByRole('button', { name: 'Disconnect', exact: true }), touch);
+      await expect(photoDialog).toBeHidden();
+      await push(page, '/town/home/living?date=2024-03-10');
+      await expect(gallery.getByText('Photos are not connected.')).toBeVisible({ timeout: 20_000 });
+      await expect(gallery.getByText('No photos on this day.')).toHaveCount(0);
+      await expect(gallery.locator('[data-photo-id]')).toHaveCount(0);
+      await expect(gallery.locator('[data-photo-frames] [data-frame-state="neutral"]').first()).toBeVisible();
+      await expect(gallery.locator('[data-frame-title]').first()).toHaveText('Cedar note 01');
+      expect(layoutPuts).toEqual([]);
+
+      await push(page, '/settings/notes');
+      await activate(page.getByRole('button', { name: 'Disconnect', exact: true }), touch);
+      const noteDialog = page.getByRole('dialog', { name: 'Disconnect notes?' });
+      await activate(noteDialog.getByRole('button', { name: 'Disconnect', exact: true }), touch);
+      await expect(noteDialog).toBeHidden();
+      await push(page, '/town/home/living?date=2024-03-10');
+      await expect(gallery.getByText('Notes are not connected.')).toBeVisible({ timeout: 20_000 });
+      await expect(gallery.locator('[data-frame-title]')).toHaveCount(0);
+      await expect(gallery.getByText('Cedar note 01')).toHaveCount(0);
+      await expect(gallery.locator('[data-note-frames] [data-frame-state="neutral"]').first()).toBeVisible();
+      expect(noteDeletes).toBe(0);
+      expect(layoutPuts).toEqual([]);
+      const layout = await page.evaluate(async () => {
+        const response = await fetch('/api/town/layouts/living');
+        return response.json();
+      });
+      expect(layout.items.some((item: { instance_id?: string }) => item.instance_id === 'living-frame')).toBeTruthy();
+
+      await push(page, '/settings/finance');
+      await activate(page.getByRole('button', { name: 'Lock Finance', exact: true }), touch);
+      await expect(page.getByText('Finance locked.')).toBeVisible();
+      expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('Cedar note 01');
+      expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('Synthetic cedar');
+      await push(page, '/town/home/living?date=2024-03-10&object=living-frame');
+      await expect(gallery.getByText('Finance is locked. Frames stay neutral.')).toHaveCount(2);
+      await expect(gallery.locator('[data-frame-title]')).toHaveCount(0);
+      await expect(gallery.getByText('Cedar note 01')).toHaveCount(0);
+      await expect(page.locator('app-frame-binding').getByText('Sample coastal print')).toBeVisible();
+      expect(layoutPuts).toEqual([]);
+      expect(vault.data('frame_bindings')).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`gallery-neutral-${theme}.png`), fullPage: true });
+    });
   });
 }
