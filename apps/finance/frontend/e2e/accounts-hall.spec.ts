@@ -40,7 +40,7 @@ for (const [width, theme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [1
     await expect(page.getByText(longName, { exact: true })).toHaveCount(1);
     await expect(page.locator('[data-drawer="debt:21"]')).toContainText('Hidden');
     await expect(page.locator('app-accounts-hall')).not.toContainText('$');
-    await expect(page.getByRole('region', { name: 'Net worth' })).toContainText('does not keep another ledger');
+    await expect(page.getByRole('region', { name: 'Net worth' })).toContainText('Hidden until you unlock one drawer');
     expect(await page.locator('app-accounts-hall').evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
     for (const control of await page.locator('app-accounts-hall').getByRole('button').all()) {
@@ -65,6 +65,9 @@ for (const [width, theme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [1
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(detail).toContainText('Statement');
     await expect(detail).toContainText('Published balance');
+    const netWorth = page.getByRole('region', { name: 'Net worth' });
+    await expect(netWorth).toContainText('Published account balances plus investments, less debts.');
+    await expect(netWorth).toContainText('Balances as of');
     await expect(page.locator('[data-drawer="debt:21"]')).toContainText('Hidden');
     await expect(page.locator('[data-hall-amount]')).toContainText(moneyText('$1,200.00'));
     const drawerBox = await drawer.boundingBox();

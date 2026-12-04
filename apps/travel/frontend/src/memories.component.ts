@@ -50,9 +50,11 @@ import { travelError } from "./travel.models";
   styleUrl: "./memories.component.css",
   template: `<main class="page travel-page">
     <ui-page-header title="Trip memories">
-      <ui-button uiPageActions variant="ghost" type="button" (click)="load()">
-        Reload memories
-      </ui-button>
+      @if (!error()) {
+        <ui-button uiPageActions variant="ghost" type="button" (click)="load()">
+          Reload memories
+        </ui-button>
+      }
     </ui-page-header>
     @if (error()) {
       <p class="local-error" role="alert">{{ error() }}</p>
@@ -141,10 +143,9 @@ import { travelError } from "./travel.models";
             }
           </div>
         } @else {
-          <ui-empty-state
-            title="No saved trips yet"
-            message="A trip memory appears here from a trip you save. Nothing is invented."
-          />
+          <ui-empty-state title="No saved trips yet">
+            <ui-button variant="primary" href="/travel/trips/new" label="Plan a trip" />
+          </ui-empty-state>
         }
       </section>
       <details class="memory-rules">

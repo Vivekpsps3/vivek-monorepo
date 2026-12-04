@@ -90,12 +90,9 @@ interface NextLine {
           {{ refreshing() ? "Refreshing releases…" : "Refresh release metadata" }}
         </ui-button>
       }
-      <ui-button
-        uiPageActions
-        variant="primary"
-        href="/media/search"
-        label="Find something new"
-      />
+      @if (data()?.counts?.library !== 0) {
+        <ui-button uiPageActions variant="primary" href="/media/search" label="Find something new" />
+      }
     </ui-page-header>
     @if (error()) {
       <p class="local-error" role="alert">{{ error() }}</p>
@@ -103,10 +100,7 @@ interface NextLine {
     }
     @if (data(); as summary) {
       @if (!summary.counts.library) {
-        <ui-empty-state
-          title="A place for your favorites"
-          message="Add a book, film, album, or anything you'd like to return to."
-        >
+        <ui-empty-state title="Nothing saved yet">
           <ui-button
             variant="primary"
             href="/media/search"

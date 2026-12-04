@@ -129,9 +129,9 @@ test.describe('Optional chapter quests', () => {
       expect(await lifeSnapshot(page)).toEqual(beforeLife);
       expect(mutations).toEqual([]);
       const text = await quests.innerText();
-      expect(text).toContain('No deadline');
+      expect(text.match(/\bno deadline\b/gi) ?? []).toHaveLength(1);
       expect(text).not.toMatch(/\bdue\b/i);
-      expect(text.replaceAll('No deadline', '')).not.toMatch(/deadline/i);
+      expect(text.replace(/\bno deadline\b/i, '')).not.toMatch(/deadline/i);
       expect(await quests.evaluate(element => getComputedStyle(element).animationName)).toBe('none');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
       const scan = await new AxeBuilder({ page }).include('app-town-quests').analyze();
@@ -293,7 +293,8 @@ test.describe('Optional chapter quests', () => {
       await page.goto('/town/quests');
       const quests = page.locator('app-town-quests');
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      await expect(quests.getByText('Leaving does not expire a step or remove a reward.')).toBeVisible();
+      await expect(quests.getByText('Quests have no deadline. Progress and rewards stay when you leave.', { exact: true })).toHaveCount(1);
+      await expect(quests.getByText('Optional. No deadline.', { exact: true })).toHaveCount(0);
       const beforeTown = await (await page.request.get('/api/town?tz=America/Los_Angeles')).json();
       const beforeLife = await lifeSnapshot(page);
       await finishChapters(page, quests, touch, sample);
@@ -317,9 +318,9 @@ test.describe('Optional chapter quests', () => {
       await page.reload();
       await expect(quests.locator('[data-keepsake]')).toHaveCount(6);
       const returned = await quests.innerText();
-      expect(returned).toContain('No deadline');
+      expect(returned.match(/\bno deadline\b/gi) ?? []).toHaveLength(1);
       expect(returned).not.toMatch(/expired|penalty|lost reward/i);
-      expect(returned.replaceAll('No deadline', '')).not.toMatch(/deadline/i);
+      expect(returned.replace(/\bno deadline\b/i, '')).not.toMatch(/deadline/i);
       await page.goto('/town');
       await page.getByRole('button', { name: 'Stamps', exact: true }).click();
       await expect(page.getByText('60 Stamps', { exact: true })).toBeVisible();

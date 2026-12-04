@@ -151,7 +151,7 @@ for (const [width, height, theme, pointer] of [
       await page.goto('/media/library?kind=book&sort=title');
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expectSectionHeading(page, 'Books');
-      await expect(page.getByText('Books. Current, read, and to-read shelves', { exact: false })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Books', exact: true, level: 1 })).toHaveCount(1);
       await expect(page.locator('.media-card--poster, media-card')).toHaveCount(0);
       await expect(page.getByRole('heading', { name: 'Current', exact: true })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'Read', exact: true })).toBeVisible();

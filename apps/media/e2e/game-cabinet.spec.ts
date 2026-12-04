@@ -368,8 +368,8 @@ test('an empty cabinet says so, and books, movies, and all items stay themselves
   }
   await page.goto('/media/library?kind=game');
   await expect(page.getByText('No games saved yet', { exact: true })).toBeVisible();
-  await expect(page.getByText('This cabinet is your Media library, not a Town minigame', { exact: false })).toBeVisible();
-  await expect(page.getByText(/missing box image/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Search Media', exact: true })).toBeVisible();
+  await expect(page.locator('ui-empty-state .ui-empty__message')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Playing', exact: true })).toBeVisible();
   await expect(page.locator('media-game-cabinet')).toHaveCount(0);
 
@@ -408,7 +408,7 @@ test('an empty cabinet says so, and books, movies, and all items stay themselves
   await expect(page.locator('.media-card--poster')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Paper Lantern', exact: true })).toBeVisible();
   await expect(page.locator('media-game-cabinet, media-book-shelf')).toHaveCount(0);
-  await expect(page.getByText('Movies. Films you want to watch', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Movies', exact: true, level: 1 })).toHaveCount(1);
 });
 
 test('a long box title stays on the page at 320px and 200% text', async ({ page, request }) => {

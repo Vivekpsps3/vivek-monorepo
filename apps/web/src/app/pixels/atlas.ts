@@ -92,7 +92,7 @@ export function atlasCoverageLines(input: {
 }): AtlasLine[] {
   const recorded = input.firstActivityOn && isIsoDate(input.firstActivityOn)
     ? `Recorded since ${civilDate(input.firstActivityOn)}. Earlier days are lived time with no suite data.`
-    : 'No suite activity is recorded in this range. That is coverage, not a judgement.';
+    : 'No suite activity is recorded in this range.';
   const lines: AtlasLine[] = [
     { id: 'recorded', text: recorded },
     { id: 'future', text: 'Days after today are ahead of the calendar. They are not a predicted end.' },

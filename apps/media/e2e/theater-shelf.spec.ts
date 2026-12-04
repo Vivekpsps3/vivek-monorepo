@@ -149,7 +149,7 @@ for (const [width, height, theme, pointer] of [
 
       await openCollection(page, 'movie');
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      await expect(page.getByText('Movies. Films you want to watch', { exact: false })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Movies', exact: true, level: 1 })).toHaveCount(1);
       const planned = card(page, 'Paper Lantern');
       const dated = card(page, 'Velvet Screening');
       const undated = card(page, 'Quiet Projector');
@@ -169,7 +169,7 @@ for (const [width, height, theme, pointer] of [
       await expectTarget(filmLink);
 
       await openCollection(page, 'tv');
-      await expect(page.getByText('Series. Shows and the episodes', { exact: false })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Series', exact: true, level: 1 })).toHaveCount(1);
       const blank = card(page, 'Blank Season');
       await expect(blank.locator('.poster-fact')).toHaveText('No episodes logged');
       await expect(blank.locator('.poster-lifecycle')).toHaveText('Ended');
@@ -274,10 +274,10 @@ test('empty shelves say what is missing and other collections stay rows', async 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/media/library?kind=movie');
   await expect(page.getByText('No movies saved yet', { exact: true })).toBeVisible();
-  await expect(page.getByText('A planned film stays planned', { exact: false })).toBeVisible();
+  await expect(page.locator('media-theater').getByRole('link', { name: 'Search Media' })).toBeVisible();
   await page.goto('/media/library?kind=tv');
   await expect(page.getByText('No series saved yet', { exact: true })).toBeVisible();
-  await expect(page.getByText('Caught up is where you are', { exact: false })).toBeVisible();
+  await expect(page.locator('media-episode-lounge').getByRole('link', { name: 'Search Media' })).toBeVisible();
 
   await addItem(request, { kind: 'movie', title: 'Paper Lantern', status: 'want' });
   await addItem(request, { kind: 'book', title: 'Margin Notes', status: 'want' });

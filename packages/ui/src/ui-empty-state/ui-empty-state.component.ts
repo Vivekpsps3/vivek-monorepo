@@ -11,7 +11,7 @@ import { UiIconComponent, UiIconName } from '../ui-icon/ui-icon.component';
 })
 export class UiEmptyStateComponent {
   title = input<string | undefined>(undefined);
-  message = input('No data yet.');
+  message = input('');
   /** Optional leading icon for visual consistency (UI-015). */
   icon = input<UiIconName | undefined>(undefined);
 }

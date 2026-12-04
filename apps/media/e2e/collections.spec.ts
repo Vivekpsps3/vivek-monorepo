@@ -27,7 +27,7 @@ test('each collection shows its own saved items and All items stays deliberate',
   await page.goto('/media/library?kind=artist&status=following&sort=title');
   await expect(page.getByRole('link', { name: 'Harbor Ensemble', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Harbor Field Guide', exact: true })).toHaveCount(0);
-  await expect(page.getByText('Music. Artists you have saved', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Music', exact: true, level: 1 })).toHaveCount(1);
 
   const reads: string[] = [];
   page.on('request', (req) => {
@@ -51,20 +51,20 @@ test('each collection shows its own saved items and All items stays deliberate',
   await expect(state.locator('option', { hasText: 'Want to read' })).toHaveCount(1);
   await page.keyboard.press('Escape');
 
-  for (const [name, title, summary] of [
-    ['Movies', 'Harbor Matinee', 'Movies. Films you want to watch'],
-    ['Series', 'Harbor Season', 'Series. Shows and the episodes'],
-    ['Games', 'Harbor Tactics', 'Games. This cabinet is your Media library, not a Town minigame'],
+  for (const [name, title] of [
+    ['Movies', 'Harbor Matinee'],
+    ['Series', 'Harbor Season'],
+    ['Games', 'Harbor Tactics'],
   ] as const) {
     await sections(page).getByRole('link', { name, exact: true }).click();
     await expect(page.getByRole('link', { name: title, exact: true })).toBeVisible();
-    await expect(page.getByText(summary, { exact: false })).toBeVisible();
+    await expect(page.getByRole('heading', { name, exact: true, level: 1 })).toHaveCount(1);
     await expect(page.getByRole('link', { name: 'Harbor Field Guide', exact: true })).toHaveCount(0);
   }
 
   await sections(page).getByRole('link', { name: 'All items', exact: true }).click();
   await expect(page).toHaveURL(/\/media\/library$/);
-  await expect(page.getByText('All activity: movies, series, books', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Library', exact: true, level: 1 })).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'Harbor Field Guide', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Harbor Matinee', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Harbor Tactics', exact: true })).toBeVisible();
@@ -198,9 +198,11 @@ async function expectCollectionChrome(
   await page.goto('/media/library?kind=book&sort=title');
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
   await expect(page.locator('main')).toHaveAttribute('data-collection', 'book');
-  await expect(page.getByText('Books. Current, read, and to-read shelves', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Books', exact: true, level: 1 })).toHaveCount(1);
   const books = sections(page).getByRole('link', { name: 'Books', exact: true });
   await expect(books).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('searchbox', { name: 'Search your library' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Filters', exact: true })).toBeInViewport({ ratio: 1 });
   const box = await books.boundingBox();
   expect(Math.min(box!.height, box!.width)).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

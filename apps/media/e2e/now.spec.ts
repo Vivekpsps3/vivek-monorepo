@@ -40,7 +40,8 @@ test('Now distinguishes an empty library from one with nothing in progress', asy
   await clearLibrary(request);
   await openNow(page, theme, violations);
   await expect(page.locator('ui-empty-state')).toHaveCount(1);
-  await expect(page.getByText('A place for your favorites', { exact: true })).toBeVisible();
+  await expect(page.getByText('Nothing saved yet', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Find something new' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Start your library' })).toBeVisible();
   await expect(page.getByText(/Nothing in progress/)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'In progress' })).toHaveCount(0);

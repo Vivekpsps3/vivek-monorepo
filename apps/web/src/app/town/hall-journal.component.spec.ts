@@ -117,7 +117,7 @@ describe('Hall journal page', () => {
     expect(el.querySelector('article[data-open="true"] [data-badge="once"]')?.textContent).toBe('paper-house postcard, once');
     expect(el.querySelector('[data-source]')?.textContent).toContain('quest:make-a-home');
     expect(el.querySelector('[data-explanation]')?.textContent).toContain('10 Stamps, once');
-    expect(el.textContent).toContain('not Health badges, Finance totals, or Media memberships');
+    expect(el.textContent).not.toContain('not Health badges, Finance totals, or Media memberships');
 
     const find = el.querySelector('#journal-find');
     if (!(find instanceof HTMLInputElement)) throw new Error('missing find');
