@@ -74,11 +74,13 @@ test('phone shell scrolls in one column and does not count refreshed tickers', a
   await sections.getByRole('link', { name: 'Activity', exact: true }).click();
   await expect(page).toHaveURL(/\/spending/);
   await expectFits(page, 'spending');
-  const activity = page.locator('.tx-mobile-row').first();
+  const activity = page.getByRole('table', { name: 'Transactions history' }).locator('tbody tr').first();
   await activity.scrollIntoViewIfNeeded();
   await expect(activity).toContainText('Food');
-  await activity.locator('summary').click();
   await expect(activity).toContainText('Grocery');
+  await activity.getByRole('button', { name: 'Edit', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Edit transaction' }).getByLabel('Description (optional)')).toHaveValue('Grocery');
+  await page.keyboard.press('Escape');
   await expectFits(page, 'transaction');
   await page.getByRole('link', { name: 'Calendar' }).click();
   await expect(page.locator('.calendar-grid')).toBeVisible();

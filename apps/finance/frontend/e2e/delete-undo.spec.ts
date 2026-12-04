@@ -80,7 +80,9 @@ test.describe('Activity row recovery', () => {
     expect(vault.data('transactions')[0]).toMatchObject(imported);
     await editor.getByRole('button', { name: 'Save', exact: true }).click();
     await expect(editor).toHaveCount(0);
-    await expect(row).toContainText('Dining · Cafe card');
+    await expect(row).toContainText('Dining');
+    await row.locator('summary').press('Enter');
+    await expect(row.getByText('Cafe card', { exact: true })).toBeVisible();
     const corrected = { ...imported, category: 'Dining', import_edited: true };
     expect(vault.data('transactions')[0]).toMatchObject(corrected);
 
@@ -131,7 +133,9 @@ test.describe('Activity row recovery', () => {
     await page.getByLabel('Vault passphrase').fill(SYNTHETIC_VAULT_PASSPHRASE);
     await page.getByRole('button', { name: 'Unlock', exact: true }).click();
     await expect(page).toHaveURL(url => url.pathname === '/finance/spending' && url.searchParams.get('date') === imported.date);
-    await expect(row).toContainText('Food · Cafe card');
+    await expect(row).toContainText('Food');
+    await row.locator('summary').press('Enter');
+    await expect(row.getByText('Cafe card', { exact: true })).toBeVisible();
     await expect(page.getByText(/Unpublished harbor draft|Couldn't save|Transaction saved/)).toHaveCount(0);
     expect(vault.data('transactions')[0]).toMatchObject(imported);
 

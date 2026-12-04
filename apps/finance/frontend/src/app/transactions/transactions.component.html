@@ -326,67 +326,70 @@
         <thead>
           <tr>
             <th scope="col" [attr.aria-sort]="sortColumn === 'date' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'" class="sortable">
-              <button type="button" (click)="toggleSort('date')">Date {{ sortIcon('date') }}</button>
+              <button type="button" (click)="toggleSort('date')">Date <span aria-hidden="true">{{ sortIcon('date') }}</span></button>
+              <span class="tx-sort-label">Date</span>
             </th>
             <th scope="col">Description</th>
             <th scope="col" [attr.aria-sort]="sortColumn === 'amount' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'" class="sortable amount-col">
-              <button type="button" (click)="toggleSort('amount')">Amount {{ sortIcon('amount') }}</button>
+              <button type="button" (click)="toggleSort('amount')">Amount <span aria-hidden="true">{{ sortIcon('amount') }}</span></button>
+              <span class="tx-sort-label">Amount</span>
             </th>
             <th scope="col"><span class="visually-hidden">Actions</span></th>
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let tx of filteredTransactions; trackBy: trackByTxId">
-            <td>{{ tx.date | appDate }}</td>
-            <td>
-              <div class="tx-desc">
-                <span class="tx-desc__name">{{ rowName(tx) }}</span>
-                <span class="tx-desc__meta">{{ rowDetail(tx) }}</span>
-                @if (transactionBadge(tx) || tx.source === 'import') {
-                  <span class="tx-desc__badges">
-                    @if (transactionBadge(tx); as badge) { <ui-badge [variant]="badge.variant">{{ badge.label }}</ui-badge> }
-                    @if (tx.source === 'import') { <ui-badge variant="default">Imported</ui-badge> }
-                  </span>
-                }
-              </div>
-            </td>
-            <td class="amount-col" [class.positive]="transactionAmountClass(tx) === 'positive'" [class.negative]="transactionAmountClass(tx) === 'negative'">
-              {{ transactionAmountPrefix(tx) }}{{ tx.amount | money }}
-            </td>
-            <td>
-              <ng-container *ngTemplateOutlet="rowActions; context: { $implicit: tx }" />
-            </td>
-          </tr>
+          @for (tx of filteredTransactions; track tx.id) {
+            @let name = rowName(tx);
+            @let sourceDescription = tx.description !== name ? tx.description : '';
+            @let account = rowAccount(tx);
+            @let classification = tx.kind === 'ambiguous_credit';
+            @let amountClass = transactionAmountClass(tx);
+            <tr class="tx-row">
+              <td class="tx-date">{{ tx.date | appDate }}</td>
+              <th scope="row" class="tx-summary">
+                <div class="tx-desc">
+                  <span class="tx-desc__name">{{ name }}</span>
+                  @if (tx.category && tx.category !== name) {
+                    <span class="tx-desc__meta">{{ tx.category }}</span>
+                  }
+                  @let badge = transactionBadge(tx);
+                  @if (badge || tx.source === 'import') {
+                    <span class="tx-desc__badges">
+                      @if (badge) { <ui-badge [variant]="badge.variant">{{ badge.label }}</ui-badge> }
+                      @if (tx.source === 'import') { <ui-badge variant="default">Imported</ui-badge> }
+                    </span>
+                  }
+                  @if (sourceDescription || account || classification) {
+                    <details class="tx-details">
+                      <summary [attr.aria-label]="'Details for ' + name">Details</summary>
+                      <dl>
+                        @if (sourceDescription) {
+                          <div><dt>Source description</dt><dd>{{ sourceDescription }}</dd></div>
+                        }
+                        @if (account) {
+                          <div><dt>Account</dt><dd>{{ account }}</dd></div>
+                        }
+                        @if (classification) {
+                          <div><dt>Classification</dt><dd>{{ tx.review_reason || 'Choose a type. This credit is excluded from totals until classified.' }}</dd></div>
+                        }
+                      </dl>
+                    </details>
+                  }
+                </div>
+              </th>
+              <td class="amount-col tx-amount" [class.positive]="amountClass === 'positive'" [class.negative]="amountClass === 'negative'">
+                {{ transactionAmountPrefix(tx) }}{{ tx.amount | money }}
+              </td>
+              <td class="tx-actions">
+                <div class="row-actions">
+                  <ui-button variant="ghost" size="sm" [disabled]="isDeleting(tx.id)" (clicked)="editTransaction(tx)">Edit</ui-button>
+                  <ui-button variant="ghost" size="sm" [disabled]="isDeleting(tx.id)" (clicked)="deleteTransaction(tx)">Delete</ui-button>
+                </div>
+              </td>
+            </tr>
+          }
         </tbody>
       </ui-data-table>
-    </div>
-
-    <div class="tx-mobile-list" *ngIf="filteredTransactions.length > 0" aria-label="Transaction activity">
-      @for (tx of filteredTransactions; track tx.id) {
-        <details class="tx-mobile-row">
-          <summary>
-            <span class="tx-mobile-main">
-              <strong>{{ rowName(tx) }}</strong>
-              <small>{{ tx.date | appDate }} · {{ rowDetail(tx) }}</small>
-              @if (transactionBadge(tx) || tx.source === 'import') {
-                <span class="tx-desc__badges">
-                  @if (transactionBadge(tx); as badge) { <ui-badge [variant]="badge.variant">{{ badge.label }}</ui-badge> }
-                  @if (tx.source === 'import') { <ui-badge variant="default">Imported</ui-badge> }
-                </span>
-                }
-            </span>
-            <span class="tx-mobile-amount" [class.positive]="transactionAmountClass(tx) === 'positive'" [class.negative]="transactionAmountClass(tx) === 'negative'">
-              {{ transactionAmountPrefix(tx) }}{{ tx.amount | money }}
-            </span>
-          </summary>
-          <div class="tx-mobile-details">
-            <p><strong>Source description</strong><span>{{ tx.description || '—' }}</span></p>
-            <p><strong>Account</strong><span>{{ tx.account_display || '—' }}</span></p>
-            @if (tx.kind === 'ambiguous_credit') { <p><strong>Classification</strong><span>Choose a type to include this credit in spending or income totals.</span></p> }
-            <ng-container *ngTemplateOutlet="rowActions; context: { $implicit: tx }" />
-          </div>
-        </details>
-      }
     </div>
 
     @if (hasMore && filteredTransactions.length > 0) {
@@ -418,13 +421,6 @@
   </ui-card>
   }
 </div>
-
-<ng-template #rowActions let-tx>
-  <div class="row-actions">
-    <ui-button variant="ghost" size="sm" [disabled]="isDeleting(tx.id)" (clicked)="editTransaction(tx)">Edit</ui-button>
-    <ui-button variant="ghost" size="sm" [disabled]="isDeleting(tx.id)" (clicked)="deleteTransaction(tx)">Delete</ui-button>
-  </div>
-</ng-template>
 
 <ng-template #receiptHistory>
   <section class="import-history ledger-receipts" aria-labelledby="import-history-heading">

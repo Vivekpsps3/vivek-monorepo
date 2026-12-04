@@ -822,8 +822,8 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
     return tx.merchant || tx.description || tx.category || 'Transaction';
   }
 
-  rowDetail(tx: Transaction): string {
-    return [tx.category, tx.account_display].filter(Boolean).join(' · ');
+  rowAccount(tx: Transaction): string | undefined {
+    return tx.account_display || this.bankAccounts.find(account => account.account_key === tx.bank_account_key)?.display_name;
   }
 
   transactionNeedsFixing(tx: Transaction): boolean {
@@ -1274,9 +1274,5 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
         t.amount,
       ])
     );
-  }
-
-  trackByTxId(_: number, tx: Transaction) {
-    return tx.id;
   }
 }
