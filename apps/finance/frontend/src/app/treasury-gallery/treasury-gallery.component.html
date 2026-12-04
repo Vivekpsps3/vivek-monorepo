@@ -21,7 +21,6 @@
   <div class="room-layout">
     <section class="readout" aria-labelledby="gallery-readout">
       <h2 id="gallery-readout">Portfolio</h2>
-      <p>Portfolio value adds published position values. This room does not keep another ledger or price a quote.</p>
       <p data-readout-value>
         @if (projection().readout.revealed && projection().readout.value !== null) {
           <span class="money">{{ projection().readout.value | money }}</span>
@@ -30,6 +29,7 @@
         }
       </p>
       @if (projection().readout.revealed) {
+        <p>Total of published position values.</p>
         @if (projection().readout.gain !== null) {
           <p class="line-meta">Gain</p>
         }
@@ -97,7 +97,7 @@
         </li>
       } @empty {
         @if (!loading() && !loadFailed()) {
-          <li class="empty-note">No holdings yet. Add one from Holdings. This room does not keep a separate list.</li>
+          <li class="empty-note">No holdings yet. Add one from Holdings.</li>
         }
       }
     </ul>
@@ -105,7 +105,6 @@
 
   <section class="desk" aria-labelledby="gallery-desk">
     <h2 id="gallery-desk">Cashflow desk</h2>
-    <p>The same Activity filters decide which dated entries are on the desk.</p>
     @if (projection().ledgerOutsideFilter) {
       <p>The selected entry is outside this filter.</p>
     }

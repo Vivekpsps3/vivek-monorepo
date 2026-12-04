@@ -54,7 +54,6 @@ import {
 import {
   collectionKey,
   collectionQuery,
-  collectionSummary,
   emptyLibraryCopy,
   filterCount,
   filterLabel,
@@ -106,7 +105,6 @@ function arcadeEntry(search: string): boolean {
       [titleTabIndex]="-1"
       [concealTitle]="true"
     />
-    <p class="collection-summary">{{ summary }}</p>
     @if (collection === "music") {
       <nav class="music-views" aria-label="Music views">
         @for (view of musicViews; track view.kind) {
@@ -500,9 +498,6 @@ export class LibraryComponent {
     return this.kind === "artist"
       ? "Music"
       : kinds.find(item => item.value === this.kind)?.label || "Library";
-  }
-  get summary(): string {
-    return collectionSummary(this.kind);
   }
   get collection(): string {
     return collectionKey(this.kind);

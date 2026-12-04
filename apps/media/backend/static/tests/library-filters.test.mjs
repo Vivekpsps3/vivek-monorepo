@@ -4,7 +4,6 @@ import {
   collectionHref,
   collectionKey,
   collectionQuery,
-  collectionSummary,
   emptyLibraryCopy,
   filterCount,
   filterLabel,
@@ -157,24 +156,12 @@ test("an impossible status is a visible normalization, not a silent empty read",
   assert.equal(collectionHref("nope"), "/media/library");
   assert.equal(collectionHref(""), "/media/library");
   assert.equal(collectionKey("album"), "music");
-  assert.match(collectionSummary("artist"), /^Music\. Artists you have saved/);
   assert.equal(emptyLibraryCopy("artist", false).title, "No artists in your music yet");
-  assert.match(collectionSummary("book"), /^Books\./);
-  assert.equal(collectionSummary(""), "All activity: movies, series, books, music, and games.");
   assert.equal(emptyLibraryCopy("movie", false).title, "No movies saved yet");
   assert.equal(emptyLibraryCopy("tv", false).title, "No series saved yet");
-  assert.match(emptyLibraryCopy("tv", false).message, /Caught up/);
-  assert.match(collectionSummary("movie"), /^Movies\. Films you want to watch/);
-  assert.match(collectionSummary("movie"), /This theater does not play them\.$/);
-  assert.doesNotMatch(collectionSummary("movie"), /poster corridor/);
-  assert.match(collectionSummary("book"), /This hall does not open the book text/);
-  assert.doesNotMatch(collectionSummary("book"), /Go to|Shelf signs choose/);
-  assert.match(collectionSummary("game"), /This cabinet is your Media library, not a Town minigame/);
-  assert.doesNotMatch(collectionSummary("game"), /play tables/);
+  assert.equal(emptyLibraryCopy("tv", false).message, "");
   assert.doesNotMatch(emptyLibraryCopy("game", false).message, /Memory Shelves|Harbor Rhythm/);
   assert.equal(emptyLibraryCopy("game", false).title, "No games saved yet");
-  assert.match(emptyLibraryCopy("game", false).message, /missing box image/);
-  assert.match(collectionSummary("tv"), /^Series\. Shows and the episodes/);
   assert.equal(emptyLibraryCopy("book", true).title, "Nothing in this collection matches");
   assert.deepEqual(statusChoices("artist").map((item) => item.value), ["following", "unfollowed"]);
   assert.equal(statusChoices("book").some((item) => item.value === "following"), false);

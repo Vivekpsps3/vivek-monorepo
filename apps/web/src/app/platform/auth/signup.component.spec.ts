@@ -100,7 +100,8 @@ describe('SignupComponent', () => {
     await closed.whenStable();
     closed.detectChanges();
 
-    expect(closed.nativeElement.textContent).toContain('Account creation is closed');
+    expect(closed.nativeElement.querySelector('h1')?.textContent).toContain('Signup is closed');
+    expect(closed.nativeElement.textContent).toContain('Ask an admin for an enrollment link.');
     expect(closed.nativeElement.querySelector('button[type="submit"]')).toBeNull();
     expect(auth.signupPasswordless).not.toHaveBeenCalled();
   });

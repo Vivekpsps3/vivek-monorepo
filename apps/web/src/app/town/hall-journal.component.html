@@ -3,7 +3,6 @@
     <app-town-place [crumbs]="crumbs()" />
     <h1>Hall journal</h1>
   </header>
-  <p>These records are Town game records. They are not Health badges, Finance totals, or Media memberships. Town XP stays on the Hall progress dial.</p>
   @if (loadError() && !pages()) {
     <p id="journal-load-error" role="alert" tabindex="-1">The Hall journal is unavailable right now.</p>
     <button type="button" class="action" (click)="load()">Retry</button>

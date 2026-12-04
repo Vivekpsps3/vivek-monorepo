@@ -180,6 +180,41 @@ async function redateSouth(page, { activate }) {
   await expect(page.getByLabel('Private note')).toHaveCount(0);
 }
 
+for (const [width, height, hasTouch] of [[390, 844, true], [1280, 800, false]]) {
+  test.describe(`Empty memories at ${width}px`, () => {
+    test.use({ viewport: { width, height }, hasTouch });
+
+    test('a failed load offers retry and an empty result offers trip planning', async ({ page }) => {
+      const load = '**/travel/api/memories*';
+      const memories = page.locator('travel-memories');
+      await page.route(load, route => route.fulfill({ status: 503, json: { detail: 'Unavailable' } }));
+      await page.goto('/travel/memories');
+      await expect(memories.getByRole('alert')).toHaveText("Couldn't load trip memories.");
+      const plan = memories.getByRole('link', { name: 'Plan a trip', exact: true });
+      await expect(plan).toHaveCount(0);
+      await expect(memories.getByRole('button', { name: 'Reload memories' })).toHaveCount(0);
+      await page.unroute(load);
+
+      const activate = async control => {
+        if (hasTouch) await control.tap();
+        else {
+          await control.focus();
+          await page.keyboard.press('Enter');
+        }
+      };
+      const retry = memories.getByRole('button', { name: 'Retry memories' });
+      await expect(retry).toBeInViewport({ ratio: 1 });
+      await activate(retry);
+      await expect(memories.getByText('No saved trips yet', { exact: true })).toBeVisible();
+      await expect(memories.locator('.ui-empty__message')).toHaveCount(0);
+      await expect(plan).toBeInViewport({ ratio: 1 });
+      expect((await plan.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      await activate(plan);
+      await expect(page).toHaveURL(/\/travel\/trips\/new$/);
+    });
+  });
+}
+
 test.describe('VIEW keyboard day', () => {
   test.use({ viewport: { width: 1280, height: 800 }, hasTouch: false, reducedMotion: 'reduce' });
 

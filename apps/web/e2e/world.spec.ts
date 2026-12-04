@@ -441,14 +441,18 @@ test.describe('World dated landscape and inspection', () => {
 
   test('keeps quiet terrain, future horizon, overlay and source failure distinct', async ({ page }) => {
     await page.goto('/town/world?week=2026-11-02&day=2026-11-03');
-    await expect(page.locator('.world-panel')).toContainText('No recorded activity');
-    await expect(page.locator('.world-panel')).toContainText('nothing about how the day was lived');
+    const panel = page.locator('.world-panel');
+    await expect(panel).toHaveAttribute('data-day-state', 'unrecorded');
+    await expect(panel.getByText('No recorded activity', { exact: true })).toHaveCount(1);
+    await expect(panel.locator('time')).toHaveAttribute('datetime', '2026-11-03');
+    await expect(panel.getByRole('link', { name: 'Tend a habit in Town' })).toBeVisible();
     await page.getByRole('button', { name: 'Map', exact: true }).click();
     await expect(page.locator('canvas')).toBeVisible();
     await page.getByRole('button', { name: 'Activity markers', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Activity markers', exact: true })).toHaveAttribute('aria-pressed', 'false');
     await page.getByRole('button', { name: /Friday, November 6, 2026/ }).click();
-    await expect(page.locator('.world-panel')).toContainText('On the horizon');
+    await expect(panel).toHaveAttribute('data-day-state', 'future');
+    await expect(panel).toContainText('On the horizon');
     await page.route(url => url.pathname === '/api/world', route => route.fulfill({ status: 503, json: {} }));
     await page.reload();
     await expect(page.locator('.world-banner[role="alert"]')).toContainText('World is unavailable');

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { externalMusicUrl, rhythmReturnQuery } from "../../../frontend/src/music-bar.mjs";
-import { collectionSummary } from "../../../frontend/src/library-filters.mjs";
+import { emptyLibraryCopy } from "../../../frontend/src/library-filters.mjs";
 
 test("an external music link is http or https and is not a credential or script", () => {
   assert.equal(externalMusicUrl("https://example.com/listen"), "https://example.com/listen");
@@ -37,12 +37,8 @@ test("Harbor Rhythm returns to the music library that opened it", () => {
   });
 });
 
-test("music summaries name the saved grouping and leave the stage boundary to the bar", () => {
-  assert.match(collectionSummary("artist"), /^Music\. Artists you have saved/);
-  assert.match(collectionSummary("artist"), /does not follow the artist/);
-  assert.doesNotMatch(collectionSummary("artist"), /Harbor Rhythm|does not play/);
-  assert.match(collectionSummary("album"), /rating stays on the album/);
-  assert.doesNotMatch(collectionSummary("album"), /does not play/);
-  assert.match(collectionSummary("track"), /^Music\. Saved songs/);
-  assert.doesNotMatch(collectionSummary("track"), /does not play/);
+test("music empty states distinguish saved artists, albums and songs", () => {
+  assert.match(emptyLibraryCopy("artist", false).message, /Save music or follow an artist/);
+  assert.match(emptyLibraryCopy("album", false).message, /without following the artist/);
+  assert.match(emptyLibraryCopy("track", false).message, /without saving the rest of the album/);
 });

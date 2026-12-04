@@ -56,27 +56,6 @@ export function collectionKey(kind) {
   return "all";
 }
 
-export function collectionSummary(kind) {
-  switch (kind) {
-    case "movie":
-      return "Movies. Films you want to watch, are watching, or have watched. A date is shown only when you recorded one. This theater does not play them.";
-    case "tv":
-      return "Series. Shows and the episodes you are watching. Caught up and ended stay different facts. This lounge does not play them.";
-    case "book":
-      return "Books. Current, read, and to-read shelves. A page or percent appears only when you record one. This hall does not open the book text.";
-    case "artist":
-      return "Music. Artists you have saved, with their albums and then their songs. Saving music does not follow the artist.";
-    case "album":
-      return "Music. Saved albums, without marking the artist followed. A rating stays on the album.";
-    case "track":
-      return "Music. Saved songs, without saving the rest of an album.";
-    case "game":
-      return "Games. This cabinet is your Media library, not a Town minigame. Playing in Town does not add a box here. Hours or a percent appear only when you recorded them.";
-    default:
-      return "All activity: movies, series, books, music, and games.";
-  }
-}
-
 export function normalizationNotice(kind, status) {
   const spoken = STATUS_SPOKEN[status] || String(status || "That state");
   const name = VIEW_NAME[kind] || "this collection";
@@ -87,48 +66,29 @@ export function emptyLibraryCopy(kind, filtered) {
   if (filtered) {
     return {
       title: "Nothing in this collection matches",
-      message: "Try another state, tag, or search. This collection stays selected.",
+      message: "Try a different search or filter.",
     };
   }
   switch (kind) {
     case "movie":
-      return {
-        title: "No movies saved yet",
-        message:
-          "Search for a film or add one of your own. A planned film stays planned until you record that you watched it, and a date stays blank until you enter one.",
-      };
+      return { title: "No movies saved yet", message: "" };
     case "tv":
-      return {
-        title: "No series saved yet",
-        message:
-          "Search for a show or add one of your own. Caught up is where you are in the episodes. Ended is whether the show finished.",
-      };
+      return { title: "No series saved yet", message: "" };
     case "book":
-      return {
-        title: "No books saved yet",
-        message:
-          "Search for a book or add one of your own. Current, read, and to-read stay empty until you put a book there. A missing cover still shows the title.",
-      };
+      return { title: "No books saved yet", message: "" };
     case "artist":
       return {
         title: "No artists in your music yet",
-        message: "Save an album or a song, or follow an artist. A catalog is not imported for you.",
+        message: "Save music or follow an artist to list them here.",
       };
     case "album":
       return { title: "No albums saved yet", message: "Save an album without following the artist." };
     case "track":
       return { title: "No songs saved yet", message: "Save a song without saving the rest of the album." };
     case "game":
-      return {
-        title: "No games saved yet",
-        message:
-          "Search for a game or add one of your own. This cabinet stays empty until you save a game here. A missing box image still shows the title, and progress stays blank until you record it.",
-      };
+      return { title: "No games saved yet", message: "" };
     default:
-      return {
-        title: "Your next favorite starts here",
-        message: "Search for a title, follow an artist, or add something of your own.",
-      };
+      return { title: "Nothing saved yet", message: "" };
   }
 }
 

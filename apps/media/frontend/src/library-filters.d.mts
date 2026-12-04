@@ -74,7 +74,6 @@ export interface SectionLink {
 }
 export declare function collectionHref(kind: string): string;
 export declare function collectionKey(kind: string): CollectionKey;
-export declare function collectionSummary(kind: string): string;
 export declare function normalizationNotice(kind: string, status: string): string;
 export declare function emptyLibraryCopy(kind: string, filtered: boolean): LibraryCopy;
 export declare function statusChoices(kind: string): StatusChoice[];

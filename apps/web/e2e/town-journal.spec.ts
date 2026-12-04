@@ -153,7 +153,7 @@ test.describe('Hall journal', () => {
 
       const journal = page.locator('app-hall-journal');
       await expect(journal.getByRole('heading', { level: 1, name: 'Hall journal' })).toBeVisible();
-      await expect(journal).toContainText('not Health badges, Finance totals, or Media memberships');
+      await expect(journal.getByRole('list', { name: 'Hall collections' })).toBeInViewport();
       await expect(journal.locator('[data-collection="chapters"]')).toContainText('1 earned.');
       await expect(journal.locator('[data-collection="discoveries"]')).toContainText('1 earned.');
       await expect(journal.locator('[data-collection="friendship"]')).toContainText('1 earned.');

@@ -60,8 +60,7 @@
         } @empty {
           @if (!loading() && !loadFailed()) {
             <li class="empty-counter">
-              <p>No accounts on this counter yet.</p>
-              <p>Add one from the accounts list. This room does not keep a separate ledger.</p>
+              <p>No accounts yet. Add one from the accounts list.</p>
             </li>
           }
         }
@@ -70,10 +69,6 @@
 
     <section class="plaque" aria-labelledby="hall-net-worth">
       <h2 id="hall-net-worth">Net worth</h2>
-      <p>
-        Net worth adds accounts to investments, then subtracts debts.
-        These figures are the published balances. This room does not keep another ledger.
-      </p>
       <p data-hall-total aria-live="polite">
         @if (projection().total !== null) {
           <span class="money">{{ projection().total | money }}</span>
@@ -82,6 +77,7 @@
         }
       </p>
       @if (projection().total !== null) {
+        <p>Published account balances plus investments, less debts.</p>
         <p class="figures">
           <span>Assets <strong class="money">{{ projection().accounts | money }}</strong></span>
           <span>Investments <strong class="money">{{ projection().investments | money }}</strong></span>

@@ -54,7 +54,7 @@ for (const [width, theme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [1
       const ledgerTop = await page.locator('[data-ledger-line]').first().evaluate(element => element.getBoundingClientRect().top + window.scrollY);
       expect(ledgerTop).toBeLessThan(1600);
     }
-    await expect(gallery).toContainText('does not keep another ledger');
+    await expect(page.locator('[data-readout-value]')).toContainText('Hidden until you open a position');
     expect(await gallery.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
     for (const control of await gallery.getByRole('button').all()) {
@@ -80,6 +80,7 @@ for (const [width, theme] of [[390, 'light'], [390, 'dark'], [1280, 'light'], [1
     await expect(position).toContainText('Shares 2');
     await expect(position).toContainText('Mar 2');
     await expect(position).toContainText('Stale · 14 days old');
+    await expect(page.getByRole('region', { name: 'Portfolio' })).toContainText('Total of published position values.');
     await expect(position).toContainText(moneyText('$80.00'));
     await expect(position).not.toContainText(moneyText('$249.12'));
     await expect(page.locator('[data-gallery-gain]')).toHaveText('Unavailable');

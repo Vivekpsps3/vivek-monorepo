@@ -87,7 +87,7 @@ describe('TreasuryGalleryComponent', () => {
     expect(host.querySelector('[data-gallery-gain]')?.textContent?.trim()).toBe('Unavailable');
     expect(host.querySelector('[data-plaque="2"]')?.textContent).toContain('Hidden');
     expect(host.querySelector('[data-plaque="2"]')?.textContent).not.toContain('$');
-    expect(host.textContent).toContain('does not keep another ledger');
+    expect(host.textContent).toContain('Total of published position values.');
     expect(host.textContent).toContain('not counted as a gain');
     expect(host.textContent).toContain('Open in Holdings');
     expect(scrolled).not.toHaveBeenCalled();

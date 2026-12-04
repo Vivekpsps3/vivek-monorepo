@@ -66,7 +66,7 @@ for (const [width, height, theme, pointer] of [
       });
       await openMusic(page);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      await expect(page.getByText('Music. Artists you have saved', { exact: false })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Music', exact: true, level: 1 })).toHaveCount(1);
       await expect(page.getByText('4 artists', { exact: true })).toBeVisible();
       const fixture = page.locator('.artist-group', { has: page.getByRole('link', { name: 'Fixture Voice', exact: true }) });
       await fixture.getByRole('button', { name: 'Show saved albums and songs (1)' }).click();

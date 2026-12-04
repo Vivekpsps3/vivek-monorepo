@@ -1,9 +1,7 @@
 <main class="world-page">
   <header class="world-heading">
     <div>
-      <p class="world-eyebrow">Your living world · Explore</p>
       <h1>World</h1>
-      <p class="world-intro">A place for the things you’ve done, learned, and discovered.</p>
     </div>
     <nav class="world-links" aria-label="Your places">
       <a routerLink="/town">← Town</a>
@@ -53,7 +51,7 @@
 
   <section class="world-landscape" [class.list-mode]="mode() === 'list'" aria-label="Journey landscape" [attr.data-activity]="fogOn() ? 'on' : 'off'">
     <div class="world-scene-heading">
-      <div><p class="world-eyebrow">{{ inTown() ? 'At home' : 'A week in your world' }}</p><h2>{{ inTown() ? 'The way home' : weekTitle() }}</h2></div>
+      <h2>{{ inTown() ? 'Town' : weekTitle() }}</h2>
       <ui-button variant="secondary" [pressed]="fogOn()" (clicked)="toggleFog()">{{ copy.litMap }}</ui-button>
     </div>
     <div #stage class="world-stage" role="region" aria-label="World" aria-describedby="world-controls-help" tabindex="0"
@@ -83,14 +81,12 @@
   <div class="world-details">
     <section #weekPanel class="world-panel" tabindex="-1" [attr.aria-label]="copy.weekPanel" [attr.data-day-state]="dayStateKey()">
       @if (inTown()) {
-        <p class="world-eyebrow">Town · Home</p>
-        <h2>Every journey has a place to return to.</h2>
-        <p>Tend your habits, visit your buildings, or head back into your history.</p>
+        <h2>Town home</h2>
         <a class="world-inline" routerLink="/town">Visit Town →</a>
         <ui-button variant="secondary" (clicked)="goToday()">Explore today</ui-button>
       } @else if (activeWeek(); as week) {
-        <div class="world-panel-heading"><p class="world-eyebrow">{{ dayState() }}</p><time [attr.datetime]="selectedDate()">{{ selectedDate() }}</time></div>
-        <h2>{{ formatDate(selectedDate()) }}</h2>
+        <p class="world-eyebrow">{{ dayState() }}</p>
+        <h2><time [attr.datetime]="selectedDate()">{{ formatDate(selectedDate()) }}</time></h2>
         @if (error()) { <p>These are previously loaded facts. Activity could not be refreshed.</p> }
         @if (choices().length > 1) {
           <div class="world-chooser" role="group" aria-label="Choose an object">
@@ -127,8 +123,9 @@
           </ul>
         } @else if (!error()) {
           <div class="world-quiet">
-            <h3>{{ selectedDate() > serverToday() ? 'A little further along the path.' : 'Room for the unrecorded.' }}</h3>
-            <p>{{ selectedDate() > serverToday() ? 'This day is still ahead. Any saved travel plans appear here; the rest of the landscape is a horizon.' : 'There’s no recorded activity for this day. That says nothing about how the day was lived.' }}</p>
+            @if (selectedDate() > serverToday()) {
+              <p>Saved travel plans appear here.</p>
+            }
             <a routerLink="/town">Tend a habit in Town</a>
             <a class="world-text" routerLink="/town/library/study" [queryParams]="{ new: '1' }">{{ copy.addConcept }}</a>
           </div>
@@ -140,9 +137,7 @@
     </section>
 
     <aside class="world-context" aria-label="About this landscape">
-      <p class="world-eyebrow">In this stretch</p>
-      <h2>Life leaves little landmarks.</h2>
-      <p>Habit check-ins become buildings. Finished books, films, shows, and games leave keepsakes. Understood concepts light a beacon. Trips change the scenery.</p>
+      <h2>This week</h2>
       @if (centerReading(); as reading) {
         <p class="world-week-count"><strong>{{ weekItemCount() }}</strong> {{ weekItemCount() === 1 ? 'recorded item' : 'recorded items' }} this week</p>
         @if (reading.budgetLine; as line) {
@@ -153,7 +148,7 @@
       @if (chests().retry) { <ui-button variant="secondary" (clicked)="retryBudget()">Retry spending plan</ui-button> }
       <details class="world-explanation">
         <summary>How to read your world</summary>
-        <p>Scenery is illustrative. Select an object for its source, saved dates, and the reason it appears. A building’s stage reflects check-ins in that week.</p>
+        <p>Scenery is illustrative. Buildings reflect habit check-ins, keepsakes show completed media, beacons mark understood concepts, and trips change the scenery. Select an object for its source and saved dates.</p>
         <p>The activity markers show recorded days, never a score for your life. Turning them off keeps the landscape and its objects visible.</p>
         @if (litText(); as lit) { <p class="world-lit">{{ lit }}</p> }
       </details>

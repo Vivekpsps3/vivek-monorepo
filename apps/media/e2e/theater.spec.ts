@@ -71,7 +71,7 @@ for (const [width, height, theme, pointer] of [
       await expect(page.getByRole('region', { name: 'Poster corridor' })).toBeVisible();
       await expect(page.getByRole('region', { name: 'Movie auditorium' })).toBeVisible();
       await expect(page.getByRole('region', { name: 'Ticket desk' })).toBeVisible();
-      await expect(page.getByText('This theater does not play them.')).toHaveCount(1);
+      await expect(page.getByText('This theater does not play them.')).toHaveCount(0);
       await expect(page.locator('video')).toHaveCount(0);
       await expect(page.getByRole('button', { name: /play/i })).toHaveCount(0);
       await expect(page.getByRole('link', { name: 'Exit to Hub' })).toHaveAttribute('href', '/hub');
@@ -251,8 +251,8 @@ test('a library error is not an empty lobby, and a film error can be retried', a
   await page.getByRole('button', { name: 'Retry library' }).click();
   await expect(page.getByRole('region', { name: 'Poster corridor' })).toBeVisible();
   await expect(page.getByText('No movies saved yet', { exact: true })).toBeVisible();
-  await expect(page.getByText('A planned film stays planned', { exact: false })).toBeVisible();
-  await expect(page.getByText('This theater does not play them.')).toHaveCount(1);
+  await expect(page.locator('media-theater .ui-empty__message')).toHaveCount(0);
+  await expect(page.getByText('This theater does not play them.')).toHaveCount(0);
   const emptyTheater = page.locator('media-theater');
   await expect(emptyTheater.getByRole('link', { name: 'All items', exact: true })).toBeVisible();
   await expect(emptyTheater.getByRole('link', { name: 'Search Media', exact: true })).toBeVisible();

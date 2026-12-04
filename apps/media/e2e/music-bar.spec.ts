@@ -76,7 +76,7 @@ for (const [width, height, theme, pointer] of [
     });
     await openWall(page);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-    await expect(page.getByText('Music. Artists you have saved', { exact: false })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Music', exact: true, level: 1 })).toHaveCount(1);
     const group = page.locator('.artist-group');
     await expect(group).toHaveCount(1);
     await expect(group.getByRole('heading', { name: 'Lantern Voice', exact: true })).toBeVisible();

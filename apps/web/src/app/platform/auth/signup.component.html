@@ -4,13 +4,12 @@
       <a class="brand-lockup" [href]="pageHref('login')">Account</a>
       <h1 id="signup-title">{{ inviteToken ? 'Finish your account' : (policy?.mode === 'closed' ? 'Signup is closed' : 'Create account') }}</h1>
       @if (mediaNext) {
-        <p class="privacy-note">One account for Hub, Media, Travel and Finance.</p>
         <details class="privacy-note">
           <summary>About your passphrase</summary>
           <p>A lost passphrase cannot be reset or used to recover your encrypted finance data.</p>
         </details>
       } @else {
-        <p class="privacy-note">This account signs in to your Hub, Finance, Travel, and Media. A lost passphrase cannot be reset or used to recover your encrypted finance data.</p>
+        <p class="privacy-note">A lost passphrase cannot be reset or used to recover your encrypted finance data.</p>
       }
     </div>
 
@@ -22,7 +21,7 @@
           } @else if (!policy) {
             <p class="password-hint">Checking whether signup is open.</p>
           } @else if (policy.mode === 'closed') {
-            <p class="password-hint">Account creation is closed. Ask an admin for an enrollment link.</p>
+            <p class="password-hint">Ask an admin for an enrollment link.</p>
           } @else {
             @if (policy.invite_code_required) {
               <ui-input
