@@ -45,6 +45,8 @@ export class NotesSectionComponent implements OnInit {
   readonly busy = signal(false);
   readonly showRetry = signal(false);
   readonly path = signal('');
+  readonly daily = signal('');
+  readonly day = signal('');
   readonly notes = signal<NoteIdentity[]>([]);
   @ViewChild('pathField') private pathField?: UiInputComponent;
   @ViewChild('statusText') private statusText?: ElementRef<HTMLElement>;
@@ -86,6 +88,8 @@ export class NotesSectionComponent implements OnInit {
     if (this.phase() !== 'ready' || this.busy()) return;
     const generation = this.generation;
     const directory = this.path().trim();
+    const folder = this.daily().trim();
+    this.daily.set(folder);
     this.busy.set(true);
     this.statusError.set(false);
     try {
@@ -93,7 +97,7 @@ export class NotesSectionComponent implements OnInit {
         this.fail('Enter a vault directory.');
         return;
       }
-      const outcome = await this.connection.probe(directory);
+      const outcome = await this.connection.probe(directory, folder);
       if (!this.current(generation) || !outcome.published) return;
       if (outcome.state !== 'connected') {
         this.applyProbe(outcome);
@@ -107,6 +111,30 @@ export class NotesSectionComponent implements OnInit {
     } finally {
       if (this.current(generation)) this.busy.set(false);
     }
+  }
+
+  async openDate(): Promise<void> {
+    if (this.phase() !== 'ready' || this.busy()) return;
+    const generation = this.generation;
+    const day = this.day().trim();
+    this.day.set(day);
+    this.busy.set(true);
+    this.statusError.set(false);
+    try {
+      if (!day) {
+        this.fail('Enter a date.');
+        return;
+      }
+      const page = await this.connection.openDay(day);
+      if (!this.current(generation) || !page.published) return;
+      this.applyDay(page);
+    } finally {
+      if (this.current(generation)) this.busy.set(false);
+    }
+  }
+
+  sourceLabel(source: NoteIdentity['dates'][number]['source']): string {
+    return source === 'daily-filename' ? 'Daily note' : 'Date property';
   }
 
   async disconnect(): Promise<void> {
@@ -176,13 +204,15 @@ export class NotesSectionComponent implements OnInit {
   }
 
   private async loadSaved(generation: number): Promise<void> {
-    const [saved, capability] = await Promise.all([
+    const [saved, daily, capability] = await Promise.all([
       this.connection.savedPath(),
+      this.connection.savedDaily(),
       Promise.resolve(this.connection.capability()),
     ]);
     if (!this.live(generation) || this.phase() !== 'ready') return;
     if (capability && this.connection.notes().length) {
       this.path.set(capability.path);
+      this.daily.set(capability.daily);
       this.notes.set([...this.connection.notes()]);
       this.showRetry.set(false);
       this.statusError.set(false);
@@ -191,6 +221,7 @@ export class NotesSectionComponent implements OnInit {
     }
     if (capability || saved) {
       this.path.set(capability?.path ?? saved ?? '');
+      this.daily.set(capability?.daily ?? daily);
       this.notes.set([]);
       this.showRetry.set(false);
       this.statusError.set(false);
@@ -205,6 +236,27 @@ export class NotesSectionComponent implements OnInit {
     this.showRetry.set(true);
     this.statusError.set(true);
     this.status.set(outcome.message);
+    this.focusStatus();
+  }
+
+  private applyDay(page: NoteRead): void {
+    if (page.state === 'missing-note') {
+      this.showRetry.set(false);
+      this.statusError.set(false);
+      this.status.set(page.message);
+      this.focusStatus();
+      return;
+    }
+    if (page.state === 'ready') {
+      this.notes.set(page.notes);
+      this.showRetry.set(false);
+      this.statusError.set(false);
+      this.status.set(page.message);
+      return;
+    }
+    this.showRetry.set(true);
+    this.statusError.set(true);
+    this.status.set(page.message);
     this.focusStatus();
   }
 
@@ -231,6 +283,8 @@ export class NotesSectionComponent implements OnInit {
 
   private clearPrivate(): void {
     this.path.set('');
+    this.daily.set('');
+    this.day.set('');
     this.notes.set([]);
     this.showRetry.set(false);
     this.busy.set(false);

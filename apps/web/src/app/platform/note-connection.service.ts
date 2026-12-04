@@ -6,15 +6,23 @@ import { silentErrorToast } from '@vivek/ui';
 import { bindLockSnapshots, openNoteCredential } from '../../../../finance/frontend/src/public-api';
 import { SessionService } from './session.service';
 
+export interface NoteDate {
+  day: string;
+  source: 'daily-filename' | 'frontmatter';
+}
+
 export interface NoteIdentity {
   id: string;
+  identity: string;
   title: string;
   excerpt: string;
+  dates: NoteDate[];
 }
 
 export interface NoteCapability {
   ownerId: number;
   path: string;
+  daily: string;
 }
 
 export interface ProbeOutcome {
@@ -25,7 +33,13 @@ export interface ProbeOutcome {
   message: string;
 }
 
-export type NoteState = 'ready' | 'missing' | 'unreadable' | 'invalid' | 'disconnected';
+export type NoteState =
+  | 'ready'
+  | 'missing'
+  | 'missing-note'
+  | 'unreadable'
+  | 'invalid'
+  | 'disconnected';
 
 export interface NoteRead {
   published: boolean;
@@ -48,10 +62,22 @@ interface ReadResponse {
   truncated?: unknown;
 }
 
+interface DayResponse {
+  state?: string;
+  notes?: unknown;
+  created?: unknown;
+  truncated?: unknown;
+}
+
 const PROBE_URL = '/api/notes/vault/probe';
 const READ_URL = '/api/notes/vault/read';
+const DAY_URL = '/api/notes/vault/day';
 const ENTER = 'Enter a vault directory.';
 const BAD_PATH = 'That vault directory is not valid.';
+const BAD_DAILY = 'That daily folder is not valid.';
+const BAD_DAY = 'Use a real date, like 2024-03-10.';
+const ENTER_DAY = 'Enter a date.';
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 export const noteLockBinding = {
   bind(drop: () => void): () => void {
@@ -59,24 +85,67 @@ export const noteLockBinding = {
   },
 };
 
-export function connectedMessage(count: number, excluded: boolean, truncated: boolean): string {
+export function dateRule(dailyConfigured: boolean): string {
+  return dailyConfigured
+    ? 'Daily notes are YYYY-MM-DD.md files in the confirmed folder. A filename outside that folder is not a date.'
+    : 'No daily folder is confirmed. A filename is not a date.';
+}
+
+export function connectedMessage(
+  count: number,
+  excluded: boolean,
+  truncated: boolean,
+  dailyConfigured = false,
+): string {
   const base = count === 0
-    ? 'Connected. No notes in this vault. A filename is not a confirmed date.'
-    : `Connected. ${count} ${count === 1 ? 'note' : 'notes'}. A filename is not a confirmed date.`;
-  const parts = [base];
+    ? 'Connected. No notes in this vault.'
+    : `Connected. ${count} ${count === 1 ? 'note' : 'notes'}.`;
+  const parts = [base, dateRule(dailyConfigured)];
   if (excluded) parts.push('Excluded folders stay out.');
   if (truncated) parts.push('Not every note was loaded.');
   return parts.join(' ');
+}
+
+export function missingDateMessage(day: string): string {
+  return `No note uses ${day}. Nothing was created.`;
+}
+
+export function acceptableDaily(value: string): string | null {
+  const raw = value.trim();
+  if (!raw) return '';
+  if (raw.length > 240 || raw.includes('\\') || /[<>]/.test(raw) || hasControl(raw)) return null;
+  if (raw === '.') return '.';
+  if (raw.startsWith('/') || raw.startsWith('.')) return null;
+  const parts = raw.split('/');
+  if (parts.some(part => !part || part === '.' || part === '..' || part.startsWith('.') || part === 'Excluded')) {
+    return null;
+  }
+  return parts.join('/');
+}
+
+export function realDay(value: string): string | null {
+  const day = value.trim();
+  if (!DAY_RE.test(day)) return null;
+  const [year, month, date] = day.split('-').map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, date));
+  if (
+    parsed.getUTCFullYear() !== year
+    || parsed.getUTCMonth() !== month - 1
+    || parsed.getUTCDate() !== date
+  ) return null;
+  return day;
 }
 
 export function parseNote(value: unknown): NoteIdentity | null {
   if (!value || typeof value !== 'object') return null;
   const row = value as Record<string, unknown>;
   const id = safeId(row['id']);
+  const identity = safeIdentity(row['identity']);
   const title = safeText(row['title'], 120);
   const excerpt = safeText(row['excerpt'], 280);
-  if (!id || !title || excerpt === null) return null;
-  return { id, title, excerpt };
+  const dates = parseDates(row['dates']);
+  if (!id || !identity || !title || excerpt === null || !dates) return null;
+  return { id, identity, title, excerpt, dates };
 }
 
 @Injectable({ providedIn: 'root' })
@@ -125,7 +194,12 @@ export class NoteConnectionService {
   summary(): string {
     if (!this.capability()) return 'Not connected.';
     if (!this.loaded) return 'Directory saved. Notes are not loaded.';
-    return connectedMessage(this.cachedNotes.length, this.cachedExcluded, this.cachedTruncated);
+    return connectedMessage(
+      this.cachedNotes.length,
+      this.cachedExcluded,
+      this.cachedTruncated,
+      !!this.cached?.daily,
+    );
   }
 
   async savedPath(): Promise<string | null> {
@@ -137,10 +211,23 @@ export class NoteConnectionService {
     return path;
   }
 
-  async probe(path: string): Promise<ProbeOutcome> {
+  async savedDaily(): Promise<string> {
+    const owner = this.session.currentUser?.id;
+    const generation = this.generation;
+    if (!owner) return '';
+    const daily = await (await this.credentials()).savedDaily();
+    if (!this.current(generation, owner)) return '';
+    return daily;
+  }
+
+  async probe(path: string, dailyInput = ''): Promise<ProbeOutcome> {
     const owner = this.session.currentUser?.id;
     const generation = this.generation;
     const directory = path.trim();
+    const daily = acceptableDaily(dailyInput);
+    if (daily === null) {
+      return { published: true, keepDraft: true, state: 'invalid', path: directory, message: BAD_DAILY };
+    }
     if (!owner) return this.hidden(directory);
     try {
       const response = await firstValueFrom(this.http.post<ProbeResponse>(
@@ -148,7 +235,7 @@ export class NoteConnectionService {
         { path: directory },
         { context: silentErrorToast() },
       ).pipe(timeout(15000)));
-      return await this.enqueue(() => this.publishProbe(generation, owner, directory, response));
+      return await this.enqueue(() => this.publishProbe(generation, owner, directory, daily, response));
     } catch (error) {
       if (!this.current(generation, owner)) return this.hidden(directory);
       return {
@@ -156,7 +243,7 @@ export class NoteConnectionService {
         keepDraft: true,
         state: 'invalid',
         path: directory,
-        message: httpMessage(error),
+        message: httpMessage(error, 'probe'),
       };
     }
   }
@@ -168,21 +255,44 @@ export class NoteConnectionService {
     const saved = await this.savedPath();
     if (!this.current(generation, owner)) return this.hiddenRead();
     if (!saved) return this.plain('disconnected', 'Notes are not connected.');
-    let directory = saved;
+    const daily = this.capability()?.daily ?? '';
+    const payload: { path: string; daily?: string } = { path: saved };
+    if (daily) payload.daily = daily;
     try {
       const response = await firstValueFrom(this.http.post<ReadResponse>(
         READ_URL,
-        { path: directory },
+        payload,
         { context: silentErrorToast() },
       ).pipe(timeout(20000)));
-      directory = '';
       return await this.enqueue(() => this.publishRead(generation, owner, response));
     } catch (error) {
-      directory = '';
       if (!this.current(generation, owner)) return this.hiddenRead();
-      return this.plain('invalid', httpMessage(error));
-    } finally {
-      directory = '';
+      return this.plain('invalid', httpMessage(error, 'read'));
+    }
+  }
+
+  async openDay(day: string): Promise<NoteRead> {
+    const owner = this.session.currentUser?.id;
+    const generation = this.generation;
+    const selected = realDay(day);
+    if (!owner || !this.capability()) return this.plain('disconnected', 'Notes are not connected.', false);
+    if (!selected) return this.plain('invalid', BAD_DAY);
+    const saved = await this.savedPath();
+    if (!this.current(generation, owner)) return this.hiddenRead();
+    if (!saved) return this.plain('disconnected', 'Notes are not connected.');
+    const daily = this.capability()?.daily ?? '';
+    const payload: { path: string; day: string; daily?: string } = { path: saved, day: selected };
+    if (daily) payload.daily = daily;
+    try {
+      const response = await firstValueFrom(this.http.post<DayResponse>(
+        DAY_URL,
+        payload,
+        { context: silentErrorToast() },
+      ).pipe(timeout(20000)));
+      return await this.enqueue(() => this.publishDay(generation, owner, selected, response));
+    } catch (error) {
+      if (!this.current(generation, owner)) return this.hiddenRead();
+      return this.plain('invalid', httpMessage(error, 'day'));
     }
   }
 
@@ -244,6 +354,7 @@ export class NoteConnectionService {
     generation: number,
     owner: number,
     path: string,
+    daily: string,
     response: ProbeResponse,
   ): Promise<ProbeOutcome> {
     if (!this.current(generation, owner)) return this.hidden(path);
@@ -251,7 +362,7 @@ export class NoteConnectionService {
       try {
         const cred = await this.credentials();
         if (!this.current(generation, owner)) return this.hidden(path);
-        await cred.save(path);
+        await cred.save(path, daily);
       } catch {
         return {
           published: true,
@@ -262,7 +373,7 @@ export class NoteConnectionService {
         };
       }
       if (!this.current(generation, owner)) return this.hidden(path);
-      this.cached = { ownerId: owner, path };
+      this.cached = { ownerId: owner, path, daily };
       this.loaded = false;
       this.cachedNotes = [];
       return {
@@ -291,16 +402,13 @@ export class NoteConnectionService {
     if (typeof response.excluded !== 'boolean' || typeof response.truncated !== 'boolean') {
       return this.plain('invalid', readMessage('invalid'));
     }
-    const parsed: NoteIdentity[] = [];
-    for (const item of response.notes) {
-      const note = parseNote(item);
-      if (note) parsed.push(note);
-    }
+    const parsed = parsedNotes(response.notes);
     if (!this.current(generation, owner)) return this.hiddenRead();
     this.cachedNotes = parsed;
     this.cachedExcluded = response.excluded;
     this.cachedTruncated = response.truncated;
     this.loaded = true;
+    const dailyConfigured = !!this.capability()?.daily;
     return {
       published: true,
       keepDraft: false,
@@ -308,9 +416,78 @@ export class NoteConnectionService {
       notes: parsed,
       excluded: response.excluded,
       truncated: response.truncated,
-      message: connectedMessage(parsed.length, response.excluded, response.truncated),
+      message: connectedMessage(parsed.length, response.excluded, response.truncated, dailyConfigured),
     };
   }
+
+  private async publishDay(
+    generation: number,
+    owner: number,
+    day: string,
+    response: DayResponse,
+  ): Promise<NoteRead> {
+    if (!this.current(generation, owner)) return this.hiddenRead();
+    if (response.created !== false) {
+      return this.plain('invalid', 'Could not open that date. The saved date is still here.');
+    }
+    if (response.state === 'missing-note' && Array.isArray(response.notes) && response.notes.length === 0) {
+      return {
+        published: true,
+        keepDraft: true,
+        state: 'missing-note',
+        notes: [],
+        excluded: false,
+        truncated: false,
+        message: missingDateMessage(day),
+      };
+    }
+    if (response.state === 'incomplete') {
+      return this.plain(
+        'invalid',
+        'Not every note was loaded, so this date is not confirmed missing. Nothing was created.',
+      );
+    }
+    if (response.state === 'ready' && Array.isArray(response.notes)) {
+      const parsed = parsedNotes(response.notes);
+      if (!this.current(generation, owner)) return this.hiddenRead();
+      const count = parsed.length;
+      return {
+        published: true,
+        keepDraft: true,
+        state: 'ready',
+        notes: parsed,
+        excluded: false,
+        truncated: response.truncated === true,
+        message: count === 0 ? missingDateMessage(day) : `Notes for ${day}.`,
+      };
+    }
+    return this.plain(knownRead(response.state), readMessage(response.state));
+  }
+}
+
+function parsedNotes(notes: unknown[]): NoteIdentity[] {
+  const parsed: NoteIdentity[] = [];
+  for (const item of notes) {
+    const note = parseNote(item);
+    if (note) parsed.push(note);
+  }
+  return parsed;
+}
+
+function parseDates(value: unknown): NoteDate[] | null {
+  if (!Array.isArray(value) || value.length > 24) return null;
+  const dates: NoteDate[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== 'object') return null;
+    const row = item as Record<string, unknown>;
+    if (Object.keys(row).some(key => key !== 'day' && key !== 'source')) return null;
+    const day = row['day'];
+    const source = row['source'];
+    if (typeof day !== 'string' || !DAY_RE.test(day)) return null;
+    if (source !== 'daily-filename' && source !== 'frontmatter') return null;
+    dates.push({ day, source });
+  }
+  return dates;
 }
 
 function safeId(value: unknown): string | null {
@@ -318,6 +495,11 @@ function safeId(value: unknown): string | null {
   if (value.includes('\\') || value.includes('..') || value.startsWith('/') || value.includes('<')) return null;
   const parts = value.split('/');
   if (parts.some(part => !part || part.startsWith('.') || part === 'Excluded')) return null;
+  return value;
+}
+
+function safeIdentity(value: unknown): string | null {
+  if (typeof value !== 'string' || !/^\d+:\d+$/.test(value) || value.length > 80) return null;
   return value;
 }
 
@@ -330,18 +512,27 @@ function hasControl(value: string): boolean {
 
 function safeText(value: unknown, max: number): string | null {
   if (typeof value !== 'string' || value.length > max) return null;
-  if (/[<>]/.test(value) || /javascript:/i.test(value) || hasControl(value)) return null;
+  if (/[<>]/.test(value) || /javascript:/i.test(value) || value.includes('[[') || value.includes(']]')) return null;
+  if (hasControl(value)) return null;
   return value;
 }
 
-function httpMessage(error: unknown): string {
+function httpMessage(error: unknown, kind: 'probe' | 'read' | 'day'): string {
   if (error instanceof HttpErrorResponse && error.status === 422) {
     const detail = typeof error.error?.detail === 'string' ? error.error.detail : '';
-    if (detail === ENTER) return detail;
-    if (detail === BAD_PATH) return 'Could not use that vault directory. The saved draft is still here.';
-    return 'Could not use that vault directory. The saved draft is still here.';
+    if (detail === ENTER || detail === BAD_DAY || detail === ENTER_DAY || detail === BAD_DAILY) return detail;
+    if (detail === BAD_PATH) {
+      return kind === 'day'
+        ? 'Could not open that date. The saved date is still here.'
+        : 'Could not use that vault directory. The saved draft is still here.';
+    }
+    return kind === 'day'
+      ? 'Could not open that date. The saved date is still here.'
+      : 'Could not use that vault directory. The saved draft is still here.';
   }
-  return 'The vault directory did not respond. The saved draft is still here.';
+  return kind === 'day'
+    ? 'The date did not respond. The saved date is still here.'
+    : 'The vault directory did not respond. The saved draft is still here.';
 }
 
 function knownProbe(state: string | undefined): ProbeOutcome['state'] {

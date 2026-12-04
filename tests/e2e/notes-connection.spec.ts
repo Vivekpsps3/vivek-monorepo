@@ -48,9 +48,18 @@ async function watchNotes(page: Page): Promise<{ release(): void; holding: Promi
           excluded: true,
           truncated: false,
           notes: [
-            { id: 'notes/trip.md', title: 'Trip', excerpt: 'Synthetic note', date: '2026-12-03' },
-            { id: 'Excluded/secret.md', title: 'Secret', excerpt: SECRET },
-            { id: 'notes/markup.md', title: '<script>alert(1)</script>', excerpt: '<img src=x onerror=alert(1)>' },
+            {
+              id: 'notes/trip.md',
+              identity: '4:8',
+              title: 'Trip',
+              excerpt: 'See the page',
+              dates: [
+                { day: '2024-03-10', source: 'daily-filename' },
+                { day: '2024-03-11', source: 'frontmatter' },
+              ],
+            },
+            { id: 'Excluded/secret.md', identity: '1:1', title: 'Secret', excerpt: SECRET, dates: [] },
+            { id: 'notes/markup.md', identity: '1:2', title: '<script>alert(1)</script>', excerpt: '<img src=x onerror=alert(1)>', dates: [] },
           ],
         },
       });
@@ -69,6 +78,34 @@ async function watchNotes(page: Page): Promise<{ release(): void; holding: Promi
         excluded: false,
         truncated: false,
         notes: [{ id: 'notes/late.md', title: 'Late', excerpt: SECRET }],
+      },
+    });
+  });
+  await page.route('**/api/notes/vault/day', async route => {
+    const body = route.request().postData() ?? '';
+    expect(route.request().url()).not.toContain(PATH);
+    expect(body).not.toContain(SECRET);
+    const parsed = JSON.parse(body) as { day?: string; created?: boolean };
+    expect(parsed.created).toBeUndefined();
+    if (parsed.day === '1999-01-01') {
+      await route.fulfill({ json: { state: 'missing-note', notes: [], created: false, truncated: false } });
+      return;
+    }
+    await route.fulfill({
+      json: {
+        state: 'ready',
+        created: false,
+        truncated: false,
+        notes: [{
+          id: 'notes/beta.md',
+          identity: '4:8',
+          title: 'Trip',
+          excerpt: 'See the page',
+          dates: [
+            { day: '2024-03-10', source: 'daily-filename' },
+            { day: '2024-03-11', source: 'frontmatter' },
+          ],
+        }],
       },
     });
   });
@@ -127,24 +164,57 @@ for (const { width, height, theme, touch } of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
       await page.screenshot({ path: info.outputPath(`ready-${theme}.png`) });
 
+      const daily = page.getByLabel('Daily folder', { exact: true });
+      const date = page.locator('app-notes-section').getByLabel('Date', { exact: true });
+      const openDate = page.getByRole('button', { name: 'Open date', exact: true });
+      await atLeast44(daily);
+      await atLeast44(date);
+      await atLeast44(openDate);
       await directory.fill(PATH);
+      await daily.fill('Daily Notes');
       await activate(connect, touch);
       await expect(status).toBeFocused();
       await expect(status).toHaveText('The vault directory could not be read. This is not an empty vault.');
       await expect(directory).toHaveValue(PATH);
+      await expect(daily).toHaveValue('Daily Notes');
       const retry = page.getByRole('button', { name: 'Retry' });
       await expect(retry).toBeVisible();
       await atLeast44(retry);
 
       await activate(retry, touch);
-      await expect(status).toHaveText('Connected. 1 note. A filename is not a confirmed date. Excluded folders stay out.');
+      await expect(status).toHaveText('Connected. 1 note. Daily notes are YYYY-MM-DD.md files in the confirmed folder. A filename outside that folder is not a date. Excluded folders stay out.');
       await expect(page.getByText('Trip', { exact: true })).toBeVisible();
-      await expect(page.getByText('Synthetic note', { exact: true })).toBeVisible();
+      await expect(page.getByText('See the page', { exact: true })).toBeVisible();
+      const dates = page.locator('app-notes-section .note-dates');
+      await expect(page.getByText('Daily note', { exact: true })).toBeVisible();
+      await expect(page.getByText('Date property', { exact: true })).toBeVisible();
+      await expect(dates).toContainText('2024-03-10');
+      await expect(dates).toContainText('2024-03-11');
       await expect(page.getByText('File', { exact: true })).toBeVisible();
       await expect(page.getByText(SECRET)).toHaveCount(0);
       await expect(page.locator('app-notes-section script, app-notes-section iframe, app-notes-section img')).toHaveCount(0);
+      expect((await new AxeBuilder({ page }).include('app-notes-section').analyze()).violations).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
       expect(page.url()).not.toContain(PATH);
-      expect(page.url()).not.toContain('2026-12-03');
+      expect(page.url()).not.toContain('2024-03-10');
+      await page.screenshot({ path: info.outputPath(`dated-${theme}.png`) });
+
+      await date.fill('1999-01-01');
+      await activate(openDate, touch);
+      await expect(status).toBeFocused();
+      await expect(status).toHaveText('No note uses 1999-01-01. Nothing was created.');
+      await expect(date).toHaveValue('1999-01-01');
+      await expect(page.getByText('Trip', { exact: true })).toBeVisible();
+      await expect(page.getByText('1999-01-01.md')).toHaveCount(0);
+      await page.screenshot({ path: info.outputPath(`missing-${theme}.png`) });
+
+      await date.fill('2024-03-10');
+      await activate(openDate, touch);
+      await expect(status).toHaveText('Notes for 2024-03-10.');
+      await expect(page.locator('[data-note-identity="4:8"]')).toBeVisible();
+      await expect(page.locator('[data-note-id="notes/beta.md"]')).toBeVisible();
+      await expect(page.locator('app-notes-section .note-dates')).toContainText('2024-03-11');
+      await expect(page.getByText(SECRET)).toHaveCount(0);
 
       await directory.fill(PATH);
       const held = activate(connect, touch);
@@ -160,7 +230,7 @@ for (const { width, height, theme, touch } of [
       await expect(status).toHaveText('Not connected.');
       await expect(directory).toBeFocused();
       await expect(page.getByText(SECRET)).toHaveCount(0);
-      await expect(page.getByText('Synthetic note')).toHaveCount(0);
+      await expect(page.getByText('See the page')).toHaveCount(0);
       const stored = await page.evaluate(secret => JSON.stringify([
         Object.entries(localStorage),
         Object.entries(sessionStorage),

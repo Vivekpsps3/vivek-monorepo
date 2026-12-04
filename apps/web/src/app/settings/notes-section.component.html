@@ -21,6 +21,14 @@
         [value]="path()"
         (valueChange)="path.set($event)"
         [disabled]="busy()" />
+      <ui-input
+        label="Daily folder"
+        inputId="note-daily"
+        autocomplete="off"
+        hint="YYYY-MM-DD.md files in this folder. Connect again after changing it. Empty means a filename is not a date."
+        [value]="daily()"
+        (valueChange)="daily.set($event)"
+        [disabled]="busy()" />
       <div class="actions">
         <ui-button type="submit" [disabled]="busy()" [busy]="busy()">Connect</ui-button>
         @if (showRetry()) {
@@ -30,13 +38,37 @@
       </div>
     </form>
   </ui-card>
+  <ui-card title="Date" [headingLevel]="2">
+    <form novalidate (ngSubmit)="openDate()">
+      <ui-input
+        label="Date"
+        inputId="note-day"
+        autocomplete="off"
+        hint="Shows notes already dated on this day. A missing date does not create a note."
+        [value]="day()"
+        (valueChange)="day.set($event)"
+        [disabled]="busy()" />
+      <div class="actions">
+        <ui-button type="submit" [disabled]="busy()" [busy]="busy()">Open date</ui-button>
+      </div>
+    </form>
+  </ui-card>
   @if (notes().length) {
     <ui-card title="Selected notes" [headingLevel]="2">
       <ul class="notes">
-        @for (note of notes(); track note.id) {
-          <li [attr.data-note-id]="note.id">
+        @for (note of notes(); track note.identity) {
+          <li [attr.data-note-id]="note.id" [attr.data-note-identity]="note.identity">
             <p class="note-title">{{ note.title }}</p>
             <p class="note-file"><span class="label">File</span> {{ note.id }}</p>
+            @if (note.dates.length) {
+              <ul class="note-dates">
+                @for (item of note.dates; track item.source + item.day) {
+                  <li><span class="label">{{ sourceLabel(item.source) }}</span> {{ item.day }}</li>
+                }
+              </ul>
+            } @else {
+              <p class="note-undated">No memory date.</p>
+            }
             <p class="note-excerpt">{{ note.excerpt }}</p>
           </li>
         }

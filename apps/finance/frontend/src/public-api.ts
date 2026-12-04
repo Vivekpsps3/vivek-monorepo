@@ -77,25 +77,30 @@ export async function openImmichCredential(injector: Injector): Promise<{
   };
 }
 
-/** Note settings only. The vault directory stays inside the existing vault record. */
+/** Note settings only. The directory and optional daily folder stay inside the existing vault record. */
 export async function openNoteCredential(injector: Injector): Promise<{
-  read(): Promise<{ path: string } | null>;
+  read(): Promise<{ path: string; daily: string } | null>;
   savedPath(): Promise<string | null>;
-  save(path: string): Promise<void>;
+  savedDaily(): Promise<string>;
+  save(path: string, daily?: string): Promise<void>;
   remove(): Promise<void>;
 }> {
   const store = injector.get((await import('./app/crypto/encrypted-store.service')).EncryptedStoreService);
   return {
     async read() {
       const row = await store.readNoteConnection();
-      return row ? { path: row.path } : null;
+      return row ? { path: row.path, daily: row.daily } : null;
     },
     async savedPath() {
       const row = await store.readNoteConnection();
       return row ? row.path : null;
     },
-    async save(path: string) {
-      await store.saveNoteConnection(path);
+    async savedDaily() {
+      const row = await store.readNoteConnection();
+      return row?.daily ?? '';
+    },
+    async save(path: string, daily = '') {
+      await store.saveNoteConnection(path, daily);
     },
     async remove() {
       await store.deleteNoteConnection();

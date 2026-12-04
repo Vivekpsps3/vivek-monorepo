@@ -222,7 +222,7 @@ Stock Lab scenarios do not mutate holdings, assets, liabilities, transactions, r
 
 ### Note connection
 
-`note_connections` is an encrypted vault collection. It holds one owner's vault directory path. It is not a note. The server read does not persist the path or any excerpt, and it does not write the directory. A filename is not a confirmed memory date.
+`note_connections` is an encrypted vault collection. It holds one owner's vault directory path and, when confirmed, a daily-note folder. It is not a note. The server read does not persist the path, the folder, or any excerpt, and it does not write the directory. A filename is a memory date only in that folder. An explicit date property is a memory date. Modification time is not. A missing date does not create a note.
 
 ## Site schema revisions
 

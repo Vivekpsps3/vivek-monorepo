@@ -586,10 +586,14 @@ describe('EncryptedStoreService', () => {
   it('stores a note vault directory as ciphertext and drops it from memory on clear', async () => {
     const directory = '/tmp/synthetic-note-vault';
     const { store, database, vault } = createStoreHarness();
-    await store.saveNoteConnection(directory);
+    await store.saveNoteConnection(directory, 'Daily Notes');
     expect(JSON.stringify(database)).not.toContain(directory);
+    expect(JSON.stringify(database)).not.toContain('Daily Notes');
     const saved = await store.readNoteConnection();
-    expect(saved).toEqual(jasmine.objectContaining({ path: directory }));
+    expect(saved).toEqual(jasmine.objectContaining({ path: directory, daily: 'Daily Notes' }));
+    store.clear();
+    await store.saveNoteConnection(directory);
+    expect((await store.readNoteConnection())?.daily).toBe('');
     await vault.encryptPayload({ id: 8, path: '/tmp/other-note-vault' }, 'note_connections', 'stray_note_1', 2, 1).then(cipher => {
       database.push({
         collection: 'note_connections', client_id: 'stray_note_1', ciphertext_b64: cipher,
