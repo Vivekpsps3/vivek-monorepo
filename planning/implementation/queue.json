@@ -60,29 +60,6 @@
       ]
     },
     {
-      "id": "ROOM-16",
-      "title": "Display dated photos and notes in Home and Terminal galleries",
-      "parent_issues": [
-        304
-      ],
-      "kind": "implementation",
-      "issue": 470,
-      "dependencies": [
-        "SCENE-03",
-        "PHOTO-04",
-        "NOTE-04",
-        "HOME-06"
-      ],
-      "conflict_groups": [
-        "private-routes",
-        "town-ui"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front"
-      ]
-    },
-    {
       "id": "MERGE-02",
       "title": "Redirect legacy World date and week links with useful return",
       "parent_issues": [

@@ -18,7 +18,7 @@ Author bounded memory frames and day selector.
 - original open returns to selected room/date.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [SCENE-03 / #441](https://github.com/Vivekpsps3/vivek-monorepo/issues/441), [PHOTO-04 / #424](https://github.com/Vivekpsps3/vivek-monorepo/issues/424), [NOTE-04 / #425](https://github.com/Vivekpsps3/vivek-monorepo/issues/425), [HOME-06 / #469](https://github.com/Vivekpsps3/vivek-monorepo/issues/469)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
