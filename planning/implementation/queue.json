@@ -68,28 +68,6 @@
       ]
     },
     {
-      "id": "NOTE-03",
-      "title": "Resolve dated notes and stable note links across renames",
-      "parent_issues": [
-        304
-      ],
-      "kind": "implementation",
-      "issue": 420,
-      "dependencies": [
-        "NOTE-02"
-      ],
-      "conflict_groups": [
-        "notes-connection",
-        "vault-collections"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front",
-        "server_back",
-        "finance_front"
-      ]
-    },
-    {
       "id": "NOTE-04",
       "title": "Display dated note excerpts in Pixels with exact Obsidian open",
       "parent_issues": [
