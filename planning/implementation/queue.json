@@ -68,29 +68,6 @@
       ]
     },
     {
-      "id": "NOTE-02",
-      "title": "Connect a read-only selected Obsidian projection safely",
-      "parent_issues": [
-        304
-      ],
-      "kind": "implementation",
-      "issue": 419,
-      "dependencies": [
-        "NOTE-01",
-        "NAV-04"
-      ],
-      "conflict_groups": [
-        "notes-connection",
-        "vault-collections"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front",
-        "server_back",
-        "finance_front"
-      ]
-    },
-    {
       "id": "NOTE-03",
       "title": "Resolve dated notes and stable note links across renames",
       "parent_issues": [
