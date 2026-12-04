@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { ToastService } from '@vivek/ui';
 import { BehaviorSubject, Subject } from 'rxjs';
 import { SessionService } from '../platform/session.service';
-import { TownTodayComponent, liveAgain, liveCheck, liveUndo } from './town-today.component';
+import { TownTodayComponent, liveAgain, liveCheck, liveUndo, restNote } from './town-today.component';
 import { TownApiService,type CheckinResult } from './town.api';
 import { LOT_UNLOCK_LV } from './town.constants';
 import type { Habit,TownResponse } from './town.types';
@@ -257,6 +257,56 @@ describe('Today panel', () => {
     fixture.detectChanges();
     expect(settled).toHaveBeenCalledTimes(1);
     expect(el.textContent).not.toContain('Chimney smoke');
+  });
+
+  it('drops the optimistic check once the server agrees', () => {
+    const read = habit({ id: 12, name: 'Read 20 pages' });
+    const { fixture, el } = render(snapshot([read]));
+    const button = el.querySelector<HTMLButtonElement>('button')!;
+    button.click();
+    fixture.detectChanges();
+    checkin.next({
+      day: '2026-10-29', checked: true, habit: { ...read, checked_today: true },
+      town: { xp: 350, level: 3, level_xp_start: 250, next_level_xp: 500 },
+    });
+    read.checked_today = true;
+    fixture.componentRef.setInput('data', snapshot([read]));
+    fixture.detectChanges();
+    fixture.componentRef.setInput('data', snapshot([habit({ id: 12, name: 'Read 20 pages', checked_today: false })]));
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('names an unknown style as the forge and does not steal focus after an error', async () => {
+    const odd = habit({ id: 4, name: 'Odd habit', building_style: 'castle' as Habit['building_style'] });
+    const { fixture, el } = render(snapshot([odd]));
+    const check = el.querySelector<HTMLButtonElement>('button')!;
+    expect(el.textContent).toContain('Forge');
+    expect(el.textContent).not.toContain('undefined');
+    check.click();
+    fixture.detectChanges();
+    checkin.error({ error: { message: 'Check not saved. Try again.' } });
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const history = [...el.querySelectorAll('button')].find(item => item.textContent?.trim() === 'History')!;
+    history.focus();
+    fixture.componentRef.setInput('data', snapshot([odd]));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(document.activeElement).toBe(history);
+  });
+
+  it('counts a missing rest flag as available', () => {
+    const open = habit({
+      id: 1, name: 'Read',
+      streak: { unit: 'days', current: 1, best: 1, best_days: 1, best_weeks: 0, rest_day_available: undefined as unknown as boolean, rest_used_on: null },
+    });
+    expect(restNote([open])).toBe('1 rest day left this week');
+    const used = habit({
+      id: 2, name: 'Walk',
+      streak: { unit: 'days', current: 1, best: 1, best_days: 1, best_weeks: 0, rest_day_available: false, rest_used_on: '2026-10-28' },
+    });
+    expect(restNote([used])).toBe('Rest day used this week');
   });
 
 });

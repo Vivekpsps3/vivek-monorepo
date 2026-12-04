@@ -1,6 +1,6 @@
 import { LOT_UNLOCK_LV, TOWN_NAME } from './town.constants';
 import { stage } from './town-levels';
-import { buildingSprite, type TownSpriteId } from './town-sprites';
+import { buildingSprite, knownBuildingStyle, type TownSpriteId } from './town-sprites';
 import type { TownResponse } from './town.types';
 
 /** Treasury, clinic and gym stay for later lanes. Habit keys that disappeared are dropped. */
@@ -52,12 +52,15 @@ function buildings(town: TownResponse): BuildingNow[] {
   return [
     { key: 'library', name: 'Library', level: town.buildings.library.level, kind: 'library' },
     { key: 'inn', name: 'Inn', level: town.buildings.inn.level, kind: 'inn' },
-    ...habits.map(habit => ({
-      key: `h${habit.id}`,
-      name: STYLE_NAME[habit.building_style],
-      level: habit.level,
-      kind: habit.building_style,
-    })),
+    ...habits.map(habit => {
+      const style = knownBuildingStyle(habit.building_style);
+      return {
+        key: `h${habit.id}`,
+        name: STYLE_NAME[style],
+        level: habit.level,
+        kind: style,
+      };
+    }),
   ];
 }
 

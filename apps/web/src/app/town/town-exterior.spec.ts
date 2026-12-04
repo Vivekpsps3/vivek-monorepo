@@ -118,6 +118,25 @@ describe('Town exterior model', () => {
     expect(byId(faces('unfounded'), 'slot-0').name).toBe('Empty lot');
     expect(byId(faces('unfounded'), 'slot-3').control).toBe('locked');
     expect(byId(faces('rich'), 'slot-0').name).toBe('Read 20 pages');
+    const reversed = town('rich');
+    const walk = { ...habit('Walk 30 minutes'), id: 8, slot: 2, building_style: 'garden' as const };
+    const odd = { ...habit('Odd'), building_style: 'castle' as Habit['building_style'] };
+    reversed.habits = [walk, odd];
+    reversed.lots = [...reversed.lots].reverse().map(lot => {
+      if (lot.slot === 0) return { ...lot, state: 'occupied' as const, habit_id: 4 };
+      if (lot.slot === 2) return { ...lot, state: 'occupied' as const, habit_id: 8 };
+      return lot;
+    });
+    const ordered = exteriorBuildings({
+      data: reversed, treasury: { status: 'locked' }, vaultPresent: false, health: { state: 'locked' },
+    });
+    expect(ordered.filter(item => item.id.startsWith('slot-')).map(item => item.id)).toEqual(
+      ['slot-0', 'slot-1', 'slot-2', 'slot-3', 'slot-4', 'slot-5'],
+    );
+    expect(byId(ordered, 'slot-0').name).toBe('Odd');
+    expect(byId(ordered, 'slot-0').landmark.href).toBe('/town/exterior/landmarks.svg#forge');
+    expect(byId(ordered, 'slot-2').name).toBe('Walk 30 minutes');
+    expect(byId(ordered, 'slot-2').landmark.href).toBe('/town/exterior/landmarks.svg#garden');
     expect(byId(faces('rich'), 'library').control).toBe('link');
   });
 

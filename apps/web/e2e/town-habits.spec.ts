@@ -3,6 +3,26 @@ import { expect, test } from '../../../tests/e2e/fixtures';
 
 const FOREIGN_HABIT = "Other's habit";
 
+function contrastRatio(foreground: string, background: string): number {
+  const channel = (color: string) => {
+    const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!match) throw new Error(color);
+    return [1, 2, 3].map(index => Number(match[index]) / 255);
+  };
+  const linear = (value: number) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+  const luminance = (rgb: number[]) => 0.2126 * linear(rgb[0]) + 0.7152 * linear(rgb[1]) + 0.0722 * linear(rgb[2]);
+  const [lighter, darker] = [luminance(channel(foreground)), luminance(channel(background))].sort((left, right) => right - left);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+async function expectCheckContrast(button: { evaluate: (fn: (element: HTMLElement) => { color: string; background: string }) => Promise<{ color: string; background: string }> }): Promise<void> {
+  const colors = await button.evaluate(element => {
+    const style = getComputedStyle(element);
+    return { color: style.color, background: style.backgroundColor };
+  });
+  expect(contrastRatio(colors.color, colors.background)).toBeGreaterThanOrEqual(3);
+}
+
 test.describe('Town habit actions', () => {
   test.use({ timezoneId: 'America/Los_Angeles' });
   test.beforeEach(async ({ page, request }) => {
@@ -17,9 +37,15 @@ test.describe('Town habit actions', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     const check = page.locator('app-town-today').getByRole('button', { name: /Read 20 pages/ });
     await expect(check).toHaveAccessibleName('Mark Read 20 pages done for today');
+    await expectCheckContrast(check);
+    await check.hover();
+    await expectCheckContrast(check);
     await check.focus();
     await page.keyboard.press('Enter');
     await expect(check).toHaveAccessibleName('Read 20 pages, done today. Undo');
+    await expectCheckContrast(check);
+    await check.hover();
+    await expectCheckContrast(check);
     await expect(check).toBeFocused();
     await expect(page.locator('app-town-today [aria-live="polite"]')).toContainText(/Read 20 pages checked\. \d+-day streak\./);
     await page.keyboard.press('Enter');
@@ -144,6 +170,7 @@ test.describe('Town habit actions by touch', () => {
     expect(box?.height).toBeGreaterThanOrEqual(44);
     await created.tap();
     await expect(created).toHaveAttribute('aria-pressed', 'true');
+    await expectCheckContrast(created);
     await expect(page.locator('app-town-today [aria-live="polite"]')).toContainText(/Stretch 10 minutes checked/);
 
     await page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: /Stretch 10 minutes/ }).tap();

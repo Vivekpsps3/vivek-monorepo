@@ -21,6 +21,7 @@ import {
   type FeedbackMark,
 } from './habit-feedback';
 import { TownApiService, type CheckinResult } from './town.api';
+import { knownBuildingStyle } from './town-sprites';
 import { treasuryFace as presentTreasury, type TreasuryFace, type TreasuryView } from './weeks-kept';
 import type { Building, Habit, TownResponse } from './town.types';
 
@@ -33,7 +34,7 @@ function formatRest(habits: readonly Habit[]): string {
   if (daily.every(habit => available(habit) === available(daily[0]))) {
     return available(daily[0]) ? '1 rest day left this week' : 'Rest day used this week';
   }
-  return `Rest days: ${daily.map(habit => `${STYLE_NAME[habit.building_style]} ${available(habit) ? '✓' : 'used'}`).join(', ')}`;
+  return `Rest days: ${daily.map(habit => `${STYLE_NAME[knownBuildingStyle(habit.building_style)]} ${available(habit) ? '✓' : 'used'}`).join(', ')}`;
 }
 
 export function restNote(habits: readonly Habit[]): string {
@@ -175,7 +176,7 @@ export class TownTodayComponent {
   }
 
   styleName(habit: Habit): string {
-    return STYLE_NAME[habit.building_style];
+    return STYLE_NAME[knownBuildingStyle(habit.building_style)];
   }
 
   streakText(habit: Habit): string {

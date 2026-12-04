@@ -321,6 +321,28 @@ def test_csrf_and_anonymous_writes(tmp_path, monkeypatch):
         )
         assert created.status_code == 201
         habit_id = created.json()["id"]
+        blocked_check = _call(
+            client,
+            "post",
+            f"/api/town/habits/{habit_id}/checkins",
+            token="tok",
+            params={"tz": TZ},
+            json={"day": "2026-10-29"},
+        )
+        assert (
+            blocked_check.status_code == 403
+            and blocked_check.json()["detail"] == "Invalid CSRF token"
+        )
+        checked = _call(
+            client,
+            "post",
+            f"/api/town/habits/{habit_id}/checkins",
+            token="tok",
+            csrf="csrf-token",
+            params={"tz": TZ},
+            json={"day": "2026-10-29"},
+        )
+        assert checked.status_code == 201 and checked.json()["checked"] is True
         patch = _call(
             client, "patch", f"/api/town/habits/{habit_id}", token="tok", json={"name": "X"}
         )

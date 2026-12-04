@@ -12,6 +12,15 @@ export const TOWN_SPRITE_IDS = Object.freeze([
 
 export type TownSpriteId = typeof TOWN_SPRITE_IDS[number];
 
+/** Server styles only. Anything else paints as the forge so a label or sprite URL cannot become "undefined". */
+export const HABIT_BUILDING_STYLES = ['forge', 'garden', 'cottage'] as const;
+export type HabitBuildingStyle = typeof HABIT_BUILDING_STYLES[number];
+
+export function knownBuildingStyle(value: string | null | undefined): HabitBuildingStyle {
+  if (value === 'garden' || value === 'cottage' || value === 'forge') return value;
+  return 'forge';
+}
+
 export function townSpriteUrl(id: TownSpriteId): string {
   return `/town/${id}.svg`;
 }
