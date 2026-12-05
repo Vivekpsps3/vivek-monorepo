@@ -92,18 +92,30 @@ function frameBuckets(events: TraceEvent[]): { p95: number; maxTask: number; buc
   const span = pointerSpan(events, thread);
   const origin = tasks[0].start;
   const buckets = new Map<number, number>();
-  let maxTask = 0;
-  let dragTasks = 0;
   for (const task of tasks) {
     const index = Math.floor((task.start - origin) / FRAME_P95_LIMIT);
     buckets.set(index, (buckets.get(index) ?? 0) + task.dur);
+  }
+  const scriptNames = ['FunctionCall', 'EvaluateScript', 'RunMicrotasks'];
+  const scripts = events
+    .filter(event => event.ph === 'X'
+      && scriptNames.includes(event.name ?? '')
+      && event.pid === thread.pid
+      && event.tid === thread.tid
+      && typeof event.ts === 'number'
+      && typeof event.dur === 'number'
+      && event.dur > 0)
+    .map(event => ({ start: (event.ts ?? 0) / 1000, dur: (event.dur ?? 0) / 1000 }));
+  let maxTask = 0;
+  let dragScripts = 0;
+  for (const task of scripts) {
     const end = task.start + task.dur;
     if (task.start < span.end && end > span.start) {
-      dragTasks += 1;
+      dragScripts += 1;
       maxTask = Math.max(maxTask, task.dur);
     }
   }
-  if (dragTasks < 1) throw new Error('no main-thread task overlapped the town pan drags');
+  if (dragScripts < 1) throw new Error('no page script overlapped the town pan drags');
   const works = [...buckets.values()].sort((left, right) => left - right);
   return {
     p95: works[Math.ceil(works.length * 0.95) - 1] ?? 0,
