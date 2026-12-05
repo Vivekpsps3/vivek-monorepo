@@ -6,11 +6,15 @@
     <span id="habit-count">{{ count() }}/40</span>
     @if (nameError() || fieldErrors()['name']; as message) { <p id="habit-name-error" role="alert">{{ message }}</p> }
     @if (!editing()) {
-      <label for="habit-lot">Lot</label>
-      <select id="habit-lot" (change)="onSlot($event)" [attr.aria-invalid]="fieldErrors()['slot'] ? 'true' : null" [attr.aria-describedby]="fieldErrors()['slot'] ? 'habit-lot-error' : null">
-        @for (slot of slotChoices(); track slot) { <option [value]="slot" [selected]="slot === chosenSlot()">Slot {{ slot }}</option> }
-      </select>
-      @if (fieldErrors()['slot']; as message) { <p id="habit-lot-error" role="alert">{{ message }}</p> }
+      @if (slotChoices().length > 1) {
+        <label for="habit-lot">Lot</label>
+        <select id="habit-lot" (change)="onSlot($event)" [attr.aria-invalid]="fieldErrors()['slot'] ? 'true' : null" [attr.aria-describedby]="fieldErrors()['slot'] ? 'habit-lot-error' : null">
+          @for (slot of slotChoices(); track slot) { <option [value]="slot" [selected]="slot === chosenSlot()">{{ lotChoiceLabel(slot) }}</option> }
+        </select>
+        @if (fieldErrors()['slot']; as message) { <p id="habit-lot-error" role="alert">{{ message }}</p> }
+      } @else {
+        <p class="hint" id="habit-lot-chosen">{{ lotChoiceLabel(chosenSlot()) }}</p>
+      }
     }
     <fieldset [attr.aria-describedby]="fieldErrors()['building_style'] ? 'habit-style-error' : null">
       <legend>Building</legend>
@@ -34,7 +38,7 @@
       <ui-button type="submit" [busy]="busy()" [disabled]="busy()">Save</ui-button>
       <ui-button variant="secondary" [disabled]="busy()" (clicked)="dismiss()">Cancel</ui-button>
       @if (habit(); as habit) {
-        <ui-button variant="danger" [disabled]="busy()" (clicked)="archive()">Archive habit</ui-button>
+        <ui-button class="archive" variant="danger-ghost" [disabled]="busy()" (clicked)="archive()">Archive habit</ui-button>
       }
     </div>
   </form>

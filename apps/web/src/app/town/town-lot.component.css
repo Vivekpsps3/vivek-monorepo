@@ -7,7 +7,7 @@ a.tile, button.tile { cursor: pointer; }
 .swap .town-sprite { position: absolute; inset: 0; }
 .swap .new { animation: town-swap var(--motion-slow) steps(4, end) both; }
 @keyframes town-swap { from { opacity: 0; transform: translateY(4px) scale(.92); } to { opacity: 1; transform: none; } }
-.label { box-sizing: border-box; max-width: 100%; padding: 2px 6px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 96%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.label { box-sizing: border-box; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; padding: 2px 6px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--surface) 96%, transparent); white-space: normal; overflow: hidden; overflow-wrap: anywhere; text-overflow: ellipsis; }
 .name { font-weight: 600; }
 .sub-label { color: var(--text-muted); font-size: .75rem; }
 @media (min-width: 1024px) {

@@ -11,7 +11,26 @@ h1, h2 { margin: 0; }
 h1 { overflow-wrap: anywhere; }
 .town-level { display: grid; gap: 4px; color: var(--text-muted); font-size: .875rem; }
 .town-level p { margin: 0; }
-progress { width: 100%; height: 6px; accent-color: var(--accent); }
+progress {
+  box-sizing: border-box;
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: 1px solid var(--border-control);
+  border-radius: 999px;
+  background: var(--surface-2);
+  accent-color: var(--accent);
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+progress::-webkit-progress-value,
+progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 999px;
+}
 .town-layout { display: grid; gap: 12px; align-items: start; min-width: 0; }
 .town-layout > * { min-width: 0; }
 .today-panel:not(.is-open) { display: none; }

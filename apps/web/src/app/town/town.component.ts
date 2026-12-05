@@ -59,6 +59,15 @@ export const TOWN_HEALTH_STAGES = new InjectionToken<TownHealthLoad>('TOWN_HEALT
   factory: () => loadTownHealthStages,
 });
 
+function townPayload(data: TownResponse | null | undefined): data is TownResponse {
+  return !!data
+    && Array.isArray(data.habits)
+    && Array.isArray(data.lots)
+    && Array.isArray(data.archived)
+    && data.town != null
+    && typeof data.town.today === 'string';
+}
+
 function vaultOpenFor(userId: number | null): boolean {
   if (userId == null || !financeVaultPresent()) return false;
   try {
@@ -201,6 +210,18 @@ export class TownComponent {
     return this.swapping()[key] ?? null;
   }
   private show(data: TownResponse): void {
+    if (!townPayload(data)) {
+      this.pendingDay = null;
+      this.pendingLive = null;
+      // A later bad payload must not wipe a town the owner can still use.
+      if (this.data() != null && this.state() === 'ready') {
+        this.toast.error('Town is unavailable right now.');
+        return;
+      }
+      this.data.set(null);
+      this.state.set('unavailable');
+      return;
+    }
     this.pendingDay = null;
     const previousDay = this.data()?.town.today;
     const lots = Array.isArray(data.lots) ? [...data.lots].sort((a, b) => a.slot - b.slot) : [];

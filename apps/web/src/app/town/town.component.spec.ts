@@ -112,12 +112,37 @@ describe('Town page', () => {
   it('recovers from unavailable via Retry', () => {
     const { fixture, el } = render();
     response.error({ status: 503 }); fixture.detectChanges();
-    expect(el.textContent).toContain('Town is unavailable right now.');
+    expect(el.textContent).toContain("Couldn't load your town.");
+    expect(el.querySelector('h1')?.textContent).toBe('Town');
     response = new Subject();
     el.querySelector<HTMLButtonElement>('button')!.click();
     expect(api.getTown).toHaveBeenCalledTimes(2);
     response.next(snapshot()); fixture.detectChanges();
     expect(el.querySelector('ul')).not.toBeNull();
+  });
+
+  it('shows unavailable instead of skeletons when habits are not a list', () => {
+    const { fixture, el } = render();
+    const bad = snapshot();
+    (bad as { habits: unknown }).habits = { id: 1 };
+    response.next(bad);
+    fixture.detectChanges();
+    expect(el.querySelector('[aria-label="Loading Town"]')).toBeNull();
+    expect(el.textContent).toContain("Couldn't load your town.");
+    expect(el.querySelector('app-town-exterior')).toBeNull();
+  });
+
+  it('keeps the current town when a later payload has no habit list', () => {
+    const toast = TestBed.inject(ToastService);
+    spyOn(toast, 'error');
+    const { fixture, el } = render(snapshot());
+    const bad = snapshot();
+    (bad as { habits: unknown }).habits = null;
+    response.next(bad);
+    fixture.detectChanges();
+    expect(el.querySelector('[aria-label="Town buildings"]')).not.toBeNull();
+    expect(el.textContent).not.toContain("Couldn't load your town.");
+    expect(toast.error).toHaveBeenCalledWith('Town is unavailable right now.');
   });
 
   it('does not render a session-expired banner on 401', () => {

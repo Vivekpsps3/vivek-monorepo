@@ -24,7 +24,7 @@ test.describe('Town landmarks', () => {
             } else {
               await expect(heading).toHaveText('Town');
               if (state === 'loading') await expect(page.getByRole('status', { name: 'Loading Town' })).toBeVisible();
-              else await expect(page.getByText('Town is unavailable right now.')).toBeVisible();
+              else await expect(page.getByText("Couldn't load your town.")).toBeVisible();
             }
             await expect(heading).toBeFocused();
             await expectPageLandmarks(page, state === 'ready' ? await townName(page) : 'Town');

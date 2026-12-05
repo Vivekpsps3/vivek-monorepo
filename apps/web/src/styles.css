@@ -678,6 +678,11 @@ h2:focus-visible,
     max-width: none;
     transform: none;
   }
+
+  /* Town actions sit on the bottom edge at 390. Keep the toast above them. */
+  body:has(app-town) .toast-host {
+    bottom: calc(env(safe-area-inset-bottom) + 72px);
+  }
 }
 
 /* Finance targets (Suite UX v2 F1) */
