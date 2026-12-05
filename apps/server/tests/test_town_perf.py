@@ -16,7 +16,7 @@ from datetime import UTC, date, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import insert
+from sqlalchemy import event, insert, text
 
 from apps.server.auth import Principal
 from apps.server.database import open_database
@@ -86,12 +86,34 @@ def test_get_town_p50_stays_under_600ms(tmp_path):
     )
     application.dependency_overrides[get_town_clock] = lambda: PERF_CLOCK
     samples: list[float] = []
+    statements: list[str] = []
+
+    def hear(_conn, _cursor, statement, _params, _context, _many) -> None:
+        statements.append(statement)
+
+    event.listen(database.engine, "before_cursor_execute", hear)
     try:
+        with database.engine.connect() as connection:
+            checkin_rows = int(
+                connection.execute(text("SELECT COUNT(*) FROM habit_checkins")).scalar_one()
+            )
         with TestClient(application) as client:
+            statements.clear()
             warmup = client.get("/api/town", params={"tz": "UTC"})
+            checkin_sql = [item for item in statements if "habit_checkins" in item.lower()]
+            event.remove(database.engine, "before_cursor_execute", hear)
+            print(
+                f"GET /api/town sql={len(statements)} checkin_sql={len(checkin_sql)} "
+                f"checkin_rows={checkin_rows}"
+            )
             assert warmup.status_code == 200
             assert len(warmup.json()["habits"]) == 6
             assert len(warmup.json()["archived"]) == 194
+            # One town read stays grouped. 200 habits and the check-in rows are not one query each.
+            assert 1 <= len(checkin_sql) <= 12
+            assert len(statements) <= 40
+            assert checkin_rows > 50_000
+            assert checkin_rows / len(checkin_sql) > 1_000
             profiler = cProfile.Profile()
             profiler.enable()
             profiled = client.get("/api/town", params={"tz": "UTC"})

@@ -17,8 +17,10 @@ from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import Response
+from sqlalchemy import insert
 
 from apps.media.backend.models import Base as MediaBase
+from apps.media.backend.models import CatalogItem, UserEntry
 from apps.server.auth import Principal
 from apps.server.database import get_db, open_database
 from apps.server.identity.models import User, UserSession
@@ -28,9 +30,10 @@ from apps.server.migrations import adopt_or_upgrade
 from apps.server.town.clock import get_town_clock
 from apps.server.town.engine import name_key
 from apps.server.town.models import Habit, HabitCheckin, TownBase
-from apps.server.world.models import WorldBase
+from apps.server.world.models import WorldBase, WorldConcept, make_concept_name_key
 from apps.travel.backend.deps import get_geocoder
 from apps.travel.backend.models import Base as TravelBase
+from apps.travel.backend.models import Trip
 
 ROOT = Path(__file__).resolve().parents[2]
 # 12:00 Pacific on 2026-10-29. The same instant is 11:00 after the November fallback.
@@ -255,6 +258,150 @@ def fixture_app(directory: Path, suite: str):
             for walked in (date(2026, 10, 26), date(2026, 10, 27)):
                 db.add(HabitCheckin(habit_id=walk.id, user_id=1, day=walked, created_at=now))
 
+    def seed_town_rich() -> None:
+        """PLACE-01 three-year load. Dates run 2023-01-01 through 2026-10-29, including leap day."""
+        now = clock_box["now"]
+        start = date(2023, 1, 1)
+        styles = ("forge", "garden", "cottage")
+        with database.sessionmaker.begin() as db:
+            habits = [
+                Habit(
+                    user_id=1,
+                    name=f"Synthetic habit {n}",
+                    name_key=name_key(f"Synthetic habit {n}"),
+                    slot=n,
+                    building_style=styles[n % 3],
+                    per_week=7,
+                    created_on=start,
+                    created_at=now,
+                )
+                for n in range(6)
+            ]
+            archived = Habit(
+                user_id=1,
+                name="Synthetic archived habit",
+                name_key=name_key("Synthetic archived habit"),
+                slot=0,
+                building_style="garden",
+                per_week=3,
+                created_on=start,
+                created_at=now,
+                archived_at=now,
+                archived_on=date(2026, 10, 1),
+            )
+            other = Habit(
+                user_id=2,
+                name="OTHER OWNER MARKER",
+                name_key=name_key("OTHER OWNER MARKER"),
+                slot=0,
+                building_style="garden",
+                per_week=7,
+                created_on=start,
+                created_at=now,
+            )
+            db.add_all([*habits, archived, other])
+            db.flush()
+            rows: list[dict[str, object]] = []
+
+            def drain() -> None:
+                if rows:
+                    db.execute(insert(HabitCheckin), list(rows))
+                    rows.clear()
+
+            for n, habit in enumerate(habits):
+                for offset in range(1398):
+                    if (offset + n) % 3 == 0:
+                        continue
+                    rows.append(
+                        {
+                            "habit_id": habit.id,
+                            "user_id": 1,
+                            "day": start + timedelta(days=offset),
+                            "created_at": now,
+                        }
+                    )
+                    if len(rows) >= 1000:
+                        drain()
+            for offset in range(100):
+                rows.append(
+                    {
+                        "habit_id": archived.id,
+                        "user_id": 1,
+                        "day": start + timedelta(days=offset * 3),
+                        "created_at": now,
+                    }
+                )
+            drain()
+            books = [
+                CatalogItem(
+                    kind="book",
+                    title=f"Synthetic book {n:03d}",
+                    source="manual",
+                    created_at=now,
+                    updated_at=now,
+                )
+                for n in range(180)
+            ]
+            db.add_all(books)
+            db.flush()
+            week = date(2026, 10, 12)
+            db.add_all(
+                UserEntry(
+                    user_id=1,
+                    catalog_id=item.id,
+                    status="completed",
+                    completed_on=week + timedelta(days=n % 7),
+                    created_at=now,
+                    updated_at=now,
+                )
+                for n, item in enumerate(books)
+            )
+            for n in range(18):
+                trip_start = start + timedelta(days=n * 75)
+                db.add(
+                    Trip(
+                        user_id=1,
+                        title=f"Synthetic journey {n}",
+                        start_date=trip_start,
+                        end_date=trip_start + timedelta(days=5),
+                        status="done",
+                        counts_as_pto=False,
+                        created_at=now,
+                        updated_at=now,
+                    )
+                )
+            for n, (trip_start, trip_end, status) in enumerate(
+                (
+                    (date(2026, 10, 12), date(2026, 10, 20), "done"),
+                    (date(2026, 10, 15), date(2026, 10, 18), "done"),
+                    (date(2026, 11, 5), date(2026, 11, 10), "booked"),
+                )
+            ):
+                db.add(
+                    Trip(
+                        user_id=1,
+                        title=f"Synthetic overlap or planned {n}",
+                        start_date=trip_start,
+                        end_date=trip_end,
+                        status=status,
+                        counts_as_pto=False,
+                        created_at=now,
+                        updated_at=now,
+                    )
+                )
+            for n in range(60):
+                db.add(
+                    WorldConcept(
+                        user_id=1,
+                        name=f"Synthetic concept {n}",
+                        name_key=make_concept_name_key(f"Synthetic concept {n}"),
+                        understood_on=start + timedelta(days=n * 23),
+                        archived_at=now if n == 0 else None,
+                        created_at=now,
+                        updated_at=now,
+                    )
+                )
+
     fixtures = APIRouter()
 
     @fixtures.post("/e2e/reset")
@@ -286,6 +433,8 @@ def fixture_app(directory: Path, suite: str):
             seed_pixels(empty=seed == "pixels-empty", facts=seed == "pixels-facts")
         elif seed in {"town", "town-empty"}:
             seed_town(empty=seed == "town-empty")
+        elif seed == "town-rich":
+            seed_town_rich()
         elif suite == "media":
             seed_media()
         return {"ok": True, "seed": seed or suite}
