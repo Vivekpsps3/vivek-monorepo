@@ -23,6 +23,15 @@ export function cadenceLabel(perWeek: number): string {
   return perWeek === 7 ? 'Every day' : `${perWeek}× a week`;
 }
 
+/** Garden lots sit in one left-to-right row. Numbers match the Hall rules (slot 0 is Lot 1). */
+const LOT_PLACES = ['left end', 'left', 'middle left', 'middle right', 'right', 'right end'] as const;
+
+export function lotChoiceLabel(slot: number): string {
+  const place = LOT_PLACES[slot];
+  const number = slot + 1;
+  return place ? `Lot ${number} · ${place}` : `Lot ${number}`;
+}
+
 /** Weekday, day, short month. "Mon 2 Nov". Parsed as a calendar date, so the zone does not shift it. */
 export function formatTownDay(iso: string): string {
   const [year, month, day] = iso.split('-').map(Number);
@@ -116,7 +125,7 @@ export const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as con
 export function pendingHint(habit: Habit): string {
   const pending = habit.cadence.pending;
   if (!pending) return '';
-  return `Changes to ${cadenceLabel(pending.per_week)} from ${formatTownDay(pending.effective_from)}`;
+  return `Now ${cadenceLabel(habit.cadence.per_week)} · changes to ${cadenceLabel(pending.per_week)} from ${formatTownDay(pending.effective_from)}`;
 }
 
 export function apiProblem(error: unknown): { message: string; fields: Record<string, string> } {

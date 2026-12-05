@@ -1,6 +1,13 @@
 table { border-collapse: collapse; margin: 8px 0 16px; }
+caption { caption-side: top; text-align: start; padding-bottom: 4px; }
 th, td { padding: 2px; text-align: center; font-size: .75rem; }
+section > p, section > ui-state { display: block; margin-top: 8px; }
+.archived { margin: 0 0 4px; }
+.archived-name, .archived-meta { margin: 0; }
+.archived-name { font-weight: 600; }
+.archived-meta { color: var(--text-muted); }
 .weeks { max-width: 100%; overflow-x: auto; }
+.weeks:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; padding: 0; list-style: none; }
 .legend li { display: inline-flex; align-items: center; gap: 6px; }
 .mark {

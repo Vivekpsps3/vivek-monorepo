@@ -7,9 +7,12 @@ import {
   habitNameError,
   historyFrom,
   labelRange,
+  lotChoiceLabel,
   mondayOn,
   normalizedHabitName,
+  pendingHint,
 } from './town-text';
+import type { Habit } from './town.types';
 
 describe('town text', () => {
   it('normalizes names and rejects controls, bidi marks and the wrong length', () => {
@@ -59,6 +62,12 @@ describe('town text', () => {
     expect(eightWeekStarts('2026-10-29')[0]).toBe(addDays('2026-10-26', -49));
     expect(cadenceLabel(7)).toBe('Every day');
     expect(cadenceLabel(6)).toBe('6× a week');
+    expect(pendingHint({ cadence: { per_week: 3, kind: 'weekly', pending: { per_week: 4, effective_from: '2026-11-02' } } } as Habit)).toBe('Now 3× a week · changes to 4× a week from Mon 2 Nov');
+    expect(pendingHint({ cadence: { per_week: 7, kind: 'daily', pending: null } } as Habit)).toBe('');
+    expect(lotChoiceLabel(0)).toBe('Lot 1 · left end');
+    expect(lotChoiceLabel(2)).toBe('Lot 3 · middle left');
+    expect(lotChoiceLabel(5)).toBe('Lot 6 · right end');
+    expect(lotChoiceLabel(9)).toBe('Lot 10');
     expect(apiProblem({ error: { message: 'Check the highlighted fields.', field_errors: { name: 3, per_week: 'Choose 1 to 7 days.' } } })).toEqual({
       message: 'Check the highlighted fields.',
       fields: { per_week: 'Choose 1 to 7 days.' },

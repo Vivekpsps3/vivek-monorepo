@@ -83,7 +83,7 @@ test.describe('Town habit actions', () => {
     await page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: /Walk 30 minutes/ }).focus();
     await page.keyboard.press('Enter');
     await page.locator('app-town-exterior').getByRole('button', { name: 'Edit habit' }).click();
-    await expect(page.getByText('Changes to 4× a week from Mon 2 Nov')).toBeVisible();
+    await expect(page.getByText('Now 3× a week · changes to 4× a week from Mon 2 Nov')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('app-town-exterior').getByRole('button', { name: 'Edit habit' })).toBeFocused();
     expect(await page.content()).not.toContain(FOREIGN_HABIT);
@@ -180,7 +180,7 @@ test.describe('Town habit actions by touch', () => {
     await expect(page.getByRole('dialog')).toBeHidden();
     await page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: /Stretch 10 minutes/ }).tap();
     await page.locator('app-town-exterior').getByRole('button', { name: 'Edit habit' }).tap();
-    await expect(page.getByText(/Changes to 4× a week from Mon 2 Nov/)).toBeVisible();
+    await expect(page.getByText('Now Every day · changes to 4× a week from Mon 2 Nov')).toBeVisible();
     await page.getByRole('button', { name: 'Archive habit' }).tap();
     await page.getByRole('dialog', { name: 'Archive habit' }).getByRole('button', { name: 'Archive', exact: true }).tap();
     await expect(page.getByRole('dialog')).toHaveCount(0);

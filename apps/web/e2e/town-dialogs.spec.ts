@@ -81,6 +81,6 @@ test.describe('Town dialogs', () => {
     await expect(page.getByText(/\/4 this week/)).toHaveCount(0);
     await page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: /Walk 30 minutes/ }).click();
     await page.locator('app-town-exterior').getByRole('button', { name: 'Edit habit' }).click();
-    await expect(page.getByText('Changes to 4× a week from Mon 2 Nov')).toBeVisible();
+    await expect(page.getByText('Now 3× a week · changes to 4× a week from Mon 2 Nov')).toBeVisible();
   });
 });

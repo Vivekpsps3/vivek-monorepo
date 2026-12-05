@@ -4,7 +4,7 @@ import { ConfirmService, ToastService, UiButtonComponent, UiDialogComponent } fr
 import { TownApiService, type PatchHabit } from './town.api';
 import { SLOT_DEFAULT_STYLE } from './town.constants';
 import { townSpriteUrl } from './town-sprites';
-import { apiProblem, cadenceLabel, habitNameError, normalizedHabitName, pendingHint } from './town-text';
+import { apiProblem, cadenceLabel, habitNameError, lotChoiceLabel, normalizedHabitName, pendingHint } from './town-text';
 import type { Habit, TownResponse } from './town.types';
 
 const STYLES = ['forge', 'garden', 'cottage'] as const;
@@ -38,6 +38,7 @@ export class HabitDialogComponent {
   readonly styles = STYLES;
   readonly weeks = [7, 6, 5, 4, 3, 2, 1];
   readonly cadenceLabel = cadenceLabel;
+  readonly lotChoiceLabel = lotChoiceLabel;
   private seeded = false;
   /** Cadence shown when the dialog opened. Edit saves omit per_week until the user moves off it. */
   private seededPerWeek = 7;
@@ -148,7 +149,7 @@ export class HabitDialogComponent {
     this.busy.set(true);
     void this.confirm.ask(
       'Archive habit',
-      `Archive '${habit.name}'? It leaves the town, frees its lot and keeps its ${habit.xp} XP. You can't undo this.`,
+      `Archive “${habit.name}”? It leaves the town, frees its lot and keeps its ${habit.xp} XP. You can't undo this.`,
       'Archive',
       'Cancel',
     ).then(ok => {

@@ -23,9 +23,7 @@
       </div>
     </div>
   } @else if (state() === 'unavailable') {
-    <ui-state state="ready" thing="Town">
-      <div role="status"><p>Town is unavailable right now.</p><ui-button variant="secondary" (clicked)="load()">Retry</ui-button></div>
-    </ui-state>
+    <ui-state state="unavailable" thing="your town" (retry)="load()" />
   } @else if (data(); as data) {
     @if (data.town.founded_on === null) {
       <section class="founding" aria-label="Found Terraria-on-Sea">

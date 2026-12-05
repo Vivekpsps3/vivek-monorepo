@@ -68,7 +68,7 @@ describe('Habit dialog', () => {
     }
     const { fixture, el } = render(data, { slot: 2 });
     const select = el.querySelector<HTMLSelectElement>('#habit-lot')!;
-    expect(select.options[select.selectedIndex].textContent).toBe('Slot 2');
+    expect(select.options[select.selectedIndex].textContent).toBe('Lot 3 · middle left');
     select.value = '1';
     select.dispatchEvent(new Event('change'));
     const input = el.querySelector<HTMLInputElement>('#habit-name')!;
@@ -101,6 +101,8 @@ describe('Habit dialog', () => {
     create.error({ error: { message: 'Town is unavailable right now.' } });
     fixture.detectChanges();
     expect(input.value).toBe('Walk 30 minutes');
+    expect(el.querySelector('#habit-lot')).toBeNull();
+    expect(el.textContent).toContain('Lot 3 · middle left');
     expect(el.textContent).toContain('Town is unavailable right now.');
     expect(el.querySelector('app-habit-dialog, [role="dialog"]')).not.toBeNull();
     expect((el.querySelector('#habit-cadence') as HTMLSelectElement).value).toBe('7');
@@ -114,6 +116,9 @@ describe('Habit dialog', () => {
     el.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
     expect(api.patchHabit).not.toHaveBeenCalled();
     expect(closed).toHaveBeenCalledWith(false);
+    expect(el.textContent).toContain('Now 3× a week · changes to 4× a week from Mon 2 Nov');
+    const archive = [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Archive habit')!;
+    expect(archive.classList.contains('ui-btn--danger-ghost')).toBeTrue();
     const cadence = el.querySelector<HTMLSelectElement>('#habit-cadence')!;
     expect(cadence.labels?.[0]?.textContent).toBe('Cadence');
     cadence.value = '5';
@@ -158,6 +163,12 @@ describe('Habit dialog', () => {
     [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Archive habit')!.click();
     [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Archive habit')!.click();
     expect(confirm.ask).toHaveBeenCalledTimes(1);
+    expect(confirm.ask).toHaveBeenCalledWith(
+      'Archive habit',
+      'Archive “Walk 30 minutes”? It leaves the town, frees its lot and keeps its 40 XP. You can\'t undo this.',
+      'Archive',
+      'Cancel',
+    );
     fixture.destroy();
     answer(true);
     await Promise.resolve();

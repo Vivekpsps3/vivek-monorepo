@@ -56,7 +56,8 @@ describe('History dialog', () => {
     expect(api.getCheckins).toHaveBeenCalledWith(12, '2026-10-05', '2026-10-29');
     checks.next({ days: ['2026-10-28'] }); fixture.detectChanges();
     const table = el.querySelector('table')!;
-    expect(table.querySelector('caption')?.textContent).toBe('Read 20 pages, last 8 weeks');
+    expect(table.querySelector('caption')?.textContent).toBe('Last 8 weeks');
+    expect(getComputedStyle(table.querySelector('caption')!).textAlign).toBe('start');
     expect([...table.querySelectorAll('thead th')].map(cell => cell.textContent?.trim())).toEqual(['Week', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
     expect(table.querySelector('tbody tr')?.querySelectorAll('td').length).toBe(7);
     const hidden = [...table.querySelectorAll('.visually-hidden')].map(node => node.textContent);
@@ -84,7 +85,9 @@ describe('History dialog', () => {
     [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Mark yesterday')!.click();
     expect(api.checkin).toHaveBeenCalledWith(15, '2026-10-28');
     checkin.error({ error: { code: 'checkin_locked', message: 'Only today\'s check-in can be undone.' } });
-    expect(toast).toHaveBeenCalledWith('Only today\'s check-in can be undone.');
+    fixture.detectChanges();
+    expect(toast).not.toHaveBeenCalled();
+    expect(el.querySelector('[role="alert"]')?.textContent).toContain('Only today\'s check-in can be undone.');
     checkin = new Subject();
     [...el.querySelectorAll('button')].find(button => button.textContent?.trim() === 'Mark yesterday')!.click();
     checkin.next({} as CheckinResult); fixture.detectChanges();

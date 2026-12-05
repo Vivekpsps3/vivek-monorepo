@@ -16,15 +16,18 @@
         @if (yesterdayBlocked(habit)) {
           <p [id]="yesterdayNoteId(habit)" role="status">{{ yesterdayNote(habit) }}</p>
         }
+        @if (markError(habit); as message) {
+          <p class="mark-error" role="alert">{{ message }}</p>
+        }
       }
       @if (rowFailed(habit)) {
         <ui-state state="unavailable" thing="history" (retry)="retry(habit)" />
       } @else if (!loaded(habit)) {
         <ui-skeleton variant="lines" [lines]="3" />
       } @else {
-        <div class="weeks">
+        <div class="weeks" tabindex="0" [attr.aria-label]="'Last 8 weeks for ' + habit.name">
         <table>
-          <caption>{{ habit.name }}, last 8 weeks</caption>
+          <caption>Last 8 weeks</caption>
           <thead>
             <tr>
               <th scope="col"><span class="visually-hidden">Week</span></th>
@@ -48,9 +51,10 @@
   }
   <h4>Archived</h4>
   @for (item of archivedItems(); track item.id) {
-    <p>{{ item.name }}</p>
-    <p>{{ bestText(item) }}</p>
-    <p>Archived {{ formatTownDay(item.archived_on) }}</p>
+    <div class="archived">
+      <p class="archived-name">{{ item.name }}</p>
+      <p class="archived-meta">{{ bestText(item) }} · Archived {{ formatTownDay(item.archived_on) }}</p>
+    </div>
   }
   @if (archivedPages() > 1) {
     <div class="actions">

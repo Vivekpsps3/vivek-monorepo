@@ -51,12 +51,16 @@ button.action { cursor: pointer; }
 .action:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 .copy { display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
 .name {
+  display: -webkit-box;
   max-width: min(10rem, 100%);
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: normal;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.building-picker li:not([data-district="garden"]) .name, .sub-label {
+.sub-label {
   overflow-wrap: anywhere;
   white-space: normal;
 }

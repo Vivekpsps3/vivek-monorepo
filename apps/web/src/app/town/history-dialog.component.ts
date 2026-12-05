@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ToastService, UiButtonComponent, UiDialogComponent, UiSkeletonComponent, UiStateComponent } from '@vivek/ui';
+import { UiButtonComponent, UiDialogComponent, UiSkeletonComponent, UiStateComponent } from '@vivek/ui';
 import { TownApiService } from './town.api';
 import { addDays, apiProblem, eightWeekStarts, formatTownDay, HISTORY_LEGEND, historyFrom, labelRange, WEEKDAYS, type HistoryCell } from './town-text';
 import type { Habit, TownResponse } from './town.types';
@@ -14,7 +14,6 @@ import type { Habit, TownResponse } from './town.types';
 })
 export class HistoryDialogComponent {
   private readonly api = inject(TownApiService);
-  private readonly toast = inject(ToastService);
   private readonly destroy = inject(DestroyRef);
   readonly data = input.required<TownResponse>();
   readonly dirty = output<void>();
@@ -24,6 +23,8 @@ export class HistoryDialogComponent {
   private readonly rowState = signal<Readonly<Record<number, 'ready' | 'error'>>>({});
   /** Habit ids with a yesterday POST still in flight. A second click must not post again. */
   private readonly markingIds = signal<Readonly<Record<number, true>>>({});
+  /** Yesterday failures stay in the dialog. A toast would sit under the backdrop. */
+  private readonly markErrors = signal<Readonly<Record<number, string>>>({});
   readonly archivedPage = signal(0);
   readonly weekdays = WEEKDAYS;
   readonly legend = HISTORY_LEGEND;
@@ -40,6 +41,7 @@ export class HistoryDialogComponent {
       if (this.seen !== null && this.seen !== data) {
         for (const habit of data.habits) this.bump(this.markGen, habit.id);
         this.markingIds.set({});
+        this.markErrors.set({});
       }
       this.seen = data;
       for (const habit of data.habits) this.load(habit);
@@ -97,6 +99,10 @@ export class HistoryDialogComponent {
     return this.markingIds()[habit.id] === true;
   }
 
+  markError(habit: Habit): string {
+    return this.markErrors()[habit.id] ?? '';
+  }
+
   yesterdayNote(habit: Habit): string {
     if (this.marking(habit)) return 'Saving yesterday.';
     if (this.rowFailed(habit)) return 'History failed to load. Yesterday cannot be marked.';
@@ -127,6 +133,12 @@ export class HistoryDialogComponent {
     const day = addDays(this.data().town.today, -1);
     const generation = this.generation(this.markGen, habit.id);
     this.markingIds.update(state => ({ ...state, [habit.id]: true }));
+    this.markErrors.update(state => {
+      if (state[habit.id] == null) return state;
+      const copy = { ...state };
+      delete copy[habit.id];
+      return copy;
+    });
     this.api.checkin(habit.id, day).pipe(takeUntilDestroyed(this.destroy)).subscribe({
       next: () => {
         this.clearMarking(habit.id);
@@ -142,7 +154,7 @@ export class HistoryDialogComponent {
       error: (error: unknown) => {
         this.clearMarking(habit.id);
         if (!this.markStillCurrent(habit.id, generation)) return;
-        this.toast.error(apiProblem(error).message);
+        this.markErrors.update(state => ({ ...state, [habit.id]: apiProblem(error).message }));
       },
     });
   }
@@ -165,9 +177,8 @@ export class HistoryDialogComponent {
           this.days.update(map => ({ ...map, [habit.id]: body.days }));
           this.rowState.update(state => ({ ...state, [habit.id]: 'ready' }));
         },
-        error: (error: unknown) => {
+        error: () => {
           if (this.generation(this.loadGen, habit.id) !== generation) return;
-          this.toast.error(apiProblem(error).message);
           this.rowState.update(state => ({ ...state, [habit.id]: 'error' }));
         },
       });
