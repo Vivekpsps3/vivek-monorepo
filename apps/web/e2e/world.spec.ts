@@ -42,11 +42,11 @@ test.describe('World explorer', () => {
   }
 
   test('leaves World and opens one controller again', async ({ page }) => {
-    await page.goto('/town/world?week=2026-10-12');
+    await page.goto('/town/world?visit=2026-10-12');
     const world = page.locator('app-world');
     await expect(world).toHaveCount(1);
     await expect(page.getByRole('main')).toHaveCount(1);
-    await expect(page).toHaveURL(/\/town\/world\?week=2026-10-12$/);
+    await expect(page).toHaveURL(/\/town\/world\?visit=2026-10-12$/);
     await page.goto('/town');
     await expect(page.locator('app-world')).toHaveCount(0);
     await expect(page.getByRole('main')).toHaveCount(1);
@@ -74,20 +74,20 @@ test.describe('World explorer', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'World' })).toBeVisible();
   });
 
-  test('keeps the week query and stays on the allowlist', async ({ page }) => {
+  test('keeps the selected date and stays on the allowlist', async ({ page }) => {
     const seen = watch(page);
-    await page.goto('/town/world?week=2026-10-12');
+    await page.goto('/town/world?visit=2026-10-12');
     await expect(page.getByText('Arrow keys move a day')).toBeVisible();
-    await expect(page).toHaveURL(/\/town\/world\?week=2026-10-12$/);
+    await expect(page).toHaveURL(/\/town\/world\?visit=2026-10-12$/);
     expect(seen.unexpected, seen.urls.join('\n')).toEqual([]);
     await page.reload();
-    await expect(page).toHaveURL(/\/town\/world\?week=2026-10-12$/);
+    await expect(page).toHaveURL(/\/town\/world\?visit=2026-10-12$/);
     await expect(page.getByText('Arrow keys move a day')).toBeVisible();
     expect(seen.unexpected, seen.urls.join('\n')).toEqual([]);
   });
 
   test('reduced motion prefers the list and jumps without a transition', async ({ page }) => {
-    await page.goto('/town/world?week=2026-10-12');
+    await page.goto('/town/world?visit=2026-10-12');
     const world = page.locator('app-world');
     await expect(world).toHaveAttribute('data-view', 'list');
     await expect(page.getByText('Reduced motion is on, so World opens on the list.')).toBeVisible();
@@ -110,7 +110,7 @@ test.describe('World explorer', () => {
       test(`week directions at ${width} ${theme}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
-        await page.goto('/town/world?week=2026-10-12');
+        await page.goto('/town/world?visit=2026-10-12');
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
         const previous = page.getByRole('button', { name: 'Previous week', exact: true });
         const next = page.getByRole('button', { name: 'Next week', exact: true });
@@ -121,10 +121,10 @@ test.describe('World explorer', () => {
         await expect(previous).toBeEnabled();
         await previous.focus();
         await page.keyboard.press('Enter');
-        await expect(page).toHaveURL(/week=2026-10-05$/);
+        await expect(page).toHaveURL(/visit=2026-10-05$/);
         await expect(page.getByLabel('Jump to date')).toHaveValue('2026-10-05');
         await next.click();
-        await expect(page).toHaveURL(/week=2026-10-12$/);
+        await expect(page).toHaveURL(/visit=2026-10-12$/);
         await expect(page.getByLabel('Jump to date')).toHaveValue('2026-10-12');
         await page.reload();
         await expect(page.getByLabel('Jump to date')).toHaveValue('2026-10-12');
@@ -136,7 +136,7 @@ test.describe('World explorer', () => {
 
   test('390px viewport does not scroll sideways', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/town/world?week=2026-10-12');
+    await page.goto('/town/world?visit=2026-10-12');
     await expect(page.locator('app-world')).toBeVisible();
     const overflow = await page.evaluate(() => {
       const root = document.documentElement;
@@ -340,7 +340,7 @@ test.describe('World dated landscape and inspection', () => {
       test(`World map and inspector reflow accessibly at ${width}px in ${theme}`, async ({ page }, testInfo) => {
         await page.setViewportSize({ width, height: 900 });
         await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
-        await page.goto('/town/world?week=2026-10-19&day=2026-10-21');
+        await page.goto('/town/world?visit=2026-10-21');
         await expect(page.getByRole('button', { name: 'Previous week', exact: true })).toBeEnabled();
         await page.getByRole('button', { name: 'Map', exact: true }).click();
         await page.getByRole('list', { name: 'Recorded items for this day' }).getByRole('button', { name: /Tide Almanac/ }).click();
@@ -362,7 +362,7 @@ test.describe('World dated landscape and inspection', () => {
       const url = new URL(request.url());
       if (url.pathname === '/api/world') ranges.push(url);
     });
-    await page.goto('/town/world?week=2025-12-29&day=2025-12-31');
+    await page.goto('/town/world?visit=2025-12-31');
     await expect(page.getByLabel('Jump to date')).toHaveValue('2025-12-31');
     await expect(page.locator('.world-panel h2')).toHaveText('Wednesday, December 31, 2025');
     expect(ranges.length).toBeGreaterThan(1);
@@ -382,7 +382,7 @@ test.describe('World dated landscape and inspection', () => {
   });
 
   test('shows dated facts, source explanations and exact supported source links by keyboard', async ({ page }) => {
-    await page.goto('/town/world?week=2026-10-19&day=2026-10-21');
+    await page.goto('/town/world?visit=2026-10-21');
     const items = page.getByRole('list', { name: 'Recorded items for this day' });
     await expect(items.getByRole('listitem')).toHaveCount(5);
     const book = items.getByRole('button', { name: /Tide Almanac/ });
@@ -403,7 +403,7 @@ test.describe('World dated landscape and inspection', () => {
   for (const width of [390, 1280]) {
     test(`picks overlapping painted objects at ${width}px, and a drag or cancelled touch never activates`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
-      await page.goto('/town/world?week=2026-10-19&day=2026-10-21');
+      await page.goto('/town/world?visit=2026-10-21');
       await expect(page.getByRole('button', { name: 'Previous week', exact: true })).toBeEnabled();
       await page.getByRole('button', { name: 'Map', exact: true }).click();
       const user = await (await page.request.get('/api/auth/me')).json();
@@ -440,7 +440,7 @@ test.describe('World dated landscape and inspection', () => {
   }
 
   test('keeps quiet terrain, future horizon, overlay and source failure distinct', async ({ page }) => {
-    await page.goto('/town/world?week=2026-11-02&day=2026-11-03');
+    await page.goto('/town/world?visit=2026-11-03');
     const panel = page.locator('.world-panel');
     await expect(panel).toHaveAttribute('data-day-state', 'unrecorded');
     await expect(panel.getByText('No recorded activity', { exact: true })).toHaveCount(1);
@@ -467,7 +467,7 @@ test('World learning saves through the study and undo retracts the dated beacon'
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('suite-theme', 'light'));
-  await page.goto(`/town/world?day=${today}`);
+  await page.goto(`/town/world?visit=${today}`);
   await expect(page.getByRole('button', { name: 'Previous week', exact: true })).toBeEnabled();
   // The editor lives on the study route. Returning here loads the saved concept.
   await page.getByRole('link', { name: 'Concepts', exact: true }).click();
@@ -587,7 +587,7 @@ test.describe('Library study', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBeTruthy();
     const scan = await new AxeBuilder({ page }).include('app-library-study').analyze();
     expect(scan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
-    await page.goto('/town/world?day=2026-08-15');
+    await page.goto('/town/world?visit=2026-08-15');
     const items = page.getByRole('list', { name: 'Recorded items for this day' });
     await expect(items).toContainText('Synthetic concept');
     await items.getByRole('button', { name: /Synthetic concept/ }).click();
@@ -637,7 +637,7 @@ test.describe('Library study', () => {
     await expect(page.locator('#concept-missing')).toHaveCount(0);
     await page.getByRole('tab', { name: 'Not yet', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toHaveCount(0);
-    await page.goto('/town/world?day=2026-08-15&week=2026-08-10');
+    await page.goto('/town/world?visit=2026-08-15');
     await expect(page.getByRole('list', { name: 'Recorded items for this day' })).toContainText('Synthetic concept');
     await expect(page.getByRole('button', { name: 'Previous week', exact: true })).toBeEnabled();
     await page.goto('/pixels?year=2026&day=2026-08-15');
@@ -717,7 +717,7 @@ test('redates, archives, and deletes the dated annotation', async ({ page, reque
   await expect(page.locator(`#concept-${owner.id}`)).toContainText('2026-08-01');
   await page.goto('/pixels?year=2026&day=2026-08-01');
   await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toHaveCount(0);
-  await page.goto('/town/world?day=2026-08-01');
+  await page.goto('/town/world?visit=2026-08-01');
   await expect(page.getByRole('list', { name: 'Recorded items for this day' })).toContainText('Synthetic concept');
   await page.goto(`/town/library/study/${owner.id}`);
   await study.getByRole('tab', { name: 'Archived', exact: true }).click();
@@ -729,7 +729,7 @@ test('redates, archives, and deletes the dated annotation', async ({ page, reque
   const archived = await (await page.request.get('/api/world/concepts?archived=1')).json() as StudyConcept[];
   expect(active.some(row => row.id === owner.id)).toBe(false);
   expect(archived.some(row => row.id === owner.id)).toBe(false);
-  await page.goto('/town/world?day=2026-08-01');
+  await page.goto('/town/world?visit=2026-08-01');
   await expect(page.getByRole('button', { name: /Synthetic concept/ })).toHaveCount(0);
   await page.goto('/pixels?year=2026&day=2026-08-01');
   await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toHaveCount(0);

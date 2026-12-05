@@ -1,3 +1,10 @@
+@if (returnTo(); as target) {
+  <a class="pixels-return" data-legacy-return
+    [uiReturnLink]="target" [uiReturnFallback]="target" [uiReturnSource]="unlockSource()">
+    {{ returnLabel() }}
+  </a>
+}
+
 @if (notice(); as text) {
   <p class="pixels-notice" role="status">{{ text }}</p>
 }

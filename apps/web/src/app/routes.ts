@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, adminGuard } from '@vivek/ui';
+import { legacyWorldGuard } from './platform/legacy-world.guard';
 import { PrivateLayoutComponent } from './private-layout.component';
 import type { WeeklyReviewComponent } from './town/health/review-editor.component';
 
@@ -49,7 +50,13 @@ export const routes: Routes = [
         canDeactivate: [(editor: WeeklyReviewComponent | null) => editor?.canLeave() ?? true],
         runGuardsAndResolvers: (from, to) => from.queryParamMap.get('week') !== to.queryParamMap.get('week'),
       },
-      { path: 'world', title: 'World', loadComponent: () => import('./world/ui/world.component').then(m => m.WorldComponent) },
+      {
+        path: 'world',
+        title: 'World',
+        canActivate: [legacyWorldGuard],
+        runGuardsAndResolvers: 'paramsOrQueryParamsChange',
+        loadComponent: () => import('./world/ui/world.component').then(m => m.WorldComponent),
+      },
     ] },
     { path: 'pixels', loadChildren: () => import('./pixels/pixels.routes').then(m => m.PIXELS_ROUTES) },
   { path: 'finance', loadChildren: () => import('../../../finance/frontend/src/public-api').then(m => m.loadFinanceRoutes()) },

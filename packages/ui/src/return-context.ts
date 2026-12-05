@@ -21,7 +21,7 @@ export function isReturnDate(value: string): boolean {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
-type Coordinate = readonly string[] | ((value: string) => boolean);
+type Coordinate = readonly string[] | ((value: string) => boolean | string);
 
 const compensationRange = {
   year: (value: string) => value === 'all' || value === 'custom' || /^(?!0000)\d{4}$/.test(value),
@@ -63,7 +63,13 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   '/finance/planning/debt': {},
   '/finance/planning/projection': {},
   '/finance/planning/research': {},
-  '/town': { building: ['treasury'] },
+  '/town': {
+    building: ['treasury'],
+    visit: isReturnDate,
+    from: ['year', 'life'],
+    year: value => /^(?!0+$)\d{1,4}$/.test(value),
+    span: isReturnDate,
+  },
   '/town/home': {},
   '/town/home/living': { ...townFurniture, object: ['living-rug', 'living-table', 'living-seat', 'living-lantern', 'living-frame'], date: isReturnDate },
   '/town/home/study': { ...townFurniture, object: ['study-desk', 'study-lamp', 'study-shelf'], date: isReturnDate },
@@ -80,10 +86,12 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   '/town/world': { day: isReturnDate, week: isReturnDate },
   '/pixels': { year: value => /^(?!0+$)\d{1,4}$/.test(value), day: isReturnDate },
   '/pixels/day': {
-    date: isReturnDate,
+    // A legacy token that is not a civil date stays so the day page can name it.
+    date: value => isReturnDate(value) || /^[A-Za-z0-9._:-]{1,40}$/.test(value),
     from: ['year', 'life'],
     year: value => /^(?!0+$)\d{1,4}$/.test(value),
     span: isReturnDate,
+    next: canonicalReturnTarget,
   },
   '/pixels/life': { span: isReturnDate },
   '/hub': {},
@@ -153,7 +161,9 @@ export function returnPath(next: string): string | null {
   for (const [key, rule] of Object.entries(allowed)) {
     const [value, ...duplicates] = url.searchParams.getAll(key);
     if (value === undefined || duplicates.length) continue;
-    if (typeof rule === 'function' ? rule(value) : rule.includes(value)) query.set(key, value);
+    const kept = typeof rule === 'function' ? rule(value) : rule.includes(value);
+    if (kept === true) query.set(key, value);
+    else if (typeof kept === 'string' && kept) query.set(key, kept);
   }
   if (pathname === '/finance/have') {
     // Treasury rooms resume after the Town entrance. Direct Finance retains its Accounts fallback.
@@ -162,6 +172,40 @@ export function returnPath(next: string): string | null {
   }
   const suffix = query.toString();
   return suffix ? pathname + '?' + suffix : pathname;
+}
+
+let returnTargetDepth = 0;
+
+/** Store the public form of `next`, with private fields removed. Nested day links are not returns. */
+function canonicalReturnTarget(value: string): string | false {
+  if (returnTargetDepth > 0) return false;
+  returnTargetDepth += 1;
+  try {
+    const raw = value.split('#')[0] ?? '';
+    if (raw.length > 240 || !raw.startsWith('/') || raw.startsWith('//')) return false;
+    const path = returnPath(raw);
+    if (!path) return false;
+    const base = path.split('?')[0];
+    return base !== '/town/world' && base !== '/pixels/day' ? path : false;
+  } finally {
+    returnTargetDepth -= 1;
+  }
+}
+
+/** A canonical public path that can be stored on a legacy World redirect. */
+export function isReturnTarget(value: string): boolean {
+  if (returnTargetDepth > 0 || value.length > 240 || !value.startsWith('/') || value.startsWith('//') || value.includes('#')) {
+    return false;
+  }
+  returnTargetDepth += 1;
+  try {
+    const path = returnPath(value);
+    if (!path || path !== value) return false;
+    const base = path.split('?')[0];
+    return base !== '/town/world' && base !== '/pixels/day';
+  } finally {
+    returnTargetDepth -= 1;
+  }
 }
 
 export function vaultReturnQuery(next: string): { next?: string } {

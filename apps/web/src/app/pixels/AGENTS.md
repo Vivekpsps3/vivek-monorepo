@@ -12,8 +12,8 @@ or moved annotation.
 Channel counts stay on `GET /api/pixels`, which is all the score engine reads.
 
 `/pixels/day` names a civil day. Year and Life stay numerical and carry the
-originating year or Life span. Town visits preserve that date context and the
-current layout. [Atlas labels](atlas.ts) describe Sunday, ISO and Life spans;
+originating year or Life span. Legacy World dates redirect here with a validated
+return. [Atlas labels](atlas.ts) describe Sunday, ISO and Life spans;
 text previews never request thumbnails. The day page lists dated notes and opens Immich or Obsidian. Neither scores, and opening creates nothing. Concepts and review stay separate. Day joins Town's dated keepsakes by
 trip identity. Completion and Town credit dates stay distinct from scored facts.
 Keep each source's state independent, including unavailable Finance joins.
