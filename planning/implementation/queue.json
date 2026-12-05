@@ -26,10 +26,6 @@
       "title": "Integrate stage-only Clinic/Gym lots and Today rows without changing Town XP — retained scope tracker"
     },
     {
-      "number": 310,
-      "title": "Make World objects inspectable and unrecorded landscapes welcoming — retained scope tracker"
-    },
-    {
       "number": 318,
       "title": "Prove integrated beauty, interaction, information and release readiness — retained scope tracker"
     }
@@ -53,31 +49,6 @@
       ],
       "verification_profiles": [
         "docs"
-      ]
-    },
-    {
-      "id": "MERGE-03",
-      "title": "Remove the superseded standalone World presentation",
-      "parent_issues": [
-        304,
-        310,
-        318
-      ],
-      "kind": "implementation",
-      "issue": 487,
-      "dependencies": [
-        "MERGE-02",
-        "SCENE-02",
-        "SCENE-09",
-        "ROOM-15"
-      ],
-      "conflict_groups": [
-        "private-routes",
-        "town-ui"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front"
       ]
     },
     {
