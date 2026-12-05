@@ -18,7 +18,7 @@ Map day to exact Pixels day plus Town context and week to its Monday.
 - no private data in links.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [MERGE-01 / #484](https://github.com/Vivekpsps3/vivek-monorepo/issues/484), [SCENE-10 / #448](https://github.com/Vivekpsps3/vivek-monorepo/issues/448), [PIX-02 / #423](https://github.com/Vivekpsps3/vivek-monorepo/issues/423), [ROOM-15 / #485](https://github.com/Vivekpsps3/vivek-monorepo/issues/485)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -75,4 +75,4 @@ Map day to exact Pixels day plus Town context and week to its Monday.
 
 ## Scope tracker requirements
 
-See the assigned rows in the [requirements map](../../product-revamp/requirements.json).
+See the assigned rows in the [requirements map](../../../product-revamp/requirements.json).

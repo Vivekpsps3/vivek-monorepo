@@ -26,10 +26,6 @@
       "title": "Integrate stage-only Clinic/Gym lots and Today rows without changing Town XP — retained scope tracker"
     },
     {
-      "number": 307,
-      "title": "Connect exact-date visits and reliable return across Town, World and Pixels — retained scope tracker"
-    },
-    {
       "number": 310,
       "title": "Make World objects inspectable and unrecorded landscapes welcoming — retained scope tracker"
     },
@@ -57,31 +53,6 @@
       ],
       "verification_profiles": [
         "docs"
-      ]
-    },
-    {
-      "id": "MERGE-02",
-      "title": "Redirect legacy World date and week links with useful return",
-      "parent_issues": [
-        304,
-        307,
-        310
-      ],
-      "kind": "implementation",
-      "issue": 486,
-      "dependencies": [
-        "MERGE-01",
-        "SCENE-10",
-        "PIX-02",
-        "ROOM-15"
-      ],
-      "conflict_groups": [
-        "private-routes",
-        "town-ui"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front"
       ]
     },
     {
