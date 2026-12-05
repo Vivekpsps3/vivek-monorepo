@@ -2,20 +2,12 @@
   "roadmap_issue": 134,
   "parents": [
     {
-      "number": 90,
-      "title": "Health: deliver private Clinic, Gym, entry editing and Town integration"
-    },
-    {
       "number": 125,
       "title": "Operations: prove CI isolation, release verification, encrypted backups and recovery"
     },
     {
       "number": 304,
       "title": "Personal world: stylized suite, direct-selection Town, private Health and dated memories"
-    },
-    {
-      "number": 258,
-      "title": "Integrate stage-only Clinic/Gym lots and Today rows without changing Town XP — retained scope tracker"
     },
     {
       "number": 318,
@@ -41,37 +33,6 @@
       ],
       "verification_profiles": [
         "docs"
-      ]
-    },
-    {
-      "id": "QA-03",
-      "title": "Verify cross-source privacy, revisions and recovery",
-      "parent_issues": [
-        304,
-        258,
-        318,
-        90
-      ],
-      "kind": "implementation",
-      "issue": 490,
-      "dependencies": [
-        "QA-02",
-        "HEAL-05",
-        "HOME-05",
-        "HOME-06",
-        "PHOTO-04",
-        "NOTE-04",
-        "GAME-12",
-        "SCENE-07"
-      ],
-      "conflict_groups": [
-        "town-models",
-        "private-routes"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front",
-        "server_back"
       ]
     },
     {
