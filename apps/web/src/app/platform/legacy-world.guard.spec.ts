@@ -9,9 +9,6 @@ import { legacyWorldGuard } from './legacy-world.guard';
 @Component({ selector: 'app-legacy-room', standalone: true, template: 'room' })
 class RoomStub {}
 
-@Component({ selector: 'app-legacy-world', standalone: true, template: 'world' })
-class WorldStub {}
-
 @Component({ selector: 'app-legacy-day', standalone: true, template: 'day' })
 class DayStub {}
 
@@ -25,7 +22,9 @@ describe('legacy world guard', () => {
             path: 'town/world',
             canActivate: [legacyWorldGuard],
             runGuardsAndResolvers: 'paramsOrQueryParamsChange',
-            component: WorldStub,
+            children: [
+              { path: '', pathMatch: 'full', children: [] },
+            ],
           },
           { path: 'pixels/day', component: DayStub },
           { path: 'town', component: RoomStub },
@@ -74,13 +73,23 @@ describe('legacy world guard', () => {
     expect(harness.routeNativeElement?.textContent).toContain('room');
   });
 
-  it('keeps a scene visit on World and redirects a direct Monday in Los Angeles civil time', async () => {
+  it('sends a scene visit to the Pixels day and redirects a direct Monday in Los Angeles civil time', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/town/world?day=2024-02-29&from=year&year=2024&visit=2024-02-29');
     const router = TestBed.inject(Router);
-    expect(router.url).toContain('/town/world');
+    expect(router.url).not.toContain('/town/world');
+    expect(query(router.url).get('date')).toBe('2024-02-29');
     expect(query(router.url).get('from')).toBe('year');
-    expect(harness.routeNativeElement?.textContent).toContain('world');
+    expect(query(router.url).get('year')).toBe('2024');
+    expect(harness.routeNativeElement?.textContent).toContain('day');
+
+    await harness.navigateByUrl('/town/world?visit=2026-10-12');
+    expect(router.url).not.toContain('/town/world');
+    expect(query(router.url).get('date')).toBe('2026-10-12');
+
+    await harness.navigateByUrl('/town/world');
+    expect(router.url.split('?')[0]).toBe('/town');
+    expect(harness.routeNativeElement?.textContent).toContain('room');
 
     await harness.navigateByUrl('/town/world?day=2024-02-29&from=year&from=life');
     expect(router.url).not.toContain('/town/world');

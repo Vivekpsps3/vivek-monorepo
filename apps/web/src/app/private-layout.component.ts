@@ -81,7 +81,6 @@ export class PrivateLayoutComponent {
       { label: 'Workshop', link: '/town/workshop' },
       { label: 'Memory Shelves', link: '/town/memory' },
       { label: 'Harbor Rhythm', link: '/town/rhythm' },
-      { label: 'World', link: '/town/world' },
     ] },
     { label: 'Pixels', href: '/pixels', sections: [{ label: 'Life', link: '/pixels/life' }] },
   ].map((app: { label: string; href: string; sections: readonly UiSectionNavItem[] }) => ({

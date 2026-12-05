@@ -10,5 +10,3 @@ export function fnv1a64(str: string): bigint {
 }
 
 export const hex64 = (h: bigint): string => h.toString(16).padStart(16, '0');
-
-export const seed32 = (h: bigint): number => Number((h ^ (h >> 32n)) & 0xffffffffn);

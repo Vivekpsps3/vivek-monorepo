@@ -1,8 +1,6 @@
-import type { ArtifactKind, Biome, DecorKind, MediaKind } from './constants';
+import type { ArtifactKind, Biome, MediaKind } from './constants';
 
 export type HabitStyle = 'forge' | 'garden' | 'cottage';
-
-export type HabitSpriteId = `${HabitStyle}-${1 | 2 | 3}`;
 
 export interface ApiTrip {
   id: number;
@@ -65,31 +63,4 @@ export interface WeekInput {
   week: string;
   days: DayInput[];
   habits: HabitInput[];
-}
-
-export interface Structure {
-  x: number;
-  sprite: HabitSpriteId;
-  habit: number;
-}
-
-export type Prop = { x: number } & (Item | { k: 'pile'; n: number });
-
-export interface Decor {
-  x: number;
-  kind: DecorKind;
-}
-
-export interface Chunk {
-  v: number;
-  week: string;
-  heights: number[];
-  biomes: Biome[];
-  trips: (number | null)[];
-  lit: boolean[];
-  structures: Structure[];
-  structuresOverflow: number;
-  props: Prop[];
-  decor: Decor[];
-  chest: { x: number };
 }

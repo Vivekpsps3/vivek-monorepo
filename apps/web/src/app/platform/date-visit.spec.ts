@@ -1,8 +1,8 @@
 import { returnPath } from '@vivek/ui';
-import { isoMonday } from '../world/logic/paging';
 import {
   LAYOUT_NOTE,
   formatVisitDay,
+  historyDayQuery,
   isoMondayDate,
   legacyReturnLabel,
   legacyWorldDestination,
@@ -13,7 +13,6 @@ import {
   townVisitQuery,
   visitAppearance,
   visitSentence,
-  worldVisitQuery,
 } from './date-visit';
 
 describe('date visit selection', () => {
@@ -47,8 +46,19 @@ describe('date visit selection', () => {
     expect(selectionOrigin(life)).toBe('/pixels/life?span=2024-02-26');
     expect(originRoute(life).commands).toEqual(['/pixels/life']);
     expect(townVisitQuery(life)).toEqual({ visit: '2024-02-29', from: 'life', span: '2024-02-26' });
-    expect(worldVisitQuery(year)).toEqual({ visit: '2024-02-29', day: '2024-02-29', from: 'year', year: '2024' });
-    expect(worldVisitQuery(life)).toEqual({ visit: '2024-02-29', day: '2024-02-29', from: 'life', span: '2024-02-26' });
+    expect(historyDayQuery(year)).toEqual({
+      date: '2024-02-29',
+      from: 'year',
+      year: '2024',
+      next: '/town?visit=2024-02-29&from=year&year=2024',
+    });
+    expect(historyDayQuery(life)).toEqual({
+      date: '2024-02-29',
+      from: 'life',
+      span: '2024-02-26',
+      year: '2024',
+      next: '/town?visit=2024-02-29&from=life&span=2024-02-26',
+    });
     expect(read('visit=2024-02-29&day=2024-02-28&from=year&year=2024')).toEqual({
       status: 'ready',
       selection: year,
@@ -79,7 +89,7 @@ describe('date visit selection', () => {
 });
 
 describe('legacy world dates', () => {
-  function destination(query: string, previous = '/'): string | null {
+  function destination(query: string, previous = '/'): string {
     return legacyWorldDestination(new URLSearchParams(query), previous);
   }
 
@@ -87,15 +97,14 @@ describe('legacy world dates', () => {
     return new URL(path, 'http://localhost').searchParams;
   }
 
-  it('uses the UTC Monday of World paging across leap, Sunday, year, and DST boundaries', () => {
-    const dates = [
-      '2024-02-25', '2024-02-26', '2024-02-29', '2000-02-29', '2026-01-01',
-      '2025-12-29', '2026-03-08', '2026-03-09', '2024-02-19',
-    ];
-    for (const iso of dates) expect(isoMondayDate(iso)).withContext(iso).toBe(isoMonday(iso));
-    expect(isoMondayDate('2024-02-29')).toBe('2024-02-26');
+  it('uses the UTC Monday across leap, Sunday, year, and identity boundaries', () => {
     expect(isoMondayDate('2024-02-25')).toBe('2024-02-19');
+    expect(isoMondayDate('2024-02-26')).toBe('2024-02-26');
+    expect(isoMondayDate('2024-02-29')).toBe('2024-02-26');
+    expect(isoMondayDate('2024-02-19')).toBe('2024-02-19');
+    expect(isoMondayDate('2000-02-29')).toBe('2000-02-28');
     expect(isoMondayDate('2026-01-01')).toBe('2025-12-29');
+    expect(isoMondayDate('2025-12-29')).toBe('2025-12-29');
     expect(isoMondayDate('2026-03-08')).toBe('2026-03-02');
     expect(isoMondayDate('2026-03-09')).toBe('2026-03-09');
   });
@@ -168,12 +177,43 @@ describe('legacy world dates', () => {
     expect(params(unsafe).has('date')).toBeFalse();
   });
 
-  it('stays for a scene visit and returns to the original room without private fields', () => {
-    expect(destination('day=2024-02-29&from=year&year=2024&visit=2024-02-29')).toBeNull();
-    expect(destination('day=2024-02-29&from=life&span=2024-02-29&visit=2024-02-29')).toBeNull();
-    expect(destination('visit=2026-10-12')).toBeNull();
-    expect(destination('note=vault-secret-marker')).toBeNull();
-    expect(destination('')).toBeNull();
+  it('sends a scene visit to the Pixels day and returns to the original room without private fields', () => {
+    const yearScene = destination('day=2024-02-29&from=year&year=2024&visit=2024-02-29');
+    expect(params(yearScene).get('date')).toBe('2024-02-29');
+    expect(params(yearScene).get('from')).toBe('year');
+    expect(params(yearScene).get('year')).toBe('2024');
+    expect(params(yearScene).get('next')).toBe('/town?visit=2024-02-29&from=year&year=2024');
+    expect(yearScene).not.toContain('/town/world');
+    expect(returnPath(yearScene)).toBe(yearScene);
+
+    const lifeScene = destination('day=2024-02-29&from=life&span=2024-02-29&visit=2024-02-29');
+    expect(params(lifeScene).get('date')).toBe('2024-02-29');
+    expect(params(lifeScene).get('from')).toBe('life');
+    expect(params(lifeScene).get('span')).toBe('2024-02-29');
+    expect(params(lifeScene).get('year')).toBe('2024');
+    expect(params(lifeScene).get('next')).toBe('/town?visit=2024-02-29&from=life&span=2024-02-29');
+    expect(lifeScene).not.toContain('/town/world');
+
+    const visitOnly = destination('visit=2026-10-12');
+    expect(params(visitOnly).get('date')).toBe('2026-10-12');
+    expect(params(visitOnly).get('from')).toBe('year');
+    expect(params(visitOnly).get('year')).toBe('2026');
+    expect(visitOnly).not.toContain('/town/world');
+
+    const lifeVisit = destination('visit=2024-02-29&from=life&span=2024-02-26');
+    expect(params(lifeVisit).get('from')).toBe('life');
+    expect(params(lifeVisit).get('span')).toBe('2024-02-26');
+    expect(params(lifeVisit).get('date')).toBe('2024-02-29');
+
+    const invalidScene = destination('day=2023-02-29&from=year&year=2024&week=2024-02-26');
+    expect(params(invalidScene).get('date')).toBe('2023-02-29');
+    expect(params(invalidScene).get('from')).toBeNull();
+    expect(invalidScene).not.toContain('2024-02-26');
+    expect(invalidScene).not.toContain('year=2024');
+
+    expect(destination('note=vault-secret-marker')).toBe('/town');
+    expect(destination('note=vault-secret-marker')).not.toContain('vault-secret-marker');
+    expect(destination('')).toBe('/town');
 
     const both = new URLSearchParams();
     both.append('from', 'year');

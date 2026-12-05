@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom, takeUntil, timeout } from 'rxjs';
 import { silentErrorToast } from '@vivek/ui';
 import type { TownResponse } from '../../town/town.types';
-import type { ConceptFieldErrors, ConceptRecord, WorldResponse } from '../world.types';
+import type { ConceptFieldErrors, ConceptRecord } from '../world.types';
 
 export interface ConceptCreateRequest {
   name: string;
@@ -98,13 +98,6 @@ export class WorldApi {
 
   timezone(): string {
     return Intl.DateTimeFormat().resolvedOptions().timeZone;
-  }
-
-  getWorld(from: string | null, to: string | null, signal: AbortSignal): Promise<WorldResponse> {
-    const params: Record<string, string> = { tz: this.timezone() };
-    if (from !== null) params['from'] = from;
-    if (to !== null) params['to'] = to;
-    return this.send(() => this.http.get<WorldResponse>('/api/world', this.options(params)), signal);
   }
 
   getTown(signal: AbortSignal): Promise<TownResponse> {

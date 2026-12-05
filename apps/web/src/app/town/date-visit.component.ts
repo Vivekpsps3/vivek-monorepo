@@ -14,7 +14,7 @@ import {
   townVisitQuery,
   visitAppearance,
   visitSentence,
-  worldVisitQuery,
+  historyDayQuery,
   type DateSelection,
   type SelectionRead,
   type VisitAppearance,
@@ -152,9 +152,9 @@ export class DateVisitComponent {
     return selection ? originRoute(selection).query : {};
   }
 
-  protected worldParams(): Record<string, string> {
+  protected historyParams(): Record<string, string> {
     const selection = this.ready();
-    return selection ? worldVisitQuery(selection) : {};
+    return selection ? historyDayQuery(selection) : {};
   }
 
   protected originKind(): string | null {
