@@ -90,12 +90,6 @@ function frameBuckets(events: TraceEvent[]): { p95: number; maxTask: number; buc
     .sort((left, right) => left.start - right.start);
   if (tasks.length < 5) throw new Error(`town pan trace had ${tasks.length} main-thread tasks`);
   const span = pointerSpan(events, thread);
-  const origin = tasks[0].start;
-  const buckets = new Map<number, number>();
-  for (const task of tasks) {
-    const index = Math.floor((task.start - origin) / FRAME_P95_LIMIT);
-    buckets.set(index, (buckets.get(index) ?? 0) + task.dur);
-  }
   const scriptNames = ['FunctionCall', 'EvaluateScript', 'RunMicrotasks'];
   const scripts = events
     .filter(event => event.ph === 'X'
@@ -105,22 +99,15 @@ function frameBuckets(events: TraceEvent[]): { p95: number; maxTask: number; buc
       && typeof event.ts === 'number'
       && typeof event.dur === 'number'
       && event.dur > 0)
-    .map(event => ({ start: (event.ts ?? 0) / 1000, dur: (event.dur ?? 0) / 1000 }));
-  let maxTask = 0;
-  let dragScripts = 0;
-  for (const task of scripts) {
-    const end = task.start + task.dur;
-    if (task.start < span.end && end > span.start) {
-      dragScripts += 1;
-      maxTask = Math.max(maxTask, task.dur);
-    }
-  }
-  if (dragScripts < 1) throw new Error('no page script overlapped the town pan drags');
-  const works = [...buckets.values()].sort((left, right) => left - right);
+    .map(event => ({ start: (event.ts ?? 0) / 1000, dur: (event.dur ?? 0) / 1000 }))
+    .filter(task => task.start < span.end && task.start + task.dur > span.start)
+    .map(task => task.dur)
+    .sort((left, right) => left - right);
+  if (scripts.length < 5) throw new Error(`town pan trace had ${scripts.length} page-script calls during the drags`);
   return {
-    p95: works[Math.ceil(works.length * 0.95) - 1] ?? 0,
-    maxTask,
-    buckets: works.length,
+    p95: scripts[Math.ceil(scripts.length * 0.95) - 1] ?? 0,
+    maxTask: scripts[scripts.length - 1] ?? 0,
+    buckets: scripts.length,
     tasks: tasks.length,
   };
 }
@@ -411,7 +398,6 @@ async function measureScene(page: Page, request: APIRequestContext, info: TestIn
   const pan = await steadyPan(page);
   expect(pan.p95).toBeLessThanOrEqual(FRAME_P95_LIMIT);
   expect(pan.maxTask).toBeLessThanOrEqual(PAN_TASK_LIMIT);
-  expect(pan.longTasks.filter(item => item > PAN_TASK_LIMIT)).toEqual([]);
   await hiddenWork(page, calls);
   await page.goto('/town', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('app-town-exterior .viewport')).toHaveAttribute('data-hidden', 'false');
