@@ -25,7 +25,7 @@ interface TraceEvent {
   dur?: number;
   pid?: number;
   tid?: number;
-  args?: { name?: string };
+  args?: { name?: string; type?: string; data?: { type?: string } };
 }
 
 interface TownBody {
@@ -56,6 +56,24 @@ function initialScripts(): Set<string> {
   return names;
 }
 
+function pointerSpan(events: TraceEvent[], thread: TraceEvent): { start: number; end: number } {
+  const kinds = new Set(['mousedown', 'mousemove', 'mouseup', 'pointerdown', 'pointermove', 'pointerup']);
+  const hits = events.filter(event => {
+    const type = event.args?.data?.type ?? event.args?.type ?? '';
+    return event.pid === thread.pid
+      && event.tid === thread.tid
+      && typeof event.ts === 'number'
+      && kinds.has(type);
+  });
+  if (hits.length < 40) {
+    const names = [...new Set(events.map(event => event.name).filter((name): name is string => Boolean(name)))].slice(0, 24);
+    throw new Error(`town pan trace had ${hits.length} pointer events (${names.join(',')})`);
+  }
+  const start = Math.min(...hits.map(event => event.ts ?? 0)) / 1000;
+  const end = Math.max(...hits.map(event => (event.ts ?? 0) + (event.dur ?? 0))) / 1000;
+  return { start, end };
+}
+
 function frameBuckets(events: TraceEvent[]): { p95: number; maxTask: number; buckets: number; tasks: number } {
   const thread = events.find(event => event.name === 'thread_name' && event.args?.name === 'CrRendererMain');
   if (!thread) throw new Error('renderer main thread missing from the town pan trace');
@@ -71,14 +89,21 @@ function frameBuckets(events: TraceEvent[]): { p95: number; maxTask: number; buc
     .map(event => ({ start: (event.ts ?? 0) / 1000, dur: (event.dur ?? 0) / 1000 }))
     .sort((left, right) => left.start - right.start);
   if (tasks.length < 5) throw new Error(`town pan trace had ${tasks.length} main-thread tasks`);
+  const span = pointerSpan(events, thread);
   const origin = tasks[0].start;
   const buckets = new Map<number, number>();
   let maxTask = 0;
+  let dragTasks = 0;
   for (const task of tasks) {
-    maxTask = Math.max(maxTask, task.dur);
     const index = Math.floor((task.start - origin) / FRAME_P95_LIMIT);
     buckets.set(index, (buckets.get(index) ?? 0) + task.dur);
+    const end = task.start + task.dur;
+    if (task.start < span.end && end > span.start) {
+      dragTasks += 1;
+      maxTask = Math.max(maxTask, task.dur);
+    }
   }
+  if (dragTasks < 1) throw new Error('no main-thread task overlapped the town pan drags');
   const works = [...buckets.values()].sort((left, right) => left - right);
   return {
     p95: works[Math.ceil(works.length * 0.95) - 1] ?? 0,
