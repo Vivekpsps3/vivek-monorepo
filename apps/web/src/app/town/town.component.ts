@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { EMPTY, Subject, fromEvent, interval } from 'rxjs';
-import { catchError, switchMap } from 'rxjs/operators';
+import { catchError, map, switchMap } from 'rxjs/operators';
 import { mayPublish, openBoundedWork } from '@vivek/browser';
 import { ToastService, UiButtonComponent, UiCardComponent, UiSkeletonComponent, UiStateComponent } from '@vivek/ui';
 import {
@@ -99,6 +99,8 @@ export class TownComponent {
   private healthAbort = new AbortController();
   private budgetEpoch = 0;
   private healthEpoch = 0;
+  /** Bumped when the signed-in owner changes so a town response from the previous owner cannot publish. */
+  private loadEpoch = 0;
   private ownerId: number | null | undefined;
   private pendingLive: CheckinResult | null = null;
   /** Day already requested by a visibility or interval refresh. One in-flight load, not one per tick. */
@@ -137,20 +139,28 @@ export class TownComponent {
     this.destroy.onDestroy(bindLockNotices(() => this.dropVaultViews()));
     this.destroy.onDestroy(bindLockSnapshots(() => this.dropVaultViews()));
     this.loads.pipe(
-      switchMap(() => this.api.getTown().pipe(catchError((error: { status?: number }) => {
-        this.pendingDay = null;
-        // A later failure must not wipe the town, the scene camera, or an open draft.
-        if (error.status !== 401 && this.data() != null && this.state() === 'ready') {
-          this.toast.error('Town is unavailable right now.');
-          return EMPTY;
-        }
-        this.data.set(null);
-        // A 401 follows the global auth redirect. Town does not paint a session banner.
-        this.state.set(error.status === 401 ? 'loading' : 'unavailable');
-        return EMPTY;
-      }))),
+      switchMap(() => {
+        const epoch = this.loadEpoch;
+        const owner = this.ownerId;
+        return this.api.getTown().pipe(
+          map(data => ({ data, epoch, owner })),
+          catchError((error: { status?: number }) => {
+            if (epoch !== this.loadEpoch || owner !== this.ownerId) return EMPTY;
+            this.pendingDay = null;
+            // A later failure must not wipe the town, the scene camera, or an open draft.
+            if (error.status !== 401 && this.data() != null && this.state() === 'ready') {
+              this.toast.error('Town is unavailable right now.');
+              return EMPTY;
+            }
+            this.data.set(null);
+            // A 401 follows the global auth redirect. Town does not paint a session banner.
+            this.state.set(error.status === 401 ? 'loading' : 'unavailable');
+            return EMPTY;
+          }),
+        );
+      }),
       takeUntilDestroyed(this.destroy),
-    ).subscribe(data => this.show(data));
+    ).subscribe(packet => this.show(packet.data, packet.epoch, packet.owner));
     this.load();
     fromEvent(this.document, 'visibilitychange').pipe(takeUntilDestroyed(this.destroy)).subscribe(() => this.refreshDay());
     interval(5 * 60_000).pipe(takeUntilDestroyed(this.destroy)).subscribe(() => this.refreshDay());
@@ -193,6 +203,7 @@ export class TownComponent {
     if (changed) this.reload();
   }
   onSettled(result: CheckinResult): void {
+    if (this.session.currentUser?.id !== this.ownerId || this.ownerId == null) return;
     this.data.update(data => data && ({ ...data, town: { ...data.town, ...result.town } }));
     this.pendingLive = result;
     this.reload();
@@ -209,7 +220,8 @@ export class TownComponent {
   swapFrom(key: string): 1 | 2 | 3 | null {
     return this.swapping()[key] ?? null;
   }
-  private show(data: TownResponse): void {
+  private show(data: TownResponse, epoch: number, owner: number | null | undefined): void {
+    if (epoch !== this.loadEpoch || owner !== this.ownerId) return;
     if (!townPayload(data)) {
       this.pendingDay = null;
       this.pendingLive = null;
@@ -298,9 +310,24 @@ export class TownComponent {
     if (this.ownerId === userId) return;
     this.ownerId = userId;
     this.invalidateOwner();
-    const today = this.data()?.town.today;
-    if (today && vaultOpenFor(userId)) this.refreshTreasury(today);
-    if (vaultOpenFor(userId)) this.refreshHealth();
+    this.replaceTown();
+  }
+
+  /** Clear the previous owner's town before the next load, check, or reward can paint it. */
+  private replaceTown(): void {
+    this.loadEpoch += 1;
+    this.pendingLive = null;
+    this.pendingDay = null;
+    this.data.set(null);
+    this.live.set('');
+    this.swapping.set({});
+    this.habitFeedback.set(EMPTY_FEEDBACK);
+    this.dropVaultViews();
+    if (this.ownerId == null) {
+      this.state.set('loading');
+      return;
+    }
+    this.load();
   }
 
   /** A new owner or a cleared session drops drafts before either vault view can publish. */

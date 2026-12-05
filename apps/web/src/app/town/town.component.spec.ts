@@ -91,6 +91,10 @@ describe('Town page', () => {
       ],
     });
   });
+  afterEach(() => {
+    localStorage.removeItem('finance-dek');
+    localStorage.removeItem(VAULT_PRESENCE);
+  });
   function render(data?: TownResponse) {
     const fixture = TestBed.createComponent(TownComponent);
     fixture.detectChanges();
@@ -228,9 +232,21 @@ describe('Town page', () => {
     expect(tile().textContent).not.toMatch(/\$/);
 
     const callsAtLock = budget.calls.count();
+    const townLoads = api.getTown.calls.count();
     session.user = { id: 8 };
     user.next({ id: 8 });
     fixture.detectChanges();
+    expect(el.textContent).not.toContain(xp);
+    expect(el.textContent).not.toContain('Lv 2');
+    expect(el.querySelector('[aria-label="Loading Town"]')).not.toBeNull();
+    expect(budget.calls.count()).toBe(callsAtLock);
+    expect(api.getTown.calls.count()).toBe(townLoads + 1);
+    const owner8 = snapshot();
+    owner8.town = { ...owner8.town, xp: 10, level: 1, level_xp_start: 0, next_level_xp: 50 };
+    response.next(owner8);
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Lv 1 · 10 / 50 XP');
+    expect(el.textContent).not.toContain(xp);
     expect(tile().textContent).toContain('Finance vault locked');
     expect(budget.calls.count()).toBe(callsAtLock);
 
@@ -238,19 +254,27 @@ describe('Town page', () => {
     localStorage.setItem(VAULT_PRESENCE, '9');
     user.next({ id: 9 });
     fixture.detectChanges();
+    expect(el.textContent).not.toContain('10 / 50');
+    expect(el.querySelector('[aria-label="Loading Town"]')).not.toBeNull();
+    const owner9 = snapshot();
+    owner9.town = { ...owner9.town, xp: 20, level: 1, level_xp_start: 0, next_level_xp: 50 };
+    response.next(owner9);
+    fixture.detectChanges();
     expect(tile().textContent).toContain('Loading');
     expect(tile().textContent).not.toContain('Lv 2');
     release({ status: 'no_plan' });
     await flushBudget(fixture);
     expect(tile().textContent).toContain('No spending plan');
     expect(tile().querySelector('a')?.getAttribute('href')).toBe('/finance/have?t=hall&entry=town');
-    expect(el.textContent).toContain(xp);
+    expect(el.textContent).toContain('Lv 1 · 20 / 50 XP');
+    expect(el.textContent).not.toContain(xp);
     localStorage.removeItem(VAULT_PRESENCE);
     session.user = null;
     user.next(null);
     fixture.detectChanges();
-    expect(tile().textContent).toContain('Finance vault locked');
-    expect(tile().textContent).not.toContain('No spending plan');
+    expect(el.textContent).not.toContain('No spending plan');
+    expect(el.textContent).not.toContain('20 / 50');
+    expect(el.querySelector('[aria-label="Loading Town"]')).not.toBeNull();
   });
 
   it('keeps the town and an open draft when a later load fails', () => {
@@ -344,6 +368,10 @@ describe('Town page', () => {
     user.next({ id: 8 });
     fixture.detectChanges();
     expect(el.querySelector('app-habit-dialog')).toBeNull();
+    expect(el.textContent).not.toContain('Walk 30 minutes');
+    expect(el.querySelector('[aria-label="Loading Town"]')).not.toBeNull();
+    response.next(snapshot());
+    fixture.detectChanges();
 
     fixture.componentInstance.openHabitDialog(1, null, 'Sleep by 12');
     fixture.detectChanges();
@@ -391,10 +419,11 @@ describe('Town page', () => {
     user.next({ id: 8 });
     fixture.detectChanges();
     expect(el.querySelector('app-habit-dialog')).toBeNull();
+    expect(el.textContent).not.toContain('Walk 30 minutes');
     created.next({});
     fixture.detectChanges();
     expect(el.querySelector('app-habit-dialog')).toBeNull();
-    expect(api.getTown.calls.count()).toBe(loads);
+    expect(api.getTown.calls.count()).toBe(loads + 1);
     expect(live()).not.toContain('checked');
   });
 
@@ -508,6 +537,73 @@ describe('Town page', () => {
     expect(next.el.querySelector('[data-habit-feedback="light"]')).toBeNull();
     expect(next.el.querySelector('[data-celebration]')).toBeNull();
     expect(next.el.querySelector('[data-check="12"] button')?.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('drops a held town load and a late check reward when the owner changes or the page leaves', () => {
+    const flights: Subject<TownResponse>[] = [];
+    api.getTown.and.callFake(() => {
+      const flight = new Subject<TownResponse>();
+      flights.push(flight);
+      return flight;
+    });
+    const fixture = TestBed.createComponent(TownComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    const marked = (name: string, xp: number): TownResponse => {
+      const data = snapshot();
+      data.town = { ...data.town, name, xp };
+      return data;
+    };
+    flights[0].next(marked('Ω-owner-a', 340));
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Ω-owner-a');
+    expect(el.textContent).toContain('340 / 500');
+    expect(el.querySelector('app-town-lot')).toBeNull();
+    expect(el.querySelector('svg.coast')).not.toBeNull();
+    expect(el.querySelectorAll('[aria-label="Town buildings"] [role="listitem"]').length).toBe(16);
+    expect(el.querySelector('[data-building="clinic"]')?.getAttribute('href')).toBe('/town/clinic');
+    expect(el.querySelector('[data-building="gym"]')?.getAttribute('href')).toBe('/town/gym');
+
+    fixture.componentInstance.reload();
+    expect(flights.length).toBe(2);
+    session.user = { id: 8 };
+    fixture.componentInstance.onSettled({
+      day: '2026-10-29',
+      checked: true,
+      habit: { id: 12, name: 'Ω-reward' },
+      town: { xp: 997, level: 9, level_xp_start: 0, next_level_xp: 1000 },
+    } as CheckinResult);
+    fixture.detectChanges();
+    expect(flights.length).toBe(2);
+    expect(el.textContent).toContain('Ω-owner-a');
+    expect(el.textContent).not.toContain('Ω-reward');
+    expect(el.textContent).not.toContain('997');
+    user.next({ id: 8 });
+    fixture.detectChanges();
+    expect(flights.length).toBe(3);
+    expect(el.textContent).not.toContain('Ω-owner-a');
+    expect(el.textContent).not.toContain('340');
+    expect(el.querySelector('[aria-label="Loading Town"]')).not.toBeNull();
+    expect(el.querySelector('app-town-exterior')).toBeNull();
+
+    flights[0].next(marked('Ω-owner-a', 999));
+    flights[1].next(marked('Ω-owner-a', 998));
+    fixture.detectChanges();
+    expect(el.textContent).not.toContain('Ω-owner-a');
+    expect(el.textContent).not.toContain('999');
+    expect(el.textContent).not.toContain('998');
+
+    flights[2].next(marked('Ω-owner-b', 12));
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Ω-owner-b');
+    expect(el.textContent).toContain('12 / 500');
+    expect(el.textContent).not.toContain('Ω-owner-a');
+    expect(el.textContent).not.toContain('Ω-reward');
+    expect(el.querySelectorAll('[aria-label="Town buildings"] [role="listitem"]').length).toBe(16);
+
+    fixture.destroy();
+    flights[2].next(marked('Ω-owner-a', 777));
+    flights[1].error({ status: 500 });
   });
 
 });
