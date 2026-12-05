@@ -631,6 +631,12 @@
       "merge_sha": "55bd912c8251e63613f46104aed1fd95bf40c3d3"
     },
     {
+      "id": "MERGE-02",
+      "issue": 486,
+      "merged_pr": 716,
+      "merge_sha": "b62dad5c95249aa417b66a1c565206888cf8ff61"
+    },
+    {
       "id": "MUX-01",
       "issue": 397,
       "merged_pr": 505,
