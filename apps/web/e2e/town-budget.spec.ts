@@ -225,6 +225,10 @@ async function steadyPan(page: Page): Promise<{ p95: number; maxTask: number; bu
   });
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Tracing.start', { categories: 'devtools.timeline,toplevel', transferMode: 'ReturnAsStream' });
+  await page.evaluate(() => {
+    const win = window as Window & { __long?: number[] };
+    win.__long = [];
+  });
   for (let run = 0; run < 4; run += 1) {
     await page.mouse.move(box.x + box.width * 0.62, box.y + box.height * 0.55);
     await page.mouse.down();
