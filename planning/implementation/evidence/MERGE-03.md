@@ -2,7 +2,7 @@
 
 - Leaf issue and parent(s): [#487](https://github.com/Vivekpsps3/vivek-monorepo/issues/487) MERGE-03. Parents [#304](https://github.com/Vivekpsps3/vivek-monorepo/issues/304), [#310](https://github.com/Vivekpsps3/vivek-monorepo/issues/310), and [#318](https://github.com/Vivekpsps3/vivek-monorepo/issues/318) stay open. Roadmap [#134](https://github.com/Vivekpsps3/vivek-monorepo/issues/134) stays open. #277 was not edited.
 - Agent/context, branch/worktree: sole implementer for this leaf; `agent/merge-03`; `/tmp/vivek-merge-03`. The shared checkout was not edited. `/tmp/vivek-merge-02-archive` and `agent/merge-02-archive` were not touched. `queue.json`, `completed/registry.json`, and `roadmap.md` were not edited.
-- Base main SHA, current tested SHA: implementation base `b62dad5c95249aa417b66a1c565206888cf8ff61` is the merge of #716. Local gates below ran on that product tree before this file named a commit. The follow-up row names the implementation commit.
+- Base main SHA, current tested SHA: implementation base `b62dad5c95249aa417b66a1c565206888cf8ff61` is the merge of #716. Product gates ran on the tree committed as `f40ecb029ef24e53a83b7cbbdbb61d46fb396f28`. This sentence names that commit. `make test-fast` was rerun after it.
 - Fresh-main/prerequisite/active-PR checks: the worktree was created from `origin/main` at the MERGE-02 merge. SCENE-02, SCENE-09, and ROOM-15 are already on that main. This branch was not rebased.
 
 ## Acceptance
@@ -119,6 +119,7 @@ None.
 | `npx playwright test --config apps/web/e2e/playwright.config.ts legacy-world-redirect.spec.ts world.spec.ts town-date-visit.spec.ts` | same product tree | 39 passed, 1 failed. The Monday case failed in `browserContext.close` with `ENOENT` on a shared `test-results/town` trace while a second Playwright process used that directory. The error context has no assertion failure |
 | `npx playwright test --config apps/web/e2e/playwright.config.ts legacy-world-redirect.spec.ts -g "selects Monday"` | same product tree | PASS. 1 passed |
 | `npx playwright test --config apps/web/e2e/playwright.config.ts town.spec.ts -g "treasury follows completed budget weeks\|six districts"` | same product tree | PASS. 2 passed. The six-district case expects no `a[href="/town/world"]` and a visible Keepsake shelf. An earlier filtered run of only that case failed later on the Clinic gate because no earlier test had created a vault. That was not a product failure, and the ordered rerun is the recorded result |
+| `make test-fast` | follow-up that names `f40ecb029ef24e53a83b7cbbdbb61d46fb396f28` | PASS. Same 135 unittest tests after this sentence |
 
 `python3 planning/implementation/plan.py launch MERGE-03` names the docs and web_front commands. Server production files were not changed, so the server coverage gate was not required. Playwright used Chromium `/home/vivek/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome` through `PLAYWRIGHT_CHROMIUM_EXECUTABLE`. Karma used the same binary as `CHROME_BIN`.
 
