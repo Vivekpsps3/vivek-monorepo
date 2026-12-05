@@ -36,29 +36,6 @@
       ]
     },
     {
-      "id": "QA-04",
-      "title": "Measure rich-scene frames, payloads and request budgets",
-      "parent_issues": [
-        304,
-        318
-      ],
-      "kind": "implementation",
-      "issue": 491,
-      "dependencies": [
-        "QA-02",
-        "MERGE-03"
-      ],
-      "conflict_groups": [
-        "town-models",
-        "private-routes"
-      ],
-      "verification_profiles": [
-        "docs",
-        "web_front",
-        "server_back"
-      ]
-    },
-    {
       "id": "QA-05",
       "title": "Rehearse preserving rollout and record integrated release readiness",
       "parent_issues": [

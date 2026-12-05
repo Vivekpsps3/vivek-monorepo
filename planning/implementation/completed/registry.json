@@ -871,6 +871,12 @@
       "merge_sha": "f253919ed62dfe2f11aefd4a5277e5af8f2f88e8"
     },
     {
+      "id": "QA-04",
+      "issue": 491,
+      "merged_pr": 724,
+      "merge_sha": "1f4892a723b4a89f555033906bd28684c59fe1e7"
+    },
+    {
       "id": "REF-01",
       "issue": 219,
       "merged_pr": 370,
