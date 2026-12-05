@@ -18,7 +18,7 @@ Inventory actual renderer/controller/route/generation consumers.
 - retain source normalization/migrations and needed deterministic terrain vectors.
 - Follow the selected direct-selection 2.5D design; compact Hub is home; applicable domain data/crypto/date semantics remain authoritative.
 - Dependencies require merged outcomes on fresh main, not issue closure alone. [MERGE-02 / #486](https://github.com/Vivekpsps3/vivek-monorepo/issues/486), [SCENE-02 / #440](https://github.com/Vivekpsps3/vivek-monorepo/issues/440), [SCENE-09 / #447](https://github.com/Vivekpsps3/vivek-monorepo/issues/447), [ROOM-15 / #485](https://github.com/Vivekpsps3/vivek-monorepo/issues/485)
-- See the [design](../../product-revamp/design.md) and [acceptance contract](../../product-revamp/acceptance.md).
+- See the [design](../../../product-revamp/design.md) and [acceptance contract](../../../product-revamp/acceptance.md).
 
 ## Source paths
 
@@ -75,4 +75,4 @@ Inventory actual renderer/controller/route/generation consumers.
 
 ## Scope tracker requirements
 
-See the assigned rows in the [requirements map](../../product-revamp/requirements.json).
+See the assigned rows in the [requirements map](../../../product-revamp/requirements.json).
