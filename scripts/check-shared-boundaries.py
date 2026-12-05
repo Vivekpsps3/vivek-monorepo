@@ -176,43 +176,8 @@ REVIEWED: tuple[Reviewed, ...] = (
         "web-town",
     ),
     Reviewed(
-        "apps/web/src/app/town/town.component.ts",
-        "apps/web/src/app/world/world.types.ts",
-        "web-town",
-    ),
-    Reviewed(
         "apps/web/src/app/world/data/world-api.ts",
         "apps/web/src/app/town/town.types.ts",
-        "web-world",
-    ),
-    Reviewed(
-        "apps/web/src/app/world/data/world-controller.ts",
-        "apps/web/src/app/town/town.types.ts",
-        "web-world",
-    ),
-    Reviewed(
-        "apps/web/src/app/world/render/renderer.ts",
-        "apps/web/src/app/town/health/index.ts",
-        "web-world",
-    ),
-    Reviewed(
-        "apps/web/src/app/world/render/renderer.ts",
-        "apps/web/src/app/town/index.ts",
-        "web-world",
-    ),
-    Reviewed(
-        "apps/web/src/app/world/town-layout.ts",
-        "apps/web/src/app/town/index.ts",
-        "web-world",
-    ),
-    Reviewed(
-        "apps/web/src/app/world/ui/world.component.ts",
-        "apps/web/src/app/town/health/index.ts",
-        "web-world",
-    ),
-    Reviewed(
-        "apps/web/src/app/world/ui/world.component.ts",
-        "apps/web/src/app/town/index.ts",
         "web-world",
     ),
     Reviewed(

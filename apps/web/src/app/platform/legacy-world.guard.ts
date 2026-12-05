@@ -3,7 +3,7 @@ import { RedirectCommand, Router, type CanActivateFn } from '@angular/router';
 import { ReturnContext, returnPath } from '@vivek/ui';
 import { legacyWorldDestination } from './date-visit';
 
-/** Replace a legacy day or week link before World loads. Scene visits stay. */
+/** Send every legacy World URL to its owner before a page loads. */
 export const legacyWorldGuard: CanActivateFn = route => {
   const params = new URLSearchParams();
   for (const key of route.queryParamMap.keys) {
@@ -11,7 +11,6 @@ export const legacyWorldGuard: CanActivateFn = route => {
   }
   const router = inject(Router);
   const destination = legacyWorldDestination(params, router.url);
-  if (!destination) return true;
   const returns = inject(ReturnContext);
   const previous = returnPath(router.url.split('#')[0] ?? '');
   const next = new URL(destination, 'http://localhost').searchParams.get('next');

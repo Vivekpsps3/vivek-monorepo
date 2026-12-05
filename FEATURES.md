@@ -10,7 +10,7 @@ This reference describes the application routes, user actions, and data rules im
 4. [Travel](#travel)
 5. [Media](#media)
 6. [Town and Health](#town-and-health)
-7. [World and concepts](#world-and-concepts)
+7. [Library study and dated history](#library-study-and-dated-history)
 8. [Pixels](#pixels)
 9. [Public portfolio](#public-portfolio)
 10. [Security and data ownership](#security-and-data-ownership)
@@ -34,7 +34,7 @@ The suite runs as one Angular web application, one FastAPI service, and one SQLi
 | Travel | `/travel`, `/travel/trips/new`, `/travel/trips/:id`, `/travel/calendar`, `/travel/pto`, `/travel/settings` | Trips, itinerary, maps, leave balances, and policy settings |
 | Media | `/media`, `/media/library`, `/media/search`, `/media/calendar`, `/media/add`, `/media/item/:id`, `/media/item/:id/discography` | Personal media journal and public metadata discovery |
 | Town | `/town` | Habits, check-ins, history, buildings, XP, and Stamps |
-| Library study and World | `/town/library/study`, `/town/world` | Saved concepts and date-based terrain and activity |
+| Library study and World | `/town/library/study`, `/town/world` | Saved concepts. World bookmarks open the Pixels day |
 | Pixels | `/pixels`, `/pixels/day`, `/pixels/life` | Year grid, selected-day source facts, and birthday-relative weekly view |
 
 Older login/signup/enroll, account, and Finance page URLs redirect into current owners. For example, `/finance/transactions` opens Spending, `/finance/portfolio` opens the holdings tab of Net worth, and `/finance/stock-lab` opens Planning's stock research page. `/blog` redirects to `/home`.
@@ -300,15 +300,13 @@ Health records use the browser vault. Town consumes approved stage and count
 projections. Lock and owner changes clear private state and invalidate held
 operations. Current-owner drafts remain editable after ordinary save failures.
 
-## World and concepts
+## Library study and dated history
 
-World is an accessible, week-based explorer at `/town/world`. A deterministic engine uses canonical inputs, seeded generation, and golden vectors so the same supported inputs generate the same world. The visible page combines habit history, trips, finished-media content, concepts, and private Finance-derived chest eligibility through separate projections.
+The Library study at `/town/library/study` is the editor for concepts. Concepts have a name, optional note/source, and optional understood date. Users create/edit, mark understood, undo, change date, archive/unarchive, and delete with confirmation. Tabs separate Not yet, Understood, and Archived. Source text can be copied without turning arbitrary entered text into executable content. Understanding dates are bounded by the server-provided current day.
 
-Controls step backward/forward by week, jump to a date, return to today/Town, switch map/list mode, and toggle Lit Map/fog. Pointer/keyboard camera navigation, responsive layout, reduced motion, theme redraw, arrival focus, a textual week panel, and a list alternative make information available beyond the decorative canvas. Older weeks can be loaded explicitly. Loading/retry behavior separates Town failures from World content failures.
+A Pixels day shows that date's learning annotations and links each one back to the same concept. Archived concepts stay on the study's Archived tab and do not appear on the day. `/town/world` bookmarks open the Pixels day for a `day`, a `week` (its UTC Monday), or a `visit`, with Town return context. A life visit keeps `from=life` and its span. A bare `/town/world` opens Town.
 
-The Library study is the direct editor for concepts. Concepts have a name, optional note/source, and optional understood date. Users create/edit, mark understood, undo, change date, archive/unarchive, and delete with confirmation. Tabs separate Not yet, Understood, and Archived. Source text can be copied without turning arbitrary entered text into executable content. Understanding dates are bounded by the server-provided current day. Changes invalidate affected concept/world projections.
-
-Lit Map uses understood concepts to affect the lit/fog presentation. Budget chests are joined locally from Finance's public budget projection after unlock; lock clears private chest content, and unavailable budget work offers retry without exposing underlying amounts. World leaves/reentries and owner changes invalidate the prior controller; a timed-out result cannot publish later. World is an activity visualization, not a multiplayer or arbitrary world-editing game.
+Town keepsakes still use the deterministic place bands from `normalizeWeek`. Golden input keys and those biome and lit bands stay. The standalone World map, camera, and chunk generator are retired.
 
 ## Pixels
 
@@ -374,7 +372,7 @@ Supported setup is `make install`, `make build-frontends`, and `make dev`. Use [
 | Travel/leave | [Travel behavior](docs/TRAVEL.md), [Travel owner](apps/travel/AGENTS.md), [leave engine](apps/travel/backend/services/leave_math.py) |
 | Media/catalog | [Media behavior](docs/MEDIA.md), [Media owner](apps/media/AGENTS.md), [detail form](apps/media/frontend/src/detail.component.html) |
 | Town/Health | [Town owner](apps/web/src/app/town/AGENTS.md), [Town screen](apps/web/src/app/town/town.component.html), [Health stage API](apps/web/src/app/town/health/index.ts) |
-| World | [World owner](apps/web/src/app/world/AGENTS.md), [World screen](apps/web/src/app/world/ui/world.component.html), [concept editor](apps/web/src/app/world/ui/concept-sheet.component.html) |
+| World | [World owner](apps/web/src/app/world/AGENTS.md), [Library study](apps/web/src/app/world/ui/library-study.component.ts), [concept editor](apps/web/src/app/world/ui/concept-sheet.component.html) |
 | Pixels | [Pixels owner](apps/web/src/app/pixels/AGENTS.md), [routes](apps/web/src/app/pixels/pixels.routes.ts), [score engine](packages/ui/pixels/pixels-score.ts) |
 | Shared search/settings | [Search implementation](apps/web/src/app/search/search-dialog.component.ts), [settings registry](apps/web/src/app/settings/settings.registry.ts) |
 | System ownership | [Architecture](docs/ARCHITECTURE.md), [lifecycle](docs/LIFECYCLE.md), [security](docs/SECURITY_MODEL.md) |

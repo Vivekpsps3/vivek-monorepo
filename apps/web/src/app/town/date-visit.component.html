@@ -22,7 +22,7 @@
       } @else {
         <a [routerLink]="originCommands()" [queryParams]="originParams()">{{ originText() }}</a>
       }
-      <a routerLink="/town/world" [queryParams]="worldParams()">Open World for this date</a>
+      <a routerLink="/pixels/day" [queryParams]="historyParams()">See this day in Pixels</a>
       <button type="button" [attr.aria-pressed]="overlay()" (click)="toggleOverlay()">Activity</button>
       @if (canRetry()) {
         <button type="button" (click)="retry()">Retry records</button>

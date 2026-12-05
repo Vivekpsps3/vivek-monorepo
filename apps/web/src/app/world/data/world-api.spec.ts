@@ -26,8 +26,8 @@ describe('WorldApi', () => {
 
   it('cancels the request when the signal aborts', async () => {
     const ctrl = new AbortController();
-    const pending = api.getWorld(null, null, ctrl.signal);
-    const req = http.expectOne(to('/api/world'));
+    const pending = api.listConcepts(false, ctrl.signal);
+    const req = http.expectOne(to('/api/world/concepts'));
     ctrl.abort();
     expect(req.cancelled).toBeTrue();
     await expectAsync(pending).toBeRejectedWith(jasmine.any(WorldRequestAborted));

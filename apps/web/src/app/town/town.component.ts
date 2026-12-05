@@ -33,7 +33,6 @@ import {
 import { EMPTY_FEEDBACK, retainFeedback, type FeedbackBook } from './habit-feedback';
 import { applySeen, readSeen } from './town-seen';
 import type { TownResponse } from './town.types';
-import { WORLD_COPY } from '../world/world.types';
 
 /** Same bound as the Finance budget facade default. Town does not import Hub to share the constant. */
 const TREASURY_DEADLINE_MS = 8_000;
@@ -110,7 +109,6 @@ export class TownComponent {
   protected readonly todayOpen = signal(false);
   private readonly todayToggle = viewChild<ElementRef<HTMLButtonElement>>('todayToggle');
   private readonly todayPanel = viewChild<ElementRef<HTMLElement>>('todayPanel');
-  readonly exploreWorld = WORLD_COPY.explore;
   private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private returnHref = (() => {

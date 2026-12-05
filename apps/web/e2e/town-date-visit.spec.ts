@@ -87,32 +87,17 @@ for (const [width, height, theme] of [
       await page.getByRole('button', { name: 'Activity', exact: true }).click();
       await expect(panel).toContainText('Read synthetic');
 
-      const beforeWorld = await page.evaluate(() => history.length);
-      await activate(page, 'Open World for this date', touch);
-      await expect(page).toHaveURL(url => url.pathname === '/town/world'
-        && url.searchParams.get('visit') === '2024-02-29'
-        && url.searchParams.get('day') === '2024-02-29'
+      const beforeDay = await page.evaluate(() => history.length);
+      await activate(page, 'See this day in Pixels', touch);
+      await expect(page).toHaveURL(url => url.pathname === '/pixels/day'
+        && url.searchParams.get('date') === '2024-02-29'
         && url.searchParams.get('from') === 'year'
-        && url.searchParams.get('year') === '2024');
-      await expect(page.locator('.world-panel')).toHaveAttribute('data-day-state', 'recorded', { timeout: 20_000 });
-      await page.getByRole('button', { name: 'Map', exact: true }).click();
-      await expect(page.locator('canvas')).toBeVisible();
-      const stage = page.locator('.world-stage');
-      const box = await stage.boundingBox();
-      if (!box) throw new Error('missing world stage');
-      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-      await page.mouse.down();
-      await page.mouse.move(box.x + box.width / 2 + 90, box.y + box.height / 2, { steps: 5 });
-      await page.mouse.up();
-      expect(await page.evaluate(() => history.length)).toBe(beforeWorld + 1);
-      const dragged = new URL(page.url());
-      expect(dragged.searchParams.get('from')).toBe('year');
-      expect(dragged.searchParams.get('year')).toBe('2024');
-      await expect(page.getByRole('link', { name: 'See this day in Pixels' })).toHaveAttribute('href', '/pixels?year=2024&day=2024-02-29');
-      await page.getByRole('button', { name: 'Activity markers', exact: true }).click();
-      await expect(page.locator('.world-landscape')).toHaveAttribute('data-activity', 'off');
-      await expect(page.getByRole('list', { name: 'Recorded items for this day' })).toBeVisible();
-      await expect(page.locator('canvas')).toBeVisible();
+        && url.searchParams.get('year') === '2024'
+        && !url.pathname.includes('/town/world'));
+      await expect(page.locator('app-world')).toHaveCount(0);
+      await expect(page.locator('app-day-detail')).toContainText('Leap harbor, day 2 of 3');
+      await expect(page.locator('[data-legacy-return]')).toHaveText('Back to Town');
+      expect(await page.evaluate(() => history.length)).toBe(beforeDay + 1);
 
       await page.goBack();
       await expect(page).toHaveURL(url => url.pathname === '/town' && url.searchParams.get('visit') === '2024-02-29');

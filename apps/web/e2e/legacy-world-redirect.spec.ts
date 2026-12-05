@@ -140,15 +140,27 @@ test.describe('Legacy World day and week links', () => {
     expect(page.url()).not.toContain(SECRET);
   });
 
-  test('keeps a year or life visit on World', async ({ page }) => {
+  test('sends a year or life visit to the Pixels day', async ({ page }) => {
     await page.clock.setFixedTime(new Date('2026-10-29T19:00:00Z'));
     await paint(page, 1280, 800, 'light');
     await page.goto('/town/world?day=2024-02-29&from=year&year=2024&visit=2024-02-29');
-    await expect(page).toHaveURL(url => url.pathname === '/town/world' && url.searchParams.get('from') === 'year');
-    await expect(page.locator('app-world')).toBeVisible();
+    await expect(page).toHaveURL(url => url.pathname === '/pixels/day'
+      && url.searchParams.get('date') === '2024-02-29'
+      && url.searchParams.get('from') === 'year'
+      && url.searchParams.get('year') === '2024');
+    await expect(page.locator('app-world')).toHaveCount(0);
+    await expect(page.locator('app-day-detail')).toContainText('Leap harbor');
     await page.goto('/town/world?day=2024-02-29&from=life&span=2024-02-29&visit=2024-02-29');
-    await expect(page).toHaveURL(url => url.pathname === '/town/world' && url.searchParams.get('from') === 'life');
-    await expect(page.getByRole('link', { name: 'Back to this life week in Pixels' })).toBeVisible({ timeout: 20_000 });
+    await expect(page).toHaveURL(url => url.pathname === '/pixels/day'
+      && url.searchParams.get('from') === 'life'
+      && url.searchParams.get('span') === '2024-02-29'
+      && url.searchParams.get('date') === '2024-02-29');
+    await expect(page.getByRole('link', { name: /Back to week of/ })).toBeVisible();
+    await page.goto('/town/world?visit=2026-10-12');
+    await expect(page).toHaveURL(url => url.pathname === '/pixels/day' && url.searchParams.get('date') === '2026-10-12');
+    await page.goto('/town/world');
+    await expect(page).toHaveURL(url => url.pathname === '/town');
+    await expect(page.locator('app-world')).toHaveCount(0);
   });
 
   test('a late day response does not change the page after return', async ({ page }) => {

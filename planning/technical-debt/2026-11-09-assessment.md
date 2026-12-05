@@ -253,11 +253,10 @@ unimplemented whole journeys.
 ### F-12 — World has competing composition paths
 
 **Verified symbol/use search.**
-The route [World UI](../../apps/web/src/app/world/ui/world.component.ts)
-constructs the controller through `connectController`. The unused root
-`WorldControllerService` wrapper had no consumers and was removed; do not put it
-back as a singleton. The UI also owns keyboard,
-pointer/camera, animation scheduling, source lifecycle and rendering orchestration.
+The standalone World route no longer constructs a controller. Concepts live in
+the [Library study](../../apps/web/src/app/world/ui/library-study.component.ts).
+The unused root `WorldControllerService` wrapper had no consumers and was
+removed; do not put it back as a singleton.
 
 **Remedy:** TD-11/TD-21. Choose one correctly scoped composition path and remove
 the other, then extract named input/render owners with explicit dispose contracts.

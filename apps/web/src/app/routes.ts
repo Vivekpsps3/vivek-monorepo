@@ -55,7 +55,9 @@ export const routes: Routes = [
         title: 'World',
         canActivate: [legacyWorldGuard],
         runGuardsAndResolvers: 'paramsOrQueryParamsChange',
-        loadComponent: () => import('./world/ui/world.component').then(m => m.WorldComponent),
+        children: [
+          { path: '', pathMatch: 'full', children: [] },
+        ],
       },
     ] },
     { path: 'pixels', loadChildren: () => import('./pixels/pixels.routes').then(m => m.PIXELS_ROUTES) },

@@ -449,7 +449,8 @@ test.describe('Town exterior', () => {
         expect(clinicBox?.height).toBeGreaterThanOrEqual(44);
         await expect(scene.getByRole('link', { name: /^Library/ })).toBeVisible();
         await expect(scene.getByRole('link', { name: /^Gym/ })).toBeVisible();
-        await expect(page.locator('a[href="/town/world"]')).toBeVisible();
+        await expect(page.locator('a[href="/town/world"]')).toHaveCount(0);
+        await expect(page.getByRole('link', { name: 'Keepsake shelf', exact: true })).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
         expect(await page.locator('app-town').evaluate(el => el.getAnimations({ subtree: true })
           .filter(animation => animation.effect?.getTiming().iterations === Infinity).length)).toBe(0);
