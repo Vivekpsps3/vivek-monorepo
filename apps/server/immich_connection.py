@@ -180,7 +180,7 @@ def _probe(
     if version is None:
         return _result("unreachable", origin)
     text = f"{version[0]}.{version[1]}.{version[2]}"
-    if version[0] != 3 or version[1] != 3:
+    if version[:2] not in {(3, 3), (3, 4)}:
         return _result("unsupported_version", origin, text)
     status, body = _call(client, origin, api_key, ME_PATH, None, failure_log)
     if status != 200:
@@ -254,7 +254,10 @@ def _civil(file_created_at: object, offset: object) -> tuple[str, str, str] | No
     except ValueError:
         return None
     if instant.tzinfo is None:
-        return None
+        # Immich's timeline serializes a UTC SQL timestamp without a zone suffix.
+        if text[10:11] != "T" or len(text) < 19:
+            return None
+        instant = instant.replace(tzinfo=UTC)
     instant = instant.astimezone(UTC)
     shifted = (instant + timedelta(hours=hours)).astimezone(UTC)
     return shifted.strftime("%Y-%m-%d"), shifted.strftime("%H:%M"), _utc_text(instant)

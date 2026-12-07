@@ -438,7 +438,7 @@ export class PhotoConnectionService {
         state: 'unsupported_version',
         origin,
         version,
-        message: `Immich ${version} is not supported. Only 3.3.x can connect.`,
+        message: `Immich ${version} is not supported. Use Immich 3.3.x or 3.4.x.`,
       };
     }
     if (response.state === 'rejected') {

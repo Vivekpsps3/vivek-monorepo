@@ -171,7 +171,8 @@ def test_selected_day_filters_states_and_keeps_bucket_order(photos, monkeypatch)
         row("locked-1", visibility="locked"),
         row("trash-1", isTrashed=True),
         row("missing-date-1", localOffsetHours=None),
-        row("naive-1", fileCreatedAt="2024-03-10T08:30:00"),
+        row("utc-without-suffix", fileCreatedAt="2024-03-10T08:30:00"),
+        row("missing-clock", fileCreatedAt="2024-03-10"),
         row("offset-zero", fileCreatedAt="2024-03-10T00:30:00.000Z", localOffsetHours=0),
         row("fractional", fileCreatedAt="2024-03-09T18:45:00.000Z", localOffsetHours=5.5),
         row("dst-clock", fileCreatedAt="2024-03-10T10:30:00.000Z"),
@@ -192,13 +193,16 @@ def test_selected_day_filters_states_and_keeps_bucket_order(photos, monkeypatch)
     assert body["missing_capture_date"] == 2
     assert body["excluded"] == {"locked": 1, "trash": 1, "hidden": 1, "archive": 1, "partner": 1}
     assert [item["id"] for item in body["assets"]] == [
+        "utc-without-suffix",
         "offset-zero",
         "fractional",
         "dst-clock",
         "asset-b-second",
         "asset-a-first",
     ]
+    assert body["assets"][0]["file_created_at"] == "2024-03-10T08:30:00.000Z"
     clocks = {item["id"]: item["capture_clock"] for item in body["assets"]}
+    assert clocks["utc-without-suffix"] == "00:30"
     assert clocks["offset-zero"] == "00:30"
     assert clocks["fractional"] == "00:15"
     assert clocks["dst-clock"] == "02:30"
@@ -296,7 +300,7 @@ def test_three_hundred_assets_page_without_duplication(photos, monkeypatch):
 
 
 def test_empty_day_is_not_an_unreadable_or_unsupported_source(photos, monkeypatch, caplog):
-    install(monkeypatch, columns([]))
+    install(monkeypatch, columns([]), version=lambda: _version(minor=4, patch=2))
     caplog.set_level(logging.INFO)
     empty = post_day(photos, date="2024-03-12")
     assert empty.json()["state"] == "ready"
@@ -311,7 +315,7 @@ def test_empty_day_is_not_an_unreadable_or_unsupported_source(photos, monkeypatc
     assert unreadable.json()["empty"] is False
     install(monkeypatch, columns([row("asset-0001", isTrashed="no")]))
     assert post_day(photos).json()["state"] == "unreadable"
-    calls = install(monkeypatch, columns([row("asset-0001")]), version=lambda: _version(minor=4))
+    calls = install(monkeypatch, columns([row("asset-0001")]), version=lambda: _version(minor=5))
     unsupported = post_day(photos)
     assert unsupported.json()["state"] == "unsupported_version"
     assert unsupported.json()["empty"] is False
