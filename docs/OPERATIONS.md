@@ -21,8 +21,8 @@ Do not bake secrets into Compose, the Dockerfile, or images.
 
 The production GitHub environment variable `IMMICH_ALLOWED_ORIGINS` is a
 comma-separated list of exact Immich origins, including scheme and any port.
-The deploy workflow passes it to the site service. A manual deployment can
-set it in the environment or explicit env file. Use an address reachable from
+The deploy workflow passes it through the private Compose env file. For a manual
+deployment, set it in the explicit env file. Use an address reachable from
 the site container. For a co-located Immich instance, a private IPv4 HTTP address
 keeps provider requests on the host. Opening the original in Immich then requires
 the browser to reach that LAN address. Use HTTPS for a remotely hosted instance.

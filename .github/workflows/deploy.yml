@@ -92,7 +92,16 @@ jobs:
         env:
           RELEASE: ${{ steps.release.outputs.sha }}
           IMMICH_ALLOWED_ORIGINS: ${{ vars.IMMICH_ALLOWED_ORIGINS }}
-        run: DOCKER_COMMAND="sudo -n docker" "$SITE_DEPLOY_TEMP/source/scripts/deploy-site.sh" "$RELEASE"
+        run: |
+          set -euo pipefail
+          umask 077
+          compose_env="$SITE_DEPLOY_TEMP/compose.env"
+          cat "${SITE_ENV_FILE:-/dev/null}" > "$compose_env"
+          if [[ -n "$IMMICH_ALLOWED_ORIGINS" ]]; then
+            [[ "$IMMICH_ALLOWED_ORIGINS" != *$'\n'* && "$IMMICH_ALLOWED_ORIGINS" != *$'\r'* ]]
+            printf '\nIMMICH_ALLOWED_ORIGINS=%s\n' "$IMMICH_ALLOWED_ORIGINS" >> "$compose_env"
+          fi
+          SITE_ENV_FILE="$compose_env" DOCKER_COMMAND="sudo -n docker" "$SITE_DEPLOY_TEMP/source/scripts/deploy-site.sh" "$RELEASE"
       - name: Remove temporary source checkout
         if: ${{ always() }}
         run: |

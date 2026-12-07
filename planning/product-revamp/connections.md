@@ -69,12 +69,15 @@ creates a read-only API key with the permissions in the contract. Next actor: th
 owner. PHOTO-02 must not start the container or invent a key. A successful public
 version response is still not production activation.
 
-### Contract for v3.3.5 source (not observed live)
+### Connector contract
 
-Pinned to [v3.3.5](https://github.com/immich-app/immich/tree/v3.3.5). PHOTO-02
-calls public `GET /api/server/version` and continues only for `3.3.x`. Any other
-minor version stops and reopens this survey. `GET /api/server/ping` and
-`GET /api/server/version` are public on this tag. They do not prove a key.
+The initial survey used [v3.3.5](https://github.com/immich-app/immich/tree/v3.3.5).
+On 2026-12-07 the running server reported 3.4.2 and answered from the site
+container. A disposable instance of the same Immich image accepted a scoped
+key, returned a selected-day synthetic asset and thumbnail, and served the
+asset's web route. The adapter supports 3.3.x and 3.4.x. Repeat the compatibility
+check before enabling another minor version. The ping and version endpoints are
+public. Each owner still saves their own scoped key through Settings.
 
 **Permissions.** The key is not `all`. Minimum is `asset.read`, `asset.view`, and
 `user.read`. `asset.read` is the timeline route permission. `asset.view` is
@@ -118,6 +121,8 @@ and read the UTC calendar date of that sum. The timeline defines the offset as
 `localDateTime` interpreted as UTC minus `fileCreatedAt`. Do not parse either
 timestamp with the browser zone. Do not use upload `createdAt`, file modification,
 the server zone, or the viewer zone. The host env does not set `TZ`.
+The timeline serializes UTC `fileCreatedAt` without a zone suffix on 3.4.2.
+Read that timestamp in UTC before applying the capture offset.
 
 `fileCreatedAt` `2024-03-10T08:30:00.000Z` and `localOffsetHours` `-8` is
 2024-03-10 even in a browser set to `Asia/Kolkata`. Offset `0` stays on the
