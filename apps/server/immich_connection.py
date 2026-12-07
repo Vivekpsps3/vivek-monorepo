@@ -180,7 +180,7 @@ def _probe(
     if version is None:
         return _result("unreachable", origin)
     text = f"{version[0]}.{version[1]}.{version[2]}"
-    if version[0] != 3 or version[1] != 3:
+    if version[:2] not in {(3, 3), (3, 4)}:
         return _result("unsupported_version", origin, text)
     status, body = _call(client, origin, api_key, ME_PATH, None, failure_log)
     if status != 200:

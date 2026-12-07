@@ -91,6 +91,7 @@ jobs:
       - name: Rebuild tested source and deploy with verified backup and rollback
         env:
           RELEASE: ${{ steps.release.outputs.sha }}
+          IMMICH_ALLOWED_ORIGINS: ${{ vars.IMMICH_ALLOWED_ORIGINS }}
         run: DOCKER_COMMAND="sudo -n docker" "$SITE_DEPLOY_TEMP/source/scripts/deploy-site.sh" "$RELEASE"
       - name: Remove temporary source checkout
         if: ${{ always() }}

@@ -92,9 +92,10 @@ def test_allowlist_miss_does_not_call_transport(photos, monkeypatch):
     assert allowed.json()["detail"] == immich.NOT_ALLOWED
 
 
-def test_connected_probe_uses_header_and_drops_email(photos, monkeypatch, caplog):
+@pytest.mark.parametrize(("minor", "patch"), [(3, 5), (4, 2)])
+def test_connected_probe_uses_header_and_drops_email(photos, monkeypatch, caplog, minor, patch):
     client, _, _ = photos
-    calls, transport = scripted(_version(), _me(photos=[{"id": "asset-1"}]))
+    calls, transport = scripted(_version(minor=minor, patch=patch), _me(photos=[{"id": "asset-1"}]))
     monkeypatch.setattr(immich, "_transport", transport)
     caplog.set_level(logging.DEBUG)
     response = post(client)
@@ -103,7 +104,7 @@ def test_connected_probe_uses_header_and_drops_email(photos, monkeypatch, caplog
     assert response.json() == {
         "state": "connected",
         "origin": ORIGIN,
-        "version": "3.3.5",
+        "version": f"3.{minor}.{patch}",
         "immich_user_id": OWNER,
     }
     assert [item.url.path for item in calls] == [immich.VERSION_PATH, immich.ME_PATH]

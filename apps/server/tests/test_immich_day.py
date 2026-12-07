@@ -296,7 +296,7 @@ def test_three_hundred_assets_page_without_duplication(photos, monkeypatch):
 
 
 def test_empty_day_is_not_an_unreadable_or_unsupported_source(photos, monkeypatch, caplog):
-    install(monkeypatch, columns([]))
+    install(monkeypatch, columns([]), version=lambda: _version(minor=4, patch=2))
     caplog.set_level(logging.INFO)
     empty = post_day(photos, date="2024-03-12")
     assert empty.json()["state"] == "ready"
@@ -311,7 +311,7 @@ def test_empty_day_is_not_an_unreadable_or_unsupported_source(photos, monkeypatc
     assert unreadable.json()["empty"] is False
     install(monkeypatch, columns([row("asset-0001", isTrashed="no")]))
     assert post_day(photos).json()["state"] == "unreadable"
-    calls = install(monkeypatch, columns([row("asset-0001")]), version=lambda: _version(minor=4))
+    calls = install(monkeypatch, columns([row("asset-0001")]), version=lambda: _version(minor=5))
     unsupported = post_day(photos)
     assert unsupported.json()["state"] == "unsupported_version"
     assert unsupported.json()["empty"] is False
