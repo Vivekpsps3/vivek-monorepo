@@ -254,7 +254,10 @@ def _civil(file_created_at: object, offset: object) -> tuple[str, str, str] | No
     except ValueError:
         return None
     if instant.tzinfo is None:
-        return None
+        # Immich's timeline serializes a UTC SQL timestamp without a zone suffix.
+        if text[10:11] != "T" or len(text) < 19:
+            return None
+        instant = instant.replace(tzinfo=UTC)
     instant = instant.astimezone(UTC)
     shifted = (instant + timedelta(hours=hours)).astimezone(UTC)
     return shifted.strftime("%Y-%m-%d"), shifted.strftime("%H:%M"), _utc_text(instant)

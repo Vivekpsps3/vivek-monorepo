@@ -171,7 +171,8 @@ def test_selected_day_filters_states_and_keeps_bucket_order(photos, monkeypatch)
         row("locked-1", visibility="locked"),
         row("trash-1", isTrashed=True),
         row("missing-date-1", localOffsetHours=None),
-        row("naive-1", fileCreatedAt="2024-03-10T08:30:00"),
+        row("utc-without-suffix", fileCreatedAt="2024-03-10T08:30:00"),
+        row("missing-clock", fileCreatedAt="2024-03-10"),
         row("offset-zero", fileCreatedAt="2024-03-10T00:30:00.000Z", localOffsetHours=0),
         row("fractional", fileCreatedAt="2024-03-09T18:45:00.000Z", localOffsetHours=5.5),
         row("dst-clock", fileCreatedAt="2024-03-10T10:30:00.000Z"),
@@ -192,13 +193,16 @@ def test_selected_day_filters_states_and_keeps_bucket_order(photos, monkeypatch)
     assert body["missing_capture_date"] == 2
     assert body["excluded"] == {"locked": 1, "trash": 1, "hidden": 1, "archive": 1, "partner": 1}
     assert [item["id"] for item in body["assets"]] == [
+        "utc-without-suffix",
         "offset-zero",
         "fractional",
         "dst-clock",
         "asset-b-second",
         "asset-a-first",
     ]
+    assert body["assets"][0]["file_created_at"] == "2024-03-10T08:30:00.000Z"
     clocks = {item["id"]: item["capture_clock"] for item in body["assets"]}
+    assert clocks["utc-without-suffix"] == "00:30"
     assert clocks["offset-zero"] == "00:30"
     assert clocks["fractional"] == "00:15"
     assert clocks["dst-clock"] == "02:30"
