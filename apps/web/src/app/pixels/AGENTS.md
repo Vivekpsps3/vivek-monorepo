@@ -17,19 +17,17 @@ return. [Atlas labels](atlas.ts) describe Sunday, ISO and Life spans;
 text previews never request thumbnails. The day page lists dated notes and opens Immich or Obsidian. Neither scores, and opening creates nothing. Concepts and review stay separate. Day joins Town's dated keepsakes by
 trip identity. Completion and Town credit dates stay distinct from scored facts.
 Keep each source's state independent, including unavailable Finance joins.
+The Photos tab browses the owner’s Immich timeline by capture month. It reuses
+the day grid, pages one month at a time, and fetches visible thumbnails only.
 
-Keep calendar-day, Sunday-week and life-span meanings distinct. Preserve leap days,
-partial spans and the existing birthday/privacy contract. Do not expose private
-Finance amounts/names through server activity counts.
+Keep civil days, Sunday weeks and Life spans distinct. Preserve leap days,
+partial spans and birthday privacy. Server activity counts omit Finance amounts/names.
 
-Bound a user action across all source windows and joins, cancel actual work where
-supported, and prevent stale owner/route results from publication. Keep independent
-source failures and locked/expired/absent states distinguishable. A grid/timeline
-change must preserve its equivalent table, keyboard access, focus and details.
+Bound source windows and joins. Cancel pending work where supported and discard
+stale results. Keep failures, locked, expired and absent states distinct.
+Preserve equivalent tables, keyboard access, focus and details.
 Year’s picker, calendar and table share one URL day selection.
 Life’s poster and table share decade selection. Day links restore owner-bound focus.
 
-The Karma entry under `packages/ui/src` loads the scoring suite. Preserve its
-discovery when moving tests.
-Run root web/shared gates and affected Pixels browser journeys. Use held-response
-and request-count assertions for loading changes, and pure score/date vectors for math.
+Preserve scoring Karma discovery under `packages/ui/src`. Run web/shared gates
+and affected browser journeys. Test held responses, request counts, and score/date vectors.

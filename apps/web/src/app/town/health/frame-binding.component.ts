@@ -39,7 +39,6 @@ export class FrameBindingComponent {
   private generation = 0;
   private seen: number | null | undefined;
   private activeOwner: number | null = null;
-  private artUrl: string | null = null;
   private readonly releaseLock = bindLockSnapshots(() => this.drop());
 
   protected readonly face = signal<FrameFace>({ state: 'neutral' });
@@ -55,7 +54,7 @@ export class FrameBindingComponent {
     this.destroyRef.onDestroy(() => {
       this.generation += 1;
       this.releaseLock();
-      this.revoke();
+      this.face.set({ state: 'neutral' });
     });
     this.session.user$.pipe(takeUntilDestroyed()).subscribe(user => this.noteOwner(user?.id));
     const cleared$ = this.session.cleared$;
@@ -132,7 +131,6 @@ export class FrameBindingComponent {
     this.sourceId.set('');
     this.sourceDay.set('');
     this.status.set('');
-    this.revoke();
   }
 
   private current(ticket: number, owner: number | null): boolean {
@@ -143,12 +141,6 @@ export class FrameBindingComponent {
     if (!this.current(ticket, owner)) return;
     this.busy.set(false);
     if (focus) queueMicrotask(() => this.statusEl()?.nativeElement.focus());
-  }
-
-  private revoke(): void {
-    if (!this.artUrl) return;
-    URL.revokeObjectURL(this.artUrl);
-    this.artUrl = null;
   }
 
   private async open(frameId: string): Promise<void> {
@@ -209,7 +201,6 @@ export class FrameBindingComponent {
       if (!this.current(ticket, owner)) return;
       this.binding.set(null);
       this.face.set({ state: 'neutral' });
-      this.revoke();
       this.status.set('The frame binding is removed. The photo or note was not deleted.');
     } catch {
       if (!this.current(ticket, owner)) return;
@@ -232,7 +223,6 @@ export class FrameBindingComponent {
       if (!this.current(ticket, owner)) return;
       if (!day.published || day.state !== 'ready') {
         this.face.set({ state: 'neutral' });
-        this.revoke();
         this.status.set(day.state === 'disconnected'
           ? 'Photos are not connected.'
           : 'This photo could not be read. Nothing was cached.');
@@ -248,7 +238,6 @@ export class FrameBindingComponent {
     }
     if (!this.current(ticket, owner)) return;
     this.face.set({ state: 'empty' });
-    this.revoke();
     this.status.set('This frame is empty. The source is gone.');
   }
 
@@ -275,9 +264,7 @@ export class FrameBindingComponent {
   private async publishPhoto(ticket: number, owner: number | null, clock: string, assetId: string): Promise<void> {
     const thumb: ThumbResult = await this.injector.get(PhotoConnectionService).thumbnail(assetId);
     if (!this.current(ticket, owner)) return;
-    this.revoke();
-    const art = thumb.state === 'ready' ? URL.createObjectURL(thumb.blob) : null;
-    this.artUrl = art;
+    const art = thumb.state === 'ready' ? thumb.src : null;
     this.face.set({ state: 'photo', clock, art });
     this.status.set('This photo is shown from the current read. It is not stored on the frame.');
   }

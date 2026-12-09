@@ -110,7 +110,6 @@ export class MemoryGalleryComponent {
       this.noteTicket += 1;
       this.tripTicket += 1;
       this.releaseLock();
-      this.revokeThumbs();
       this.noteAll = [];
     });
     this.session.user$.pipe(takeUntilDestroyed()).subscribe(user => this.onOwner(user?.id ?? null));
@@ -234,7 +233,6 @@ export class MemoryGalleryComponent {
     this.selectedDay.set(day);
     this.photoTicket += 1;
     this.noteTicket += 1;
-    this.revokeThumbs();
     this.photoFrames.set([]);
     this.noteFrames.set([]);
     this.noteAll = [];
@@ -285,16 +283,11 @@ export class MemoryGalleryComponent {
     const owner = this.session.currentUser?.id ?? null;
     const previous = replace ? [] : this.photoFrames().map(frame => ({ ...frame }));
     if (replace) {
-      this.revokeThumbs();
       this.photoFrames.set([]);
       this.photoCursor.set(null);
     }
     if (owner == null || !financeVaultPresent()) {
       this.showPhotoNeutral(LOCKED);
-      return;
-    }
-    if (!this.photos.capability()) {
-      this.showPhotoNeutral(PHOTO_OFF);
       return;
     }
     this.photoBusy.set(true);
@@ -388,13 +381,8 @@ export class MemoryGalleryComponent {
     const result = await this.photos.thumbnail(id);
     if (ticket !== this.photoTicket) return;
     if (result.state !== 'ready') return;
-    const url = URL.createObjectURL(result.blob);
-    if (ticket !== this.photoTicket) {
-      URL.revokeObjectURL(url);
-      return;
-    }
     this.photoFrames.update(frames => frames.map(frame => (
-      frame.kind === 'photo' && frame.id === id ? { ...frame, thumbUrl: url } : frame
+      frame.kind === 'photo' && frame.id === id ? { ...frame, thumbUrl: result.src } : frame
     )));
   }
 
@@ -447,7 +435,6 @@ export class MemoryGalleryComponent {
   }
 
   private showPhotoNeutral(message: string): void {
-    this.revokeThumbs();
     const count = Math.max(this.photoShown, 1);
     this.photoFrames.set(Array.from({ length: count }, () => ({ kind: 'neutral' as const })));
     this.photoCursor.set(null);
@@ -523,7 +510,6 @@ export class MemoryGalleryComponent {
     this.photoTicket += 1;
     this.noteTicket += 1;
     this.tripTicket += 1;
-    this.revokeThumbs();
     this.photoFrames.set([]);
     this.noteFrames.set([]);
     this.noteAll = [];
@@ -577,9 +563,4 @@ export class MemoryGalleryComponent {
     }, { injector: this.injector });
   }
 
-  private revokeThumbs(): void {
-    for (const frame of this.photoFrames()) {
-      if (frame.kind === 'photo' && frame.thumbUrl) URL.revokeObjectURL(frame.thumbUrl);
-    }
-  }
 }

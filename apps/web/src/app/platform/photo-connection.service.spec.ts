@@ -241,6 +241,31 @@ describe('Photo connection lifecycle', () => {
     http.verify();
   }));
 
+  it('opens the month index with saved credentials after a reload and drops it after an owner change', fakeAsync(() => {
+    const { service, saved, http, users, saves } = setup();
+    saved.set(1, { origin: ORIGIN, apiKey: KEY_A });
+    expect(service.capability()).toBeNull();
+    let months: Awaited<ReturnType<typeof service.readMonths>> | undefined;
+    void service.readMonths().then(value => { months = value; });
+    flushMicrotasks();
+    const response = { state: 'ready', months: ['2024-03', '2023-07'], version: '3.4.2', immich_user_id: 'user-a' };
+    http.expectOne('/api/photos/immich/months').flush(response);
+    flushMicrotasks();
+    expect(months?.months).toEqual(response.months);
+    expect(service.capability()?.origin).toBe(ORIGIN);
+    expect(saves()).toBe(0);
+
+    void service.readMonths().then(value => { months = value; });
+    flushMicrotasks();
+    const pending = http.expectOne('/api/photos/immich/months');
+    users.next({ id: 2 });
+    pending.flush(response);
+    flushMicrotasks();
+    expect(months).toEqual({ state: 'disconnected', months: [] });
+    expect(service.capability()).toBeNull();
+    http.verify();
+  }));
+
   it('loads one thumbnail and drops a late image after disconnect', fakeAsync(() => {
     const { service, http } = setup();
     connect(service, http);
@@ -250,20 +275,20 @@ describe('Photo connection lifecycle', () => {
     expect(request.request.url).not.toContain(KEY_A);
     expect(request.request.url).not.toContain('original');
     expect(request.request.body).toEqual({ origin: ORIGIN, api_key: KEY_A, asset_id: 'asset-a' });
-    request.flush(new Blob([Uint8Array.from([1, 2, 3])], { type: 'image/png' }), {
+    request.flush(Uint8Array.from([1, 2, 3]).buffer, {
       headers: { 'content-type': 'image/png' },
     });
     flushMicrotasks();
     let ready: Awaited<typeof thumb> | undefined;
     void thumb.then(value => { ready = value; });
     flushMicrotasks();
-    expect(ready?.state).toBe('ready');
+    expect(ready).toEqual({ state: 'ready', src: 'data:image/png;base64,AQID' });
     const held = service.thumbnail('asset-b');
     flushMicrotasks();
     const pending = http.expectOne('/api/photos/immich/thumbnail');
     void service.disconnect();
     flushMicrotasks();
-    pending.flush(new Blob([Uint8Array.from([9])], { type: 'image/png' }), {
+    pending.flush(Uint8Array.from([9]).buffer, {
       headers: { 'content-type': 'image/png' },
     });
     flushMicrotasks();

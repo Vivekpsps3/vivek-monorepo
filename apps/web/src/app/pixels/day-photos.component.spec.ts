@@ -39,7 +39,7 @@ describe('Pixels day photos', () => {
     const photos = {
       changed$: changed,
       capability: () => capability,
-      readDay: jasmine.createSpy('readDay'),
+      readDay: jasmine.createSpy('readDay').and.resolveTo({ ...ready(DATE, []), state: 'disconnected', message: 'Photos are not connected.' }),
       thumbnail: jasmine.createSpy('thumbnail').and.resolveTo({ state: 'failed' }),
       rememberPhotos: jasmine.createSpy('rememberPhotos'),
       disconnect() {
@@ -67,7 +67,7 @@ describe('Pixels day photos', () => {
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain('Photos are not connected.');
     expect(text).not.toContain('No photos on this day.');
-    expect(photos.readDay).not.toHaveBeenCalled();
+    expect(photos.readDay).toHaveBeenCalledOnceWith(DATE, null);
     expect(fixture.nativeElement.querySelector('[data-source="photos"]')?.getAttribute('data-source-state')).toBe('absent');
     expect(fixture.nativeElement.querySelector('[data-photo-filter="timeline"]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('a')).toBeNull();
@@ -154,19 +154,18 @@ describe('Pixels day photos', () => {
     fixture.destroy();
   }));
 
-  it('revokes a thumbnail when the view is destroyed', fakeAsync(() => {
+  it('displays a policy-compatible thumbnail and clears it when the view is destroyed', fakeAsync(() => {
     const { fixture, photos, component, render } = setup();
     photos.readDay.and.resolveTo(ready(DATE, [asset('asset-a', '00:30')]));
-    photos.thumbnail.and.resolveTo({ state: 'ready', blob: new Blob(['x'], { type: 'image/png' }) });
-    const revoke = spyOn(URL, 'revokeObjectURL').and.callThrough();
+    photos.thumbnail.and.resolveTo({ state: 'ready', src: 'data:image/png;base64,eA==' });
     render();
     flushMicrotasks();
     fixture.detectChanges();
     void component.showThumb('asset-a');
     flushMicrotasks();
     fixture.detectChanges();
-    expect(component.assets()[0]?.thumbUrl).toContain('blob:');
+    expect(component.assets()[0]?.thumbUrl).toBe('data:image/png;base64,eA==');
     fixture.destroy();
-    expect(revoke).toHaveBeenCalled();
+    expect(component.assets()).toEqual([]);
   }));
 });

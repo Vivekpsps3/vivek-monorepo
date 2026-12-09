@@ -52,6 +52,39 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+.photo-gallery .day-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(8rem, 20vw, 13rem)), 1fr));
+  gap: var(--space-3);
+  overflow: visible;
+  max-height: none;
+}
+.photo-gallery .tile {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+}
+.photo-gallery .thumb {
+  display: grid;
+  place-items: center;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.photo-gallery img { display: block; }
+.photo-gallery .capture {
+  padding-inline: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+.photo-gallery .tile .slot-link {
+  gap: var(--space-1);
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
 @media (prefers-reduced-motion: reduce) {
   .day-photos, .day-grid { scroll-behavior: auto; animation: none; transition: none; }
 }

@@ -93,7 +93,9 @@ describe('Day page', () => {
         { provide: PhotoConnectionService, useValue: {
           changed$: new Subject<void>(),
           capability: () => null,
-          readDay: jasmine.createSpy('readDay'),
+          readDay: jasmine.createSpy('readDay').and.callFake(async (date: string) => ({
+            date, published: true, state: 'disconnected', message: 'Photos are not connected.',
+          })),
           thumbnail: jasmine.createSpy('thumbnail').and.resolveTo({ state: 'disconnected' }),
           rememberPhotos: jasmine.createSpy('rememberPhotos'),
         } },

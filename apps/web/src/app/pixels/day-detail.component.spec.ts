@@ -24,6 +24,9 @@ describe('Day detail', () => {
   beforeEach(() => {
     photos.capability = () => null;
     photos.readDay.calls.reset();
+    photos.readDay.and.callFake(async (date: string) => ({
+      date, state: 'disconnected', published: true, message: 'Photos are not connected.',
+    }));
     noteConnection.capability = () => null;
     noteConnection.openDay.calls.reset();
     TestBed.configureTestingModule({

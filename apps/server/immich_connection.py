@@ -28,6 +28,7 @@ logger = logging.getLogger("apps.server.immich_connection")
 VERSION_PATH = "/api/server/version"
 ME_PATH = "/api/users/me"
 BUCKET_PATH = "/api/timeline/bucket"
+BUCKETS_PATH = "/api/timeline/buckets"
 DAY_PAGE_SIZE = 50
 MAX_THUMB_BYTES = 1_500_000
 READ_LOG = "immich_read_unreachable"
@@ -48,6 +49,7 @@ BAD_ORIGIN = "Check the photo server address and try again."
 NOT_ALLOWED = "Immich origin is not allowed."
 DAY_FIELDS = "Enter a photo server address, API key, and day."
 DAY_BAD = "Enter a day as YYYY-MM-DD."
+MONTH_BAD = "Enter a month as YYYY-MM."
 PAGE_BAD = "Show this day again."
 THUMB_FIELDS = "Enter a photo server address, API key, and asset."
 ASSET_BAD = "That photo could not be read."
@@ -207,7 +209,7 @@ def _valid_day(value: object) -> str | None:
         parsed = datetime.strptime(value, "%Y-%m-%d")
     except ValueError:
         return None
-    if parsed.strftime("%Y-%m-%d") != value:
+    if parsed.date().isoformat() != value:
         return None
     return value
 
@@ -322,12 +324,14 @@ def _day_body(
     empty: bool = False,
     missing: int = 0,
     excluded: dict[str, int] | None = None,
+    user_id: str | None = None,
 ) -> dict[str, Any]:
     return {
         "state": state,
         "origin": origin,
         "date": day,
         "version": version,
+        "immich_user_id": user_id,
         "assets": assets or [],
         "next_cursor": next_cursor,
         "total": total,
@@ -337,8 +341,8 @@ def _day_body(
     }
 
 
-def _select_day(
-    rows: list[dict[str, Any]], owner_id: str, day: str
+def _select_period(
+    rows: list[dict[str, Any]], owner_id: str, period: str
 ) -> tuple[list[dict[str, Any]], int, dict[str, int]]:
     included: list[dict[str, Any]] = []
     missing = 0
@@ -361,11 +365,12 @@ def _select_day(
             missing += 1
             continue
         civil, clock, created = located
-        if civil != day:
+        if not civil.startswith(period):
             continue
         included.append(
             {
                 "id": row["id"],
+                "capture_date": civil,
                 "file_created_at": created,
                 "local_offset_hours": row["localOffsetHours"],
                 "capture_clock": clock,
@@ -390,8 +395,45 @@ def _slice_day(
     return chunk, next_cursor
 
 
+def _timeline_query(owner: str) -> dict[str, str]:
+    return {"userId": owner, "visibility": "timeline", "isTrashed": "false", "withStacked": "true"}
+
+
+def read_months(origin: str, api_key: str) -> dict[str, Any]:
+    with _client() as client:
+        probed = _probe(client, origin, api_key, READ_LOG)
+        if probed["state"] != "connected":
+            return probed
+        status, body = _call(
+            client,
+            origin,
+            api_key,
+            BUCKETS_PATH,
+            _timeline_query(probed["immich_user_id"]),
+            READ_LOG,
+        )
+    version = probed["version"]
+    if status in {401, 403}:
+        return _result("rejected", origin, version)
+    if status != 200:
+        return _result("unreachable", origin, version)
+    try:
+        buckets = json.loads(body)
+    except json.JSONDecodeError:
+        return _result("unreadable", origin, version)
+    if not isinstance(buckets, list):
+        return _result("unreadable", origin, version)
+    months = set()
+    for bucket in buckets:
+        stamp = bucket.get("timeBucket") if isinstance(bucket, dict) else None
+        if not isinstance(stamp, str) or _valid_day(stamp) is None or not stamp.endswith("-01"):
+            return _result("unreadable", origin, version)
+        months.add(stamp[:7])
+    return {**probed, "state": "ready", "months": sorted(months, reverse=True)}
+
+
 def read_day(origin: str, api_key: str, day: str, cursor: str | None) -> dict[str, Any] | None:
-    """Page one civil day from the month bucket. Nothing is stored. None means a stale cursor."""
+    """Page one civil day or month. Nothing is stored. None means a stale cursor."""
     with _client() as client:
         probed = _probe(client, origin, api_key, READ_LOG)
         version = probed.get("version")
@@ -403,11 +445,8 @@ def read_day(origin: str, api_key: str, day: str, cursor: str | None) -> dict[st
             api_key,
             BUCKET_PATH,
             {
+                **_timeline_query(probed["immich_user_id"]),
                 "timeBucket": f"{day[:7]}-01T00:00:00.000Z",
-                "userId": probed["immich_user_id"],
-                "visibility": "timeline",
-                "isTrashed": "false",
-                "withStacked": "true",
             },
             READ_LOG,
         )
@@ -422,7 +461,11 @@ def read_day(origin: str, api_key: str, day: str, cursor: str | None) -> dict[st
         rows = _column_rows(parsed)
         if rows is None:
             return _day_body("unreadable", origin, day, version)
-        included, missing, excluded = _select_day(rows, probed["immich_user_id"], day)
+        included, missing, excluded = _select_period(rows, probed["immich_user_id"], day)
+        if len(day) == 7:
+            included.sort(
+                key=lambda item: (item["capture_date"], item["file_created_at"]), reverse=True
+            )
         paged = _slice_day(included, cursor)
         if paged is None:
             return None
@@ -438,6 +481,7 @@ def read_day(origin: str, api_key: str, day: str, cursor: str | None) -> dict[st
             len(included) == 0,
             missing,
             excluded,
+            probed["immich_user_id"],
         )
 
 
@@ -563,6 +607,33 @@ async def probe_route(
     return JSONResponse(result, headers=_NO_STORE)
 
 
+@router.post("/months")
+async def months_route(
+    request: Request,
+    _principal: Principal = Depends(require_principal),
+    db: Session = Depends(get_db, scope="function"),
+) -> JSONResponse:
+    try:
+        payload = await request.json()
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return _invalid(MISSING)
+    if not isinstance(payload, dict) or set(payload) - {"origin", "api_key"}:
+        return _invalid(MISSING)
+    gated = _origin_key(payload.get("origin"), payload.get("api_key"), MISSING)
+    payload.clear()
+    if isinstance(gated, JSONResponse):
+        return gated
+    origin, api_key = gated
+    release_for_provider_io(db)
+    try:
+        result = await asyncio.to_thread(read_months, origin, api_key)
+    except Exception:
+        logger.info(READ_LOG)
+        result = _result("unreachable", origin)
+    return JSONResponse(result, headers=_NO_STORE)
+
+
+@router.post("/month")
 @router.post("/day")
 async def day_route(
     request: Request,
@@ -576,12 +647,16 @@ async def day_route(
         return _invalid(DAY_FIELDS)
     if not isinstance(payload, dict) or set(payload) - {"origin", "api_key", "date", "cursor"}:
         return _invalid(DAY_FIELDS)
-    selected = _valid_day(payload.get("date"))
+    selected = payload.get("date")
+    month = request.url.path.endswith("/month")
     cursor_value = payload.get("cursor", None)
     origin_value = payload.get("origin")
     api_key = payload.get("api_key")
     payload.clear()
-    if selected is None:
+    if month:
+        if not isinstance(selected, str) or _valid_day(f"{selected}-01") is None:
+            return _invalid(MONTH_BAD)
+    elif not isinstance(selected, str) or _valid_day(selected) is None:
         return _invalid(DAY_BAD)
     if cursor_value is None:
         cursor = None
