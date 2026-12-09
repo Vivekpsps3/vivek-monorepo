@@ -7,7 +7,7 @@ const ORIGIN = 'https://photos.synthetic.test';
 const DATE = '2024-03-10';
 const DAY = `/pixels/day?date=${DATE}&from=year&year=2024`;
 const PNG = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGMQT27EihiGlgQAarA+wcl2HNAAAAAASUVORK5CYII=',
   'base64',
 );
 
@@ -88,6 +88,7 @@ for (const { width, height, theme, touch } of [
     test('shows memories on a quiet day and keeps the day after opening Immich', async ({ page, request }, info) => {
       let dayCalls = 0;
       let failNext = false;
+      const monthsRead: string[] = [];
       await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
       await page.context().route('https://photos.synthetic.test/**', route => {
         const url = route.request().url();
@@ -132,6 +133,23 @@ for (const { width, height, theme, touch } of [
           await route.fulfill({ json: dayBody() });
           return;
         }
+        if (url.endsWith('/months')) {
+          await route.fulfill({
+            json: { state: 'ready', version: '3.4.2', immich_user_id: 'abc', months: ['2024-03', '2023-07'] },
+          });
+          return;
+        }
+        if (url.endsWith('/month')) {
+          const { date: month, cursor } = route.request().postDataJSON() as { date: string; cursor?: string };
+          monthsRead.push(month);
+          const day = month === '2024-03' ? DATE : '2023-07-01';
+          const assets = (cursor ? dayBody().assets.slice(8) : dayBody().assets.slice(0, 8))
+            .map(asset => ({ ...asset, capture_date: day }));
+          await route.fulfill({
+            json: { ...dayBody(), assets, date: month, next_cursor: cursor ? null : 'next', immich_user_id: 'abc' },
+          });
+          return;
+        }
         await route.fulfill({ status: 200, contentType: 'image/png', body: PNG });
       });
       await page.goto('/settings/photos');
@@ -166,6 +184,9 @@ for (const { width, height, theme, touch } of [
       expect((await retry.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
       await activate(retry, touch);
       await expect(photos.locator('[role="status"]')).toHaveText(`Photos on ${DATE}.`);
+      const firstThumbnail = photos.locator('img').first();
+      await expect(firstThumbnail).toHaveAttribute('src', /^data:image\/png;base64,/);
+      await expect.poll(() => firstThumbnail.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
       await expect(photos.getByText('Locked assets stay excluded.')).toBeVisible();
       await expect(photos.getByText('Partner assets stay excluded.')).toBeVisible();
       await expect(photos.getByText('1 asset has no capture time zone and is not on a day.')).toBeVisible();
@@ -206,6 +227,27 @@ for (const { width, height, theme, touch } of [
       expect(page.url()).not.toContain('2283');
       await expect(page.getByText(KEY)).toHaveCount(0);
       await page.screenshot({ path: info.outputPath(`pixels-photos-${theme}.png`) });
+
+      await page.getByRole('navigation', { name: 'Pixels views' }).getByRole('link', { name: 'Photos' }).click();
+      await expect(page).toHaveURL(/\/pixels\/photos$/);
+      const gallery = page.locator('app-photos-page');
+      const monthPicker = gallery.getByRole('combobox', { name: 'Month', exact: true });
+      await expect(monthPicker).toHaveValue('2024-03');
+      await expect(gallery.getByRole('status')).toContainText('8 of 12 photos');
+      expect(monthsRead).toEqual(['2024-03']);
+      await gallery.getByRole('button', { name: 'Show more photos' }).click();
+      await expect(gallery.getByRole('status')).toContainText('12 of 12 photos');
+      await monthPicker.selectOption('2023-07');
+      await expect(page).toHaveURL(/\/pixels\/photos\?month=2023-07$/);
+      await expect(gallery.getByText('Jul 1').first()).toBeVisible();
+      await page.reload();
+      await expect(monthPicker).toHaveValue('2023-07');
+      await expect(gallery.getByText('Jul 1').first()).toBeVisible();
+      const galleryThumbnail = gallery.locator('img').first();
+      await expect.poll(() => galleryThumbnail.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      expect(monthsRead).toEqual(['2024-03', '2024-03', '2023-07', '2023-07']);
+      expect((await new AxeBuilder({ page }).include('app-photos-page').analyze()).violations).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`photo-gallery-${theme}.png`) });
     });
   });
 }

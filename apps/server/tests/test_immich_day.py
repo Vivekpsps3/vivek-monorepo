@@ -100,7 +100,7 @@ def photos(tmp_path):
     database.engine.dispose()
 
 
-def install(monkeypatch, bucket=None, version=_version, thumb=None):
+def install(monkeypatch, bucket=None, version=_version, thumb=None, months=None):
     calls = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -114,6 +114,8 @@ def install(monkeypatch, bucket=None, version=_version, thumb=None):
             return _me()
         if path == immich.BUCKET_PATH:
             return httpx.Response(200, json=bucket)
+        if path == immich.BUCKETS_PATH:
+            return httpx.Response(200, json=months)
         if path.endswith("/thumbnail"):
             return (
                 thumb(request)
@@ -161,6 +163,51 @@ def test_day_route_requires_a_session(photos):
     denied = post_day(client)
     assert denied.status_code == 401
     assert SECRET not in denied.text
+
+
+def test_gallery_reads_owned_month_index_and_pages_one_month(photos, monkeypatch):
+    rows = [eligible(index) for index in range(51)]
+    rows += [
+        row("newer", fileCreatedAt="2024-03-11T08:30:00"),
+        row("outside", fileCreatedAt="2024-04-01T08:30:00"),
+        row("partner", ownerId=PARTNER),
+        row("archived", visibility="archive"),
+    ]
+    calls = install(
+        monkeypatch,
+        columns(rows),
+        months=[
+            {"timeBucket": "2024-02-01", "count": 5},
+            {"timeBucket": "2024-03-01", "count": 52},
+        ],
+    )
+    credential = {"origin": ORIGIN, "api_key": SECRET}
+    directory = photos.post("/api/photos/immich/months", json=credential)
+    assert directory.json()["months"] == ["2024-03", "2024-02"]
+    assert directory.headers["cache-control"] == "no-store, private"
+    assert query_of(calls[-1]) == {
+        "userId": [OWNER],
+        "visibility": ["timeline"],
+        "isTrashed": ["false"],
+        "withStacked": ["true"],
+    }
+    selection = {**credential, "date": "2024-03"}
+    first = photos.post("/api/photos/immich/month", json=selection).json()
+    assert first["total"] == 52
+    assert first["immich_user_id"] == OWNER
+    assert first["assets"][0]["capture_date"] == "2024-03-11"
+    assert first["assets"][0]["id"] == "newer"
+    second = photos.post(
+        "/api/photos/immich/month", json={**selection, "cursor": first["next_cursor"]}
+    ).json()
+    ids = [asset["id"] for asset in first["assets"] + second["assets"]]
+    assert len(ids) == len(set(ids)) == 52
+    assert not {"outside", "partner", "archived"} & set(ids)
+    assert second["next_cursor"] is None
+    assert (
+        photos.post("/api/photos/immich/month", json={**selection, "date": "2024-13"}).status_code
+        == 422
+    )
 
 
 def test_selected_day_filters_states_and_keeps_bucket_order(photos, monkeypatch):

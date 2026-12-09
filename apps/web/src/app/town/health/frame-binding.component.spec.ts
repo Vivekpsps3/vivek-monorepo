@@ -94,7 +94,7 @@ describe('Frame binding', () => {
     photos = {
       readDay: jasmine.createSpy('readDay').and.callFake(async () => photoDay),
       thumbnail: jasmine.createSpy('thumbnail').and.callFake(async (): Promise<ThumbResult> => ({
-        state: 'ready', blob: new Blob([new Uint8Array([1, 2, 3])], { type: 'image/png' }),
+        state: 'ready', src: 'data:image/png;base64,AQID',
       })),
     };
     TestBed.configureTestingModule({
@@ -196,7 +196,7 @@ describe('Frame binding', () => {
     expect(JSON.stringify(bindings.saves)).not.toContain('Photo at');
     const image = host().querySelector('img');
     expect(image?.getAttribute('alt')).toBe('Photo at 08:15');
-    expect(image?.getAttribute('src') ?? '').toMatch(/^blob:/);
+    expect(image?.getAttribute('src') ?? '').toMatch(/^data:image\/png;base64,/);
     expect(host().querySelector('[data-frame-title]')?.textContent).toContain('Photo at 08:15');
   });
 

@@ -1,0 +1,46 @@
+<section aria-labelledby="photos-title" class="photos-page">
+  <header class="photos-header">
+    <div>
+      <h2 id="photos-title">Photos</h2>
+      <p>Immich timeline</p>
+    </div>
+    <a class="settings-link" routerLink="/settings/photos">Photo settings</a>
+  </header>
+
+  @if (timeline(); as result) {
+    @if (selected(); as month) {
+      <nav class="months" aria-label="Photo months">
+        <ui-button variant="secondary" [disabled]="index() === 0" (clicked)="select(result.months[index() - 1])">Newer</ui-button>
+        <div class="month-picker">
+          <label for="pixels-photo-month">Month</label>
+          <select id="pixels-photo-month" #monthChoice (change)="select(monthChoice.value)">
+            @for (option of result.months; track option) {
+              <option [value]="option" [selected]="option === month">{{ (option + '-01T00:00:00Z') | date:'MMMM y':'UTC' }}</option>
+            }
+          </select>
+        </div>
+        <ui-button variant="secondary" [disabled]="index() >= result.months.length - 1" (clicked)="select(result.months[index() + 1])">Older</ui-button>
+      </nav>
+      <app-day-photos [date]="month" [gallery]="true" />
+    } @else if (result.state === 'ready') {
+      <p class="empty" role="status">Your Immich timeline is empty.</p>
+    } @else if (result.state === 'disconnected') {
+      <div class="empty">
+        @if (vaultPresent()) {
+          <p role="status">Connect Immich to see your photos.</p>
+          <ui-button href="/settings/photos" label="Connect Immich" />
+        } @else {
+          <p role="status">Unlock your Finance vault to read your saved Immich connection.</p>
+          <ui-button href="/finance/vault/unlock" [queryParams]="unlockParams()" label="Unlock Finance" />
+        }
+      </div>
+    } @else {
+      <div class="empty">
+        <p role="status">{{ result.state === 'rejected' ? 'Immich rejected the saved API key.' : 'Your Immich timeline could not load.' }}</p>
+        <ui-button variant="secondary" (clicked)="load()">Retry</ui-button>
+      </div>
+    }
+  } @else {
+    <p class="empty" role="status">Loading your Immich timeline…</p>
+  }
+</section>

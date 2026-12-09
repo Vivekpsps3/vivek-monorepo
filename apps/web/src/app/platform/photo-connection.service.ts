@@ -2,6 +2,7 @@ import { DestroyRef, Injectable, Injector, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject, firstValueFrom, timeout } from 'rxjs';
+import { encodeBase64 } from '@vivek/browser';
 import { silentErrorToast } from '@vivek/ui';
 import { bindLockSnapshots, openImmichCredential } from '../../../../finance/frontend/src/public-api';
 import { SessionService } from './session.service';
@@ -36,6 +37,7 @@ interface ProbeResponse {
 
 export interface DayAsset {
   id: string;
+  captureDate?: string;
   fileCreatedAt: string;
   localOffsetHours: number;
   captureClock: string;
@@ -73,12 +75,17 @@ export interface DayRead {
 }
 
 export type ThumbResult =
-  | { state: 'ready'; blob: Blob }
+  | { state: 'ready'; src: string }
   | { state: 'failed' }
   | { state: 'rejected' }
   | { state: 'disconnected' };
 
-interface DayResponse {
+export interface PhotoMonths {
+  state: DayState;
+  months: string[];
+}
+
+interface DayResponse extends ProbeResponse {
   state?: string;
   version?: string | null;
   assets?: unknown;
@@ -90,11 +97,16 @@ interface DayResponse {
 
 const DAY_URL = '/api/photos/immich/day';
 const THUMB_URL = '/api/photos/immich/thumbnail';
+const MONTH_URL = '/api/photos/immich/month';
+const MONTHS_URL = '/api/photos/immich/months';
 const DAY_BAD_TEXT = 'Enter a day as YYYY-MM-DD.';
 const PAGE_BAD_TEXT = 'Show this day again.';
 const DAY_FIELDS_TEXT = 'Enter a photo server address, API key, and day.';
 const ASSET_TOKEN = /^[A-Za-z0-9-]{1,64}$/;
 const CLOCK = /^\d{2}:\d{2}$/;
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const THUMB_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
 export function emptyExclusions(): DayExclusions {
   return { locked: 0, trash: 0, hidden: 0, archive: 0, partner: 0 };
@@ -118,6 +130,7 @@ export class PhotoConnectionService {
   readonly changed$ = this.changed.asObservable();
   private generation = 0;
   private seenOwner: number | null = null;
+  private disconnecting = false;
   private tail: Promise<void> = Promise.resolve();
   private cached: ImmichCapability | null = null;
   private cachedPhotos: CachedPhoto[] = [];
@@ -161,7 +174,7 @@ export class PhotoConnectionService {
   async readSavedKey(): Promise<{ origin: string; apiKey: string } | null> {
     const owner = this.session.currentUser?.id;
     const generation = this.generation;
-    if (!owner) return null;
+    if (!owner || this.disconnecting) return null;
     const row = await (await this.credentials()).read();
     if (!this.current(generation, owner) || !row) return null;
     return { origin: row.origin, apiKey: row.apiKey };
@@ -199,51 +212,87 @@ export class PhotoConnectionService {
 
   async disconnect(): Promise<{ removed: boolean }> {
     const owner = this.session.currentUser?.id;
+    if (!owner || this.disconnecting) return { removed: false };
+    this.disconnecting = true;
     this.invalidate();
     const generation = this.generation;
-    if (!owner) return { removed: false };
-    return this.enqueue(async () => {
-      if (!this.current(generation, owner)) return { removed: false };
-      try {
-        const cred = await this.credentials();
+    try {
+      return await this.enqueue(async () => {
         if (!this.current(generation, owner)) return { removed: false };
-        await cred.remove();
-        return { removed: this.current(generation, owner) };
-      } catch {
-        return { removed: false };
-      }
-    });
+        try {
+          const cred = await this.credentials();
+          if (!this.current(generation, owner)) return { removed: false };
+          await cred.remove();
+          return { removed: this.current(generation, owner) };
+        } catch {
+          return { removed: false };
+        }
+      });
+    } finally {
+      this.disconnecting = false;
+    }
   }
 
-  async readDay(date: string, cursor: string | null): Promise<DayRead> {
+  readDay(date: string, cursor: string | null): Promise<DayRead> {
+    return this.readPeriod(DAY_URL, date, cursor);
+  }
+
+  readMonth(month: string, cursor: string | null): Promise<DayRead> {
+    return this.readPeriod(MONTH_URL, month, cursor);
+  }
+
+  async readMonths(): Promise<PhotoMonths> {
     const owner = this.session.currentUser?.id;
     const generation = this.generation;
-    if (!owner || !this.capability()) return this.plainDay(date, 'disconnected', 'Photos are not connected.');
-    const saved = await this.readSavedKey();
-    if (!this.current(generation, owner)) return this.hiddenDay(date);
-    if (!saved) return this.plainDay(date, 'disconnected', 'Photos are not connected.');
-    let key = saved.apiKey;
-    const body: { origin: string; api_key: string; date: string; cursor?: string } = {
-      origin: saved.origin,
-      api_key: key,
-      date,
-    };
-    if (cursor) body.cursor = cursor;
+    const empty = (state: DayState): PhotoMonths => ({ state, months: [] });
+    if (!owner) return empty('disconnected');
     try {
+      const saved = await this.readSavedKey();
+      if (!this.current(generation, owner) || !saved) return empty('disconnected');
+      const response = await firstValueFrom(this.http.post<ProbeResponse & { months?: unknown }>(
+        MONTHS_URL, { origin: saved.origin, api_key: saved.apiKey }, { context: silentErrorToast() },
+      ).pipe(timeout(15000)));
+      if (!this.current(generation, owner)) return empty('disconnected');
+      if (response.state !== 'ready') return empty(knownDayState(response.state));
+      const months: unknown = response.months;
+      if (!Array.isArray(months) || months.some(month => typeof month !== 'string' || !MONTH.test(month))) {
+        return empty('unreadable');
+      }
+      this.restoreCapability(owner, saved.origin, response);
+      return { state: 'ready', months };
+    } catch {
+      return empty(this.current(generation, owner) ? 'unreachable' : 'disconnected');
+    }
+  }
+
+  private async readPeriod(path: string, date: string, cursor: string | null): Promise<DayRead> {
+    const owner = this.session.currentUser?.id;
+    const generation = this.generation;
+    if (!owner) return this.plainDay(date, 'disconnected', 'Photos are not connected.');
+    try {
+      const saved = await this.readSavedKey();
+      if (!this.current(generation, owner)) return this.hiddenDay(date);
+      if (!saved) return this.plainDay(date, 'disconnected', 'Photos are not connected.');
       const response = await firstValueFrom(this.http.post<DayResponse>(
-        DAY_URL,
-        body,
+        path,
+        { origin: saved.origin, api_key: saved.apiKey, date, ...(cursor ? { cursor } : {}) },
         { context: silentErrorToast() },
       ).pipe(timeout(20000)));
-      key = '';
       if (!this.current(generation, owner)) return this.hiddenDay(date);
-      return this.pageFrom(date, response);
+      const page = this.pageFrom(date, response);
+      if (page.state === 'ready') this.restoreCapability(owner, saved.origin, response);
+      return page;
     } catch (error) {
-      key = '';
       if (!this.current(generation, owner)) return this.hiddenDay(date);
       return this.failedDay(date, error);
-    } finally {
-      key = '';
+    }
+  }
+
+  private restoreCapability(ownerId: number, origin: string, response: ProbeResponse): void {
+    const version = response.version;
+    const immichUserId = response.immich_user_id;
+    if (version && immichUserId && ASSET_TOKEN.test(immichUserId)) {
+      this.cached = { ownerId, origin, version, immichUserId };
     }
   }
 
@@ -258,17 +307,19 @@ export class PhotoConnectionService {
       const response = await firstValueFrom(this.http.post(
         THUMB_URL,
         { origin: saved.origin, api_key: key, asset_id: assetId },
-        { context: silentErrorToast(), responseType: 'blob', observe: 'response' },
+        { context: silentErrorToast(), responseType: 'arraybuffer', observe: 'response' },
       ).pipe(timeout(15000)));
       key = '';
       if (!this.current(generation, owner)) return { state: 'disconnected' };
       const type = response.headers.get('content-type') ?? '';
-      if (response.body && type.startsWith('image/')) return { state: 'ready', blob: response.body };
-      return await this.thumbBodyState(response.body);
+      if (response.body?.byteLength && THUMB_TYPES.has(type)) {
+        return { state: 'ready', src: `data:${type};base64,${encodeBase64(response.body)}` };
+      }
+      return this.thumbBodyState(response.body);
     } catch (error) {
       key = '';
       if (!this.current(generation, owner)) return { state: 'disconnected' };
-      if (error instanceof HttpErrorResponse && error.error instanceof Blob) {
+      if (error instanceof HttpErrorResponse && error.error instanceof ArrayBuffer) {
         return this.thumbBodyState(error.error);
       }
       return { state: 'failed' };
@@ -350,10 +401,10 @@ export class PhotoConnectionService {
     };
   }
 
-  private async thumbBodyState(body: Blob | null): Promise<ThumbResult> {
+  private thumbBodyState(body: ArrayBuffer | null): ThumbResult {
     if (!body) return { state: 'failed' };
     try {
-      const parsed = JSON.parse(await body.text()) as { state?: string };
+      const parsed = JSON.parse(new TextDecoder().decode(body)) as { state?: string };
       if (parsed.state === 'rejected') return { state: 'rejected' };
     } catch {
       return { state: 'failed' };
@@ -519,6 +570,8 @@ function parseAssets(value: unknown): DayAsset[] | null {
     if (!CLOCK.test(row['capture_clock']) || typeof offset !== 'number') return null;
     assets.push({
       id: row['id'],
+      ...(typeof row['capture_date'] === 'string' && DATE.test(row['capture_date'])
+        ? { captureDate: row['capture_date'] } : {}),
       fileCreatedAt: row['file_created_at'],
       localOffsetHours: offset,
       captureClock: row['capture_clock'],

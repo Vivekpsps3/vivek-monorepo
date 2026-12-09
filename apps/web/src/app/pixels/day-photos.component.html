@@ -1,15 +1,16 @@
 <section
   class="day-photos"
+  [class.photo-gallery]="gallery()"
   data-source="photos"
   data-photo-filter="timeline"
   [attr.data-source-state]="sourceState()"
   [attr.data-color-filter]="colorFilter()"
   aria-label="Photos"
 >
-  <h3>Photos</h3>
+  @if (!gallery()) { <h3>Photos</h3> }
   <p #photoStatus class="status" role="status" tabindex="-1">{{ status() }}</p>
   @if (kind() !== 'disconnected' && kind() !== 'loading' && kind() !== 'ready') {
-    <button type="button" class="slot-link" [disabled]="busy()" (click)="retry()">Read this day again</button>
+    <button type="button" class="slot-link" [disabled]="busy()" (click)="retry()">{{ gallery() ? 'Retry photos' : 'Read this day again' }}</button>
   }
   <div class="notes">
     @if (excluded().locked > 0) {
@@ -35,24 +36,28 @@
     <ul #grid class="day-grid">
       @for (asset of assets(); track asset.id) {
         <li #tile class="tile" tabindex="-1" [attr.data-asset-id]="asset.id">
-          <p>{{ asset.captureClock }}</p>
+          @if (!gallery()) { <p>{{ asset.captureClock }}</p> }
           <div class="thumb">
             @if (asset.thumbUrl) {
-              <img [src]="asset.thumbUrl" [alt]="'Photo at ' + asset.captureClock" />
+              <img [src]="asset.thumbUrl" [alt]="'Photo at ' + asset.captureClock" (error)="thumbnailFailed(asset.id)" />
             } @else if (asset.thumb === 'failed') {
               <p>Thumbnail failed.</p>
             } @else {
               <p>Thumbnail waiting.</p>
             }
           </div>
+          @if (gallery() && asset.captureDate; as date) {
+            <p class="capture"><time [attr.datetime]="date">{{ (date + 'T00:00:00Z') | date:'MMM d':'UTC' }}</time> · {{ asset.captureClock }}</p>
+          }
           @if (openUrl(asset.id); as href) {
             <a
               class="slot-link"
               [href]="href"
               target="_blank"
               rel="noopener noreferrer"
-              (click)="remember()"
-            >Open photo at {{ asset.captureClock }} in Immich</a>
+              (click)="!gallery() && remember()"
+              [attr.aria-label]="gallery() && asset.captureDate ? 'Open ' + asset.captureDate + ' photo at ' + asset.captureClock + ' in Immich' : null"
+            >{{ gallery() ? 'Open in Immich ↗' : 'Open photo at ' + asset.captureClock + ' in Immich' }}</a>
           }
         </li>
       }

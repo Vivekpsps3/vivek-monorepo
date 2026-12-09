@@ -17,6 +17,7 @@ import {
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DatePipe } from '@angular/common';
 import { ReturnContext } from '@vivek/ui';
 import {
   PhotoConnectionService,
@@ -24,7 +25,6 @@ import {
   type DayAsset,
   type DayExclusions,
   type DayRead,
-  type ThumbResult,
 } from '../platform/photo-connection.service';
 import { immichPhotoUrl } from '../platform/photo-open';
 import { PixelsPreferences } from './pixels-preferences';
@@ -39,6 +39,7 @@ type DayKind = 'disconnected' | 'loading' | DayRead['state'];
 @Component({
   selector: 'app-day-photos',
   standalone: true,
+  imports: [DatePipe],
   templateUrl: './day-photos.component.html',
   styleUrl: './day-photos.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,6 +56,7 @@ export class DayPhotosComponent implements AfterViewInit {
   private watcher?: IntersectionObserver;
 
   readonly date = input.required<string>();
+  readonly gallery = input(false);
   readonly status = signal('Photos are not connected.');
   readonly kind = signal<DayKind>('disconnected');
   readonly busy = signal(false);
@@ -80,7 +82,7 @@ export class DayPhotosComponent implements AfterViewInit {
     this.destroy.onDestroy(() => this.dropView());
     this.photos.changed$.pipe(takeUntilDestroyed()).subscribe(() => {
       this.dropPrivate();
-      void this.load(untracked(this.date));
+      if (this.photos.capability()) void this.load(untracked(this.date));
     });
     effect(() => {
       const date = this.date();
@@ -124,7 +126,7 @@ export class DayPhotosComponent implements AfterViewInit {
     const view = this.viewToken;
     const date = this.date();
     this.busy.set(true);
-    const page = await this.photos.readDay(date, cursor);
+    const page = await this.readPage(date, cursor);
     if (read !== this.readToken || view !== this.viewToken || this.date() !== date) return;
     this.busy.set(false);
     if (!page.published || page.state !== 'ready') {
@@ -154,31 +156,31 @@ export class DayPhotosComponent implements AfterViewInit {
       this.mark(id, 'failed', null);
       return;
     }
-    this.useBlob(id, view, result);
+    this.mark(id, 'ready', result.src);
+  }
+
+  thumbnailFailed(id: string): void {
+    this.mark(id, 'failed', null);
   }
 
   private async load(date: string, focus = false): Promise<void> {
     const read = ++this.readToken;
     const view = ++this.viewToken;
     this.halted.set(false);
-    if (!this.photos.capability()) {
-      this.showDisconnected();
-      return;
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const period = this.gallery() ? /^\d{4}-\d{2}$/ : /^\d{4}-\d{2}-\d{2}$/;
+    if (!period.test(date)) {
       this.kind.set('invalid');
       this.status.set('Enter a day as YYYY-MM-DD.');
       return;
     }
     this.busy.set(true);
-    this.revokeAll();
     this.assets.set([]);
     this.nextCursor.set(null);
     this.missing.set(0);
     this.excluded.set(emptyExclusions());
     this.kind.set('loading');
-    this.status.set('Reading this day.');
-    const page = await this.photos.readDay(date, null);
+    this.status.set(this.gallery() ? 'Loading photos…' : 'Reading this day.');
+    const page = await this.readPage(date, null);
     if (read !== this.readToken || view !== this.viewToken || this.date() !== date) return;
     this.busy.set(false);
     if (!page.published) {
@@ -190,13 +192,8 @@ export class DayPhotosComponent implements AfterViewInit {
     this.restoreStrip();
   }
 
-  private useBlob(id: string, view: number, result: Extract<ThumbResult, { state: 'ready' }>): void {
-    const url = URL.createObjectURL(result.blob);
-    if (view !== this.viewToken) {
-      URL.revokeObjectURL(url);
-      return;
-    }
-    this.mark(id, 'ready', url);
+  private readPage(date: string, cursor: string | null): Promise<DayRead> {
+    return this.gallery() ? this.photos.readMonth(date, cursor) : this.photos.readDay(date, cursor);
   }
 
   private apply(page: DayRead, append: boolean): void {
@@ -222,8 +219,12 @@ export class DayPhotosComponent implements AfterViewInit {
     this.missing.set(page.missingCaptureDate);
     this.excluded.set(page.excluded);
     this.kind.set('ready');
-    this.status.set(next.length === 0 && page.empty ? 'No photos on this day.' : `Photos on ${page.date}.`);
-    this.photos.rememberPhotos(next.map(item => item.id));
+    if (this.gallery()) {
+      this.status.set(page.empty ? 'No photos this month.' : `${next.length} of ${page.total} photos`);
+    } else {
+      this.status.set(page.empty ? 'No photos on this day.' : `Photos on ${page.date}.`);
+    }
+    if (!this.gallery()) this.photos.rememberPhotos(next.map(item => item.id));
     const focusId = append ? added[0]?.id ?? null : null;
     afterNextRender(() => {
       this.observe();
@@ -246,14 +247,14 @@ export class DayPhotosComponent implements AfterViewInit {
           this.watcher?.unobserve(entry.target);
           void this.showThumb(id);
         }
-      }, { root: this.grid?.nativeElement ?? null });
+      }, { root: this.gallery() ? null : this.grid?.nativeElement ?? null });
     }
-    const root = this.grid?.nativeElement.getBoundingClientRect();
+    const root = this.gallery() ? null : this.grid?.nativeElement.getBoundingClientRect();
     for (const tile of tiles) {
       const box = tile.nativeElement.getBoundingClientRect();
       const onScreen = !!root && box.bottom > root.top && box.top < root.bottom && box.width > 0;
       const id = tile.nativeElement.dataset['assetId'] ?? '';
-      if (onScreen) void this.showThumb(id);
+      if (onScreen || !this.watcher) void this.showThumb(id);
       else this.watcher?.observe(tile.nativeElement);
     }
   }
@@ -261,7 +262,6 @@ export class DayPhotosComponent implements AfterViewInit {
   private mark(id: string, thumb: ShownAsset['thumb'], thumbUrl: string | null): void {
     this.assets.update(items => items.map(item => {
       if (item.id !== id) return item;
-      if (item.thumbUrl && item.thumbUrl !== thumbUrl) URL.revokeObjectURL(item.thumbUrl);
       return { ...item, thumb, thumbUrl };
     }));
   }
@@ -269,7 +269,6 @@ export class DayPhotosComponent implements AfterViewInit {
   private showDisconnected(): void {
     this.busy.set(false);
     this.halted.set(false);
-    this.revokeAll();
     this.assets.set([]);
     this.nextCursor.set(null);
     this.missing.set(0);
@@ -288,13 +287,7 @@ export class DayPhotosComponent implements AfterViewInit {
     this.readToken += 1;
     this.viewToken += 1;
     this.watcher?.disconnect();
-    this.revokeAll();
-  }
-
-  private revokeAll(): void {
-    for (const asset of this.assets()) {
-      if (asset.thumbUrl) URL.revokeObjectURL(asset.thumbUrl);
-    }
+    this.assets.set([]);
   }
 
   private restoreStrip(): void {

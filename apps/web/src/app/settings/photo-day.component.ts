@@ -7,7 +7,6 @@ import {
   type DayAsset,
   type DayExclusions,
   type DayRead,
-  type ThumbResult,
 } from '../platform/photo-connection.service';
 
 interface ShownAsset extends DayAsset {
@@ -80,7 +79,6 @@ export class PhotoDayComponent implements AfterViewInit {
     const view = ++this.viewToken;
     this.halted.set(false);
     this.busy.set(true);
-    this.revokeAll();
     this.assets.set([]);
     this.nextCursor.set(null);
     this.missing.set(0);
@@ -128,16 +126,7 @@ export class PhotoDayComponent implements AfterViewInit {
       this.mark(id, 'failed', null);
       return;
     }
-    this.useBlob(id, view, result);
-  }
-
-  private useBlob(id: string, view: number, result: Extract<ThumbResult, { state: 'ready' }>): void {
-    const url = URL.createObjectURL(result.blob);
-    if (view !== this.viewToken) {
-      URL.revokeObjectURL(url);
-      return;
-    }
-    this.mark(id, 'ready', url);
+    this.mark(id, 'ready', result.src);
   }
 
   private apply(page: DayRead, append: boolean): void {
@@ -200,7 +189,6 @@ export class PhotoDayComponent implements AfterViewInit {
   private mark(id: string, thumb: ShownAsset['thumb'], thumbUrl: string | null): void {
     this.assets.update(items => items.map(item => {
       if (item.id !== id) return item;
-      if (item.thumbUrl && item.thumbUrl !== thumbUrl) URL.revokeObjectURL(item.thumbUrl);
       return { ...item, thumb, thumbUrl };
     }));
   }
@@ -210,7 +198,6 @@ export class PhotoDayComponent implements AfterViewInit {
     this.viewToken += 1;
     this.halted.set(false);
     this.busy.set(false);
-    this.revokeAll();
     this.assets.set([]);
     this.nextCursor.set(null);
     this.missing.set(0);
@@ -228,13 +215,7 @@ export class PhotoDayComponent implements AfterViewInit {
     this.readToken += 1;
     this.viewToken += 1;
     this.watcher?.disconnect();
-    this.revokeAll();
-  }
-
-  private revokeAll(): void {
-    for (const asset of this.assets()) {
-      if (asset.thumbUrl) URL.revokeObjectURL(asset.thumbUrl);
-    }
+    this.assets.set([]);
   }
 
   private focusStatus(): void {

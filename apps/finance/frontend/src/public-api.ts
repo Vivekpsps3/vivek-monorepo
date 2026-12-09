@@ -54,19 +54,20 @@ export async function openImmichCredential(injector: Injector): Promise<{
   save(origin: string, apiKey: string): Promise<void>;
   remove(): Promise<void>;
 }> {
+  const vault = await openFinanceVault(injector);
   const store = injector.get((await import('./app/crypto/encrypted-store.service')).EncryptedStoreService);
+  const read = async () => {
+    await vault.whenReady();
+    if (!vault.isUnlocked) return null;
+    return store.readImmichConnection();
+  };
   return {
     async read() {
-      const row = await store.readImmichConnection();
+      const row = await read();
       return row ? { origin: row.origin, apiKey: row.api_key } : null;
     },
     async savedOrigin() {
-      const row = await store.readImmichConnection();
-      if (!row) return null;
-      const copy = { origin: row.origin, apiKey: row.api_key };
-      const origin = copy.origin;
-      copy.apiKey = '';
-      return origin;
+      return (await read())?.origin ?? null;
     },
     async save(origin: string, apiKey: string) {
       await store.saveImmichConnection(origin, apiKey);
