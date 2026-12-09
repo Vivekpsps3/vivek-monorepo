@@ -5,7 +5,7 @@
   data-photo-filter="timeline"
   [attr.data-source-state]="sourceState()"
   [attr.data-color-filter]="colorFilter()"
-  aria-label="Photos"
+  [attr.aria-label]="gallery() ? 'Photo thumbnails' : 'Photos'"
 >
   @if (!gallery()) { <h3>Photos</h3> }
   <p #photoStatus class="status" role="status" tabindex="-1">{{ status() }}</p>
