@@ -10,7 +10,7 @@ const TITLE = 'Harbor morning note';
 const EXCERPT = 'Synthetic cedar excerpt';
 const OTHER = 'Second harbor';
 const PNG = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGMQT27EihiGlgQAarA+wcl2HNAAAAAASUVORK5CYII=',
   'base64',
 );
 
@@ -221,7 +221,7 @@ for (const { width, height, theme, touch } of [
       const image = frame.locator('img.art');
       await expect(frame.getByText('Photo at 08:15')).toBeVisible({ timeout: 20_000 });
       await expect(image).toBeVisible();
-      expect(await image.getAttribute('src')).toMatch(/^blob:/);
+      await expect.poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(8);
       const photoRow = vault.data('frame_bindings');
       expect(photoRow.map(row => row.source_id)).toEqual(['asset-a']);
       expect(JSON.stringify(photoRow)).not.toContain('08:15');
