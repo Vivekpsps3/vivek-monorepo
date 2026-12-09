@@ -80,6 +80,7 @@
   font-size: var(--text-sm);
 }
 .photo-gallery .tile .slot-link {
+  gap: var(--space-1);
   border: 0;
   border-top: 1px solid var(--border);
   border-radius: 0;

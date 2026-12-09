@@ -56,8 +56,14 @@
               target="_blank"
               rel="noopener noreferrer"
               (click)="!gallery() && remember()"
-              [attr.aria-label]="gallery() && asset.captureDate ? 'Open ' + asset.captureDate + ' photo at ' + asset.captureClock + ' in Immich' : null"
-            >{{ gallery() ? 'Open in Immich ↗' : 'Open photo at ' + asset.captureClock + ' in Immich' }}</a>
+              [attr.aria-label]="gallery() && asset.captureDate ? 'Open in Immich, ' + asset.captureDate + ' at ' + asset.captureClock : null"
+            >
+              @if (gallery()) {
+                Open in Immich <span aria-hidden="true">↗</span>
+              } @else {
+                Open photo at {{ asset.captureClock }} in Immich
+              }
+            </a>
           }
         </li>
       }
