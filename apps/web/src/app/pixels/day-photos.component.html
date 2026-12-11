@@ -47,7 +47,7 @@
             }
           </div>
           @if (gallery() && asset.captureDate; as date) {
-            <p class="capture"><time [attr.datetime]="date">{{ (date + 'T00:00:00Z') | date:'MMM d':'UTC' }}</time> · {{ asset.captureClock }}</p>
+            <p class="capture"><time [attr.datetime]="date">{{ (date + 'T00:00:00Z') | date:(multipleMonths() ? 'MMM d, y' : 'MMM d'):'UTC' }}</time> · {{ asset.captureClock }}</p>
           }
           @if (openUrl(asset.id); as href) {
             <a
@@ -69,7 +69,7 @@
       }
     </ul>
   }
-  @if (nextCursor()) {
+  @if (nextPage()) {
     <button type="button" class="slot-link" [disabled]="busy() || halted()" (click)="showMore()">Show more photos</button>
   }
 </section>

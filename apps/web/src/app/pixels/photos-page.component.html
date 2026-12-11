@@ -8,20 +8,25 @@
   </header>
 
   @if (timeline(); as result) {
-    @if (selected(); as month) {
-      <nav class="months" aria-label="Photo months">
-        <ui-button variant="secondary" [disabled]="index() === 0" (clicked)="select(result.months[index() - 1])">Newer</ui-button>
-        <div class="month-picker">
-          <label for="pixels-photo-month">Month</label>
-          <select id="pixels-photo-month" #monthChoice (change)="select(monthChoice.value)">
-            @for (option of result.months; track option) {
-              <option [value]="option" [selected]="option === month">{{ (option + '-01T00:00:00Z') | date:'MMMM y':'UTC' }}</option>
-            }
-          </select>
-        </div>
-        <ui-button variant="secondary" [disabled]="index() >= result.months.length - 1" (clicked)="select(result.months[index() + 1])">Older</ui-button>
-      </nav>
-      <app-day-photos [date]="month" [gallery]="true" />
+    @if (months().length) {
+      <ui-segmented label="Photo view" [options]="views" [value]="view()" (valueChange)="selectView($event)" />
+      @if (view() !== 'all') {
+        <nav class="period" aria-label="Photo period">
+          <ui-button variant="secondary" [disabled]="index() === 0" (clicked)="select(choices()[index() - 1])">Newer</ui-button>
+          <div class="period-picker">
+            <label for="pixels-photo-period">{{ view() === 'year' ? 'Year' : 'Month' }}</label>
+            <select id="pixels-photo-period" #periodChoice (change)="select(periodChoice.value)">
+              @for (option of choices(); track option) {
+                <option [value]="option" [selected]="option === selected()">
+                  {{ view() === 'year' ? option : ((option + '-01T00:00:00Z') | date:'MMMM y':'UTC') }}
+                </option>
+              }
+            </select>
+          </div>
+          <ui-button variant="secondary" [disabled]="index() >= choices().length - 1" (clicked)="select(choices()[index() + 1])">Older</ui-button>
+        </nav>
+      }
+      <app-day-photos [date]="selected()" [months]="visibleMonths()" />
     } @else if (result.state === 'ready') {
       <p class="empty" role="status">Your Immich timeline is empty.</p>
     } @else if (result.state === 'disconnected') {

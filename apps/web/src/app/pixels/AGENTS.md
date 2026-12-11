@@ -17,8 +17,8 @@ return. [Atlas labels](atlas.ts) describe Sunday, ISO and Life spans;
 text previews never request thumbnails. The day page lists dated notes and opens Immich or Obsidian. Neither scores, and opening creates nothing. Concepts and review stay separate. Day joins Town's dated keepsakes by
 trip identity. Completion and Town credit dates stay distinct from scored facts.
 Keep each source's state independent, including unavailable Finance joins.
-The Photos tab browses the owner’s Immich timeline by capture month. It reuses
-the day grid, pages one month at a time, and fetches visible thumbnails only.
+The Photos tab browses the owner’s Immich timeline across all dates, by year,
+or by capture month. It reuses the day grid and fetches one page at a time.
 
 Keep civil days, Sunday weeks and Life spans distinct. Preserve leap days,
 partial spans and birthday privacy. Server activity counts omit Finance amounts/names.
