@@ -94,7 +94,7 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
     next: canonicalReturnTarget,
   },
   '/pixels/life': { span: isReturnDate },
-  '/pixels/photos': { month },
+  '/pixels/photos': { month, year: value => /^(?!0000)\d{4}$/.test(value) },
   '/hub': {},
   '/hub/admin': {},
   '/hub/agenda': { date: isReturnDate, sources: ['', 'travel', 'media', 'travel,media', 'media,travel'] },

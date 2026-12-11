@@ -36,6 +36,11 @@ interface ShownAsset extends DayAsset {
 
 type DayKind = 'disconnected' | 'loading' | DayRead['state'];
 
+interface PhotoPageRequest {
+  monthIndex: number;
+  cursor: string | null;
+}
+
 @Component({
   selector: 'app-day-photos',
   standalone: true,
@@ -56,13 +61,15 @@ export class DayPhotosComponent implements AfterViewInit {
   private watcher?: IntersectionObserver;
 
   readonly date = input.required<string>();
-  readonly gallery = input(false);
+  readonly months = input<readonly string[] | null>(null);
+  readonly gallery = computed(() => this.months() !== null);
+  readonly multipleMonths = computed(() => this.gallery() && this.date().length !== 7);
   readonly status = signal('Photos are not connected.');
   readonly kind = signal<DayKind>('disconnected');
   readonly busy = signal(false);
   readonly halted = signal(false);
   readonly assets = signal<ShownAsset[]>([]);
-  readonly nextCursor = signal<string | null>(null);
+  readonly nextPage = signal<PhotoPageRequest | null>(null);
   readonly missing = signal(0);
   readonly excluded = signal<DayExclusions>(emptyExclusions());
   readonly colorFilter = computed(() => this.preferences.colorBy());
@@ -120,13 +127,13 @@ export class DayPhotosComponent implements AfterViewInit {
   }
 
   async showMore(): Promise<void> {
-    const cursor = this.nextCursor();
-    if (!cursor || this.busy() || this.halted()) return;
+    const request = this.nextPage();
+    if (!request || this.busy() || this.halted()) return;
     const read = ++this.readToken;
     const view = this.viewToken;
     const date = this.date();
     this.busy.set(true);
-    const page = await this.readPage(date, cursor);
+    const page = await this.readPage(date, request);
     if (read !== this.readToken || view !== this.viewToken || this.date() !== date) return;
     this.busy.set(false);
     if (!page.published || page.state !== 'ready') {
@@ -134,7 +141,7 @@ export class DayPhotosComponent implements AfterViewInit {
       this.focusStatus();
       return;
     }
-    this.apply(page, true);
+    this.apply(page, request, true);
   }
 
   async showThumb(id: string): Promise<void> {
@@ -167,38 +174,39 @@ export class DayPhotosComponent implements AfterViewInit {
     const read = ++this.readToken;
     const view = ++this.viewToken;
     this.halted.set(false);
-    const period = this.gallery() ? /^\d{4}-\d{2}$/ : /^\d{4}-\d{2}-\d{2}$/;
-    if (!period.test(date)) {
+    if (!this.gallery() && !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
       this.kind.set('invalid');
       this.status.set('Enter a day as YYYY-MM-DD.');
       return;
     }
     this.busy.set(true);
     this.assets.set([]);
-    this.nextCursor.set(null);
+    this.nextPage.set(null);
     this.missing.set(0);
     this.excluded.set(emptyExclusions());
     this.kind.set('loading');
     this.status.set(this.gallery() ? 'Loading photos…' : 'Reading this day.');
-    const page = await this.readPage(date, null);
+    const request = { monthIndex: 0, cursor: null };
+    const page = await this.readPage(date, request);
     if (read !== this.readToken || view !== this.viewToken || this.date() !== date) return;
     this.busy.set(false);
     if (!page.published) {
       if (!this.photos.capability()) this.showDisconnected();
       return;
     }
-    this.apply(page, false);
+    this.apply(page, request, false);
     if (focus) this.focusStatus();
     this.restoreStrip();
   }
 
-  private readPage(date: string, cursor: string | null): Promise<DayRead> {
-    return this.gallery() ? this.photos.readMonth(date, cursor) : this.photos.readDay(date, cursor);
+  private readPage(date: string, request: PhotoPageRequest): Promise<DayRead> {
+    const month = this.months()?.[request.monthIndex];
+    return month ? this.photos.readMonth(month, request.cursor) : this.photos.readDay(date, request.cursor);
   }
 
-  private apply(page: DayRead, append: boolean): void {
+  private apply(page: DayRead, request: PhotoPageRequest, append: boolean): void {
     if (!page.published) return;
-    if (page.date !== this.date()) return;
+    if (page.date !== (this.months()?.[request.monthIndex] ?? this.date())) return;
     if (page.state !== 'ready') {
       this.kind.set(page.state);
       this.status.set(page.message);
@@ -215,18 +223,36 @@ export class DayPhotosComponent implements AfterViewInit {
     }
     const next = [...current, ...added];
     this.assets.set(next);
-    this.nextCursor.set(page.nextCursor);
-    this.missing.set(page.missingCaptureDate);
-    this.excluded.set(page.excluded);
+    const nextMonthIndex = request.monthIndex + 1;
+    if (page.nextCursor) this.nextPage.set({ monthIndex: request.monthIndex, cursor: page.nextCursor });
+    else if (this.months()?.[nextMonthIndex]) this.nextPage.set({ monthIndex: nextMonthIndex, cursor: null });
+    else this.nextPage.set(null);
+
+    if (!this.multipleMonths() || !append) {
+      this.missing.set(page.missingCaptureDate);
+      this.excluded.set(page.excluded);
+    } else if (request.cursor === null) {
+      this.missing.update(total => total + page.missingCaptureDate);
+      this.excluded.update(coverage => {
+        const sum = { ...coverage };
+        for (const key of Object.keys(sum) as (keyof DayExclusions)[]) sum[key] += page.excluded[key];
+        return sum;
+      });
+    }
     this.kind.set('ready');
-    if (this.gallery()) {
+    if (this.multipleMonths()) {
+      const count = `${next.length} ${next.length === 1 ? 'photo' : 'photos'}`;
+      this.status.set(this.nextPage() ? `${count} loaded` : next.length ? count : 'No photos in this view.');
+    } else if (this.gallery()) {
       this.status.set(page.empty ? 'No photos this month.' : `${next.length} of ${page.total} photos`);
     } else {
       this.status.set(page.empty ? 'No photos on this day.' : `Photos on ${page.date}.`);
     }
     if (!this.gallery()) this.photos.rememberPhotos(next.map(item => item.id));
     const focusId = append ? added[0]?.id ?? null : null;
+    const view = this.viewToken;
     afterNextRender(() => {
+      if (view !== this.viewToken) return;
       this.observe();
       this.restoreStrip();
       if (!focusId) return;
@@ -270,7 +296,7 @@ export class DayPhotosComponent implements AfterViewInit {
     this.busy.set(false);
     this.halted.set(false);
     this.assets.set([]);
-    this.nextCursor.set(null);
+    this.nextPage.set(null);
     this.missing.set(0);
     this.excluded.set(emptyExclusions());
     this.kind.set('disconnected');
