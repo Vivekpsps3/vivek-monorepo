@@ -45,9 +45,8 @@ test.describe('Legacy World day and week links', () => {
       await expect(back).toHaveText('Back to Town');
       const box = await back.boundingBox();
       expect(box && box.width >= 44 && box.height >= 44).toBeTruthy();
-      await back.focus();
-      await page.keyboard.press('Shift+Tab');
-      await page.keyboard.press('Tab');
+      await expect(page.getByRole('heading', { level: 1, name: 'Pixels' })).toHaveAttribute('tabindex', '-1');
+      await page.getByRole('link', { name: 'Birthday', exact: true }).press('Tab');
       await expect(back).toBeFocused();
       await expect(back).not.toHaveCSS('outline-style', 'none');
       const scan = await new AxeBuilder({ page }).include('app-pixels-day').analyze();
