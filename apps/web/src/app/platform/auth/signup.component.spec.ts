@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-import { AuthUser } from './auth.models';
+import { AuthUser, SignupPolicy } from './auth.models';
 import { SignupComponent } from './signup.component';
 import { AuthService } from './auth.service';
 
@@ -10,7 +11,7 @@ describe('SignupComponent', () => {
   let auth: jasmine.SpyObj<AuthService>;
 
   beforeEach(async () => {
-    auth = jasmine.createSpyObj<AuthService>('AuthService', ['signupPasswordless', 'signupPolicy']);
+    auth = jasmine.createSpyObj<AuthService>('AuthService', ['signupPasswordless', 'signupPolicy', 'previewInvitation', 'enrollInvitation']);
     auth.signupPolicy.and.resolveTo({ mode: 'open', signup_open: true, invite_code_required: false });
     TestBed.configureTestingModule({
       imports: [SignupComponent],
@@ -91,6 +92,85 @@ describe('SignupComponent', () => {
     fixture.detectChanges();
     expect(auth.signupPasswordless).toHaveBeenCalledTimes(2);
   });
+
+  it('coalesces retries and blocks submission until the policy arrives', fakeAsync(() => {
+    let resolve!: (policy: SignupPolicy) => void;
+    auth.signupPolicy.calls.reset();
+    auth.signupPolicy.and.returnValues(
+      Promise.reject(new HttpErrorResponse({ status: 503 })),
+      new Promise(done => { resolve = done; }),
+    );
+    const pending = TestBed.createComponent(SignupComponent);
+    pending.detectChanges();
+    tick();
+    const component = pending.componentInstance;
+    component.displayName = 'Synthetic';
+    component.username = 'synthetic.user';
+    component.password = 'Synthetic passphrase';
+    component.submit();
+    component.retry();
+    component.retry();
+    component.submit();
+    expect(auth.signupPolicy).toHaveBeenCalledTimes(2);
+    expect(auth.signupPasswordless).not.toHaveBeenCalled();
+
+    resolve({ mode: 'allowlist', signup_open: false, invite_code_required: false });
+    tick();
+    pending.detectChanges();
+    expect(pending.nativeElement.querySelector('button[type="submit"]')).not.toBeNull();
+  }));
+
+  it('discards a delayed policy after switching to an enrollment link and ignores previews after destruction', fakeAsync(() => {
+    const params = new BehaviorSubject(convertToParamMap({}));
+    spyOnProperty(TestBed.inject(ActivatedRoute), 'queryParamMap').and.returnValue(params);
+    let resolve!: (policy: SignupPolicy) => void;
+    auth.signupPolicy.and.returnValue(new Promise(done => { resolve = done; }));
+    auth.previewInvitation.and.resolveTo({ username: 'synthetic.user', display_name: 'Synthetic', expires_at: '2099' });
+    const pending = TestBed.createComponent(SignupComponent);
+    pending.detectChanges();
+    params.next(convertToParamMap({ invite: 'first' }));
+    tick();
+    resolve({ mode: 'open', signup_open: true, invite_code_required: false });
+    tick();
+    pending.detectChanges();
+    expect(pending.nativeElement.querySelectorAll('input').length).toBe(1);
+    expect(pending.nativeElement.querySelector('#signup-invite-identity').textContent).toContain('synthetic.user');
+
+    params.next(convertToParamMap({ invite: 'second' }));
+    pending.destroy();
+    tick();
+    expect(pending.componentInstance.username).toBe('');
+    expect(pending.componentInstance.ready).toBeFalse();
+  }));
+
+  it('keeps a pending signup locked across invite changes and discards its navigation', fakeAsync(() => {
+    const params = new BehaviorSubject(convertToParamMap({}));
+    spyOnProperty(TestBed.inject(ActivatedRoute), 'queryParamMap').and.returnValue(params);
+    let finish!: (user: AuthUser) => void;
+    auth.signupPasswordless.and.returnValue(new Promise(done => { finish = done; }));
+    auth.previewInvitation.and.resolveTo({ username: 'invite.user', display_name: 'Invitee', expires_at: '2099' });
+    const pending = TestBed.createComponent(SignupComponent);
+    pending.detectChanges();
+    tick();
+    const component = pending.componentInstance;
+    component.displayName = 'Synthetic';
+    component.username = 'synthetic.user';
+    component.password = 'Synthetic passphrase';
+    component.submit();
+
+    params.next(convertToParamMap({ invite: 'replacement' }));
+    tick();
+    expect(component.password).toBe('');
+    expect(component.ready).toBeTrue();
+    expect(component.loading).toBeTrue();
+    component.password = 'Replacement passphrase';
+    component.submit();
+    expect(auth.enrollInvitation).not.toHaveBeenCalled();
+    finish({} as AuthUser);
+    tick();
+    expect(component.loading).toBeFalse();
+    expect(TestBed.inject(Router).navigateByUrl).not.toHaveBeenCalled();
+  }));
 
   it('hides the form when signup is closed', async () => {
     auth.signupPasswordless.calls.reset();

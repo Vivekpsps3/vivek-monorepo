@@ -86,8 +86,59 @@ test('signup keeps one idle/progress region and links server fields without expo
   await expect(page.locator('form').getByRole('status')).toContainText('then sign up');
 });
 
+test('signup retries a policy outage without assuming a mode or losing the return target', async ({ page }) => {
+  let attempts = 0;
+  let creations = 0;
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/api/auth/signup/passwordless', route => { creations++; return route.abort(); });
+  await page.route('**/api/auth/signup-policy', async route => {
+    attempts++;
+    if (attempts === 1) return route.fulfill({ status: 503, json: { detail: 'PRIVATE_POLICY_ERROR' } });
+    await held;
+    return route.fulfill({ json: { mode: 'open', signup_open: true, invite_code_required: false } });
+  });
+
+  const next = encodeURIComponent('/media/library?view=books');
+  await page.goto(`/auth/signup?next=${next}`);
+  const form = page.locator('form');
+  await expect(form.locator('#signup-error')).toHaveText('We couldn’t check whether signup is open.');
+  await expect(form.getByRole('status')).toBeEmpty();
+  await expect(page.getByRole('heading')).toHaveText('Create account');
+  await expect(page.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', `/auth/login?next=${next}`);
+  await expect(page.getByRole('alert')).toBeEmpty();
+  await expect(page.locator('body')).not.toContainText('PRIVATE_POLICY_ERROR');
+
+  try {
+    await page.getByRole('button', { name: 'Retry' }).press('Enter');
+    await expect(form.getByRole('status')).toHaveText('Checking whether signup is open.');
+    await expect(form.locator('input,button')).toHaveCount(0);
+    await form.evaluate(node => (node as HTMLFormElement).requestSubmit());
+  } finally {
+    release();
+  }
+  await expect(page.getByRole('button', { name: 'Sign up', exact: true })).toBeEnabled();
+  await expect(page).toHaveURL(`/auth/signup?next=${next}`);
+  expect(attempts).toBe(2);
+  expect(creations).toBe(0);
+});
+
+test('signup rejects malformed policy data and only shows closed after confirmation', async ({ page }) => {
+  await page.route('**/api/auth/signup-policy', route => route.fulfill({
+    json: { mode: 'closed', signup_open: false, invite_code_required: false },
+  }));
+  await page.route('**/api/auth/signup-policy', route => route.fulfill({ json: {} }), { times: 1 });
+  await page.goto('/auth/signup');
+  await expect(page.locator('#signup-error')).toContainText('couldn’t check');
+  await expect(page.locator('form input,form button[type=submit]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await expect(page.getByRole('heading')).toHaveText('Signup is closed');
+  await expect(page.locator('form')).toHaveText('Ask an admin for an enrollment link.');
+  await expect(page.locator('form input,form button')).toHaveCount(0);
+});
+
 test('invite-code signup links the required code and preserves safe 403 recovery', async ({ page }) => {
-  await page.route('**/api/auth/signup-policy', route => route.fulfill({ json: { mode: 'invite', signup_open: true, invite_code_required: true } }));
+  await page.route('**/api/auth/signup-policy', route => route.fulfill({ json: { mode: 'invite', signup_open: false, invite_code_required: true } }));
   await page.route('**/api/auth/signup/passwordless', route => route.fulfill({ status: 403, json: { detail: 'Signup is not available' } }));
   await page.goto('/auth/signup');
   await page.getByRole('button', { name: 'Sign up', exact: true }).click();
@@ -98,6 +149,7 @@ test('invite-code signup links the required code and preserves safe 403 recovery
   await page.getByLabel('Vault passphrase', { exact: true }).fill('Synthetic invitation passphrase');
   await page.getByRole('button', { name: 'Sign up', exact: true }).press('Enter');
   await expect(page.locator('#signup-error')).toContainText('Check your invite code');
+  await expect(page.getByRole('alert')).toBeEmpty();
   await expect(page.getByRole('button', { name: 'Sign up', exact: true })).toBeEnabled();
 });
 
@@ -107,6 +159,7 @@ test('enrollment uses the admin-selected identity and rejects malformed previews
     await page.goto('/auth/signup?invite=synthetic-link');
     if (username.includes('@')) {
       await expect(page.locator('#signup-error')).toContainText('invalid or expired');
+      await expect(page.locator('form').getByRole('status')).toBeEmpty();
       await expect(page.getByRole('button', { name: 'Finish account' })).toHaveCount(0);
       await expect(page.getByLabel('Vault passphrase', { exact: true })).toHaveCount(0);
     } else {
