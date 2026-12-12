@@ -343,15 +343,12 @@ test('FORM3 skip link, focus, day choice, mobile controls, and screenshot path',
     return node.matches(':focus-visible') && style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0;
   });
   expect(skipRing).toBe(true);
-  // The document base is "/", so activating this hash leaves the trip route.
-  // The retained check is the named target and that the target can take focus.
-  await expect(skip).toHaveAttribute('href', '#workspace-content');
+  const tripPath = '/travel/trips/' + trip.id;
+  await expect(skip).toHaveAttribute('href', tripPath + '#workspace-content');
   const target = page.locator('#workspace-content');
   await expect(target).toHaveAttribute('tabindex', '-1');
-  await skip.evaluate((node) => {
-    const id = node.getAttribute('href').replace(/^#/, '');
-    document.getElementById(id).focus();
-  });
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(tripPath);
   await expect(target).toBeFocused();
 
   const day = page.locator('.day-strip-tab').first();
