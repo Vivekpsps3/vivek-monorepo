@@ -11,7 +11,6 @@ import {
   acceptListedLoad,
   cardNextAction,
   cardPlaces,
-  cardPtoText,
   cardStatus,
   countdownText,
   isEmpty,
@@ -19,6 +18,7 @@ import {
   pastSlice,
   totals,
 } from "./trip-list.mjs";
+import { ptoText } from "./trip-header.mjs";
 import {
   ReturnContext,
   SESSION_CONTEXT,
@@ -227,9 +227,7 @@ type HomeTrip = Trip & {
               <li>No destination saved.</li>
             }
           </ul>
-          @if (cardPtoText(trip)) {
-            <p class="muted">{{ cardPtoText(trip) }}</p>
-          }
+          <p class="muted">{{ ptoText(trip.pto) }}</p>
           @if (totals(trip).length) {
             <p class="trip-card-cost num">{{ totalsText(trip) }}</p>
           }
@@ -248,7 +246,7 @@ export class TravelComponent {
   readonly isEmpty = isEmpty;
   readonly totals = totals;
   readonly pastSlice = pastSlice;
-  readonly cardPtoText = cardPtoText;
+  readonly ptoText = ptoText;
   readonly cardPlaces = cardPlaces;
   readonly cardStatus = cardStatus;
   readonly cardNextAction = cardNextAction;

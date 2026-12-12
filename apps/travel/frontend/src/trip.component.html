@@ -348,7 +348,7 @@
     }
     <ui-card>
       <section class="pto-allocation" aria-labelledby="pto-allocation-title">
-        <h2 id="pto-allocation-title">PTO · {{ trip.pto_days_effective }} days</h2>
+        <h2 id="pto-allocation-title">{{ ptoText(trip.pto) }}</h2>
         @if (trip.pto_mode === "legacy") {
           <p class="local-error">
             This trip has a legacy PTO total. Its recorded total stays unchanged
@@ -375,18 +375,27 @@
             >Clear PTO</ui-button
           >
         </div>
+        @let unsaved = ptoDirty;
+        @if (unsaved) {
+          <p>Unsaved selections</p>
+        } @else if (!ptoEnabled && trip.pto_mode !== "legacy") {
+          <p>Saved selections</p>
+        }
         <travel-pto-days
           [dates]="ptoDates()"
           [amounts]="charges"
           [conflicts]="trip.pto.conflicts || []"
           (picked)="chooseDay($event)"
         />
-        <p>{{ totalPto() }} PTO days selected.</p>
-        @if (trip.pto.configured) {
+        @if (ptoEnabled) {
+          @let selected = totalPto();
+          <p>{{ selected }} PTO {{ selected === "1" ? "day" : "days" }} selected.</p>
+        }
+        @if (!unsaved && trip.pto.leftover_after != null) {
           <p class="muted">
-            Forecast balance after trip: {{ trip.pto.balance_after }} days.
+            Forecast balance after trip: {{ daysText(trip.pto.leftover_after) }}.
           </p>
-        } @else {
+        } @else if (!trip.pto.configured) {
           <p class="muted">
             <a routerLink="/travel/pto">Set your PTO balance</a> to see
             forecasts.

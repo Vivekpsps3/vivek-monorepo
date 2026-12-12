@@ -33,7 +33,7 @@ import {
   UiPageHeaderComponent,
 } from "@vivek/ui";
 import { MapComponent, TravelPlace } from "./map.component";
-import { cardPlaces, placeSearchCurrent } from "./trip-list.mjs";
+import { cardPlaces, daysText, placeSearchCurrent } from "./trip-list.mjs";
 import { PtoDaysComponent } from "./pto-days.component";
 import {
   allocationDraft,
@@ -90,6 +90,8 @@ export class TripComponent {
   readonly showMoney = showMoney;
   readonly showRange = showRange;
   readonly showSubtitle = showSubtitle;
+  readonly ptoText = ptoText;
+  readonly daysText = daysText;
   readonly transportWhen = transportWhen;
   readonly formatDay = formatDay;
   readonly formatMoney = formatMoney;
@@ -103,7 +105,7 @@ export class TripComponent {
       " · " +
       nightsWord(trip.nights) +
       " · " +
-      ptoText(trip.pto_days_effective)
+      ptoText(trip.pto)
     );
   }
 
@@ -687,10 +689,14 @@ export class TripComponent {
             const amounts = new Map(
               d.pto_dates.map((day) => [day.on_date, day.amount]),
             );
+            // Older automatic trips have a weekday total but no dated rows.
+            const autoWeekdays = !amounts.size && d.pto.auto;
             this.charges = Object.fromEntries(
               d.days.map((day) => [
                 day.on_date,
-                allocationText(amounts.get(day.on_date) ?? "0"),
+                autoWeekdays
+                  ? defaultAllocation(day.on_date)
+                  : allocationText(amounts.get(day.on_date) ?? "0"),
               ]),
             );
             this.ptoEnabled = d.counts_as_pto;
@@ -1208,7 +1214,7 @@ export class TripComponent {
     this.charges = { ...this.charges, [choice.on_date]: choice.amount };
   }
   totalPto(): string {
-    return allocationDraft(this.ptoDates(), this.charges, this.ptoEnabled).total;
+    return allocationDraft(this.ptoDates(), this.charges).total;
   }
   weekdays(): void {
     const amounts = { ...this.charges };
@@ -1226,10 +1232,10 @@ export class TripComponent {
       !(await this.confirm.ask(
         "Replace the legacy PTO total?",
         "The recorded " +
-          this.data()!.pto_days_effective +
-          " days will be replaced by " +
-          this.totalPto() +
-          " days on the dates you selected.",
+          daysText(this.data()!.pto_days_effective) +
+          " will be replaced by " +
+          daysText(this.totalPto()) +
+          " on the dates you selected.",
         "Save dated PTO",
         "Keep legacy total",
       ))

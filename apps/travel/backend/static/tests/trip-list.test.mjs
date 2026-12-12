@@ -5,7 +5,6 @@ import {
   acceptListedLoad,
   cardNextAction,
   cardPlaces,
-  cardPtoText,
   cardStatus,
   countdownText,
   dayOfTrip,
