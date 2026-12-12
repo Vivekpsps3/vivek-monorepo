@@ -75,6 +75,30 @@ describe('Shared private shell', () => {
     expect(open).toHaveBeenCalledTimes(1);
   });
 
+  it('lets the skip link and its target keep focus when a heading arrives late', fakeAsync(() => {
+    const events = new Subject<NavigationEnd>();
+    let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;
+    render(false, events).then(result => { fixture = result.fixture; });
+    flushMicrotasks();
+    const url = '/travel/trips/42?view=map#day-2';
+    spyOnProperty(TestBed.inject(Router), 'url', 'get').and.returnValue(url);
+    events.next(new NavigationEnd(1, url, url));
+    fixture!.detectChanges();
+    flushMicrotasks();
+    const skip = fixture!.nativeElement.querySelector('.skip-link') as HTMLAnchorElement;
+    const workspace = fixture!.nativeElement.querySelector('#workspace-content') as HTMLElement;
+    expect(skip.getAttribute('href')).toBe('/travel/trips/42?view=map#workspace-content');
+    skip.focus();
+    const main = document.createElement('main');
+    main.append(document.createElement('h1'));
+    workspace.append(main);
+    tick(16);
+    expect(document.activeElement).toBe(skip);
+    skip.click();
+    tick(400);
+    expect(document.activeElement).toBe(workspace);
+  }));
+
   it('leaves a focused shell menu toggle alone while heading arrival is pending', fakeAsync(() => {
     const events = new Subject<NavigationEnd>();
     let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;
