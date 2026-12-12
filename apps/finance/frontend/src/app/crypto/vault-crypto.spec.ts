@@ -61,6 +61,10 @@ function pauseNextOpen(): { ready: Promise<void>; release: () => void; restore: 
 describe('vault-crypto', () => {
   const fastIterations = 120_000;
 
+  // Other suites can leave key deletes queued. Drain them before seeding the first key
+  // or installing the delete spy. The afterEach below serializes later cases.
+  beforeAll(() => deleteFinanceVaultKey());
+
   afterEach(async () => {
     localStorage.removeItem('finance-dek');
     localStorage.removeItem(VAULT_PRESENCE);
@@ -107,6 +111,7 @@ describe('vault-crypto', () => {
   it('rejects a failed IndexedDB delete and leaves the key', async () => {
     localStorage.setItem('finance-dek', encodeBase64(new Uint8Array(32).fill(3)));
     expect(await restoreDekLocal(1)).toBeTruthy();
+    expect(await indexedDbHoldsDek()).toBeTrue();
     const del = IDBObjectStore.prototype.delete;
     const spy = spyOn(IDBObjectStore.prototype, 'delete').and.callFake(function (this: IDBObjectStore, query?: IDBValidKey | IDBKeyRange) {
       const request = del.call(this, query as IDBValidKey);
