@@ -156,7 +156,6 @@ export class DayPhotosComponent implements AfterViewInit {
       this.halted.set(true);
       this.mark(id, 'failed', null);
       this.status.set('The photo server rejected the key. This is not an empty day.');
-      this.focusStatus();
       return;
     }
     if (result.state !== 'ready') {
@@ -210,7 +209,6 @@ export class DayPhotosComponent implements AfterViewInit {
     if (page.state !== 'ready') {
       this.kind.set(page.state);
       this.status.set(page.message);
-      this.focusStatus();
       return;
     }
     const current = append ? this.assets() : [];
