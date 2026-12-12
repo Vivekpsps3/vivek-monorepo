@@ -73,10 +73,16 @@ export class AuthService {
     return response.user;
   }
 
-  signupPolicy(): Promise<SignupPolicy> {
-    return firstValueFrom(
-      this.http.get<SignupPolicy>(apiUrl('/auth/signup-policy'), { withCredentials: true })
+  async signupPolicy(): Promise<SignupPolicy> {
+    const policy = await firstValueFrom(
+      this.http.get<SignupPolicy>(apiUrl('/auth/signup-policy'), { withCredentials: true, context: silentErrorToast() })
     );
+    if (!policy || !['closed', 'open', 'invite', 'allowlist'].includes(policy.mode)
+      || policy.signup_open !== (policy.mode === 'open')
+      || policy.invite_code_required !== (policy.mode === 'invite')) {
+      throw new Error('Invalid signup policy');
+    }
+    return policy;
   }
 
   /**
@@ -103,7 +109,7 @@ export class AuthService {
           auth: signingMaterial.wrapped,
           invite_code: inviteCode,
         },
-        { withCredentials: true }
+        { withCredentials: true, context: silentErrorToast() }
       )
       .toPromise();
     if (!response) throw new Error('Unable to create account');
@@ -118,7 +124,7 @@ export class AuthService {
     return firstValueFrom(
       this.http.get<{ username: string; display_name: string; expires_at: string }>(
         apiUrl(`/auth/invitations/${encodeURIComponent(token)}`),
-        { withCredentials: true },
+        { withCredentials: true, context: silentErrorToast() },
       ),
     );
   }
@@ -138,7 +144,7 @@ export class AuthService {
           vault: vaultMaterial.setupPayload,
           auth: signingMaterial.wrapped,
         },
-        { withCredentials: true },
+        { withCredentials: true, context: silentErrorToast() },
       ),
     );
     if (!response) throw new Error('Unable to finish enrollment');

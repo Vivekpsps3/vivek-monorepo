@@ -1,6 +1,6 @@
 import { expect, test } from '../../../tests/e2e/fixtures';
 import { chooseColorTheme } from '../../../tests/e2e/user-menu.mjs';
-import { chooseTripStart, formatDay, ptoOption } from './dates.mjs';
+import { chooseTripStart, formatDay, ptoOption, tripHeader } from './dates.mjs';
 
 const START = '2026-12-14';
 const MIDDLE = '2026-12-15';
@@ -31,6 +31,89 @@ async function chooseSame(page) {
   await expect(page.getByText('1.5 PTO days selected.')).toBeVisible();
   await expect(page.locator('.pto-day-date', { hasText: formatDay(START) })).toBeVisible();
 }
+
+test('an excluded automatic trip restores its weekdays only after an explicit save', async ({ page, request }) => {
+  expect((await request.post('/e2e/reset?seed=pixels-facts')).ok()).toBeTruthy();
+  await page.goto('/travel');
+  const card = page.locator('.trip-card').filter({ hasText: 'Portland' });
+  await expect(card).toContainText('PTO off');
+  await card.press('Enter');
+  const section = page.locator('.pto-allocation');
+  const heading = section.getByRole('heading');
+  const header = tripHeader(page, 'Portland');
+  await expect(header).toContainText('PTO off');
+  await expect(heading).toHaveText('PTO off');
+  await expect(section).toContainText('Saved selections');
+  await expect(section.getByRole('link', { name: 'Set your PTO balance' })).toBeVisible();
+  const path = '/travel/api/trips/' + new URL(page.url()).pathname.split('/').pop();
+  const readTrip = async () => (await request.get(path)).json();
+  const before = await readTrip();
+  expect(before.pto).toMatchObject({ counts: false, days: '0', auto: true, configured: false });
+  expect(before.pto_dates).toEqual([]);
+
+  await section.getByRole('checkbox').press('Space');
+  await expect(section).toContainText('Unsaved selections');
+  await expect(section).toContainText('2 PTO days selected.');
+  await expect(header).toContainText('PTO off');
+  await expect(heading).toHaveText('PTO off');
+  expect((await readTrip()).pto).toEqual(before.pto);
+  await section.getByRole('button', { name: 'Save PTO dates' }).click();
+  await expect(heading).toHaveText('PTO · 2 days');
+  await page.reload();
+  await expect(header).toContainText('PTO · 2 days');
+  const saved = await readTrip();
+  expect(saved.pto.days).toBe('2');
+  expect(saved.pto_dates.map(row => row.amount)).toEqual(['1', '0', '0', '1']);
+  await page.goto('/travel');
+  await expect(card).toContainText('PTO · 2 days');
+});
+
+test('date edits while PTO is off retain half days without a forecast charge', async ({ page, request }) => {
+  const policy = await request.put('/travel/api/pto/policy', { data: {
+    accrual_amount: '0', accrual_unit: 'day', accrual_cadence: 'yearly',
+    hours_per_day: '8', balance_days: '1', balance_as_of: '2026-01-01',
+  } });
+  expect(policy.ok(), await policy.text()).toBeTruthy();
+  const created = await request.post('/travel/api/trips', { data: {
+    title: 'Porto', start_date: START, end_date: MIDDLE, counts_as_pto: false,
+    pto_dates: [{ on_date: START, amount: '0.5' }, { on_date: MIDDLE, amount: '0.5' }],
+  } });
+  expect(created.ok(), await created.text()).toBeTruthy();
+  const trip = await created.json();
+  const path = '/travel/api/trips/' + trip.id;
+  const section = page.locator('.pto-allocation');
+  await page.goto('/travel/trips/' + trip.id);
+  await page.getByRole('button', { name: 'Edit trip' }).click();
+  await page.getByLabel('Return date').fill(END);
+  await page.getByRole('button', { name: 'Save trip', exact: true }).click();
+  await expect(ptoOption(page, END, 'Full')).toBeChecked();
+  await expect(section.getByRole('heading')).toHaveText('PTO off');
+  await expect(section).not.toContainText('Forecast balance after trip');
+  const updated = await (await request.get(path)).json();
+  expect(updated.pto).toEqual(trip.pto);
+  expect(dayAmounts(updated)).toEqual([[START, '0.5'], [MIDDLE, '0.5'], [END, '1']]);
+
+  await section.getByRole('checkbox').check();
+  await ptoOption(page, END, 'None').click();
+  await expect(section).toContainText('1 PTO day selected.');
+  // A successful write already returns the saved trip, even if reads go down.
+  let reads = 0;
+  await page.route('**' + path, (route) => {
+    if (route.request().method() !== 'GET') return route.continue();
+    reads++;
+    return route.fulfill({ status: 503 });
+  });
+  await section.getByRole('button', { name: 'Save PTO dates' }).click();
+  await expect(section.getByRole('heading')).toHaveText('PTO · 1 day');
+  const saved = await (await request.get(path)).json();
+  expect(saved.pto.days).toBe('1');
+  expect(saved.pto.leftover_after).toBe('0');
+  await expect(section).toContainText('Forecast balance after trip: ' + saved.pto.leftover_after + ' days.');
+  expect(reads).toBe(0);
+  await page.unroute('**' + path);
+  await page.reload();
+  await expect(tripHeader(page, 'Porto')).toContainText('PTO · 1 day');
+});
 
 test('PICK1 a new trip chooses Full, Half, and None and sends that allocation', async ({ page }) => {
   await page.goto('/travel/trips/new');
@@ -124,6 +207,10 @@ test('PICK2 a 390px fractional allocation stays exact through failure and retry'
   });
   await page.getByRole('button', { name: 'Save PTO dates' }).click();
   await expect(page.locator('main [role=alert]')).toContainText('Save unavailable');
+  await expect(tripHeader(page, 'Fraction')).toContainText('PTO · 1.35 days');
+  await expect(page.locator('.pto-allocation h2')).toHaveText('PTO · 1.35 days');
+  await expect(page.getByText('0.85 PTO days selected.')).toBeVisible();
+  expect((await (await request.get('/travel/api/trips/' + trip.id)).json()).pto).toEqual(trip.pto);
   await expect(ptoOption(page, START, '0.25')).toBeChecked();
   await expect(ptoOption(page, MIDDLE, 'Half')).toBeChecked();
   await expect(ptoOption(page, END, '0.1')).toBeChecked();

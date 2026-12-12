@@ -83,9 +83,12 @@ async function connectNotes(page: Page, touch: boolean): Promise<void> {
   await expect(page.locator('#note-status')).toContainText('Connected.');
 }
 
-async function connectPhotos(page: Page, touch: boolean): Promise<void> {
+async function connectPhotos(page: Page, touch: boolean, saved = false): Promise<void> {
   await push(page, '/settings/photos');
-  await page.getByLabel('Photo server', { exact: true }).fill(ORIGIN);
+  // The connection form mounts before the vault finishes restoring its saved origin.
+  const origin = page.getByLabel('Photo server', { exact: true });
+  if (saved) await expect(origin).toHaveValue(ORIGIN);
+  else await origin.fill(ORIGIN);
   await page.getByLabel('API key', { exact: true }).fill(KEY);
   await activate(page.getByRole('button', { name: 'Test connection' }), touch);
   await expect(page.locator('#photo-status')).toHaveText(`Connected to ${ORIGIN}. Immich 3.3.5.`);
@@ -212,7 +215,7 @@ for (const { width, height, theme, touch } of [
       });
       expect(layout.items.some((item: { instance_id?: string }) => item.instance_id === 'living-frame')).toBeTruthy();
 
-      await connectPhotos(page, touch);
+      await connectPhotos(page, touch, true);
       await push(page, '/town/home/living?object=living-frame');
       await frame.getByLabel('Source kind').selectOption('photo');
       await frame.getByLabel('Source id').fill('asset-a');
@@ -238,7 +241,7 @@ for (const { width, height, theme, touch } of [
 
       seen.photo = false;
       await unlock(page, touch);
-      await connectPhotos(page, touch);
+      await connectPhotos(page, touch, true);
       await push(page, '/town/home/living?object=living-frame');
       await expect(frame.locator('[data-frame-empty]')).toHaveText('This frame is empty. The source is gone.', { timeout: 20_000 });
       await expect(frame.getByText('Photo at 08:15')).toHaveCount(0);

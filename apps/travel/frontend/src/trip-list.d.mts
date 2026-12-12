@@ -35,9 +35,6 @@ export function totals(
 ): { currency: string; cents: number }[];
 export function pastSlice<T>(past: readonly T[], expanded: boolean): T[];
 export function isEmpty(home: HomeGroupsSource | null | undefined): boolean;
-export function cardPtoText(trip: {
-  pto_days_effective?: string | number | null;
-}): string;
 export function daysText(value: string | number | null | undefined): string;
 
 export interface CardPlace {

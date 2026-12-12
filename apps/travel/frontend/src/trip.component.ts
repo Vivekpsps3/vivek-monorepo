@@ -33,7 +33,7 @@ import {
   UiPageHeaderComponent,
 } from "@vivek/ui";
 import { MapComponent, TravelPlace } from "./map.component";
-import { cardPlaces, placeSearchCurrent } from "./trip-list.mjs";
+import { cardPlaces, daysText, placeSearchCurrent } from "./trip-list.mjs";
 import { PtoDaysComponent } from "./pto-days.component";
 import {
   allocationDraft,
@@ -90,6 +90,8 @@ export class TripComponent {
   readonly showMoney = showMoney;
   readonly showRange = showRange;
   readonly showSubtitle = showSubtitle;
+  readonly ptoText = ptoText;
+  readonly daysText = daysText;
   readonly transportWhen = transportWhen;
   readonly formatDay = formatDay;
   readonly formatMoney = formatMoney;
@@ -103,7 +105,7 @@ export class TripComponent {
       " · " +
       nightsWord(trip.nights) +
       " · " +
-      ptoText(trip.pto_days_effective)
+      ptoText(trip.pto)
     );
   }
 
@@ -262,11 +264,12 @@ export class TripComponent {
   private focusAfterLoad = "";
   readonly nowMinute = signal(localNowMinute());
 
-  /** A keystroke during a save makes that response stale. The newer draft stays. */
-  @HostListener("input")
-  @HostListener("change")
-  noteDraftActivity(): void {
+  /** Editor keystrokes invalidate a save. PTO has its own draft snapshot. */
+  @HostListener("input", ["$event.target"])
+  @HostListener("change", ["$event.target"])
+  noteDraftActivity(target: EventTarget | null): void {
     if (this.ignoreDraftEvent || !this.saving()) return;
+    if (target instanceof HTMLElement && target.closest(".pto-allocation")) return;
     this.saveEpoch += 1;
   }
 
@@ -636,7 +639,7 @@ export class TripComponent {
       this.selectedDay = "";
       this.rovingDay = "";
       this.data.set(null);
-      this.load(false);
+      this.load();
     });
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(() => {
       this.applyRouteDay();
@@ -671,9 +674,13 @@ export class TripComponent {
   private path(): string {
     return "/trips/" + this.id;
   }
-  load(preservePto = this.ptoDirty): void {
-    const generation = ++this.loadGeneration;
+  private cancelLoad(): void {
+    this.loadGeneration += 1;
     this.loadingRequest?.unsubscribe();
+  }
+  load(): void {
+    this.cancelLoad();
+    const generation = this.loadGeneration;
     this.error.set("");
     this.loadingRequest = this.http
       .get<Trip>("/travel/api" + this.path())
@@ -681,36 +688,7 @@ export class TripComponent {
       .subscribe({
         next: (d) => {
           if (generation !== this.loadGeneration || !this.sessionActive || this.destroy.destroyed) return;
-          this.reminderPending = new Map();
-          this.data.set(d);
-          if (!preservePto) {
-            const amounts = new Map(
-              d.pto_dates.map((day) => [day.on_date, day.amount]),
-            );
-            this.charges = Object.fromEntries(
-              d.days.map((day) => [
-                day.on_date,
-                allocationText(amounts.get(day.on_date) ?? "0"),
-              ]),
-            );
-            this.ptoEnabled = d.counts_as_pto;
-            this.ptoSaved = this.ptoSnapshot();
-          } else {
-            const amounts = { ...this.charges };
-            for (const day of d.days) {
-              if (amounts[day.on_date] === undefined) {
-                amounts[day.on_date] = defaultAllocation(day.on_date);
-              }
-            }
-            this.charges = amounts;
-          }
-          this.meta = {
-            title: d.title,
-            start_date: d.start_date,
-            end_date: d.end_date,
-            status: d.status,
-            counts_as_pto: d.counts_as_pto,
-          };
+          this.applyTrip(d, this.ptoDirty);
           this.applyRouteDay();
           this.openSavedLeg();
         },
@@ -720,8 +698,36 @@ export class TripComponent {
         },
       });
   }
-  private ptoSnapshot(): string {
-    return JSON.stringify([this.ptoEnabled, this.charges]);
+  private applyTrip(trip: Trip, preservePto: boolean): void {
+    this.reminderPending = new Map();
+    this.data.set(trip);
+    const amounts = new Map(trip.pto_dates.map((day) => [day.on_date, day.amount]));
+    // Older automatic trips have a weekday total but no dated rows.
+    const autoWeekdays = !amounts.size && trip.pto.auto;
+    const charges = Object.fromEntries(
+      trip.days.map(({ on_date }) => [
+        on_date,
+        autoWeekdays ? defaultAllocation(on_date) : allocationText(amounts.get(on_date) ?? "0"),
+      ]),
+    );
+    // Record the server baseline before overlaying any newer choices on shared dates.
+    this.ptoSaved = this.ptoSnapshot(trip.counts_as_pto, charges);
+    if (preservePto) {
+      for (const day of Object.keys(charges)) charges[day] = this.charges[day] ?? charges[day];
+    } else {
+      this.ptoEnabled = trip.counts_as_pto;
+    }
+    this.charges = charges;
+    this.meta = {
+      title: trip.title,
+      start_date: trip.start_date,
+      end_date: trip.end_date,
+      status: trip.status,
+      counts_as_pto: trip.counts_as_pto,
+    };
+  }
+  private ptoSnapshot(enabled = this.ptoEnabled, charges = this.charges): string {
+    return JSON.stringify([enabled, charges]);
   }
   get ptoDirty(): boolean {
     return !!this.data() && this.ptoSaved !== this.ptoSnapshot();
@@ -989,7 +995,8 @@ export class TripComponent {
     const tripId = this.id;
     const epoch = this.saveEpoch;
     const token = ++this.inflight;
-    const ptoSnapshot = this.ptoSnapshot();
+    const sentPto = "pto_dates" in body ? this.ptoSnapshot() : null;
+    if (sentPto !== null) this.message.set("");
     const cleaned = Object.fromEntries(
       Object.entries(body).map(([key, value]) => [
         key,
@@ -997,13 +1004,13 @@ export class TripComponent {
       ]),
     );
     this.http
-      .request(method, "/travel/api" + path, { body: cleaned })
+      .request<Trip>(method, "/travel/api" + path, { body: cleaned })
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
-        next: () => {
+        next: (trip) => {
           const current = this.settle(epoch, tripId) && !this.editorDraftMoved(cleaned);
           const latest = token === this.inflight;
-          if (!current) {
+          if (!current || !latest || !this.ownsSession) {
             if (latest && this.sessionActive && this.id === tripId) this.saving.set(false);
             return;
           }
@@ -1013,9 +1020,15 @@ export class TripComponent {
             this.resetFields();
             if (focusOn) this.focusDay(focusOn);
           }
-          if ("pto_dates" in body) this.ptoSaved = ptoSnapshot;
-          this.message.set("Saved.");
-          this.load();
+          if (sentPto !== null && trip?.id === tripId) {
+            // A pending GET may predate this write. Publish the PATCH detail directly.
+            this.cancelLoad();
+            this.applyTrip(trip, sentPto !== this.ptoSnapshot());
+            this.message.set(this.ptoDirty ? "Saved previous selections." : "Saved.");
+          } else {
+            this.message.set("Saved.");
+            this.load();
+          }
         },
         error: (e) => {
           const current = this.settle(epoch, tripId) && !this.editorDraftMoved(cleaned);
@@ -1122,7 +1135,7 @@ export class TripComponent {
   private clearOwnedDrafts(): void {
     this.sessionActive = false;
     this.inflight += 1;
-    this.loadingRequest?.unsubscribe();
+    this.cancelLoad();
     this.dropEditorDraft();
     this.charges = {};
     this.ptoEnabled = true;
@@ -1208,7 +1221,7 @@ export class TripComponent {
     this.charges = { ...this.charges, [choice.on_date]: choice.amount };
   }
   totalPto(): string {
-    return allocationDraft(this.ptoDates(), this.charges, this.ptoEnabled).total;
+    return allocationDraft(this.ptoDates(), this.charges).total;
   }
   weekdays(): void {
     const amounts = { ...this.charges };
@@ -1226,10 +1239,10 @@ export class TripComponent {
       !(await this.confirm.ask(
         "Replace the legacy PTO total?",
         "The recorded " +
-          this.data()!.pto_days_effective +
-          " days will be replaced by " +
-          this.totalPto() +
-          " days on the dates you selected.",
+          daysText(this.data()!.pto_days_effective) +
+          " will be replaced by " +
+          daysText(this.totalPto()) +
+          " on the dates you selected.",
         "Save dated PTO",
         "Keep legacy total",
       ))

@@ -253,6 +253,10 @@ test('a late PTO save keeps the newer choice', async ({ page, request }) => {
   await expect(page.getByRole('button', { name: 'Save PTO dates' })).toBeEnabled();
   await expect(ptoOption(page, '2026-12-12', 'Half')).toBeChecked();
   await expect(ptoOption(page, '2026-12-13', 'Full')).toBeChecked();
+  const section = page.locator('.pto-allocation');
+  await expect(section.getByRole('heading')).toHaveText('PTO · 0.5 days');
+  await expect(section).toContainText('Unsaved selections');
+  await expect(section).toContainText('1.5 PTO days selected.');
   const first = await (await request.get('/travel/api/trips/' + trip.id)).json();
   const firstAmounts = Object.fromEntries(first.pto_dates.map((row) => [row.on_date, row.amount]));
   expect(firstAmounts['2026-12-12']).toBe('0.5');
@@ -260,6 +264,8 @@ test('a late PTO save keeps the newer choice', async ({ page, request }) => {
   await held.done();
   await page.getByRole('button', { name: 'Save PTO dates' }).click();
   await expect(page.locator('main [role=status]')).toContainText('Saved');
+  await expect(section.getByRole('heading')).toHaveText('PTO · 1.5 days');
+  await expect(section).not.toContainText('Unsaved selections');
   const second = await (await request.get('/travel/api/trips/' + trip.id)).json();
   const secondAmounts = Object.fromEntries(second.pto_dates.map((row) => [row.on_date, row.amount]));
   expect(secondAmounts['2026-12-12']).toBe('0.5');

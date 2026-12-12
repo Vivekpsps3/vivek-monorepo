@@ -2,13 +2,13 @@
   <section class="auth-layout" aria-labelledby="signup-title">
     <div class="auth-intro">
       <a class="brand-lockup" [href]="pageHref('login')">Account</a>
-      <h1 id="signup-title">{{ inviteToken ? 'Finish your account' : (policy?.mode === 'closed' ? 'Signup is closed' : 'Create account') }}</h1>
-      @if (mediaNext) {
+      <h1 id="signup-title">{{ inviteToken ? 'Finish your account' : (state === 'closed' ? 'Signup is closed' : 'Create account') }}</h1>
+      @if (ready && mediaNext) {
         <details class="privacy-note">
           <summary>About your passphrase</summary>
           <p>A lost passphrase cannot be reset or used to recover your encrypted finance data.</p>
         </details>
-      } @else {
+      } @else if (ready) {
         <p class="privacy-note">A lost passphrase cannot be reset or used to recover your encrypted finance data.</p>
       }
     </div>
@@ -16,14 +16,10 @@
     <div class="login-panel">
       <ui-card>
         <form class="login-form" novalidate (ngSubmit)="submit()" [attr.aria-busy]="loading">
-          @if (inviteToken) {
+          @if (state === 'enrollment') {
             <p id="signup-invite-identity" class="password-hint">{{ inviteName || 'Your account' }} signs in as <strong>{{ username || '…' }}</strong></p>
-          } @else if (!policy) {
-            <p class="password-hint">Checking whether signup is open.</p>
-          } @else if (policy.mode === 'closed') {
-            <p class="password-hint">Ask an admin for an enrollment link.</p>
-          } @else {
-            @if (policy.invite_code_required) {
+          } @else if (ready) {
+            @if (state === 'invite') {
               <ui-input
                 #inviteField
                 label="Invite code"
@@ -58,7 +54,7 @@
               [(value)]="username"
               />
           }
-          @if (inviteReady || (!inviteToken && policy && policy.mode !== 'closed')) {
+          @if (ready) {
             <ui-input
               #passwordField
               label="Vault passphrase"
@@ -79,11 +75,11 @@
               {{ submitLabel() }}
             </ui-button>
           }
-          @if (inviteToken && error && !inviteReady) {
-            <ui-button type="button" [disabled]="loading" (clicked)="loadInvitation()">Check enrollment link again</ui-button>
-          }
           <p id="signup-error" class="login-error" aria-live="polite" aria-atomic="true">{{ error }}</p>
-          <p class="password-hint" role="status" aria-atomic="true">{{ loading && inviteReady || loading && !inviteToken ? (progressNote || 'Creating your account. Keep this tab open.') : idleNote }}</p>
+          <p class="password-hint" role="status" aria-atomic="true">{{ status }}</p>
+          @if (state === 'unavailable') {
+            <ui-button type="button" (clicked)="retry()">{{ inviteToken ? 'Check enrollment link again' : 'Retry' }}</ui-button>
+          }
         </form>
         <a class="mode-link" [href]="pageHref('login')">Sign in</a>
       </ui-card>
