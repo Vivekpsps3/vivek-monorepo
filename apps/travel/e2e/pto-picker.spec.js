@@ -70,8 +70,8 @@ test('an excluded automatic trip restores its weekdays only after an explicit sa
 
 test('date edits while PTO is off retain half days without a forecast charge', async ({ page, request }) => {
   const policy = await request.put('/travel/api/pto/policy', { data: {
-    accrual_amount: '1', accrual_unit: 'day', accrual_cadence: 'yearly',
-    hours_per_day: '8', balance_days: '10', balance_as_of: '2026-01-01',
+    accrual_amount: '0', accrual_unit: 'day', accrual_cadence: 'yearly',
+    hours_per_day: '8', balance_days: '1', balance_as_of: '2026-01-01',
   } });
   expect(policy.ok(), await policy.text()).toBeTruthy();
   const created = await request.post('/travel/api/trips', { data: {
@@ -96,14 +96,23 @@ test('date edits while PTO is off retain half days without a forecast charge', a
   await section.getByRole('checkbox').check();
   await ptoOption(page, END, 'None').click();
   await expect(section).toContainText('1 PTO day selected.');
+  // A successful write already returns the saved trip, even if reads go down.
+  let reads = 0;
+  await page.route('**' + path, (route) => {
+    if (route.request().method() !== 'GET') return route.continue();
+    reads++;
+    return route.fulfill({ status: 503 });
+  });
   await section.getByRole('button', { name: 'Save PTO dates' }).click();
   await expect(section.getByRole('heading')).toHaveText('PTO · 1 day');
-  await page.reload();
-  await expect(tripHeader(page, 'Porto')).toContainText('PTO · 1 day');
   const saved = await (await request.get(path)).json();
   expect(saved.pto.days).toBe('1');
-  expect(saved.pto.leftover_after).not.toBeNull();
+  expect(saved.pto.leftover_after).toBe('0');
   await expect(section).toContainText('Forecast balance after trip: ' + saved.pto.leftover_after + ' days.');
+  expect(reads).toBe(0);
+  await page.unroute('**' + path);
+  await page.reload();
+  await expect(tripHeader(page, 'Porto')).toContainText('PTO · 1 day');
 });
 
 test('PICK1 a new trip chooses Full, Half, and None and sends that allocation', async ({ page }) => {

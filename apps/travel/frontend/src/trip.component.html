@@ -391,7 +391,7 @@
           @let selected = totalPto();
           <p>{{ selected }} PTO {{ selected === "1" ? "day" : "days" }} selected.</p>
         }
-        @if (!unsaved && trip.pto.leftover_after != null) {
+        @if (!unsaved && trip.pto.leftover_after !== null) {
           <p class="muted">
             Forecast balance after trip: {{ daysText(trip.pto.leftover_after) }}.
           </p>
