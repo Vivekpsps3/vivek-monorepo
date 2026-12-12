@@ -44,7 +44,11 @@ function daysFromNow(days, hour = 9) {
 
 async function seedTrip(request, reminders = []) {
   const created = await request.post('/travel/api/trips', {
-    data: { title: 'Reminders trip', start_date: '2027-01-01', end_date: '2027-01-03' },
+    data: {
+      title: 'Reminders trip',
+      start_date: daysFromNow(30).slice(0, 10),
+      end_date: daysFromNow(32).slice(0, 10),
+    },
   });
   expect(created.ok(), await created.text()).toBeTruthy();
   const trip = await created.json();

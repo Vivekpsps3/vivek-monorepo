@@ -45,9 +45,11 @@ test.describe('Legacy World day and week links', () => {
       await expect(back).toHaveText('Back to Town');
       const box = await back.boundingBox();
       expect(box && box.width >= 44 && box.height >= 44).toBeTruthy();
-      await back.evaluate((element: HTMLElement) => element.focus({ focusVisible: true } as FocusOptions));
-      const outline = await back.evaluate(element => getComputedStyle(element).outlineStyle);
-      expect(outline).not.toBe('none');
+      await back.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await expect(back).toBeFocused();
+      await expect(back).not.toHaveCSS('outline-style', 'none');
       const scan = await new AxeBuilder({ page }).include('app-pixels-day').analyze();
       expect(scan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
       await page.reload();
@@ -57,10 +59,7 @@ test.describe('Legacy World day and week links', () => {
       await page.goForward();
       await expect(page).toHaveURL(url => url.pathname === '/pixels/day' && url.searchParams.get('date') === '2024-02-29');
       if (touch) await back.tap();
-      else {
-        await back.focus();
-        await page.keyboard.press('Enter');
-      }
+      else await back.press('Enter');
       await expect(page).toHaveURL(url => url.pathname === '/town'
         && url.searchParams.get('visit') === '2024-02-29'
         && url.searchParams.get('from') === 'year'
@@ -108,8 +107,7 @@ test.describe('Legacy World day and week links', () => {
     expect(page.url()).not.toContain(SECRET);
     await expect(page.getByText('2023-02-29 is not a date.')).toBeVisible();
     const back = page.locator('[data-legacy-return]');
-    await back.focus();
-    await page.keyboard.press('Enter');
+    await back.press('Enter');
     await expect(page).toHaveURL(url => url.pathname === '/town' && url.searchParams.get('visit') !== '2023-02-29' && url.searchParams.get('visit') !== '2024-02-26');
 
     await page.goto('/town/world?day=&week=2024-02-26');
