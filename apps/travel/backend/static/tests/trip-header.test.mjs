@@ -7,6 +7,14 @@ import {
   transportWhen,
 } from "../../../frontend/src/trip-header.mjs";
 
+test("saved PTO distinguishes exclusion from a counted zero and formats projected days", () => {
+  assert.equal(ptoText({ counts: false, days: "0" }), "PTO off");
+  assert.equal(ptoText({ counts: true, days: "0" }), "PTO · 0 days");
+  assert.equal(ptoText({ counts: true, days: "1.00" }), "PTO · 1 day");
+  assert.equal(ptoText({ counts: true, days: "0.5" }), "PTO · 0.5 days");
+  assert.equal(ptoText({ counts: true, days: "1.35" }), "PTO · 1.35 days");
+});
+
 test("transportWhen same day and overnight and missing side", () => {
   assert.deepEqual(transportWhen("2026-12-12T09:00", "2026-12-12T11:40"), {
     depart: { date: "2026-12-12", time: "09:00" },

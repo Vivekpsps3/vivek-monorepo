@@ -104,8 +104,7 @@ export class PrivateLayoutComponent {
   constructor() {
     const destroy = inject(DestroyRef);
     destroy.onDestroy(() => {
-      this.focusAttempt += 1;
-      clearTimeout(this.focusTimer);
+      this.cancelArrivalFocus();
       this.stopSettingsScroll?.();
       this.tripSpend.stop();
     });
@@ -158,6 +157,24 @@ export class PrivateLayoutComponent {
       if (view) this.settingsReturn = { navigation: event.id, path, top: view.top };
       this.focusArrivedPlace(place, path, !!view && explicitReturn);
     });
+  }
+
+  protected get skipLinkHref(): string {
+    return `${this.router.url.split('#')[0]}#workspace-content`;
+  }
+
+  protected cancelArrivalFocus(): void {
+    this.focusAttempt += 1;
+    clearTimeout(this.focusTimer);
+  }
+
+  protected skipToContent(event: MouseEvent, workspace: HTMLElement): void {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // Keep the same history entry and any guarded draft, even on a fragment URL.
+    event.preventDefault();
+    this.cancelArrivalFocus();
+    workspace.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   /** Angular's in-memory scroll map starts over after a refresh in Settings. */

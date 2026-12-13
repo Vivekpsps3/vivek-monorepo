@@ -18,6 +18,58 @@ test('public pages prerender meaningful HTML and never request private APIs', as
   expect((await request.get('/unknown-page')).status()).toBe(404);
 });
 
+test('Skip to content keeps the current task, filters and unsaved PTO draft', async ({ page, request }) => {
+  expect((await request.post('/e2e/reset')).ok()).toBeTruthy();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/hub/agenda?date=2026-08-01&sources=media');
+  const documents: string[] = [];
+  page.on('request', request => {
+    if (request.resourceType() === 'document') documents.push(request.url());
+  });
+  const apps = page.getByRole('navigation', { name: 'Apps', exact: true });
+  const toggle = apps.getByRole('button', { name: /Switch apps and destinations/ });
+  const skip = page.getByRole('link', { name: 'Skip to content', exact: true });
+  async function skipHeader(next: Locator) {
+    const url = page.url();
+    await apps.getByRole('link', { name: 'Hub', exact: true }).press('Shift+Tab');
+    await expect(skip).toBeFocused();
+    await expect(skip).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#workspace-content')).toBeFocused();
+    await expect(page).toHaveURL(url);
+    await expect(next).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await page.keyboard.press('Tab');
+    await expect(next).toBeFocused();
+    expect(documents).toEqual([]);
+  }
+
+  const travel = page.getByRole('button', { name: 'Travel', exact: true });
+  await expect(travel).toHaveAttribute('aria-pressed', 'false');
+  await skipHeader(page.getByRole('button', { name: 'Quick add' }));
+  await expect(travel).toHaveAttribute('aria-pressed', 'false');
+
+  await toggle.click();
+  await apps.getByRole('link', { name: 'All items', exact: true }).click();
+  const query = page.getByRole('searchbox', { name: 'Search your library' });
+  await query.fill('Dune');
+  await query.press('Enter');
+  await expect(page).toHaveURL(/q=Dune/);
+  await skipHeader(page.getByRole('link', { name: 'Now', exact: true }));
+  await expect(query).toHaveValue('Dune');
+
+  await toggle.click();
+  await apps.getByRole('link', { name: 'PTO', exact: true }).click();
+  const balance = page.getByLabel('Starting balance');
+  await balance.fill('48');
+  await skipHeader(page.getByRole('link', { name: 'Trips', exact: true }));
+  await expect(balance).toHaveValue('48');
+  await page.goBack();
+  await page.getByRole('button', { name: 'Keep editing' }).click();
+  await expect(page).toHaveURL(/\/travel\/pto$/);
+  await expect(balance).toHaveValue('48');
+});
+
 type CryptoOperation = 'keys' | 'encrypt' | 'decrypt';
 
 async function holdDemoCrypto(page: Page) {

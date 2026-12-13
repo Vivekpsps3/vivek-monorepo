@@ -1,5 +1,5 @@
 /** Pure helpers for the trip page header and transport rows. */
-import { formatDays } from "./labels.mjs";
+import { daysText } from "./labels.mjs";
 
 export function showSubtitle(title, cities) {
   const list = cities ?? [];
@@ -17,9 +17,9 @@ export function nightsWord(nights) {
   return `${count} nights`;
 }
 
-export function ptoText(value) {
-  const clean = formatDays(value) || "0";
-  return clean === "1" ? "1 PTO day" : `${clean} PTO days`;
+/** The projection counts leave. The stored allocation survives turning PTO off. */
+export function ptoText({ counts, days }) {
+  return counts ? `PTO · ${daysText(days)}` : "PTO off";
 }
 
 function parseWhen(value) {

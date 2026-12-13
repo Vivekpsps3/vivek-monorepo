@@ -59,12 +59,6 @@ export function isEmpty(home) {
   return !(home.in_progress?.length ?? 0) && !(home.upcoming?.length ?? 0);
 }
 
-/** "2 days PTO" / "0.5 days PTO" / "0 days PTO" for a trip card. */
-export function cardPtoText(trip) {
-  const text = daysText(trip?.pto_days_effective);
-  return text ? `${text} PTO` : "";
-}
-
 const PLACE_LABEL = { city: "City", airport: "Airport", lodging: "Lodging" };
 
 function coordinate(value, limit) {

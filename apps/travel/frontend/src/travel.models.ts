@@ -144,7 +144,7 @@ export interface Trip {
   span_days: number;
   nights: number;
   counts_as_pto: boolean;
-  pto_mode: string;
+  pto_mode: string | null;
   pto_days_effective: string;
   pto_dates: PtoDate[];
   stays: Stay[];
@@ -220,9 +220,9 @@ export interface Trip {
   pto: {
     configured: boolean;
     days: string;
-    balance_after?: string;
-    balance_before?: string;
-    negative?: boolean;
+    counts: boolean;
+    auto: boolean;
+    leftover_after: string | null;
     conflicts: {
       on_date: string;
       amount: string;

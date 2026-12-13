@@ -102,7 +102,7 @@ test('a leap-day trip keeps February 29 and weekday PTO across March', async ({ 
   const saved = header(page, 'Reykjavik');
   await expect(saved).toContainText(formatDateRange('2028-02-29', '2028-03-01'));
   await expect(saved).toContainText('· 1 night ·');
-  await expect(saved).toContainText('2 PTO days');
+  await expect(saved).toContainText('PTO · 2 days');
   await page.getByText('PTO · 2 days', { exact: true }).click();
   await expectChoice(page, '2028-02-29', 'Full');
   await expectChoice(page, '2028-03-01', 'Full');
@@ -115,7 +115,7 @@ test('a half-day PTO choice saves as 0.5', async ({ page }) => {
   await expectChoice(page, '2026-12-15', 'Half');
   await expect(page.getByText('0.5 PTO days selected.')).toBeVisible();
   await page.getByRole('button', { name: 'Save trip', exact: true }).click();
-  await expect(header(page, 'Coimbra')).toContainText('0.5 PTO days');
+  await expect(header(page, 'Coimbra')).toContainText('PTO · 0.5 days');
   await page.getByText('PTO · 0.5 days', { exact: true }).click();
   await expectChoice(page, '2026-12-15', 'Half');
 });

@@ -29,8 +29,7 @@ function home(overrides: Record<string, unknown> = {}) {
         end_date: "2026-11-14",
         phase: "upcoming",
         cities: ["Kyoto"],
-        pto_days_effective: "2",
-        pto: { conflicts: [] },
+        pto: { counts: true, days: "2", conflicts: [] },
         next_action: "Review the plan",
         days_until: 2,
         budget: {
@@ -107,6 +106,7 @@ describe("TravelComponent time off", () => {
     const card = fixture.nativeElement.querySelector(".trip-card") as HTMLElement;
     expect(card.textContent).toContain("€");
     expect(card.textContent).toContain("Kyoto");
+    expect(card.textContent).toContain("PTO · 2 days");
     const forecast = section.querySelector('a[href="/travel/pto"]') as HTMLAnchorElement;
     expect(forecast.textContent).toContain("View forecast");
     expect(card.textContent).toContain("Upcoming");
@@ -142,8 +142,8 @@ describe("TravelComponent time off", () => {
             end_date: "2026-12-03",
             phase: "upcoming",
             cities: [],
-            pto_days_effective: "0",
-            pto: { conflicts: [] },
+            pto_days_effective: "2",
+            pto: { counts: false, days: "0", conflicts: [] },
             next_action: "Review the plan",
             days_until: 11,
             budget: { currencies: [] },
@@ -156,6 +156,7 @@ describe("TravelComponent time off", () => {
     fixture.detectChanges();
     const text = fixture.nativeElement.textContent as string;
     expect(text).toContain("Paper week");
+    expect(text).toContain("PTO off");
     expect(text).toContain("No destination saved.");
     expect(text).not.toContain("Kyoto");
   });

@@ -17,7 +17,7 @@ test('a Saturday to Sunday trip saves with weekends left off PTO', async ({ page
   await expectNotPto(page, '2026-11-08');
   await page.getByRole('button', { name: 'Save trip', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Honolulu', exact: true })).toBeVisible();
-  await expect(tripHeader(page, 'Honolulu')).toContainText('0 PTO days');
+  await expect(tripHeader(page, 'Honolulu')).toContainText('PTO · 0 days');
   await page.getByText('PTO · 0 days', { exact: true }).click();
   await expectNotPto(page, '2026-11-07');
   await expectNotPto(page, '2026-11-08');
