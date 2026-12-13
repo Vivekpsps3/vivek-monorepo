@@ -88,10 +88,22 @@
 @if (activeTool === 'debt-payoff') {
   <ui-card [title]="'Debt payoff'" class="tool-card-wide">
 
+    @let payoff = debtPayoff(debt);
+    @if (payoff.kind === 'missing-balance') {
+      <p class="projection-note" role="status">
+        @if (selectedDebtLiabilityId !== null) {
+          This liability has no balance to pay off.
+        } @else if (inputs?.liability_sources?.length) {
+          Enter a balance above $0 or choose a saved liability.
+        } @else {
+          Enter a balance above $0 to estimate your payoff.
+        }
+      </p>
+    }
     <div class="tool-form-grid">
       <label class="mc-field mc-field--wide">
         <span>Use a saved liability (optional)</span>
-        <select name="selecteddebtliabilityid" [value]="selectedDebtLiabilityId ?? ''" (change)="selectDebtLiability($any($event.target).value)">
+        <select name="selecteddebtliabilityid" [ngModel]="selectedDebtLiabilityId ?? ''" (ngModelChange)="selectDebtLiability($event)">
           <option value="">Manual debt estimate</option>
           @for (liability of inputs?.liability_sources || []; track liability.id) {
             <option [value]="liability.id">{{ liability.name }} · {{ formatActual(liability.balance_owed) }} · as of {{ liability.as_of_date | appDate }}</option>
@@ -101,44 +113,58 @@
       </label>
       <label class="mc-field">
         <span>Debt name</span>
-        <input name="name" type="text" [ngModel]="debt.name" (ngModelChange)="patchDebt({ name: $event })" [disabled]="selectedDebtLiabilityId != null" />
+        <input name="name" type="text" [ngModel]="debt.name" (ngModelChange)="patchDebt({ name: $event })" [disabled]="selectedDebtLiabilityId !== null" />
       </label>
       <label class="mc-field">
         <span>Balance</span>
-        <input name="balance" type="number" min="0" step="100" [ngModel]="debt.balance" (ngModelChange)="patchDebt({ balance: numberOrZero($event) })" [disabled]="selectedDebtLiabilityId != null" />
+        <input name="balance" type="number" min="0" step="0.01" [ngModel]="debt.balance" (ngModelChange)="patchDebt({ balance: numberOrZero($event) })" [disabled]="selectedDebtLiabilityId !== null" />
       </label>
+    </div>
+    @if (debtSourceMessage) { <p class="mc-help" role="status">{{ debtSourceMessage }}</p> }
+    <fieldset class="debt-assumptions tool-form-grid">
+      <legend>Adjustable assumptions</legend>
       <label class="mc-field">
         <span>APR (%)</span>
         <input name="apr" type="number" min="0" max="100" step="0.5" [ngModel]="asPercent(debt.apr)" (ngModelChange)="patchDebt({ apr: fromPercent($event) })" />
       </label>
       <label class="mc-field">
         <span>Minimum payment</span>
-        <input name="minimumPayment" type="number" min="0" step="25" [ngModel]="debt.minimumPayment" (ngModelChange)="patchDebt({ minimumPayment: numberOrZero($event) })" />
+        <input name="minimumPayment" type="number" min="0" step="0.01" [ngModel]="debt.minimumPayment" (ngModelChange)="patchDebt({ minimumPayment: numberOrZero($event) })" />
       </label>
       <label class="mc-field">
         <span>Extra payment</span>
-        <input name="extraPayment" type="number" min="0" step="25" [ngModel]="debt.extraPayment" (ngModelChange)="patchDebt({ extraPayment: numberOrZero($event) })" />
+        <input name="extraPayment" type="number" min="0" step="0.01" [ngModel]="debt.extraPayment" (ngModelChange)="patchDebt({ extraPayment: numberOrZero($event) })" />
       </label>
-    </div>
-    @if (debtSourceMessage) { <p class="mc-help" role="status">{{ debtSourceMessage }}</p> }
+    </fieldset>
     <p class="projection-note">{{ projectedNote }}</p>
-    <section class="tool-results-grid">
-      <div>
-        <span>Monthly payment</span>
-        <strong>{{ formatMoney(debtMonthlyPayment()) }}</strong>
-      </div>
-      <div>
-        <span>Payoff timeline</span>
-        <strong>{{ debtPayoffMonths() ?? 'No estimate' }} months</strong>
-      </div>
-      <div>
-        <span>Payoff date</span>
-        <strong>{{ debtPayoffDate() }}</strong>
-      </div>
-      <div>
-        <span>Total interest</span>
-        <strong>{{ formatMoney(debtTotalInterest()) }}</strong>
-      </div>
-    </section>
+    @if (payoff.kind === 'estimate') {
+      <section class="tool-results-grid" aria-label="Debt payoff estimate">
+        <div>
+          <span>Assumed monthly payment</span>
+          <strong>{{ formatActual(payoff.monthlyPayment) }}</strong>
+        </div>
+        <div>
+          <span>Payoff timeline</span>
+          <strong>{{ plural(payoff.months, 'month') }}</strong>
+        </div>
+        <div>
+          <span>Payoff date</span>
+          <strong>{{ debtPayoffDate(payoff.months) }}</strong>
+        </div>
+        <div>
+          <span>Total interest</span>
+          <strong>{{ formatMoney(payoff.interest) }}</strong>
+        </div>
+      </section>
+    } @else if (payoff.kind !== 'missing-balance') {
+      <p class="projection-note" role="status">
+        @switch (payoff.kind) {
+          @case ('invalid-apr') { Enter an APR between 0% and 100%. }
+          @case ('invalid-payment') { Enter a positive monthly payment. Neither payment can be negative. }
+          @case ('interest-only') { The balance won’t go down. Increase your monthly payment above the monthly interest. }
+          @case ('beyond-limit') { Payoff would take more than 50 years. Try a higher monthly payment. }
+        }
+      </p>
+    }
   </ui-card>
 }

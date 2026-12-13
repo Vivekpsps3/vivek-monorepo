@@ -25,8 +25,6 @@ apps/finance/frontend/src/app/income/income-editor.component.spec.ts	@typescript
 apps/finance/frontend/src/app/income/income.component.ts	@angular-eslint/prefer-inject	5
 apps/finance/frontend/src/app/investment-insights/investment-insights.component.spec.ts	@typescript-eslint/no-explicit-any	2
 apps/finance/frontend/src/app/investment-insights/investment-insights.component.ts	@angular-eslint/prefer-inject	2
-apps/finance/frontend/src/app/planning/planning-quick-tools.component.html	@angular-eslint/template/eqeqeq	2
-apps/finance/frontend/src/app/planning/planning.component.html	@angular-eslint/template/eqeqeq	1
 apps/finance/frontend/src/app/planning/planning.component.spec.ts	@typescript-eslint/no-explicit-any	7
 apps/finance/frontend/src/app/planning/planning.component.ts	@angular-eslint/prefer-inject	5
 apps/finance/frontend/src/app/portfolio/portfolio.component.html	@angular-eslint/template/eqeqeq	8

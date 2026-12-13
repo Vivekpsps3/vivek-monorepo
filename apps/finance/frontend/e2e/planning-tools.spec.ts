@@ -68,6 +68,59 @@ test('each planning tool reloads its inputs and a projection leaves balances unc
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test('debt estimates require a balance and clear when payments cannot reduce it', async ({ page }) => {
+  const vault = await syntheticVault(page, {});
+  await vault.open('/planning/debt');
+  const balance = page.getByLabel('Balance', { exact: true });
+  const estimate = page.getByRole('region', { name: 'Debt payoff estimate' });
+  await expect(page.getByText('Enter a balance above $0 to estimate your payoff.')).toBeVisible();
+  await expect(page.getByText('Planning uses your balances, pay and bills')).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'Adjustable assumptions' })).toBeVisible();
+  await expect(balance).toHaveValue('0');
+  await expect(estimate).toHaveCount(0);
+  await balance.fill('400');
+  await expect(estimate.getByText('1 month', { exact: true })).toBeVisible();
+  await expect(estimate).toContainText('Nov 2026');
+  await balance.fill('100000');
+  await expect(page.getByText(/above the monthly interest/)).toBeVisible();
+  await expect(estimate).toHaveCount(0);
+  await page.getByLabel('APR (%)').fill('0');
+  await expect(estimate).toContainText('200 months');
+  await balance.clear();
+  await expect(estimate).toHaveCount(0);
+  await expect(page.getByText(/Enter a balance above/)).toBeVisible();
+  expect(vault.data('liabilities')).toEqual([]);
+});
+
+test('using a saved liability is explicit, read-only and reversible', async ({ page }) => {
+  const vault = await syntheticVault(page, { liabilities: seed.liabilities });
+  const original = vault.data('liabilities');
+  await vault.open('/planning/debt');
+  const source = page.getByRole('combobox', { name: /Use a saved liability/ });
+  const balance = page.getByLabel('Balance', { exact: true });
+  const estimate = page.getByRole('region', { name: 'Debt payoff estimate' });
+  await expect(source).toHaveValue('');
+  await expect(balance).toHaveValue('0');
+  await source.selectOption({ index: 1 });
+  await expect(balance).toBeDisabled();
+  await expect(balance).toHaveValue('400');
+  await expect(estimate).toContainText('1 month');
+  await page.getByLabel('Extra payment', { exact: true }).fill('0');
+  await expect(estimate).toContainText('2 months');
+  await vault.reload();
+  await expect(source).not.toHaveValue('');
+  await expect(estimate).toContainText('2 months');
+  await source.selectOption('');
+  await expect(balance).toBeEnabled();
+  await expect(balance).toHaveValue('0');
+  await expect(page.getByText('Enter a balance above $0 or choose a saved liability.')).toBeVisible();
+  await expect(estimate).toHaveCount(0);
+  await balance.fill('0');
+  await expect(estimate).toHaveCount(0);
+  expect(vault.data('liabilities')).toEqual(original);
+  expect(vault.mutations).toEqual([]);
+});
+
 test('a failed stock lookup keeps the ticker, and lock clears a retirement draft', async ({ page }) => {
   await page.route('**/api/market/research/batch', route => route.fulfill({ status: 500, body: '{}' }));
   const vault = await syntheticVault(page, seed);

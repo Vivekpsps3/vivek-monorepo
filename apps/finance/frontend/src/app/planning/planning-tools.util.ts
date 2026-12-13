@@ -7,7 +7,8 @@ export interface SavingsGoalInputs {
 
 export interface DebtPayoffInputs {
   balance: number;
-  monthlyPayment: number;
+  minimumPayment: number;
+  extraPayment: number;
   apr: number;
 }
 
@@ -38,36 +39,32 @@ export function calculateGoalProjectedValue(inputs: SavingsGoalInputs): number {
     + contribution * ((Math.pow(1 + monthlyReturn, months) - 1) / monthlyReturn);
 }
 
-export function calculateDebtPayoffMonths(inputs: DebtPayoffInputs): number | null {
-  const balance = Number(inputs.balance);
-  const payment = Number(inputs.monthlyPayment);
-  const rate = Number(inputs.apr) / 12;
-  if (![balance, payment, rate].every(Number.isFinite) || balance <= 0 || payment <= 0 || rate < 0) {
-    return null;
+type DebtPayoff =
+  | { kind: 'missing-balance' | 'invalid-apr' | 'invalid-payment' | 'interest-only' | 'beyond-limit' }
+  | { kind: 'estimate'; months: number; monthlyPayment: number; interest: number };
+
+export function calculateDebtPayoff({ balance, apr, minimumPayment, extraPayment }: DebtPayoffInputs): DebtPayoff {
+  if (!Number.isFinite(balance) || balance <= 0) return { kind: 'missing-balance' };
+  if (!Number.isFinite(apr) || apr < 0 || apr > 1) return { kind: 'invalid-apr' };
+  const monthlyPayment = minimumPayment + extraPayment;
+  if (!Number.isFinite(monthlyPayment) || minimumPayment < 0 || extraPayment < 0 || monthlyPayment <= 0) {
+    return { kind: 'invalid-payment' };
   }
-  if (payment <= balance * rate) return null;
+
+  const rate = apr / 12;
+  if (monthlyPayment <= balance * rate) return { kind: 'interest-only' };
 
   let remaining = balance;
-  let months = 0;
-  while (remaining > 0 && months < 600) {
-    remaining = remaining * (1 + rate) - payment;
-    months += 1;
-  }
-  return months >= 600 ? null : months;
-}
-
-export function calculateDebtTotalInterest(inputs: DebtPayoffInputs): number | null {
-  const months = calculateDebtPayoffMonths(inputs);
-  if (months == null) return null;
-  let remaining = Number(inputs.balance);
   let interest = 0;
-  const rate = Number(inputs.apr) / 12;
-  for (let month = 0; month < months && remaining > 0; month += 1) {
+  for (let months = 1; months <= 600; months++) {
     const charge = remaining * rate;
     interest += charge;
-    remaining = Math.max(0, remaining + charge - Number(inputs.monthlyPayment));
+    remaining += charge - monthlyPayment;
+    // Carry full precision for interest, but a balance that rounds to zero
+    // cents must not add another month to the payoff date.
+    if (Math.round(remaining * 100) <= 0) return { kind: 'estimate', months, monthlyPayment, interest };
   }
-  return interest;
+  return { kind: 'beyond-limit' };
 }
 
 /** Returns the displayed payoff month without JavaScript's month-end rollover. */
