@@ -36,10 +36,24 @@
 
 .backup-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   margin-top: var(--space-4);
 }
 
+.task-actions {
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+}
+
+.task-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.task-actions,
 .backup-actions {
   display: flex;
   flex-wrap: wrap;

@@ -1,12 +1,12 @@
 # Settings
 
-The [registry](settings.registry.ts) owns mounted sections. Link existing app-owned
-editors and security/export controls rather than copying their forms. Keep the
-grouped index at `/settings` and its deep links in the document manifest.
-Flight schedules mount the Travel-owned settings editor used by transport.
-Account-menu entry carries the allowlisted, owner-bound ReturnContext through
-section links. Keep the explicit task return alongside section navigation.
-Direct or expired entries return to Hub.
+The [registry](settings.registry.ts) mounts sections. Link existing app editors
+and security/export controls. Keep the grouped `/settings` index and manifest
+deep links. Flight schedules use Travel’s transport editor.
+Account and Imports carry owner-bound ReturnContext through sections.
+Keep explicit returns alongside navigation. Direct or expired entries return to Hub.
+Finance `task` links select backup, restore or passphrase across unlock.
+Navigation never submits forms. Clear drafts when tasks change.
 
 [Calendar subscriptions](calendar-section.component.ts) manage the identity-owned
 `/api/account/calendar-feeds` lifecycle. Raw URLs are one-time disclosures: keep

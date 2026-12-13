@@ -39,6 +39,7 @@ export class SettingsShellComponent {
     const path = this.returns.settingsOrigin()?.path ?? '/hub';
     const pathname = path.split('?')[0];
     if (/^\/travel\/trips\/\d+$/.test(pathname)) return { path, label: 'Back to trip' };
+    if (pathname === '/finance/imports') return { path, label: 'Back to Imports' };
     if (pathname === '/media/library') return { path, label: 'Back to Media library' };
     if (/^\/town\/(?:home\/|hall$|library$)/.test(pathname)) return { path, label: 'Back to Town room' };
     const area = pathname.split('/')[1] ?? '';

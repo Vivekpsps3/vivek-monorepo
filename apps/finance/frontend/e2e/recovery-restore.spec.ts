@@ -88,6 +88,25 @@ test('replace offers a pre-import backup, requires typed confirmation, and activ
   for (const [name, rows] of original) expect(vault.data(name)).toEqual(rows);
 });
 
+test('a targeted replacement can save a pre-restore backup without losing its preview', async ({ page }) => {
+  const vault = await settings(page);
+  vault.seedRecoveryMarkers();
+  const file = await exportFile(page);
+  await page.goto('/settings/finance?task=restore');
+  await preview(page, file, 'replace');
+  const confirm = page.getByLabel('Type REPLACE to confirm', { exact: true });
+  await confirm.fill('REP');
+  await expect(page.getByLabel('Current vault passphrase')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Create pre-restore backup' }).click();
+  await expect(page.getByLabel('Current vault passphrase')).toBeFocused();
+  await exportFile(page);
+  await expect(confirm).toHaveValue('REP');
+  await expect(page.getByRole('region', { name: 'Restore collection preview' })).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel restore' }).click();
+  await expect(page.getByLabel('Current vault passphrase')).toHaveCount(0);
+  expect(vault.mutations.filter(row => row.path.includes('/restore/'))).toHaveLength(0);
+});
+
 test('wrong password, tamper, unknown version and oversized file have zero mutating requests', async ({ page }) => {
   const vault = await settings(page); vault.seedRecoveryMarkers(); const file = await exportFile(page);
   const outer = JSON.parse(file.toString()); outer.header.version = 99;

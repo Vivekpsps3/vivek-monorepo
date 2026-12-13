@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { SESSION_CONTEXT, ToastService } from '@vivek/ui';
 import { BehaviorSubject } from 'rxjs';
-import { loadMarketRefreshCoordinatorService } from '../../../../finance/frontend/src/public-api';
+import { loadMarketRefreshCoordinatorService, type RecoveryRestorePlan } from '../../../../finance/frontend/src/public-api';
 import { FinanceService,VaultService } from '../../../../finance/frontend/src/testing';
 import { FinanceSectionComponent } from './finance-section.component';
 
@@ -39,6 +39,58 @@ describe('FinanceSectionComponent', () => {
     fixture.detectChanges();
     return { fixture, lock: vault.lock, change, users, session };
   }
+
+  it('defaults to the overview for ambiguous tasks and resets fields when switching tasks in place', async () => {
+    const { fixture, change } = await setup(true);
+    await fixture.whenStable();
+    const router = TestBed.inject(Router);
+    const component = fixture.componentInstance;
+    const root = fixture.nativeElement as HTMLElement;
+    const navigate = async (query: string) => {
+      await router.navigateByUrl('/?task=' + query);
+      fixture.detectChanges();
+      await fixture.whenStable();
+    };
+    for (const query of ['other', 'backup&task=restore']) {
+      await navigate(query);
+      expect(root.querySelector('h1')?.textContent).toBe('Finance');
+      expect(root.querySelectorAll('form').length).toBe(3);
+    }
+    await navigate('restore');
+    expect(root.querySelectorAll('form').length).toBe(1);
+    expect(root.querySelector('input[type=file]')).not.toBeNull();
+    component.restoreFile = new File(['synthetic'], 'private.vvr');
+    component.restorePassword = 'synthetic';
+    component.restoreMode = 'replace';
+    await navigate('backup');
+    expect(component.restoreFile).toBeNull();
+    expect(component.restorePassword).toBe('');
+    expect(component.restoreMode).toBe('merge');
+    component.currentPassphrase = component.backupPassword = component.backupConfirm = 'synthetic';
+    await navigate('passphrase');
+    expect(component.currentPassphrase + component.backupPassword + component.backupConfirm).toBe('');
+    expect(root.querySelector('#passphrase-current')).not.toBeNull();
+    expect(change).not.toHaveBeenCalled();
+  });
+
+  it('keeps a new restore busy when an interrupted staging request settles after a task change', async () => {
+    const { fixture } = await setup(true);
+    await fixture.whenStable();
+    const component = fixture.componentInstance;
+    const plan = jasmine.createSpyObj<RecoveryRestorePlan>('plan', ['stage', 'dispose']);
+    let release!: () => void;
+    plan.stage.and.returnValue(new Promise<void>(resolve => { release = resolve; }));
+    component.restorePlan = plan;
+    const staging = component.stageRestore();
+    await TestBed.inject(Router).navigateByUrl('/?task=backup');
+    expect(plan.dispose).toHaveBeenCalled();
+    await TestBed.inject(Router).navigateByUrl('/?task=restore');
+    component.restoreBusy = true;
+    release();
+    await staging;
+    expect(component.restoreBusy).toBeTrue();
+    expect(component.restoreStatus).toBe('');
+  });
 
   it('shows the locked state and no lock button while the vault is locked', async () => {
     const { fixture } = await setup(false);
@@ -140,6 +192,9 @@ describe('FinanceSectionComponent', () => {
       let release!: () => void; change.and.returnValue(new Promise<void>(resolve => { release = resolve; }));
       const component = fixture.componentInstance;
       component.changeCurrent = 'current synthetic passphrase'; component.changeNext = 'next synthetic passphrase'; component.changeConfirm = component.changeNext;
+      component.restoreFile = new File(['sample'], 'synthetic.vvr');
+      component.restorePassword = component.backupPassword = component.restoreConfirmation = 'private';
+      component.restoreAcknowledged = true;
       const pending = component.changePassphrase();
       const signal = change.calls.mostRecent().args[2] as AbortSignal;
       if (interruption === 'lock') lock();
@@ -147,6 +202,9 @@ describe('FinanceSectionComponent', () => {
       if (interruption === 'same-owner revision') { session.revision++; users.next({ id: 1 }); }
       if (interruption === 'destroy') fixture.destroy();
       expect(component.changeCurrent + component.changeNext + component.changeConfirm).toBe(''); expect(signal.aborted).toBeTrue();
+      expect(component.restoreFile).toBeNull();
+      expect(component.restorePassword + component.backupPassword + component.restoreConfirmation).toBe('');
+      expect(component.restoreAcknowledged).toBeFalse();
       release(); await pending;
       expect(component.changeError).toBe(''); expect(component.changeBusy).toBeFalse();
       expect(TestBed.inject(ToastService).success).not.toHaveBeenCalled();

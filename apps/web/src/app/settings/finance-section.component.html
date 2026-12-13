@@ -1,108 +1,121 @@
-<h1>Finance</h1>
+<h1 #heading tabindex="-1">{{ task?.title ?? 'Finance' }}</h1>
 @if (locked) {
-  <ui-state state="locked" thing="settings" next="/settings/finance" />
+  <ui-state state="locked" thing="settings" [next]="next" [unlockState]="returns.link(next)" />
 } @else if (locked === false) {
-  <ui-card>
-    <ui-button type="button" variant="secondary" (clicked)="lock()">Lock Finance</ui-button>
-    <fieldset class="settings-row">
-      <legend>Lock Finance automatically</legend>
-      @for (choice of autoLockChoices; track choice.value) {
-        <label class="settings-radio">
-          <input
-            type="radio"
-            name="finance-auto-lock"
-            [value]="choice.value"
-            [checked]="autoLock === choice.value"
-            [attr.aria-describedby]="'finance-auto-lock-help'"
-            (change)="setAutoLock(choice.value)" />
-          {{ choice.label }}
-        </label>
-      }
-      <p class="settings-help" id="finance-auto-lock-help">Finance locks after this long without activity in any tab. You'll need your passphrase to unlock it.</p>
-    </fieldset>
-  </ui-card>
-  <ui-card>
-    <h2>Change vault passphrase</h2>
-    <p class="settings-help" id="passphrase-help">Use 12–1,024 characters. Your records stay encrypted with the same keys. Passphrases are verified only in this browser. After success, Finance locks in participating tabs and other browser sessions sign out. Keep your new passphrase: it cannot be reset.</p>
-    <form class="backup-form" (submit)="$event.preventDefault(); changePassphrase()" novalidate aria-describedby="passphrase-help" [attr.aria-busy]="changeBusy">
-      <ui-input #changeCurrentControl inputId="passphrase-current" label="Current passphrase" type="password" autocomplete="current-password" [disabled]="changeBusy" [invalid]="changeInvalid === 'current'" [describedBy]="changeError ? 'passphrase-error' : undefined" [(value)]="changeCurrent" />
-      <ui-input #changeNextControl inputId="passphrase-next" label="New passphrase" type="password" autocomplete="new-password" [disabled]="changeBusy" [invalid]="changeInvalid === 'next'" [describedBy]="changeError ? 'passphrase-error' : undefined" [(value)]="changeNext" />
-      <ui-input #changeConfirmControl inputId="passphrase-confirm" label="Confirm new passphrase" type="password" autocomplete="new-password" [disabled]="changeBusy" [invalid]="changeInvalid === 'confirm'" [describedBy]="changeError ? 'passphrase-error' : undefined" [(value)]="changeConfirm" />
-      @if (changeError) { <p id="passphrase-error" class="form-error" role="alert" tabindex="-1" #changeAlert>{{ changeError }}</p> }
-      <ui-button type="submit" [disabled]="changeBusy || backupBusy || restoreBusy" [busy]="changeBusy">Change passphrase</ui-button>
-    </form>
-  </ui-card>
-  <ui-card>
-    <h2>Encrypted recovery backup</h2>
-    <p class="settings-help" id="backup-help">Save every vault collection, including Finance and Health, in one encrypted file. Keep the file and its separate backup password: both are needed to restore. Your current passphrase verifies this action locally. CSV downloads remain separate conveniences.</p>
-    <form class="backup-form" (submit)="$event.preventDefault(); createBackup()" aria-describedby="backup-help" [attr.aria-busy]="backupBusy">
-      <ui-input #backupCurrent label="Current vault passphrase" type="password" autocomplete="current-password" [disabled]="backupBusy || changeBusy" [describedBy]="backupError ? 'backup-error' : undefined" [(value)]="currentPassphrase" />
-      <ui-input label="Backup password" type="password" autocomplete="new-password" [disabled]="backupBusy || changeBusy" [describedBy]="backupError ? 'backup-error' : undefined" [(value)]="backupPassword" />
-      <ui-input label="Confirm backup password" type="password" autocomplete="new-password" [disabled]="backupBusy || changeBusy" [describedBy]="backupError ? 'backup-error' : undefined" [(value)]="backupConfirm" />
-      <p class="settings-help">Choose at least 12 characters. This password protects the file independently of your vault passphrase; reusing it is your choice. Maximum: 10,000 records and 16 MiB of recovery data. No partial backup is downloaded.</p>
-      @if (backupError) {
-        <p id="backup-error" class="form-error" role="alert" tabindex="-1" #backupAlert>{{ backupError }}</p>
-      }
-      <div class="backup-actions">
-        <ui-button type="submit" [disabled]="backupBusy || changeBusy" [busy]="backupBusy">Download encrypted backup</ui-button>
-        @if (backupBusy) {
-          <ui-button type="button" variant="secondary" (clicked)="cancelBackup()">Cancel backup</ui-button>
+  @if (!task) {
+    <ui-card>
+      <ui-button type="button" variant="secondary" (clicked)="lock()">Lock Finance</ui-button>
+      <fieldset class="settings-row">
+        <legend>Lock Finance automatically</legend>
+        @for (choice of autoLockChoices; track choice.value) {
+          <label class="settings-radio">
+            <input
+              type="radio"
+              name="finance-auto-lock"
+              [value]="choice.value"
+              [checked]="autoLock === choice.value"
+              [attr.aria-describedby]="'finance-auto-lock-help'"
+              (change)="setAutoLock(choice.value)" />
+            {{ choice.label }}
+          </label>
         }
-      </div>
-      <p class="settings-help" role="status">{{ backupStatus }}</p>
-    </form>
-  </ui-card>
-  <ui-card>
-    <h2>Restore encrypted backup</h2>
-    <p class="settings-help" id="restore-help">Open a recovery file with its backup password. Validation happens in this browser before any writes. Merge keeps existing record IDs; replace applies the complete backup to this signed-in vault.</p>
-    @if (!restorePlan) {
-      <form class="backup-form" (submit)="$event.preventDefault(); previewRestore()" aria-describedby="restore-help">
-        <label class="settings-help">Encrypted backup file <input #restoreFileControl type="file" accept=".vvr,application/json" [disabled]="restoreBusy || changeBusy" (change)="selectRestoreFile($event)" /></label>
-        <ui-input label="Restore backup password" type="password" autocomplete="off" [disabled]="restoreBusy || changeBusy" [(value)]="restorePassword" />
-        <fieldset class="settings-row">
-          <legend>Restore mode</legend>
-          <label class="settings-radio"><input type="radio" name="restore-mode" value="merge" [checked]="restoreMode === 'merge'" [disabled]="restoreBusy || changeBusy" (change)="restoreMode = 'merge'" /> Merge: skip existing IDs</label>
-          <label class="settings-radio"><input type="radio" name="restore-mode" value="replace" [checked]="restoreMode === 'replace'" [disabled]="restoreBusy || changeBusy" (change)="restoreMode = 'replace'" /> Replace the active vault</label>
-        </fieldset>
-        <ui-button type="submit" [disabled]="restoreBusy || changeBusy" [busy]="restoreBusy">Preview encrypted backup</ui-button>
+        <p class="settings-help" id="finance-auto-lock-help">Finance locks after this long without activity in any tab. You'll need your passphrase to unlock it.</p>
+      </fieldset>
+    </ui-card>
+  }
+  @if (!task || task.id === 'passphrase') {
+    <ui-card>
+      @if (task?.id !== 'passphrase') { <h2>Change vault passphrase</h2> }
+      <p class="settings-help" id="passphrase-help">Use 12–1,024 characters. Your records stay encrypted with the same keys. Passphrases are verified only in this browser. After success, Finance locks in participating tabs and other browser sessions sign out. Keep your new passphrase: it cannot be reset.</p>
+      <form class="backup-form" (submit)="$event.preventDefault(); changePassphrase()" novalidate aria-describedby="passphrase-help" [attr.aria-busy]="changeBusy">
+        <ui-input #changeCurrentControl inputId="passphrase-current" label="Current passphrase" type="password" autocomplete="current-password" [disabled]="changeBusy" [invalid]="changeInvalid === 'current'" [describedBy]="changeError ? 'passphrase-error' : undefined" [(value)]="changeCurrent" />
+        <ui-input #changeNextControl inputId="passphrase-next" label="New passphrase" type="password" autocomplete="new-password" [disabled]="changeBusy" [invalid]="changeInvalid === 'next'" [describedBy]="changeError ? 'passphrase-error' : undefined" [(value)]="changeNext" />
+        <ui-input #changeConfirmControl inputId="passphrase-confirm" label="Confirm new passphrase" type="password" autocomplete="new-password" [disabled]="changeBusy" [invalid]="changeInvalid === 'confirm'" [describedBy]="changeError ? 'passphrase-error' : undefined" [(value)]="changeConfirm" />
+        @if (changeError) { <p id="passphrase-error" class="form-error" role="alert" tabindex="-1" #changeAlert>{{ changeError }}</p> }
+        <ui-button type="submit" [disabled]="changeBusy || backupBusy || restoreBusy" [busy]="changeBusy">Change passphrase</ui-button>
       </form>
-    } @else {
-      @if (restorePlan.previousCompletion; as previous) {
-        <p class="settings-help" role="status">This backup previously completed a {{ previous.mode }} restore: {{ previous.restored }} records restored, {{ previous.removed }} removed. Preview any new action carefully.</p>
-      }
-      <p>{{ restorePlan.mode === 'merge' ? 'Merge' : 'Replace' }}: {{ restorePlan.total }} records to restore; {{ restorePlan.conflicts }} existing IDs.</p>
-      <div class="restore-table-wrap" tabindex="0" role="region" aria-label="Restore collection preview">
-        <table class="restore-table">
-          <thead><tr><th>Collection</th><th>Schemas</th><th>Incoming</th><th>Existing</th><th>Conflicts</th><th>Restore</th><th>Remove</th></tr></thead>
-          <tbody>@for (row of restorePlan.rows; track row.collection) {
-            <tr><th scope="row">{{ row.collection }}</th><td>{{ row.schemas }}</td><td>{{ row.incoming }}</td><td>{{ row.existing }}</td><td>{{ row.conflicts }}</td><td>{{ row.restore }}</td><td>{{ row.remove }}</td></tr>
-          }</tbody>
-        </table>
-      </div>
-      @for (stage of restorePlan.unfinished; track stage.id) {
-        <p class="settings-help">An unfinished {{ stage.mode }} restore is available. Choosing the same file and mode resumes completed batches; discarding affects only staged records.</p>
-        <ui-button type="button" variant="secondary" [disabled]="restoreBusy || changeBusy" (clicked)="discardRestore(stage.id)">Discard staged restore</ui-button>
-      }
-      @if (restorePlan.mode === 'replace') {
-        <p class="settings-help">Replacement removes current records absent from this backup. Save a recovery backup of the current vault first.</p>
-        <ui-button type="button" variant="secondary" [disabled]="restoreBusy || changeBusy" (clicked)="offerBackup()">Create pre-restore backup</ui-button>
-        <label class="settings-radio"><input type="checkbox" [checked]="restoreAcknowledged" [disabled]="restoreBusy || changeBusy" (change)="restoreAcknowledged = !restoreAcknowledged" /> I saved a backup or choose to continue without one.</label>
-        <ui-input label="Type REPLACE to confirm" [disabled]="restoreBusy || changeBusy" [(value)]="restoreConfirmation" />
-      }
-      <p class="settings-help">Staging leaves active data unchanged. Activation applies all confirmed changes together and cannot be cancelled once accepted. Finance then locks in every participating tab; unlock to load restored records.</p>
-      <div class="backup-actions">
-        @if (!restorePlan.staged) {
-          <ui-button type="button" [disabled]="restoreBusy || backupBusy || changeBusy" [busy]="restoreBusy" (clicked)="stageRestore()">Stage encrypted restore</ui-button>
-        } @else {
-          <ui-button type="button" [disabled]="restoreBusy || backupBusy || changeBusy" [busy]="restoreBusy" (clicked)="activateRestore()">Activate restore</ui-button>
+    </ui-card>
+  }
+  @if (!task || task.id === 'backup' || preRestoreBackup) {
+    <ui-card>
+      @if (task?.id !== 'backup') { <h2>Encrypted recovery backup</h2> }
+      <p class="settings-help" id="backup-help">Save every vault collection, including Finance and Health, in one encrypted file. Keep the file and its separate backup password: both are needed to restore. Your current passphrase verifies this action locally. CSV downloads remain separate conveniences.</p>
+      <form class="backup-form" (submit)="$event.preventDefault(); createBackup()" aria-describedby="backup-help" [attr.aria-busy]="backupBusy">
+        <ui-input #backupCurrent label="Current vault passphrase" type="password" autocomplete="current-password" [disabled]="backupBusy || changeBusy" [describedBy]="backupError ? 'backup-error' : undefined" [(value)]="currentPassphrase" />
+        <ui-input label="Backup password" type="password" autocomplete="new-password" [disabled]="backupBusy || changeBusy" [describedBy]="backupError ? 'backup-error' : undefined" [(value)]="backupPassword" />
+        <ui-input label="Confirm backup password" type="password" autocomplete="new-password" [disabled]="backupBusy || changeBusy" [describedBy]="backupError ? 'backup-error' : undefined" [(value)]="backupConfirm" />
+        <p class="settings-help">Choose at least 12 characters. This password protects the file independently of your vault passphrase; reusing it is your choice. Maximum: 10,000 records and 16 MiB of recovery data. No partial backup is downloaded.</p>
+        @if (backupError) {
+          <p id="backup-error" class="form-error" role="alert" tabindex="-1" #backupAlert>{{ backupError }}</p>
         }
-      </div>
-    }
-    @if (restoreError) { <p class="form-error" role="alert" tabindex="-1" #restoreAlert>{{ restoreError }}</p> }
-    @if (restoreBusy || restorePlan) {
-      <ui-button type="button" variant="secondary" (clicked)="cancelRestore()">Cancel restore</ui-button>
-    }
-    <p class="settings-help" role="status">{{ restoreStatus }}</p>
-  </ui-card>
-
+        <div class="backup-actions">
+          <ui-button type="submit" [disabled]="backupBusy || changeBusy" [busy]="backupBusy">Download encrypted backup</ui-button>
+          @if (backupBusy) {
+            <ui-button type="button" variant="secondary" (clicked)="cancelBackup()">Cancel backup</ui-button>
+          }
+        </div>
+        <p class="settings-help" role="status">{{ backupStatus }}</p>
+      </form>
+    </ui-card>
+  }
+  @if (!task || task.id === 'restore') {
+    <ui-card>
+      @if (task?.id !== 'restore') { <h2>Restore encrypted backup</h2> }
+      <p class="settings-help" id="restore-help">Open a recovery file with its backup password. Validation happens in this browser before any writes. Merge keeps existing record IDs; replace applies the complete backup to this signed-in vault.</p>
+      @if (!restorePlan) {
+        <form class="backup-form" (submit)="$event.preventDefault(); previewRestore()" aria-describedby="restore-help">
+          <label class="settings-help">Encrypted backup file <input #restoreFileControl type="file" accept=".vvr,application/json" [disabled]="restoreBusy || changeBusy" (change)="selectRestoreFile($event)" /></label>
+          <ui-input label="Restore backup password" type="password" autocomplete="off" [disabled]="restoreBusy || changeBusy" [(value)]="restorePassword" />
+          <fieldset class="settings-row">
+            <legend>Restore mode</legend>
+            <label class="settings-radio"><input type="radio" name="restore-mode" value="merge" [checked]="restoreMode === 'merge'" [disabled]="restoreBusy || changeBusy" (change)="restoreMode = 'merge'" /> Merge: skip existing IDs</label>
+            <label class="settings-radio"><input type="radio" name="restore-mode" value="replace" [checked]="restoreMode === 'replace'" [disabled]="restoreBusy || changeBusy" (change)="restoreMode = 'replace'" /> Replace the active vault</label>
+          </fieldset>
+          <ui-button type="submit" [disabled]="restoreBusy || changeBusy" [busy]="restoreBusy">Preview encrypted backup</ui-button>
+        </form>
+      } @else {
+        @if (restorePlan.previousCompletion; as previous) {
+          <p class="settings-help" role="status">This backup previously completed a {{ previous.mode }} restore: {{ previous.restored }} records restored, {{ previous.removed }} removed. Preview any new action carefully.</p>
+        }
+        <p>{{ restorePlan.mode === 'merge' ? 'Merge' : 'Replace' }}: {{ restorePlan.total }} records to restore; {{ restorePlan.conflicts }} existing IDs.</p>
+        <div class="restore-table-wrap" tabindex="0" role="region" aria-label="Restore collection preview">
+          <table class="restore-table">
+            <thead><tr><th>Collection</th><th>Schemas</th><th>Incoming</th><th>Existing</th><th>Conflicts</th><th>Restore</th><th>Remove</th></tr></thead>
+            <tbody>@for (row of restorePlan.rows; track row.collection) {
+              <tr><th scope="row">{{ row.collection }}</th><td>{{ row.schemas }}</td><td>{{ row.incoming }}</td><td>{{ row.existing }}</td><td>{{ row.conflicts }}</td><td>{{ row.restore }}</td><td>{{ row.remove }}</td></tr>
+            }</tbody>
+          </table>
+        </div>
+        @for (stage of restorePlan.unfinished; track stage.id) {
+          <p class="settings-help">An unfinished {{ stage.mode }} restore is available. Choosing the same file and mode resumes completed batches; discarding affects only staged records.</p>
+          <ui-button type="button" variant="secondary" [disabled]="restoreBusy || changeBusy" (clicked)="discardRestore(stage.id)">Discard staged restore</ui-button>
+        }
+        @if (restorePlan.mode === 'replace') {
+          <p class="settings-help">Replacement removes current records absent from this backup. Save a recovery backup of the current vault first.</p>
+          <ui-button type="button" variant="secondary" [disabled]="restoreBusy || changeBusy" (clicked)="offerBackup()">Create pre-restore backup</ui-button>
+          <label class="settings-radio"><input type="checkbox" [checked]="restoreAcknowledged" [disabled]="restoreBusy || changeBusy" (change)="restoreAcknowledged = !restoreAcknowledged" /> I saved a backup or choose to continue without one.</label>
+          <ui-input label="Type REPLACE to confirm" [disabled]="restoreBusy || changeBusy" [(value)]="restoreConfirmation" />
+        }
+        <p class="settings-help">Staging leaves active data unchanged. Activation applies all confirmed changes together and cannot be cancelled once accepted. Finance then locks in every participating tab; unlock to load restored records.</p>
+        <div class="backup-actions">
+          @if (!restorePlan.staged) {
+            <ui-button type="button" [disabled]="restoreBusy || backupBusy || changeBusy" [busy]="restoreBusy" (clicked)="stageRestore()">Stage encrypted restore</ui-button>
+          } @else {
+            <ui-button type="button" [disabled]="restoreBusy || backupBusy || changeBusy" [busy]="restoreBusy" (clicked)="activateRestore()">Activate restore</ui-button>
+          }
+        </div>
+      }
+      @if (restoreError) { <p class="form-error" role="alert" tabindex="-1" #restoreAlert>{{ restoreError }}</p> }
+      @if (restoreBusy || restorePlan) {
+        <ui-button type="button" variant="secondary" (clicked)="cancelRestore()">Cancel restore</ui-button>
+      }
+      <p class="settings-help" role="status">{{ restoreStatus }}</p>
+    </ui-card>
+  }
+  @if (task) {
+    <div class="task-actions">
+      <a routerLink="/settings/finance" [state]="returns.continueSettings()">All Finance settings</a>
+      <ui-button type="button" variant="secondary" (clicked)="lock()">Lock Finance</ui-button>
+    </div>
+  }
 }
