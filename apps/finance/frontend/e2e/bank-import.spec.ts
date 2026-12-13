@@ -38,14 +38,29 @@ test('an empty CSV says the file has no transactions', async ({ page }) => {
   await expect(page.locator('.import-file-preview')).toContainText('That file has no transactions in it.');
 });
 
-test('a good Chase CSV previews with the shared summary line and imports', async ({ page }) => {
-  const vault = await syntheticVault(page, {});
+test('a phone preview focuses one summary and leaves interrupted undo in Imports', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const vault = await syntheticVault(page, { import_batches: [{
+    id: 24, record_type: 'bank_receipt', bank_slugs: ['chase'], filenames: ['old.csv'],
+    status: 'undoing', started_at: '2026-10-01', selected_row_count: 1, inserted_count: 1,
+    unresolved: [], account_displays: ['Card'],
+  }] });
   await vault.open('/spending?t=imports', page, '/imports');
+  await expect(page.getByRole('button', { name: 'Resume undo', exact: true })).toBeVisible();
   await openImport(page);
   await addFileAndChooseBank(page, 'chase.csv', chaseGood);
   await page.getByRole('button', { name: 'Preview all files' }).click();
-  await expect(page.locator('.import-summary').first()).toContainText('read ·');
-  await expect(page.locator('.import-summary').first()).toContainText('new');
+  const summary = page.locator('.import-summary');
+  await expect(summary).toBeFocused();
+  await expect(summary).toBeInViewport({ ratio: 1 });
+  await expect(summary).toContainText('read ·');
+  await expect(summary).toContainText('new');
   const importButton = page.getByRole('button', { name: /Import \d+ transaction/ });
   await expect(importButton).toBeVisible();
+  const preview = page.getByRole('dialog', { name: 'Import from bank' });
+  await expect(preview.getByText(/Import history/)).toHaveCount(0);
+  await expect(preview.getByText('old.csv')).toHaveCount(0);
+  await preview.getByRole('button', { name: 'Clear selection', exact: true }).click();
+  await expect(preview.locator('.import-summary').first()).toContainText('Selected 0');
+  expect(vault.mutations).toHaveLength(0);
 });

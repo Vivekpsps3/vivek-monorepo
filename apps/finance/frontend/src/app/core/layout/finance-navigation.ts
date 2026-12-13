@@ -12,6 +12,11 @@ export const financeCalendarPath = '/finance/spending?t=calendar';
 export const financeBillsPath = '/finance/bills';
 export const financePayPath = '/finance/pay';
 export const financeImportsPath = '/finance/imports';
+export const financeSettingsTasks = [
+  { id: 'backup', title: 'Encrypted recovery backup' },
+  { id: 'restore', title: 'Restore encrypted backup' },
+  { id: 'passphrase', title: 'Change vault passphrase' },
+] as const;
 export const townTreasuryEntry = { path: '/finance/have', query: { t: 'hall', entry: 'town' } } as const;
 
 const importStarts = new Set(['bank', 'fidelity']);

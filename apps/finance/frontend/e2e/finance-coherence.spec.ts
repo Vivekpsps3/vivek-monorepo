@@ -496,7 +496,8 @@ test('import account mapping refreshes the exact account label in another mounte
   await dialog.getByLabel('Account name', { exact: true }).fill('Daily card');
   await dialog.getByRole('checkbox', { name: /Map matching legacy transactions to this account/ }).check();
   await dialog.getByRole('button', { name: 'Preview all files', exact: true }).click();
-  await expect(dialog.locator('.import-file-preview')).toContainText('1 already imported');
+  await expect(dialog.locator('.import-summary')).toContainText('1 already imported');
+  await expect(dialog.locator('.import-file-preview')).toContainText('Already imported');
   await dialog.getByRole('button', { name: 'Map 1 legacy transaction', exact: true }).click();
   await expect(dialog).toBeHidden();
 

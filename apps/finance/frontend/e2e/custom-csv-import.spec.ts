@@ -187,7 +187,7 @@ test('CSV3 resumes a failed custom import and undo keeps the edited row', async 
   await expect.poll(() => vault.data('transactions').length).toBe(1);
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await vault.reload();
-  await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  await page.getByRole('button', { name: 'Resume import', exact: true }).click();
   await expect.poll(() => vault.data('transactions').length).toBe(2);
   expect(new Set(vault.data('transactions').map(row => row.import_receipt_id)).size).toBe(1);
 

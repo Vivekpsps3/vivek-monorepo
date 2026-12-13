@@ -1,20 +1,24 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { UiButtonComponent, UiPageHeaderComponent } from '@vivek/ui';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ReturnContext, UiButtonComponent, UiPageHeaderComponent } from '@vivek/ui';
 import { FinanceLockService } from '../core/finance-lock.service';
+import { financeSettingsTasks } from '../core/layout/finance-navigation';
 import { PortfolioComponent } from '../portfolio/portfolio.component';
 import { TransactionsComponent } from '../transactions/transactions.component';
 
 @Component({
   selector: 'app-imports',
   standalone: true,
-  imports: [RouterLink, UiPageHeaderComponent, UiButtonComponent, TransactionsComponent, PortfolioComponent],
+  imports: [UiPageHeaderComponent, UiButtonComponent, TransactionsComponent, PortfolioComponent],
   templateUrl: './imports.component.html',
   styleUrl: './imports.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImportsComponent implements OnInit {
+  readonly tasks = financeSettingsTasks;
+  private readonly returns = inject(ReturnContext);
+  private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
@@ -42,6 +46,15 @@ export class ImportsComponent implements OnInit {
     if (this.closed) return;
     const button = this.host.nativeElement.querySelector('.header-actions button');
     if (button instanceof HTMLElement) button.focus();
+  }
+
+  openSettings(event: MouseEvent, task: typeof financeSettingsTasks[number]['id']): void {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    void this.router.navigate(['/settings/finance'], {
+      queryParams: { task },
+      state: this.returns.startSettings(this.router.url, task),
+    });
   }
 
   lockFinance(): void {

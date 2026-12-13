@@ -99,6 +99,44 @@ describe('Transactions multi-file import UI', () => {
     fixture.detectChanges();
   }
 
+  it('distinguishes pending coverage and parser errors from the live credit classification', () => {
+    component.closeImportModal();
+    fixture.componentRef.setInput('historyOnly', true);
+    component.importReceipts = [{
+      id: 12, status: 'partial', bank_slugs: ['chase'], account_displays: ['Card'], filenames: ['card.csv'],
+      started_at: '2026-01-01', selected_row_count: 1, inserted_count: 1,
+      unresolved: [{ line: 0, reason: 'Unclassified credit from January' }, { line: 4, reason: 'Invalid date' }],
+      coverage: [{ account_display: 'Card', account_key: 'card', confirmed: true, start_date: '2026-01-01', end_date: '2026-01-31' }],
+    }];
+    component.allTransactions = [{
+      id: 1, type: 'income', category: 'Other', amount: 25, date: '2026-01-04', import_receipt_id: 12, kind: 'ambiguous_credit',
+    }];
+    fixture.detectChanges();
+    const history = fixture.nativeElement.querySelector('.ledger-receipts') as HTMLElement;
+    expect(history.textContent).toContain('Pending coverage');
+    expect(history.textContent).toContain('1 credit transaction excluded');
+    expect(history.textContent).not.toContain('Unclassified credit from');
+    component.importReceipts = [{ ...component.importReceipts[0], status: 'complete' }];
+    component.allTransactions = [{ ...component.allTransactions[0], kind: 'refund' }];
+    fixture.debugElement.injector.get(ChangeDetectorRef).markForCheck();
+    fixture.detectChanges();
+    expect(history.textContent).toContain('Confirmed coverage');
+    expect(history.textContent).toContain('Invalid date');
+    expect(history.textContent).not.toContain('Unclassified credit from');
+    expect(history.textContent).not.toContain('credit transaction excluded');
+  });
+
+  it('offers a retry instead of empty history after a receipt read fails', () => {
+    component.closeImportModal();
+    fixture.componentRef.setInput('historyOnly', true);
+    spyOnProperty(component.importWorkflow, 'receiptRefreshFailed').and.returnValue(true);
+    spyOnProperty(component.importWorkflow, 'receiptBusy').and.returnValue(true);
+    fixture.detectChanges();
+    const history = fixture.nativeElement.querySelector('.ledger-receipts') as HTMLElement;
+    expect(history.textContent).toContain('Refresh history');
+    expect(history.textContent).not.toContain('No import receipts yet');
+  });
+
   it('selects multiple files, assigns independent banks, previews and commits the combined selection', async () => {
     chooseFiles([chaseFile(), amexFile()]);
     expect(component.importFiles.length).toBe(2);

@@ -30,6 +30,7 @@ export class UiStateComponent {
   updatedAt = input<number | null>(null);
   /** Path restored after sign-in or unlock. */
   next = input('/hub');
+  unlockState = input<Record<string, unknown>>();
 
   retry = output<void>();
 

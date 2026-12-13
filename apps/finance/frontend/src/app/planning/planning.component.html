@@ -7,7 +7,7 @@
     <app-planning-tool-index />
   }
 
-  @if (!loading && !error && !hasPlanningInputs) {
+  @if (!loading && !error && !hasPlanningInputs && activeTool !== 'debt-payoff') {
     <ui-card>
       <ui-empty-state [title]="'Planning uses your balances, pay and bills'" message="Add a balance or your pay, and Planning fills in from there.">
         <div class="empty-actions">
@@ -498,7 +498,7 @@
             (clicked)="saveSavedInputs()"
             [disabled]="savingProfile"
           >
-            {{ selectedProfileId != null ? 'Update' : 'Save' }}
+            {{ selectedProfileId !== null ? 'Update' : 'Save' }}
           </ui-button>
           <ui-button
             variant="ghost"

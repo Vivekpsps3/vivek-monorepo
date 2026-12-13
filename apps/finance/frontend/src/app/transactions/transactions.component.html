@@ -5,7 +5,7 @@
 
     <div uiPageActions class="header-actions">
       @if (historyOnly) {
-        <ui-button variant="secondary" (clicked)="openImportModal()">Import</ui-button>
+        <ui-button variant="secondary" [disabled]="importWorkflow.receiptBusy" (clicked)="openImportModal()">Import</ui-button>
         <ui-button variant="secondary" (clicked)="exportToCsv()">Export activity CSV</ui-button>
       } @else {
         <ui-button variant="primary" (clicked)="openAddModal()">Add transaction</ui-button>
@@ -424,50 +424,57 @@
 
 <ng-template #receiptHistory>
   <section class="import-history ledger-receipts" aria-labelledby="import-history-heading">
-    <h3 id="import-history-heading">Import history ({{ importReceipts.length }})</h3>
+    <h3 id="import-history-heading">Import history{{ importWorkflow.receiptRefreshFailed ? '' : ' (' + importReceipts.length + ')' }}</h3>
+    @if (importWorkflow.receiptRefreshFailed) {
+      <p class="import-error" role="alert">Import history may be out of date. Refresh before making changes.</p>
+      <ui-button variant="secondary" (clicked)="importWorkflow.refreshImportReceipts()">Refresh history</ui-button>
+    }
     @if (importReceipts.length) {
       @for (receipt of importReceipts; track receipt.id) {
+        @let rolledBack = receipt.status === 'withdrawn' || receipt.status === 'undoing';
+        @let parseIssues = rolledBack ? [] : receiptParseIssues(receipt);
+        @let unclassified = receiptNeedsClassificationCount(receipt);
         <article class="import-history-row">
           <div>
             <strong>{{ receipt.filenames.join(', ') || 'Bank CSV import' }}</strong>
             <span>{{ importWorkflow.receiptLineFor(receipt) }}</span>
             <span>Account outcome: {{ receipt.account_displays.join(', ') || 'No account confirmed' }}</span>
-            @if (receiptParseIssueCount(receipt)) {
-              <span class="import-error">{{ receiptParseIssueCount(receipt) | plural:'CSV row' }} could not be parsed. Correct the file and reattach it to this receipt.</span>
+            @if (parseIssues.length) {
+              <span class="import-error">{{ parseIssues.length | plural:'CSV row' }} could not be parsed. Correct the file and reattach it to this receipt.</span>
             }
-            @if (receiptNeedsClassificationCount(receipt)) {
-              <span>{{ receiptNeedsClassificationCount(receipt) | plural:'credit transaction' }} need a type and are excluded from totals until classified.</span>
+            @if (unclassified) {
+              <span>{{ unclassified | plural:'credit transaction' }} excluded from totals until classified.</span>
             }
-            @for (range of receipt.coverage || []; track $index) {
-              <span>Confirmed coverage: {{ range.account_display }} · {{ range.start_date | appDate }}–{{ range.end_date | appDate }}</span>
-            } @empty {
-              <span>Coverage not confirmed</span>
-            }
-            @if (receipt.last_error) { <span class="import-error">Last attempt: {{ receipt.last_error }}</span> }
-            @for (note of (receipt.unresolved || []); track $index) {
-              <span>{{ note.filename || 'CSV' }} · line {{ note.line || '—' }}: {{ note.reason }}</span>
+            @if (rolledBack) {
+              <span>Coverage withdrawn</span>
+            } @else {
+              @for (range of receipt.coverage || []; track $index) {
+                <span>{{ receipt.status === 'complete' ? 'Confirmed coverage' : 'Pending coverage' }}: {{ range.account_display }} · {{ range.start_date | appDate }}–{{ range.end_date | appDate }}</span>
+              } @empty {
+                <span>Coverage not confirmed</span>
+              }
+              @if (receipt.last_error) { <span class="import-error">Last attempt: {{ receipt.last_error }}</span> }
+              @for (note of parseIssues; track $index) {
+                <span>{{ note.filename || 'CSV' }} · line {{ note.line || '—' }}: {{ note.reason }}</span>
+              }
             }
           </div>
           <div class="import-history-actions">
             @if (receiptTransactionCount(receipt)) {
               <ui-button variant="secondary" size="sm" (clicked)="viewImportedTransactions(receipt)">View transactions</ui-button>
             }
-            @if (receiptParseIssueCount(receipt)) {
-              <ui-button variant="secondary" size="sm" (clicked)="reattachCorrectedCsv(receipt)">Reattach corrected CSV</ui-button>
+            @if (parseIssues.length) {
+              <ui-button variant="secondary" size="sm" [disabled]="importWorkflow.receiptBusy" (clicked)="reattachCorrectedCsv(receipt)">Reattach corrected CSV</ui-button>
             }
-            @if (receipt.status === 'staged' || receipt.status === 'partial' || receipt.status === 'undoing') {
-              <ui-button variant="secondary" size="sm" (clicked)="resumeImport(receipt)">{{ receipt.status === 'undoing' ? 'Resume undo' : 'Resume' }}</ui-button>
-            }
-            @if (receipt.status !== 'withdrawn') {
-              <ui-button variant="secondary" size="sm" (clicked)="undoImport(receipt)">Undo</ui-button>
-              }
-              @if (receipt.status === 'withdrawn') {
-                <ui-button variant="ghost" size="sm" (clicked)="importWorkflow.deleteImportReceipt(receipt)">Delete receipt</ui-button>
+            @for (action of importWorkflow.receiptActions[receipt.status]; track action) {
+              <ui-button [variant]="action === 'Delete receipt' ? 'ghost' : 'secondary'" size="sm"
+                [disabled]="importWorkflow.receiptBusy || showImportModal"
+                (clicked)="importWorkflow.runReceiptAction(receipt, action, askActivityConfirmation)">{{ action }}</ui-button>
             }
           </div>
         </article>
       }
-    } @else {
+    } @else if (!importWorkflow.receiptBusy) {
       <ui-empty-state [title]="'No import receipts yet'" message="Import a statement to record its outcome and any confirmed coverage." />
     }
   </section>
@@ -669,36 +676,7 @@
         <ui-button variant="secondary" (clicked)="importWorkflow.closeImportModal()">Cancel</ui-button>
       </div>
     } @else {
-      <p class="import-summary">{{ importWorkflow.importSummaryText }} Selected {{ importWorkflow.selectedImportCount }} · {{ importWorkflow.selectedImportExpenseTotal | money }}.</p>
-      @if (importReceipts.length > 0) {
-        <details class="import-history">
-          <summary>Import history ({{ importReceipts.length }})</summary>
-          @for (receipt of importReceipts; track receipt.id) {
-            <div class="import-history-row">
-              <div>
-                <strong>{{ receipt.filenames.join(', ') || 'Bank CSV import' }}</strong>
-                <span>{{ receipt.started_at | appDate:'timestamp' }} · {{ receipt.status }} · {{ receipt.inserted_count || 0 }} saved · {{ receipt.unresolved.length }} unresolved</span>
-                @for (range of receipt.coverage || []; track $index) {
-                  <span>Confirmed coverage: {{ range.account_display }} · {{ range.start_date | appDate }}–{{ range.end_date | appDate }}</span>
-                } @empty {
-                  <span>Coverage not confirmed</span>
-                }
-              </div>
-              <div class="import-history-actions">
-                @if (receipt.status === 'staged' || receipt.status === 'partial' || receipt.status === 'undoing') {
-                  <ui-button variant="secondary" size="sm" (clicked)="importWorkflow.resumeImport(receipt)">Resume</ui-button>
-                }
-                @if (receipt.status !== 'withdrawn') {
-                  <ui-button variant="secondary" size="sm" (clicked)="importWorkflow.undoImport(receipt)">Undo</ui-button>
-                }
-                @if (receipt.status === 'withdrawn') {
-                  <ui-button variant="ghost" size="sm" (clicked)="importWorkflow.deleteImportReceipt(receipt)">Delete receipt</ui-button>
-                }
-              </div>
-            </div>
-          }
-        </details>
-      }
+      <p #importPreviewSummary tabindex="-1" class="import-summary">{{ importWorkflow.importSummaryText }} Selected {{ importWorkflow.selectedImportCount }} · {{ importWorkflow.selectedImportExpenseTotal | money }}.</p>
       @if (importWorkflow.importError) {
         <p class="import-error" role="alert">{{ importWorkflow.importError }}</p>
       }
@@ -713,7 +691,6 @@
             <p class="import-error" role="alert">{{ importWorkflow.importFileError(entry.error) }}</p>
           }
           @if (entry.preview; as preview) {
-            <p class="import-summary">{{ importWorkflow.importSummaryText }}</p>
             <div class="import-table-scroll">
               <ui-data-table ariaLabel="Import preview">
                 <thead>

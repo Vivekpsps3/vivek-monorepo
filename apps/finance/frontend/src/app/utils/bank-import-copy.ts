@@ -86,13 +86,13 @@ export interface UndoCounts {
 }
 
 /** Confirm-dialog body for Undo, built from the previewed counts. */
-export function undoConfirmBody(counts: UndoCounts): string {
+export function undoConfirmBody(counts: UndoCounts, resuming = false): string {
   const sentences: string[] = [];
   if (counts.removable > 0) sentences.push(`Remove ${plural(counts.removable, 'transaction')} this import added.`);
   if (counts.editedKept > 0) sentences.push(`${plural(counts.editedKept, 'transaction')} you edited will stay.`);
-  if (counts.alreadyGone > 0) sentences.push(`${plural(counts.alreadyGone, 'transaction')} are already gone.`);
+  if (counts.alreadyGone > 0) sentences.push(`${plural(counts.alreadyGone, 'transaction')} ${counts.alreadyGone === 1 ? 'is' : 'are'} already gone.`);
   if (!sentences.length) sentences.push('Nothing from this import is left to remove.');
-  sentences.push('This also removes the statement coverage this import confirmed.');
+  sentences.push(resuming ? 'Statement coverage has already been withdrawn.' : 'This also removes the statement coverage this import confirmed.');
   return sentences.join(' ');
 }
 
@@ -111,13 +111,14 @@ export function receiptStatusLabel(status: string): string {
 
 /** One line per receipt in Import history. */
 export function receiptLine(input: {
-  filenames: string[];
   dateLabel: string;
   status: string;
   saved: number;
-  needFixing: number;
+  summary?: { removed: number; edited: number } | null;
 }): string {
-  const files = input.filenames.join(', ') || 'Bank CSV import';
-  const base = `${files} · ${input.dateLabel} · ${receiptStatusLabel(input.status)} · ${input.saved} saved`;
-  return input.needFixing > 0 ? `${base} · ${input.needFixing} need fixing` : base;
+  const base = `${input.dateLabel} · ${receiptStatusLabel(input.status)}`;
+  if (input.status === 'withdrawn' && input.summary) {
+    return `${base} · ${input.summary.removed} removed · ${plural(input.summary.edited, 'edited transaction')} kept`;
+  }
+  return input.status === 'withdrawn' || input.status === 'undoing' ? base : `${base} · ${input.saved} saved`;
 }

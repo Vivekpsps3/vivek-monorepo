@@ -19,6 +19,9 @@ describe('return context', () => {
       '/town/home/bedroom?object=bedroom-frame&date=2024-03-10',
       '/town/home/courtyard?date=2024-03-10',
       '/settings/calendars',
+      '/settings/finance?task=backup',
+      '/settings/finance?task=restore',
+      '/settings/finance?task=passphrase',
       '/settings/photos',
       '/town/clinic?entry=hlt_SyntheticWeightEntryAB&object=weight',
       '/town/gym?entry=hlt_SyntheticLiftEntryABCD&object=desk&up=cabinet',
@@ -53,6 +56,9 @@ describe('return context', () => {
       .toBe('/finance/pay?history=1&end=2024-12-31');
     expect(returnPath('/finance/imports?start=bank&reattach=4&reattach_file=statement.csv&account=private'))
       .toBe('/finance/imports?start=bank');
+    expect(returnPath('/settings/finance?task=restore&file=private.vvr&password=secret')).toBe('/settings/finance?task=restore');
+    expect(returnPath('/settings/finance?task=backup&task=restore')).toBe('/settings/finance');
+    expect(returnPath('/settings/finance?task=replace')).toBe('/settings/finance');
     expect(returnPath('/finance/imports?start=other')).toBe('/finance/imports');
     expect(returnPath('/finance/have?t=hall')).toBe('/finance/have');
     expect(returnPath('/finance/have?t=holdings&entry=town')).toBe('/finance/have?t=holdings');

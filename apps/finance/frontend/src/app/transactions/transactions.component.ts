@@ -705,7 +705,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   reattachCorrectedCsv(receipt: ImportReceipt): void {
-    const filename = this.receiptFirstParseFilename(receipt);
+    const filename = this.receiptParseIssues(receipt)[0]?.filename || receipt.filenames[0] || '';
     void this.router.navigate(['/finance/imports'], {
       queryParams: { start: 'bank', reattach: receipt.id, reattach_file: filename },
     });
@@ -719,12 +719,8 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
     return this.allTransactions.filter(row => row.import_receipt_id === receipt.id && row.kind === 'ambiguous_credit').length;
   }
 
-  receiptParseIssueCount(receipt: ImportReceipt): number {
-    return (receipt.unresolved || []).filter(note => !/^Unclassified credit from /.test(note.reason)).length;
-  }
-
-  receiptFirstParseFilename(receipt: ImportReceipt): string {
-    return (receipt.unresolved || []).find(note => !/^Unclassified credit from /.test(note.reason))?.filename || receipt.filenames[0] || '';
+  receiptParseIssues(receipt: ImportReceipt): ImportReceipt['unresolved'] {
+    return (receipt.unresolved || []).filter(note => !/^Unclassified credit from /.test(note.reason));
   }
 
   private startImportWizard(): void {
@@ -754,9 +750,6 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
   useMerchantSuggestion(row: ImportPreviewRow): void { this.importWorkflow.useMerchantSuggestion(row); }
   get supportedImporterNames(): string { return this.importWorkflow.supportedImporterNames; }
   commitImport(): void { this.importWorkflow.commitImport(); }
-  resumeImport(receipt: ImportReceipt): void { this.importWorkflow.resumeImport(receipt); }
-  undoImport(receipt: ImportReceipt): Promise<void> { return this.importWorkflow.undoImport(receipt); }
-
   focusNamed(field: string): void {
     focusField(document.getElementById('transaction-form'), field);
   }
@@ -886,6 +879,11 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   filtersOpen = false;
+  @ViewChild('importPreviewSummary')
+  set importPreviewSummary(summary: ElementRef<HTMLElement> | undefined) {
+    summary?.nativeElement.focus();
+  }
+
   @ViewChild('filterToggle') filterToggle?: ElementRef<HTMLButtonElement>;
 
   get panelFilterCount(): number {
@@ -1162,7 +1160,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
     this.transactionEditor.closeModal();
   }
 
-  private async askActivityConfirmation(title: string, message: string, label: string): Promise<boolean> {
+  readonly askActivityConfirmation = async (title: string, message: string, label: string): Promise<boolean> => {
     const session = this.financeService.sessionToken;
     const pending = this.confirmService.ask(title, message, label);
     const confirmation = this.currentConfirmation();
@@ -1170,7 +1168,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
     const accepted = await pending;
     if (this.confirmation === confirmation) this.confirmation = null;
     return accepted && this.isCurrent(session);
-  }
+  };
 
   private currentConfirmation(): ConfirmState | null {
     let current: ConfirmState | null = null;

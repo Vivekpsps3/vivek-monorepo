@@ -3,7 +3,7 @@ import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationSkipped, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ReturnContext, UiIconComponent, UiStateComponent, UserMenuContent, currentSectionNavLink, safeNextPathFrom, type UiSectionNavItem } from '@vivek/ui';
-import { financeSections, startFinanceTripSpend } from '../../../finance/frontend/src/public-api';
+import { financeImportsPath, financeSections, startFinanceTripSpend } from '../../../finance/frontend/src/public-api';
 import { mediaSections } from '../../../media/frontend/src/public-api';
 import { travelSections } from '../../../travel/frontend/src/public-api';
 import { SessionService } from './platform/session.service';
@@ -155,7 +155,7 @@ export class PrivateLayoutComponent {
       this.lastFocusedPlace = place;
       const view = fromSettings ? this.returns.settingsView(path) : null;
       if (view) this.settingsReturn = { navigation: event.id, path, top: view.top };
-      this.focusArrivedPlace(place, path, !!view && explicitReturn);
+      this.focusArrivedPlace(place, path, explicitReturn ? view : null);
     });
   }
 
@@ -210,7 +210,7 @@ export class PrivateLayoutComponent {
   }
 
   /**
-   * Focus the new page heading or the account opener once.
+   * Focus the new page heading or the Settings opener once.
    * A confirm dialog often closes in the same turn and restores focus to its
    * trigger, so the first microtask can be too early. Retry until that dialog
    * is gone and the heading exists. The first heading can also be the index
@@ -219,7 +219,7 @@ export class PrivateLayoutComponent {
    * outside main keeps Enter for the rest of the 400ms window. The link that
    * opened this arrival is a new route and still receives its heading.
    */
-  private focusArrivedPlace(place: string, path: string, fromSettings: boolean): void {
+  private focusArrivedPlace(place: string, path: string, settings: { focus: string | null } | null): void {
     clearTimeout(this.focusTimer);
     const attempt = ++this.focusAttempt;
     const started = performance.now();
@@ -242,8 +242,10 @@ export class PrivateLayoutComponent {
       if (attempt !== this.focusAttempt || place !== this.lastFocusedPlace) return;
       const active = document.activeElement;
       const dialogOpen = !!document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]');
-      const account = fromSettings ? this.userButton?.nativeElement : undefined;
-      const target = account ?? document.querySelector<HTMLElement>('#workspace-content main h1');
+      const opener = settings?.focus && path === financeImportsPath
+        ? document.getElementById('settings-opener-' + settings.focus)
+        : this.userButton?.nativeElement;
+      const target = settings ? opener : document.querySelector<HTMLElement>('#workspace-content main h1');
       // This heading was already placed. A queued tick must not call focus().
       if (placed && placed.isConnected && target === placed) return;
       if (settingsNavLink(active) && active !== carriedNav) return;
@@ -260,7 +262,7 @@ export class PrivateLayoutComponent {
       if (!dialogOpen && target) {
         if (shellToggle(active)) correctShellToggle = false;
         if (active !== target && performance.now() - started <= 400) {
-          if (!account) target.tabIndex = -1;
+          if (!settings) target.tabIndex = -1;
           target.focus({ preventScroll: true, focusVisible: false } as FocusOptions & { focusVisible?: boolean });
         }
         if (document.activeElement === target) {

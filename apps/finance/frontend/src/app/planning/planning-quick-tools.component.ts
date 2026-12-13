@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { plural } from '@vivek/browser';
 import { UiCardComponent } from '@vivek/ui';
 import { bindLockSnapshots } from '../crypto/lock-finance';
 import { PROJECTED_RESULT_NOTE } from './planning-copy';
@@ -19,8 +20,7 @@ import { formatEstimate, formatStoredMoney } from '../shared/stored-money';
 import { PlanningInputsPreview, PlanningToolId, SpendingComponents } from '../models/planning.model';
 import {
   addCalendarMonths,
-  calculateDebtPayoffMonths,
-  calculateDebtTotalInterest,
+  calculateDebtPayoff,
   calculateFireTarget,
   calculateGoalProjectedValue,
   calculateMonthlyGoalContribution,
@@ -47,6 +47,8 @@ export class PlanningQuickToolsComponent implements OnChanges, OnInit, OnDestroy
   @Input() showRetirementResults = true;
   @Input() retirementBasisNote = '';
 
+  readonly debtPayoff = calculateDebtPayoff;
+  readonly plural = plural;
   readonly projectedNote = PROJECTED_RESULT_NOTE;
   fire = { withdrawalRate: 0.04, extraAnnualExpenses: 0, includeRecurringExpenses: true };
   goal = { name: 'Savings goal', targetAmount: 100000, currentSaved: 0, years: 5, expectedReturn: 0.07 };
@@ -65,7 +67,7 @@ export class PlanningQuickToolsComponent implements OnChanges, OnInit, OnDestroy
     const savings = readSavingsDraft();
     if (savings) this.goal = savings;
     const debt = readDebtDraft();
-    if (debt) {
+    if (debt && (debt.liabilityId == null || this.inputs)) {
       this.debt = {
         name: debt.name,
         balance: debt.balance,
@@ -74,6 +76,7 @@ export class PlanningQuickToolsComponent implements OnChanges, OnInit, OnDestroy
         extraPayment: debt.extraPayment,
       };
       this.selectedDebtLiabilityId = debt.liabilityId;
+      this.refreshDebtLiability();
     }
   }
 
@@ -84,18 +87,7 @@ export class PlanningQuickToolsComponent implements OnChanges, OnInit, OnDestroy
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['inputs'] && this.selectedDebtLiabilityId != null) {
-      const liability = this.inputs?.liability_sources?.find(row => row.id === this.selectedDebtLiabilityId);
-      if (liability) {
-        this.debt.balance = liability.balance_owed;
-        this.debtSourceMessage = `Using ${liability.name} from Net worth · balance date ${liability.as_of_date || 'unknown'}.`;
-        this.rememberDebt();
-      } else {
-        this.selectedDebtLiabilityId = null;
-        this.debtSourceMessage = 'The selected liability was removed. Its last balance is kept as a manual estimate.';
-        this.rememberDebt();
-      }
-    }
+    if (changes['inputs']) this.refreshDebtLiability();
   }
 
   patchFire(patch: Partial<PlanningQuickToolsComponent['fire']>): void {
@@ -176,46 +168,28 @@ export class PlanningQuickToolsComponent implements OnChanges, OnInit, OnDestroy
     return calculateGoalProjectedValue(this.goal);
   }
 
-  debtMonthlyPayment(): number {
-    return Number(this.debt.minimumPayment || 0) + Number(this.debt.extraPayment || 0);
-  }
-
-  debtPayoffMonths(): number | null {
-    return calculateDebtPayoffMonths({
-      balance: this.debt.balance,
-      monthlyPayment: this.debtMonthlyPayment(),
-      apr: this.debt.apr,
-    });
-  }
-
-  debtTotalInterest(): number | null {
-    return calculateDebtTotalInterest({
-      balance: this.debt.balance,
-      monthlyPayment: this.debtMonthlyPayment(),
-      apr: this.debt.apr,
-    });
-  }
-
-  debtPayoffDate(): string {
-    const months = this.debtPayoffMonths();
-    if (months == null) return '-';
+  debtPayoffDate(months: number): string {
     return addCalendarMonths(new Date(), months).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
   }
 
   selectDebtLiability(value: string): void {
-    const id = value === '' ? null : Number.parseInt(value, 10);
-    this.selectedDebtLiabilityId = Number.isFinite(id as number) ? id : null;
+    if (value === '') return this.resetDebtSource();
+    this.selectedDebtLiabilityId = Number(value);
+    this.refreshDebtLiability();
+  }
+
+  private resetDebtSource(message = ''): void {
+    this.selectedDebtLiabilityId = null;
+    this.debtSourceMessage = message;
+    this.patchDebt({ name: 'Debt estimate', balance: 0 });
+  }
+
+  private refreshDebtLiability(): void {
+    if (this.selectedDebtLiabilityId == null) return;
     const liability = this.inputs?.liability_sources?.find(row => row.id === this.selectedDebtLiabilityId);
-    if (liability) {
-      this.debt.name = liability.name;
-      this.debt.balance = liability.balance_owed;
-      this.debtSourceMessage = `Using ${liability.name} from Net worth · balance date ${liability.as_of_date || 'unknown'}.`;
-    } else {
-      this.debt.name = 'Debt estimate';
-      this.debt.balance = 0;
-      this.debtSourceMessage = 'Enter an amount for a hypothetical debt. No real liability is selected.';
-    }
-    this.rememberDebt();
+    if (!liability) return this.resetDebtSource('The selected liability is no longer available.');
+    this.debtSourceMessage = `Using ${liability.name} from Net worth · balance date ${liability.as_of_date || 'unknown'}.`;
+    this.patchDebt({ name: liability.name, balance: liability.balance_owed });
   }
 
   private onLock(): void {

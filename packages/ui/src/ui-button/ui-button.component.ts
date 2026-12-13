@@ -40,6 +40,7 @@ export class UiButtonComponent {
   /** Visible text when `href` is set. Content projection stays on the button. */
   label = input<string | undefined>(undefined);
   queryParams = input<Params | undefined>(undefined);
+  state = input<Record<string, unknown> | undefined>(undefined);
 
   clicked = output<MouseEvent>();
 

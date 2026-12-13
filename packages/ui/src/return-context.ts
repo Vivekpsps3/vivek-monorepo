@@ -5,6 +5,7 @@ import { safeNextPathFrom } from './after-auth';
 import { SESSION_CONTEXT } from './session-context';
 
 const spendingTabs = ['activity', 'calendar', 'review', 'imports', 'spend', 'pay'];
+const financeTasks = ['backup', 'restore', 'passphrase'];
 const treasuryTabs = ['hall', 'gallery', 'study'];
 const flag = ['1'];
 const recordId = (value: string) => /^[1-9]\d{0,15}$/.test(value) && Number.isSafeInteger(Number(value));
@@ -128,7 +129,7 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   '/settings/appearance': {},
   '/settings/game': {},
   '/settings/connections': {},
-  '/settings/finance': {},
+  '/settings/finance': { task: financeTasks },
   '/settings/travel': {},
   '/settings/calendars': {},
   '/settings/photos': {},
@@ -240,6 +241,7 @@ interface ViewPosition {
 
 function focusKey(value: unknown, path: string): string | null {
   if (typeof value !== 'string') return null;
+  if (path === '/finance/imports') return financeTasks.includes(value) ? value : null;
   if (path === '/town' && (value === 'inn' || value === 'treasury')) return value;
   return /^\d{1,16}$/.test(value) || isReturnDate(value) ? value : null;
 }
@@ -314,14 +316,14 @@ export class ReturnContext {
     return { [SOURCE]: { ...origin, settings: { ...origin.settings, steps: origin.settings.steps + 1 } } };
   }
 
-  startSettings(source: string): Record<string, unknown> {
+  startSettings(source: string, focus: string | null = null): Record<string, unknown> {
     const path = returnPath(source);
     const owner = this.owner;
     if (!path || !owner) return {};
     const pathname = path.split('?')[0];
     if (pathname === '/settings' || pathname.startsWith('/settings/')) return this.continueSettings();
     const expiresAt = Date.now() + SETTINGS_LIFETIME_MS;
-    this.saveView(pathname, null, expiresAt);
+    this.saveView(pathname, focus, expiresAt);
     return { [SOURCE]: { path, owner, settings: { steps: 1, expiresAt } } satisfies SettingsOrigin };
   }
 

@@ -1,5 +1,5 @@
 @if (href(); as link) {
-  <a [class]="hostClass()" [routerLink]="link" [queryParams]="queryParams()">{{
+  <a [class]="hostClass()" [routerLink]="link" [queryParams]="queryParams()" [state]="state()">{{
     label()
   }}</a>
 } @else {

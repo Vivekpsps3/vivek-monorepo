@@ -1,17 +1,26 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, Injector, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, Injector, OnInit, ViewChild, afterNextRender, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { SESSION_CONTEXT, ToastService, UiButtonComponent, UiCardComponent, UiInputComponent, UiStateComponent } from '@vivek/ui';
-import { FinanceLockService, type AutoLockSetting, bindLockSnapshots, exportFinanceRecovery, openFinanceVault, prepareFinanceRestore, type RecoveryRestorePlan, type RestoreMode } from '../../../../finance/frontend/src/public-api';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ReturnContext, SESSION_CONTEXT, ToastService, UiButtonComponent, UiCardComponent, UiInputComponent, UiStateComponent } from '@vivek/ui';
+import { FinanceLockService, type AutoLockSetting, bindLockSnapshots, exportFinanceRecovery, financeSettingsTasks, openFinanceVault, prepareFinanceRestore, type RecoveryRestorePlan, type RestoreMode } from '../../../../finance/frontend/src/public-api';
 
 @Component({
   selector: 'app-finance-section',
   standalone: true,
-  imports: [UiButtonComponent, UiCardComponent, UiInputComponent, UiStateComponent],
+  imports: [RouterLink, UiButtonComponent, UiCardComponent, UiInputComponent, UiStateComponent],
   templateUrl: './finance-section.component.html',
   styleUrl: './finance-section.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FinanceSectionComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  protected readonly returns = inject(ReturnContext);
+  protected task?: typeof financeSettingsTasks[number];
+  protected preRestoreBackup = false;
+  protected get next(): string {
+    return this.task ? '/settings/finance?task=' + this.task.id : '/settings/finance';
+  }
+  @ViewChild('heading') private heading?: ElementRef<HTMLElement>;
   private readonly injector = inject(Injector);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
@@ -149,7 +158,7 @@ export class FinanceSectionComponent implements OnInit {
       if (this.restorePlan === plan) this.restoreStatus = 'Encrypted staging is complete. Activate to apply the previewed changes together.';
     } catch (error) {
       if (this.restorePlan === plan && !this.destroyRef.destroyed) this.showRestoreError(error instanceof Error ? error.message : 'Staging failed. Retry to resume.');
-    } finally { this.restoreBusy = false; if (!this.destroyRef.destroyed) this.cdr.markForCheck(); }
+    } finally { this.finishRestoreStep(plan); }
   }
 
   async activateRestore(): Promise<void> {
@@ -165,7 +174,7 @@ export class FinanceSectionComponent implements OnInit {
       if (!this.destroyRef.destroyed && this.session?.currentUser?.id === owner) this.toast.success(`Restored ${result.restored} records. Unlock Finance to load the restored vault.`);
     } catch (error) {
       if (this.restorePlan === plan && !this.destroyRef.destroyed) this.showRestoreError(error instanceof Error ? error.message : 'Check the restore status before trying again.');
-    } finally { this.restoreBusy = false; if (!this.destroyRef.destroyed) this.cdr.markForCheck(); }
+    } finally { this.finishRestoreStep(plan); }
   }
 
   async discardRestore(id: string): Promise<void> {
@@ -174,12 +183,28 @@ export class FinanceSectionComponent implements OnInit {
     this.restoreBusy = true;
     try { await plan.discard(id); }
     catch (error) { if (this.restorePlan === plan) this.showRestoreError(error instanceof Error ? error.message : 'Could not discard the unfinished stage.'); }
-    finally { this.restoreBusy = false; if (!this.destroyRef.destroyed) this.cdr.markForCheck(); }
+    finally { this.finishRestoreStep(plan); }
   }
 
-  offerBackup(): void { this.backupCurrent?.focus(); }
+  private finishRestoreStep(plan: RecoveryRestorePlan): void {
+    if (this.restorePlan !== plan || this.destroyRef.destroyed) return;
+    this.restoreBusy = false;
+    this.cdr.markForCheck();
+  }
+
+  offerBackup(): void {
+    if (this.task?.id === 'restore') {
+      this.preRestoreBackup = true;
+      this.cdr.detectChanges();
+    }
+    this.backupCurrent?.focus();
+  }
 
   cancelRestore(clearFile = true): void {
+    if (this.preRestoreBackup) {
+      this.preRestoreBackup = false;
+      this.cancelBackup();
+    }
     if (clearFile) {
       this.restoreFile = null;
       if (this.restoreFileControl) this.restoreFileControl.nativeElement.value = '';
@@ -195,13 +220,20 @@ export class FinanceSectionComponent implements OnInit {
     this.cdr.detectChanges(); this.restoreAlert?.nativeElement.focus();
   }
 
+  private clearTasks(): void {
+    this.cancelPassphraseChange();
+    this.cancelRestore();
+    this.cancelBackup();
+    this.restoreMode = 'merge';
+  }
+
   constructor() {
     const unbindSnapshots = bindLockSnapshots(() => {
-      this.cancelPassphraseChange(); this.cancelBackup(); this.cancelRestore();
+      this.clearTasks();
       this.locked = true; this.cdr.markForCheck();
     });
     this.destroyRef.onDestroy(unbindSnapshots);
-    this.destroyRef.onDestroy(() => { this.cancelPassphraseChange(); this.cancelBackup(); this.cancelRestore(); });
+    this.destroyRef.onDestroy(() => this.clearTasks());
   }
 
   async createBackup(): Promise<void> {
@@ -269,8 +301,20 @@ export class FinanceSectionComponent implements OnInit {
     let owner = this.session?.currentUser?.id;
     let revision = this.session?.revision;
     this.session?.user$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(user => {
-      if (revision !== this.session?.revision) { revision = this.session?.revision; this.cancelPassphraseChange(); }
-      if (user?.id !== owner) { owner = user?.id; this.cancelPassphraseChange(); this.cancelBackup(); this.cancelRestore(); this.restoreFile = null; this.cdr.markForCheck(); }
+      if (user?.id === owner && revision === this.session?.revision) return;
+      owner = user?.id;
+      revision = this.session?.revision;
+      this.clearTasks();
+      this.cdr.markForCheck();
+    });
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      const ids = params.getAll('task');
+      const task = ids.length === 1 ? financeSettingsTasks.find(item => item.id === ids[0]) : undefined;
+      if (this.task === task) return;
+      this.clearTasks();
+      this.task = task;
+      this.cdr.markForCheck();
+      if (this.locked === false) this.focusHeading();
     });
     try {
       this.lockService = this.injector.get(FinanceLockService);
@@ -309,8 +353,21 @@ export class FinanceSectionComponent implements OnInit {
   private apply(): void {
     const vault = this.vault;
     if (!vault) return;
+    const wasReady = this.locked === false;
     this.locked = !vault.isUnlocked;
-    if (this.locked) { this.cancelPassphraseChange(); this.cancelBackup(); this.cancelRestore(); this.restoreFile = null; }
+    if (this.locked) this.clearTasks();
+    else if (!wasReady && this.task) this.focusHeading();
     this.cdr.markForCheck();
+  }
+
+  private focusHeading(): void {
+    const task = this.task;
+    const revision = this.session?.revision;
+    const owner = this.session?.currentUser?.id;
+    afterNextRender(() => {
+      if (this.destroyRef.destroyed || this.locked !== false || task !== this.task ||
+        revision !== this.session?.revision || owner !== this.session?.currentUser?.id) return;
+      this.heading?.nativeElement.focus();
+    }, { injector: this.injector });
   }
 }

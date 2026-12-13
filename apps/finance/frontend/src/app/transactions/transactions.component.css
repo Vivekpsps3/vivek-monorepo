@@ -301,8 +301,7 @@ input[type="checkbox"] {
 }
 
 .category-tools summary,
-.import-notes-title,
-.import-history > summary {
+.import-notes-title {
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -316,12 +315,8 @@ input[type="checkbox"] {
   padding: var(--space-2) var(--space-4);
 }
 
-.import-history > summary,
 .import-history > h3 {
   padding: var(--space-2) 0;
-}
-
-.import-history > h3 {
   display: flex;
   align-items: center;
   min-height: 44px;

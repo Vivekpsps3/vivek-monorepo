@@ -59,7 +59,7 @@ test('Settings downloads every allowed collection with encrypted counts and brow
 test('wrong current passphrase and invalid form never download or read the recovery snapshot', async ({ page }) => {
   const vault = await syntheticVault(page);
   await vault.open('/');
-  await page.goto('/settings/finance');
+  await page.goto('/settings/finance?task=backup');
   let snapshots = 0;
   let downloads = 0;
   page.on('request', request => { if (request.url().includes('/recovery-snapshot')) snapshots++; });
