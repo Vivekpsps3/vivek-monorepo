@@ -2,7 +2,7 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ChangeDetectorRef,Injector } from '@angular/core';
 import { fakeAsync,TestBed,tick } from '@angular/core/testing';
 import { ActivatedRoute,Router } from '@angular/router';
-import { ConfirmService,ToastService } from '@vivek/ui';
+import { ToastService } from '@vivek/ui';
 import { of,Subject,throwError } from 'rxjs';
 import { lockFinance } from '../crypto/lock-finance';
 import {
@@ -23,6 +23,7 @@ function makeWorkflow(overrides: Record<string, unknown> = {}) {
     getImportBanks: () => of([]),
     previewUndoImportReceipt: jasmine.createSpy('previewUndoImportReceipt')
       .and.returnValue(of({ removable: 2, editedKept: 1, alreadyGone: 0 })),
+    resumeBankImport: jasmine.createSpy('resumeBankImport').and.returnValue(of({ inserted: 2 })),
     undoBankImport: jasmine.createSpy('undoBankImport').and.returnValue(of({ removed: 2, edited: 1, missing: 0 })),
     deleteImportReceipt: jasmine.createSpy('deleteImportReceipt').and.returnValue(of(undefined)),
     ...overrides,
@@ -32,11 +33,11 @@ function makeWorkflow(overrides: Record<string, unknown> = {}) {
   const workflow = new TransactionsImportWorkflow(
     finance as unknown as FinanceService,
     toast as unknown as ToastService,
-    confirm as unknown as ConfirmService,
     { markForCheck: () => undefined } as unknown as ChangeDetectorRef,
     {} as unknown as ActivatedRoute,
     {} as unknown as Router,
   );
+  workflow.importReceipts = [receipt];
   return { workflow, finance, toast, confirm };
 }
 
@@ -83,14 +84,138 @@ describe('TransactionsImportWorkflow F9', () => {
     expect(workflow.importActionLabel).not.toContain('Save receipt');
   });
 
+  for (const [status, actions] of [
+    ['staging', ['Undo']],
+    ['staged', ['Resume import', 'Undo']],
+    ['partial', ['Resume import', 'Undo']],
+    ['complete', ['Undo']],
+    ['undoing', ['Resume undo']],
+    ['withdrawn', ['Delete receipt']],
+  ] as const) {
+    it(`dispatches only the offered ${status} actions once, with and without edited transactions`, async () => {
+      for (const editedKept of [0, 1]) {
+        for (const action of actions) {
+          const { workflow, finance, confirm } = makeWorkflow();
+          const item = { ...receipt, status };
+          workflow.importReceipts = [item];
+          finance.previewUndoImportReceipt.and.returnValue(of({ removable: 3 - editedKept, editedKept, alreadyGone: 0 }));
+          expect([...workflow.receiptActions[status]]).toEqual([...actions]);
+          const pending = workflow.runReceiptAction(item, action, confirm.ask);
+          await workflow.runReceiptAction(item, action, confirm.ask);
+          await pending;
+          const undo = action === 'Undo' || action === 'Resume undo';
+          expect(finance.resumeBankImport).toHaveBeenCalledTimes(action === 'Resume import' ? 1 : 0);
+          expect(finance.deleteImportReceipt).toHaveBeenCalledTimes(action === 'Delete receipt' ? 1 : 0);
+          expect(finance.previewUndoImportReceipt).toHaveBeenCalledTimes(undo ? 1 : 0);
+          expect(finance.undoBankImport).toHaveBeenCalledTimes(undo ? 1 : 0);
+          expect(confirm.ask).toHaveBeenCalledTimes(action === 'Resume import' ? 0 : 1);
+          if (undo) {
+            const [, body, label] = confirm.ask.calls.mostRecent().args;
+            expect(label).toBe(status === 'undoing' ? 'Resume undo' : 'Undo import');
+            expect(body.includes('you edited will stay')).toBe(editedKept === 1);
+          }
+          workflow.ngOnDestroy();
+        }
+      }
+    });
+  }
+
+  it('waits for the new checkpoint after a failed Undo and retries only Resume undo', fakeAsync(() => {
+    const interrupted = { ...receipt, status: 'undoing' as const };
+    const { workflow, finance, confirm, toast } = makeWorkflow({ getImportReceipts: () => of([interrupted]) });
+    workflow.connectImportContextRefresh();
+    finance.undoBankImport.and.returnValues(throwError(() => new Error('offline')), of({ removed: 2, edited: 1 }));
+    void workflow.runReceiptAction(receipt, 'Undo', confirm.ask);
+    tick();
+    expect(toast.error).toHaveBeenCalledWith('offline');
+    expect(workflow.receiptBusy).toBeTrue();
+    tick(60);
+    expect(workflow.receiptBusy).toBeFalse();
+    void workflow.runReceiptAction(receipt, 'Undo', confirm.ask);
+    void workflow.runReceiptAction(interrupted, 'Resume import', confirm.ask);
+    expect(finance.resumeBankImport).not.toHaveBeenCalled();
+    expect(finance.undoBankImport).toHaveBeenCalledTimes(1);
+    void workflow.runReceiptAction(interrupted, 'Resume undo', confirm.ask);
+    tick(60);
+    expect(finance.undoBankImport).toHaveBeenCalledTimes(2);
+    expect(toast.success).toHaveBeenCalledWith('Removed 2. Kept 1 edited transaction.');
+    workflow.ngOnDestroy();
+  }));
+
+  it('ignores a late pre-Undo read and requires a fresh receipt before offering recovery', fakeAsync(() => {
+    const delayed = new Subject<ImportReceipt[]>();
+    const interrupted = { ...receipt, status: 'undoing' as const };
+    const getImportReceipts = jasmine.createSpy('receipts').and.returnValues(
+      delayed, throwError(() => new Error('offline')), of([interrupted]),
+    );
+    const { workflow, finance, confirm } = makeWorkflow({ getImportReceipts });
+    workflow.connectImportContextRefresh();
+    tick(60);
+    void workflow.runReceiptAction(receipt, 'Undo', confirm.ask);
+    tick();
+    delayed.next([receipt]);
+    delayed.complete();
+    expect(workflow.receiptBusy).toBeTrue();
+    tick(60);
+    expect(workflow.receiptRefreshFailed).toBeTrue();
+    void workflow.runReceiptAction(receipt, 'Undo', confirm.ask);
+    expect(finance.previewUndoImportReceipt).toHaveBeenCalledTimes(1);
+    workflow.refreshImportReceipts();
+    tick(60);
+    expect(workflow.importReceipts).toEqual([interrupted]);
+    expect(workflow.receiptBusy).toBeFalse();
+    workflow.ngOnDestroy();
+  }));
+
+  it('blocks stale actions after initial and automatic read failures, then retries the read only', fakeAsync(() => {
+    const dataChanges$ = new Subject<{ collections: string[] }>();
+    const offline = throwError(() => new Error('offline'));
+    const getImportReceipts = jasmine.createSpy('receipts').and.returnValues(offline, of([receipt]), offline, of([receipt]));
+    const { workflow, finance, confirm } = makeWorkflow({ getImportReceipts, dataChanges$ });
+    workflow.importReceipts = [];
+    workflow.connectImportContextRefresh();
+    tick(60);
+    expect(workflow.receiptRefreshFailed).toBeTrue();
+    workflow.refreshImportReceipts();
+    tick(60);
+    expect(workflow.receiptBusy).toBeFalse();
+    dataChanges$.next({ collections: ['import_batches'] });
+    tick(120);
+    expect(workflow.receiptRefreshFailed).toBeTrue();
+    expect(workflow.importReceipts).toEqual([receipt]);
+    void workflow.runReceiptAction(receipt, 'Undo', confirm.ask);
+    expect(finance.previewUndoImportReceipt).not.toHaveBeenCalled();
+    workflow.refreshImportReceipts();
+    tick(60);
+    expect(workflow.receiptBusy).toBeFalse();
+    workflow.ngOnDestroy();
+  }));
+
+  it('blocks receipt changes during a corrected file preview and after teardown', async () => {
+    const { workflow, finance, confirm } = makeWorkflow();
+    workflow.showImportModal = true;
+    workflow.activeImportReceiptId = 9;
+    workflow.reattachReceiptFilename = 'chase.csv';
+    workflow.importSelected.add('selected');
+    await workflow.runReceiptAction(receipt, 'Undo', confirm.ask);
+    expect(finance.previewUndoImportReceipt).not.toHaveBeenCalled();
+    expect(workflow.reattachReceiptFilename).toBe('chase.csv');
+    expect([...workflow.importSelected]).toEqual(['selected']);
+    workflow.closeImportModal();
+    const pending = workflow.runReceiptAction(receipt, 'Undo', confirm.ask);
+    workflow.ngOnDestroy();
+    await pending;
+    expect(finance.undoBankImport).not.toHaveBeenCalled();
+  });
+
   it('previews undo counts and puts them in the confirm dialog', async () => {
     const { workflow, finance, confirm, toast } = makeWorkflow();
-    await workflow.undoImport(receipt);
+    await workflow.runReceiptAction(receipt, 'Undo', confirm.ask);
     expect(finance.previewUndoImportReceipt).toHaveBeenCalledWith(9);
     expect(confirm.ask).toHaveBeenCalledWith(
       'Undo this import?',
       'Remove 2 transactions this import added. 1 transaction you edited will stay. This also removes the statement coverage this import confirmed.',
-      'Undo import', 'Cancel',
+      'Undo import',
     );
     expect(finance.undoBankImport).toHaveBeenCalledWith(9);
     expect(toast.success).toHaveBeenCalled();
@@ -100,13 +225,13 @@ describe('TransactionsImportWorkflow F9', () => {
     const failing = makeWorkflow({
       previewUndoImportReceipt: jasmine.createSpy('preview').and.returnValue(throwError(() => new Error('nope'))),
     });
-    await failing.workflow.undoImport(receipt);
+    await failing.workflow.runReceiptAction(receipt, 'Undo', failing.confirm.ask);
     expect(failing.finance.undoBankImport).not.toHaveBeenCalled();
     expect(failing.toast.error).toHaveBeenCalled();
 
     const cancelling = makeWorkflow();
     cancelling.confirm.ask.and.resolveTo(false);
-    await cancelling.workflow.undoImport(receipt);
+    await cancelling.workflow.runReceiptAction(receipt, 'Undo', cancelling.confirm.ask);
     expect(cancelling.finance.undoBankImport).not.toHaveBeenCalled();
   });
 

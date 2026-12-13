@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Injectable, OnDestroy } from '@angular/core';
-import { EMPTY, Observable, Subject, Subscription, catchError, debounceTime, defaultIfEmpty, filter, forkJoin, of, startWith, switchMap, takeUntil } from 'rxjs';
+import { EMPTY, Observable, Subject, Subscription, catchError, debounceTime, defaultIfEmpty, filter, firstValueFrom, forkJoin, of, startWith, switchMap, takeUntil, timer } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FinanceService } from '../services/finance.service';
 import {
@@ -14,7 +14,7 @@ import {
   ImportReceipt,
   Transaction,
 } from '../models/transaction.model';
-import { ToastService, ConfirmService } from '@vivek/ui';
+import { ToastService } from '@vivek/ui';
 import { plural } from '@vivek/browser';
 import { bindLockSnapshots } from '../crypto/lock-finance';
 import {
@@ -35,11 +35,26 @@ import {
   suggestCustomCsvMapping,
 } from '../utils/bank-import.parsers';
 
+type ReceiptAction = 'Resume import' | 'Undo' | 'Resume undo' | 'Delete receipt';
+
 @Injectable()
 export class TransactionsImportWorkflow implements OnDestroy {
   importBanks: BankImportOption[] = [];
   bankAccounts: BankAccountRecord[] = [];
   importReceipts: ImportReceipt[] = [];
+  readonly receiptActions: Record<ImportReceipt['status'], readonly ReceiptAction[]> = {
+    staging: ['Undo'],
+    staged: ['Resume import', 'Undo'],
+    partial: ['Resume import', 'Undo'],
+    complete: ['Undo'],
+    undoing: ['Resume undo'],
+    withdrawn: ['Delete receipt'],
+  };
+  private receiptWork: 'running' | 'refresh' | 'failed' | null = null;
+
+  get receiptBusy(): boolean { return this.receiptWork !== null; }
+  get receiptRefreshFailed(): boolean { return this.receiptWork === 'failed'; }
+
   showImportModal = false;
   importStep: 'upload' | 'preview' = 'upload';
   importFiles: BankImportFile[] = [];
@@ -61,24 +76,32 @@ export class TransactionsImportWorkflow implements OnDestroy {
   constructor(
     private financeService: FinanceService,
     private toastService: ToastService,
-    private confirmService: ConfirmService,
     private cdr: ChangeDetectorRef,
     private route: ActivatedRoute,
     private router: Router,
   ) {
-    this.releaseImportLock = bindLockSnapshots(() => this.discardImportPlaintext());
+    this.releaseImportLock = bindLockSnapshots(() => {
+      this.receiptWork = null;
+      this.importReceipts = [];
+      this.bankAccounts = [];
+      this.destroy$.next();
+      this.discardImportPlaintext();
+    });
   }
 
   connectImportContextRefresh(): void {
     this.importContextRefresh$.pipe(
       startWith(undefined),
-      debounceTime(60),
-      switchMap(() => forkJoin({
+      // Cancel the previous read immediately, before debouncing the next one.
+      switchMap(() => timer(60).pipe(switchMap(() => forkJoin({
         bankAccounts: this.lookupOrClear(this.financeService.getBankAccounts()),
-        importReceipts: this.financeService.getImportReceipts().pipe(catchError(() => of(null))),
-      })),
+        importReceipts: this.financeService.getImportReceipts().pipe(defaultIfEmpty(null), catchError(() => of(null))),
+      })))),
       takeUntil(this.destroy$),
     ).subscribe(result => {
+      if (this.receiptWork !== 'running') {
+        this.receiptWork = result.importReceipts ? null : 'failed';
+      }
       if (result.bankAccounts) this.bankAccounts = result.bankAccounts;
       if (result.importReceipts) this.importReceipts = result.importReceipts;
       this.cdr.markForCheck();
@@ -129,11 +152,10 @@ export class TransactionsImportWorkflow implements OnDestroy {
       ? receipt.started_at
       : parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     return receiptLine({
-      filenames: receipt.filenames,
       dateLabel,
       status: receipt.status,
       saved: receipt.inserted_count || 0,
-      needFixing: receipt.unresolved?.length || 0,
+      summary: receipt.undo_summary,
     });
   }
 
@@ -494,7 +516,8 @@ export class TransactionsImportWorkflow implements OnDestroy {
       });
   }
 
-  private refreshImportReceipts(): void {
+  refreshImportReceipts(): void {
+    this.receiptWork = 'refresh';
     this.importContextRefresh$.next();
   }
 
@@ -510,66 +533,64 @@ export class TransactionsImportWorkflow implements OnDestroy {
     );
   }
 
-  resumeImport(receipt: ImportReceipt): void {
-    if (receipt.status === 'undoing') {
-      this.financeService.undoBankImport(receipt.id).pipe(takeUntil(this.destroy$)).subscribe({
-        next: result => {
-          this.toastService.success(`Undo resumed: removed ${result.removed}; kept ${plural(result.edited, 'edited transaction')}`);
-          this.refreshImportReceipts();
-        },
-        error: err => this.toastService.error(this.importFailureMessage(err, 'Could not resume undo.')),
-      });
-      return;
-    }
-    this.financeService.resumeBankImport(receipt.id).pipe(takeUntil(this.destroy$)).subscribe({
-      next: result => {
-        this.toastService.success(`Resumed import: ${plural(result.inserted, 'transaction')} added`);
-        this.refreshImportReceipts();
-      },
-      error: err => this.toastService.error(this.importFailureMessage(err, 'Could not resume this import.')),
-    });
-  }
+  async runReceiptAction(
+    receipt: ImportReceipt,
+    action: ReceiptAction,
+    ask: (title: string, message: string, label: string) => Promise<boolean>,
+  ): Promise<void> {
+    const session = this.financeService.sessionToken;
+    const current = () => session === this.financeService.sessionToken
+      && this.importReceipts.some(row => row.id === receipt.id && row.status === receipt.status);
+    if (this.receiptBusy || this.showImportModal || !current() || !this.receiptActions[receipt.status]?.includes(action)) return;
 
-  async undoImport(receipt: ImportReceipt): Promise<void> {
-    // Preview first (F9): the confirm dialog names the real counts.
-    let counts: { removable: number; editedKept: number; alreadyGone: number };
+    this.receiptWork = 'running';
+    let attempted = false;
+    let failure = 'Could not check this import.';
     try {
-      counts = await new Promise((resolve, reject) => {
-        this.financeService.previewUndoImportReceipt(receipt.id).pipe(takeUntil(this.destroy$)).subscribe({ next: resolve, error: reject });
-      });
-    } catch (err) {
-      this.toastService.error(this.importFailureMessage(err, 'Could not check this import.'));
-      return;
-    }
-    const ok = await this.confirmService.ask(
-      'Undo this import?',
-      undoConfirmBody(counts),
-      'Undo import', 'Cancel'
-    );
-    if (!ok) return;
-    this.financeService.undoBankImport(receipt.id).pipe(takeUntil(this.destroy$)).subscribe({
-      next: result => {
-        this.toastService.success(`Removed ${result.removed}; kept ${plural(result.edited, 'edited transaction')}`);
-        this.refreshImportReceipts();
-      },
-      error: err => this.toastService.error(this.importFailureMessage(err, 'Could not undo this import.')),
-    });
-  }
+      if (action === 'Delete receipt') {
+        if (!await ask(
+          'Delete this receipt record?', 'The remaining transactions will stay.', 'Delete receipt',
+        )) return;
+      } else if (action !== 'Resume import') {
+        const counts = await firstValueFrom(this.financeService.previewUndoImportReceipt(receipt.id).pipe(takeUntil(this.destroy$)));
+        if (!this.receiptBusy || !current()) return;
+        const resuming = action === 'Resume undo';
+        if (!await ask(
+          resuming ? 'Resume undo?' : 'Undo this import?',
+          undoConfirmBody(counts, resuming),
+          resuming ? 'Resume undo' : 'Undo import',
+        )) return;
+      }
 
-  async deleteImportReceipt(receipt: ImportReceipt): Promise<void> {
-    const ok = await this.confirmService.ask(
-      'Delete this receipt record?',
-      "The transactions stay. You just won't be able to undo this import later.",
-      'Delete receipt', 'Cancel'
-    );
-    if (!ok) return;
-    this.financeService.deleteImportReceipt(receipt.id).pipe(takeUntil(this.destroy$)).subscribe({
-      next: () => {
-        this.toastService.success('Receipt deleted. The transactions stay.');
-        this.refreshImportReceipts();
-      },
-      error: err => this.toastService.error(this.importFailureMessage(err, 'Could not delete this receipt.')),
-    });
+      // The vault or receipt may have changed while the confirmation was open.
+      if (!this.receiptBusy || !current() || this.showImportModal) return;
+      attempted = true;
+      let message: string;
+      if (action === 'Resume import') {
+        failure = 'Could not resume this import.';
+        const result = await firstValueFrom(this.financeService.resumeBankImport(receipt.id).pipe(takeUntil(this.destroy$)));
+        message = `Resumed import: ${plural(result.inserted, 'transaction')} added`;
+      } else if (action === 'Delete receipt') {
+        failure = 'Could not delete this receipt.';
+        await firstValueFrom(this.financeService.deleteImportReceipt(receipt.id).pipe(takeUntil(this.destroy$)));
+        message = 'Receipt deleted. The transactions stay.';
+      } else {
+        failure = action === 'Resume undo' ? 'Could not resume undo.' : 'Could not undo this import.';
+        const result = await firstValueFrom(this.financeService.undoBankImport(receipt.id).pipe(takeUntil(this.destroy$)));
+        message = `Removed ${result.removed}. Kept ${plural(result.edited, 'edited transaction')}.`;
+      }
+      if (this.receiptBusy && session === this.financeService.sessionToken) this.toastService.success(message);
+    } catch (err) {
+      if (this.receiptBusy && session === this.financeService.sessionToken) this.toastService.error(this.importFailureMessage(err, failure));
+    } finally {
+      if (this.receiptBusy) {
+        // A failed write may still have checkpointed an Undo. Wait for the new
+        // status before allowing another click on the previous command.
+        if (attempted) this.refreshImportReceipts();
+        else this.receiptWork = null;
+        this.cdr.markForCheck();
+      }
+    }
   }
 
   private importFailureMessage(err: any, fallback: string): string {
@@ -666,6 +687,7 @@ export class TransactionsImportWorkflow implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.receiptWork = null;
     this.releaseImportLock();
     this.importPreviewRequest?.unsubscribe();
     this.destroy$.next();

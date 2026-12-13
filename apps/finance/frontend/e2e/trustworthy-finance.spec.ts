@@ -405,12 +405,12 @@ test('mapping a legacy Chase transaction is opt-in and keeps a later identical r
   const mapping = dialog.getByRole('checkbox', { name: /Map matching legacy transactions to this account/ });
   await expect(mapping).not.toBeChecked();
   await dialog.getByRole('button', { name: 'Preview all files', exact: true }).click();
-  await expect(dialog.locator('.import-file-preview')).toContainText('1 new · 0 already imported');
+  await expect(dialog.locator('.import-summary')).toContainText('1 new · 0 already imported');
   await dialog.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(mapping).toBeVisible();
   await mapping.check();
   await dialog.getByRole('button', { name: 'Preview all files', exact: true }).click();
-  await expect(dialog.locator('.import-file-preview')).toContainText('0 new · 1 already imported');
+  await expect(dialog.locator('.import-summary')).toContainText('0 new · 1 already imported');
   const mapAction = dialog.getByRole('button', { name: 'Map 1 legacy transaction', exact: true });
   await expect(mapAction).toBeEnabled();
   await mapAction.click();
@@ -433,7 +433,7 @@ test('mapping a legacy Chase transaction is opt-in and keeps a later identical r
   await dialog.getByLabel('Account name', { exact: true }).fill('Chase account B');
   await expect(dialog.getByRole('checkbox', { name: /Map matching legacy transactions to this account/ })).not.toBeChecked();
   await dialog.getByRole('button', { name: 'Preview all files', exact: true }).click();
-  await expect(dialog.locator('.import-file-preview')).toContainText('1 new · 0 already imported');
+  await expect(dialog.locator('.import-summary')).toContainText('1 new · 0 already imported');
   await dialog.getByRole('button', { name: 'Import 1 transaction', exact: true }).click();
   await expect(dialog).toBeHidden();
   await expect.poll(() => vault.data('transactions').length).toBe(2);
@@ -480,7 +480,8 @@ test('bank imports require account identity, resume one receipt, and undo retain
   await expect(dialog.getByRole('button', { name: 'Cancel', exact: true })).toBeEnabled();
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await vault.reload();
-  await page.getByRole('button', { name: 'Resume', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Resume import', exact: true }).click();
   await expect.poll(() => vault.data('transactions').length).toBe(3);
   expect(new Set(vault.data('transactions').map(row => row.import_receipt_id)).size).toBe(1);
   const credit = vault.data('transactions').find(row => row.description === 'MISC CREDIT');
@@ -495,7 +496,21 @@ test('bank imports require account identity, resume one receipt, and undo retain
   await page.getByRole('link', { name: 'Import history', exact: true }).click();
   await expect(page).toHaveURL(/\/finance\/imports/);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
-  await page.getByRole('dialog', { name: 'Undo this import?' }).getByRole('button', { name: 'Undo import', exact: true }).click();
+  const confirmation = page.getByRole('dialog', { name: 'Undo this import?' });
+  await expect(confirmation).toContainText('1 transaction you edited will stay.');
+  // Interrupt after the undoing checkpoint, before removing any rows.
+  vault.failWriteIn('import_batches', 2);
+  await confirmation.getByRole('button', { name: 'Undo import', exact: true }).click();
+  const resumeUndo = page.getByRole('button', { name: 'Resume undo', exact: true });
+  await expect(resumeUndo).toBeEnabled();
+  await expect(page.getByRole('button', { name: /^(Undo|Resume|Resume import)$/ })).toHaveCount(0);
+  expect(vault.data('transactions')).toHaveLength(3);
+  await vault.reload();
+  await resumeUndo.click();
+  const resume = page.getByRole('dialog', { name: 'Resume undo?' });
+  await expect(resume).toContainText('1 transaction you edited will stay.');
+  await expect(resume).toContainText('Statement coverage has already been withdrawn.');
+  await resume.getByRole('button', { name: 'Resume undo', exact: true }).click();
   // The unedited rows disappear before the receipt is marked withdrawn. Waiting
   // only for one transaction left reads undo_summary before that write lands.
   await expect.poll(() => {
@@ -508,6 +523,9 @@ test('bank imports require account identity, resume one receipt, and undo retain
   const receipt = vault.data('import_batches').find(row => row.status === 'withdrawn');
   expect(receipt?.coverage?.length ?? 0).toBe(0);
   expect(receipt?.undo_summary?.edited).toBe(1);
+  await expect(page.getByRole('button', { name: 'Delete receipt', exact: true })).toBeEnabled();
+  await expect(resumeUndo).toHaveCount(0);
+  await expect(page.getByText('Coverage withdrawn', { exact: true })).toBeVisible();
 });
 
 test('phone Activity rows expand with the original description and keyboard access', async ({ page }) => {

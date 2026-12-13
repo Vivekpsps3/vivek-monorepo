@@ -154,8 +154,8 @@ export async function commitBankImportRows(
   const existing = new Map(
     transactions.map(tx => [String(tx.dedupe_key || ''), tx] as const).filter(([key]) => !!key)
   );
-  const resume = receiptContext?.resume_receipt_id && store.getImportReceipt
-    ? await store.getImportReceipt(receiptContext.resume_receipt_id)
+  const resume = receiptContext?.resume_receipt_id
+    ? await resumableReceipt(store, receiptContext.resume_receipt_id)
     : null;
   for (const account of receiptContext?.confirmed_bank_accounts || []) {
     if (store.upsertBankAccount) await store.upsertBankAccount({ ...account, confirmed: true });
@@ -327,15 +327,19 @@ export async function commitBankImportRows(
   };
 }
 
-export async function resumeBankImportReceipt(store: EncryptedImportStore & {
-  getImportReceipt?: (id: number) => Promise<import('../models/transaction.model').ImportReceipt | null>;
-  getImportReceiptRows?: (id: number) => Promise<ImportPreviewRow[]>;
-}, receiptId: number): Promise<ImportCommitResult> {
+// A corrected file or a retry can outlive its receipt in another tab.
+// Check before writing accounts, replacing staged rows or adding transactions.
+async function resumableReceipt(store: EncryptedImportStore, receiptId: number): Promise<ImportReceipt> {
   if (!store.getImportReceipt) throw new Error('Import receipts are not available');
   const receipt = await store.getImportReceipt(receiptId);
   if (!receipt) throw new Error('Import receipt not found');
   if (receipt.status === 'withdrawn') throw new Error('This import was undone and cannot be resumed');
   if (receipt.status === 'undoing') throw new Error('This import is being undone. Resume the undo from Imports.');
+  return receipt;
+}
+
+export async function resumeBankImportReceipt(store: EncryptedImportStore, receiptId: number): Promise<ImportCommitResult> {
+  const receipt = await resumableReceipt(store, receiptId);
   if (receipt.status === 'complete') return {
     inserted: 0,
     skipped: receipt.selected_row_count || receipt.selected_rows?.length || 0,

@@ -209,6 +209,22 @@ describe('custom CSV adapter', () => {
     expect(calls.writes).toBe(1);
   });
 
+  it('rejects a stale corrected file after undo starts, before saving accounts or rows', async () => {
+    const { bank, store, transactions } = customHarness(null);
+    const result = await commitBankImportRows(store, [], { filenames: ['bad.csv'] });
+    const upsertBankAccount = jasmine.createSpy('upsertBankAccount');
+    for (const status of ['undoing', 'withdrawn'] as const) {
+      await bank.updateImportReceipt(result.batch_id, { status });
+      await expectAsync(commitBankImportRows({ ...store, upsertBankAccount }, [], {
+        resume_receipt_id: result.batch_id, replace_filename: 'bad.csv',
+        confirmed_bank_accounts: [{ bank_slug: 'amex', account_key: '1', account_mask: '', display_name: 'Card', confirmed: true }],
+      })).toBeRejectedWithError(/undone/);
+      expect((await bank.getImportReceipt(result.batch_id))?.status).toBe(status);
+    }
+    expect(upsertBankAccount).not.toHaveBeenCalled();
+    expect(transactions).toEqual([]);
+  });
+
   it('CSV3 keeps a failed custom checkpoint uncommitted, resumes, and undo keeps the edited row', async () => {
     const harness = customHarness(0);
     const preview = await buildBankImportPreview('custom_csv', 'signed.csv', signed, new Set(), undefined, undefined, false, new Set(), undefined, signedMapping);
