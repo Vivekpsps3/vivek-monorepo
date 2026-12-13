@@ -92,6 +92,24 @@ describe('Shared private shell', () => {
     expect(warning).toHaveBeenCalledWith('No main h1 to focus after navigation to /travel');
   }));
 
+  it('keeps focus on a status chosen by the new page before the heading tick', fakeAsync(() => {
+    const events = new Subject<NavigationEnd>();
+    let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;
+    render(false, events).then(result => { fixture = result.fixture; });
+    flushMicrotasks();
+    const main = document.createElement('main');
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.tabIndex = -1;
+    main.append(document.createElement('h1'), status);
+    fixture!.nativeElement.querySelector('#workspace-content').append(main);
+    const url = '/town/keepsakes?object=removed';
+    events.next(new NavigationEnd(1, url, url));
+    status.focus();
+    tick(400);
+    expect(document.activeElement).toBe(status);
+  }));
+
   it('lets the skip link and its target keep focus when a heading arrives late', fakeAsync(() => {
     const events = new Subject<NavigationEnd>();
     let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;

@@ -254,10 +254,9 @@ export class PrivateLayoutComponent {
       const editing = active instanceof HTMLElement
         && !!active.closest('input, textarea, select, [contenteditable="true"]');
       if (editing) return;
-      const inPageControl = active instanceof HTMLElement
-        && !!active.closest('#workspace-content main')
-        && pageControl(active);
-      if (inPageControl) return;
+      // A deep link can focus a missing-record message before the first heading tick.
+      if (active instanceof HTMLElement && active.closest('#workspace-content main')
+        && (pageControl(active) || active.matches('[role="status"][tabindex="-1"]'))) return;
       if (shellToggle(active) && active !== target && !correctShellToggle) return;
       if (!dialogOpen && target) {
         if (shellToggle(active)) correctShellToggle = false;
