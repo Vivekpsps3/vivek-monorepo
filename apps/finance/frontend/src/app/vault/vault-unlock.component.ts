@@ -17,7 +17,7 @@ export const NETWORK_MESSAGE = "Can't reach Finance. Check your connection and t
   standalone: true,
   imports: [UiPageHeaderComponent, UiCardComponent, UiButtonComponent, UiInputComponent],
   template: `
-    <div class="page vault-page">
+    <main class="page vault-page">
       <ui-page-header [title]="'Unlock your vault'" />
       <ui-card>
         @if (username) {
@@ -43,7 +43,7 @@ export const NETWORK_MESSAGE = "Can't reach Finance. Check your connection and t
         </form>
         <p class="vault-unlock__recovery">Forgot it? A lost passphrase can't be reset. Your encrypted data can't be recovered.</p>
       </ui-card>
-    </div>
+    </main>
   `,
   styleUrl: './vault-page.css',
 })

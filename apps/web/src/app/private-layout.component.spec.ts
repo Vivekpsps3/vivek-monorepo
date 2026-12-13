@@ -75,6 +75,23 @@ describe('Shared private shell', () => {
     expect(open).toHaveBeenCalledTimes(1);
   });
 
+  it('falls back to the workspace if the route never renders a main heading', fakeAsync(() => {
+    const events = new Subject<NavigationEnd>();
+    let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;
+    render(false, events).then(result => { fixture = result.fixture; });
+    flushMicrotasks();
+    const workspace = fixture!.nativeElement.querySelector('#workspace-content') as HTMLElement;
+    let elapsed = 0;
+    spyOn(performance, 'now').and.callFake(() => elapsed);
+    const warning = spyOn(console, 'warn');
+    events.next(new NavigationEnd(1, '/travel', '/travel'));
+    flushMicrotasks();
+    elapsed = 400;
+    tick(400);
+    expect(document.activeElement).toBe(workspace);
+    expect(warning).toHaveBeenCalledWith('No main h1 to focus after navigation to /travel');
+  }));
+
   it('lets the skip link and its target keep focus when a heading arrives late', fakeAsync(() => {
     const events = new Subject<NavigationEnd>();
     let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;

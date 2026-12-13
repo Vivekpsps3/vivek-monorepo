@@ -1,15 +1,12 @@
 :host {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--header-h) - 4px);
 }
 
-app-suite-hub {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  align-self: flex-start;
-  margin: max(var(--space-2), env(safe-area-inset-top)) 0 0 max(var(--space-3), env(safe-area-inset-left));
+ui-input + ui-input {
+  display: block;
+  margin-top: var(--space-4);
 }
 
 .vault-page {
@@ -40,6 +37,10 @@ app-suite-hub {
 .form-actions {
   display: flex;
   margin-top: var(--space-4);
+}
+
+.form-actions ui-button {
+  width: 100%;
 }
 
 .form-actions ::ng-deep .ui-btn {

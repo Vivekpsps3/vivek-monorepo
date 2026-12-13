@@ -18,7 +18,12 @@ test('a locked deep link returns to the same tab after unlock', async ({ page })
   await syntheticVault(page);
   await page.goto('/finance/spending?t=calendar');
   await expect(page).toHaveURL(/\/vault\/unlock\?next=%2Ffinance%2Fspending%3Ft%3Dcalendar/);
-  await page.getByRole('textbox', { name: 'Vault passphrase', exact: true }).fill(PASSPHRASE);
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1, name: 'Unlock your vault' })).toBeFocused();
+  await expect(page.getByRole('banner')).toHaveCount(1);
+  const passphrase = main.getByRole('textbox', { name: 'Vault passphrase', exact: true });
+  await expect(passphrase).toHaveAttribute('autocomplete', 'current-password');
+  await passphrase.fill(PASSPHRASE);
   await page.getByRole('button', { name: 'Unlock', exact: true }).click();
   await expect(page).toHaveURL(/\/finance\/spending\?t=calendar$/);
   await expect(page.getByRole('link', { name: 'Calendar', exact: true })).toHaveAttribute('aria-current', 'page');
