@@ -224,7 +224,7 @@ for (const { width, height, theme } of searchViews) {
         await page.setViewportSize({ width: 320, height });
         await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
         await expect(retry).toBeInViewport();
-        await expect(finance).toBeInViewport();
+        await expect(finance).toBeInViewport({ ratio: 1 });
         expect(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
         await page.screenshot({ path: info.outputPath('finance-and-retry-320-200.png') });
         await page.evaluate(() => { document.documentElement.style.removeProperty('font-size'); });
