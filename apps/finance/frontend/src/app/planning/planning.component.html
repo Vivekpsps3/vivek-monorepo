@@ -7,7 +7,7 @@
     <app-planning-tool-index />
   }
 
-  @if (!loading && !error && !hasPlanningInputs && activeTool !== 'debt-payoff') {
+  @if (!loading && !error && !hasPlanningInputs && activeTool !== 'debt-payoff' && activeTool !== 'simulation') {
     <ui-card>
       <ui-empty-state [title]="'Planning uses your balances, pay and bills'" message="Add a balance or your pay, and Planning fills in from there.">
         <div class="empty-actions">
@@ -29,9 +29,7 @@
       @if (hasPlanningInputs) {
         <ng-container [ngTemplateOutlet]="currentFacts" />
       }
-      @if (showSpendingPlan()) {
-        <ng-container [ngTemplateOutlet]="spendingPlan" />
-      }
+      <ng-container [ngTemplateOutlet]="spendingPlan" />
       @if (hasPlanningInputs) {
         <ui-card [title]="'Planning snapshot'">
           <p class="tool-metric">{{ formatMoney(inputs?.net_worth_total) }}</p>
@@ -70,34 +68,30 @@
     </section>
 
     @if (activeTool === 'simulation') {
-      @if (runStale && runStaleMessage) { <p class="mc-warning" role="status">{{ runStaleMessage }}</p> }
+    @let blocker = runBlocker;
     <div class="mc-workbench">
       <aside class="mc-panel" aria-label="Scenario builder">
         <ui-card [title]="'Run setup'">
-          <div class="mc-control-grid">
-            <label class="mc-field">
-              <span>Horizon</span>
-              <input name="horizonYears" type="number" min="1" max="80" [ngModel]="horizonYears" (ngModelChange)="setHorizonYears($event)" />
-            </label>
-            <label class="mc-field">
-              <span>Paths </span>
-              <input name="nPaths"
-                type="number"
-                [min]="mcNPathsMin"
-                [max]="mcNPathsMax"
-                step="100"
-                [ngModel]="nPaths"
-                (ngModelChange)="setPathCount($event)"
-              />
-            </label>
-            <label class="mc-field mc-field--seed">
-              <span>Seed</span>
-              <div class="mc-seed-row">
-                <input name="seed" type="number" [ngModel]="seed" (ngModelChange)="setSeed($event)" />
-                <ui-button variant="secondary" (clicked)="randomizeSeed()">Randomize</ui-button>
-              </div>
-            </label>
-          </div>
+          <label class="mc-field">
+            <span>Horizon</span>
+            <input name="horizonYears" type="number" min="1" [max]="mcHorizonMax" [ngModel]="horizonYears" (ngModelChange)="setHorizonYears($event)" />
+          </label>
+          @if (blocker) {
+            <p id="simulation-blocker" role="status">{{ blocker }}</p>
+          }
+          <details class="simulation-spending" #spendingEditor>
+            <summary #spendingToggle>
+              @if (spendingBaseline === 'missing') {
+                Set yearly spending
+              } @else {
+                Yearly spending · {{ formatMoney(effectiveAnnualSpending()) }}
+              }
+            </summary>
+            <ng-container [ngTemplateOutlet]="spendingFields" />
+            <ui-button variant="secondary" (clicked)="spendingEditor.open = false; spendingToggle.focus()">
+              Back to scenario
+            </ui-button>
+          </details>
           <label class="mc-check">
             <input name="useLedgerStartingNetWorth" type="checkbox" [(ngModel)]="useLedgerStartingNetWorth" />
             <span>Use ledger net worth at start</span>
@@ -149,7 +143,23 @@
         }
 
         <details class="planning-advanced-controls">
-          <summary>Advanced assumptions and event details</summary>
+          <summary>Advanced · paths, seed and assumptions</summary>
+          <ui-card [title]="'Simulation settings'">
+            <label class="mc-field">
+              <span>Paths</span>
+              <input name="nPaths" type="number" [min]="mcNPathsMin" [max]="mcNPathsMax"
+                [ngModel]="nPaths" (ngModelChange)="setPathCount($event)" />
+            </label>
+            <div class="mc-field">
+              <label for="simulation-seed">Seed</label>
+              <div class="mc-seed-row">
+                <input id="simulation-seed" name="seed" type="number" min="1" [max]="mcSeedMax"
+                  [ngModel]="seed" (ngModelChange)="setSeed($event)" />
+                <ui-button variant="secondary" (clicked)="randomizeSeed()">Randomize</ui-button>
+              </div>
+              <small class="mc-field-hint">Keep the same seed to repeat a run with the same inputs.</small>
+            </div>
+          </ui-card>
         <ui-card [title]="'Cash flow'">
           <label class="mc-check">
             <input name="useTxIncome" type="checkbox" [ngModel]="useTxIncome" (ngModelChange)="setUseTxIncome($event)" />
@@ -405,17 +415,19 @@
         </ui-card>
         </details>
 
-        @if (spendingBaseline === 'missing') {
-          <p class="mc-help" id="simulation-spending-needed" role="status">Add yearly spending before running. A missing amount is not a $0 plan.</p>
-        }
         <div class="mc-run-row">
-          <ui-button variant="primary" [disabled]="running || spendingBaseline === 'missing'" [attr.aria-describedby]="spendingBaseline === 'missing' ? 'simulation-spending-needed' : null" (clicked)="runSimulation()">
+          <ui-button variant="primary" [disabled]="running || !!blocker"
+            [describedBy]="blocker ? 'simulation-blocker' : undefined" (clicked)="runSimulation()">
             {{ running ? 'Running' : 'Run' }}
           </ui-button>
         </div>
       </aside>
 
       <app-planning-results
+        [blocked]="!!blocker"
+        [running]="running"
+        [failed]="runFailed"
+        [staleMessage]="staleMessage"
         [lastRun]="lastRun"
         [baselineRun]="baselineRun"
         [scenarioRun]="scenarioRun"
@@ -431,7 +443,7 @@
       </details>
     }
 
-    @if (deepTool && showSpendingPlan() && !spendingLeadsTool) {
+    @if (activeTool === 'retirement-target' && !spendingLeadsTool) {
       <ng-container [ngTemplateOutlet]="spendingPlan" />
     }
 
@@ -585,8 +597,12 @@
     </div>
   }
 
-    <ui-card [title]="'Annual spending plan'">
+  <ui-card [title]="'Annual spending plan'">
+    <ng-container [ngTemplateOutlet]="spendingFields" />
+  </ui-card>
+</ng-template>
 
+<ng-template #spendingFields>
       <div class="mc-control-grid">
         <label class="mc-field">
           <span>Spending basis</span>
@@ -617,7 +633,11 @@
             <input name="irregular_annual" aria-label="Irregular annual spending" type="number" min="0" step="100" [ngModel]="effectiveSpendingComponents.irregular_annual" (ngModelChange)="setSpendingComponent('irregular_annual', $event)" />
           </label>
         </div>
-        <p class="tool-metric" aria-label="Composed annual spending">Composed annual spending: {{ formatMoney(componentAnnualSpending) }}</p>
+        @if (invalidCategories) {
+          <p class="mc-field-error" role="alert">Category amounts must be $0 or more.</p>
+        } @else if (spendingBaseline !== 'missing') {
+          <p class="tool-metric" aria-label="Composed annual spending">Composed annual spending: {{ formatMoney(componentAnnualSpending) }}</p>
+        }
       } @else if (spendingMode === 'manual') {
         <label class="mc-field">
           <span>Manual annual spending</span>
@@ -679,11 +699,9 @@
           <p class="muted" role="status">Choose at least one confirmed account and category, then provide complete receipt coverage before a suggestion is available.</p>
         }
         <div class="mc-inline-actions">
-          <ui-button variant="primary" size="sm" ariaLabel="Accept spending suggestion" [disabled]="!spendingSuggestion.canSuggest || acceptingSpendingSuggestion" (clicked)="acceptSpendingSuggestion()">
+          <ui-button variant="primary" size="sm" ariaLabel="Accept spending suggestion" [disabled]="!spendingSuggestion.canSuggest || acceptingSpendingSuggestion || invalidCategories" (clicked)="acceptSpendingSuggestion()">
             {{ acceptingSpendingSuggestion ? 'Saving accepted estimate…' : 'Accept and save estimate' }}
           </ui-button>
         </div>
       </details>
-    </ui-card>
-
 </ng-template>

@@ -5,6 +5,7 @@ import { EncryptedStoreService } from '../crypto/encrypted-store.service';
 import { BankAccountRecord, ImportReceipt, Transaction } from '../models/transaction.model';
 import {
   MC_FAN_PATHS_PERSIST_MAX,
+  MC_HORIZON_MAX,
   MC_N_PATHS_MAX,
   MC_N_PATHS_MIN,
   PLANNING_DISCLAIMER,
@@ -219,9 +220,9 @@ export class PlanningService {
   private async clientMonteCarlo(body: PlanningRunCreate): Promise<PlanningRun> {
     const startedAt = new Date().toISOString();
     const inputs = await this.clientInputs();
-    const nPaths = Math.min(Math.max((body as any).n_paths ?? 500, MC_N_PATHS_MIN), MC_N_PATHS_MAX);
-    const horizonYears = Math.min(Math.max((body as any).horizon_years ?? 30, 1), 60);
-    const seed = (body as any).seed ?? 42;
+    const nPaths = Math.min(Math.max(body.n_paths ?? 500, MC_N_PATHS_MIN), MC_N_PATHS_MAX);
+    const horizonYears = Math.min(Math.max(body.horizon_years ?? 30, 1), MC_HORIZON_MAX);
+    const seed = body.seed ?? 42;
     const overrides = (body.overrides || {}) as Partial<ProfilePayload>;
     const profile: ProfilePayload = {
       ...DEFAULT_MC_ASSUMPTIONS,
@@ -335,7 +336,7 @@ export class PlanningService {
     });
     return {
       id: null,
-      tool_id: (body as any).tool_id || 'mc_net_worth_paths',
+      tool_id: body.tool_id || 'mc_net_worth_paths',
       status: 'completed',
       input_snapshot_hash: inputs.snapshot_hash,
       as_of: inputs.as_of,

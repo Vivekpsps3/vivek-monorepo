@@ -5,6 +5,8 @@ export const PLANNING_DISCLAIMER =
 
 export const MC_TOOL_ID = 'mc_net_worth_paths' as const;
 
+export const MC_HORIZON_MAX = 60;
+export const MC_SEED_MAX = 2_147_483_646;
 export const MC_N_PATHS_MIN = 100;
 export const MC_N_PATHS_MAX = 5000;
 export const MC_FAN_PATHS_PERSIST_MAX = 500;

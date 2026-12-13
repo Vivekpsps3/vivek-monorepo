@@ -1,15 +1,24 @@
-<main class="mc-results" aria-label="Simulation results">
+<section class="mc-results" aria-label="Simulation results">
   <p class="projection-note">{{ projectedNote }}</p>
-  @if (!lastRun) {
-    <div class="mc-empty-state">
-      <ui-icon name="trending" size="lg" />
-      <h2>Scenario ready</h2>
-      <p>
-        Run the model to generate percentile bands, dated goal odds, depletion risk, and a
-        projection table from your current planning assumptions.
-      </p>
+  @if (running || failed || !lastRun) {
+    <div class="mc-empty-state" role="status">
+      @if (running) {
+        <h2>Running simulation…</h2>
+      } @else if (failed) {
+        <h2>Simulation failed</h2>
+        <p>Your inputs are unchanged. Run again to retry.</p>
+      } @else if (blocked) {
+        <h2>Scenario incomplete</h2>
+        <p>Check Run setup to continue.</p>
+      } @else {
+        <h2>Scenario ready</h2>
+        <p>Run to compare your scenario with the baseline.</p>
+      }
     </div>
   } @else {
+    @if (staleMessage) {
+      <p class="mc-warning" role="status">{{ staleMessage }}</p>
+    }
     <ui-card [title]="'Baseline vs scenario'">
 
       <section class="tool-results-grid" aria-label="Baseline scenario comparison">
@@ -28,13 +37,18 @@
       </section>
     </ui-card>
     <section class="mc-kpis" aria-label="Monte Carlo result summary">
-      <div class="mc-kpi">
-        <span>Horizon survival</span>
-        <strong [class]="'mc-kpi__value mc-kpi__value--' + successVariant()">
-          {{ formatPct(lastRun.result_summary.success_rate_pct, 'percent') }}
-        </strong>
-        <small>{{ formatPct(lastRun.result_summary.pct_depleted_before_horizon, 'percent') }} depletion risk</small>
-      </div>
+      @let summary = lastRun.result_summary;
+      @if (typeof summary.success_rate_pct === 'number') {
+        <div class="mc-kpi">
+          <span>Horizon survival</span>
+          <strong [class]="'mc-kpi__value mc-kpi__value--' + successVariant()">
+            {{ formatPct(summary.success_rate_pct, 'percent') }}
+          </strong>
+          @if (typeof summary.pct_depleted_before_horizon === 'number') {
+            <small>{{ formatPct(summary.pct_depleted_before_horizon, 'percent') }} depletion risk</small>
+          }
+        </div>
+      }
       <div class="mc-kpi">
         <span>Median ending net worth</span>
         <strong>{{ formatMoney(lastRun.result_summary.terminal_p50) }}</strong>
@@ -43,16 +57,23 @@
           {{ formatMoney(lastRun.result_summary.terminal_p90) }}
         </small>
       </div>
-      <div class="mc-kpi">
-        <span>Beats starting point</span>
-        <strong>{{ formatPct(lastRun.result_summary.chance_ending_above_start_pct, 'percent') }}</strong>
-        <small>Growth allocation {{ formatPct(lastRun.result_summary.starting_growth_allocation) }}</small>
-      </div>
+      @if (typeof summary.chance_ending_above_start_pct === 'number') {
+        <div class="mc-kpi">
+          <span>Beats starting point</span>
+          <strong>{{ formatPct(summary.chance_ending_above_start_pct, 'percent') }}</strong>
+        </div>
+      }
+      @if (typeof summary.starting_growth_allocation === 'number') {
+        <div class="mc-kpi">
+          <span>Starting growth allocation</span>
+          <strong>{{ formatPct(summary.starting_growth_allocation) }}</strong>
+        </div>
+      }
     </section>
 
     <ui-card [title]="'Net worth fan chart'">
       @if (fanPathCaption(); as caption) {
-
+        <p class="projection-note">{{ caption }}</p>
       }
       <app-monte-carlo-fan-chart [data]="chartData" [checkpoints]="checkpointRows()" />
     </ui-card>
@@ -94,32 +115,34 @@
       </ui-card>
     }
 
-    <ui-card [title]="'Projection table'">
-      <ui-data-table ariaLabel="Projection percentile table">
-        <table>
-          <thead>
-            <tr>
-              <th>Milestone</th>
-              <th>P10</th>
-              <th>P50</th>
-              <th>P90</th>
-              <th>Goal odds</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of projectionRows(); track row.year) {
+    @if (projectionRows().length) {
+      <ui-card [title]="'Projection table'">
+        <ui-data-table ariaLabel="Projection percentile table">
+          <table>
+            <thead>
               <tr>
-                <td>{{ row.label }}</td>
-                <td>{{ formatMoney(row.p10) }}</td>
-                <td>{{ formatMoney(row.p50) }}</td>
-                <td>{{ formatMoney(row.p90) }}</td>
-                <td>{{ formatPct(row.success_probability_pct, 'percent') }}</td>
+                <th>Milestone</th>
+                <th>P10</th>
+                <th>P50</th>
+                <th>P90</th>
+                <th>Goal odds</th>
               </tr>
-            }
-          </tbody>
-        </table>
-      </ui-data-table>
-    </ui-card>
+            </thead>
+            <tbody>
+              @for (row of projectionRows(); track row.year) {
+                <tr>
+                  <td>{{ row.label }}</td>
+                  <td>{{ formatMoney(row.p10) }}</td>
+                  <td>{{ formatMoney(row.p50) }}</td>
+                  <td>{{ formatMoney(row.p90) }}</td>
+                  <td>{{ formatPct(row.success_probability_pct, 'percent') }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </ui-data-table>
+      </ui-card>
+    }
 
     @if (lastRun.result_summary.narrative?.length) {
       <ui-card [title]="'Readout'">
@@ -131,4 +154,4 @@
       </ui-card>
     }
   }
-</main>
+</section>
