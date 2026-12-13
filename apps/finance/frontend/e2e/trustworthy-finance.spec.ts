@@ -307,6 +307,9 @@ test('a coverage gap prevents a planning estimate and preserves a legacy manual 
   await expect(page.getByRole('heading', { level: 1, name: 'Simulation' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Simulation', exact: true })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('combobox', { name: 'Load saved inputs', exact: true }).selectOption('90');
+  const spending = page.locator('summary').filter({ hasText: 'Yearly spending' });
+  await expect(spending).toContainText('7,777');
+  await spending.press('Enter');
   await expect(page.getByRole('combobox', { name: 'Spending basis', exact: true })).toHaveValue('manual');
   await expect(field(page, 'Manual annual spending')).toHaveValue('7777');
   await page.locator('details.spending-suggestion-details > summary').click({ position: { x: 8, y: 8 } });
