@@ -106,6 +106,33 @@ for (const { width, height, theme } of searchViews) {
   test.describe(`query ownership at ${width} ${theme}`, () => {
     test.use({ viewport: { width, height }, hasTouch: width === 390 });
 
+    test('qualifies an empty search after restoring the vault without loading Finance', async ({ page }, info) => {
+      const vault = await syntheticVault(page, {
+        assets: [{ id: 1, name: 'Harbor Checking', category: 'cash', current_value: 1500, as_of_date: '2026-10-01' }],
+      });
+      await vault.open('/hub');
+      // Full navigation restores the key without carrying over the dashboard's name streams.
+      const tripSpend = page.waitForResponse('**/api/vault/records');
+      await page.goto('/settings/appearance');
+      await expect(page.getByRole('heading', { level: 1, name: 'Appearance' })).toBeVisible();
+      expect((await tripSpend).ok()).toBeTruthy();
+      await chooseColorTheme(page, theme);
+      await page.route(searchFor('Harbor'), route => route.fulfill({ json: { q: 'Harbor', results: [], truncated: false } }));
+      const requests: string[] = [];
+      page.on('request', req => requests.push(req.url()));
+      const input = await searchInput(page);
+      await input.fill('Harbor');
+      const dialog = page.getByRole('dialog', { name: 'Search' });
+      await expect(dialog.getByRole('status')).toHaveText('No matches in Travel or Media. Open Finance to search account, holding and bill names.');
+      await expect(dialog.getByRole('option')).toHaveCount(0);
+      await expect(input).not.toHaveAttribute('aria-activedescendant', /.+/);
+      await input.press('Enter');
+      await expect(input).toBeFocused();
+      await expect(page).toHaveURL(/\/settings/);
+      expect(requests.filter(url => /\/market|\/vault\/records|Checking/.test(url))).toEqual([]);
+      await page.screenshot({ path: info.outputPath('finance-unloaded.png') });
+    });
+
     test('never opens a stale result and activates the exact visible match', async ({ page, request }, info) => {
       expect((await request.post('/e2e/reset?seed=pixels')).ok()).toBeTruthy();
       const trip = await request.post('/travel/api/trips', {
@@ -197,7 +224,7 @@ for (const { width, height, theme } of searchViews) {
         await page.setViewportSize({ width: 320, height });
         await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
         await expect(retry).toBeInViewport();
-        await expect(finance).toBeInViewport();
+        await expect(finance).toBeInViewport({ ratio: 1 });
         expect(await dialog.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
         await page.screenshot({ path: info.outputPath('finance-and-retry-320-200.png') });
         await page.evaluate(() => { document.documentElement.style.removeProperty('font-size'); });
@@ -234,8 +261,9 @@ for (const { width, height, theme } of searchViews) {
       await lock.click();
       await expect(finance).toHaveCount(0);
       await expect(peer.getByText('Finance is locked. Unlock to see settings.')).toBeVisible();
-      await expect(dialog).toContainText('No matches for "Check".');
-      await expect(input).not.toHaveAttribute('aria-activedescendant', /.+/);
+      const unlock = dialog.getByRole('option', { name: /Finance results hidden: locked/ });
+      await expectActive(input, unlock);
+      await expect(dialog).not.toContainText('No matches');
       await lockResponse.fulfill({ json: { ...publicMatches, q: 'Check' } });
       await expect(server).toHaveCount(0);
       await expect(finance).toHaveCount(0);

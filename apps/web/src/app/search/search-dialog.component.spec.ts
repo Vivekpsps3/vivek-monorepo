@@ -1,4 +1,4 @@
-import { ComponentFixture,TestBed } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute,Router } from '@angular/router';
 import { SESSION_CONTEXT } from '@vivek/ui';
 import { Subject } from 'rxjs';
@@ -215,6 +215,120 @@ describe('SearchDialogComponent', () => {
     expect(closedCount).toBe(0);
     expect(localStorage.getItem(SEARCH_RECENT_KEY)).toBeNull();
   });
+
+  function answerServer(results: (typeof TRIP | typeof MEDIA)[]): void {
+    const payload = { q: 'ky', results, truncated: false };
+    const response = respond(payload);
+    spyOn(response, 'json').and.resolveTo(payload);
+    fetchSpy.and.resolveTo(response);
+  }
+
+  function announcement(): string {
+    fixture.detectChanges();
+    return fixture.nativeElement.querySelector('.search-dialog__status[role=status]').textContent;
+  }
+
+  const remoteMiss = 'No matches in Travel or Media.';
+  const loadNames = 'Open Finance to search account, holding and bill names.';
+  const partial = 'Some Finance names haven’t loaded.';
+  const failed = 'Finance search is unavailable.';
+  const states: { answer: SearchFinanceQueryResult | 'rejected'; empty: string; matches: string }[] = [
+    { answer: { status: 'none' }, empty: remoteMiss, matches: '' },
+    { answer: { status: 'locked' }, empty: 'Finance is locked.', matches: 'Finance is locked.' },
+    { answer: { status: 'unloaded' }, empty: `${remoteMiss} ${loadNames}`, matches: loadNames },
+    { answer: 'rejected', empty: `${remoteMiss} ${failed}`, matches: failed },
+    { answer: { status: 'partial', names: [] }, empty: `No matches in loaded data. ${partial}`, matches: partial },
+    { answer: { status: 'ready', names: [] }, empty: 'No matches for "ky".', matches: '' },
+  ];
+
+  for (const { answer, empty, matches } of states) {
+    const status = answer === 'rejected' ? answer : answer.status;
+    for (const withMatches of [false, true]) {
+      it(`announces ${status} Finance coverage with ${withMatches ? 'matches' : 'no server results'}`, fakeAsync(() => {
+        answerServer(withMatches ? [TRIP, MEDIA] : []);
+        financeQueryImpl = () => answer === 'rejected' ? Promise.reject(new Error('private error')) : Promise.resolve(answer);
+        openDialog();
+        typeQuery('ky');
+        tick(150);
+        expect(announcement()).toBe(withMatches ? matches : empty);
+        const titles = withMatches ? ['Kyoto', 'Dune'] : [];
+        if (status === 'locked') titles.push('Finance results hidden: locked · Unlock');
+        expect(component.options().map(row => row.title)).toEqual(titles);
+        expect(fixture.nativeElement.textContent).not.toContain('private error');
+        expect(fetchSpy.calls.allArgs().map(args => args[0])).toEqual(['/api/search?q=ky']);
+        component.onKeydown(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+        component.onKeydown(new KeyboardEvent('keydown', { key: 'Enter' }));
+        if (withMatches) expect(navigated).toEqual([MEDIA.href]);
+        else if (status === 'locked') expect(navigated).toEqual(['/finance/vault/unlock?next=%2Fhub']);
+        else expect(navigated).toEqual([]);
+      }));
+    }
+  }
+
+  it('keeps the keyboard choice when Finance fails late and drops the error during debounce', fakeAsync(() => {
+    let reject!: (error: Error) => void;
+    financeQueryImpl = () => new Promise((_, fail) => { reject = fail; });
+    answerServer([TRIP, MEDIA]);
+    openDialog();
+    typeQuery('ky');
+    tick(150);
+    component.onKeydown(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    expect(component.activeOption()?.title).toBe('Dune');
+    reject(new Error('unavailable'));
+    tick();
+    expect(announcement()).toBe(failed);
+    expect(component.activeOption()?.title).toBe('Dune');
+    typeQuery('next');
+    expect(announcement()).toBe('Searching…');
+    expect(component.options()).toEqual([]);
+    component.onClosed();
+  }));
+
+  it('ignores a held Finance result after a query change and clears the new status on owner change', fakeAsync(() => {
+    let release!: (result: SearchFinanceQueryResult) => void;
+    financeQueryImpl = () => new Promise(resolve => { release = resolve; });
+    answerServer([]);
+    users.next({ id: 1 });
+    openDialog();
+    typeQuery('first');
+    tick(150);
+    expect(announcement()).toBe('Searching…');
+    financeQueryImpl = () => Promise.resolve({ status: 'unloaded' });
+    typeQuery('ky');
+    tick(150);
+    release({ status: 'partial', names: [{ kind: 'account', id: 4, title: 'Savings', href: '/finance/have' }] });
+    tick();
+    expect(announcement()).toContain(loadNames);
+    expect(component.options()).toEqual([]);
+    users.next({ id: 2 });
+    expect(announcement()).not.toContain(loadNames);
+    expect(component.query()).toBe('');
+  }));
+
+  it('replaces a selected partial match with unlock even after the presence marker is cleared', fakeAsync(() => {
+    users.next({ id: 1 });
+    answerServer([TRIP]);
+    financeAnswer = { status: 'partial', names: [{ kind: 'account', id: 4, title: 'Savings', href: '/finance/have' }] };
+    openDialog();
+    typeQuery('ky');
+    tick(150);
+    expect(announcement()).toBe(partial);
+    component.onKeydown(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+    expect(component.activeOption()?.title).toBe('Savings');
+    financeAnswer = { status: 'none' };
+    lockHandlers.forEach(handler => handler());
+    expect(announcement()).not.toContain(partial);
+    expect(fixture.nativeElement.textContent).not.toContain('Savings');
+    expect(component.activeOption()?.key).toBe('finance-locked');
+    expect(fetchSpy.calls.count()).toBe(1);
+    typeQuery('next');
+    tick(150);
+    expect(component.options().map(row => row.key)).toEqual(['travel:trip:12', 'finance-locked']);
+    users.next({ id: 2 });
+    typeQuery('next');
+    tick(150);
+    expect(component.options().map(row => row.key)).toEqual(['travel:trip:12']);
+  }));
 
   it('keeps Finance available before and after remote failure and retries only the remote source', async () => {
     let release: (response: Response) => void = () => undefined;

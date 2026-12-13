@@ -1,7 +1,7 @@
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { BehaviorSubject, Observable, Subject, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, map, of, throwError } from 'rxjs';
 import { isoDateInZone } from '@vivek/browser';
 import { SESSION_CONTEXT, authNavigation, type SessionPort } from '@vivek/ui';
 import { financeTabId, hasDek, holdDek, readLockEpoch, wipeDek } from '../crypto/dek-holder';
@@ -137,7 +137,8 @@ describe('MarketRefreshCoordinatorService', () => {
     const state = await coordinator.refreshNow();
     expect(state.phase).toBe('complete');
     expect(finance.lookupSharePrice.calls.count()).toBe(2);
-    expect(coordinator.disclosedSymbols).toEqual(['AAPL', 'FORMERCO']);
+    expect(finance.lookupSharePrice.calls.allArgs()).toEqual([['AAPL', true], ['FORMERCO', true]]);
+    expect(coordinator.disclosedSymbols).toEqual([]);
     expect(localStorage.getItem('finance-auto-price-check:7')).toBe('off');
     expect(prefs.autoCheck(8)).toBeTrue();
   });
@@ -171,6 +172,70 @@ describe('MarketRefreshCoordinatorService', () => {
     expect(prefs.autoCheck(7)).toBeFalse();
     expect(prefs.autoCheck(8)).toBeTrue();
     expect(coordinator.disclosedSymbols).toEqual(['AAPL', 'FORMERCO']);
+  });
+
+  it('keeps a temporary opt-out through a lock but drops it at sign-out', async () => {
+    const prefs = TestBed.inject(FinancePricePrefsService);
+    spyOn(Storage.prototype, 'setItem').and.throwError('quota');
+    prefs.setAutoCheck(7, false);
+    coordinator.startForSession(7, 11);
+    coordinator.endSession();
+    finance.sessionToken = 12;
+    coordinator.startForSession(7, 12);
+    expect(finance.getConfiguredMarketSymbols).not.toHaveBeenCalled();
+    expect(finance.lookupSharePrice).not.toHaveBeenCalled();
+    users.next(null);
+    users.next({ id: 7, username: 'sam' });
+    const finished = waitForFinished();
+    coordinator.startForSession(7, 12);
+    await finished;
+    expect(prefs.problem(7)).toBe('');
+    expect(finance.lookupSharePrice).toHaveBeenCalledTimes(2);
+  });
+
+  it('clears unsaved choices when the signed-in owner changes directly', () => {
+    const prefs = TestBed.inject(FinancePricePrefsService);
+    spyOn(Storage.prototype, 'setItem').and.throwError('quota');
+    prefs.setAutoCheck(7, false);
+    users.next({ id: 8, username: 'other' });
+    users.next({ id: 7, username: 'sam' });
+    expect(prefs.autoCheck(7)).toBeTrue();
+    expect(prefs.problem(7)).toBe('');
+  });
+
+  it('rechecks permission after a delayed symbol read before sending anything', async () => {
+    const prefs = TestBed.inject(FinancePricePrefsService);
+    let release!: (symbols: string[]) => void;
+    const pending = new Promise<string[]>(resolve => { release = resolve; });
+    finance.getConfiguredMarketSymbols.and.returnValue(pending);
+    coordinator.startForSession(7, 11);
+    prefs.setAutoCheck(7, false);
+    release(['AAPL']);
+    await pending;
+    expect(finance.lookupSharePrice).not.toHaveBeenCalled();
+    expect(coordinator.automaticCheckAnnounced).toBeFalse();
+    expect(coordinator.currentState.phase).toBe('idle');
+  });
+
+  it('stops queued automatic quotes at opt-out and discloses only dispatched tickers', async () => {
+    const prefs = TestBed.inject(FinancePricePrefsService);
+    const symbols = ['AAA', 'BBB', 'CCC', 'DDD', 'EEE'];
+    finance.getConfiguredMarketSymbols.and.resolveTo(symbols);
+    const held = new Subject<void>();
+    finance.lookupSharePrice.and.callFake(symbol => held.pipe(map(() => quote(symbol) as MarketPriceQuote)));
+    const started = new Promise<void>(resolve => coordinator.firstAutoCheck$.subscribe(() => resolve()));
+    const finished = waitForFinished();
+    coordinator.startForSession(7, 11);
+    await started;
+    expect(finance.lookupSharePrice).toHaveBeenCalledTimes(4);
+    spyOn(Storage.prototype, 'setItem').and.throwError('blocked');
+    prefs.setAutoCheck(7, false);
+    held.next();
+    const state = await finished;
+    expect(finance.lookupSharePrice).toHaveBeenCalledTimes(4);
+    expect(coordinator.disclosedSymbols).toEqual(['AAA', 'BBB', 'CCC', 'DDD']);
+    expect(state.completedSymbols).toBe(4);
+    expect(state.totalSymbols).toBe(4);
   });
 
   it('checks prices when preference storage throws, because the default stays on', async () => {

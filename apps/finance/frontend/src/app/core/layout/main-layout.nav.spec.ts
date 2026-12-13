@@ -47,6 +47,7 @@ describe('MainLayoutComponent navigation (F6)', () => {
             currentState: marketState,
             disclosure: 'Price checks send ticker symbols only. Shares, balances and plans stay encrypted in this browser.',
             firstAutoCheck$: new Subject<readonly string[]>(),
+            automaticCheckAnnounced: true,
             disclosedSymbols: [] as readonly string[],
             startForSession: () => undefined,
             endSession: () => undefined,

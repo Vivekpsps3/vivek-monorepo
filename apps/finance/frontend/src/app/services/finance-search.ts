@@ -18,7 +18,7 @@ export interface FinanceSearchName {
 
 export type FinanceSearchQuery =
   | { status: 'none' | 'locked' | 'unloaded' }
-  | { status: 'ready'; names: FinanceSearchName[] };
+  | { status: 'partial' | 'ready'; names: FinanceSearchName[] };
 
 export interface FinanceSearchRecents {
   status: 'none' | 'locked' | 'unloaded' | 'ready';
@@ -137,20 +137,12 @@ async function readLoaded(injector: Injector): Promise<
   | { status: 'ready'; loaded: FinanceLoadedNames }
 > {
   if (!financeVaultPresent()) return { status: 'none' };
-  let vault: VaultService;
-  try {
-    vault = injector.get(VaultService);
-    await vault.whenReady();
-  } catch {
-    return { status: 'locked' };
-  }
+  const vault = injector.get(VaultService);
+  await vault.whenReady();
   if (!vault.isUnlocked || !hasDek()) return { status: 'locked' };
   const loaded = injector.get(FinanceService).peekLoadedNames();
   if (!loaded) return { status: 'locked' };
-  const { ready } = loaded;
-  if (!ready.assets && !ready.liabilities && !ready.holdings && !ready.fixedExpenses && !ready.subscriptions) {
-    return { status: 'unloaded' };
-  }
+  if (!Object.values(loaded.ready).some(Boolean)) return { status: 'unloaded' };
   return { status: 'ready', loaded };
 }
 
@@ -158,7 +150,8 @@ async function readLoaded(injector: Injector): Promise<
 export async function searchFinanceNames(injector: Injector, query: string): Promise<FinanceSearchQuery> {
   const read = await readLoaded(injector);
   if (read.status !== 'ready') return read;
-  return { status: 'ready', names: matchLoadedFinanceNames(read.loaded, query) };
+  const status = Object.values(read.loaded.ready).every(Boolean) ? 'ready' : 'partial';
+  return { status, names: matchLoadedFinanceNames(read.loaded, query) };
 }
 
 export async function resolveFinanceSearchRecents(

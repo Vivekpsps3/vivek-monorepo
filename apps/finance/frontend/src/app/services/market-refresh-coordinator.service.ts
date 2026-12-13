@@ -81,12 +81,12 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
   readonly status$ = this.stateSubject.asObservable();
   readonly disclosure = 'Price checks send ticker symbols only. Shares, balances and plans stay encrypted in this browser.';
   /**
-   * Emits the symbols for this session's automatic check once they are known,
-   * including an empty list when nothing will be sent. One emission per session.
+   * Announce the first batch once, including an empty list when there are no tickers.
+   * disclosedSymbols includes later batches as they start.
    */
   private readonly firstAutoCheckSubject = new Subject<readonly string[]>();
   readonly firstAutoCheck$ = this.firstAutoCheckSubject.asObservable();
-  private sentSymbols: readonly string[] = [];
+  private sentSymbols: string[] = [];
   private announcedAutomaticCheck = false;
 
   private channel: BroadcastChannel | null = null;
@@ -97,7 +97,6 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
   private automaticSessionKey: string | null = null;
   private operationId = 0;
   private inFlightSymbols = new Map<string, Promise<MarketSymbolRefreshResult>>();
-  private activeRefreshSymbols = new Set<string>();
   private pendingInvalidations = new Set<EncryptedCollection>();
   private invalidationTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -109,6 +108,7 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
     this.auth.user$.pipe(takeUntil(this.destroy$)).subscribe(user => {
       const nextUserId = user?.id ?? null;
       if (this.observedUserId !== nextUserId) {
+        this.pricePrefs.clearOwner();
         this.clearPendingInvalidations();
         this.endSession();
       }
@@ -124,7 +124,7 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
     return this.stateSubject.value;
   }
 
-  /** Symbols from the latest automatic or manual refresh in this session. */
+  /** Symbols requested by the automatic check in this session. */
   get disclosedSymbols(): readonly string[] {
     return this.sentSymbols;
   }
@@ -153,7 +153,6 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
       this.activeSessionToken = sessionToken;
       this.automaticSessionKey = null;
       this.inFlightSymbols.clear();
-      this.activeRefreshSymbols = new Set<string>();
       this.sentSymbols = [];
       this.announcedAutomaticCheck = false;
       this.stateSubject.next({ ...EMPTY_STATE });
@@ -172,7 +171,6 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
     this.activeSessionToken = null;
     this.automaticSessionKey = null;
     this.inFlightSymbols.clear();
-    this.activeRefreshSymbols = new Set<string>();
     this.sentSymbols = [];
     this.announcedAutomaticCheck = false;
     this.clearPendingInvalidations();
@@ -189,14 +187,14 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
     this.assertActiveSession();
     const token = this.activeSessionToken!;
     const operation = this.operationId;
-    const aggregateSymbols = this.stateSubject.value.phase === 'refreshing' ? this.activeRefreshSymbols : null;
+    const refreshing = this.stateSubject.value.phase === 'refreshing';
     const alreadyInFlight = this.inFlightSymbols.has(symbol);
     const result = await this.fetchAndApply(symbol, token);
     if (operation !== this.operationId) return result;
     // The shell aggregate owns progress while a session refresh is active. A
     // concurrent one-off request may share a ticker or add another ticker, but
     // neither should inflate or prematurely finish the aggregate counters.
-    if (!aggregateSymbols && !alreadyInFlight) this.recordManualSymbolResult(result);
+    if (!refreshing && !alreadyInFlight) this.recordManualSymbolResult(result);
     return result;
   }
 
@@ -209,7 +207,6 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
     const operation = ++this.operationId;
     const sessionKey = this.activeSessionKey!;
     const token = this.activeSessionToken!;
-    this.activeRefreshSymbols = new Set<string>();
     try {
       // ST-03 (F10): read the symbols before announcing anything. With no
       // valid tickers there is no refresh: never emit 'refreshing', never
@@ -218,13 +215,10 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
         .map(value => value.trim().toUpperCase())
         .filter(value => SYMBOL_PATTERN.test(value)))].sort();
       this.assertCurrentOperation(sessionKey, token, operation);
-      this.sentSymbols = symbols;
-      if (automatic) {
-        this.announcedAutomaticCheck = true;
-        this.firstAutoCheckSubject.next(symbols);
-      }
-      symbols.forEach(symbol => this.activeRefreshSymbols.add(symbol));
+      const allowed = () => !automatic || (this.activeUserId != null && this.pricePrefs.autoCheck(this.activeUserId));
+      if (!allowed()) return this.currentState;
       if (!symbols.length) {
+        if (automatic) this.announceAutomaticCheck();
         const idle = { ...EMPTY_STATE, phase: 'idle' as const, automatic };
         this.stateSubject.next(idle);
         return idle;
@@ -241,13 +235,18 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
       const worker = async (): Promise<void> => {
         while (index < symbols.length) {
           this.assertCurrentOperation(sessionKey, token, operation);
+          // Opting out during an earlier batch must keep queued symbols private.
+          if (!allowed()) return;
           const symbol = symbols[index++];
+          if (automatic) this.sentSymbols.push(symbol);
           const result = await this.fetchAndApply(symbol, token);
           results.push(result);
           this.publishProgress(operation, result, symbols.length);
         }
       };
-      await Promise.all(Array.from({ length: Math.min(MAX_CONCURRENT_QUOTES, symbols.length) }, () => worker()));
+      const workers = Array.from({ length: Math.min(MAX_CONCURRENT_QUOTES, symbols.length) }, () => worker());
+      if (automatic) this.announceAutomaticCheck();
+      await Promise.all(workers);
       this.assertCurrentOperation(sessionKey, token, operation);
       const failures = results.flatMap(result => [
         ...(result.error ? [{ symbol: result.symbol, message: result.error }] : []),
@@ -260,6 +259,7 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
       );
       const complete: MarketRefreshState = {
         ...current,
+        totalSymbols: results.length,
         phase: failures.length ? (savedRecords ? 'partial' : 'failed') : 'complete',
         failures,
         finishedAt: new Date().toISOString(),
@@ -280,11 +280,16 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
     }
   }
 
+  private announceAutomaticCheck(): void {
+    this.announcedAutomaticCheck = true;
+    this.firstAutoCheckSubject.next(this.sentSymbols);
+  }
+
   private fetchAndApply(symbol: string, sessionToken: number): Promise<MarketSymbolRefreshResult> {
     const current = this.inFlightSymbols.get(symbol);
     if (current) return current;
     const sessionCancel = this.sessionCancel$;
-    const request = Promise.resolve().then(async (): Promise<MarketSymbolRefreshResult> => {
+    const request = (async (): Promise<MarketSymbolRefreshResult> => {
       try {
         this.assertActiveSession();
         if (sessionToken !== this.activeSessionToken || sessionToken !== this.finance.sessionToken) throw new Error('Vault session changed');
@@ -301,9 +306,9 @@ export class MarketRefreshCoordinatorService implements OnDestroy {
           return { symbol, holdingsUpdated: 0, employerValuationsUpdated: 0, failedRecords: [], error: 'Refresh stopped because the vault session changed.' };
         }
         return { symbol, holdingsUpdated: 0, employerValuationsUpdated: 0, failedRecords: [], error: this.errorMessage(error) };
-      } finally {
-        if (this.inFlightSymbols.get(symbol) === request) this.inFlightSymbols.delete(symbol);
       }
+    })().finally(() => {
+      if (this.inFlightSymbols.get(symbol) === request) this.inFlightSymbols.delete(symbol);
     });
     this.inFlightSymbols.set(symbol, request);
     return request;

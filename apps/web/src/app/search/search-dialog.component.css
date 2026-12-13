@@ -36,8 +36,8 @@
   line-height: 1.4;
 }
 
-.search-dialog__status + [role='listbox'],
-ui-state + [role='listbox'] {
+.search-dialog__status:not(:empty, .visually-hidden) + [role='listbox'],
+ui-state + .search-dialog__status {
   margin-block-start: var(--space-2);
 }
 
@@ -89,6 +89,12 @@ ui-state + [role='listbox'] {
   .search-dialog {
     min-width: 0;
     max-width: none;
+  }
+
+  /* Keep the retry action and selected match together at large text sizes.
+     Leave room for the input and panel padding above the phone keyboard. */
+  .search-dialog__body {
+    max-height: min(80dvh, calc(var(--ui-dialog-vv-height, 100dvh) - 6rem));
   }
 
   .search-dialog__option {
