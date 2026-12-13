@@ -353,6 +353,7 @@ test.describe('Town', () => {
       await expect(page.getByRole('heading', { name: 'Accounts hall', exact: true })).toBeVisible();
 
       await page.goto('/finance/planning/simulation');
+      await page.getByText('Set yearly spending', { exact: true }).tap();
       await page.getByLabel('Spending basis', { exact: true }).selectOption('manual');
       await page.getByLabel('Manual annual spending', { exact: true }).fill('36500');
       const saved = page.locator('ui-card').filter({ has: page.getByRole('heading', { name: 'Saved inputs' }) });
