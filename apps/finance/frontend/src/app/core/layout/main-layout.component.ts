@@ -54,23 +54,17 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
   showTutorial = false;
   marketState: MarketRefreshState = this.marketRefresh.currentState;
   readonly marketRefreshDisclosure = this.marketRefresh.disclosure;
-  priceSymbols: readonly string[] = [];
 
   readonly sections = financeSections;
 
   ngOnInit() {
     this.userMenu.template.set(this.userMenuActions);
     this.auth.user$.pipe(takeUntil(this.destroy$)).subscribe(user => {
-      if (this.user?.id !== user?.id) this.priceSymbols = [];
       this.user = user;
       this.syncMarketSession();
       this.cdr.markForCheck();
     });
     this.pricePrefs.changes$.pipe(takeUntil(this.destroy$)).subscribe(() => this.cdr.markForCheck());
-    this.marketRefresh.firstAutoCheck$?.pipe(takeUntil(this.destroy$)).subscribe(symbols => {
-      this.priceSymbols = [...symbols];
-      this.cdr.markForCheck();
-    });
     this.vault.unlocked$.pipe(takeUntil(this.destroy$)).subscribe(() => this.syncMarketSession());
     this.marketRefresh.status$.pipe(takeUntil(this.destroy$)).subscribe(state => {
       this.marketState = state;
@@ -186,14 +180,24 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
 
   showPriceDetails = false;
 
-  /** Shared per-user preference. Default on, including when storage throws. */
+  get pricePreferenceProblem(): string {
+    return this.user ? this.pricePrefs.problem(this.user.id) : '';
+  }
+
+  retryPricePreference(event?: Event): void {
+    event?.stopPropagation();
+    if (this.user) this.pricePrefs.retry(this.user.id);
+  }
+
   get autoPricesOn(): boolean {
     const id = this.user?.id;
     return id == null ? true : this.pricePrefs.autoCheck(id);
   }
 
   get priceDisclosureCopy(): string {
-    return automaticPriceNotice(this.priceSymbols);
+    return this.marketRefresh.automaticCheckAnnounced
+      ? automaticPriceNotice(this.marketRefresh.disclosedSymbols)
+      : 'No automatic price checks this session.';
   }
 
   toggleAutoPrices(event: Event): void {
@@ -206,8 +210,6 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
   }
 
   openPriceDetails(): void {
-    const symbols = this.marketRefresh.disclosedSymbols;
-    if (symbols) this.priceSymbols = [...symbols];
     this.showPriceDetails = true;
     this.cdr.markForCheck();
   }

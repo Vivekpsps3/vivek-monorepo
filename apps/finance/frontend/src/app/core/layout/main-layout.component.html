@@ -13,6 +13,17 @@
   </div>
 }
 
+@if (pricePreferenceProblem; as problem) {
+  <div class="market-banner-wrap">
+    <ui-card class="market-banner-card" padding="none">
+      <div class="market-banner market-banner--error">
+        <span class="market-banner__copy" role="status">{{ problem }}</span>
+        <ui-button variant="secondary" size="sm" (clicked)="retryPricePreference()">Retry preference</ui-button>
+      </div>
+    </ui-card>
+  </div>
+}
+
 @if (marketNoticeVisible) {
   <div class="market-banner-wrap">
     <ui-card class="market-banner-card" padding="none">
@@ -108,6 +119,11 @@
       </span>
       <span>Check prices when I unlock</span>
     </button>
+    @if (pricePreferenceProblem; as problem) {
+      <p class="finance-user-actions__note">{{ problem }}
+        <button class="finance-user-actions__link" type="button" (click)="retryPricePreference($event)">Retry preference</button>
+      </p>
+    }
     <p class="finance-user-actions__note">Price checks send ticker symbols only.
       <button class="finance-user-actions__link" type="button" (click)="openPriceDetails()">About price checks</button></p>
     <hr class="finance-user-actions__divider" />

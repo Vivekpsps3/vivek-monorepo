@@ -53,6 +53,11 @@ test('with automatic checks off, manual refresh updates every holdings screen an
   await expect.poll(() => vault.data('holdings').every(row => row.current_price === 125)).toBe(true);
   await expect(page.locator('.home-tile--balance')).toContainText(moneyText('$375.00'));
 
+  const menu = await openUserMenu(page);
+  await menu.getByRole('button', { name: 'About price checks' }).click();
+  await expect(page.getByRole('dialog', { name: 'About price checks' })).toContainText('No automatic price checks this session.');
+  await page.keyboard.press('Escape');
+
   await vault.open('/have?t=holdings');
   const prices = page.locator('.price-cell');
   await expect(prices).toHaveCount(2);
@@ -113,6 +118,47 @@ test('turning automatic checks off persists for this user and the next unlock se
   expect(vault.quoteRequests).toEqual(['VOO']);
   await expect.poll(() => page.evaluate(() => localStorage.getItem('finance-auto-price-check:987'))).toBe('off');
   page.off('request', onRequest);
+});
+
+test('a blocked Home opt-out stays off through lock and can be saved without checking prices', async ({ page }) => {
+  await page.addInitScript(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'finance-auto-price-check:987') throw new DOMException('Full', 'QuotaExceededError');
+      write.call(this, key, value);
+    };
+    window.addEventListener('allow-price-writes', () => { Storage.prototype.setItem = write; }, { once: true });
+  });
+  const vault = await syntheticVault(page, { holdings });
+  await vault.open('/');
+  await expect.poll(() => vault.quoteRequests).toEqual(['VOO']);
+  const notice = page.locator('.price-notice');
+  await notice.getByRole('button', { name: 'Turn off automatic checks' }).press('Enter');
+  await expect(notice).toContainText(NOTICE);
+  await expect(page.locator('.home-tile--balance')).toContainText('Automatic price checks are off');
+  expect(await page.evaluate(() => localStorage.getItem('finance-price-notice-seen:987'))).toBeNull();
+
+  const warning = 'Couldn’t save. Automatic checks are off in this tab until you reload or sign out.';
+  const banner = page.locator('.market-banner').filter({ hasText: warning });
+  await expect(banner).toBeVisible();
+  const menu = await openUserMenu(page);
+  const toggle = menu.getByRole('menuitemcheckbox', { name: 'Check prices when I unlock' });
+  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await expect(menu).toContainText(warning);
+  await menu.getByRole('button', { name: 'Retry preference' }).click();
+  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await menu.getByRole('button', { name: 'Lock Finance', exact: true }).click();
+  await page.getByRole('textbox', { name: 'Vault passphrase', exact: true }).fill(PASSPHRASE);
+  await page.getByRole('button', { name: 'Unlock', exact: true }).click();
+  await expect(page.locator('.home-tile--balance')).toContainText('Automatic price checks are off');
+  await expect(banner).toBeVisible();
+  await page.evaluate(() => window.dispatchEvent(new Event('allow-price-writes')));
+  await banner.getByRole('button', { name: 'Retry preference' }).click();
+  await expect(banner).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('finance-auto-price-check:987'))).toBe('off');
+  await vault.reload();
+  await expect(page.locator('.home-tile--balance')).toContainText('Automatic price checks are off');
+  expect(vault.quoteRequests).toEqual(['VOO']);
 });
 
 for (const viewport of VIEWPORTS) {

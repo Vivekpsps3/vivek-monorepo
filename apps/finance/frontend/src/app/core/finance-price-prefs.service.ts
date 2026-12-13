@@ -1,34 +1,69 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
 
-/**
- * Per-user price preferences in plain localStorage (never in the vault):
- * whether prices are checked automatically on unlock, and whether the
- * one-time ticker-privacy notice has been seen. A storage failure (private
- * mode, quota) falls back to the defaults: automatic check on, notice unseen.
- * Home and the account menu both write through these methods.
- */
+type PricePreference = {
+  userId: number;
+  on: boolean;
+  storage: 'saved' | 'unsaved' | 'unreadable';
+};
+
+/** Keep the last choice across vault locks, but never across signed-in owners. */
 @Injectable({ providedIn: 'root' })
 export class FinancePricePrefsService {
   private readonly changes = new Subject<void>();
-  /** Fires after a preference write attempt so every control re-reads this store. */
   readonly changes$ = this.changes.asObservable();
+  private last: PricePreference | null = null;
 
-  autoCheck(userId: number): boolean {
-    try {
-      return localStorage.getItem(`finance-auto-price-check:${userId}`) !== 'off';
-    } catch {
-      return true;
-    }
+  clearOwner(): void {
+    this.last = null;
   }
 
-  setAutoCheck(userId: number, on: boolean): void {
+  private read(userId: number): PricePreference {
+    const previous = this.last?.userId === userId ? this.last : null;
+    // A stale value on disk must not undo a choice that failed to save.
+    if (previous?.storage === 'unsaved') return previous;
+    try {
+      const on = localStorage.getItem(`finance-auto-price-check:${userId}`) !== 'off';
+      this.last = { userId, on, storage: 'saved' };
+    } catch {
+      // Preserve the default for a fresh account only when we know no other choice.
+      this.last = { userId, on: previous?.on ?? true, storage: 'unreadable' };
+    }
+    return this.last;
+  }
+
+  autoCheck(userId: number): boolean {
+    return this.read(userId).on;
+  }
+
+  setAutoCheck(userId: number, on: boolean): 'saved' | 'unsaved' {
+    let storage: 'saved' | 'unsaved' = 'saved';
     try {
       localStorage.setItem(`finance-auto-price-check:${userId}`, on ? 'on' : 'off');
     } catch {
-      // Preference stays at its default for this browser.
+      storage = 'unsaved';
     }
+    this.last = { userId, on, storage };
     this.changes.next();
+    return storage;
+  }
+
+  problem(userId: number): string {
+    const { on, storage } = this.read(userId);
+    if (storage === 'saved') return '';
+    const state = on ? 'on' : 'off';
+    return storage === 'unsaved'
+      ? `Couldn’t save. Automatic checks are ${state} in this tab until you reload or sign out.`
+      : `Couldn’t read your preference. Automatic checks are ${state} in this tab.`;
+  }
+
+  retry(userId: number): void {
+    if (this.last?.userId === userId && this.last.storage === 'unsaved') {
+      this.setAutoCheck(userId, this.last.on);
+    } else {
+      this.read(userId);
+      this.changes.next();
+    }
   }
 
   noticeSeen(userId: number): boolean {

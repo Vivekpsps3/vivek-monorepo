@@ -4,7 +4,9 @@
     <div class="price-notice" role="status">
       <p>{{ priceNoticeCopy }}</p>
       <div class="price-notice__actions">
-        <ui-button variant="ghost" size="sm" (clicked)="turnOffAutomaticChecks()">Turn off automatic checks</ui-button>
+        @if (!autoPricesOff) {
+          <ui-button variant="ghost" size="sm" (clicked)="turnOffAutomaticChecks()">Turn off automatic checks</ui-button>
+        }
         <ui-button variant="ghost" size="sm" (clicked)="dismissPriceNotice()">OK</ui-button>
       </div>
     </div>
