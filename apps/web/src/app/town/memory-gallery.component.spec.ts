@@ -329,10 +329,123 @@ describe('dated memory gallery', () => {
     expect(root.textContent).not.toContain('08:15');
   });
 
+  function select(menu: HTMLSelectElement, index: number): void {
+    menu.selectedIndex = index;
+    menu.dispatchEvent(new Event('change'));
+  }
+
+  function longTrip() {
+    return {
+      id: 5,
+      title: 'Lake',
+      days: Array.from({ length: 13 }, (_, index) => ({
+        on_date: `2024-03-${String(index + 1).padStart(2, '0')}`,
+      })),
+    };
+  }
+
+  it('bounds long trips, jumps to any range and opens a one-day overlap without prefetching', async () => {
+    http.get.and.returnValue(of({ past: [
+      longTrip(),
+      { id: 6, title: 'Hill', days: [{ on_date: DATE }] },
+    ] }));
+    const harness = await open('/town/home/living?object=living-frame');
+    const root = gallery(harness);
+    const [trip, ranges] = root.querySelectorAll('select');
+    const buttons = () => Array.from(root.querySelectorAll<HTMLButtonElement>('.days button'));
+    expect(trip.options.length).toBe(2);
+    expect(ranges.options.length).toBe(3);
+    expect(buttons().length).toBe(6);
+    expect(buttons()[0].textContent).toBe('Mar 1');
+    select(ranges, 2);
+    await settle(harness);
+    expect(buttons().map(day => day.textContent)).toEqual(['Mar 13']);
+    select(ranges, 1);
+    await settle(harness);
+    expect(buttons()[3].getAttribute('aria-label')).toBe('Mar 10, 2024, Lake');
+    expect(photos.readDay).not.toHaveBeenCalled();
+    expect(photos.thumbnail).not.toHaveBeenCalled();
+    expect(notes.openDay).not.toHaveBeenCalled();
+
+    buttons()[3].click();
+    await settle(harness);
+    expect(TestBed.inject(Router).url).toContain(`date=${DATE}&trip=5`);
+    expect(buttons()[3].getAttribute('aria-pressed')).toBe('true');
+    select(trip, 1);
+    await settle(harness);
+    expect(root.querySelectorAll('select').length).toBe(1);
+    expect(buttons().length).toBe(1);
+    expect(buttons()[0].getAttribute('aria-pressed')).toBe('false');
+    expect(root.querySelector('.selection')?.textContent).toContain('Lake');
+    buttons()[0].click();
+    await settle(harness);
+    const url = TestBed.inject(Router).url;
+    expect(url).toContain('trip=6');
+    expect(url).toContain('object=living-frame');
+    expect(buttons()[0].getAttribute('aria-pressed')).toBe('true');
+    expect(root.querySelector('.selection')?.textContent).toContain('Hill');
+    expect(photos.readDay.calls.allArgs()).toEqual([[DATE, null]]);
+    expect(notes.openDay.calls.allArgs()).toEqual([[DATE]]);
+    expect(photos.thumbnail).not.toHaveBeenCalled();
+
+    await harness.navigateByUrl(`/town/home/living?date=${DATE}&trip=5`);
+    await settle(harness);
+    expect(trip.value).toBe('5');
+    expect(root.querySelectorAll('select')[1].selectedIndex).toBe(1);
+    expect(buttons()[3].getAttribute('aria-pressed')).toBe('true');
+
+    select(trip, 1);
+    await settle(harness);
+    await harness.navigateByUrl('/town/home/living?date=2024-03-01&trip=5');
+    await settle(harness);
+    expect(trip.value).toBe('5');
+    expect(buttons()[0].getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('opens a late date from a legacy link, honors Terminal scope and clears a previous owner', async () => {
+    http.get.and.returnValue(of({ past: [
+      { id: 6, title: 'Hill', days: [{ on_date: DATE }] },
+      longTrip(),
+    ] }));
+    const harness = await open('/town/home/living?date=2024-03-13');
+    expect(gallery(harness).querySelector('select')?.value).toBe('5');
+    expect(gallery(harness).querySelector('[aria-pressed="true"]')?.textContent).toBe('Mar 13');
+    await harness.navigateByUrl(`/travel/terminal?room=gallery&day=${DATE}&trip=5`);
+    await settle(harness);
+    const root = gallery(harness);
+    expect(root.querySelector('select')?.value).toBe('5');
+    expect(root.querySelector('[aria-pressed="true"]')?.textContent).toBe('Mar 10');
+    http.get.and.returnValue(of({ past: [] }));
+    users.next({ id: 8, display_name: 'Bea' });
+    await settle(harness);
+    expect(root.querySelector('select')).toBeNull();
+    expect(root.textContent).not.toContain('Lake');
+    expect(root.textContent).toContain('No saved trip days.');
+  });
+
+  it('shows specific retry and empty states without offering unavailable dates', async () => {
+    http.get.and.returnValue(throwError(() => new Error('down')));
+    const harness = await open('/town/home/living');
+    const root = gallery(harness);
+    expect(root.textContent).toContain('Trip days did not load.');
+    expect(root.querySelector('select')).toBeNull();
+    const retry = root.querySelector('button')!;
+    expect(retry.textContent?.trim()).toBe('Retry trip days');
+    http.get.and.returnValue(of({ upcoming: [] }));
+    retry.click();
+    await settle(harness);
+    expect(root.textContent).toContain('No saved trip days.');
+    expect(root.textContent).not.toContain('Retry trip days');
+    expect(root.querySelector('select')).toBeNull();
+    expect(photos.readDay).not.toHaveBeenCalled();
+    expect(notes.openDay).not.toHaveBeenCalled();
+  });
+
   it('keeps terminal room and a failed trip reload', async () => {
     const harness = await open('/travel/terminal?room=gallery');
     const root = gallery(harness);
-    const button = Array.from(root.querySelectorAll('button')).find(item => item.textContent?.includes('Show memory day 2024-03-10'));
+    const button = root.querySelector<HTMLButtonElement>('.days button');
+    expect(button?.getAttribute('aria-label')).toBe('Mar 10, 2024, Paper coast, Harbor');
     expect(button?.getAttribute('aria-pressed')).toBe('false');
     button?.click();
     await settle(harness);
@@ -340,12 +453,14 @@ describe('dated memory gallery', () => {
     expect(url).toContain('room=gallery');
     expect(url).toContain(`day=${DATE}`);
     expect(url).toContain('trip=4');
-    expect(gallery(harness).querySelector('[aria-pressed="true"]')?.textContent).toContain(DATE);
+    expect(root.querySelector('[aria-pressed="true"]')?.textContent).toBe('Mar 10');
+    expect(root.textContent).not.toContain('Retry trip days');
     http.get.and.returnValue(throwError(() => new Error('down')));
-    Array.from(gallery(harness).querySelectorAll('button')).find(item => item.textContent === 'Retry trip days')?.click();
+    Array.from(root.querySelectorAll('button')).find(item => item.textContent?.trim() === 'Refresh trip days')?.click();
     await settle(harness);
     expect(gallery(harness).textContent).toContain('The saved days stay here.');
-    expect(gallery(harness).textContent).toContain('Show memory day 2024-03-11, Paper coast, Harbor');
+    expect(root.textContent).toContain('Retry trip days');
+    expect(root.querySelector('[aria-label="Mar 11, 2024, Paper coast, Harbor"]')).not.toBeNull();
     expect(TestBed.inject(Router).url).toContain('room=gallery');
   });
 });

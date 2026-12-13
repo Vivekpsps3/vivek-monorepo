@@ -5,9 +5,11 @@ import {
   ElementRef,
   Injector,
   afterNextRender,
+  computed,
   effect,
   inject,
   input,
+  linkedSignal,
   signal,
   untracked,
   viewChild,
@@ -17,6 +19,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { formatDate } from '@vivek/browser';
 import { ReturnContext, silentErrorToast } from '@vivek/ui';
 import { bindLockSnapshots, financeVaultPresent } from '../../../../finance/frontend/src/public-api';
 import { NoteConnectionService, missingDateMessage, type NoteIdentity, type NoteRead } from '../platform/note-connection.service';
@@ -25,13 +28,17 @@ import { PhotoConnectionService, type DayAsset, type DayRead } from '../platform
 import { immichPhotoUrl } from '../platform/photo-open';
 import { SessionService } from '../platform/session.service';
 import {
+  DAYS_PER_PAGE,
   NOTE_PAGE,
+  dayPages,
   galleryDay,
-  galleryTripDays,
+  galleryTrips,
   galleryTripId,
+  type GalleryTrip,
   type GalleryTripDay,
 } from './memory-gallery';
 
+const shortDay = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const LOCKED = 'Finance is locked. Frames stay neutral.';
 const PHOTO_OFF = 'Photos are not connected.';
 const NOTE_OFF = 'Notes are not connected.';
@@ -87,12 +94,32 @@ export class MemoryGalleryComponent {
   private seenOwner: number | null | undefined;
   private noteAll: NoteIdentity[] = [];
 
-  protected readonly tripDays = signal<GalleryTripDay[]>([]);
-  protected readonly tripStatus = signal('Saved trip days.');
+  protected readonly trips = signal<GalleryTrip[]>([]);
   protected readonly tripFailed = signal(false);
   protected readonly tripBusy = signal(false);
   protected readonly selectedDay = signal<string | null>(null);
-  protected readonly selectedTrip = signal<string | null>(null);
+  private readonly selectedTrip = signal<string | null>(null);
+  private readonly selection = computed(() => {
+    const id = this.selectedTrip();
+    const day = this.selectedDay();
+    const trip = this.trips().find(item => id ? item.id === id : item.days.some(row => row.day === day));
+    return { trip, day };
+  });
+
+  // Browsing trips and date ranges never requests media. Only a URL day opens frames.
+  protected readonly trip = linkedSignal(() => this.selection().trip ?? this.trips()[0]);
+  protected readonly pages = computed(() => dayPages(this.trip()?.days ?? []));
+  protected readonly pageIndex = linkedSignal(() => {
+    const day = this.selectedDay();
+    const index = this.trip()?.days.findIndex(row => row.day === day) ?? -1;
+    return Math.floor(Math.max(0, index) / DAYS_PER_PAGE);
+  });
+  protected readonly selectedLabel = computed(() => {
+    const { day, trip } = this.selection();
+    if (!day) return '';
+    const row = trip?.days.find(item => item.day === day);
+    return row && trip ? this.dayLabel(trip, row) : formatDate(day, 'range');
+  });
   protected readonly photoFrames = signal<PhotoFrame[]>([]);
   protected readonly noteFrames = signal<NoteFrame[]>([]);
   protected readonly photoStatus = signal('');
@@ -119,33 +146,30 @@ export class MemoryGalleryComponent {
       const place = this.place();
       const params = this.params();
       const day = galleryDay(params.get(place === 'terminal' ? 'day' : 'date'));
-      const trip = place === 'terminal' ? galleryTripId(params.get('trip')) : null;
+      const trip = galleryTripId(params.get('trip'));
       untracked(() => this.applySelection(day, trip));
     });
     void this.loadTrips();
   }
 
-  protected dayLabel(day: GalleryTripDay): string {
-    const parts = [`Show memory day ${day.day}`, day.title];
-    if (day.city) parts.push(day.city);
-    return parts.join(', ');
+  protected shortDate(day: string): string {
+    return shortDay.format(new Date(day));
+  }
+
+  protected dayLabel(trip: GalleryTrip, day: GalleryTripDay): string {
+    return [formatDate(day.day, 'range'), trip.title, day.city].filter(Boolean).join(', ');
   }
 
   protected pressed(day: GalleryTripDay): boolean {
-    if (day.day !== this.selectedDay()) return false;
-    const trip = this.selectedTrip();
-    return this.place() !== 'terminal' || !trip || trip === day.tripId;
+    return day.day === this.selectedDay() && this.trip() === this.selection().trip;
   }
 
-  protected choose(day: GalleryTripDay): void {
+  protected choose(trip: GalleryTrip, day: GalleryTripDay): void {
     const queryParams = this.place() === 'home'
-      ? { date: day.day }
-      : { room: 'gallery', day: day.day, trip: day.tripId };
-    // The gallery sits beside the outlet, so this uses the current URL.
-    void this.router.navigateByUrl(this.router.createUrlTree([], {
-      queryParams,
-      queryParamsHandling: 'merge',
-    }));
+      ? { date: day.day, trip: trip.id }
+      : { room: 'gallery', day: day.day, trip: trip.id };
+    // The gallery sits beside the outlet. Keep it in view while merging room coordinates.
+    void this.router.navigate([], { queryParams, queryParamsHandling: 'merge', scroll: 'manual' });
   }
 
   protected photoHref(id: string): string | null {
@@ -163,10 +187,6 @@ export class MemoryGalleryComponent {
 
   protected moreNotes(): boolean {
     return this.noteAll.length > this.noteFrames().filter(frame => frame.kind === 'note').length;
-  }
-
-  protected retryTrips(): void {
-    void this.loadTrips();
   }
 
   protected retryPhotos(): void {
@@ -251,28 +271,22 @@ export class MemoryGalleryComponent {
     void this.loadNotes(day, false, true);
   }
 
-  private async loadTrips(): Promise<void> {
+  protected async loadTrips(): Promise<void> {
     const ticket = ++this.tripTicket;
     const owner = this.session.currentUser?.id ?? null;
     if (owner == null) {
-      this.tripDays.set([]);
-      this.tripStatus.set('Saved trip days.');
+      this.trips.set([]);
       return;
     }
     this.tripBusy.set(true);
     try {
       const body = await firstValueFrom(this.http.get<unknown>('/travel/api/home', { context: silentErrorToast() }));
       if (ticket !== this.tripTicket || this.session.currentUser?.id !== owner) return;
-      const days = galleryTripDays(body);
-      this.tripDays.set(days);
+      this.trips.set(galleryTrips(body));
       this.tripFailed.set(false);
-      this.tripStatus.set(days.length ? 'Saved trip days.' : 'No saved trip days.');
     } catch {
       if (ticket !== this.tripTicket || this.session.currentUser?.id !== owner) return;
       this.tripFailed.set(true);
-      this.tripStatus.set(this.tripDays().length
-        ? 'Trip days did not load. The saved days stay here.'
-        : 'Trip days did not load.');
     } finally {
       if (ticket === this.tripTicket) this.tripBusy.set(false);
     }
@@ -517,7 +531,11 @@ export class MemoryGalleryComponent {
     this.noteTruncated.set(false);
     this.photoShown = 0;
     this.noteShown = 0;
-    this.tripDays.set([]);
+    this.trips.set([]);
+    this.tripFailed.set(false);
+    this.tripBusy.set(false);
+    this.selectedDay.set(null);
+    this.selectedTrip.set(null);
     this.photoBusy.set(false);
     this.noteBusy.set(false);
     this.selectionStarted = false;
@@ -528,7 +546,7 @@ export class MemoryGalleryComponent {
     const params = this.params();
     this.applySelection(
       galleryDay(params.get(place === 'terminal' ? 'day' : 'date')),
-      place === 'terminal' ? galleryTripId(params.get('trip')) : null,
+      galleryTripId(params.get('trip')),
     );
   }
 

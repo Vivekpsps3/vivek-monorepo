@@ -354,6 +354,13 @@ for (const { width, height, theme, touch } of [
                 { on_date: '2024-03-10', city: 'Harbor' },
                 { on_date: '2024-03-11', city: 'Harbor' },
               ],
+            }, {
+              id: 5,
+              title: 'Lake',
+              start_date: '2024-03-10',
+              end_date: '2024-03-10',
+              status: 'planning',
+              days: [{ on_date: '2024-03-10', city: 'Island' }],
             }],
             upcoming: [],
             past: [],
@@ -375,7 +382,7 @@ for (const { width, height, theme, touch } of [
       await push(page, '/town/home/living?date=2024-03-10');
       const gallery = page.locator('app-memory-gallery');
       await expect(gallery.getByRole('heading', { name: 'Dated memories' })).toBeVisible({ timeout: 20_000 });
-      const dayButton = gallery.getByRole('button', { name: 'Show memory day 2024-03-10, Paper coast, Harbor', exact: true });
+      const dayButton = gallery.getByRole('button', { name: 'Mar 10, 2024, Paper coast, Harbor', exact: true });
       await expect(dayButton).toHaveAttribute('aria-pressed', 'true');
       await atLeast44(dayButton);
       await expect(gallery.getByText('Not every note was loaded.')).toBeVisible();
@@ -404,6 +411,25 @@ for (const { width, height, theme, touch } of [
       await expect(gallery.locator('[data-note-id="notes/cedar-10.md"]')).toBeVisible();
       expect(noteDays).toBe(noted);
 
+      const trip = gallery.getByRole('combobox', { name: 'Saved trip' });
+      const overlap = gallery.getByRole('button', { name: 'Mar 10, 2024, Lake, Island' });
+      const photoReads = cursors.length;
+      await atLeast44(trip);
+      await expect(trip).toHaveValue('4');
+      if (touch) await trip.selectOption('5');
+      else await trip.press('ArrowDown');
+      await expect(overlap).toHaveAttribute('aria-pressed', 'false');
+      await activate(overlap, touch);
+      await expect(overlap).toHaveAttribute('aria-pressed', 'true');
+      await expect(overlap).toBeInViewport();
+      await page.goBack();
+      await expect(trip).toHaveValue('4');
+      await expect(dayButton).toHaveAttribute('aria-pressed', 'true');
+      await page.goForward();
+      await expect(overlap).toHaveAttribute('aria-pressed', 'true');
+      expect(cursors.length).toBe(photoReads);
+      expect(noteDays).toBe(noted);
+
       await activate(page.locator('[data-home-link="study"]'), touch);
       await expect(page).toHaveURL(/\/town\/home\/study/);
       expect(new URL(page.url()).searchParams.get('date')).toBe('2024-03-10');
@@ -411,12 +437,13 @@ for (const { width, height, theme, touch } of [
       await activate(page.locator('[data-object="living-frame"]'), touch);
       expect(new URL(page.url()).searchParams.get('date')).toBe('2024-03-10');
       expect(new URL(page.url()).searchParams.get('object')).toBe('living-frame');
+      expect(new URL(page.url()).searchParams.get('trip')).toBe('5');
 
       await push(page, '/travel/terminal?room=gallery&day=2024-03-10&trip=4');
       await expect(gallery.locator('[data-memory-gallery]')).toHaveAttribute('data-gallery-place', 'terminal', { timeout: 20_000 });
       await expect(page.getByRole('heading', { level: 1, name: 'Souvenir gallery', exact: true })).toBeVisible();
       expect(new URL(page.url()).searchParams.get('room')).toBe('gallery');
-      const nextDay = gallery.getByRole('button', { name: 'Show memory day 2024-03-11, Paper coast, Harbor', exact: true });
+      const nextDay = gallery.getByRole('button', { name: 'Mar 11, 2024, Paper coast, Harbor', exact: true });
       await atLeast44(nextDay);
       await activate(nextDay, touch);
       await expect(page).toHaveURL(/room=gallery/);

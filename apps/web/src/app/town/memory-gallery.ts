@@ -1,10 +1,19 @@
 /** Trip-day selector for Home and Terminal. Dates come from saved trip rows, not a filled span. */
 
+import { formatDateRange } from '@vivek/browser';
+
 export const NOTE_PAGE = 8;
 
-export interface GalleryTripDay {
-  tripId: string;
+export const DAYS_PER_PAGE = 6;
+
+export interface GalleryTrip {
+  id: string;
   title: string;
+  label: string;
+  days: GalleryTripDay[];
+}
+
+export interface GalleryTripDay {
   day: string;
   city: string;
 }
@@ -23,7 +32,7 @@ export function galleryDay(value: string | null | undefined): string | null {
 }
 
 export function galleryTripId(value: string | null | undefined): string | null {
-  return value && /^[1-9]\d{0,15}$/.test(value) ? value : null;
+  return value && /^[1-9]\d{0,15}$/.test(value) && Number.isSafeInteger(Number(value)) ? value : null;
 }
 
 /** Home rooms and the Terminal souvenir gallery. A ferry is not a gallery. */
@@ -36,10 +45,10 @@ export function galleryPlaceFor(url: string): 'home' | 'terminal' | null {
 }
 
 /** Saved trip days only. A start/end span is not turned into days. */
-export function galleryTripDays(body: unknown): GalleryTripDay[] {
+export function galleryTrips(body: unknown): GalleryTrip[] {
   if (!body || typeof body !== 'object') return [];
   const root = body as Record<string, unknown>;
-  const out: GalleryTripDay[] = [];
+  const saved = new Map<string, GalleryTrip>();
   const seen = new Set<string>();
   for (const group of GROUPS) {
     const trips = root[group];
@@ -60,11 +69,35 @@ export function galleryTripDays(body: unknown): GalleryTripDay[] {
         if (seen.has(key)) continue;
         seen.add(key);
         const city = typeof item['city'] === 'string' ? plainLabel(item['city'], 80) ?? '' : '';
-        out.push({ tripId, title, day: on, city });
+        const entry: GalleryTrip = saved.get(tripId) ?? { id: tripId, title, label: '', days: [] };
+        entry.days.push({ day: on, city });
+        saved.set(tripId, entry);
       }
     }
   }
-  return out;
+  const trips = Array.from(saved.values());
+  const titles = new Set<string>();
+  for (const trip of trips) {
+    trip.days.sort((a, b) => a.day.localeCompare(b.day));
+    // The selected date and day buttons use the trip title without its range.
+    while (titles.has(trip.title)) trip.title += ` (#${trip.id})`;
+    titles.add(trip.title);
+    trip.label = `${trip.title} · ${dateSpan(trip.days)}`;
+  }
+  return trips;
+}
+
+function dateSpan(days: GalleryTripDay[]): string {
+  return formatDateRange(days[0].day, days[days.length - 1].day);
+}
+
+export function dayPages(days: GalleryTripDay[]) {
+  const pages = [];
+  for (let i = 0; i < days.length; i += DAYS_PER_PAGE) {
+    const slice = days.slice(i, i + DAYS_PER_PAGE);
+    pages.push({ label: dateSpan(slice), days: slice });
+  }
+  return pages;
 }
 
 function tripToken(value: unknown): string | null {

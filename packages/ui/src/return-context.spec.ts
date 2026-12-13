@@ -18,6 +18,7 @@ describe('return context', () => {
       '/town/home/study?object=study-desk&date=2024-03-10',
       '/town/home/bedroom?object=bedroom-frame&date=2024-03-10',
       '/town/home/courtyard?date=2024-03-10',
+      '/town/home/living?object=living-frame&date=2024-03-10&trip=4',
       '/settings/calendars',
       '/settings/finance?task=backup',
       '/settings/finance?task=restore',
@@ -95,6 +96,7 @@ describe('return context', () => {
     expect(returnPath('/travel/trips/42?day=2026-02-31&title=private#private')).toBe('/travel/trips/42');
     expect(returnPath('/travel/terminal?object=ferry&trip=0&leg=9&day=2026-02-31&note=private'))
       .toBe('/travel/terminal?leg=9');
+    expect(returnPath('/town/home/living?date=2024-03-10&trip=private')).toBe('/town/home/living?date=2024-03-10');
     expect(returnPath('/town/home/living?date=2024-02-31')).toBe('/town/home/living');
     expect(returnPath('/town/home/living?date=2024-03-10&room=gallery')).toBe('/town/home/living?date=2024-03-10');
     expect(returnPath('/travel/terminal?room=ferry&day=2024-03-10')).toBe('/travel/terminal?day=2024-03-10');

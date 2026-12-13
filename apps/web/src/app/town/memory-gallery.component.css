@@ -1,7 +1,9 @@
 :host {
   display: block;
   min-width: 0;
-  max-width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 clamp(12px, 3vw, 32px) var(--space-4);
   animation: none;
 }
 .memory-gallery {
@@ -10,11 +12,13 @@
   max-width: 100%;
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: var(--space-3);
   margin: 0;
   padding: var(--space-3);
   background: var(--surface);
+  border-radius: var(--radius-lg);
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -25,7 +29,58 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-.days,
+.gallery-heading h2 {
+  font-size: 1.15rem;
+}
+.gallery-heading,
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+.gallery-heading {
+  justify-content: space-between;
+}
+.picker label {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  flex: 1 1 12rem;
+  max-width: 16rem;
+  font-weight: 600;
+}
+.picker label:first-child {
+  flex-basis: 21rem;
+  max-width: 32rem;
+}
+.picker select {
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-2);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--surface);
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6rem), 1fr));
+  gap: var(--space-2);
+  width: min(100%, 40rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.selection {
+  font-weight: 600;
+}
 .frames {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
@@ -62,6 +117,17 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+.days button {
+  width: 100%;
+  justify-content: center;
+  border-color: var(--border-control);
+}
+.days button[aria-pressed="true"] {
+  color: var(--on-accent);
+  background: var(--accent-fill);
+  border-color: transparent;
+}
+.picker select:focus-visible,
 .memory-gallery button:focus-visible,
 .memory-gallery a:focus-visible,
 .memory-gallery .status:focus-visible {
