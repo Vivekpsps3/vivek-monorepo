@@ -47,6 +47,8 @@ test.describe('Hub year in pixels', () => {
 
     await grid.locator('[data-date="2026-10-22"]').click();
     await expect(page).toHaveURL(/\/pixels\?year=2026&day=2026-10-22/);
+    // Desktop selection moves focus after the URL changes, on the next frame.
+    await expect(page.getByRole('link', { name: 'Open this day' })).toBeFocused();
     await grid.locator('[data-date="2026-10-29"]').focus();
     await page.keyboard.press('ArrowRight');
     await expect(grid.locator('[data-date="2026-10-30"]')).toBeFocused();
