@@ -107,10 +107,12 @@ async function boxAtLeast(locator: Locator, size = 44): Promise<void> {
 async function showShelf(page: Page, touch: boolean, info: TestInfo, width: number, theme: string): Promise<void> {
   const calls: string[] = [];
   const providers: string[] = [];
+  const writes: string[] = [];
   page.on('request', request => {
     const url = request.url();
     if (new URL(url).pathname === '/api/town/keepsakes') calls.push(url);
     if (PROVIDER.test(url)) providers.push(url);
+    if (request.method() !== 'GET' && /^\/(?:api\/town|media\/api|travel\/api)\//.test(new URL(url).pathname)) writes.push(url);
   });
   await page.goto('/town/keepsakes');
   const shelf = page.locator('app-keepsake-page');
@@ -122,25 +124,55 @@ async function showShelf(page: Page, touch: boolean, info: TestInfo, width: numb
   expect(calls).toHaveLength(1);
   expect(providers).toEqual([]);
 
+  const beta = shelf.locator('article', { hasText: 'Shelf Beta' });
+  const inspect = beta.getByRole('button');
+  await expect(inspect).toHaveAccessibleName(/Inspect Shelf Beta/);
+  await expect(beta.getByRole('group')).toHaveCount(0);
+  if (touch) await inspect.tap();
+  else await inspect.press('Enter');
+  await expect(inspect).toBeFocused();
+  await expect(inspect).toHaveAttribute('aria-expanded', 'true');
+  await expect(beta.getByRole('group', { name: 'Shelf Beta' })).toContainText('Media · book');
+  await expect(beta).toContainText('Marked complete on October 1, 2026');
+  await expect(beta.getByRole('link', { name: 'See this day in Pixels' })).toHaveAttribute('href', '/pixels/day?date=2026-10-01');
+  if (touch) await beta.getByRole('button', { name: /Close details/ }).tap();
+  else await beta.getByRole('link', { name: /Open in Media/ }).press('Escape');
+  await expect(inspect).toBeFocused();
+  await expect(inspect).toHaveAttribute('aria-expanded', 'false');
+  await expect(beta.getByRole('group')).toHaveCount(0);
+  await expect(page).toHaveURL(/\/town\/keepsakes$/);
+
   const harbor = shelf.locator('article', { hasText: 'Shelf Harbor' });
+  await expect(harbor).not.toContainText('illustrative');
+  await harbor.getByRole('button').click();
+  await expect(harbor.getByRole('group')).toContainText('Travel · Booked');
+  await expect(harbor.getByRole('link', { name: /Open in Travel/ })).toHaveAttribute('href', /^\/travel\/trips\/\d+$/);
+  await expect(harbor.getByRole('link', { name: 'See credit day in Pixels' })).toHaveAttribute('href', '/pixels/day?date=2027-01-01');
   await expect(harbor).toHaveAttribute('data-mark', 'souvenir');
   await expect(harbor).toContainText('2026-12-31');
-  await expect(harbor).toContainText('Credit date 2027-01-01');
+  await expect(harbor).toContainText('Town credits this trip once on 2027-01-01');
   await expect(harbor).toContainText('Portland');
   await expect(harbor).toContainText('illustrative');
   await expect(harbor).toContainText('not a map');
   await expect(harbor.locator('[data-biome="forest"]')).toContainText('forest');
   const planned = shelf.locator('article', { hasText: 'Shelf Plan' });
   await expect(planned).toHaveAttribute('data-mark', 'planned');
+  await planned.getByRole('button').click();
   await expect(planned).toContainText('does not credit');
+  await expect(harbor.getByRole('group')).toHaveCount(0);
   const late = shelf.locator('article', { hasText: 'Shelf Late' });
   await expect(late).toHaveAttribute('data-mark', 'ineligible');
+  await late.getByRole('button').click();
   await expect(late).toContainText('does not credit');
+  await expect(late.getByRole('link', { name: /credit day/ })).toHaveCount(0);
+  await expect(late.getByRole('group')).toBeInViewport();
+  await late.getByRole('button', { name: /Close details/ }).click();
+  await expect(late.getByRole('button', { name: /Inspect/ })).toBeInViewport();
   await expect(shelf.locator('[data-difference="episode-versus-completion"]')).toContainText('watched episode');
 
   const more = shelf.getByRole('button', { name: 'More keepsakes' });
   const find = shelf.getByRole('textbox', { name: 'Find a keepsake' });
-  const open = shelf.getByRole('link', { name: 'Open Shelf Atlas · 2026-10-01' });
+  const open = shelf.getByRole('link', { name: 'Open in Media · Shelf Atlas · 2026-10-01' });
   await boxAtLeast(more);
   await boxAtLeast(find);
   await boxAtLeast(open);
@@ -150,13 +182,17 @@ async function showShelf(page: Page, touch: boolean, info: TestInfo, width: numb
     await page.keyboard.press('Enter');
   }
   await expect(shelf.getByText('Shelf Dune', { exact: true })).toBeVisible();
-  await expect(shelf.getByRole('heading', { name: 'reel', level: 4 })).toBeVisible();
-  await expect(shelf.getByRole('heading', { name: 'scroll', level: 4 })).toBeVisible();
-  await expect(shelf.getByRole('heading', { name: 'gem', level: 4 })).toBeVisible();
+  await expect(shelf.getByText(/^Reel ·/)).toBeVisible();
+  await expect(shelf.getByText(/^Scroll ·/)).toBeVisible();
+  await expect(shelf.getByText(/^Gem ·/)).toBeVisible();
   await expect(shelf.getByText('Shelf Record', { exact: true })).toHaveCount(0);
   expect(calls).toHaveLength(1);
 
+  await shelf.getByRole('button', { name: /Inspect Shelf Dune/ }).click();
+  await expect(shelf.getByRole('group', { name: 'Shelf Dune' })).toBeVisible();
   await find.fill('Atlas');
+  await expect(find).toBeFocused();
+  await expect(page).toHaveURL(/\/town\/keepsakes$/);
   await expect(shelf.getByText('Shelf Atlas', { exact: true })).toBeVisible();
   await expect(shelf.getByText('Shelf Beta', { exact: true })).toHaveCount(0);
   await expect(shelf.getByText('Shelf Harbor', { exact: true })).toHaveCount(0);
@@ -166,6 +202,7 @@ async function showShelf(page: Page, touch: boolean, info: TestInfo, width: numb
   expect(calls).toHaveLength(1);
   expect(providers).toEqual([]);
 
+  expect(writes).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
   expect(await shelf.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
   const scan = await new AxeBuilder({ page }).include('app-keepsake-page').analyze();
@@ -218,15 +255,21 @@ for (const [width, height, theme, touch] of [
 
       await page.goto('/town/keepsakes');
       const shelf = page.locator('app-keepsake-page');
-      const inspect = shelf.getByRole('button', { name: 'Inspect Shelf Atlas' });
+      await shelf.getByRole('button', { name: 'More keepsakes' }).click();
+      await shelf.getByRole('button', { name: /Inspect Shelf Dune/ }).click();
+      await expect(page).toHaveURL(/object=finished/);
+      await page.reload();
+      await expect(shelf.getByRole('button', { name: /Close details for Shelf Dune/ })).toBeFocused();
+      await expect(shelf.getByRole('group', { name: 'Shelf Dune' })).toBeVisible();
+      const inspect = shelf.locator('article', { hasText: 'Shelf Atlas' }).getByRole('button');
       await inspect.click();
       await expect(inspect).toHaveAttribute('aria-current', 'true');
-      await shelf.getByRole('link', { name: 'Open Shelf Atlas · 2026-10-01' }).click();
+      await shelf.getByRole('link', { name: 'Open in Media · Shelf Atlas · 2026-10-01' }).click();
       await expect(page).toHaveURL(/\/media\/item\/\d+$/);
       await page.goBack();
       await expect(page).toHaveURL(/\/town\/keepsakes/);
-      await expect(shelf.getByRole('button', { name: 'Inspect Shelf Atlas' })).toBeFocused();
-      await expect(shelf.getByRole('button', { name: 'Inspect Shelf Atlas' })).toHaveAttribute('aria-current', 'true');
+      await expect(inspect).toBeFocused();
+      await expect(inspect).toHaveAttribute('aria-current', 'true');
 
       expect((await request.post('/e2e/town/clock', { data: { iso: '2026-10-20T19:00:00Z' } })).ok()).toBeTruthy();
       await readOk(await request.patch(`/media/api/entries/${seeded.atlasId}`, { data: { status: 'in_progress' } }));
@@ -237,11 +280,14 @@ for (const [width, height, theme, touch] of [
       expect(ids(moved)).toContain(`finished:${seeded.atlasId}:2026-10-20`);
       await page.goto('/town/keepsakes?on=2026-10-20');
       await expect(shelf.getByText('Shelf Atlas', { exact: true })).toBeVisible();
-      await expect(shelf.getByText('Completed book on 2026-10-20.')).toBeVisible();
-      await expect(shelf.getByText('Completed book on 2026-10-01.')).toHaveCount(0);
+      await inspect.click();
+      await expect(shelf.getByText('Marked complete on October 20, 2026.')).toBeVisible();
+      await expect(shelf.getByText('Marked complete on October 1, 2026.')).toHaveCount(0);
 
       await readOk(await request.patch(`/media/api/entries/${seeded.atlasId}`, { data: { status: 'in_progress' } }));
       await page.reload();
+      await expect(shelf.getByText('This keepsake is no longer on the shelf.')).toBeFocused();
+      await expect(page).toHaveURL(/\/town\/keepsakes\?on=2026-10-20$/);
       await expect(shelf.getByText('Shelf Atlas', { exact: true })).toHaveCount(0);
 
       await readOk(await request.delete(`/media/api/entries/${seeded.betaId}`));
@@ -254,7 +300,8 @@ for (const [width, height, theme, touch] of [
       expect(shiftedIds).not.toContain(`trip:${seeded.harborId}:credit:2027-01-01`);
       expect(shiftedIds).toContain(`trip:${seeded.harborId}:credit:2026-12-16`);
       await page.goto('/town/keepsakes');
-      await expect(shelf.locator('article', { hasText: 'Shelf Harbor' })).toContainText('Credit date 2026-12-16');
+      await shelf.getByRole('button', { name: /Inspect Shelf Harbor/ }).click();
+      await expect(shelf.locator('article', { hasText: 'Shelf Harbor' })).toContainText('Town credits this trip once on 2026-12-16');
       await expect(shelf.locator('article', { hasText: 'Shelf Harbor' })).toContainText('2026-12-15');
 
       await readOk(await request.delete(`/travel/api/trips/${seeded.harborId}`));

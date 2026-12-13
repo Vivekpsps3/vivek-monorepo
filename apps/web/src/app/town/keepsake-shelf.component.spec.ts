@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { Subject, of } from 'rxjs';
 import { SessionService } from '../platform/session.service';
 import { KeepsakeShelfComponent } from './keepsake-shelf.component';
@@ -124,16 +124,18 @@ describe('Keepsake shelf', () => {
       of(shelf({ keepsakes: [book('Shelf Reel', 'finished:2:2026-10-01')] })),
     );
     const { fixture, el } = open();
-    const inspect = [...el.querySelectorAll('button')].find(button => button.textContent?.includes('Inspect Shelf Atlas'));
-    inspect?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    const inspect = el.querySelector<HTMLButtonElement>('article button')!;
+    inspect.click();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(inspect?.getAttribute('aria-current')).toBe('true');
+    expect(inspect.getAttribute('aria-current')).toBe('true');
     fixture.componentInstance.retry();
     fixture.detectChanges();
     await fixture.whenStable();
-    expect(el.textContent).not.toContain('Inspect Shelf Atlas');
-    expect(el.querySelector('#keepsake-heading')).toBe(document.activeElement);
+    expect(el.textContent).not.toContain('Shelf Atlas');
+    expect(el.textContent).toContain('no longer on the shelf');
+    expect(TestBed.inject(Router).url).not.toContain('object=');
+    expect(el.querySelector('#keepsake-missing')).toBe(document.activeElement);
   });
 
   it('reveals the fourth keepsake and filters before the preview', () => {
@@ -156,19 +158,93 @@ describe('Keepsake shelf', () => {
     expect(el.textContent).not.toContain('Shelf Beta');
   });
 
-  it('keeps a travel souvenir when media is unavailable', () => {
+  it('reveals a collapsed deep link and dismisses it when the filter or preview hides it', async () => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/?object=Dune');
+    getKeepsakes.and.returnValue(of(shelf({
+      keepsakes: [book('Atlas'), book('Beta'), book('Cedar'), { ...book('Dune'), date_source: 'finished_on' }],
+    })));
+    const { fixture, el } = open();
+    await fixture.whenStable();
+    const selected = el.querySelector('[data-keepsake="Dune"]')!;
+    expect(document.activeElement).toBe(selected.querySelector('button'));
+    expect(selected.textContent).toContain('Experience finished on October 1, 2026');
+    el.querySelector<HTMLButtonElement>('.more')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(router.url).not.toContain('object=');
+    expect(el.textContent).not.toContain('Dune');
+
+    await router.navigateByUrl('/?object=Beta');
+    fixture.detectChanges();
+    expect(el.querySelector('.selected h3')?.textContent).toBe('Beta');
+    const input = el.querySelector('input')!;
+    input.focus();
+    input.value = 'Atlas';
+    input.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(input);
+    expect(el.querySelector('.selected')).toBeNull();
+    expect(router.url).not.toContain('object=');
+    expect(getKeepsakes).toHaveBeenCalledTimes(1);
+  });
+
+  it('clears inspection before a new owner sees a record with the same id', async () => {
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/?object=shared');
+    getKeepsakes.and.returnValues(
+      of(shelf({ keepsakes: [book('Ada book', 'shared')] })),
+      of(shelf({ keepsakes: [book('Bea book', 'shared')] })),
+    );
+    const { fixture, el } = open();
+    expect(el.querySelector('.selected h3')?.textContent).toBe('Ada book');
+    users.next({ id: 2 });
+    fixture.detectChanges();
+    expect(el.textContent).not.toContain('Ada book');
+    expect(el.textContent).toContain('Bea book');
+    expect(el.querySelector('.selected')).toBeNull();
+    await fixture.whenStable();
+    expect(router.url).not.toContain('object=');
+  });
+
+  it('keeps a travel souvenir when media is unavailable', async () => {
     getKeepsakes.and.returnValue(of(shelf({
       media: coverage(0, 0, 'unavailable'),
       keepsakes: [],
       souvenirs: [souvenir('Shelf Harbor')],
     })));
-    const { el } = open();
+    const { fixture, el } = open();
     expect(el.querySelector('[data-source="media"]')?.textContent).toContain('Media is unavailable');
-    expect(el.textContent).toContain('does not ask an artwork provider');
+    expect(el.textContent).not.toContain('No keepsakes yet');
     expect(el.textContent).toContain('Shelf Harbor');
+    expect(el.textContent).not.toContain('forest');
+    el.querySelector<HTMLButtonElement>('article button')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Town credits this trip once on 2027-01-01');
     expect(el.textContent).toContain('forest');
     expect(el.textContent).toContain('not a map');
     expect(getKeepsakes).toHaveBeenCalledTimes(1);
+  });
+
+  it('preserves the linked record while its source is unavailable and opens it after retry', async () => {
+    const router = TestBed.inject(Router);
+    const id = 'finished:1:2026-10-01';
+    await router.navigateByUrl('/?object=' + id);
+    getKeepsakes.and.returnValues(
+      of(shelf({ media: coverage(0, 0, 'unavailable') })),
+      of(shelf({ keepsakes: [book('Shelf Atlas', id)] })),
+    );
+    const { fixture, el } = open();
+    await fixture.whenStable();
+    expect(router.url).toContain('object=');
+    expect(el.querySelector('#keepsake-missing')).toBeNull();
+    el.querySelector('button')!.click();
+    fixture.detectChanges();
+    expect(el.querySelector('.selected h3')?.textContent).toBe('Shelf Atlas');
+    expect(document.activeElement).toBe(el.querySelector('article button'));
+    expect(getKeepsakes).toHaveBeenCalledTimes(2);
   });
 
   it('hides the previous day before the next shelf arrives', () => {

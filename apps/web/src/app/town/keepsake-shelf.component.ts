@@ -1,18 +1,18 @@
-import { NgTemplateOutlet } from '@angular/common';
+import { DatePipe, TitleCasePipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, Injector, TemplateRef, afterNextRender, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription, distinctUntilChanged, map } from 'rxjs';
 import { SessionService } from '../platform/session.service';
-import { artifactLabel, sceneryFor, shownRows } from './keepsake-view';
-import type { KeepsakeShelf } from './keepsake.types';
+import { SHELF_PREVIEW, artifactLabel, matchesFind, sceneryFor, shownRows } from './keepsake-view';
+import type { KeepsakeShelf, MediaKeepsake, TripKeepsake } from './keepsake.types';
 import { TownApiService } from './town.api';
 
 type Phase = 'idle' | 'loading' | 'refreshing' | 'ready' | 'unavailable';
 
 @Component({
   selector: 'app-keepsake-shelf',
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [DatePipe, TitleCasePipe, NgTemplateOutlet, RouterLink],
   templateUrl: './keepsake-shelf.component.html',
   styleUrl: './keepsake-shelf.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +38,7 @@ export class KeepsakeShelfComponent {
   readonly shelf = signal<KeepsakeShelf | null>(null);
   readonly phase = signal<Phase>('idle');
   readonly notice = signal<string | null>(null);
+  protected readonly missing = signal(false);
   private readonly ownerId = signal<number | null>(null);
   private readonly routeOn = signal(this.route.snapshot.queryParamMap.get('on'));
   private readonly objectParam = signal(this.route.snapshot.queryParamMap.get('object'));
@@ -56,19 +57,23 @@ export class KeepsakeShelfComponent {
     if (!shelf) return null;
     const draft = this.draft();
     const expanded = this.expanded();
-    const keepsakes = shownRows(shelf.keepsakes, draft, expanded);
-    const souvenirs = shownRows(shelf.souvenirs, draft, expanded);
-    const planned = shownRows(shelf.planned, draft, expanded);
-    const ineligible = shownRows(shelf.ineligible, draft, expanded);
-    const toggle = [keepsakes, souvenirs, planned, ineligible].some(group => group.matched > 3);
-    return { shelf, keepsakes, souvenirs, planned, ineligible, toggle };
+    const groups = [
+      { id: 'keepsake', title: 'Completions', coverage: shelf.media, items: shelf.keepsakes },
+      { id: 'souvenir', title: 'Souvenirs', coverage: shelf.travel.souvenirs, items: shelf.souvenirs },
+      { id: 'planned', title: 'Planned trips', coverage: shelf.travel.planned, items: shelf.planned },
+      { id: 'ineligible', title: 'Not souvenirs', coverage: shelf.travel.ineligible, items: shelf.ineligible },
+    ].map(group => ({
+      ...group,
+      ...shownRows<MediaKeepsake | TripKeepsake>(group.items, draft, expanded),
+    }));
+    const toggle = groups.some(group => group.matched > SHELF_PREVIEW);
+    return { shelf, groups, toggle, matches: groups.some(group => group.matched > 0) };
   });
 
   private epoch = 0;
   private subscription: Subscription | null = null;
   private alive = true;
   private seenOwner: number | null | undefined = undefined;
-  private returnFocus = true;
 
   constructor() {
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
@@ -97,6 +102,11 @@ export class KeepsakeShelfComponent {
       const day = this.activeDay();
       untracked(() => this.fetch(owner, day));
     });
+    effect(() => {
+      const id = this.selectedId();
+      const shelf = this.visibleShelf();
+      if (id && shelf) untracked(() => this.reveal(id, shelf));
+    });
     this.destroyRef.onDestroy(() => {
       this.alive = false;
       this.epoch += 1;
@@ -113,18 +123,30 @@ export class KeepsakeShelfComponent {
   protected onFind(event: Event): void {
     const target = event.target;
     this.draft.set(target instanceof HTMLInputElement ? target.value : '');
+    this.dismissIfHidden();
   }
 
   protected toggleMore(): void {
     this.expanded.update(value => !value);
+    this.dismissIfHidden();
   }
 
-  protected choose(id: string): void {
+  private shown(id: string): boolean {
+    return !!this.view()?.groups.some(group => group.shown.some(item => item.id === id));
+  }
+
+  private dismissIfHidden(): void {
+    const id = this.selectedId();
+    if (id && !this.shown(id)) this.choose(null);
+  }
+
+  protected choose(id: string | null): void {
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { object: id },
       queryParamsHandling: 'merge',
       replaceUrl: true,
+      scroll: 'manual',
     });
   }
 
@@ -143,39 +165,38 @@ export class KeepsakeShelfComponent {
     this.expanded.set(false);
     this.shelf.set(null);
     this.notice.set(null);
-    this.returnFocus = true;
-    if (!this.content() && this.objectParam()) {
-      void this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: { object: null },
-        queryParamsHandling: 'merge',
-        replaceUrl: true,
-      });
+    this.missing.set(false);
+    if (this.selectedId()) {
+      this.objectParam.set(null);
+      this.choose(null);
     }
   }
 
-  private contains(body: KeepsakeShelf, id: string): boolean {
-    return [...body.keepsakes, ...body.souvenirs, ...body.planned, ...body.ineligible].some(item => item.id === id);
-  }
-
-  private focusSoon(target: string): void {
+  private reveal(id: string, shelf: KeepsakeShelf): void {
+    // A failed source cannot tell us whether the linked record still exists.
+    if (id.startsWith('finished:') && shelf.media.status !== 'ok') return;
+    if (id.startsWith('trip:') && shelf.travel.status !== 'ok') return;
+    const rows = [...shelf.keepsakes, ...shelf.souvenirs, ...shelf.planned, ...shelf.ineligible];
+    const item = rows.find(row => row.id === id);
+    this.missing.set(!item);
+    if (!item) {
+      this.choose(null);
+    } else {
+      if (!matchesFind(item.title, this.draft())) this.draft.set('');
+      if (!this.shown(id)) this.expanded.set(true);
+    }
+    const epoch = this.epoch;
     afterNextRender(() => {
-      if (!this.alive) return;
-      if (target === 'heading') this.focusHeading();
-      else this.focusSelected(target);
+      if (!this.alive || epoch !== this.epoch) return;
+      const host = this.host.nativeElement;
+      if (item && id === this.selectedId()) {
+        const button = host.querySelector<HTMLButtonElement>('.card button[aria-expanded="true"]');
+        button?.focus();
+        button?.closest('article')?.scrollIntoView({ block: 'nearest' });
+      } else if (this.missing()) {
+        host.querySelector<HTMLElement>('#keepsake-missing')?.focus();
+      }
     }, { injector: this.injector });
-  }
-
-  private focusHeading(): void {
-    const heading = this.host.nativeElement.querySelector<HTMLElement>('#keepsake-heading');
-    heading?.focus();
-  }
-
-  private focusSelected(id: string): void {
-    const button = this.host.nativeElement.querySelector<HTMLButtonElement>(
-      `[data-keepsake="${CSS.escape(id)}"] button`,
-    );
-    button?.focus();
   }
 
   private fetch(owner: number | null, day: string | null): void {
@@ -194,6 +215,7 @@ export class KeepsakeShelfComponent {
       this.shelf.set(null);
     }
     this.notice.set(null);
+    this.missing.set(false);
     this.phase.set(this.shelf() ? 'refreshing' : 'loading');
     this.subscription = this.api.getKeepsakes(day).subscribe({
       next: body => this.publish(body, owner, day, epoch),
@@ -206,22 +228,6 @@ export class KeepsakeShelfComponent {
     this.shelf.set(body);
     this.phase.set('ready');
     this.notice.set(null);
-    const selected = this.selectedId();
-    if (selected && !this.contains(body, selected)) {
-      void this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: { object: null },
-        queryParamsHandling: 'merge',
-        replaceUrl: true,
-      });
-      this.focusSoon('heading');
-      this.returnFocus = false;
-      return;
-    }
-    if (this.returnFocus) {
-      this.returnFocus = false;
-      if (selected) this.focusSoon(selected);
-    }
   }
 
   private fail(owner: number, day: string | null, epoch: number): void {
