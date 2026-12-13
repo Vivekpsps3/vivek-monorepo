@@ -523,7 +523,7 @@ describe('FinanceService', () => {
     try {
       const result = await searchFinanceNames(TestBed.inject(Injector), 'rent');
       expect(result).toEqual({
-        status: 'ready',
+        status: 'partial',
         names: [{ app: 'finance', kind: 'bill', id: 3, title: 'Rent', href: '/finance/bills' }],
       });
       expect(JSON.stringify(result)).not.toContain('1200');

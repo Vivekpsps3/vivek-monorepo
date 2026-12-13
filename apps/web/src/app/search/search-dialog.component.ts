@@ -71,7 +71,7 @@ export interface SearchFinanceName {
 
 export type SearchFinanceQueryResult =
   | { status: 'none' | 'locked' | 'unloaded' }
-  | { status: 'ready'; names: SearchFinanceName[] };
+  | { status: 'partial' | 'ready'; names: SearchFinanceName[] };
 
 export interface SearchFinanceRecentResult {
   status: 'none' | 'locked' | 'unloaded' | 'ready';
@@ -120,14 +120,9 @@ export const SEARCH_FINANCE = new InjectionToken<SearchFinancePort>('SEARCH_FINA
       rows.map(name => ({ kind: name.kind, id: name.id, title: name.title, href: name.href }));
     return {
       async query(q: string): Promise<SearchFinanceQueryResult> {
-        try {
-          const api = await import('../../../../finance/frontend/src/public-api');
-          const result = await api.searchFinanceNames(injector, q);
-          if (result.status !== 'ready') return { status: result.status };
-          return { status: 'ready', names: namesOf(result.names) };
-        } catch {
-          return { status: 'none' };
-        }
+        const api = await import('../../../../finance/frontend/src/public-api');
+        const result = await api.searchFinanceNames(injector, q);
+        return 'names' in result ? { status: result.status, names: namesOf(result.names) } : result;
       },
       async resolveRecents(refs): Promise<SearchFinanceRecentResult> {
         try {
@@ -179,12 +174,14 @@ export class SearchDialogComponent implements AfterViewChecked {
   readonly status = signal<DialogStatus>('idle');
   private readonly results = signal<SearchOption[]>([]);
   private readonly activeKey = signal<string | null>(null);
-  readonly financePending = signal(false);
+  readonly financeStatus = signal<SearchFinanceQueryResult['status'] | 'idle' | 'loading' | 'failed'>('idle');
   readonly formatDay = formatDay;
 
   private debounce: ReturnType<typeof setTimeout> | null = null;
   private ctrl: AbortController | null = null;
   private generation = 0;
+  // Lock clears the vault presence marker. Remember that lock only for this owner.
+  private observedLock = false;
   private ownerId: number | null | undefined = undefined;
 
   readonly groups = computed(() => {
@@ -201,12 +198,24 @@ export class SearchDialogComponent implements AfterViewChecked {
   readonly activeIndex = computed(() => Math.max(0, this.options().findIndex(option => option.key === this.activeKey())));
   readonly activeOption = computed(() => this.options()[this.activeIndex()] ?? null);
 
-  readonly showHint = computed(
-    () => this.status() === 'idle' && this.query().trim().length < 2 && this.options().length === 0,
-  );
-  readonly showNoResults = computed(
-    () => this.status() === 'ready' && !this.financePending() && this.options().length === 0,
-  );
+  readonly searchStatus = computed(() => {
+    const server = this.status();
+    const finance = this.financeStatus();
+    if (server === 'expired') return '';
+    if (server === 'idle') return this.options().length ? '' : 'Type at least 2 characters to search.';
+    if (server === 'loading' || finance === 'loading') return 'Searching…';
+    const empty = server === 'ready' && !this.options().length;
+    const remote = empty ? 'No matches in Travel or Media. ' : '';
+    switch (finance) {
+      case 'unloaded': return remote + 'Open Finance to search account, holding and bill names.';
+      case 'failed': return remote + 'Finance search is unavailable.';
+      case 'partial': return (empty ? 'No matches in loaded data. ' : '') + 'Some Finance names haven’t loaded.';
+      case 'none': return remote.trim();
+      case 'locked': return 'Finance is locked.';
+      case 'ready': return empty ? `No matches for "${this.query().trim()}".` : '';
+      default: return '';
+    }
+  });
 
   constructor() {
     const destroy = inject(DestroyRef);
@@ -257,7 +266,7 @@ export class SearchDialogComponent implements AfterViewChecked {
     this.debounce = null;
     this.ctrl?.abort();
     this.ctrl = null;
-    this.financePending.set(false);
+    this.financeStatus.set('idle');
   }
 
   private resetDialog(): void {
@@ -347,21 +356,30 @@ export class SearchDialogComponent implements AfterViewChecked {
   }
 
   private expireSearch(): void {
+    this.observedLock = false;
     this.resetDialog();
     this.status.set('expired');
   }
 
   private async loadFinanceResults(q: string, generation: number): Promise<void> {
-    this.financePending.set(true);
-    const finance = await this.finance.query(q).catch((): SearchFinanceQueryResult => ({ status: 'none' }));
-    if (generation !== this.generation) return;
-    const local: SearchOption[] = [];
-    if (finance.status === 'locked') local.push(this.lockedFinanceOption());
-    else if (finance.status === 'ready') {
-      for (const name of finance.names) local.push(this.financeNameOption(name, 'Finance'));
+    this.financeStatus.set('loading');
+    let finance: SearchFinanceQueryResult;
+    try {
+      finance = await this.finance.query(q);
+    } catch {
+      if (generation === this.generation) this.financeStatus.set('failed');
+      return;
     }
-    this.results.update(options => [...options.filter(option => option.group !== 'Finance'), ...local]);
-    this.financePending.set(false);
+    if (generation !== this.generation) return;
+    if (finance.status === 'none' && this.observedLock) finance = { status: 'locked' };
+    this.observedLock = finance.status === 'locked';
+    this.financeStatus.set(finance.status);
+    if (finance.status === 'locked') {
+      this.results.update(options => [...options, this.lockedFinanceOption()]);
+    } else if ('names' in finance) {
+      const local = finance.names.map(name => this.financeNameOption(name, 'Finance'));
+      this.results.update(options => [...options, ...local]);
+    }
     this.applyComboboxAttrs();
   }
 
@@ -393,15 +411,25 @@ export class SearchDialogComponent implements AfterViewChecked {
 
   /** Drop finance names immediately. A search still in flight cannot publish them. */
   private onVaultLock(): void {
+    if (this.ownerId === null || this.status() === 'expired' || this.financeStatus() === 'locked') return;
+    const selectedFinance = this.activeOption()?.group === 'Finance';
+    const q = this.query().trim();
+    this.observedLock = true;
     this.cancelPendingSearch();
     this.results.update(options => options.filter(option => option.ref?.app !== 'finance'));
+    if (q.length >= 2) {
+      const locked = this.lockedFinanceOption();
+      this.financeStatus.set('locked');
+      this.results.update(options => [...options, locked]);
+      if (selectedFinance) this.activeKey.set(locked.key);
+      if (this.status() === 'loading') void this.loadServerResults(q, this.generation);
+    }
     this.applyComboboxAttrs();
-    const q = this.query().trim();
-    if (this.ownerId !== null && this.status() !== 'expired' && q.length >= 2) this.runSearch(q);
   }
 
   /** Logout and identity change drop the query and every result. */
   private onSessionClear(): void {
+    this.observedLock = false;
     this.status.set('idle');
     this.resetDialog();
   }

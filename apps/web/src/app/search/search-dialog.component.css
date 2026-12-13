@@ -36,8 +36,8 @@
   line-height: 1.4;
 }
 
-.search-dialog__status + [role='listbox'],
-ui-state + [role='listbox'] {
+.search-dialog__status:not(:empty, .visually-hidden) + [role='listbox'],
+ui-state + .search-dialog__status {
   margin-block-start: var(--space-2);
 }
 

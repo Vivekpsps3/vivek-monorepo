@@ -128,6 +128,30 @@ describe('finance name search', () => {
     expect(recents).toEqual({ status: 'locked', names: [], missing: [] });
   });
 
+  it('propagates a failed vault check without reading names or suggesting unlock', async () => {
+    localStorage.setItem(VAULT_PRESENCE, '1');
+    const peekLoadedNames = jasmine.createSpy('peekLoadedNames');
+    const injector = injectorFor(
+      { whenReady: () => Promise.reject(new Error('unavailable')), isUnlocked: false },
+      { peekLoadedNames },
+    );
+    await expectAsync(searchFinanceNames(injector, 'cash')).toBeRejectedWithError('unavailable');
+    expect(peekLoadedNames).not.toHaveBeenCalled();
+  });
+
+  it('only reports a complete miss once every name stream has published', async () => {
+    localStorage.setItem(VAULT_PRESENCE, '1');
+    holdDek({} as CryptoKey);
+    const loaded = emptyNames({ assets: true, liabilities: true, holdings: true, fixedExpenses: true });
+    const injector = injectorFor(
+      { whenReady: () => Promise.resolve(), isUnlocked: true },
+      { peekLoadedNames: () => loaded },
+    );
+    expect(await searchFinanceNames(injector, 'cash')).toEqual({ status: 'partial', names: [] });
+    loaded.ready.subscriptions = true;
+    expect(await searchFinanceNames(injector, 'cash')).toEqual({ status: 'ready', names: [] });
+  });
+
   it('reports unloaded when the vault is open and no name stream has been published', async () => {
     localStorage.setItem(VAULT_PRESENCE, '1');
     holdDek({} as CryptoKey);
@@ -185,7 +209,7 @@ describe('FinanceService name streams', () => {
     expect(JSON.stringify(peeked)).not.toContain('secret');
     const result = await searchFinanceNames(TestBed.inject(Injector), 'check');
     expect(result).toEqual({
-      status: 'ready',
+      status: 'partial',
       names: [{ app: 'finance', kind: 'account', id: 3, title: 'Checking', href: '/finance/have' }],
     });
     expect(loadDashboard).not.toHaveBeenCalled();

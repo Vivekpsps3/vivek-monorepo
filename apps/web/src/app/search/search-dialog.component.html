@@ -4,7 +4,7 @@
     <ui-input
       label="Search"
       type="search"
-      placeholder="Search trips, places, plans and media"
+      placeholder="Search Travel, Media and Finance"
       [value]="query()"
       [disabled]="status() === 'expired'"
       (valueChange)="onQueryChange($event)"
@@ -14,13 +14,12 @@
         <ui-state state="unavailable" thing="Travel and Media results" (retry)="retry()" />
       } @else if (status() === 'expired') {
         <ui-state state="expired" thing="search results" [next]="currentPath()" />
-      } @else if (status() === 'loading' || financePending()) {
-        <p class="search-dialog__status" role="status">Searching…</p>
-      } @else if (showHint()) {
-        <p class="search-dialog__status">Type at least 2 characters to search.</p>
-      } @else if (showNoResults()) {
-        <p class="search-dialog__status">No matches for "{{ query().trim() }}".</p>
       }
+      <p
+        class="search-dialog__status"
+        [class.visually-hidden]="financeStatus() === 'locked' && status() !== 'loading'"
+        role="status"
+        aria-atomic="true">{{ searchStatus() }}</p>
       @if (options().length) {
         <div id="search-listbox" role="listbox" aria-label="Search results">
           @for (group of groups(); track group.name) {
