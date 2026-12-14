@@ -101,7 +101,7 @@ test('a bad manual type needs correction and only concrete types can be saved', 
       writes.push(request.postDataJSON().kind);
     }
   });
-  await page.goto('/media/add?kind=unknown&title=Harbor');
+  await page.goto('/media/add?kind=unknown&q=Original&title=Harbor');
   const type = page.getByRole('combobox', { name: 'Type', exact: true });
   const title = page.getByRole('textbox', { name: 'Title', exact: true });
   await expect(type).toHaveValue('');
@@ -126,4 +126,10 @@ test('a bad manual type needs correction and only concrete types can be saved', 
   await page.getByRole('button', { name: 'Add to library' }).click();
   await expect(page).toHaveURL(/\/media\/item\/\d+$/);
   expect(writes).toEqual(['track']);
+});
+
+test('a direct Add link can use the incoming search text when no separate title was supplied', async ({ page }) => {
+  await page.goto('/media/add?kind=book&q=Moonrise');
+  await expect(page.getByRole('textbox', { name: 'Title', exact: true })).toHaveValue('Moonrise');
+  await expect(page.getByRole('combobox', { name: 'Type', exact: true })).toHaveValue('book');
 });

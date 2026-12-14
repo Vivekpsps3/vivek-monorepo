@@ -556,7 +556,7 @@ export class SearchComponent {
     this.trackedQ = this.q;
     this.trackedKind = this.kind;
     this.offset = Number(initial.get("offset") || 0);
-    this.title = this.manualEntry ? initial.get("title") || "" : "";
+    this.title = this.manualEntry ? (initial.get("title") ?? this.q) : "";
     if (this.manualEntry) {
       this.originQuery = initial.get("q") || "";
       this.originKind = selectedKind(initial.get("fromKind") || initial.get("kind"), false);

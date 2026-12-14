@@ -96,7 +96,11 @@
   min-width: 120px;
   margin: 0;
 }
-/* Align Search with the controls, leaving space for feedback only when present. */
+.media-page[data-capture="manual"] .ui-field__label label {
+  display: inline;
+  margin: 0;
+}
+/* Reserve space for feedback only when present. */
 .media-page[data-capture] .ui-field__error:empty {
   display: none;
 }
