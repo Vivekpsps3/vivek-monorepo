@@ -54,7 +54,6 @@ import {
 import {
   collectionKey,
   collectionQuery,
-  emptyLibraryCopy,
   filterCount,
   filterLabel,
   isFiltered,
@@ -476,12 +475,6 @@ export class LibraryComponent {
   }
   get stateChoices() {
     return statusChoices(this.kind);
-  }
-  get emptyTitle(): string {
-    return emptyLibraryCopy(this.kind, this.filtered).title;
-  }
-  get emptyMessage(): string {
-    return emptyLibraryCopy(this.kind, this.filtered).message;
   }
   viewParams(kind: string) {
     return collectionQuery(this.currentFilters(), kind);
