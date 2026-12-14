@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { UiCardComponent, UiDataTableComponent, UiIconComponent } from '@vivek/ui';
+import { UiCardComponent, UiDataTableComponent } from '@vivek/ui';
 import {
   PlanningCheckpointResult,
   PlanningRun,
@@ -12,13 +12,17 @@ import { PROJECTED_RESULT_NOTE } from './planning-copy';
 @Component({
   selector: 'app-planning-results',
   standalone: true,
-  imports: [UiCardComponent, UiDataTableComponent, UiIconComponent, MonteCarloFanChartComponent],
+  imports: [UiCardComponent, UiDataTableComponent, MonteCarloFanChartComponent],
   templateUrl: './planning-results.component.html',
   styleUrl: './planning-results.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlanningResultsComponent {
   readonly projectedNote = PROJECTED_RESULT_NOTE;
+  @Input({ required: true }) blocked = false;
+  @Input({ required: true }) running = false;
+  @Input({ required: true }) failed = false;
+  @Input() staleMessage = '';
   @Input() lastRun: PlanningRun | null = null;
   @Input() baselineRun: PlanningRun | null = null;
   @Input() scenarioRun: PlanningRun | null = null;

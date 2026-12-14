@@ -5,10 +5,10 @@ import { Subject } from 'rxjs';
 import { EncryptedStoreService } from '../crypto/encrypted-store.service';
 import { FinanceService } from '../services/finance.service';
 import { PlanningService } from '../services/planning.service';
-import { clearPlanningDrafts } from './planning-session';
+import { clearPlanningDrafts, writeSimulationDraft } from './planning-session';
 import { PlanningComponent } from './planning.component';
 
-describe('Planning retirement readiness', () => {
+describe('Planning readiness', () => {
   let encStore: jasmine.SpyObj<EncryptedStoreService>;
 
   beforeEach(async () => {
@@ -91,6 +91,133 @@ describe('Planning retirement readiness', () => {
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
   }
+
+  it('blocks missing spending in the results, button and run handler, including a partial draft', async () => {
+    writeSimulationDraft({
+      horizonYears: 15, seed: 8, nPaths: 500, spendingMode: 'components', annualSpending: null,
+    });
+    const fixture = await open('simulation');
+    const component = fixture.componentInstance;
+    const run = fixture.nativeElement.querySelector('.mc-run-row button') as HTMLButtonElement;
+    const compare = spyOn(component.workflow, 'runComparison');
+    expect(text(fixture)).toContain('Scenario incomplete');
+    expect(text(fixture)).not.toContain('Scenario ready');
+    expect(run.disabled).toBeTrue();
+    expect(run.getAttribute('aria-describedby')).toEqual('simulation-blocker');
+    component.runSimulation();
+    expect(compare).not.toHaveBeenCalled();
+
+    setManualSpending(fixture, '0');
+    expect(text(fixture)).toContain('Scenario ready');
+    expect(run.disabled).toBeFalse();
+    setManualSpending(fixture, '');
+    expect(text(fixture)).not.toContain('Scenario ready');
+    expect(run.disabled).toBeTrue();
+    expect(compare).not.toHaveBeenCalled();
+    fixture.destroy();
+  });
+
+  it('requires a deliberate category amount before saving or running, even after changing basis', async () => {
+    const fixture = await open('simulation');
+    const component = fixture.componentInstance;
+    component.savedInputName = 'Categories';
+    setManualSpending(fixture, '12000');
+    component.onSpendingModeChange('components');
+    expect(component.spendingBaseline).toBe('missing');
+    component.saveSavedInputs();
+    expect(encStore.savePlanningProfile).not.toHaveBeenCalled();
+    expect(component.savedInputsError).toContain('Enter yearly spending');
+    component.setSpendingComponent('variable_annual', -50);
+    expect(component.effectiveSpendingComponents.variable_annual).toBe(-50);
+    expect(component.runBlocker).toContain('category');
+    component.setSpendingComponent('variable_annual', 0);
+    expect(component.runBlocker).toBeNull();
+    component.setSpendingComponent('variable_annual', null);
+    expect(component.spendingBaseline).toBe('missing');
+    await fixture.whenStable();
+    fixture.destroy();
+  });
+
+  it('keeps invalid run settings out of the model', async () => {
+    writeSimulationDraft({
+      horizonYears: 61, nPaths: 500, seed: 7, spendingMode: 'manual', annualSpending: 24000,
+    });
+    const fixture = await open('simulation');
+    const component = fixture.componentInstance;
+    const compare = spyOn(component.workflow, 'runComparison');
+    expect(component.horizonYears).toBe(61);
+    expect(component.runBlocker).toContain('horizon');
+    component.runSimulation();
+    component.setHorizonYears(30);
+    component.setPathCount(100.5);
+    expect(component.runBlocker).toContain('paths');
+    component.setPathCount(500);
+    component.setSeed(null);
+    expect(component.runBlocker).toContain('seed');
+    component.setSeed(7);
+    component.useNetCashflowOverride = true;
+    expect(component.runBlocker).toContain('cashflow');
+    component.onNetCashflowInput(0);
+    expect(component.runBlocker).toBeNull();
+    expect(compare).not.toHaveBeenCalled();
+    fixture.destroy();
+  });
+
+  it('distinguishes running and failed comparisons and makes retry explicit', async () => {
+    const fixture = await open('simulation');
+    const component = fixture.componentInstance;
+    const pending = new Subject<never>();
+    const compare = spyOn(component.workflow, 'runComparison').and.returnValue(pending);
+    setManualSpending(fixture, '12500');
+    component.runSimulation();
+    fixture.detectChanges();
+    expect(text(fixture)).toContain('Running simulation');
+    expect(text(fixture)).not.toContain('Scenario ready');
+    component.runSimulation();
+    expect(compare).toHaveBeenCalledTimes(1);
+
+    pending.error(new Error('private data'));
+    fixture.detectChanges();
+    expect(text(fixture)).toContain('Simulation failed');
+    expect(text(fixture)).not.toContain('private data');
+    expect(text(fixture)).not.toContain('Scenario ready');
+    expect(component.assumptions.annual_spending).toBe(12500);
+    setManualSpending(fixture, '12000');
+    expect(text(fixture)).toContain('Scenario ready');
+    expect(compare).toHaveBeenCalledTimes(1);
+    fixture.destroy();
+  });
+
+  it('preserves fixed-seed comparison paths and never reruns restored inputs', async () => {
+    const fixture = await open('simulation');
+    const component = fixture.componentInstance;
+    setManualSpending(fixture, '0');
+    component.setSeed(7);
+    component.setHorizonYears(5);
+    component.setPathCount(100);
+    component.runSimulation();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const median = component.scenarioRun?.result_artifacts.percentiles_by_year?.['p50'];
+    expect(median?.map(value => Math.round(100 * value))).toEqual([280000, 286428, 292643, 300236, 308628, 314386]);
+    expect(text(fixture)).toContain('Checkpoint goals');
+    expect(text(fixture)).not.toContain('Projection table');
+    expect(text(fixture)).not.toContain('Horizon survival');
+    expect(text(fixture)).not.toContain('Beats starting point');
+    expect(text(fixture)).toContain('Starting growth allocation');
+    expect(component.baselineRun?.result_artifacts.percentiles_by_year)
+      .toEqual(component.scenarioRun?.result_artifacts.percentiles_by_year);
+    fixture.destroy();
+
+    const restored = await open('simulation');
+    expect(restored.componentInstance.seed).toBe(7);
+    expect(restored.componentInstance.horizonYears).toBe(5);
+    expect(restored.componentInstance.nPaths).toBe(100);
+    expect(restored.componentInstance.spendingBaseline).toBe('explicit-zero');
+    expect(restored.componentInstance.lastRun).toBeNull();
+    expect(text(restored)).toContain('Scenario ready');
+    restored.destroy();
+  });
 
   it('shows a retirement target for an entered zero and a known amount', async () => {
     const fixture = await open('retirement-target');

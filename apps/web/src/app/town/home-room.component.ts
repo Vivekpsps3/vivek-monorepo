@@ -42,7 +42,7 @@ import {
   zoomToward,
   type SceneCamera,
 } from './library-room.scene';
-import { galleryDay } from './memory-gallery';
+import { galleryDay, galleryTripId } from './memory-gallery';
 import {
   homeFloorPoint, homeItemKnown, homeItemLabel, homePlacementProblem, reapplyHomeChanges, sameHomeLayout,
   withHomeItem, type HomeLayoutItem,
@@ -339,16 +339,13 @@ export class HomeRoomComponent {
     return this.occluded().has(id);
   }
 
-  protected preservedDate(): string | null {
-    return galleryDay(this.query().get('date'));
-  }
-
   protected roomQuery(): Record<string, string | null> {
-    return { ...this.furnitureQuery(), date: this.preservedDate() };
+    const date = galleryDay(this.query().get('date'));
+    return { ...this.furnitureQuery(), date, trip: date && galleryTripId(this.query().get('trip')) };
   }
 
   protected linkQuery(id: string): Record<string, string | null> {
-    return { ...sceneQuery(id, this.camera()), ...this.furnitureQuery(), date: this.preservedDate() };
+    return { ...sceneQuery(id, this.camera()), ...this.roomQuery() };
   }
 
   protected atMaxZoom(): boolean {
@@ -900,7 +897,7 @@ export class HomeRoomComponent {
     const owner = this.owner;
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { ...query, ...this.furnitureQuery(), date: this.preservedDate() },
+      queryParams: { ...query, ...this.roomQuery() },
       replaceUrl: true,
       scroll: 'manual',
     }).then(() => {

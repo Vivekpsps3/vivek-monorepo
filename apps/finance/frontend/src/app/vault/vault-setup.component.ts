@@ -12,13 +12,12 @@ import {
   standalone: true,
   imports: [UiPageHeaderComponent, UiCardComponent, UiButtonComponent, UiInputComponent],
   template: `
-
-    <div class="page vault-page">
+    <main class="page vault-page">
       <ui-page-header [title]="'Create your vault'" />
-      <ui-card [title]="'Vault passphrase'">
-        <p class="muted">
-          Choose a strong vault passphrase (12+). It unlocks encrypted finance data on this browser.
-          If you lose the passphrase, your data cannot be recovered—administrators cannot reset vault access.
+      <ui-card>
+        <p class="muted" id="vault-setup-help">
+          Choose a strong passphrase of at least 12 characters to unlock your encrypted data in this browser.
+          Keep it safe. If you lose it, administrators can’t reset it or recover your data.
         </p>
         <form (submit)="submit($event)">
           <ui-input
@@ -28,7 +27,7 @@ import {
             autocomplete="new-password"
             [required]="true"
             [invalid]="error.length > 0"
-            [describedBy]="error ? 'vault-setup-error' : undefined"
+            [describedBy]="error ? 'vault-setup-help vault-setup-error' : 'vault-setup-help'"
             [(value)]="passphrase" />
           <ui-input
             label="Confirm passphrase"
@@ -47,7 +46,7 @@ import {
           </div>
         </form>
       </ui-card>
-    </div>
+    </main>
   `,
   styleUrl: './vault-page.css',
 })

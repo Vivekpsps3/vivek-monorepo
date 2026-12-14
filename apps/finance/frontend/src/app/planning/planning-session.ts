@@ -1,3 +1,4 @@
+import { MC_N_PATHS_MAX, MC_N_PATHS_MIN, MC_SEED_MAX } from '../models/planning.model';
 import { bindLockSnapshots } from '../crypto/lock-finance';
 
 const KEY = 'finance-planning-drafts';
@@ -202,8 +203,8 @@ function simulationDraft(value: unknown): SimulationDraft | null {
   const row = record(value);
   if (!row) return null;
   const horizonYears = finite(row['horizonYears'], 1, 80);
-  const nPaths = finite(row['nPaths'], 100, 5000);
-  const seed = finite(row['seed'], 1, 2147483646);
+  const nPaths = finite(row['nPaths'], MC_N_PATHS_MIN, MC_N_PATHS_MAX);
+  const seed = finite(row['seed'], 1, MC_SEED_MAX);
   const mode = row['spendingMode'];
   const spendingMode = mode === 'recurring' || mode === 'components' || mode === 'manual' ? mode : null;
   const annual = row['annualSpending'];

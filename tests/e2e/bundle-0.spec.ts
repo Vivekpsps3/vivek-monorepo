@@ -327,16 +327,28 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await expect(menu).toBeHidden();
 });
 
-test('navigation focus falls back when the route has no main heading', async ({ page }) => {
-  // Spec §1.1 warns only in dev builds. CI serves the production bundle, where
-  // isDevMode() is false, so the check is the focus move itself.
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/hub');
-  await expect(page.locator('#workspace-content main h1')).toBeFocused();
-  await page.goto('/finance/vault/setup');
-  await expect(page.getByRole('heading', { level: 1, name: 'Create your vault' })).toBeVisible();
-  await expect(page.locator('#workspace-content main h1')).toHaveCount(0);
-  await expect(page.locator('#workspace-content')).toBeFocused();
+test('vault setup has one page heading and links keyboard validation to both fields', async ({ page }) => {
+  await page.goto('/finance/');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1, name: 'Create your vault' })).toBeFocused();
+  await expect(page.getByRole('heading')).toHaveCount(1);
+  await expect(page.getByRole('banner')).toHaveCount(1);
+  const passphrase = main.getByLabel('Vault passphrase', { exact: true });
+  const confirm = main.getByLabel('Confirm passphrase', { exact: true });
+  await expect(passphrase).toHaveAccessibleDescription(/at least 12 characters/);
+  await passphrase.fill('Synthetic passphrase');
+  await main.getByRole('button', { name: 'Show password' }).first().press('Enter');
+  await expect(passphrase).toHaveAttribute('type', 'text');
+  await expect(confirm).toHaveAttribute('type', 'password');
+  await main.getByRole('button', { name: 'Hide password' }).press('Enter');
+  await confirm.fill('Different passphrase');
+  await confirm.press('Enter');
+  await expect(main.getByRole('alert')).toHaveText('Passphrases do not match.');
+  for (const field of [passphrase, confirm]) {
+    await expect(field).toHaveAttribute('autocomplete', 'new-password');
+    await expect(field).toHaveAttribute('aria-invalid', 'true');
+    await expect(field).toHaveAccessibleDescription(/Passphrases do not match/);
+  }
 });
 
 test('a locked Finance card drops money, counts, and names loaded while unlocked', async ({ page }) => {

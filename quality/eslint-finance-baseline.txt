@@ -40,7 +40,7 @@ apps/finance/frontend/src/app/services/market-refresh-coordinator.service.ts	@ty
 apps/finance/frontend/src/app/services/market-research.service.ts	@angular-eslint/prefer-inject	1
 apps/finance/frontend/src/app/services/planning.service.spec.ts	@typescript-eslint/no-explicit-any	6
 apps/finance/frontend/src/app/services/planning.service.ts	@angular-eslint/prefer-inject	1
-apps/finance/frontend/src/app/services/planning.service.ts	@typescript-eslint/no-explicit-any	12
+apps/finance/frontend/src/app/services/planning.service.ts	@typescript-eslint/no-explicit-any	8
 apps/finance/frontend/src/app/services/stock-lab-scenario.service.ts	@angular-eslint/prefer-inject	1
 apps/finance/frontend/src/app/stock-lab/stock-lab.component.ts	@angular-eslint/prefer-inject	5
 apps/finance/frontend/src/app/subscriptions/subscriptions.component.ts	@angular-eslint/prefer-inject	3

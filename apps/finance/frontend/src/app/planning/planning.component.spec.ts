@@ -215,9 +215,11 @@ describe('PlanningComponent late results', () => {
     const pending = new Subject<{ baseline: ReturnType<typeof fakeRun>; scenario: ReturnType<typeof fakeRun> }>();
     spyOn(PlanningWorkflow.prototype, 'runComparison').and.returnValue(pending);
     const { component, toast } = createComponent();
+    component.inputs = { active_bill_count: 1, recurring_annual_spending: 1200 } as PlanningComponent['inputs'];
     component.horizonYears = 30;
     component.seed = 4;
     component.runSimulation();
+    expect(component.running).toBeTrue();
     component.horizonYears = 12;
     pending.next({ baseline: fakeRun(30, 4), scenario: fakeRun(30, 4) });
     pending.complete();
@@ -232,6 +234,7 @@ describe('PlanningComponent late results', () => {
     const pending = new Subject<{ baseline: ReturnType<typeof fakeRun>; scenario: ReturnType<typeof fakeRun> }>();
     spyOn(PlanningWorkflow.prototype, 'runComparison').and.returnValue(pending);
     const { component, toast } = createComponent();
+    component.inputs = { active_bill_count: 1, recurring_annual_spending: 1200 } as PlanningComponent['inputs'];
     component.horizonYears = 30;
     component.nPaths = 500;
     component.seed = 4;

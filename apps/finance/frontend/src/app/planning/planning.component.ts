@@ -20,16 +20,16 @@ import { ConfirmService, ToastService, failureCopy } from '@vivek/ui';
 import {
   DEFAULT_MC_ASSUMPTIONS,
   MC_FAN_PATHS_PERSIST_MAX,
+  MC_HORIZON_MAX,
+  MC_SEED_MAX,
   MC_N_PATHS_MIN,
   MC_N_PATHS_MAX,
   PLANNING_DISCLAIMER,
   PlanningCashflowEvent,
   PlanningCheckpoint,
-  PlanningCheckpointResult,
   PlanningInputsPreview,
   PlanningToolId,
   PlanningProfile,
-  PlanningProjectionRow,
   PlanningRun,
   ProfilePayload,
   SpendingComponents,
@@ -153,6 +153,8 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
   useLedgerStartingNetWorth = true;
   startingNetWorth: number | null = null;
 
+  readonly mcHorizonMax = MC_HORIZON_MAX;
+  readonly mcSeedMax = MC_SEED_MAX;
   readonly mcNPathsMin = MC_N_PATHS_MIN;
   readonly mcNPathsMax = MC_N_PATHS_MAX;
   readonly mcFanPathsPersistMax = MC_FAN_PATHS_PERSIST_MAX;
@@ -175,8 +177,9 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
   baselineRun: PlanningRun | null = null;
   scenarioRun: PlanningRun | null = null;
   chartData: McChartData | null = null;
-  runStale = false;
-  runStaleMessage = '';
+  private lastRunFingerprint: string | null = null;
+  private failedRunFingerprint: string | null = null;
+  private factsChangedMessage = '';
   sourceRefreshError: string | null = null;
 
   spendingTransactions: Transaction[] = [];
@@ -355,6 +358,10 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
     };
   }
 
+  get invalidCategories(): boolean {
+    return Object.values(this.effectiveSpendingComponents).some(value => value < 0 || !Number.isFinite(value));
+  }
+
   get componentAnnualSpending(): number {
     const parts = this.effectiveSpendingComponents;
     return parts.fixed_annual + parts.variable_annual + parts.irregular_annual;
@@ -423,7 +430,7 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
       } as PlanningInputsPreview);
     }
     if (mode === 'components') {
-      this.spendingComponentsChosen = previousBaseline !== 'missing';
+      this.spendingComponentsChosen ||= this.componentAnnualSpending > 0;
     }
     if (mode === 'manual' && this.assumptions.annual_spending == null) {
       this.assumptions.annual_spending = previousBaseline === 'missing' ? null : previousAmount;
@@ -435,7 +442,7 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
 
   async acceptSpendingSuggestion(): Promise<void> {
     const suggestion = this.spendingSuggestion;
-    if (!suggestion.canSuggest || suggestion.annualSuggestion == null) return;
+    if (!suggestion.canSuggest || suggestion.annualSuggestion == null || this.invalidCategories) return;
     this.acceptingSpendingSuggestion = true;
     const acceptedPayload: ProfilePayload = {
       ...structuredClone(this.assumptions),
@@ -498,10 +505,6 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
       : 'overview';
   }
 
-  showSpendingPlan(): boolean {
-    return this.activeTool === 'overview' || this.activeTool === 'simulation' || this.activeTool === 'retirement-target';
-  }
-
   /**
    * Missing means no recorded schedule and no entered amount.
    * An entered zero stays explicit-zero so the retirement math can show a zero target.
@@ -509,11 +512,11 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
   get spendingBaseline(): 'missing' | 'explicit-zero' | 'known' {
     if (this.spendingMode === 'manual') {
       const amount = this.assumptions.annual_spending;
-      if (amount == null || !Number.isFinite(Number(amount))) return 'missing';
+      if (amount == null || !Number.isFinite(Number(amount)) || amount < 0) return 'missing';
       return Number(amount) === 0 ? 'explicit-zero' : 'known';
     }
     if (this.spendingMode === 'components') {
-      if (!this.spendingComponentsChosen) return 'missing';
+      if (!this.spendingComponentsChosen || this.invalidCategories) return 'missing';
       return this.componentAnnualSpending === 0 ? 'explicit-zero' : 'known';
     }
     const schedules = (this.inputs?.active_bill_count ?? 0) + (this.inputs?.active_subscription_count ?? 0);
@@ -557,6 +560,9 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   get spendingBasisSentence(): string {
+    if (this.spendingMode === 'recurring' && this.spendingBaseline === 'missing') {
+      return 'No active bills or subscriptions. Choose one yearly total or add up categories.';
+    }
     return spendingBasisSentenceFor(this.spendingMode, this.inputs?.recurring_annual_spending || 0);
   }
 
@@ -583,8 +589,7 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
     this.financeChangeVersion += 1;
 
     if (this.lastRun) {
-      this.runStale = true;
-      this.runStaleMessage = change.source === 'remote'
+      this.factsChangedMessage = change.source === 'remote'
         ? 'Your finance facts changed in another tab. These results still use the earlier facts.'
         : 'Your finance facts changed. These results still use the earlier facts.';
     }
@@ -651,6 +656,12 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
       return;
     }
     this.savedInputError = '';
+    if (this.spendingMode !== 'recurring' && this.spendingBaseline === 'missing') {
+      this.savedInputsError = 'Enter yearly spending of $0 or more before saving these inputs.';
+      this.cdr.markForCheck();
+      this.focusSavedInputsError();
+      return;
+    }
     this.savedInputsError = null;
     this.savingProfile = true;
     const body = { name, payload: this.normalizedAssumptions() };
@@ -708,7 +719,7 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
   private syncTogglesFromProfile(payload: ProfilePayload): void {
     this.spendingMode = payload.spending_mode || spendingModeInference.inferMissing(payload);
     this.assumptions.spending_mode = this.spendingMode;
-    this.spendingComponentsChosen = this.spendingMode === 'components';
+    this.spendingComponentsChosen = this.spendingMode === 'components' && !!payload.spending_components;
     this.useTxSpending = this.spendingMode === 'recurring';
     this.rememberSpendingSelection();
     this.useTxIncome = payload.monthly_income == null;
@@ -814,11 +825,11 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   setSpendingComponent(key: keyof SpendingComponents, value: number | null): void {
-    this.spendingComponentsChosen = true;
     this.assumptions.spending_components = {
       ...this.effectiveSpendingComponents,
-      [key]: Math.max(0, Number(value) || 0),
+      [key]: value ?? 0,
     };
+    this.spendingComponentsChosen = this.componentAnnualSpending > 0 || value === 0;
     this.rememberSpendingSelection();
     this.cdr.markForCheck();
   }
@@ -964,13 +975,45 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
     );
   }
 
+  get runBlocker(): string | null {
+    if (!this.inputs) return 'Planning inputs are unavailable. Reload to try again.';
+    if (this.spendingMode === 'components' && this.invalidCategories) return 'Enter $0 or more in each category.';
+    if (this.spendingMode === 'manual' && (this.assumptions.annual_spending ?? 0) < 0) {
+      return 'Enter yearly spending of $0 or more.';
+    }
+    if (this.spendingBaseline === 'missing') return 'Yearly spending is required. Enter $0 if you expect none.';
+    if (!Number.isInteger(this.horizonYears) || this.horizonYears < 1 || this.horizonYears > MC_HORIZON_MAX) {
+      return `Choose a horizon of 1 to ${MC_HORIZON_MAX} whole years.`;
+    }
+    if (!Number.isInteger(this.nPaths) || this.nPaths < MC_N_PATHS_MIN || this.nPaths > MC_N_PATHS_MAX) {
+      return `Under Advanced, choose ${MC_N_PATHS_MIN} to ${MC_N_PATHS_MAX} whole paths.`;
+    }
+    if (!Number.isInteger(this.seed) || this.seed < 1 || this.seed > MC_SEED_MAX) {
+      return `Under Advanced, enter a whole seed from 1 to ${MC_SEED_MAX}.`;
+    }
+    if (this.useNetCashflowOverride && this.assumptions.net_annual_cashflow_override == null) {
+      return 'Under Advanced, enter your total annual cashflow or turn off the override.';
+    }
+    return null;
+  }
+
+  get runFailed(): boolean {
+    return this.failedRunFingerprint !== null && this.failedRunFingerprint === this.simulationFingerprint();
+  }
+
+  get staleMessage(): string {
+    if (this.factsChangedMessage) return this.factsChangedMessage;
+    return this.lastRunFingerprint !== null && this.lastRunFingerprint !== this.simulationFingerprint()
+      ? 'Inputs changed. Run again to update these results.'
+      : '';
+  }
+
   runSimulation(): void {
+    if (this.simulationClosed || this.running || this.runBlocker) return;
     this.running = true;
-    this.error = null;
+    this.failedRunFingerprint = null;
     const runChangeVersion = this.financeChangeVersion;
     const normalized = this.normalizedAssumptions();
-    const comparisonSeed = Number.isFinite(Number(this.seed)) ? Number(this.seed) : 1;
-    this.seed = comparisonSeed;
     const fingerprint = this.simulationFingerprint();
     this.cdr.markForCheck();
 
@@ -980,7 +1023,7 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
       spendingMode: this.spendingMode,
       checkpoints: this.cleanedCheckpoints(),
       events: this.cleanedEvents(),
-      seed: comparisonSeed,
+      seed: this.seed,
       nPaths: this.nPaths,
       horizonYears: this.horizonYears,
     })
@@ -997,8 +1040,8 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
           this.baselineRun = runs.baseline;
           this.scenarioRun = runs.scenario;
           this.applyRunResult(runs.scenario);
-          this.runStale = this.financeChangeVersion !== runChangeVersion;
-          this.runStaleMessage = this.runStale
+          this.lastRunFingerprint = fingerprint;
+          this.factsChangedMessage = this.financeChangeVersion !== runChangeVersion
             ? 'Your finance facts changed while this run was in progress. These results use the earlier facts.'
             : '';
           const p50 = runs.scenario.result_summary?.terminal_p50;
@@ -1010,30 +1053,10 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
               : 'Simulation complete.';
           this.toast.success(msg);
         },
-        error: err => {
-          this.error = err?.message ?? 'Simulation failed.';
+        error: () => {
+          if (!this.simulationClosed) this.failedRunFingerprint = fingerprint;
         },
       });
-  }
-
-  fanPathCaption(): string | null {
-    const art = this.lastRun?.result_artifacts;
-    const summary = this.lastRun?.result_summary;
-    const simulated = art?.n_paths_simulated ?? summary?.n_paths;
-    const displayed = art?.fan_paths?.length ?? art?.fan_paths_displayed;
-    if (!simulated) return null;
-    if (displayed != null && displayed < simulated) {
-      return `Fan chart shows ${displayed.toLocaleString()} sample paths (evenly spaced from ${simulated.toLocaleString()} simulated). Percentiles use the full run.`;
-    }
-    return `Fan shows all ${simulated.toLocaleString()} simulated paths.`;
-  }
-
-  checkpointRows(): PlanningCheckpointResult[] {
-    return this.lastRun?.result_artifacts.checkpoint_results ?? [];
-  }
-
-  projectionRows(): PlanningProjectionRow[] {
-    return this.lastRun?.result_artifacts.projection_table ?? [];
   }
 
   formatMoney(n: number | undefined | null): string {
@@ -1054,19 +1077,12 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
     return `${value.toFixed(value >= 10 ? 0 : 1)}%`;
   }
 
-  successVariant(): 'success' | 'warning' | 'danger' {
-    const p = this.lastRun?.result_summary.success_rate_pct ?? 0;
-    if (p >= 75) return 'success';
-    if (p >= 45) return 'warning';
-    return 'danger';
-  }
-
   trackByIndex(index: number): number {
     return index;
   }
 
   randomizeSeed(remember = true): void {
-    const max = 2_147_483_646;
+    const max = MC_SEED_MAX;
     if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
       const buf = new Uint32Array(1);
       crypto.getRandomValues(buf);
@@ -1084,9 +1100,13 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
       nPaths: Number(this.nPaths),
       seed: Number(this.seed),
       spendingMode: this.spendingMode,
-      assumptions: this.normalizedAssumptions(),
-      checkpoints: this.cleanedCheckpoints(),
-      events: this.cleanedEvents(),
+      assumptions: this.assumptions,
+      spendingComponentsChosen: this.spendingComponentsChosen,
+      useTxIncome: this.useTxIncome,
+      useNetCashflowOverride: this.useNetCashflowOverride,
+      useInferredAllocation: this.useInferredAllocation,
+      useLedgerStartingNetWorth: this.useLedgerStartingNetWorth,
+      startingNetWorth: this.useLedgerStartingNetWorth ? null : this.startingNetWorth,
     });
   }
 
@@ -1112,7 +1132,8 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
     this.assumptions.spending_mode = draft.spendingMode;
     this.useTxSpending = draft.spendingMode === 'recurring';
     this.assumptions.annual_spending = draft.annualSpending;
-    this.spendingComponentsChosen = draft.spendingMode === 'components';
+    // The simulation draft has no category amounts. Only the spending selection can restore them.
+    this.spendingComponentsChosen = false;
   }
 
   private rememberSpendingSelection(): void {

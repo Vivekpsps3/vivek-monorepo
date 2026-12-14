@@ -68,6 +68,41 @@ test('each planning tool reloads its inputs and a projection leaves balances unc
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test('simulation resolves missing spending in place and keeps edited results visibly stale', async ({ page }) => {
+  const vault = await syntheticVault(page, { assets: seed.assets });
+  await vault.open('/planning/simulation');
+  const run = page.getByRole('button', { name: 'Run', exact: true });
+  const results = page.getByRole('region', { name: 'Simulation results' });
+  await expect(run).toBeDisabled();
+  await expect(results).toContainText('Scenario incomplete');
+  await expect(page.getByLabel('Seed', { exact: true })).toBeHidden();
+
+  const spending = page.locator('summary').filter({ hasText: /yearly spending/i });
+  await spending.press('Enter');
+  await page.getByLabel('Spending basis', { exact: true }).selectOption('manual');
+  const total = page.getByLabel('Manual annual spending', { exact: true });
+  await expect(total).toHaveValue('');
+  await total.fill('0');
+  await page.getByRole('button', { name: 'Back to scenario' }).press('Enter');
+  await expect(spending).toBeFocused();
+  await expect(total).toBeHidden();
+  await expect(results).toContainText('Scenario ready');
+
+  const advanced = page.locator('summary').filter({ hasText: /^Advanced/ });
+  await advanced.press('Enter');
+  await page.getByLabel('Paths', { exact: true }).fill('100');
+  await page.getByLabel('Seed', { exact: true }).fill('7');
+  await advanced.press('Enter');
+  await run.press('Enter');
+  await expect(results.getByRole('heading', { name: 'Baseline vs scenario' })).toBeVisible();
+  await page.getByLabel('Horizon', { exact: true }).fill('18');
+  await expect(results).toContainText('Inputs changed');
+  await run.press('Enter');
+  await expect(results).not.toContainText('Inputs changed');
+  await expect(results.getByRole('heading', { name: 'Baseline vs scenario' })).toBeVisible();
+  expect(vault.mutations).toEqual([]);
+});
+
 test('debt estimates require a balance and clear when payments cannot reduce it', async ({ page }) => {
   const vault = await syntheticVault(page, {});
   await vault.open('/planning/debt');

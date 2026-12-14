@@ -139,7 +139,6 @@ ui-button {
 }
 
 .planning-evidence-details > summary,
-.planning-advanced-controls > summary,
 .planning-disclosure > summary,
 .spending-suggestion-details > summary {
   display: flex;
@@ -150,8 +149,29 @@ ui-button {
   cursor: pointer;
 }
 
-.planning-advanced-controls > summary {
+.simulation-spending {
   margin-bottom: var(--space-3);
+}
+
+#simulation-blocker {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.simulation-spending > summary,
+.planning-advanced-controls > summary {
+  min-height: 44px;
+  padding: var(--space-3) 0;
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.simulation-spending > ui-button {
+  display: block;
+  margin-top: var(--space-3);
 }
 
 .mc-field-error {
@@ -159,15 +179,6 @@ ui-button {
   margin-top: var(--space-1);
   color: var(--danger);
   font-size: var(--text-sm);
-}
-
-.mc-warning {
-  padding: var(--space-3) var(--space-4);
-  margin: 0 0 var(--space-4);
-  color: var(--warning);
-  background: color-mix(in srgb, var(--warning) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--border));
-  border-radius: var(--radius-lg);
 }
 
 .mc-callout {
@@ -332,7 +343,6 @@ ui-button {
 
 .mc-control-grid .mc-field:first-child:last-child,
 .mc-control-grid .mc-field:nth-child(3):last-child,
-.mc-field--seed,
 .mc-field--wide {
   grid-column: 1 / -1;
 }
@@ -372,6 +382,7 @@ ui-button {
 }
 
 .mc-field span,
+.mc-field > label,
 .mc-check span {
   font-size: 0.78rem;
   font-weight: 650;

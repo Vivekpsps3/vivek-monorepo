@@ -75,6 +75,41 @@ describe('Shared private shell', () => {
     expect(open).toHaveBeenCalledTimes(1);
   });
 
+  it('falls back to the workspace if the route never renders a main heading', fakeAsync(() => {
+    const events = new Subject<NavigationEnd>();
+    let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;
+    render(false, events).then(result => { fixture = result.fixture; });
+    flushMicrotasks();
+    const workspace = fixture!.nativeElement.querySelector('#workspace-content') as HTMLElement;
+    let elapsed = 0;
+    spyOn(performance, 'now').and.callFake(() => elapsed);
+    const warning = spyOn(console, 'warn');
+    events.next(new NavigationEnd(1, '/travel', '/travel'));
+    flushMicrotasks();
+    elapsed = 400;
+    tick(400);
+    expect(document.activeElement).toBe(workspace);
+    expect(warning).toHaveBeenCalledWith('No main h1 to focus after navigation to /travel');
+  }));
+
+  it('keeps focus on a status chosen by the new page before the heading tick', fakeAsync(() => {
+    const events = new Subject<NavigationEnd>();
+    let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;
+    render(false, events).then(result => { fixture = result.fixture; });
+    flushMicrotasks();
+    const main = document.createElement('main');
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.tabIndex = -1;
+    main.append(document.createElement('h1'), status);
+    fixture!.nativeElement.querySelector('#workspace-content').append(main);
+    const url = '/town/keepsakes?object=removed';
+    events.next(new NavigationEnd(1, url, url));
+    status.focus();
+    tick(400);
+    expect(document.activeElement).toBe(status);
+  }));
+
   it('lets the skip link and its target keep focus when a heading arrives late', fakeAsync(() => {
     const events = new Subject<NavigationEnd>();
     let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;
