@@ -320,9 +320,8 @@ function arcadeEntry(search: string): boolean {
           [favorite]="favorite"
           [tags]="tags"
           [linkState]="source()"
-          [emptyTitle]="emptyTitle"
-          [emptyMessage]="emptyMessage"
           [filtered]="filtered"
+          (removed)="retry()"
           (saved)="onFilmSaved($event)"
           (clearFilters)="clearAllFilters()"
         />
