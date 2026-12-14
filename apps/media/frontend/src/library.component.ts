@@ -385,6 +385,7 @@ function arcadeEntry(search: string): boolean {
       </div>
       }
       @if (library.total && (library.offset || library.has_more)) {
+        @let atLimit = library.has_more && library.offset + library.limit > maxOffset;
         <nav class="library-pages" aria-label="Library pages">
           <ui-button
             variant="ghost"
@@ -394,10 +395,13 @@ function arcadeEntry(search: string): boolean {
           <span role="status">{{ library.offset + 1 }}–{{ pageEnd(library) }} of {{ library.total }}</span>
           <ui-button
             variant="ghost"
-            [disabled]="!library.has_more || refreshing()"
+            [disabled]="!library.has_more || atLimit || refreshing()"
             (clicked)="page(1)"
           >Next items</ui-button>
         </nav>
+        @if (atLimit) {
+          <p role="status">Narrow your search or filters to see more items.</p>
+        }
       }
     }
     @if (collection === "music") {
@@ -443,6 +447,7 @@ export class LibraryComponent {
   sort = "activity";
   tags: string[] = [];
   face: "spine" | "text" = "spine";
+  readonly maxOffset = MAX_OFFSET;
   offset = 0;
   filtered = false;
   recoveredPage = false;

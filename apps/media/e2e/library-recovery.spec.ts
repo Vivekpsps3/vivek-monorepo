@@ -191,3 +191,19 @@ test('a broken offset and unsupported state are removed together before reading'
   await expect(page).toHaveURL(/\/media\/library\?kind=game&sort=title$/);
   expect(reads).toEqual(['0']);
 });
+
+test('the last supported offset offers narrowing instead of sending Next back to page one', async ({ page, request }) => {
+  const item = await addItem(request, { kind: 'book', title: 'Last page' });
+  await page.route('**/media/api/library?**', route => route.fulfill({
+    json: {
+      items: Array.from({ length: 24 }, (_, i) => ({ ...item, id: 99985 + i })),
+      offset: 99984, limit: 24, has_more: true, total: 100009,
+    },
+  }));
+  await page.goto('/media/library?offset=99984');
+  const pager = page.getByRole('navigation', { name: 'Library pages' });
+  await expect(pager.getByRole('status')).toHaveText('99985–100008 of 100009');
+  await expect(pager.getByRole('button', { name: 'Previous items' })).toBeEnabled();
+  await expect(pager.getByRole('button', { name: 'Next items' })).toBeDisabled();
+  await expect(page.getByText('Narrow your search or filters to see more items.')).toBeVisible();
+});
