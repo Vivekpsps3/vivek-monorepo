@@ -70,9 +70,7 @@ const SCREENS = [
   ],
   styleUrl: "./theater.component.css",
   template: `<div class="theater">
-    @if (!items().length) {
-      <media-library-empty kind="movie" [filtered]="filtered()" (clearFilters)="clearFilters.emit()" />
-    } @else {
+    @if (items().length || filtered()) {
       <nav class="screening-board" aria-label="Screening board">
         @for (screen of screens; track screen.status) {
           <a
@@ -83,7 +81,9 @@ const SCREENS = [
           >
         }
       </nav>
+    }
 
+    @if (items().length) {
       <section class="poster-corridor" aria-labelledby="poster-corridor-heading">
         <h2 id="poster-corridor-heading" tabindex="-1">Poster corridor</h2>
         <div class="poster-row">
@@ -128,6 +128,8 @@ const SCREENS = [
           }
         </div>
       </section>
+    } @else {
+      <media-library-empty kind="movie" [filtered]="filtered()" (clearFilters)="clearFilters.emit()" />
     }
 
     @if (shown(); as open) {
@@ -162,6 +164,7 @@ const SCREENS = [
               <select
                 uiFieldControl
                 name="rating"
+                [disabled]="open.removed"
                 [attr.aria-label]="'Rating for ' + open.title"
                 [ngModel]="ratingText(open)"
                 (ngModelChange)="setRating($event)"
@@ -182,6 +185,7 @@ const SCREENS = [
               <textarea
                 uiFieldControl
                 name="review"
+                [readOnly]="open.removed"
                 rows="3"
                 maxlength="20000"
                 autocomplete="off"
@@ -195,6 +199,7 @@ const SCREENS = [
                 uiFieldControl
                 type="date"
                 name="viewedOn"
+                [readOnly]="open.removed"
                 [(ngModel)]="open.viewedOn"
                 (ngModelChange)="remember()"
               />
@@ -474,7 +479,13 @@ export class TheaterComponent {
             ? "This film is no longer in your library. Copy your edits before refreshing."
             : errorCopy(error);
           this.desk.message = "";
-          this.remember();
+          if (this.desk.removed) {
+            requestAnimationFrame(() => {
+              if (this.alive && this.desk === desk) {
+                this.host.nativeElement.querySelector<HTMLButtonElement>(".ticket-actions button")?.focus();
+              }
+            });
+          } else this.remember();
         },
       });
   }

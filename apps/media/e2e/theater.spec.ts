@@ -273,6 +273,7 @@ test('a library error is not an empty lobby, and a film error can be retried', a
   await page.goto('/media/library?kind=movie&status=want&sort=title');
   await expect(page.getByText('Nothing in this collection matches', { exact: true })).toBeVisible();
   await expect(page.locator('#movie-auditorium, #ticket-desk')).toHaveCount(0);
+  await expect(emptyTheater.getByRole('link', { name: 'Planned' })).toHaveAttribute('aria-current', 'page');
   await expect(emptyTheater.getByRole('link', { name: 'Search Media' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page).not.toHaveURL(/status=/);
@@ -494,7 +495,11 @@ test('removing the selected film elsewhere leaves unsaved notes available to cop
   await expect(page.getByRole('alert')).toContainText('Copy your edits');
   await expect(note).toHaveValue('A note to keep');
   await expect(page.getByRole('button', { name: 'Save ticket' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Refresh movies' }).click();
+  await expect(note).not.toBeEditable();
+  await expect(page.getByLabel('Watched on')).not.toBeEditable();
+  await expect(page.getByRole('combobox', { name: 'Rating for Final reel' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Refresh movies' })).toBeFocused();
+  await page.keyboard.press('Enter');
   await expect(page.getByText('No movies saved yet')).toBeVisible();
   await expect(page.locator('#movie-auditorium, #ticket-desk')).toHaveCount(0);
 });
