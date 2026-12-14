@@ -14,10 +14,10 @@ import { Router, RouterLink } from "@angular/router";
 import {
   SESSION_CONTEXT,
   UiButtonComponent,
-  UiEmptyStateComponent,
   UiFieldComponent,
   UiFieldControlDirective,
 } from "@vivek/ui";
+import { LibraryEmptyComponent } from "./library-empty.component";
 import { collectionQuery, type LibraryFilters } from "./library-filters.mjs";
 import { MediaCardComponent } from "./media-card.component";
 import {
@@ -162,7 +162,7 @@ export class MusicStageComponent {
     RouterLink,
     MediaCardComponent,
     UiButtonComponent,
-    UiEmptyStateComponent,
+    LibraryEmptyComponent,
   ],
   styleUrl: "./music-bar.component.css",
   template: `@if (kind() === "artist") {
@@ -319,19 +319,7 @@ export class MusicStageComponent {
       </div>
     }
     <ng-template #roomEmpty>
-      <ui-empty-state [title]="emptyTitle()" [message]="emptyMessage()">
-        @if (filtered()) {
-          <ui-button variant="ghost" (click)="clearFilters.emit()">Clear filters</ui-button>
-        } @else if (kind()) {
-          <ui-button variant="ghost" href="/media/library" label="All items" />
-        }
-        <ui-button
-          variant="primary"
-          href="/media/search"
-          [queryParams]="searchParams()"
-          label="Search Media"
-        />
-      </ui-empty-state>
+      <media-library-empty [kind]="kind()" [filtered]="filtered()" (clearFilters)="clearFilters.emit()" />
     </ng-template>`,
 })
 export class MusicRoomsComponent {
@@ -345,8 +333,6 @@ export class MusicRoomsComponent {
   readonly offPage = input(false);
   readonly refreshing = input(false);
   readonly filters = input.required<LibraryFilters>();
-  readonly emptyTitle = input("");
-  readonly emptyMessage = input("");
   readonly filtered = input(false);
   readonly expandGroup = output<ArtistGroupSummary>();
   readonly reloadGroup = output<void>();
@@ -369,9 +355,5 @@ export class MusicRoomsComponent {
 
   groupParams(group: ArtistGroupSummary): Record<string, unknown> {
     return { ...collectionQuery(this.filters(), "artist"), group: group.catalog_id };
-  }
-
-  searchParams(): { kind: string } {
-    return { kind: this.kind() };
   }
 }

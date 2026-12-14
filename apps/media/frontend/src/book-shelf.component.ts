@@ -17,12 +17,12 @@ import { formatDay } from "@vivek/browser";
 import { timeout } from "rxjs";
 import {
   UiButtonComponent,
-  UiEmptyStateComponent,
   UiFieldComponent,
   UiFieldControlDirective,
   SESSION_CONTEXT,
   silentErrorToast,
 } from "@vivek/ui";
+import { LibraryEmptyComponent } from "./library-empty.component";
 import {
   bookAuthorLine,
   bookKeepsakes,
@@ -67,7 +67,7 @@ interface Desk {
     NgTemplateOutlet,
     RouterLink,
     UiButtonComponent,
-    UiEmptyStateComponent,
+    LibraryEmptyComponent,
     UiFieldComponent,
     UiFieldControlDirective,
   ],
@@ -138,14 +138,7 @@ interface Desk {
       </section>
     }
       } @else {
-        <ui-empty-state [title]="emptyTitle()" [message]="emptyMessage()">
-          @if (filtered()) {
-            <ui-button variant="ghost" (click)="clearFilters.emit()">Clear filters</ui-button>
-          } @else {
-            <ui-button variant="ghost" href="/media/library" label="All items" />
-          }
-          <ui-button variant="primary" href="/media/search" [queryParams]="searchParams()" label="Search Media" />
-        </ui-empty-state>
+        <media-library-empty kind="book" [filtered]="filtered()" (clearFilters)="clearFilters.emit()" />
       }
     </section>
     <section class="reading-desk-room" aria-labelledby="reading-desk-heading">
@@ -401,8 +394,6 @@ export class BookShelfComponent {
   readonly favorite = input(false);
   readonly tags = input<string[]>([]);
   readonly offset = input(0);
-  readonly emptyTitle = input("No books saved yet");
-  readonly emptyMessage = input("");
   readonly filtered = input(false);
   readonly linkState = input<Record<string, unknown> | undefined>(undefined);
   readonly saved = output<Detail>();
@@ -458,10 +449,6 @@ export class BookShelfComponent {
       offset: this.offset() || null,
       face: face === "text" ? "text" : null,
     };
-  }
-
-  searchParams(): { kind: string } {
-    return { kind: "book" };
   }
 
   dayLabel(value: string): string {

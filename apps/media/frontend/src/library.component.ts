@@ -20,6 +20,7 @@ import {
   Subscription,
   tap,
 } from "rxjs";
+import { LibraryEmptyComponent } from "./library-empty.component";
 import { BookShelfComponent } from "./book-shelf.component";
 import { EpisodeLoungeComponent } from "./episode-lounge.component";
 import { ArcadeLaunchComponent } from "./arcade.component";
@@ -36,7 +37,6 @@ import {
   SESSION_CONTEXT,
   UiButtonComponent,
   UiDialogComponent,
-  UiEmptyStateComponent,
   UiFieldComponent,
   UiFieldControlDirective,
   UiPageHeaderComponent,
@@ -68,6 +68,9 @@ import {
   type LibraryView,
 } from "./library-filters.mjs";
 const LIBRARY = "/media/library";
+const PAGE_SIZE = 24;
+const MAX_OFFSET = 100_000; // Both library and music-groups enforce this API limit.
+const RECOVER_PAGE = Symbol("recover-page");
 
 function arcadeEntry(search: string): boolean {
   const params = new URLSearchParams(search);
@@ -92,7 +95,7 @@ function arcadeEntry(search: string): boolean {
     UiFieldComponent,
     UiFieldControlDirective,
     UiPageHeaderComponent,
-    UiEmptyStateComponent,
+    LibraryEmptyComponent,
   ],
   styleUrl: "./library-filters.css",
   template: `<main class="page media-page" [attr.data-collection]="arcadePlay() ? 'arcade' : collection">
@@ -233,13 +236,18 @@ function arcadeEntry(search: string): boolean {
       <p role="status">Loading your library…</p>
     }
     @if (data(); as library) {
-      <p class="muted library-count">
-        @if (kind === "artist") {
-          {{ library.total }} {{ library.total === 1 ? "artist" : "artists" }}
-        } @else {
-          {{ library.total }} saved {{ library.total === 1 ? "item" : "items" }}
+      @if (library.total) {
+        @if (recoveredPage && !refreshing()) {
+          <p role="status">That page is no longer available. Showing the first page.</p>
         }
-      </p>
+        <p class="muted library-count">
+          @if (kind === "artist") {
+            {{ library.total }} {{ library.total === 1 ? "artist" : "artists" }}
+          } @else {
+            {{ library.total }} saved {{ library.total === 1 ? "item" : "items" }}
+          }
+        </p>
+      }
       @if (collection === "music") {
         <media-music-rooms
           [kind]="kind"
@@ -252,8 +260,6 @@ function arcadeEntry(search: string): boolean {
           [offPage]="offPageGroup()"
           [refreshing]="refreshing()"
           [filters]="currentFilters()"
-          [emptyTitle]="emptyTitle"
-          [emptyMessage]="emptyMessage"
           [filtered]="filtered"
           (expandGroup)="expandGroup($event)"
           (reloadGroup)="reloadGroup()"
@@ -269,8 +275,6 @@ function arcadeEntry(search: string): boolean {
           [favorite]="favorite"
           [tags]="tags"
           [offset]="offset"
-          [emptyTitle]="emptyTitle"
-          [emptyMessage]="emptyMessage"
           [filtered]="filtered"
           [linkState]="source()"
           (saved)="onBookSaved($event)"
@@ -295,21 +299,7 @@ function arcadeEntry(search: string): boolean {
             (saved)="onGameSaved($event)"
           />
         } @else {
-          <ui-empty-state [title]="emptyTitle" [message]="emptyMessage">
-            @if (filtered) {
-              <ui-button variant="ghost" (click)="clearAllFilters()">
-                Clear filters
-              </ui-button>
-            } @else if (kind) {
-              <ui-button variant="ghost" href="/media/library" label="All items" />
-            }
-            <ui-button
-              variant="primary"
-              href="/media/search"
-              [queryParams]="captureParams()"
-              label="Search Media"
-            />
-          </ui-empty-state>
+          <media-library-empty [kind]="kind" [filtered]="filtered" (clearFilters)="clearAllFilters()" />
         }
       } @else if (collection === "movie") {
         <media-theater
@@ -329,8 +319,6 @@ function arcadeEntry(search: string): boolean {
         <media-episode-lounge
           [items]="library.items"
           [linkState]="source()"
-          [emptyTitle]="emptyTitle"
-          [emptyMessage]="emptyMessage"
           [filtered]="filtered"
           (advanced)="onShelfDone($event.result, $event.entryId)"
           (failed)="onShelfFailed($event)"
@@ -393,42 +381,25 @@ function arcadeEntry(search: string): boolean {
             }
           </section>
         } @empty {
-          <ui-empty-state [title]="emptyTitle" [message]="emptyMessage">
-            @if (filtered) {
-              <ui-button variant="ghost" (click)="clearAllFilters()">
-                Clear filters
-              </ui-button>
-            } @else if (kind) {
-              <ui-button variant="ghost" href="/media/library" label="All items" />
-            }
-            <ui-button
-              variant="primary"
-              href="/media/search"
-              [queryParams]="captureParams()"
-              label="Search Media"
-            />
-          </ui-empty-state>
+          <media-library-empty [kind]="kind" [filtered]="filtered" (clearFilters)="clearAllFilters()" />
         }
       </div>
       }
-      <nav class="button-row" aria-label="Library pages">
-        <ui-button
-          variant="ghost"
-          [disabled]="!offset || loading()"
-          (click)="page(-1)"
-        >
-          Previous items</ui-button
-        ><span
-          >{{ library.total ? library.offset + 1 : 0 }}–{{ pageEnd() }} of
-          {{ library.total }}</span
-        ><ui-button
-          variant="ghost"
-          [disabled]="!library.has_more || loading()"
-          (click)="page(1)"
-        >
-          Next items
-        </ui-button>
-      </nav>
+      @if (library.total && (library.offset || library.has_more)) {
+        <nav class="library-pages" aria-label="Library pages">
+          <ui-button
+            variant="ghost"
+            [disabled]="!library.offset || refreshing()"
+            (clicked)="page(-1)"
+          >Previous items</ui-button>
+          <span role="status">{{ library.offset + 1 }}–{{ pageEnd(library) }} of {{ library.total }}</span>
+          <ui-button
+            variant="ghost"
+            [disabled]="!library.has_more || refreshing()"
+            (clicked)="page(1)"
+          >Next items</ui-button>
+        </nav>
+      }
     }
     @if (collection === "music") {
       <media-music-stage />
@@ -474,6 +445,8 @@ export class LibraryComponent {
   tags: string[] = [];
   face: "spine" | "text" = "spine";
   offset = 0;
+  filtered = false;
+  recoveredPage = false;
   private childrenRequest?: Subscription;
   private groupRequest?: Subscription;
   private filterTimer: ReturnType<typeof setTimeout> | undefined;
@@ -512,9 +485,6 @@ export class LibraryComponent {
   }
   viewParams(kind: string) {
     return collectionQuery(this.currentFilters(), kind);
-  }
-  captureParams(): { kind?: string } {
-    return this.kind ? { kind: this.kind } : {};
   }
   bayParams(status: string) {
     return {
@@ -584,9 +554,6 @@ export class LibraryComponent {
   get label(): string {
     return filterLabel(this.count);
   }
-  get filtered(): boolean {
-    return isFiltered(this.currentFilters());
-  }
   get tagOptionsList(): string[] {
     return tagOptions(this.availableTags(), this.tags);
   }
@@ -609,9 +576,9 @@ export class LibraryComponent {
     const groupId = this.expandedGroup();
     return groupId != null && !this.artistGroups().some((group) => group.catalog_id === groupId) && !this.focusedGroup();
   }
-  pageEnd(): number {
-    const shown = this.kind === "artist" ? this.artistGroups().length : this.data()?.items.length || 0;
-    return this.offset + shown;
+  pageEnd(library: LibraryResponse): number {
+    const shown = this.kind === "artist" ? this.artistGroups().length : library.items.length;
+    return library.offset + shown;
   }
   artistGroupParams(group: ArtistGroupSummary) {
     return { ...collectionQuery(this.currentFilters(), "artist"), group: group.catalog_id };
@@ -738,6 +705,8 @@ export class LibraryComponent {
             this.artistGroups.set([]);
             this.focusedGroup.set(null);
           }
+          this.filtered = isFiltered(filters);
+          this.recoveredPage = this.router.currentNavigation()?.extras.info === RECOVER_PAGE;
           this.q = filters.q;
           this.kind = transition.kind;
           this.status = transition.status;
@@ -745,7 +714,9 @@ export class LibraryComponent {
           this.favorite = filters.favorite;
           this.tags = filters.tags;
           this.face = p.get("face") === "text" ? "text" : "spine";
-          this.offset = Math.max(0, Number(p.get("offset")) || 0);
+          const offset = Number(p.get("offset"));
+          const invalidOffset = !Number.isInteger(offset) || offset < 0 || offset > MAX_OFFSET;
+          this.offset = invalidOffset ? 0 : offset;
           const expanded = Number(p.get("expanded")) || null;
           if (expanded !== this.expanded()) {
             this.childrenRequest?.unsubscribe();
@@ -773,12 +744,16 @@ export class LibraryComponent {
           const play = p.get("entry") === "play" && transition.kind === "game";
           if (!play && this.arcadePlay()) this.data.set(null);
           this.arcadePlay.set(play);
-          suppressRead = transition.redirect || play;
-          if (transition.redirect) {
+          suppressRead = transition.redirect || invalidOffset || play;
+          if (transition.redirect || invalidOffset) {
             void this.router.navigate([], {
               relativeTo: this.route,
-              queryParams: { status: null },
+              queryParams: {
+                ...(transition.redirect && { status: null }),
+                ...(invalidOffset && { offset: null }),
+              },
               queryParamsHandling: "merge",
+              info: invalidOffset ? RECOVER_PAGE : undefined,
               replaceUrl: true,
             });
           }
@@ -787,7 +762,10 @@ export class LibraryComponent {
             this.refreshing.set(false);
             this.error.set("");
           } else {
-            if (!this.data()) this.loading.set(true);
+            if (!this.data()?.total) {
+              this.data.set(null);
+              this.loading.set(true);
+            }
             this.refreshing.set(!suppressRead);
             this.error.set("");
           }
@@ -802,7 +780,7 @@ export class LibraryComponent {
             .set("status", this.status)
             .set("sort", this.sort)
             .set("offset", this.offset)
-            .set("limit", 24)
+            .set("limit", PAGE_SIZE)
             .set("favorite", this.favorite);
           for (const tag of this.tags) params = params.append("tags", tag);
           const url =
@@ -827,6 +805,20 @@ export class LibraryComponent {
           return;
         }
         const data = result.body;
+        if (data && this.offset > 0 && this.offset >= data.total) {
+          // Pending filters will reset the offset. A redirect would discard them.
+          if (this.filterTimer !== undefined) return;
+          // A saved page can disappear after deletion. The first page is always
+          // valid, even if more items disappear during the corrective read.
+          void this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: { offset: null },
+            queryParamsHandling: "merge",
+            info: RECOVER_PAGE,
+            replaceUrl: true,
+          });
+          return;
+        }
         this.loading.set(false);
         this.refreshing.set(false);
         if (!data) {
@@ -945,6 +937,7 @@ export class LibraryComponent {
     this.applyNow();
   }
   clearAllFilters(): void {
+    document.getElementById("library-heading")?.focus();
     this.q = "";
     this.clearFilters();
   }
@@ -954,10 +947,11 @@ export class LibraryComponent {
       : this.tags.filter((t) => t !== tag);
     this.applySoon();
   }
-  page(direction: number): void {
+  page(direction: -1 | 1): void {
+    document.getElementById("library-heading")?.focus();
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { offset: Math.max(0, this.offset + direction * 24) },
+      queryParams: { offset: Math.max(0, this.offset + direction * PAGE_SIZE) || null },
       queryParamsHandling: "merge",
     });
   }

@@ -69,8 +69,8 @@ async function expectEmptyAction(page: Page) {
   const clear = page.getByRole('button', { name: 'Clear filters', exact: true });
   await expect(clear).toBeVisible();
   await fullyVisible(page, clear, 'clear filters');
-  const search = page.getByRole('link', { name: 'Search Media', exact: true });
-  await expect(search).toBeVisible();
+  await expect(page.locator('ui-empty-state').getByRole('link')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name: 'Library pages' })).toHaveCount(0);
 }
 
 for (const [width, height, theme] of [
