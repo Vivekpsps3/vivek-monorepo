@@ -34,3 +34,35 @@ function pageOf(title: string, sourceId: string, offset: number, hasMore: boolea
     has_more: hasMore,
   };
 }
+
+test('a pending typing timer cannot undo a page turn after Enter', async ({ page, request }) => {
+  await resetMedia(request);
+  const offsets: string[] = [];
+  await page.route('**/media/api/search?**', route => {
+    const offset = new URL(route.request().url()).searchParams.get('offset') || '0';
+    offsets.push(offset);
+    return route.fulfill({ json: offset === '0'
+      ? pageOf('First window', '1', 0, true)
+      : pageOf('Second window', '2', 20, false) });
+  });
+  await page.clock.install({ time: new Date('2026-10-15T12:00:00Z') });
+  await page.goto('/media/search');
+  const query = page.getByRole('searchbox');
+  await expect(query).toBeVisible();
+  await page.clock.pauseAt(new Date('2026-10-15T12:01:00Z'));
+  await query.fill('window');
+  await page.clock.runFor(50);
+  const enter = async (control: typeof query) => {
+    await Promise.all([
+      page.waitForEvent('requestfinished', req => new URL(req.url()).pathname === '/media/api/search'),
+      control.press('Enter'),
+    ]);
+    await page.clock.runFor(50);
+  };
+  await enter(query);
+  await enter(page.getByRole('button', { name: 'More results' }));
+  await expect(page.getByRole('heading', { name: 'Second window' })).toBeVisible();
+  await page.clock.runFor(500);
+  await expect(page).toHaveURL(/offset=20/);
+  expect(offsets).toEqual(['0', '20']);
+});

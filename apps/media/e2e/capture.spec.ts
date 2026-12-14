@@ -65,6 +65,7 @@ for (const [width, height, theme, pointer] of [
       await expect(type).toHaveCount(1);
       await expect(type).toHaveValue('book');
       await expect(type.locator('option:checked')).toHaveText('Books');
+      await expect(page.locator('.popular')).toHaveCount(0);
       await expect(page.locator('main')).not.toContainText(/This capture|What are you curious about/);
       const submit = page.locator('main').getByRole('button', { name: 'Search', exact: true });
       const [selectBox, buttonBox] = await Promise.all([type.boundingBox(), submit.boundingBox()]);
@@ -90,6 +91,9 @@ for (const [width, height, theme, pointer] of [
       await expect(type.locator('option:checked')).toHaveText('Series');
       await expect(page.getByText('TVMaze can search tv (official).', { exact: true })).toBeVisible();
       await expect(page.getByText('TMDB (tv) is not configured.', { exact: false })).toBeVisible();
+      await expect(page.locator('.popular')).toHaveCount(0);
+      await type.selectOption('movie');
+      await expect(page.getByRole('heading', { name: 'Popular movies', exact: true })).toBeVisible();
       await page.goto('/media/library?kind=game');
       await expect(page.getByRole('navigation', { name: 'Game cabinet', exact: true })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Want to play', exact: true })).toBeVisible();
@@ -371,7 +375,7 @@ for (const [width, height, theme, pointer] of [
       expect(place.result).toBeLessThan(place.height);
       expect(place.failure).toBeLessThan(place.result!);
       expect(place.coverage).toBeGreaterThan(place.result!);
-      expect(place.popular).toBeGreaterThan(place.result!);
+      expect(place.popular).toBeNull();
       await expect(page.getByText('This source timed out.', { exact: false })).toBeHidden();
 
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
