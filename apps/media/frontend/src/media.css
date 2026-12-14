@@ -367,8 +367,8 @@
   margin: 1rem 0;
 }
 .media-page .source-details summary {
-  display: flex;
-  align-items: center;
+  display: list-item;
+  padding-block: var(--space-2);
   min-height: 44px;
   cursor: pointer;
 }

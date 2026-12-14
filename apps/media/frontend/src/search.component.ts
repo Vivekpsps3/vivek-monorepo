@@ -108,7 +108,6 @@ import {
             [(ngModel)]="q"
             (ngModelChange)="typed.next()"
             [attr.aria-description]="queryLength === 1 ? shortQueryHint : null"
-            placeholder="Try The Gentlemen"
             autocomplete="off"
           />
         </ui-field>

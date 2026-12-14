@@ -25,6 +25,8 @@ async function expectTarget(control: Locator) {
 async function openCoverage(page: Page) {
   const details = page.locator('main details.source-details');
   await expect(details).toBeVisible();
+  await expect(details.locator('summary')).toHaveCSS('display', 'list-item');
+  await expectTarget(details.locator('summary'));
   if ((await details.getAttribute('open')) === null) await details.locator('summary').click();
 }
 
