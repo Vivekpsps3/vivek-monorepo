@@ -15,17 +15,22 @@ test('manual add validates locally, keeps the draft, and saves after correction'
   const title = page.getByRole('textbox', { name: 'Title', exact: true });
   const submit = page.getByRole('button', { name: 'Add to library' });
   await expect(submit).toBeEnabled();
-  await expect(page.locator('.required-legend')).toBeVisible();
-  await expect(page.locator('.required-legend')).toContainText('Required');
+  const type = page.getByRole('combobox', { name: 'Type', exact: true });
+  await expect(type).toHaveValue('movie');
+  for (const control of [title, type]) {
+    await expect(control).toHaveAttribute('aria-required', 'true');
+    await expect(page.locator('ui-field').filter({ has: control }).getByText('(required)', { exact: true })).toBeVisible();
+  }
 
   await test.step('empty title is accessible and makes no request', async () => {
     await submit.click();
-    await expect(page.getByText('Enter a title.', { exact: true })).toBeVisible();
+    await expect(page.getByText('Enter a title.')).toBeVisible();
     await expect(title).toBeFocused();
     await expect(title).toHaveAttribute('aria-invalid', 'true');
+    await expect(title).toHaveAccessibleDescription('Enter a title.');
     expect(posts).toBe(0);
     await title.fill('A valid synthetic title');
-    await expect(page.getByText('Enter a title.', { exact: true })).toHaveCount(0);
+    await expect(page.getByText('Enter a title.')).toHaveCount(0);
   });
 
   await test.step('invalid year preserves the title and focuses its error', async () => {
@@ -33,14 +38,15 @@ test('manual add validates locally, keeps the draft, and saves after correction'
     const year = page.getByLabel('Release year');
     await year.fill('99');
     await submit.click();
-    await expect(page.getByText('Enter a year between 1000 and 3000.', { exact: true })).toBeVisible();
+    await expect(page.getByText('Enter a year between 1000 and 3000.')).toBeVisible();
     await expect(page.locator('details', { hasText: 'Optional details' })).toHaveAttribute('open', '');
     await expect(year).toBeFocused();
+    await expect(year).toHaveAccessibleDescription('Enter a year between 1000 and 3000.');
     await expect(title).toHaveValue('A valid synthetic title');
     await expect(page).toHaveURL(/\/media\/add$/);
     expect(posts).toBe(0);
     await year.fill('2026');
-    await expect(page.getByText('Enter a year between 1000 and 3000.', { exact: true })).toHaveCount(0);
+    await expect(page.getByText('Enter a year between 1000 and 3000.')).toHaveCount(0);
     await expect(year).not.toHaveAttribute('aria-invalid', 'true');
   });
 
@@ -86,4 +92,38 @@ test('a failed save keeps the draft and can be retried', async ({ page }) => {
   await expect(page).toHaveURL(/\/media\/item\/\d+$/);
   await expect(page.getByRole('heading', { name: 'A draft that survives', exact: true })).toBeVisible();
   expect(posts).toBe(2);
+});
+
+test('a bad manual type needs correction and only concrete types can be saved', async ({ page }) => {
+  const writes: string[] = [];
+  page.on('request', request => {
+    if (request.method() === 'POST' && new URL(request.url()).pathname === '/media/api/library') {
+      writes.push(request.postDataJSON().kind);
+    }
+  });
+  await page.goto('/media/add?kind=unknown&title=Harbor');
+  const type = page.getByRole('combobox', { name: 'Type', exact: true });
+  const title = page.getByRole('textbox', { name: 'Title', exact: true });
+  await expect(type).toHaveValue('');
+  await expect(type.getByRole('option', { name: 'Choose a type' })).toBeDisabled();
+  const kinds = ['movie', 'tv', 'book', 'game', 'artist', 'album', 'track'];
+  expect(await type.locator('option:enabled').evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value))).toEqual(kinds);
+  await page.getByRole('button', { name: 'Add to library' }).click();
+  await expect(type).toBeFocused();
+  await expect(type).toHaveAccessibleDescription('Choose a type.');
+  await expect(title).toHaveValue('Harbor');
+  expect(writes).toEqual([]);
+
+  await title.fill('New Harbor');
+  for (const kind of kinds) {
+    await type.selectOption(kind);
+    await expect(page).toHaveURL(new RegExp('[?&]kind=' + kind + '(&|$)'));
+    await expect(type).toHaveValue(kind);
+    await expect(type).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(title).toHaveValue('New Harbor');
+  }
+  await page.getByRole('button', { name: 'Add to library' }).click();
+  await expect(page).toHaveURL(/\/media\/item\/\d+$/);
+  expect(writes).toEqual(['track']);
 });

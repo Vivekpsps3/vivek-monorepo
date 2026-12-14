@@ -22,7 +22,6 @@ import {
   UiEmptyStateComponent,
   UiFieldComponent,
   UiFieldControlDirective,
-  UiIconComponent,
   UiPageHeaderComponent,
 } from "@vivek/ui";
 import {
@@ -43,8 +42,8 @@ import {
 } from "./add-validate.mjs";
 import {
   acceptCaptureResult,
+  captureParams,
   coverageText,
-  kindLabel,
   manualRouteParams,
   retryOpen,
   searchReturnParams,
@@ -61,22 +60,29 @@ import {
     UiCardComponent,
     UiFieldComponent,
     UiFieldControlDirective,
-    UiIconComponent,
     UiPageHeaderComponent,
     UiEmptyStateComponent,
     UiBadgeComponent,
   ],
   styles: `
-    .required-legend {
-      margin: 0 0 var(--space-3);
+    .media-form ui-field {
+      margin-bottom: var(--space-3);
     }
-    .field-error {
-      display: flex;
+    .media-form .button-row a {
+      display: inline-flex;
       align-items: center;
-      gap: var(--space-1);
-      color: var(--danger);
+      min-height: 44px;
+    }
+    .media-filters input,
+    .media-filters select {
+      padding-block: var(--space-2);
+    }
+    .search-feedback {
+      flex-basis: 100%;
       font-size: var(--text-sm);
-      margin: var(--space-1) 0 var(--space-3);
+    }
+    .search-feedback:empty {
+      display: none;
     }
   `,
   template: `<main
@@ -91,47 +97,46 @@ import {
     } @else {
       <ui-page-header title="Search Media" [concealTitle]="true" />
     }
-    <p class="muted" id="capture-type-status" role="status">{{ typeStatus() }}</p>
     @if (!manualEntry) {
       <form class="media-filters" (ngSubmit)="search()">
-        <ui-field label="Title or artist"
-          ><input
+        <ui-field label="Title or artist">
+          <input
             uiFieldControl
             type="search"
             id="capture-query"
             name="query"
             [(ngModel)]="q"
             (ngModelChange)="typed.next()"
+            [attr.aria-description]="queryLength === 1 ? shortQueryHint : null"
             placeholder="Try The Gentlemen"
-            autocomplete="off" /></ui-field
-        ><ui-field label="Type"
-          ><select
+            autocomplete="off"
+          />
+        </ui-field>
+        <ui-field label="Type">
+          <select
             uiFieldControl
             id="add-kind"
             name="kind"
             [(ngModel)]="kind"
             (ngModelChange)="onKind()"
-            [attr.aria-invalid]="errors()['kind'] ? true : null"
-            [attr.aria-describedby]="errors()['kind'] ? 'add-kind-error' : null"
           >
             <option value="all">All types</option>
             @for (k of kinds; track k.value) {
               <option [value]="k.value">{{ k.label }}</option>
             }
-          </select></ui-field
-        >
-        @if (errors()["kind"]) {
-          <p class="field-error" id="add-kind-error">
-            <ui-icon name="alert" size="sm" /> {{ errors()["kind"] }}
-          </p>
-        }
-        <ui-button variant="primary" type="submit" [disabled]="q.trim().length < 2">
+          </select>
+        </ui-field>
+        <ui-button variant="primary" type="submit" [disabled]="queryLength < 2">
           Search
         </ui-button>
+        <span class="search-feedback" role="status">
+          @if (queryLength === 1) {
+            {{ shortQueryHint }}
+          } @else if (loading()) {
+            Searching sources…
+          }
+        </span>
       </form>
-      @if (loading()) {
-        <p role="status">Searching sources…</p>
-      }
       @if (error()) {
         <div class="local-error" role="alert">
           {{ error() }}
@@ -139,8 +144,7 @@ import {
             <ui-button variant="ghost" (click)="search(true)">Retry search</ui-button>
           } @else {
             <p id="search-retry-limit" tabindex="-1">
-              Search retry limit reached. Add the title manually. This page will not
-              call the sources again for this search.
+              Search retry limit reached. Use Add to enter this title.
             </p>
           }
         </div>
@@ -148,16 +152,14 @@ import {
       @if (result(); as response) {
         @if (response.partial) {
           <div class="local-error" role="status">
-            <strong>Search is incomplete.</strong> Some sources could not finish.
-            Available matches are still shown.
+            <strong>Search is incomplete.</strong>
             @if (captureRetryOpen(searchRetries())) {
               <ui-button variant="ghost" (click)="search(true)">
                 Retry unavailable sources
               </ui-button>
             } @else {
               <p id="search-partial-limit" tabindex="-1">
-                Search retry limit reached. Add the title manually. This page will not
-                call the sources again for this search.
+                Search retry limit reached. Use Add to enter this title.
               </p>
             }
           </div>
@@ -237,21 +239,19 @@ import {
                 "
                 [message]="
                   response.partial
-                    ? 'Retry the unavailable sources, or use Add to enter this title.'
-                    : 'Try another spelling, a broader title, or another type. Use Add to enter it yourself.'
+                    ? 'Try another type or spelling.'
+                    : 'Try another spelling or use Add to enter this title.'
                 "
               />
             }
           }
         </div>
-        <p class="muted">
-          {{ response.total }} matches in this source window.
-          @if (response.total) {
-            Showing {{ response.offset + 1 }}–{{
-              response.offset + response.results.length
-            }}.
-          }
-        </p>
+        @if (response.results.length) {
+          <p class="muted" role="status">
+            Showing {{ response.offset + 1 }}–{{ response.offset + response.results.length }}
+            of {{ response.total }} {{ response.total === 1 ? "match" : "matches" }}.
+          </p>
+        }
         <div class="pagination">
           @if (response.offset > 0) {
             <ui-button variant="ghost" (click)="page(-20)">Previous</ui-button>
@@ -260,12 +260,6 @@ import {
             <ui-button variant="ghost" (click)="page(20)">More results</ui-button>
           }
         </div>
-      }
-      @if (!q.trim() && popular.state() === "idle") {
-        <ui-empty-state
-          title="What are you curious about?"
-          message="Search movies, series, books, games, artists, albums, and songs."
-        />
       }
       <section class="popular" aria-labelledby="popular-heading">
         <h2 id="popular-heading" tabindex="-1">Popular movies</h2>
@@ -367,107 +361,77 @@ import {
           </div>
         }
       </section>
-    }
-    @if (manualEntry) {
-    <section class="capture-manual">
-      <ui-card
-        ><form class="media-form" #form="ngForm" novalidate (ngSubmit)="saveManual()">
-          <p class="muted required-legend">
-            <span aria-hidden="true">*</span> Required
-          </p>
-          <ui-field label="Title" [required]="true"
-            ><input
-              uiFieldControl
-              required
-              id="add-title"
-              name="title"
-              maxlength="300"
-              [(ngModel)]="title"
-              (ngModelChange)="revalidate()"
-              [attr.aria-invalid]="errors()['title'] ? true : null"
-              [attr.aria-describedby]="errors()['title'] ? 'add-title-error' : null"
-          /></ui-field>
-          @if (errors()["title"]) {
-            <p class="field-error" id="add-title-error">
-              <ui-icon name="alert" size="sm" /> {{ errors()["title"] }}
-            </p>
-          }
-          @if (manualEntry) {
-            <ui-field label="Type" [required]="true"
-              ><select
+    } @else {
+      <section class="capture-manual">
+        <ui-card>
+          <form class="media-form" novalidate (ngSubmit)="saveManual()">
+            <ui-field label="Title" [required]="true" [error]="errors().title">
+              <input
+                uiFieldControl
+                required
+                id="add-title"
+                name="title"
+                maxlength="300"
+                [(ngModel)]="title"
+                (ngModelChange)="revalidate()"
+              />
+            </ui-field>
+            <ui-field label="Type" [required]="true" [error]="errors().kind">
+              <select
                 uiFieldControl
                 required
                 id="add-kind"
                 name="kind"
                 [(ngModel)]="kind"
                 (ngModelChange)="onKind()"
-                [attr.aria-invalid]="errors()['kind'] ? true : null"
-                [attr.aria-describedby]="errors()['kind'] ? 'add-kind-error' : null"
               >
-                <option value="all">All types</option>
+                <option value="" disabled>Choose a type</option>
                 @for (k of kinds; track k.value) {
                   <option [value]="k.value">{{ k.label }}</option>
                 }
-              </select></ui-field
-            >
-            @if (errors()["kind"]) {
-              <p class="field-error" id="add-kind-error">
-                <ui-icon name="alert" size="sm" /> {{ errors()["kind"] }}
-              </p>
-            }
-          }
-          <details #optionalDetails>
-            <summary>Optional details</summary>
-            <ui-field label="Creator"
-              ><input
-                uiFieldControl
-                name="creator"
-                maxlength="300"
-                [(ngModel)]="creator" /></ui-field
-            ><ui-field label="Release year"
-              ><input
-                uiFieldControl
-                type="number"
-                min="1000"
-                max="3000"
-                id="add-year"
-                name="year"
-                [(ngModel)]="year"
-                (ngModelChange)="revalidate()"
-                [attr.aria-invalid]="errors()['year'] ? true : null"
-                [attr.aria-describedby]="errors()['year'] ? 'add-year-error' : null"
-            /></ui-field>
-            @if (errors()["year"]) {
-              <p class="field-error" id="add-year-error">
-                <ui-icon name="alert" size="sm" /> {{ errors()["year"] }}
-              </p>
-            }
-            <ui-field label="Note">
-              <textarea
-                uiFieldControl
-                name="review"
-                maxlength="20000"
-                [(ngModel)]="review"
-              ></textarea>
+              </select>
             </ui-field>
-          </details>
-          @if (manualError()) {
-            <p class="local-error" role="alert">{{ manualError() }}</p>
-          }
-          <div class="button-row">
-            <ui-button variant="primary" type="submit" [disabled]="busy()">
-              {{
-                busy()
-                  ? "Adding…"
-                  : kind === "artist"
-                    ? "Follow artist"
-                    : "Add to library"
-              }}</ui-button
-            ><a routerLink="/media/library">Cancel</a>
-          </div>
-        </form></ui-card
-      >
-    </section>
+            <details #optionalDetails>
+              <summary>Optional details</summary>
+              <ui-field label="Creator">
+                <input uiFieldControl name="creator" maxlength="300" [(ngModel)]="creator" />
+              </ui-field>
+              <ui-field label="Release year" [error]="errors().year">
+                <input
+                  uiFieldControl
+                  type="number"
+                  min="1000"
+                  max="3000"
+                  id="add-year"
+                  name="year"
+                  [(ngModel)]="year"
+                  (ngModelChange)="revalidate()"
+                />
+              </ui-field>
+              <ui-field label="Note">
+                <textarea
+                  uiFieldControl
+                  name="review"
+                  maxlength="20000"
+                  [(ngModel)]="review"
+                ></textarea>
+              </ui-field>
+            </details>
+            @if (manualError()) {
+              <p class="local-error" role="alert">{{ manualError() }}</p>
+            }
+            <div class="button-row">
+              <ui-button variant="primary" type="submit" [disabled]="busy()">
+                {{ busy() ? "Adding…" : kind === "artist" ? "Follow artist" : "Add to library" }}
+              </ui-button>
+              <a
+                [routerLink]="fromSearch ? '/media/search' : '/media/library'"
+                [queryParams]="fromSearch ? searchReturn() : libraryReturn"
+              >Cancel</a>
+            </div>
+          </form>
+        </ui-card>
+      </section>
     }
     <details class="source-details">
       <summary>
@@ -520,8 +484,12 @@ export class SearchComponent {
   private readonly destroy = inject(DestroyRef);
   private readonly confirm = inject(ConfirmService);
   readonly kinds = kinds;
+  readonly shortQueryHint = "Enter at least 2 characters.";
   readonly typed = new Subject<void>();
   readonly manualEntry = this.route.snapshot.routeConfig?.path === "add";
+  readonly fromSearch = this.route.snapshot.queryParamMap.has("fromKind") ||
+    this.route.snapshot.queryParamMap.has("q");
+  readonly libraryReturn = captureParams(this.route.snapshot.queryParamMap.get("kind") || "");
   readonly coverageLine = coverageText;
   readonly captureRetryOpen = retryOpen;
   q = "";
@@ -591,7 +559,7 @@ export class SearchComponent {
     this.title = this.manualEntry ? initial.get("title") || "" : "";
     if (this.manualEntry) {
       this.originQuery = initial.get("q") || "";
-      this.originKind = initial.get("fromKind") || this.kind;
+      this.originKind = selectedKind(initial.get("fromKind") || initial.get("kind"), false);
       const top = Number(initial.get("scroll") || 0);
       this.originScroll = Number.isFinite(top) && top > 0 ? Math.round(top) : 0;
     } else {
@@ -618,7 +586,7 @@ export class SearchComponent {
       .pipe(
         tap((params) => this.syncQuery(params)),
         switchMap((params) =>
-          this.manualEntry || this.q.trim().length < 2
+          this.manualEntry || this.queryLength < 2
             ? of(null)
             : this.http
                 .get<SearchResponse>("/media/api/search", {
@@ -650,15 +618,8 @@ export class SearchComponent {
         if (!this.manualEntry && this.pendingScroll !== null) this.restoreScrollSoon(!limitFocused);
       });
   }
-  typeStatus(): string {
-    if (this.kind === "all") {
-      return "All types. Choose a type to keep a manual item in one collection.";
-    }
-    return (
-      "This capture stays on " +
-      kindLabel(this.kind) +
-      ". Change type only with the Type field."
-    );
+  get queryLength(): number {
+    return [...this.q.trim()].length;
   }
   searchReturn(): { q?: string; kind?: string; scroll?: string } {
     return searchReturnParams(this.originQuery, this.originKind, this.originScroll);
@@ -682,6 +643,9 @@ export class SearchComponent {
   }
   search(retry = false): void {
     if (this.manualEntry) return;
+    // Only Retry may repeat a committed search. Enter and debounce can both fire.
+    const sameSearch = this.q.trim() === this.trackedQ && this.kind === this.trackedKind;
+    if (!retry && sameSearch && (this.offset === 0 || !retryOpen(this.searchRetries()))) return;
     if (retry && !retryOpen(this.searchRetries())) return;
     if (retry) this.searchRetries.update((used) => used + 1);
     this.pendingScroll = null;
@@ -694,7 +658,6 @@ export class SearchComponent {
         offset: 0,
         retry: retry ? Date.now() : null,
       },
-      onSameUrlNavigation: "reload",
     });
   }
   page(delta: number): void {
@@ -886,14 +849,14 @@ export class SearchComponent {
     this.kind = nextKind;
     this.offset = Number(params.get("offset") || 0);
     this.error.set("");
-    this.loading.set(!this.manualEntry && nextQ.trim().length >= 2);
+    this.loading.set(!this.manualEntry && this.queryLength >= 2);
     if (!this.manualEntry) this.noteReturnScroll(params);
-    this.loadCoverage(nextKind);
+    this.loadCoverage(nextKind || "all");
   }
   private noteReturnScroll(params: ParamMap): void {
     const top = Number(params.get("scroll") || 0);
     this.pendingScroll = Number.isFinite(top) && top > 0 ? Math.round(top) : null;
-    if (this.pendingScroll !== null && this.q.trim().length < 2) this.restoreScrollSoon(true);
+    if (this.pendingScroll !== null && this.queryLength < 2) this.restoreScrollSoon(true);
   }
   private restoreScrollSoon(focusQuery: boolean): void {
     const top = this.pendingScroll;

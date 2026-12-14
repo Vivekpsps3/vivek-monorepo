@@ -5,17 +5,6 @@ export const CAPTURE_KINDS = ["movie", "tv", "book", "game", "artist", "album", 
 /** Explicit retry clicks after a failure. The first search or save is not a retry. */
 export const CAPTURE_RETRY_LIMIT = 3;
 
-const LABELS = {
-  movie: "Movies",
-  tv: "Series",
-  book: "Books",
-  game: "Games",
-  artist: "Artists",
-  album: "Albums",
-  track: "Songs",
-  all: "All types",
-};
-
 const SOURCE_NAMES = {
   tmdb: "TMDB",
   tvmaze: "TVMaze",
@@ -26,14 +15,11 @@ const SOURCE_NAMES = {
   steam: "Steam",
 };
 
-export function kindLabel(kind) {
-  return LABELS[kind] || "All types";
-}
-
-/** A collection kind survives. Explicit all-types stays all-types. A blank manual entry stays a movie. */
+/** Only a direct, untyped Add defaults to Movies. An invalid link needs a choice. */
 export function selectedKind(value, manual) {
-  if (CAPTURE_KINDS.includes(value) || value === "all") return value;
-  return manual ? "movie" : "all";
+  if (CAPTURE_KINDS.includes(value)) return value;
+  if (!manual) return "all";
+  return value === null ? "movie" : "";
 }
 
 export function captureParams(kind) {
