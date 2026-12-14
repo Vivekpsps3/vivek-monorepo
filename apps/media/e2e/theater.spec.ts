@@ -492,7 +492,7 @@ test('removing the selected film elsewhere leaves unsaved notes available to cop
   await note.fill('A note to keep');
   expect((await request.delete('/media/api/entries/' + film.id)).ok()).toBeTruthy();
   await page.getByRole('button', { name: 'Save ticket' }).click();
-  await expect(page.getByRole('alert')).toContainText('Copy your edits');
+  await expect(page.getByRole('region', { name: 'Ticket desk' }).getByRole('alert')).toContainText('Copy your edits');
   await expect(note).toHaveValue('A note to keep');
   await expect(page.getByRole('button', { name: 'Save ticket' })).toHaveCount(0);
   await expect(note).not.toBeEditable();
