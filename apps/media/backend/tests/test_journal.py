@@ -141,7 +141,10 @@ def test_library_filters_and_owner_isolation(client):
         },
     ).json()
     client.app.dependency_overrides[require_principal] = lambda: Principal(2, "other", "Other")
-    assert client.get(f"/api/entries/{movie['id']}").status_code == 404
+    foreign = client.get(f"/api/entries/{movie['id']}")
+    unknown = client.get("/api/entries/999999")
+    assert foreign.status_code == unknown.status_code == 404
+    assert foreign.json() == unknown.json() == {"detail": "That item is not in your library."}
     assert client.get("/api/library").json()["items"] == []
     assert client.get("/api/summary").json()["counts"]["library"] == 0
     client.app.dependency_overrides[require_principal] = lambda: Principal(1, "tester", "Tester")
