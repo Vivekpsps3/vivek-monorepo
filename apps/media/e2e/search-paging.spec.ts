@@ -66,3 +66,20 @@ test('a pending typing timer cannot undo a page turn after Enter', async ({ page
   await expect(page).toHaveURL(/offset=20/);
   expect(offsets).toEqual(['0', '20']);
 });
+
+test('retry requests the same results page after a provider failure', async ({ page, request }) => {
+  await resetMedia(request);
+  const offsets: string[] = [];
+  await page.route('**/media/api/search?**', route => {
+    const params = new URL(route.request().url()).searchParams;
+    offsets.push(params.get('offset') || '0');
+    return params.get('retry') === 'true'
+      ? route.fulfill({ json: pageOf('Second window', '2', 20, false) })
+      : route.fulfill({ status: 502, json: { detail: 'Unavailable' } });
+  });
+  await page.goto('/media/search?q=window&offset=20');
+  await page.getByRole('button', { name: 'Retry search' }).click();
+  await expect(page.getByRole('heading', { name: 'Second window' })).toBeVisible();
+  expect(offsets).toEqual(['20', '20']);
+  await expect(page).toHaveURL(/offset=20/);
+});

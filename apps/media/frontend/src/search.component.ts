@@ -656,7 +656,7 @@ export class SearchComponent {
       queryParams: {
         q: this.q.trim() || null,
         kind: this.kind,
-        offset: 0,
+        offset: retry && sameSearch ? this.offset : 0,
         retry: retry ? Date.now() : null,
       },
     });
