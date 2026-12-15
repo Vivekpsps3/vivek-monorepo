@@ -14,7 +14,8 @@ import {
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { RouterLink } from "@angular/router";
 import { formatDay } from "@vivek/browser";
-import { SESSION_CONTEXT, UiButtonComponent, UiEmptyStateComponent } from "@vivek/ui";
+import { SESSION_CONTEXT, UiButtonComponent } from "@vivek/ui";
+import { LibraryEmptyComponent } from "./library-empty.component";
 import { Detail, errorCopy, MediaCard } from "./media.models";
 import { NextEpisodeButtonComponent } from "./next-episode-button.component";
 import { NextResult } from "./next-episode.service";
@@ -39,7 +40,7 @@ interface OpenSeries {
 @Component({
   selector: "media-episode-lounge",
   standalone: true,
-  imports: [RouterLink, UiButtonComponent, UiEmptyStateComponent, NextEpisodeButtonComponent],
+  imports: [RouterLink, UiButtonComponent, LibraryEmptyComponent, NextEpisodeButtonComponent],
   styleUrl: "./episode-lounge.component.css",
   template: `<div class="episode-lounge">
     <section class="next-board" aria-labelledby="next-episode-board-heading">
@@ -91,14 +92,7 @@ interface OpenSeries {
           }
         </div>
       } @else {
-        <ui-empty-state [title]="emptyTitle()" [message]="emptyMessage()">
-          @if (filtered()) {
-            <ui-button variant="ghost" (clicked)="clearFilters.emit()">Clear filters</ui-button>
-          } @else {
-            <ui-button variant="ghost" href="/media/library" label="All items" />
-          }
-          <ui-button variant="primary" href="/media/search" [queryParams]="searchParams()" label="Search Media" />
-        </ui-empty-state>
+        <media-library-empty kind="tv" [filtered]="filtered()" (clearFilters)="clearFilters.emit()" />
       }
     </section>
 
@@ -170,8 +164,6 @@ export class EpisodeLoungeComponent {
   private readonly paintedKey = signal("");
   readonly items = input.required<MediaCard[]>();
   readonly linkState = input<Record<string, unknown> | undefined>(undefined);
-  readonly emptyTitle = input("");
-  readonly emptyMessage = input("");
   readonly filtered = input(false);
   readonly advanced = output<{ result: NextResult & { entry?: Detail }; entryId: number }>();
   readonly failed = output<{ reload: boolean }>();
@@ -246,10 +238,6 @@ export class EpisodeLoungeComponent {
     const open = this.opened();
     if (!open) return null;
     return this.items().some((item) => item.id === open.entryId) ? open : null;
-  }
-
-  searchParams(): { kind: string } {
-    return { kind: "tv" };
   }
 
   openFrom(item: MediaCard, event: Event): void {

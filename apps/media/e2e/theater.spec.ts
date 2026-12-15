@@ -69,8 +69,7 @@ for (const [width, height, theme, pointer] of [
       await page.goto('/media/library?kind=movie&sort=title');
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       await expect(page.getByRole('region', { name: 'Poster corridor' })).toBeVisible();
-      await expect(page.getByRole('region', { name: 'Movie auditorium' })).toBeVisible();
-      await expect(page.getByRole('region', { name: 'Ticket desk' })).toBeVisible();
+      await expect(page.locator('#movie-auditorium, #ticket-desk')).toHaveCount(0);
       await expect(page.getByText('This theater does not play them.')).toHaveCount(0);
       await expect(page.locator('video')).toHaveCount(0);
       await expect(page.getByRole('button', { name: /play/i })).toHaveCount(0);
@@ -109,6 +108,9 @@ for (const [width, height, theme, pointer] of [
 
       await activate(openDated, pointer);
       await expect(page.locator('#movie-auditorium-heading')).toBeFocused();
+      await expect(page.locator('#movie-auditorium-heading')).toBeInViewport();
+      await expect(page.getByRole('region', { name: 'Movie auditorium' })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'Ticket desk' })).toBeVisible();
       const auditorium = page.locator('.movie-auditorium');
       await expect(auditorium.getByRole('heading', { name: 'Velvet Screening', exact: true })).toBeVisible();
       await expect(auditorium.locator('.poster-fact')).toHaveText('Watched');
@@ -127,6 +129,8 @@ for (const [width, height, theme, pointer] of [
       if (pointer === 'keyboard') await page.keyboard.press('Escape');
       else await activate(page.getByRole('button', { name: 'Close', exact: true }), pointer);
       await expect(openDated).toBeFocused();
+      await expect(openDated).toBeInViewport();
+      await expect(page.locator('#movie-auditorium, #ticket-desk')).toHaveCount(0);
       await expect(page.locator('#ticket-form-' + seeded.dated.id)).toHaveCount(0);
 
       await activate(openDated, pointer);
@@ -249,13 +253,13 @@ test('a library error is not an empty lobby, and a film error can be retried', a
   await expect(page.getByRole('region', { name: 'Poster corridor' })).toHaveCount(0);
   await page.unroute('**/media/api/library**');
   await page.getByRole('button', { name: 'Retry library' }).click();
-  await expect(page.getByRole('region', { name: 'Poster corridor' })).toBeVisible();
   await expect(page.getByText('No movies saved yet', { exact: true })).toBeVisible();
+  await expect(page.locator('.poster-corridor, #movie-auditorium, #ticket-desk')).toHaveCount(0);
   await expect(page.locator('media-theater .ui-empty__message')).toHaveCount(0);
   await expect(page.getByText('This theater does not play them.')).toHaveCount(0);
   const emptyTheater = page.locator('media-theater');
   await expect(emptyTheater.getByRole('link', { name: 'All items', exact: true })).toBeVisible();
-  await expect(emptyTheater.getByRole('link', { name: 'Search Media', exact: true })).toBeVisible();
+  await expect(emptyTheater.getByRole('link', { name: 'Search Media', exact: true })).toHaveAttribute('href', '/media/search?kind=movie');
   await expect(page.locator('video')).toHaveCount(0);
 
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -268,6 +272,9 @@ test('a library error is not an empty lobby, and a film error can be retried', a
   });
   await page.goto('/media/library?kind=movie&status=want&sort=title');
   await expect(page.getByText('Nothing in this collection matches', { exact: true })).toBeVisible();
+  await expect(page.locator('#movie-auditorium, #ticket-desk')).toHaveCount(0);
+  await expect(emptyTheater.getByRole('link', { name: 'Planned' })).toHaveAttribute('aria-current', 'page');
+  await expect(emptyTheater.getByRole('link', { name: 'Search Media' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page).not.toHaveURL(/status=/);
   const row = poster(page, 'Quiet Projector');
@@ -281,6 +288,7 @@ test('a library error is not an empty lobby, and a film error can be retried', a
   });
   await row.getByRole('button', { name: 'Open screening for Quiet Projector' }).click();
   await expect(page.getByRole('alert').filter({ hasText: 'Bad gateway' })).toBeVisible();
+  await expect(page.locator('#ticket-desk')).toHaveCount(0);
   await expect(page.getByRole('textbox', { name: 'Note for Quiet Projector' })).toHaveCount(0);
   await expect(row.locator('.poster-fact')).toHaveText('Watched');
   await page.unroute('**/media/api/entries/*');
@@ -442,4 +450,56 @@ test('a failed ticket save keeps the typed note, and sign-out clears the draft',
   await page.getByRole('button', { name: 'Save ticket', exact: true }).click();
   await expect(page).toHaveURL(/\/auth\/login/);
   expect(await page.evaluate(() => Object.keys(sessionStorage).filter(key => key.startsWith('media-item-draft:')))).toEqual([]);
+});
+
+test('first film opens by keyboard and a deleted poster refreshes the saved list once', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const reads: string[] = [];
+  page.on('request', req => {
+    const path = new URL(req.url()).pathname;
+    if (req.method() === 'GET' && path.startsWith('/media/api/')) reads.push(path);
+  });
+  await page.goto('/media/library?kind=movie');
+  await expect(page.getByText('No movies saved yet')).toBeVisible();
+  const film = await addItem(request, { kind: 'movie', title: 'First reel', status: 'want' });
+  await page.reload();
+  const row = poster(page, film.title);
+  await expect(row).toHaveAttribute('data-cover', 'missing');
+  const open = row.getByRole('button', { name: 'Open screening for First reel' });
+  await activate(open, 'keyboard');
+  await expect(page.getByLabel('Watched on')).toHaveValue('');
+  const entry = '/media/api/entries/' + film.id;
+  await activate(page.getByRole('link', { name: 'Open film entry' }), 'keyboard');
+  await expect(page).toHaveURL(new RegExp('/media/item/' + film.id + '$'));
+  await expect(page.getByRole('heading', { name: film.title, exact: true })).toBeVisible();
+  expect((await savedItem(request, film.id)).viewed_on ?? null).toBeNull();
+  await page.goBack();
+  await expect(open).toBeVisible();
+  expect((await request.delete(entry)).ok()).toBeTruthy();
+  reads.length = 0;
+  await activate(open, 'keyboard');
+  await expect(page.getByText('No movies saved yet')).toBeVisible();
+  await expect(page.locator('.theater-poster, #movie-auditorium, #ticket-desk')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Retry this film' })).toHaveCount(0);
+  expect(reads).toEqual([entry, '/media/api/library']);
+});
+
+test('removing the selected film elsewhere leaves unsaved notes available to copy', async ({ page, request }) => {
+  const film = await addItem(request, { kind: 'movie', title: 'Final reel', status: 'completed' });
+  await page.goto('/media/library?kind=movie');
+  await page.getByRole('button', { name: 'Open screening for Final reel' }).click();
+  const note = page.getByRole('textbox', { name: 'Note for Final reel' });
+  await note.fill('A note to keep');
+  expect((await request.delete('/media/api/entries/' + film.id)).ok()).toBeTruthy();
+  await page.getByRole('button', { name: 'Save ticket' }).click();
+  await expect(page.getByRole('region', { name: 'Ticket desk' }).getByRole('alert')).toContainText('Copy your edits');
+  await expect(note).toHaveValue('A note to keep');
+  await expect(page.getByRole('button', { name: 'Save ticket' })).toHaveCount(0);
+  await expect(note).not.toBeEditable();
+  await expect(page.getByLabel('Watched on')).not.toBeEditable();
+  await expect(page.getByRole('combobox', { name: 'Rating for Final reel' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Refresh movies' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('No movies saved yet')).toBeVisible();
+  await expect(page.locator('#movie-auditorium, #ticket-desk')).toHaveCount(0);
 });

@@ -1,37 +1,20 @@
 <main class="page media-page">
-  @if (!item()) {
-    <a class="ui-page-header__back" uiReturnLink="/media/library">← Library</a>
-  }
-  @if (error()) {
-    <div class="local-error" role="alert">
-      {{ error() }}
-      @if (!item()) {
-        <ui-button variant="ghost" (click)="load(+routeId(), true)"
-          >Retry item</ui-button
-        >
-      } @else {
-        <ui-button variant="ghost" (click)="reloadSaved()"
-          >Reload saved item</ui-button
-        >
-      }
-    </div>
-  }
-  @if (loading()) {
-    <ui-card role="status">Loading saved item…</ui-card>
-  }
-  @if (item(); as entry) {
-    <ui-page-header
-      [backLabel]="returnLabel()"
-      [backLink]="returnHref(entry.kind)"
-      [backSource]="returnSource()"
-      [title]="entry.title"
-      [subtitle]="resumeFact(entry)"
-    >
+  @let entry = item();
+  <ui-page-header
+    [backLabel]="returnLabel()"
+    [backLink]="entry ? returnHref(entry.kind) : returnSource()"
+    [backSource]="returnSource()"
+    [title]="entry?.title ?? 'Saved item'"
+    [subtitle]="entry ? resumeFact(entry) : undefined"
+  >
+    @if (entry) {
       <ul class="meta-chips" aria-label="Item details">
         @for (chip of chips(entry); track $index) {
           <li>{{ chip }}</li>
         }
       </ul>
+    }
+    @if (entry) {
       <div
         uiPageArt
         class="media-art hero-art"
@@ -62,24 +45,52 @@
           </span>
         }
       </div>
-      @if (resume(entry); as next) {
-        <div uiPageActions class="series-resume">
-          @if (next.mode === "watch" || next.mode === "wait") {
-            <media-next-episode
-              [entryId]="entry.id"
-              [episodeId]="next.mode === 'watch' ? next.episodeId : null"
-              [season]="next.season"
-              [episode]="next.episode"
-              [showTitle]="entry.title"
-              (done)="onResumeDone($event)"
-              (failed)="onResumeFailed($event)"
-            />
-          } @else if (next.status) {
-            <p class="next-episode-wait">{{ next.status }}</p>
-          }
-        </div>
-      }
-    </ui-page-header>
+    }
+    @if (entry && resume(entry); as next) {
+      <div uiPageActions class="series-resume">
+        @if (next.mode === "watch" || next.mode === "wait") {
+          <media-next-episode
+            [entryId]="entry.id"
+            [episodeId]="next.mode === 'watch' ? next.episodeId : null"
+            [season]="next.season"
+            [episode]="next.episode"
+            [showTitle]="entry.title"
+            (done)="onResumeDone($event)"
+            (failed)="onResumeFailed($event)"
+          />
+        } @else if (next.status) {
+          <p class="next-episode-wait">{{ next.status }}</p>
+        }
+      </div>
+    }
+  </ui-page-header>
+  @if (loading()) {
+    <ui-card role="status">Loading saved item…</ui-card>
+  }
+  @if (loadFailure(); as failure) {
+    @if (failure === "missing") {
+      <p role="status">This item isn’t in your library.</p>
+      <div class="button-row">
+        <a class="btn btn-primary" uiReturnLink="/media/library">Open library</a>
+        <ui-button variant="ghost" href="/media/search" label="Search Media" />
+      </div>
+    } @else if (failure === "session") {
+      <p role="alert">Sign in to view your saved items.</p>
+      <ui-button href="/auth/login" label="Sign in" />
+    } @else {
+      <div class="local-error" role="alert">
+        <p>{{ failure === "offline" ? "Can’t reach Media. Check your connection." : "Couldn’t load this item." }}</p>
+        <ui-button (clicked)="reloadSaved()">Retry item</ui-button>
+      </div>
+    }
+  }
+  @if (entry) {
+    @if (error()) {
+      <div class="local-error" role="alert">
+        {{ error() }}
+        <ui-button variant="ghost" (clicked)="reloadSaved()">Reload saved item</ui-button>
+      </div>
+    }
     @if (message()) {
       <p role="status" class="save-status">{{ message() }}</p>
     }

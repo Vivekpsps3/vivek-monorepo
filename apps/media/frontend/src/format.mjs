@@ -359,7 +359,7 @@ export function routeErrorCopy(name, error) {
     return {
       title: "This item isn't in your library",
       body: "It may have been removed.",
-      retry: true,
+      retry: false,
       links: [
         { href: "#/library", label: "Open library" },
         { href: "#/search", label: "Search" },

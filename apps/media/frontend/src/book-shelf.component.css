@@ -36,7 +36,7 @@
   background: color-mix(in srgb, var(--brass) 8%, var(--surface-2));
 }
 
-.book-stacks ui-empty-state {
+.book-stacks media-library-empty {
   --space-8: 0px;
   --space-4: var(--space-2);
 }

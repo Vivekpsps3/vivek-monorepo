@@ -25,6 +25,8 @@ async function expectTarget(control: Locator) {
 async function openCoverage(page: Page) {
   const details = page.locator('main details.source-details');
   await expect(details).toBeVisible();
+  await expect(details.locator('summary')).toHaveCSS('display', 'list-item');
+  await expectTarget(details.locator('summary'));
   if ((await details.getAttribute('open')) === null) await details.locator('summary').click();
 }
 
@@ -64,7 +66,12 @@ for (const [width, height, theme, pointer] of [
       const type = page.getByRole('combobox', { name: 'Type', exact: true });
       await expect(type).toHaveCount(1);
       await expect(type).toHaveValue('book');
-      await expect(page.getByText('This capture stays on Books.', { exact: false })).toBeVisible();
+      await expect(type.locator('option:checked')).toHaveText('Books');
+      await expect(page.locator('.popular')).toHaveCount(0);
+      await expect(page.locator('main')).not.toContainText(/This capture|What are you curious about/);
+      const submit = page.locator('main').getByRole('button', { name: 'Search', exact: true });
+      const [selectBox, buttonBox] = await Promise.all([type.boundingBox(), submit.boundingBox()]);
+      expect(Math.abs(selectBox!.y - buttonBox!.y)).toBeLessThanOrEqual(2);
       await openCoverage(page);
       await expect(page.getByText('Open Library can search book (official).', { exact: true })).toBeVisible();
       await expect(page.locator('.search-results article')).toHaveCount(0);
@@ -83,9 +90,12 @@ for (const [width, height, theme, pointer] of [
       await type.selectOption('tv');
       await expect(page).toHaveURL(/kind=tv/);
       await expect(type).toHaveValue('tv');
-      await expect(page.getByText('This capture stays on Series.', { exact: false })).toBeVisible();
+      await expect(type.locator('option:checked')).toHaveText('Series');
       await expect(page.getByText('TVMaze can search tv (official).', { exact: true })).toBeVisible();
       await expect(page.getByText('TMDB (tv) is not configured.', { exact: false })).toBeVisible();
+      await expect(page.locator('.popular')).toHaveCount(0);
+      await type.selectOption('movie');
+      await expect(page.getByRole('heading', { name: 'Popular movies', exact: true })).toBeVisible();
       await page.goto('/media/library?kind=game');
       await expect(page.getByRole('navigation', { name: 'Game cabinet', exact: true })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Want to play', exact: true })).toBeVisible();
@@ -207,9 +217,12 @@ test('a down provider keeps manual capture, and pending metadata retries on the 
   await expect(page.getByRole('button', { name: 'Retry search', exact: true })).toHaveCount(0);
   await expect(page.getByText('Search retry limit reached.', { exact: false })).toBeVisible();
   expect(searches).toBe(4);
+  await query.press('Enter');
+  await expect(page.getByText('Search retry limit reached.', { exact: false })).toBeVisible();
 
   await page.getByRole('navigation', { name: 'Media sections', exact: true }).getByRole('link', { name: 'Add manually', exact: true }).click();
   await expect(page).toHaveURL(/\/media\/add\?/);
+  expect(searches).toBe(4);
   await expect(page.getByRole('combobox', { name: 'Type', exact: true })).toHaveValue('book');
 
   let failSave = true;
@@ -364,7 +377,7 @@ for (const [width, height, theme, pointer] of [
       expect(place.result).toBeLessThan(place.height);
       expect(place.failure).toBeLessThan(place.result!);
       expect(place.coverage).toBeGreaterThan(place.result!);
-      expect(place.popular).toBeGreaterThan(place.result!);
+      expect(place.popular).toBeNull();
       await expect(page.getByText('This source timed out.', { exact: false })).toBeHidden();
 
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -471,4 +484,54 @@ test('sign-out clears an unsaved capture draft', async ({ page }) => {
   await page.getByRole('combobox', { name: 'Type', exact: true }).selectOption('game');
   await expect(page).toHaveURL(/\/auth\/login/);
   await expect(page.getByRole('button', { name: 'Leave draft', exact: true })).toHaveCount(0);
+});
+
+test('the search minimum is contextual and Enter submits once before manual cancel', async ({ page }) => {
+  const searched: string[] = [];
+  await page.route('**/media/api/search?**', route => {
+    const params = new URL(route.request().url()).searchParams;
+    searched.push(params.get('kind') + '/' + params.get('q'));
+    return route.fulfill({
+      json: { results: [], sources: [], partial: false, total: 0, offset: 0, has_more: false },
+    });
+  });
+  await page.goto('/media/search?kind=book');
+  const query = page.getByRole('searchbox');
+  const type = page.getByRole('combobox', { name: 'Type', exact: true });
+  const search = page.locator('main').getByRole('button', { name: 'Search', exact: true });
+  const hint = 'Enter at least 2 characters.';
+  await expect(page.getByText(hint)).toBeHidden();
+  await expect(type.getByRole('option', { name: 'All types' })).toBeEnabled();
+  await query.fill('D');
+  await expect(search).toBeDisabled();
+  await expect(query).toHaveAccessibleDescription(hint);
+  await expect(page.getByText(hint)).toBeVisible();
+  await expect(page).toHaveURL(/q=D(?:&|$)/);
+  await page.reload();
+  await expect(query).toHaveAccessibleDescription(hint);
+  expect(searched).toEqual([]);
+  await query.fill('Du');
+  await query.press('Enter');
+  await expect(page.getByText('No matching titles', { exact: true })).toBeVisible();
+  await expect(page.getByText(hint)).toBeHidden();
+  await expect(search).toBeEnabled();
+  await page.getByRole('link', { name: 'Add manually', exact: true }).click();
+  await expect(type).toHaveValue('book');
+  await expect(type.getByRole('option', { name: 'All types' })).toHaveCount(0);
+  const title = page.getByRole('textbox', { name: 'Title', exact: true });
+  await expect(title).toHaveValue('Du');
+  await title.fill('Dune');
+  await type.selectOption('game');
+  const cancel = page.getByRole('link', { name: 'Cancel', exact: true });
+  await cancel.click();
+  await page.getByRole('button', { name: 'Keep editing', exact: true }).click();
+  await expect(title).toHaveValue('Dune');
+  await expect(type).toHaveValue('game');
+  expect(searched).toEqual(['book/Du']);
+  await cancel.click();
+  await page.getByRole('button', { name: 'Leave draft', exact: true }).click();
+  await expect(query).toHaveValue('Du');
+  await expect(type).toHaveValue('book');
+  await expect(page.getByText('No matching titles', { exact: true })).toBeVisible();
+  expect(searched).toEqual(['book/Du', 'book/Du']);
 });

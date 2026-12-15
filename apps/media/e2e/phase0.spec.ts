@@ -259,18 +259,77 @@ test('typing a failed search retains focus in the query and a retry recovers loc
   await expect(page.locator('main [role=alert]')).toHaveCount(0);
 });
 
-test('a missing item is one local error and its retry can recover', async ({ page, request }) => {
+test('a deleted bookmark opens the library or search without retrying', async ({ page, request }) => {
   const item = await addItem(request);
-  let missing = true;
-  await page.route('**/media/api/entries/' + item.id, route => missing
-    ? route.fulfill({ status: 404, json: { detail: 'That item is not in your library.' } }) : route.continue());
+  expect((await request.delete('/media/api/entries/' + item.id)).ok()).toBe(true);
+  let reads = 0;
+  await page.route('**/media/api/entries/' + item.id, route => {
+    reads++;
+    return route.continue();
+  });
   await page.goto('/media/item/' + item.id);
-  await expect(page.locator('main [role=alert]')).toHaveCount(1);
+  await expect(page.getByText('This item isn’t in your library.')).toBeVisible();
+  await expect(page.locator('main h1')).toHaveText('Saved item');
+  await expect(page.locator('main h1')).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Retry item' })).toHaveCount(0);
+  const library = page.getByRole('link', { name: 'Open library' });
+  await page.keyboard.press('Tab');
+  await expect(library).toBeFocused();
+  await expect(library).toHaveAttribute('href', '/media/library');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expectSectionHeading(page, 'Search Media');
+  expect(reads).toBe(1);
+});
+
+test('missing item returns to the same filtered library without leaking error detail', async ({ page, request }) => {
+  const item = await addItem(request);
+  await page.route('**/media/api/entries/' + item.id, route =>
+    route.fulfill({ status: 404, json: { detail: 'Private title' } }));
+  await page.goto('/media/library?q=Browser&sort=title');
+  const title = page.getByRole('link', { name: item.title, exact: true });
+  await expect(title).toBeVisible();
+  const filtered = page.url();
+  await title.click();
+  await expect(page.getByText('This item isn’t in your library.')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('Private title');
+  await page.getByRole('link', { name: 'Open library' }).click();
+  await expect(page).toHaveURL(filtered);
+  await expect(title).toBeVisible();
+});
+
+test('an offline item retries once on request and keeps heading focus', async ({ page, request }) => {
+  const item = await addItem(request);
+  let reads = 0;
+  await page.route('**/media/api/entries/' + item.id, route => ++reads === 1
+    ? route.abort('internetdisconnected') : route.continue());
+  await page.goto('/media/item/' + item.id);
+  await expect(page.locator('main [role=alert]')).toContainText('Check your connection');
+  await expect(page.locator('main h1')).toHaveText('Saved item');
   await expect(page.locator('.toast.error')).toHaveCount(0);
-  missing = false;
+  expect(reads).toBe(1);
   await page.getByRole('button', { name: 'Retry item' }).click();
-  await expect(page.getByRole('heading', { name: 'Browser story', exact: true })).toBeVisible();
+  await expect(page.locator('main h1')).toHaveText('Browser story');
+  await expect(page.locator('main h1')).toBeFocused();
   await expect(page.locator('main [role=alert]')).toHaveCount(0);
+  expect(reads).toBe(2);
+});
+
+test('session expiry while opening an item returns to sign-in', async ({ page, request }) => {
+  const item = await addItem(request);
+  await page.goto('/media/library');
+  const title = page.getByRole('link', { name: item.title, exact: true });
+  await expect(title).toBeVisible();
+  const ended = await page.request.post('/api/auth/logout', {
+    headers: { 'X-CSRF-Token': 'synthetic-csrf', Origin: new URL(page.url()).origin },
+  });
+  expect(ended.ok()).toBe(true);
+  // The fixture pins a principal for Media. Let the session probe use the revoked cookie.
+  await page.route('**/media/api/entries/' + item.id, route =>
+    route.fulfill({ status: 401, json: { detail: 'Session expired' } }));
+  await title.click();
+  await expect(page).toHaveURL(/\/auth\/login/);
+  await expect(page.getByRole('button', { name: 'Retry item' })).toHaveCount(0);
 });
 
 test('a slow item shows loading after the delay and a quick item does not flash it', async ({ page, request }) => {
@@ -280,6 +339,8 @@ test('a slow item shows loading after the delay and a quick item does not flash 
   await page.goto('/media/item/' + item.id);
   await entered.promise;
   await expect(page.getByText('Loading saved item…', { exact: true })).toBeVisible();
+  await expect(page.locator('main h1')).toHaveText('Saved item');
+  await expect(page.locator('main h1')).toBeFocused();
   release.resolve();
   await expect(page.getByRole('heading', { name: 'Browser story', exact: true })).toBeVisible();
   await expect(page.getByText('Loading saved item…', { exact: true })).toHaveCount(0);
@@ -302,6 +363,8 @@ test('saving status, favorite and rating keeps the controls mounted and clears l
   await page.getByRole('radio', { name: '0 out of 10', exact: true }).click();
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page.locator('main [role=alert]')).toContainText('Save unavailable');
+  await expect(page.getByRole('button', { name: 'Reload saved item' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry item' })).toHaveCount(0);
   failed = false;
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page.getByText('Changes saved.', { exact: true })).toBeVisible();

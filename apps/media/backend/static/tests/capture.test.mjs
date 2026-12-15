@@ -7,7 +7,6 @@ import {
   addQuery,
   captureParams,
   coverageText,
-  kindLabel,
   manualRouteParams,
   retryOpen,
   sameProviderIdentity,
@@ -16,14 +15,17 @@ import {
 } from "../../../frontend/src/capture.mjs";
 
 test("selected type is carried and all-types is not a manual default", () => {
-  assert.equal(selectedKind("book", false), "book");
-  assert.equal(selectedKind("book", true), "book");
-  assert.equal(selectedKind("game", true), "game");
+  for (const kind of CAPTURE_KINDS) {
+    assert.equal(selectedKind(kind, false), kind);
+    assert.equal(selectedKind(kind, true), kind);
+  }
   assert.equal(selectedKind(null, false), "all");
   assert.equal(selectedKind("all", false), "all");
-  assert.equal(selectedKind("all", true), "all");
+  assert.equal(selectedKind("all", true), "");
+  assert.equal(selectedKind("nope", false), "all");
+  assert.equal(selectedKind("", true), "");
   assert.equal(selectedKind(null, true), "movie");
-  assert.equal(selectedKind("nope", true), "movie");
+  assert.equal(selectedKind("nope", true), "");
   assert.deepEqual(captureParams("book"), { kind: "book" });
   assert.deepEqual(captureParams("all"), {});
   assert.deepEqual(addQuery("Paper Harbor", "book"), {
@@ -48,7 +50,6 @@ test("selected type is carried and all-types is not a manual default", () => {
     q: "Paper Harbor",
     kind: "all",
   });
-  assert.equal(kindLabel("tv"), "Series");
   assert.equal(CAPTURE_KINDS.includes("book"), true);
 });
 

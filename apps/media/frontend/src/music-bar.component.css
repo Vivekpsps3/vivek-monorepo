@@ -46,9 +46,9 @@
   background: var(--card-bg);
 }
 
-.artist-wall ui-empty-state,
-.album-racks ui-empty-state,
-.songbook ui-empty-state {
+.artist-wall media-library-empty,
+.album-racks media-library-empty,
+.songbook media-library-empty {
   --space-8: var(--space-2);
 }
 

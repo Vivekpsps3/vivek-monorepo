@@ -96,6 +96,19 @@
   min-width: 120px;
   margin: 0;
 }
+.media-page[data-capture="manual"] .ui-field__label label {
+  display: inline;
+  margin: 0;
+}
+/* Reserve space for feedback only when present. */
+.media-page[data-capture] .ui-field__error:empty {
+  display: none;
+}
+@media (max-width: 640px) {
+  .media-page[data-capture="search"] .media-filters ui-field:first-child {
+    flex-basis: 100%;
+  }
+}
 .media-page .media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
@@ -354,8 +367,8 @@
   margin: 1rem 0;
 }
 .media-page .source-details summary {
-  display: flex;
-  align-items: center;
+  display: list-item;
+  padding-block: var(--space-2);
   min-height: 44px;
   cursor: pointer;
 }

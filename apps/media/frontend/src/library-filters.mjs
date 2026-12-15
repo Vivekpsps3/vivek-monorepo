@@ -66,7 +66,7 @@ export function emptyLibraryCopy(kind, filtered) {
   if (filtered) {
     return {
       title: "Nothing in this collection matches",
-      message: "Try a different search or filter.",
+      message: "",
     };
   }
   switch (kind) {

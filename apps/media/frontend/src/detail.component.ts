@@ -176,6 +176,7 @@ export class DetailComponent {
     const episodeId = Number(match[1]);
     return this.item()?.show?.episodes.some(episode => episode.id === episodeId) ? target : null;
   });
+  readonly loadFailure = signal<"missing" | "session" | "offline" | "temporary" | null>(null);
   readonly error = signal("");
   readonly busy = signal(false);
   readonly message = signal("");
@@ -277,9 +278,6 @@ export class DetailComponent {
   private endpoint(): string {
     return "/media/api/entries/" + this.item()!.id;
   }
-  routeId(): string {
-    return this.route.snapshot.paramMap.get("id") || "0";
-  }
   libraryReturn(): Record<string, unknown> {
     return this.source.link("/media/library");
   }
@@ -289,12 +287,12 @@ export class DetailComponent {
     if (origin?.startsWith("/media/calendar") || origin?.startsWith("/pixels/day?") || origin === "/media") return origin;
     return "/media/library";
   }
-  returnLabel(): string {
+  returnLabel(): string | undefined {
     const source = this.returnSource();
     if (source.startsWith("/media/calendar")) return "← Calendar";
     if (source === "/media") return "← Now";
     if (source.startsWith("/pixels/day?")) return "← Pixels Day";
-    return "← Library";
+    return this.loadFailure() === "missing" ? undefined : "← Library";
   }
   returnHref(kind: string): string {
     const source = this.returnSource();
@@ -371,7 +369,7 @@ export class DetailComponent {
   load(id: number, force = false): void {
     // A second param emission for the item already on screen used to cancel
     // the form and drop a save that had just been edited.
-    if (!force && (this.pendingId === id || this.item()?.id === id)) return;
+    if (this.pendingId === id || (!force && this.item()?.id === id)) return;
     this.pendingId = id;
     const generation = ++this.generation;
     this.releaseRelated();
@@ -403,12 +401,13 @@ export class DetailComponent {
     this.metadataRetries = 0;
     this.recovery.set(null);
     this.item.set(null);
+    this.loadFailure.set(null);
     this.loadingRequest = this.http
       .get<Detail>("/media/api/entries/" + id)
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
         next: (d) => {
-          if (generation !== this.generation) return;
+          if (generation !== this.generation || !this.ownsSession) return;
           this.pendingId = null;
           clearTimeout(this.skeletonTimer);
           this.loading.set(false);
@@ -423,13 +422,16 @@ export class DetailComponent {
             } else this.recovery.set(draft);
           }
         },
-        error: (e) => {
-          if (generation === this.generation) {
-            this.pendingId = null;
-            clearTimeout(this.skeletonTimer);
-            this.loading.set(false);
-            this.error.set(errorCopy(e));
-          }
+        error: ({ status }) => {
+          if (generation !== this.generation || !this.ownsSession) return;
+          this.pendingId = null;
+          clearTimeout(this.skeletonTimer);
+          this.loading.set(false);
+          // A confirmed expiry redirects in the shell. Never expose server detail
+          // for a missing entry or offer a retry against another owner's record.
+          if (status === 404) this.loadFailure.set("missing");
+          else if (status === 401 || status === 403) this.loadFailure.set("session");
+          else this.loadFailure.set(status === 0 ? "offline" : "temporary");
         },
       });
   }
@@ -478,7 +480,8 @@ export class DetailComponent {
   }
   reloadSaved(): void {
     this.rememberDraft();
-    this.load(Number(this.routeId()), true);
+    this.host.nativeElement.querySelector<HTMLElement>("h1")?.focus();
+    this.load(Number(this.route.snapshot.paramMap.get("id")), true);
   }
   private snapshot(): string {
     return this.fieldSnapshot(this.fields());

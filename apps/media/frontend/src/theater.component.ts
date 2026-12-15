@@ -16,11 +16,11 @@ import { formatDay } from "@vivek/browser";
 import {
   SESSION_CONTEXT,
   UiButtonComponent,
-  UiEmptyStateComponent,
   UiFieldComponent,
   UiFieldControlDirective,
 } from "@vivek/ui";
 import { MediaDrafts } from "./drafts.service";
+import { LibraryEmptyComponent } from "./library-empty.component";
 import { collectionQuery, type LibraryFilters } from "./library-filters.mjs";
 import { errorCopy, Detail, MediaCard } from "./media.models";
 import { halfNote, ratingOptions } from "./rating-model.mjs";
@@ -31,6 +31,7 @@ interface Desk {
   title: string;
   loading: boolean;
   ready: boolean;
+  removed: boolean;
   error: string;
   message: string;
   status: string;
@@ -63,26 +64,28 @@ const SCREENS = [
     FormsModule,
     RouterLink,
     UiButtonComponent,
-    UiEmptyStateComponent,
+    LibraryEmptyComponent,
     UiFieldComponent,
     UiFieldControlDirective,
   ],
   styleUrl: "./theater.component.css",
   template: `<div class="theater">
-    <nav class="screening-board" aria-label="Screening board">
-      @for (screen of screens; track screen.status) {
-        <a
-          [routerLink]="['/media/library']"
-          [queryParams]="screenParams(screen.status)"
-          [attr.aria-current]="status() === screen.status ? 'page' : null"
-          >{{ screen.label }}</a
-        >
-      }
-    </nav>
+    @if (items().length || filtered()) {
+      <nav class="screening-board" aria-label="Screening board">
+        @for (screen of screens; track screen.status) {
+          <a
+            [routerLink]="['/media/library']"
+            [queryParams]="screenParams(screen.status)"
+            [attr.aria-current]="status() === screen.status ? 'page' : null"
+            >{{ screen.label }}</a
+          >
+        }
+      </nav>
+    }
 
-    <section class="poster-corridor" aria-labelledby="poster-corridor-heading">
-      <h2 id="poster-corridor-heading" tabindex="-1">Poster corridor</h2>
-      @if (items().length) {
+    @if (items().length) {
+      <section class="poster-corridor" aria-labelledby="poster-corridor-heading">
+        <h2 id="poster-corridor-heading" tabindex="-1">Poster corridor</h2>
         <div class="poster-row">
           @for (item of items(); track item.id) {
             <article
@@ -124,21 +127,14 @@ const SCREENS = [
             </article>
           }
         </div>
-      } @else {
-        <ui-empty-state [title]="emptyTitle()" [message]="emptyMessage()">
-          @if (filtered()) {
-            <ui-button variant="ghost" (click)="clearFilters.emit()">Clear filters</ui-button>
-          } @else {
-            <ui-button variant="ghost" href="/media/library" label="All items" />
-          }
-          <ui-button variant="primary" href="/media/search" [queryParams]="searchParams()" label="Search Media" />
-        </ui-empty-state>
-      }
-    </section>
+      </section>
+    } @else {
+      <media-library-empty kind="movie" [filtered]="filtered()" (clearFilters)="clearFilters.emit()" />
+    }
 
-    <section class="movie-auditorium" id="movie-auditorium" aria-labelledby="movie-auditorium-heading">
-      <h2 id="movie-auditorium-heading" tabindex="-1">Movie auditorium</h2>
-      @if (shown(); as open) {
+    @if (shown(); as open) {
+      <section class="movie-auditorium" id="movie-auditorium" aria-labelledby="movie-auditorium-heading">
+        <h2 id="movie-auditorium-heading" tabindex="-1">Movie auditorium</h2>
         <h3>{{ open.title }}</h3>
         <p class="poster-fact">{{ auditorium(open).fact }}</p>
         @if (auditorium(open).viewedOn; as day) {
@@ -155,24 +151,20 @@ const SCREENS = [
             <p role="status">Loading this film…</p>
           }
           <ui-button variant="ghost" (click)="close()">Close</ui-button>
-        } @else {
+        } @else if (!open.removed) {
           <a [routerLink]="['/media/item', open.entryId]" [state]="linkState()">Open film entry</a>
         }
-      } @else {
-        <p>Select a poster to open that film.</p>
-      }
-    </section>
+      </section>
 
-    <section class="ticket-desk" id="ticket-desk" aria-labelledby="ticket-desk-heading">
-      <h2 id="ticket-desk-heading" tabindex="-1">Ticket desk</h2>
-      <p>A ticket keeps the rating, note, and watch date you recorded.</p>
-      @if (shown(); as open) {
-        @if (open.ready) {
+      @if (open.ready) {
+        <section class="ticket-desk" id="ticket-desk" aria-labelledby="ticket-desk-heading">
+          <h2 id="ticket-desk-heading">Ticket desk</h2>
           <form [id]="'ticket-form-' + open.entryId" (ngSubmit)="save()">
             <ui-field label="Rating">
               <select
                 uiFieldControl
                 name="rating"
+                [disabled]="open.removed"
                 [attr.aria-label]="'Rating for ' + open.title"
                 [ngModel]="ratingText(open)"
                 (ngModelChange)="setRating($event)"
@@ -193,6 +185,7 @@ const SCREENS = [
               <textarea
                 uiFieldControl
                 name="review"
+                [readOnly]="open.removed"
                 rows="3"
                 maxlength="20000"
                 autocomplete="off"
@@ -201,14 +194,12 @@ const SCREENS = [
                 (ngModelChange)="remember()"
               ></textarea>
             </ui-field>
-            <ui-field
-              label="Watched on"
-              hint="Leave this blank unless you remember the day. Saving does not invent a date."
-            >
+            <ui-field label="Watched on" hint="Optional">
               <input
                 uiFieldControl
                 type="date"
                 name="viewedOn"
+                [readOnly]="open.removed"
                 [(ngModel)]="open.viewedOn"
                 (ngModelChange)="remember()"
               />
@@ -220,19 +211,17 @@ const SCREENS = [
               <p role="status">{{ open.message }}</p>
             }
             <div class="ticket-actions">
-              <ui-button variant="primary" type="submit" [disabled]="busy(open.entryId)"
-                >Save ticket</ui-button
-              >
-              <ui-button variant="ghost" (click)="close()">Close</ui-button>
+              @if (open.removed) {
+                <ui-button (clicked)="close()">Refresh movies</ui-button>
+              } @else {
+                <ui-button type="submit" [disabled]="busy(open.entryId)">Save ticket</ui-button>
+                <ui-button variant="ghost" (clicked)="close()">Close</ui-button>
+              }
             </div>
           </form>
-        } @else {
-          <p>The saved rating and note stay on this film. Retry the auditorium to edit them.</p>
-        }
-      } @else {
-        <p>Select a poster to edit its rating, note, and watch date.</p>
+        </section>
       }
-    </section>
+    }
     <ui-button variant="ghost" href="/hub" label="Exit to Hub" />
   </div>`,
 })
@@ -253,8 +242,7 @@ export class TheaterComponent {
   readonly favorite = input(false);
   readonly tags = input<string[]>([]);
   readonly linkState = input<Record<string, unknown> | undefined>(undefined);
-  readonly emptyTitle = input("");
-  readonly emptyMessage = input("");
+  readonly removed = output<void>();
   readonly filtered = input(false);
   readonly saved = output<Detail>();
   readonly clearFilters = output<void>();
@@ -325,10 +313,6 @@ export class TheaterComponent {
     return collectionQuery(filters, "movie");
   }
 
-  searchParams(): { kind: string } {
-    return { kind: "movie" };
-  }
-
   markBroken(id: number): void {
     this.broken.update((current) => new Set(current).add(id));
   }
@@ -360,6 +344,7 @@ export class TheaterComponent {
     this.returnFocus = focus;
     const token = this.begin(item.id);
     this.desk = this.emptyDesk(item);
+    this.focusAuditorium(item.id);
     this.http
       .get<Detail>(`/media/api/entries/${item.id}`)
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -374,10 +359,14 @@ export class TheaterComponent {
           if (!this.accept(item.id, token)) return;
           this.finish(item.id, token);
           if (this.desk?.entryId !== item.id) return;
+          if (error.status === 404 && this.showing(item.id)) {
+            this.desk.removed = true;
+            this.close();
+            return;
+          }
           this.desk.loading = false;
           this.desk.ready = false;
           this.desk.error = errorCopy(error);
-          this.focusAuditorium(item.id);
         },
       });
   }
@@ -396,10 +385,12 @@ export class TheaterComponent {
       this.bump(id);
       this.clearBusy(id);
     }
+    const removed = this.desk?.removed;
     this.desk = null;
     const focus = this.returnFocus;
     this.returnFocus = null;
-    focus?.focus({ preventScroll: true });
+    if (removed) this.removed.emit();
+    else focus?.focus();
   }
 
   setRating(value: string): void {
@@ -416,7 +407,7 @@ export class TheaterComponent {
 
   save(): void {
     const desk = this.desk;
-    if (!desk || !desk.ready || desk.loading || !this.owns() || this.busy(desk.entryId)) return;
+    if (!desk || !desk.ready || desk.loading || desk.removed || !this.owns() || this.busy(desk.entryId)) return;
     const viewed = this.dateField(desk.viewedOn);
     if (viewed.error) {
       desk.error = viewed.error;
@@ -483,16 +474,25 @@ export class TheaterComponent {
           if (!this.accept(desk.entryId, token)) return;
           this.finish(desk.entryId, token);
           if (this.desk?.entryId !== desk.entryId || !this.desk) return;
-          this.desk.error = errorCopy(error);
+          this.desk.removed = error.status === 404;
+          this.desk.error = this.desk.removed
+            ? "This film is no longer in your library. Copy your edits before refreshing."
+            : errorCopy(error);
           this.desk.message = "";
-          this.remember();
+          if (this.desk.removed) {
+            requestAnimationFrame(() => {
+              if (this.alive && this.desk === desk) {
+                this.host.nativeElement.querySelector<HTMLButtonElement>(".ticket-actions button")?.focus();
+              }
+            });
+          } else this.remember();
         },
       });
   }
 
   remember(): void {
     const desk = this.desk;
-    if (!desk || !desk.ready || desk.loading || !this.owns()) return;
+    if (!desk || !desk.ready || desk.loading || desk.removed || !this.owns()) return;
     const viewed = this.dateField(desk.viewedOn);
     this.drafts.write(desk.entryId, {
       base: desk.itemBase,
@@ -522,6 +522,7 @@ export class TheaterComponent {
       title: item.title,
       loading: true,
       ready: false,
+      removed: false,
       error: "",
       message: "",
       status: item.status,
@@ -572,15 +573,14 @@ export class TheaterComponent {
       desk.rating = draft.fields.rating;
       if (draft.fields.viewedOn !== undefined) desk.viewedOn = draft.fields.viewedOn;
     }
-    this.focusAuditorium(detail.id);
   }
 
   private focusAuditorium(id: number): void {
     requestAnimationFrame(() => {
       if (!this.alive || this.desk?.entryId !== id) return;
-      this.host.nativeElement
-        .querySelector<HTMLElement>("#movie-auditorium-heading")
-        ?.focus({ preventScroll: true });
+      const heading = this.host.nativeElement.querySelector<HTMLElement>("#movie-auditorium-heading");
+      heading?.focus({ preventScroll: true });
+      heading?.scrollIntoView({ block: "center" });
     });
   }
 

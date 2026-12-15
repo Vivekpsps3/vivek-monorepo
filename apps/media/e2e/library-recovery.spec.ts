@@ -91,3 +91,119 @@ for (const [width, height, theme] of [[390, 844, 'dark'], [1280, 800, 'light']] 
     });
   });
 }
+
+for (const games of [false, true]) {
+  test.describe(games ? 'Games' : 'All items', () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+    test('one recovery action, accurate page bounds and one correction after deletion', async ({ page, request }) => {
+      const start = await request.get('/media/api/library');
+      expect(start.ok()).toBeTruthy();
+      for (const item of (await start.json()).items) {
+        expect((await request.delete('/media/api/entries/' + item.id)).ok()).toBeTruthy();
+      }
+      const reads: string[] = [];
+      page.on('request', req => {
+        const url = new URL(req.url());
+        if (req.method() === 'GET' && url.pathname === '/media/api/library') {
+          reads.push(url.searchParams.get('offset')!);
+        }
+      });
+      const url = '/media/library?sort=title' + (games ? '&kind=game' : '');
+      const count = page.locator('.library-count');
+      const pager = page.getByRole('navigation', { name: 'Library pages' });
+      const empty = page.locator('ui-empty-state');
+      const search = page.getByRole('searchbox', { name: 'Search your library' });
+      await page.goto(url);
+      await expect(empty).toContainText(games ? 'No games saved yet' : 'Nothing saved yet');
+      await expect(empty.getByRole('link', { name: 'Search Media' })).toHaveAttribute(
+        'href', games ? '/media/search?kind=game' : '/media/search',
+      );
+      await expect(empty.getByRole('button')).toHaveCount(0);
+      await expect(count).toHaveCount(0);
+      await expect(pager).toHaveCount(0);
+
+      const addGame = (index: number) => addItem(request, {
+        kind: 'game', title: 'Puzzle ' + String(index).padStart(2, '0'), status: 'want',
+      });
+      await addGame(1);
+      await page.reload();
+      await expect(count).toHaveText('1 saved item');
+      await expect(pager).toHaveCount(0);
+      await search.fill('absent');
+      await expect(empty).toContainText('Nothing in this collection matches');
+      await expect(empty.getByRole('link')).toHaveCount(0);
+      await expect(pager).toHaveCount(0);
+      const clear = empty.getByRole('button', { name: 'Clear filters' });
+      if (games) await clear.tap();
+      else await clear.press('Enter');
+      await expect(count).toHaveText('1 saved item');
+      await expect(page.locator('#library-heading')).toBeFocused();
+      await expect(search).toHaveValue('');
+      await page.goBack();
+      await expect(clear).toBeVisible();
+      await expect(search).toHaveValue('absent');
+      await page.goForward();
+      await expect(count).toHaveText('1 saved item');
+      expect(reads).toEqual(['0', '0', '0', '0', '0', '0']);
+
+      for (let i = 2; i <= 24; i++) await addGame(i);
+      await page.reload();
+      await expect(count).toHaveText('24 saved items');
+      await expect(pager).toHaveCount(0);
+      const last = await addGame(25);
+      await page.reload();
+      const firstPage = page.url();
+      await expect(pager.getByRole('status')).toHaveText('1–24 of 25');
+      const prev = pager.getByRole('button', { name: 'Previous items' });
+      const next = pager.getByRole('button', { name: 'Next items' });
+      await expect(prev).toBeDisabled();
+      expect((await prev.boundingBox())?.y).toEqual((await next.boundingBox())?.y);
+      await next.press('Enter');
+      await expect(page).toHaveURL(/offset=24/);
+      await expect(pager.getByRole('status')).toHaveText('25–25 of 25');
+      await expect(page.locator('#library-heading')).toBeFocused();
+      await expect(next).toBeDisabled();
+      await expect(prev).toBeEnabled();
+      await expect(page.locator('media-card')).toHaveCount(1);
+
+      expect((await request.delete('/media/api/entries/' + last.id)).ok()).toBeTruthy();
+      await page.reload();
+      await expect(count).toHaveText('24 saved items');
+      await expect(page).toHaveURL(firstPage);
+      await expect(page.getByText('That page is no longer available. Showing the first page.')).toBeVisible();
+      await expect(page.locator('media-card')).toHaveCount(24);
+      await expect(empty).toHaveCount(0);
+      await expect(pager).toHaveCount(0);
+      expect(reads.slice(6)).toEqual(['0', '0', '24', '24', '0']);
+    });
+  });
+}
+
+test('a broken offset and unsupported state are removed together before reading', async ({ page }) => {
+  const reads: string[] = [];
+  page.on('request', req => {
+    const url = new URL(req.url());
+    if (url.pathname === '/media/api/library') reads.push(url.searchParams.get('offset')!);
+  });
+  await page.goto('/media/library?kind=game&status=following&offset=100001&sort=title');
+  await expect(page.getByText('No games saved yet')).toBeVisible();
+  await expect(page).toHaveURL(/\/media\/library\?kind=game&sort=title$/);
+  expect(reads).toEqual(['0']);
+});
+
+test('the last supported offset offers narrowing instead of sending Next back to page one', async ({ page, request }) => {
+  const item = await addItem(request, { kind: 'book', title: 'Last page' });
+  await page.route('**/media/api/library?**', route => route.fulfill({
+    json: {
+      items: Array.from({ length: 24 }, (_, i) => ({ ...item, id: 99985 + i })),
+      offset: 99984, limit: 24, has_more: true, total: 100009,
+    },
+  }));
+  await page.goto('/media/library?offset=99984');
+  const pager = page.getByRole('navigation', { name: 'Library pages' });
+  await expect(pager.getByRole('status')).toHaveText('99985–100008 of 100009');
+  await expect(pager.getByRole('button', { name: 'Previous items' })).toBeEnabled();
+  await expect(pager.getByRole('button', { name: 'Next items' })).toBeDisabled();
+  await expect(page.getByText('Narrow your search or filters to see more items.')).toBeVisible();
+});

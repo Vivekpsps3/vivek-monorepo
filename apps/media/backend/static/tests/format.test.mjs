@@ -155,7 +155,7 @@ test("empty state escapes its copy and route errors are one panel", () => {
   assert.deepEqual(routeErrorCopy("item", { status: 404, message: "That item is not in your library." }), {
     title: "This item isn't in your library",
     body: "It may have been removed.",
-    retry: true,
+    retry: false,
     links: [
       { href: "#/library", label: "Open library" },
       { href: "#/search", label: "Search" },
