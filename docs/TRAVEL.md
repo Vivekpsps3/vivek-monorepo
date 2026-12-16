@@ -14,9 +14,13 @@ The Terminal hall at `/travel/terminal` reads those same trips. Its departure bo
 
 The map room and souvenir gallery on that page read the same saved trips. A destination is a saved city, airport, or lodging. Selecting a destination or postcard brings the saved status, inclusive span, and trip link into view. If the trip and souvenir dates disagree, both sources are named. PTO on the room is the saved charge, including zero when the trip is not counted, and the room does not add a charge. Planned, booked, and posted costs stay separate. Locked Finance hides posted amounts and leaves the Travel lines. A failed map leaves the itinerary, the PTO charge, and saved souvenirs usable. Ringing the model ferry does not set a return date, charge PTO, or mark a trip complete. A saved ferry leg stays a transport.
 
+Trip detail offers a return to Trips or the originating view when a trip is unavailable. A failed read can be retried immediately. A pending read offers Retry after five seconds, canceling the old request before starting another. Refresh failures keep the last loaded trip and unsaved selections.
+
 Trip detail reads transport, lodging, activities, parking, notes, and reminders on their local day. A link that names a day opens that day and its add action; a day that only has lodging stays on the date strip until it is chosen. Add on that day reuses the trip. Reminders are added and edited from the day that lists them. Notes, reminders, parking and extra costs use optional editors. Failed saves keep drafts; route and document exit guards protect unsaved changes. A completed create retries the same database-backed user/request key, including after process restarts and concurrent submissions. Missing keys intentionally create separate trips. Deleting a trip removes its children and PTO usage after confirmation; individual rows offer Undo with a retained snapshot and an explicit retry if restoration fails.
 
 Costs on transport, plan and parking rows roll up automatically. Extra budget lines represent other costs. Totals stay separate by currency. A booked cost can be linked, in this session, to one posted Finance transaction already tagged to the trip. The counted-once amount is that payment once. Locking Finance or deleting the transaction clears the private spend and leaves the Travel cost. Linking does not write a Finance record. Parking records whether it is necessary and booked. Home lists open reminders, needed unbooked parking and PTO overlaps.
+
+Trips keeps Plan a trip available with or without a leave policy. A past-only list leads with recent history. An unconfigured time-off link follows the trips.
 
 Upcoming and past trips are ticket postcards. A card states the saved date span and a status of Away now, Upcoming, or Past, plus one next action from that phase. It names a city, an airport, or lodging only from saved stays and flight records. The trip title is not a destination. An empty itinerary, missing coordinates, or failed map tiles still leave that text on the trip.
 
@@ -35,6 +39,8 @@ Places resolve only after explicit search and selection. Normal trip reads never
 ## PTO
 
 Each trip date stores 0, 0.5 or 1 PTO days. Weekdays start at 1; Saturday/Sunday start at 0. Turning PTO off retains selections. Date edits retain intersecting choices and default newly added dates. Trip, calendar, home and forecast use the same dated charges. Overlaps are reported with dates and labels rather than silently merged. The forecast lists those server points, including the accrual boundary, in each point's own day and hour text. Carry, cap, and reset stay on the policy card. A trip shows each overlap on its day.
+
+PTO and Sick setup ask for hour amounts and separate how often the amount is earned from when it is credited. The cap, policy year and carryover disclosure shows custom values and opens for validation errors.
 
 A saved balance is the balance at the end of `balance_as_of`. Daily accrual, the default for existing and new policies, begins the next day: annual amount /365, monthly amount ×12/365, semimonthly ×24/365, biweekly /14 and weekly /7. Scheduled posting is opt-in. It posts the whole amount on an explicit first date and then on that cadence, and it does not fill dates on or before the balance date. Same-day order is the policy-year drop, then accrual, then that day's charge. Hours convert using `hours_per_day`; a cap pauses accrual while reached. Dated trip charges apply on their dates; historical/manual aggregate usage retains its recorded start-date semantics.
 

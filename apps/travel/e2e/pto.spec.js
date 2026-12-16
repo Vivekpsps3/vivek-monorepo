@@ -57,7 +57,7 @@ for (const width of [390, 1280]) {
       await expect(page.locator('.pto-tiles ui-skeleton')).toHaveCount(2);
       release();
       await expect(page.getByText('Set up PTO', { exact: true })).toBeVisible();
-      await expect(page.getByText("Tell Travel your balance and how fast you earn time off, and it will project what's left after each trip.")).toBeVisible();
+      await expect(page.getByText("See how much time off you’ll have after each trip.")).toBeVisible();
       const start = page.getByLabel('Starting balance');
       await expect(start).toBeVisible();
       await expect(start).toBeFocused();
@@ -97,15 +97,20 @@ for (const width of [390, 1280]) {
       await start.blur();
       await expect(page.getByText("That's 250.13 days. Double-check the hours.")).toBeVisible();
       await expect(start).not.toHaveAttribute('aria-invalid', 'true');
-      const cap = page.getByLabel('Cap');
+      const options = page.locator('.policy-options summary');
+      await options.press('Enter');
+      const cap = page.getByLabel('Cap (hours)', { exact: true });
       await cap.fill('0');
       await cap.blur();
       await expect(page.getByText(CAP_COPY)).toBeVisible();
+      await page.getByLabel('You earn').fill('8');
+      await options.click();
+      await expect(cap).toBeHidden();
       await page.getByRole('button', { name: 'Save', exact: true }).click();
       expect(puts).toBe(0);
+      await expect(cap).toBeFocused();
       await cap.fill('');
       await cap.blur();
-      await page.getByLabel('You earn').fill('8');
       await page.getByRole('button', { name: 'Save', exact: true }).click();
       await expect(page.getByText('PTO policy saved.', { exact: true })).toBeVisible();
       expect(puts).toBe(1);
@@ -727,4 +732,34 @@ test('painter scenes for the stacked review', async ({ page, request }) => {
     await expect(page.getByLabel('Hours in a workday')).toHaveValue('8');
     await shot(page, 'settings-hours');
   }
+});
+
+test('PTO and Sick distinguish every two weeks from twice a month and show saved options', async ({ page, request }) => {
+  expect((await request.post('/e2e/reset')).ok()).toBeTruthy();
+  await page.goto('/travel/pto');
+  for (const [bucket, label] of [['PTO', 'Every two weeks'], ['Sick', 'Twice a month']]) {
+    if (bucket === 'Sick') await page.getByRole('button', { name: 'Set up Sick', exact: true }).click();
+    const form = page.locator('.policy-form');
+    await form.getByRole('textbox', { name: 'Starting balance (hours)', exact: true }).fill('0');
+    await form.getByLabel('Balance as of').fill('2026-01-01');
+    await form.getByRole('textbox', { name: 'Hours you earn', exact: true }).fill('1');
+    await form.getByRole('radio', { name: label, exact: true }).check();
+    await expect(form.getByRole('radiogroup', { name: 'When are the hours credited?' })
+      .getByRole('radio', { name: 'Each day' })).toBeChecked();
+    await expect(form.getByLabel('Cap (hours)')).toBeHidden();
+    await form.locator('summary').press('Enter');
+    await form.getByLabel('Cap (hours)').fill('160');
+    await form.getByLabel('Policy year starts').selectOption('04');
+    await form.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(page.getByText(bucket + ' policy saved.', { exact: true })).toBeVisible();
+  }
+  const { buckets } = await (await request.get('/travel/api/pto')).json();
+  expect(buckets.pto.accrual_cadence).toBe('biweekly');
+  expect(buckets.sick.accrual_cadence).toBe('semimonthly');
+  expect(buckets.pto.balance_today_hours).not.toBe(buckets.sick.balance_today_hours);
+  await page.reload();
+  await page.getByRole('button', { name: 'Edit Sick', exact: true }).click();
+  await expect(page.locator('.policy-options summary')).toContainText('160 h cap · Starts Apr 1');
+  await expect(page.getByLabel('Cap (hours)')).toBeHidden();
+  await expect(page.getByRole('radio', { name: 'Twice a month' })).toBeChecked();
 });
