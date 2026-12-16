@@ -1,22 +1,40 @@
 <main class="page travel-page">
+  @let state = readState();
   @if (!data()) {
-    <a class="ui-page-header__back" [href]="hallBack()">{{ hallBackLabel() }}</a>
-    @if (error()) {
-      <div class="local-error" role="alert">
-        Couldn't load this trip.
-        {{ error() }}
-        <ui-button variant="ghost" (click)="load()">Retry trip</ui-button>
-      </div>
+    @if (state === "missing") {
+      <h1 tabindex="-1">Trip unavailable</h1>
+      <a class="btn btn-primary" [uiReturnLink]="hallBack()">{{ hallBackLabel() }}</a>
     } @else {
-      <p class="trip-load" role="status" aria-label="Loading trip…">Loading trip…</p>
-      <ui-button variant="ghost" (click)="load()">Retry trip</ui-button>
+      <ui-page-header
+        [backLabel]="hallBackLabel()"
+        [backLink]="hallBack()"
+        [backSource]="hallBack()"
+        title="Trip"
+      />
+      @if (state === "loading") {
+        <p class="trip-load" role="status" aria-label="Loading trip…">Loading trip…</p>
+      }
     }
   }
-  @if (data() && error() && !editor) {
-    <div class="local-error" role="alert">
-      {{ error() }}
-      <ui-button variant="ghost" (click)="load()">Retry trip</ui-button>
-    </div>
+  @if (!editor) {
+    @if (state === "failed" || state === "stalled") {
+      <div role="alert" [class.local-error]="state === 'failed'">
+        @if (state === "stalled") {
+          This trip is taking longer than usual to load.
+        } @else {
+          {{ data() ? "Couldn’t refresh this trip. Showing the last saved details." : "Couldn’t load this trip." }}
+        }
+        <ui-button variant="ghost" (clicked)="retryLoad()">Retry trip</ui-button>
+      </div>
+    } @else if (state === "session") {
+      <p role="alert">Sign in to view your trips.</p>
+      <ui-button href="/auth/login" label="Sign in" />
+    } @else if (state === "missing" && data()) {
+      <p role="alert">Trip unavailable. Showing the last saved details.</p>
+    }
+    @if (data() && error()) {
+      <p class="local-error" role="alert">{{ error() }}</p>
+    }
   }
   @if (message()) {
     <p class="save-status" role="status">{{ message() }}</p>
