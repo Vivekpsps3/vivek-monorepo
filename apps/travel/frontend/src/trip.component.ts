@@ -683,7 +683,7 @@ export class TripComponent {
   }
   retryLoad(): void {
     if (this.readState() !== "stalled" && this.readState() !== "failed") return;
-    this.host.nativeElement.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+    this.host.nativeElement.querySelector("h1")?.focus({ preventScroll: true });
     this.load();
   }
 
