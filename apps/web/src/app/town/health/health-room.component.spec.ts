@@ -266,6 +266,13 @@ function button(el: HTMLElement, name: string): HTMLButtonElement {
   return found;
 }
 
+function showGym(fixture: ComponentFixture<unknown>, el: HTMLElement, name: string): void {
+  const control = button(el, name);
+  control.click();
+  fixture.detectChanges();
+  expect(control.getAttribute('aria-pressed')).toBe('true');
+}
+
 function floorButton(el: HTMLElement, id: string): HTMLButtonElement {
   const found = el.querySelector(`.objects [data-gym-object="${id}"]`);
   if (!(found instanceof HTMLButtonElement)) throw new Error(`missing floor ${id}`);
@@ -1576,6 +1583,7 @@ describe('Health room shell', () => {
     expect(el.getAttribute('data-health-state')).toBe('ready');
     expect(visible(el)).not.toContain('WORKOUT_DRAFT_MARKER');
     expect(el.querySelector('#health-workout-name')).toBeNull();
+    showGym(fixture, el, 'Records and trophies');
     expect(el.textContent).toContain(`${displayWeight(40, 'lb')} lb`);
   });
 
@@ -1972,10 +1980,11 @@ describe('Health room shell', () => {
     await new Promise(resolve => setTimeout(resolve));
     expect(el.textContent).not.toContain('Synthetic floor');
     expect(el.textContent).not.toContain('Synthetic press');
-    expect(el.textContent).toContain('Squat');
     expect(fake.rows.some(item => item.client_id === stored.client_id)).toBeFalse();
     expect(pr.ciphertext_b64).toBe(prCipher);
     expect(document.activeElement).toBe(el.querySelector('#health-add-session button'));
+    showGym(fixture, el, 'Records and trophies');
+    expect(el.textContent).toContain('Squat');
   });
 
   it('keeps a session when a delete loses to an owner change', async () => {
@@ -2376,6 +2385,7 @@ describe('Health room shell', () => {
     const { fixture, el } = await show();
     const prRows = () => fake.rows.filter(item => item.collection === 'health_prs');
     expect(prRows()).toHaveSize(2);
+    showGym(fixture, el, 'Progress');
     expect(el.textContent).toContain(`Current · Squat · ${displayWeight(140, 'lb')} lb × 1`);
     expect(el.textContent).toContain('Previous best');
     expect(el.textContent).toContain('220.5 lb');
@@ -2396,6 +2406,7 @@ describe('Health room shell', () => {
     expect(el.textContent).toContain('100.0 kg');
     expect(el.textContent).toContain('140.0 kg');
 
+    showGym(fixture, el, 'Records and trophies');
     const edit = el.querySelector<HTMLButtonElement>(`#health-edit-${LIFT_ID} button`);
     if (!edit) throw new Error('missing lift edit');
     edit.click();
@@ -2466,6 +2477,7 @@ describe('Health room shell', () => {
     expect(document.activeElement).toBe(el.querySelector(`#health-edit-${LIFT_ID} button`));
     const editedCipher = savedLift.ciphertext_b64;
 
+    showGym(fixture, el, 'Workouts');
     const sessionEdit = el.querySelector<HTMLButtonElement>(`#health-edit-${sessionId} button`);
     if (!sessionEdit) throw new Error('missing session edit');
     sessionEdit.click();
@@ -2487,6 +2499,7 @@ describe('Health room shell', () => {
     };
     expect(sessionValue.exercises[0].sets.find(item => item.id === 'wst_progress01')?.completed).toBeFalse();
     expect(sessionValue.exercises[0].sets.find(item => item.id === 'wst_warmup001')?.completed).toBeTrue();
+    showGym(fixture, el, 'Progress');
     expect(el.textContent).toContain('Current · Squat · 100.0 kg × 4');
     expect(el.textContent).toContain('Previous best · Squat · 90.0 kg × 1');
     expect(el.textContent).not.toContain('140.0 kg');
@@ -2495,6 +2508,7 @@ describe('Health room shell', () => {
     expect(olderRow.ciphertext_b64).toBe(olderCipher);
     expect(prRows()).toHaveSize(2);
 
+    showGym(fixture, el, 'Records and trophies');
     const remove = el.querySelector<HTMLButtonElement>(`#health-delete-${LIFT_ID} button`);
     if (!remove) throw new Error('missing delete');
     remove.click();
@@ -2512,9 +2526,10 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await new Promise(resolve => setTimeout(resolve));
     expect(prRows()).toHaveSize(1);
+    expect(document.activeElement).toBe(el.querySelector('#health-add-lift button'));
+    showGym(fixture, el, 'Progress');
     expect(el.textContent).toContain('Current · Squat · 90.0 kg × 1');
     expect(el.textContent).not.toContain('100.0 kg');
-    expect(document.activeElement).toBe(el.querySelector('#health-add-lift button'));
     expect(el.querySelector('.health-room')?.scrollWidth ?? 0).toBeLessThanOrEqual((el.querySelector('.health-room')?.clientWidth ?? 0) + 1);
   });
 
@@ -2527,6 +2542,7 @@ describe('Health room shell', () => {
     const stored = fake.rows.find(item => item.client_id === LIFT_ID);
     if (!stored) throw new Error('missing lift');
     const cipher = stored.ciphertext_b64;
+    showGym(fixture, el, 'Records and trophies');
     const edit = el.querySelector<HTMLButtonElement>(`#health-edit-${LIFT_ID} button`);
     if (!edit) throw new Error('missing edit');
     edit.click();
@@ -2598,8 +2614,10 @@ describe('Health room shell', () => {
     await settle(fixture);
     const el = fixture.nativeElement.querySelector('app-health-room');
     if (!(el instanceof HTMLElement)) throw new Error('missing health room');
+    showGym(fixture, el, 'Progress');
     expect(el.textContent).toContain('New PR in the last 7 days');
     expect(el.textContent).toContain('Squat');
+    showGym(fixture, el, 'Records and trophies');
     const trophies = [...el.querySelectorAll<HTMLElement>('[data-trophy]')];
     expect(trophies.map(item => item.dataset['trophy'])).toEqual(Object.keys(HEALTH_BADGES));
     for (const item of trophies) {
@@ -2633,6 +2651,7 @@ describe('Health room shell', () => {
     route.routeData.next({ healthRoom: 'gym' });
     route.query.next(convertToParamMap({}));
     const { fixture, el } = await show();
+    showGym(fixture, el, 'Records and trophies');
     expect(el.textContent).toContain('First lift PR');
     expect(el.textContent).toContain('Two plates');
     button(el, 'Add lift').click();
@@ -2800,6 +2819,7 @@ describe('Health room shell', () => {
     if (!pr) throw new Error('missing personal record');
     const prCipher = pr.ciphertext_b64;
 
+    showGym(fixture, el, 'Explore room');
     floorButton(el, 'desk').click();
     fixture.detectChanges();
     expect(el.querySelector('#gym-floor-object-title')?.textContent).toContain('Routine desk');
@@ -2842,10 +2862,12 @@ describe('Health room shell', () => {
     expect(saved.exercises).toHaveSize(1);
     expect(saved.exercises[0].sets.map(set => set.reps)).toEqual([8, 6]);
     expect(saved.exercises[0].sets[1].kg).toBe(lbToKg(50));
+    showGym(fixture, el, 'Workouts');
     expect(el.querySelector('[data-workout-state="completed"]')).not.toBeNull();
     expect(el.querySelectorAll('[data-workout-kind="session"]')).toHaveSize(1);
     expect(storedRow(routineId).ciphertext).toBe(routineCipher);
     expect(pr.ciphertext_b64).toBe(prCipher);
+    showGym(fixture, el, 'Explore room');
     floorButton(el, 'bench').click();
     fixture.detectChanges();
     expect(el.textContent).toContain('Nothing to finish yet.');
@@ -2873,6 +2895,7 @@ describe('Health room shell', () => {
     route.routeData.next({ healthRoom: 'gym' });
     route.query.next(convertToParamMap({}));
     const { fixture, el } = await show();
+    showGym(fixture, el, 'Explore room');
     floorButton(el, 'bench').click();
     fixture.detectChanges();
     button(el, 'Finish workout').click();
@@ -2888,6 +2911,7 @@ describe('Health room shell', () => {
     expect(saved.logged_on).toBe(DAY);
     expect(saved.exercises[0].sets).toHaveSize(1);
     expect(saved.exercises[0].sets[0].reps).toBe(5);
+    showGym(fixture, el, 'Workouts');
     expect(el.querySelectorAll('[data-workout-kind="session"]')).toHaveSize(1);
     expect(el.querySelector('[data-workout-state="draft"]')).toBeNull();
   });
@@ -2915,6 +2939,7 @@ describe('Health room shell', () => {
     route.query.next(convertToParamMap({}));
     const { fixture, el } = await show();
     const cipher = storedRow(draftId).ciphertext;
+    showGym(fixture, el, 'Explore room');
     floorButton(el, 'station').click();
     fixture.detectChanges();
     button(el, 'Record sets').click();
@@ -2980,6 +3005,7 @@ describe('Health room shell', () => {
     route.query.next(convertToParamMap({}));
     const { fixture, el } = await show();
     const routineCipher = storedRow(routineId).ciphertext;
+    showGym(fixture, el, 'Explore room');
     floorButton(el, 'desk').click();
     fixture.detectChanges();
     button(el, 'Use this routine').click();
@@ -3066,6 +3092,7 @@ describe('Health room shell', () => {
     route.routeData.next({ healthRoom: 'gym' });
     route.query.next(convertToParamMap({}));
     const { fixture, el } = await show();
+    showGym(fixture, el, 'Explore room');
     const wall = upButton(el, 'wall');
     expect(wall.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
     wall.click();
@@ -3136,7 +3163,7 @@ describe('Health room shell', () => {
     apply.click();
     fixture.detectChanges();
 
-    const edit = el.querySelector<HTMLButtonElement>(`#health-edit-${LIFT_ID} button`);
+    const edit = el.querySelector<HTMLButtonElement>('[data-progress-kind="lift"] [id^="health-progress-edit-"] button');
     if (!edit) throw new Error('missing lift edit');
     edit.click();
     fixture.detectChanges();
@@ -3154,7 +3181,7 @@ describe('Health room shell', () => {
     button(el, 'Cancel').click();
     fixture.detectChanges();
 
-    const remove = el.querySelector<HTMLButtonElement>(`#health-delete-${LIFT_ID} button`);
+    const remove = el.querySelector<HTMLButtonElement>('[data-progress-kind="lift"] [id^="health-progress-delete-"] button');
     if (!remove) throw new Error('missing delete');
     remove.click();
     fixture.detectChanges();
@@ -3171,20 +3198,20 @@ describe('Health room shell', () => {
     expect(table().textContent).toContain('2026-10-01');
     expect(table().textContent).not.toContain(DAY);
 
+    showGym(fixture, el, 'Explore room');
     upButton(el, 'cabinet').click();
     fixture.detectChanges();
     expect(el.querySelector('#gym-up-object-title')?.textContent).toContain('Record cabinet');
-    const medals = el.querySelector('[data-award="medal"]');
-    const badges = el.querySelector('[data-award="badge"]');
-    if (!(medals instanceof HTMLElement) || !(badges instanceof HTMLElement)) throw new Error('missing awards');
-    expect(getComputedStyle(medals).borderTopStyle).toBe('dashed');
-    expect(getComputedStyle(badges.querySelector('.trophy') ?? badges).borderLeftStyle).toBe('solid');
-    expect(medals.textContent).toContain('does not record a lift, a run, or a medical result');
-    expect(medals.textContent).not.toContain('First lift PR');
     button(el, 'Show the cabinet').click();
     fixture.detectChanges();
     expect(document.activeElement).toBe(el.querySelector('#health-cabinet-title'));
+    const badges = el.querySelector('[data-award="badge"]');
+    if (!(badges instanceof HTMLElement)) throw new Error('missing awards');
+    expect(getComputedStyle(badges.querySelector('.trophy') ?? badges).borderLeftStyle).toBe('solid');
+    expect(el.querySelector('[data-award="medal"]')).toBeNull();
+    expect(el.querySelector('[data-progress-chart]')).toBeNull();
 
+    showGym(fixture, el, 'Progress');
     typeInto(el, '#health-wall-from', '2026-10-15');
     fixture.detectChanges();
     fake.holdList = true;
@@ -3267,13 +3294,18 @@ describe('Health room shell', () => {
     const { fixture, el } = await show();
     expect(el.getAttribute('data-health-state')).toBe('ready');
     expect(el.textContent).toContain('No workouts yet.');
-    expect(el.querySelector('#gym-floor-object-title')?.textContent).toContain('Gym floor');
+    expect(el.querySelector('app-gym-floor,app-gym-mezzanine,[data-progress-wall],[data-record-cabinet]')).toBeNull();
     expect(el.querySelector('#health-add-exercise')).not.toBeNull();
     expect(el.querySelector('#health-add-routine')).not.toBeNull();
     expect(el.querySelector('#health-add-session')).not.toBeNull();
+    showGym(fixture, el, 'Explore room');
+    expect(el.querySelector('#gym-floor-object-title')?.textContent).toContain('Gym floor');
+    expect(el.querySelector('details')?.open).toBeFalse();
+    expect(el.textContent?.match(/Drag to look around/g)).toHaveSize(1);
+    expect(el.querySelector('.workouts')).toBeNull();
     floorButton(el, 'desk').click();
     fixture.detectChanges();
-    expect(el.textContent).toContain('Add a routine below to start one here.');
+    expect(el.querySelector('#health-floor-add-routine button')).not.toBeNull();
     floorButton(el, 'bench').click();
     fixture.detectChanges();
     expect(el.textContent).toContain('Nothing to finish yet.');
@@ -3290,6 +3322,7 @@ describe('Health room shell', () => {
     expect(el.querySelector('#health-workout-title')?.textContent).toContain('Add session');
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    showGym(fixture, el, 'Workouts');
     route.query.next(convertToParamMap({ object: 'desk' }));
     fixture.detectChanges();
     expect(el.querySelector('#gym-floor-object-title')?.textContent).toContain('Routine desk');

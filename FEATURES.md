@@ -290,11 +290,13 @@ reading and history. Lab folders show entered reference ranges and checkup
 entries retain their measured date and note. Display-unit changes preserve stored
 measurements; saves check revisions.
 
-Gym logs workout sessions with load, bodyweight, assistance, time, and distance
-sets. A routine or completed session can populate a new draft. The rest timer
-stays local and is disposed on leave or lock. Gym Upstairs derives progress,
-estimates, and bests from completed sets and saved manual records. Health trophies
-and game medals have separate earning rules.
+Gym opens Workouts by default, with Start or Resume above the list. Progress,
+Records and trophies, and Explore room each open a separate view. A linked record
+opens the cabinet. A linked station opens the scene. Sessions support load,
+bodyweight, assistance, time, and distance sets. A routine or completed session
+can populate a new draft. The local rest timer stops on leave or lock. Gym
+Upstairs derives progress, estimates, and bests from completed sets and saved
+manual records. Health trophies and game medals have separate earning rules.
 
 Health records use the browser vault. Town consumes approved stage and count
 projections. Lock and owner changes clear private state and invalidate held

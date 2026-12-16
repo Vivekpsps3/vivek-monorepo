@@ -42,6 +42,13 @@
   margin-block-start: var(--space-2);
 }
 
+.scene-help summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: var(--space-3);
+  font-weight: 600;
+}
+
 .room-section {
   scroll-margin-block-start: calc(var(--header-h) + var(--space-3));
 }
