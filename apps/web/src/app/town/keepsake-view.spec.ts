@@ -27,7 +27,7 @@ describe('keepsake view', () => {
   it('uses the saved latitude and hash vectors for scenery', () => {
     const bands = [5500, -5500, 3500, 1500, 1499].map(lat => sceneryFor(trip({
       place: { label: 'Ignored', lat_e2: lat },
-    })).biome);
+    })));
     expect(bands).toEqual(['snow', 'snow', 'forest', 'desert', 'jungle']);
 
     const full = normalizeWeek(V.G2_full);
@@ -38,10 +38,7 @@ describe('keepsake view', () => {
       place: { label: 'Portland, Oregon, United States', lat_e2: 4552 },
       scenery: 'The saved destination is Portland. Scenery on this souvenir is illustrative. It is not a map of the trip.',
     }));
-    expect(portland.biome).toBe(full.days[0].biome);
-    expect(portland.text).toContain('illustrative');
-    expect(portland.text).toContain('not a map');
-    expect(portland.text).toContain(portland.biome);
+    expect(portland).toBe(full.days[0].biome);
 
     const missing = normalizeWeek(V.G4_nolatlng);
     const kyoto = sceneryFor(trip({
@@ -51,11 +48,9 @@ describe('keepsake view', () => {
       place: { label: 'Kyoto, Japan', lat_e2: null },
     }));
     const unnamed = sceneryFor(trip({ trip_id: 9, span_start: '2025-07-10', span_end: '2025-07-13', place: null }));
-    expect(kyoto.biome).toBe(missing.days[1].biome);
-    expect(unnamed.biome).toBe(missing.days[4].biome);
-    expect(sceneryFor(trip({ trip_id: 9, place: null })).biome).toBe(unnamed.biome);
-    expect(unnamed.text).toContain('does not invent a place');
-    expect(unnamed.text).not.toContain('Portland');
+    expect(kyoto).toBe(missing.days[1].biome);
+    expect(unnamed).toBe(missing.days[4].biome);
+    expect(sceneryFor(trip({ trip_id: 9, place: null }))).toBe(unnamed);
   });
 
   it('shows three matches and filters before the preview', () => {

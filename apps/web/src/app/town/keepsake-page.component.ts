@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { KeepsakeShelfComponent } from './keepsake-shelf.component';
-import { TownPlaceComponent, type PlaceCrumb } from './town-place.component';
 
 @Component({
   selector: 'app-keepsake-page',
-  imports: [KeepsakeShelfComponent, TownPlaceComponent],
+  imports: [KeepsakeShelfComponent, RouterLink],
   templateUrl: './keepsake-page.component.html',
   styleUrl: './keepsake-page.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class KeepsakePageComponent {
-  readonly crumbs: readonly PlaceCrumb[] = [
-    { label: 'Town', href: '/town' },
-    { label: 'Keepsake shelf' },
-  ];
-}
+export class KeepsakePageComponent {}
