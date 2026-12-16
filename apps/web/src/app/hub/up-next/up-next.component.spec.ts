@@ -190,5 +190,12 @@ describe('Up next reminder actions and source states', () => {
     fixture.detectChanges();
     expect(el.querySelector('details')?.textContent).not.toContain('Media');
     expect(el.querySelector('details')?.textContent).toContain('Travel');
+    expect(el.textContent).toContain('1 Travel event in December 2026.');
+    fixture.componentInstance.toggleSource('media');
+    fixture.componentRef.setInput('media', null);
+    fixture.componentRef.setInput('mediaState', 'unavailable');
+    fixture.detectChanges();
+    expect(el.textContent).toContain('1 Travel event in December 2026.');
+    expect(el.textContent).toContain("Couldn't load Media dates.");
   });
 });

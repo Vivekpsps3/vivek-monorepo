@@ -106,7 +106,12 @@ export class UpNextComponent {
   readonly result = computed(() => {
     if (!this.selected().length) return 'Select Travel or Media to see dates.';
     const count = this.rows().length;
-    if (count) return this.expanded() ? `${count} ${count === 1 ? 'event' : 'events'} in ${this.monthLabel()}.` : '';
+    if (count) {
+      if (!this.expanded()) return '';
+      const only = this.selected().find(source => this.rows().every(row => row.source === source.id));
+      const label = only ? only.label + ' ' : '';
+      return `${count} ${label}${count === 1 ? 'event' : 'events'} in ${this.monthLabel()}.`;
+    }
     const clear = this.clearSources().map(source => source.label).join(' or ');
     const window = this.expanded() ? `in ${this.monthLabel()}` : 'in the next 14 days';
     if (clear) return `No ${clear} events ${window}.`;
