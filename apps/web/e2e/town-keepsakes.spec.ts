@@ -42,6 +42,10 @@ async function saveTrip(request: APIRequestContext, body: Record<string, unknown
   return (JSON.parse(text) as { id: number }).id;
 }
 
+// Travel stamps creation with real time, independent of the Town fixture clock.
+// Both the initial and shortened trip must end after the day they are logged.
+const tripYear = new Date().getUTCFullYear() + 1;
+
 async function seedShelf(request: APIRequestContext): Promise<Seed> {
   await saveEntry(request, 'movie', 'Shelf Reel');
   await saveEntry(request, 'tv', 'Shelf Scroll');
@@ -67,16 +71,16 @@ async function seedShelf(request: APIRequestContext): Promise<Seed> {
   });
   const harborId = await saveTrip(request, {
     title: 'Shelf Harbor',
-    start_date: '2026-12-01',
-    end_date: '2026-12-31',
+    start_date: `${tripYear}-12-01`,
+    end_date: `${tripYear}-12-31`,
     status: 'booked',
     counts_as_pto: false,
     stays: [{
       city: 'Portland',
       region: 'Oregon',
       country: 'United States',
-      arrive_on: '2026-12-01',
-      leave_on: '2026-12-10',
+      arrive_on: `${tripYear}-12-01`,
+      leave_on: `${tripYear}-12-10`,
       lat: 45.52,
       lng: -122.68,
     }],
@@ -147,10 +151,10 @@ async function showShelf(page: Page, touch: boolean, info: TestInfo, width: numb
   await harbor.getByRole('button').click();
   await expect(harbor).toContainText('Booked');
   await expect(harbor.getByRole('link', { name: /Open in Travel/ })).toHaveAttribute('href', /^\/travel\/trips\/\d+$/);
-  await expect(harbor.getByRole('link', { name: 'See credit day in Pixels' })).toHaveAttribute('href', '/pixels/day?date=2027-01-01');
+  await expect(harbor.getByRole('link', { name: 'See credit day in Pixels' })).toHaveAttribute('href', `/pixels/day?date=${tripYear + 1}-01-01`);
   await expect(harbor).toHaveAttribute('data-mark', 'souvenir');
-  await expect(harbor.locator('time[datetime="2026-12-31"]')).toHaveText('Dec 31, 2026');
-  await expect(harbor).toContainText('Town credit · January 1, 2027');
+  await expect(harbor.locator(`time[datetime="${tripYear}-12-31"]`)).toHaveText(`Dec 31, ${tripYear}`);
+  await expect(harbor).toContainText(`Town credit · January 1, ${tripYear + 1}`);
   await expect(harbor).toContainText('Portland');
   await expect(harbor).toContainText('Illustrative scenery');
   await expect(harbor).not.toContainText('saved span');
@@ -246,7 +250,7 @@ for (const [width, height, theme, touch] of [
       const openShelf = await shelfBody(request);
       expect(forbiddenKeys(openShelf)).toEqual([]);
       expect(openShelf['on']).toBeNull();
-      expect(ids(openShelf)).toContain(`trip:${seeded.harborId}:credit:2027-01-01`);
+      expect(ids(openShelf)).toContain(`trip:${seeded.harborId}:credit:${tripYear + 1}-01-01`);
       expect(JSON.stringify(openShelf)).not.toContain('Shelf Record');
 
       await showShelf(page, touch, info, width, theme);
@@ -298,20 +302,20 @@ for (const [width, height, theme, touch] of [
       const withoutBeta = await shelfBody(request);
       expect(JSON.stringify(withoutBeta)).not.toContain('Shelf Beta');
 
-      await readOk(await request.patch(`/travel/api/trips/${seeded.harborId}`, { data: { end_date: '2026-12-15' } }));
+      await readOk(await request.patch(`/travel/api/trips/${seeded.harborId}`, { data: { end_date: `${tripYear}-12-15` } }));
       const shifted = await shelfBody(request);
       const shiftedIds = ids(shifted);
-      expect(shiftedIds).not.toContain(`trip:${seeded.harborId}:credit:2027-01-01`);
-      expect(shiftedIds).toContain(`trip:${seeded.harborId}:credit:2026-12-16`);
+      expect(shiftedIds).not.toContain(`trip:${seeded.harborId}:credit:${tripYear + 1}-01-01`);
+      expect(shiftedIds).toContain(`trip:${seeded.harborId}:credit:${tripYear}-12-16`);
       await page.goto('/town/keepsakes');
       await shelf.getByRole('button', { name: /Inspect Shelf Harbor/ }).click();
-      await expect(shelf.locator('article', { hasText: 'Shelf Harbor' })).toContainText('Town credit · December 16, 2026');
-      await expect(shelf.locator('article', { hasText: 'Shelf Harbor' })).toContainText('Dec 15, 2026');
+      await expect(shelf.locator('article', { hasText: 'Shelf Harbor' })).toContainText(`Town credit · December 16, ${tripYear}`);
+      await expect(shelf.locator('article', { hasText: 'Shelf Harbor' })).toContainText(`Dec 15, ${tripYear}`);
 
       await readOk(await request.delete(`/travel/api/trips/${seeded.harborId}`));
       await page.reload();
       await expect(shelf.getByText('Shelf Harbor', { exact: true })).toHaveCount(0);
-      expect(ids(await shelfBody(request))).not.toContain(`trip:${seeded.harborId}:credit:2026-12-16`);
+      expect(ids(await shelfBody(request))).not.toContain(`trip:${seeded.harborId}:credit:${tripYear}-12-16`);
     });
   });
 }
