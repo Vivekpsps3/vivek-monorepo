@@ -346,6 +346,7 @@ test('missing and inaccessible trips offer the same focused return without retri
     await expect(main.getByRole('button', { name: 'Retry trip' })).toHaveCount(0);
     const back = main.getByRole('link', { name: /Trips/ });
     await expect(back).toHaveAttribute('href', '/travel');
+    expect((await back.boundingBox()).height).toBeGreaterThanOrEqual(44);
     await back.press('Enter');
     await expect(page).toHaveURL(/\/travel\/?$/);
   }

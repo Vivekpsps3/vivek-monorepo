@@ -670,7 +670,7 @@ type Busy = "" | "policy" | "entry" | "remove";
         .pto-book { grid-column: 2; grid-row: 1; }
         /* Full width so the five cadence choices stay on one row. */
         .pto-editor { grid-column: 1 / -1; grid-row: 2; }
-        .segment { flex: 1 1 0; }
+        .segment, .policy-form .segment { flex: 1 1 0; }
         .pto-chart-skel { height: 300px; }
       }
     `,
