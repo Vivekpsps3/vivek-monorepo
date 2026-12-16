@@ -188,6 +188,8 @@ test('Travel time off guards hours and carries the Terminal return through Fligh
   await connection.press('Enter');
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: 'Keep editing' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(connection).toBeFocused();
   await expect(page).toHaveURL(/\/settings\/travel$/);
   await expect(hours).toHaveValue('7.25');
   await connection.press('Enter');
