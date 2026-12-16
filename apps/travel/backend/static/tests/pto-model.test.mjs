@@ -89,7 +89,7 @@ test("soft warnings stay helpers and quarter rounding is blur-only", () => {
   assert.equal(periodWord("semimonthly"), "half-month");
   assert.equal(periodWord("biweekly"), "two weeks");
   assert.equal(fieldHint("start_balance_hours", "2001", 8, "monthly", ""), softStart(2001, 8));
-  assert.equal(fieldHint("accrual_hours", "8", 8, "weekly", ""), "= 1 days");
+  assert.equal(fieldHint("accrual_hours", "8", 8, "weekly", ""), "= 1 day");
   const blurred = blurHours("12,3");
   assert.equal(blurred.text, "12.25");
   assert.equal(blurred.note, "Rounded to 12.25 h.");

@@ -92,7 +92,7 @@ test('changing PTO cadence keeps a typed balance and native dates ignore unrelat
   await page.getByRole('button', { name: 'Edit PTO', exact: true }).click();
   const balance = page.getByLabel('Starting balance');
   await balance.fill('12.5');
-  await page.getByRole('radio', { name: 'Mo', exact: true }).check();
+  await page.getByRole('radio', { name: 'Every month', exact: true }).check();
   await expect(balance).toHaveValue('12.5');
   await page.getByLabel('First day', { exact: true }).fill('2026-12-01');
   await page.mouse.click(2, 400);
@@ -104,7 +104,7 @@ test('changing PTO cadence keeps a typed balance and native dates ignore unrelat
   await page.reload();
   await page.getByRole('button', { name: 'Edit PTO', exact: true }).click();
   await expect(balance).toHaveValue('12.5');
-  await expect(page.getByRole('radio', { name: 'Mo', exact: true })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Every month', exact: true })).toBeChecked();
 });
 
 test('delete cancellation preserves a trip, a failed delete stays in the dialog, and success focuses Trips', async ({ page, request }) => {
