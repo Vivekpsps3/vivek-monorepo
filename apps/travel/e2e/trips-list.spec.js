@@ -98,8 +98,35 @@ test('empty: no header New trip and primary Plan a trip', async ({ page }) => {
   await page.goto('/travel');
   await expect(page.getByRole('link', { name: 'New trip', exact: true })).toHaveCount(0);
   const cta = page.getByRole('link', { name: 'Plan a trip', exact: true });
-  await expect(cta).toBeVisible();
+  await expect(cta).toBeInViewport();
+  await expect(page.getByText(/No trips yet.*flight.*calendar booking.*manually/)).toBeVisible();
+  const setup = page.getByRole('link', { name: 'Set up PTO' });
+  await expect(setup).toBeVisible();
+  expect((await setup.boundingBox()).y).toBeGreaterThan((await cta.boundingBox()).y);
   await expect(cta).toHaveClass(/ui-btn--primary/);
   await cta.click();
   await expect(page).toHaveURL(/\/travel\/trips\/new$/);
+});
+
+test('history leads on a phone, including after opening a trip beyond the preview', async ({ page, request }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (let index = 1; index <= 7; index += 1) {
+    await createTrip(request, 'Visit ' + index, iso(-index * 10), iso(-index * 10 + 2));
+  }
+  await page.goto('/travel');
+  await expect(page.getByText('No upcoming trips.')).toBeInViewport();
+  await expect(page.getByRole('main').locator('a[href="/travel/trips/new"]')).toHaveCount(1);
+  await expect(page.getByRole('link', { name: 'Plan a trip' })).toBeInViewport();
+  await expect(card(page, 'Visit 1').getByRole('heading')).toBeInViewport();
+  await expect(page.getByText(/No trips yet/)).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Set up PTO' })).not.toBeInViewport();
+  await page.getByRole('button', { name: 'Show all 7 past trips' }).click();
+  const last = card(page, 'Visit 7');
+  await last.focus();
+  await last.press('Enter');
+  await expect(page.getByRole('heading', { level: 1, name: 'Visit 7' })).toBeVisible();
+  await page.getByRole('main').getByRole('link', { name: /Trips/ }).click();
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Show fewer' })).toHaveAttribute('aria-expanded', 'true');
 });

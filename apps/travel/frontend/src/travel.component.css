@@ -3,6 +3,9 @@
 }
 
 .time-off a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-right: 0.75rem;
 }
 

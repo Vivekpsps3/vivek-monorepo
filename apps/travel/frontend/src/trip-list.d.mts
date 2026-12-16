@@ -18,6 +18,7 @@ export interface TripTotalsSource {
 export interface HomeGroupsSource {
   in_progress?: readonly unknown[];
   upcoming?: readonly unknown[];
+  past?: readonly unknown[];
 }
 
 export function localToday(date?: Date): string;

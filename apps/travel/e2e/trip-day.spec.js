@@ -306,18 +306,20 @@ for (const view of VIEWS) {
       await expect.poll(() => pending.length).toBe(1);
       await expect(page.locator('main').getByRole('status', { name: 'Loading trip…', exact: true })).toBeVisible();
       const retry = page.getByRole('button', { name: 'Retry trip', exact: true });
-      await expect(retry).toBeVisible();
+      await expect(retry).toHaveCount(0);
+      await expect(retry).toBeVisible({ timeout: 9_000 });
       await expect(page.getByRole('heading', { name: 'Open draft', exact: true })).toHaveCount(0);
       await retry.click();
       await expect.poll(() => pending.length).toBe(2);
-      await pending[0].abort().catch(() => {});
+      await expect(retry).toHaveCount(0);
+      await pending[0].fulfill({ status: 404, json: {} }).catch(() => {});
       await pending[1].fulfill({
         status: 503,
         contentType: 'application/json',
         body: JSON.stringify({ message: 'Trip unavailable' }),
       });
-      const alert = page.getByRole('alert').filter({ hasText: "Couldn't load this trip." });
-      await expect(alert).toContainText('Trip unavailable');
+      const alert = page.getByRole('alert').filter({ hasText: 'Couldn’t load this trip.' });
+      await expect(alert).not.toContainText('Trip unavailable');
       await alert.getByRole('button', { name: 'Retry trip', exact: true }).click();
       await expect.poll(() => pending.length).toBe(3);
       await pending[2].continue();
@@ -327,3 +329,53 @@ for (const view of VIEWS) {
     });
   });
 }
+
+test('missing and inaccessible trips offer the same focused return without retries', async ({ page, request }) => {
+  expect((await request.post('/e2e/reset')).ok()).toBeTruthy();
+  for (const status of [404, 403]) {
+    if (status === 403) {
+      await page.route('**/travel/api/trips/999999', route =>
+        route.fulfill({ status, json: { detail: 'private details' } }));
+    }
+    await page.goto('/travel/trips/999999');
+    const main = page.getByRole('main');
+    const heading = main.getByRole('heading', { level: 1 });
+    await expect(heading).toHaveText('Trip unavailable');
+    await expect(heading).toBeFocused();
+    await expect(main).not.toContainText('private details');
+    await expect(main.getByRole('button', { name: 'Retry trip' })).toHaveCount(0);
+    const back = main.getByRole('link', { name: /Trips/ });
+    await expect(back).toHaveAttribute('href', '/travel');
+    await back.press('Enter');
+    await expect(page).toHaveURL(/\/travel\/?$/);
+  }
+});
+
+test('expired trip read offers sign-in separately from retry', async ({ page, request }) => {
+  expect((await request.post('/e2e/reset')).ok()).toBeTruthy();
+  await page.route('**/travel/api/trips/999999', route => route.fulfill({ status: 401, json: {} }));
+  await page.goto('/travel/trips/999999');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/auth/login');
+  await expect(page.getByRole('button', { name: 'Retry trip' })).toHaveCount(0);
+});
+
+test('returning to a different trip while retrying leaves the last read behind', async ({ page, request }) => {
+  expect((await request.post('/e2e/reset')).ok()).toBeTruthy();
+  const trip = await seedDraft(request);
+  const other = await createTrip(request, { title: 'Second trip', start_date: START, end_date: END });
+  const pending = [];
+  await page.route('**/travel/api/trips/' + trip.id, route => { pending.push(route); });
+  await page.goto('/travel');
+  await page.getByRole('link', { name: /Open draft/ }).click();
+  await expect.poll(() => pending.length).toBe(1);
+  await pending[0].abort();
+  await page.getByRole('button', { name: 'Retry trip' }).click();
+  await expect.poll(() => pending.length).toBe(2);
+  await page.getByRole('main').getByRole('link', { name: /Trips/ }).click();
+  await page.getByRole('link', { name: /Second trip/ }).click();
+  await expect(page).toHaveURL(new RegExp('/trips/' + other.id + '$'));
+  const heading = page.getByRole('heading', { level: 1 });
+  await expect(heading).toHaveText('Second trip');
+  await pending[1].fulfill({ status: 404, json: {} }).catch(() => {});
+  await expect(heading).toHaveText('Second trip');
+});

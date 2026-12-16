@@ -25,7 +25,6 @@ import {
   UiButtonComponent,
   UiCardComponent,
   UiPageHeaderComponent,
-  UiEmptyStateComponent,
   UiBadgeComponent,
 } from "@vivek/ui";
 
@@ -42,74 +41,71 @@ type HomeTrip = Trip & {
     UiButtonComponent,
     UiCardComponent,
     UiPageHeaderComponent,
-    UiEmptyStateComponent,
     UiBadgeComponent,
   ],
   styleUrl: "./travel.component.css",
   template: `<main class="page travel-page">
     <ui-page-header title="Trips" [concealTitle]="true">
-      @if (!data() || !isEmpty(data()!)) {
-        <ui-button
-          uiPageActions
-          variant="primary"
-          href="/travel/trips/new"
-          label="New trip"
-        />
+      @if (data(); as home) {
+        @if (isEmpty(home)) {
+          <p>No trips yet. Start with a flight, import a calendar booking or enter dates manually.</p>
+        } @else if (!home.in_progress.length && !home.upcoming.length) {
+          <p>No upcoming trips.</p>
+        }
       }
+      <ui-button uiPageActions href="/travel/trips/new" label="Plan a trip" />
     </ui-page-header>
     @if (error()) {
       <p class="local-error" role="alert">{{ error() }}</p>
       <ui-button variant="ghost" (click)="load()">Retry trips</ui-button>
     }
     @if (data(); as home) {
-      <section class="time-off" aria-label="Time off">
-        <ui-card>
-          @if (leaveError()) {
-            <p class="local-error" role="alert">{{ leaveError() }}</p>
-            <ui-button variant="ghost" (click)="loadLeave()">Retry time off</ui-button>
-          } @else if (leaveLoading() && !leave()) {
-            <p role="status">Loading time off…</p>
-          } @else if (leave(); as board) {
-            @if (!board.buckets.pto && !board.buckets.sick) {
-              <p>PTO and Sick are not set up.</p>
-              <a routerLink="/travel/pto">Set up PTO</a>
-            } @else {
-              @if (board.buckets.pto; as pto) {
-                <p>
-                  PTO balance today:
-                  <strong
-                    >{{ pto.balance_today_days }} days · {{ pto.balance_today_hours }} h</strong
-                  >
-                </p>
-              }
-              @if (board.buckets.sick; as sick) {
-                <p>
-                  Sick balance today:
-                  <strong
-                    >{{ sick.balance_today_days }} days · {{ sick.balance_today_hours }} h</strong
-                  >
-                </p>
-              }
-              @if (board.buckets.pto && home.next_pto) {
-                <p>
-                  Next trip {{ home.next_pto.title }} uses
-                  {{ home.next_pto.days }} days · {{ home.next_pto.hours }} h.
-                  {{ home.next_pto.balance_when_you_leave }} days ·
-                  {{ home.next_pto.balance_when_you_leave_hours }} h before the trip,
-                  {{ home.next_pto.leftover_after }} days ·
-                  {{ home.next_pto.leftover_after_hours }} h after.
-                </p>
-              }
-              @if (!board.buckets.pto) {
-                <a routerLink="/travel/pto">Set up PTO</a>
-              } @else if (!board.buckets.sick) {
-                <a routerLink="/travel/pto">Set up Sick</a>
-              }
-              <a routerLink="/travel/pto">View forecast</a>
+      @let board = leave();
+      @if (leaveError()) {
+        <section class="time-off" aria-label="Time off">
+          <p class="local-error" role="alert">{{ leaveError() }}</p>
+          <ui-button variant="ghost" (clicked)="loadLeave()">Retry time off</ui-button>
+        </section>
+      } @else if (leaveLoading() && !board) {
+        <p role="status">Loading time off…</p>
+      } @else if (board && (board.buckets.pto || board.buckets.sick)) {
+        <section class="time-off" aria-label="Time off">
+          <ui-card>
+            @if (board.buckets.pto; as pto) {
+              <p>
+                PTO balance today:
+                <strong
+                  >{{ pto.balance_today_days }} days · {{ pto.balance_today_hours }} h</strong
+                >
+              </p>
             }
-          }
-        </ui-card>
-      </section>
+            @if (board.buckets.sick; as sick) {
+              <p>
+                Sick balance today:
+                <strong
+                  >{{ sick.balance_today_days }} days · {{ sick.balance_today_hours }} h</strong
+                >
+              </p>
+            }
+            @if (board.buckets.pto && home.next_pto) {
+              <p>
+                Next trip {{ home.next_pto.title }} uses
+                {{ home.next_pto.days }} days · {{ home.next_pto.hours }} h.
+                {{ home.next_pto.balance_when_you_leave }} days ·
+                {{ home.next_pto.balance_when_you_leave_hours }} h before the trip,
+                {{ home.next_pto.leftover_after }} days ·
+                {{ home.next_pto.leftover_after_hours }} h after.
+              </p>
+            }
+            @if (!board.buckets.pto) {
+              <a routerLink="/travel/pto">Set up PTO</a>
+            } @else if (!board.buckets.sick) {
+              <a routerLink="/travel/pto">Set up Sick</a>
+            }
+            <a routerLink="/travel/pto">View forecast</a>
+          </ui-card>
+        </section>
+      }
       @if (home.attention.length) {
         <section>
           <h2>Needs a look</h2>
@@ -138,19 +134,6 @@ type HomeTrip = Trip & {
           </section>
         }
       }
-      @if (isEmpty(home)) {
-        <ui-empty-state
-          title="Your next trip can start with a flight"
-          message="Enter a flight number and date, or type a destination and dates."
-          icon="calendar"
-        >
-          <ui-button
-            variant="primary"
-            href="/travel/trips/new"
-            label="Plan a trip"
-          />
-        </ui-empty-state>
-      }
       @if (home.past.length) {
         <section aria-labelledby="past-heading">
           <h2 id="past-heading">Past</h2>
@@ -178,6 +161,11 @@ type HomeTrip = Trip & {
             </ui-button>
           }
         </section>
+      }
+      @if (board && !board.buckets.pto && !board.buckets.sick) {
+        <div class="time-off">
+          <a routerLink="/travel/pto">Set up PTO</a>
+        </div>
       }
     } @else {
       @if (!error() && !listClosed()) {
