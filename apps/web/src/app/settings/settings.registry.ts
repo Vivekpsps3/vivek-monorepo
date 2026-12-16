@@ -1,7 +1,7 @@
 import { Type } from '@angular/core';
 import { CanDeactivateFn } from '@angular/router';
 
-export const SETTINGS_GROUPS = ['Account and security', 'Preferences', 'Connections', null] as const;
+export const SETTINGS_GROUPS = ['Account and security', 'Preferences', 'Connections'] as const;
 
 export interface SettingsSection {
   group: (typeof SETTINGS_GROUPS)[number];
@@ -51,8 +51,8 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   },
   {
     path: 'travel',
-    group: 'Connections',
-    label: 'Travel',
+    group: 'Preferences',
+    label: 'Travel time off',
     loadComponent: () => import('../../../../travel/frontend/src/public-api').then(m => m.loadTravelSettings()),
     data: { presentation: 'embedded' },
     canDeactivate: [leaveTravelSettings],
@@ -80,11 +80,5 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     group: 'Connections',
     label: 'Notes',
     loadComponent: () => import('./notes-section.component').then(m => m.NotesSectionComponent),
-  },
-  {
-    path: 'about',
-    group: null,
-    label: 'About',
-    loadComponent: () => import('./about-section.component').then(m => m.AboutSectionComponent),
   },
 ];

@@ -124,32 +124,43 @@ test('failed PTO save and retry retain both drafts; success saves only the submi
   expect(await blocksUnload(page)).toBe(true);
 });
 
-test('settings draft protects navigation and unload, stays out of browser storage, and retries a failed save', async ({ page }) => {
+async function openFlightSettings(page) {
   await page.goto('/travel/settings');
+  await expect(page.getByLabel('Hours in a workday')).toBeVisible();
+  await expect(page.getByLabel('New FlightAware API key')).toHaveCount(0);
+  await page.getByRole('link', { name: 'Flight schedules' }).click();
+  await expect(page).toHaveURL(/\/settings\/connections$/);
+}
+
+test('settings draft protects navigation and unload, stays out of browser storage, and retries a failed save', async ({ page }) => {
+  await openFlightSettings(page);
   const key = page.getByLabel('New FlightAware API key');
   await key.fill('synthetic-private-draft-4321');
   expect(await blocksUnload(page)).toBe(true);
-  await travelNav(page).getByRole('link', { name: 'Trips', exact: true }).click();
+  await page.getByRole('link', { name: 'Back to Travel' }).click();
   await page.screenshot({ path: test.info().outputPath('unsaved-key-dialog.png'), fullPage: true });
   await page.getByRole('button', { name: 'Keep editing', exact: true }).click();
   await expect(key).toHaveValue('synthetic-private-draft-4321');
   expect(await page.evaluate(() => JSON.stringify([Object.entries(localStorage), Object.entries(sessionStorage)]))).not.toContain('synthetic-private-draft-4321');
   let attempts = 0;
   await page.route('**/travel/api/settings/flightaware', route => ++attempts === 1
-    ? route.fulfill({ status: 502, json: { message: 'Key save unavailable' } }) : route.continue());
+    ? route.fulfill({ status: 502, json: { message: 'Rejected synthetic-private-draft-4321' } }) : route.continue());
   await page.getByRole('button', { name: 'Save key', exact: true }).click();
-  await expect(page.locator('main [role=alert]')).toContainText('Key save unavailable');
+  await expect(page.locator('main [role=alert]')).toContainText('Could not save the key');
+  await expect(page.locator('body')).not.toContainText('synthetic-private-draft-4321');
   await expect(key).toHaveValue('synthetic-private-draft-4321');
   await page.getByRole('button', { name: 'Save key', exact: true }).click();
   await expect(page.locator('main [role=status]')).toHaveText('Key saved.');
   await expect(key).toHaveValue('');
   expect(await blocksUnload(page)).toBe(false);
+  await page.getByRole('link', { name: 'Back to Travel' }).click();
+  await expect(page).toHaveURL(/\/travel\/settings$/);
   await travelNav(page).getByRole('link', { name: 'Trips', exact: true }).click();
   await expectSectionHeading(page, 'Trips');
 });
 
 test('a late key save and personal-key removal preserve a newer typed key', async ({ page }) => {
-  await page.goto('/travel/settings');
+  await openFlightSettings(page);
   const key = page.getByLabel('New FlightAware API key');
   await key.fill('synthetic-first-1234');
   const held = await holdResponse(page, '**/travel/api/settings/flightaware');
@@ -163,12 +174,14 @@ test('a late key save and personal-key removal preserve a newer typed key', asyn
   await page.getByRole('button', { name: 'Remove personal key' }).click();
   await page.getByRole('button', { name: 'Remove key', exact: true }).click();
   await expect(page.locator('main [role=status]')).toContainText('new key draft still needs saving');
+  await expect(page.getByRole('button', { name: 'Remove personal key' })).toHaveCount(0);
   await expect(key).toHaveValue('synthetic-newer-5678');
-  await travelNav(page).getByRole('link', { name: 'Trips', exact: true }).click();
+  await page.getByRole('link', { name: 'Back to Travel' }).click();
   await page.getByRole('button', { name: 'Leave settings', exact: true }).click();
+  await expect(page).toHaveURL(/\/travel\/settings$/);
+  await travelNav(page).getByRole('link', { name: 'Trips', exact: true }).click();
   await expectSectionHeading(page, 'Trips');
-  // The user menu no longer has a Travel settings item; /travel/settings still does.
-  await page.goto('/travel/settings');
+  await openFlightSettings(page);
   await expect(key).toHaveValue('');
 });
 
@@ -178,7 +191,7 @@ for (const screen of ['pto', 'settings']) {
       await openPolicy(page);
       await page.getByLabel('Starting balance').fill('14');
     } else {
-      await page.goto('/travel/settings');
+      await openFlightSettings(page);
       await page.getByLabel('New FlightAware API key').fill('synthetic-expired-key');
     }
     const ended = await page.request.post('/api/auth/logout', { headers: { 'X-CSRF-Token': 'synthetic-csrf', Origin: new URL(page.url()).origin } });

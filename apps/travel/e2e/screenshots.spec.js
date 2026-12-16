@@ -117,6 +117,7 @@ for (const width of widths) for (const theme of themes) {
     await expect(page.getByText('PTO policy saved.', { exact: true })).toBeVisible();
     await shot('pto-success');
     await page.goto('/travel/settings');
+    await page.getByRole('link', { name: 'Flight schedules' }).click();
     await page.getByLabel('New FlightAware API key').fill('synthetic-key-1234');
     await shot('settings-filled');
     await page.getByRole('button', { name: 'Save key' }).click();

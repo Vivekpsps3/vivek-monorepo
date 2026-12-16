@@ -10,11 +10,12 @@ import {
 import { NgTemplateOutlet } from "@angular/common";
 import { HttpClient, HttpErrorResponse } from "@angular/common/http";
 import { FormsModule } from "@angular/forms";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Subject, Subscription, filter, merge, take, takeUntil } from "rxjs";
 import {
   SESSION_CONTEXT,
+  ReturnContext,
   ConfirmService,
   ToastService,
   UiButtonComponent,
@@ -25,11 +26,12 @@ import {
   silentErrorToast,
 } from "@vivek/ui";
 import { blurHoursPerDay, fieldErrorMap } from "./pto-model.mjs";
-import { travelError, type PtoSettings } from "./travel.models";
+import type { PtoSettings } from "./travel.models";
 interface Settings {
   flightaware: {
     configured: boolean;
-    source: string | null;
+    source: "database" | "environment" | null;
+    personal: boolean;
     last4: string | null;
   };
   pto: {
@@ -52,68 +54,57 @@ interface Settings {
   ],
   template: `<ng-template #settingsBody>
     @if (presentation() !== "dialog") {
-      <ui-page-header [title]="presentation() === 'connection' ? 'Flight schedules' : presentation() === 'embedded' ? 'Travel' : 'Settings'" />
+      <ui-page-header [title]="connectionOnly() ? 'Flight schedules' : 'Travel time off'" />
     }
     <ui-card>
-      @if (!connectionOnly()) { <h2>Flight schedules</h2> }
-      <p class="muted">
-        FlightAware AeroAPI can fill airport-local schedules near departure.
-        Availability depends on your account and date horizon. Manual entry is
-        always available.
-      </p>
-      @if (data(); as settings) {
-        <p>
-          {{
-            settings.flightaware.source === "environment" ? "Using the site’s FlightAware key"
-              : settings.flightaware.configured ? "Personal key configured" : "No key configured"
-          }}
-          @if (settings.flightaware.source === "database" && settings.flightaware.last4) {
-            · Key ending {{ settings.flightaware.last4 }}
-          }
-        </p>
-      } @else if (!statusError()) {
-        <p role="status">Checking FlightAware settings…</p>
+      @if (connectionOnly()) {
+        <p class="muted">FlightAware can fill in local flight times near departure. You can always enter times manually.</p>
       }
       @if (statusError()) {
         <p role="alert" class="local-error">{{ statusError() }}</p>
-        <ui-button variant="secondary" type="button" (clicked)="load()">Retry connection status</ui-button>
-      }
-      <form class="travel-form" (ngSubmit)="save()">
-        <ui-field label="New FlightAware API key"
-          ><input
-            uiFieldControl
-            type="password"
-            name="key"
-            [(ngModel)]="key"
-            autocomplete="new-password"
-        /></ui-field>
-        <div class="button-row">
-          <ui-button
-            variant="primary"
-            type="submit"
-            [disabled]="saving() || !key.trim()"
-          >
-            Save key</ui-button
-          ><ui-button
-            variant="ghost"
-            type="button"
-            [disabled]="saving() || !data()?.flightaware?.configured"
-            (click)="clear()"
-          >
-            Remove personal key
-          </ui-button>
-        </div>
-      </form>
-      @if (error()) {
-        <p class="local-error" role="alert">{{ error() }}</p>
-      }
-      @if (message()) {
-        <p role="status">{{ message() }}</p>
-      }
-    </ui-card>
-    @if (!connectionOnly()) {
-      <ui-card>
-        <h2>Time off</h2>
+        <ui-button variant="secondary" type="button" (clicked)="load()">Retry</ui-button>
+      } @else if (!data()) {
+        <p role="status">{{ connectionOnly() ? "Checking FlightAware settings…" : "Loading workday hours…" }}</p>
+      } @else if (connectionOnly()) {
+        @if (data()?.flightaware; as flight) {
+          <p>
+            @if (flight.source === "environment") {
+              Using the site’s FlightAware key.
+              @if (flight.personal) { Your saved personal key is inactive. }
+            } @else if (flight.personal) {
+              Personal key configured
+              @if (flight.last4) { · Key ending {{ flight.last4 }} }
+            } @else {
+              No key configured.
+            }
+          </p>
+          @if (flight.source !== "environment" || flight.personal) {
+            <form class="travel-form" (ngSubmit)="save()">
+              @if (flight.source !== "environment") {
+                <ui-field label="New FlightAware API key">
+                  <input uiFieldControl type="password" name="key" [(ngModel)]="key" autocomplete="new-password" />
+                </ui-field>
+              }
+              <div class="button-row">
+                @if (flight.source !== "environment") {
+                  <ui-button variant="primary" type="submit" [disabled]="saving() || !key.trim()">Save key</ui-button>
+                }
+                @if (flight.personal) {
+                  <ui-button variant="ghost" type="button" [disabled]="saving()" (clicked)="clear()">
+                    Remove personal key
+                  </ui-button>
+                }
+              </div>
+            </form>
+          }
+          @if (error()) {
+            <p class="local-error" role="alert">{{ error() }}</p>
+          }
+          @if (message()) {
+            <p role="status">{{ message() }}</p>
+          }
+        }
+      } @else {
         <form class="travel-form" novalidate (ngSubmit)="saveHours()">
           <ui-field label="Hours in a workday" [required]="true" [error]="hoursError()">
             <span class="hours-suffix">
@@ -132,16 +123,13 @@ interface Settings {
             {{ savingHours() ? "Saving…" : "Save hours" }}
           </ui-button>
         </form>
-        <a class="pto-policy-link" routerLink="/travel/pto">PTO policy</a>
-      </ui-card>
-      <ui-card>
-        <h2>Maps</h2>
-        <p>
-          OpenStreetMap tiles and explicit Nominatim location search. Choose each
-          city location from its trip page.
-        </p>
-        <p class="muted">Map data © OpenStreetMap contributors.</p>
-      </ui-card>
+      }
+      @if (!connectionOnly()) {
+        <a class="settings-link" routerLink="/travel/pto">PTO policy</a>
+      }
+    </ui-card>
+    @if (!connectionOnly()) {
+      <a class="settings-link" href="/settings/connections" (click)="openFlightSchedules($event)">Flight schedules</a>
     }
   </ng-template>
   @if (presentation() === "dialog") {
@@ -155,7 +143,7 @@ interface Settings {
     `
       .hours-suffix { display: flex; align-items: center; gap: 0.4rem; }
       .hours-suffix input { min-height: 44px; min-width: 0; flex: 1; }
-      .pto-policy-link {
+      .settings-link {
         display: flex;
         align-items: center;
         min-height: 44px;
@@ -169,6 +157,8 @@ export class SettingsComponent {
   readonly connectionOnly = computed(
     () => this.presentation() === "connection" || this.presentation() === "dialog",
   );
+  private readonly router = inject(Router);
+  private readonly returns = inject(ReturnContext);
   private readonly session = inject(SESSION_CONTEXT);
   private readonly ownerId = this.session.currentUser?.id;
   private sessionActive = true;
@@ -192,6 +182,11 @@ export class SettingsComponent {
   readonly savingHours = signal(false);
   readonly hoursError = signal("");
   readonly message = signal("");
+  openFlightSchedules(event: MouseEvent): void {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    void this.router.navigateByUrl("/settings/connections", { state: this.returns.startSettings(this.router.url) });
+  }
   canLeave(): boolean | Promise<boolean> {
     if (!this.ownsSession || !this.hasUnfinishedWork()) return true;
     const keyWork = Boolean(this.key) || this.saving();
@@ -252,7 +247,9 @@ export class SettingsComponent {
           this.savedHours = value;
           if (!this.hoursEdited) this.hours = value;
         },
-        error: () => this.statusError.set("Could not check the FlightAware connection."),
+        error: () => this.statusError.set(
+          this.connectionOnly() ? "Could not check the FlightAware connection." : "Could not load workday hours.",
+        ),
       });
   }
   hoursDirty(): boolean {
@@ -314,16 +311,19 @@ export class SettingsComponent {
       });
   }
   save(): void {
+    const settings = this.data();
+    if (!settings || settings.flightaware.source === "environment") return;
     if (this.saving() || !this.key.trim() || !this.ownsSession || this.destroy.destroyed) return;
     const submitted = this.key;
     this.saving.set(true);
     this.error.set("");
     this.message.set("");
     this.http
-      .put("/travel/api/settings/flightaware", { api_key: submitted })
+      .put<Settings["flightaware"]>("/travel/api/settings/flightaware", { api_key: submitted }, { context: silentErrorToast() })
       .pipe(takeUntil(this.invalidated), takeUntilDestroyed(this.destroy))
       .subscribe({
-        next: () => {
+        next: (flightaware) => {
+          this.data.set({ ...settings, flightaware });
           if (this.key === submitted) this.key = "";
           this.saving.set(false);
           this.message.set(
@@ -331,15 +331,16 @@ export class SettingsComponent {
               ? "Key saved. Your newer key draft still needs saving."
               : "Key saved.",
           );
-          this.load();
         },
-        error: (e) => {
-          this.error.set(travelError(e));
+        error: () => {
+          this.error.set("Could not save the key. Check your connection and try again.");
           this.saving.set(false);
         },
       });
   }
   async clear(): Promise<void> {
+    const settings = this.data();
+    if (!settings?.flightaware.personal) return;
     if (this.saving() || !this.ownsSession || this.destroy.destroyed) return;
     if (
       !(await this.confirm.ask(
@@ -355,7 +356,7 @@ export class SettingsComponent {
     this.error.set("");
     this.message.set("");
     this.http
-      .delete("/travel/api/settings/flightaware")
+      .delete("/travel/api/settings/flightaware", { context: silentErrorToast() })
       .pipe(takeUntil(this.invalidated), takeUntilDestroyed(this.destroy))
       .subscribe({
         next: () => {
@@ -365,10 +366,14 @@ export class SettingsComponent {
               ? "Personal key removed. Your new key draft still needs saving."
               : "Personal key removed.",
           );
-          this.load();
+          const inherited = settings.flightaware.source === "environment";
+          this.data.set({
+            ...settings,
+            flightaware: { source: inherited ? "environment" : null, configured: inherited, personal: false, last4: null },
+          });
         },
-        error: (e) => {
-          this.error.set(travelError(e));
+        error: () => {
+          this.error.set("Could not remove the key. Check your connection and try again.");
           this.saving.set(false);
         },
       });
