@@ -55,3 +55,4 @@ summary { min-height: 44px; padding-block: 12px; cursor: pointer; }
 @media (min-width: 800px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.keepsake-shelf > p a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }

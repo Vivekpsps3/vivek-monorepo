@@ -2,9 +2,6 @@
   <ng-container *ngTemplateOutlet="content; context: contentContext()" />
 } @else {
   <section class="keepsake-shelf" aria-label="Keepsakes">
-    @if (activeDay(); as day) {
-      <p>Records for {{ day }}</p>
-    }
     @if (phase() === 'loading') {
       <p role="status">Loading keepsakes…</p>
     } @else if (phase() === 'idle') {
@@ -18,6 +15,9 @@
       <button type="button" class="shelf-control" (click)="retry()">Retry</button>
     }
     @if (view(); as view) {
+      @if (view.shelf.on; as day) {
+        <p>Records for {{ day | date:'longDate' }}</p>
+      }
       @if (phase() === 'refreshing') {
         <p role="status">Refreshing keepsakes…</p>
       }
@@ -34,7 +34,7 @@
           {{ view.shelf.travel.status === 'absent' ? 'Travel is not available on this server.' : 'Travel is unavailable.' }}
         </p>
       }
-      @if (view.shelf.travel.status === 'unavailable' || view.shelf.media.status === 'unavailable') {
+      @if (!notice() && phase() === 'ready' && (view.shelf.travel.status === 'unavailable' || view.shelf.media.status === 'unavailable')) {
         <button type="button" class="shelf-control" (click)="retry()">Retry sources</button>
       }
       @if (view.matches || draft()) {
@@ -47,18 +47,18 @@
         }
       } @else if (view.shelf.media.status === 'ok' && view.shelf.travel.status === 'ok') {
         @if (activeDay()) {
-          <p>No keepsakes for this day.</p>
+          <p>No keepsakes for this day. <a routerLink="/town/keepsakes">Show all keepsakes</a></p>
         } @else {
           <p>No keepsakes yet. Finish a title in <a routerLink="/media">Media</a> or add a trip in <a routerLink="/travel">Travel</a>.</p>
         }
       }
       @for (group of view.groups; track group.id) {
-        @if (group.matched || group.coverage.truncated) {
+        @if (group.coverage.truncated) {
+          <p>{{ group.title }} · Showing the latest {{ group.coverage.included }} of {{ group.coverage.total }} records.</p>
+        }
+        @if (group.matched) {
           <section [attr.aria-labelledby]="'keepsake-' + group.id">
             <h2 [id]="'keepsake-' + group.id">{{ group.title }}</h2>
-            @if (group.coverage.truncated) {
-              <p>The shelf includes the latest {{ group.coverage.included }} of {{ group.coverage.total }} records.</p>
-            }
             <div class="cards">
               @for (item of group.shown; track item.id) {
                 @let selected = selectedId() === item.id;
@@ -70,7 +70,12 @@
                   @if ('kind' in item) {
                     <p>{{ artifactLabel(item.kind) | titlecase }} · {{ item.on | date:'mediumDate' }}</p>
                   } @else {
-                    <p>{{ item.span_start | date:'mediumDate' }} – {{ item.span_end | date:'mediumDate' }}</p>
+                    <p>
+                      {{ item.status | titlecase }} · <time [attr.datetime]="item.span_start">{{ item.span_start | date:'mediumDate' }}</time>
+                      @if (item.span_end !== item.span_start) {
+                        – <time [attr.datetime]="item.span_end">{{ item.span_end | date:'mediumDate' }}</time>
+                      }
+                    </p>
                   }
                   <div class="actions">
                     <button #inspect type="button" class="shelf-control" (click)="choose(selected ? null : item.id)"
@@ -88,10 +93,16 @@
                         <p>{{ item.date_source === 'finished_on' ? 'Experience finished' : 'Marked complete' }} on {{ item.on | date:'longDate' }}.</p>
                         <a routerLink="/pixels/day" [queryParams]="{ date: item.on }">See this day in Pixels</a>
                       } @else {
-                        <p>Travel · {{ item.status | titlecase }}</p>
-                        <p>{{ item.note }}</p>
-                        @let scenery = sceneryFor(item);
-                        <p [attr.data-biome]="scenery.biome">{{ scenery.text }}</p>
+                        @if (item.credit_date) {
+                          <p>Town credit · <time [attr.datetime]="item.credit_date">{{ item.credit_date | date:'longDate' }}</time></p>
+                        } @else {
+                          <p>{{ item.mark === 'planned' ? 'No credit while planning.' : 'No Town credit for this trip.' }}</p>
+                        }
+                        @if (item.destinations.length) {
+                          <p>{{ item.destinations.join(', ') }}</p>
+                        }
+                        @let biome = sceneryFor(item);
+                        <p [attr.data-biome]="biome">Illustrative scenery · {{ biome }}</p>
                         @if (item.credit_date) {
                           <a routerLink="/pixels/day" [queryParams]="{ date: item.credit_date }">See credit day in Pixels</a>
                         }
@@ -111,7 +122,7 @@
         <summary>How keepsakes work</summary>
         <ul>
           @for (item of view.shelf.differences; track item.id) {
-            <li [attr.data-difference]="item.id">{{ item.text.replace('watched_on', 'the day you watched it') }}</li>
+            <li [attr.data-difference]="item.id">{{ item.text }}</li>
           }
         </ul>
       </details>
