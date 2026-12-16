@@ -1,5 +1,5 @@
 import { Location, NgTemplateOutlet } from '@angular/common';
-import { AfterViewChecked, ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, InjectionToken, Injector, OnInit, afterRenderEffect, computed, effect, inject, input, signal } from '@angular/core';
+import { AfterViewChecked, ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, InjectionToken, Injector, OnInit, afterNextRender, afterRenderEffect, computed, effect, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { localTodayIso } from '@vivek/browser';
@@ -101,6 +101,13 @@ export const HEALTH_VAULT_EXISTS = new InjectionToken<() => Promise<boolean | nu
 });
 
 type HealthRoom = 'clinic' | 'gym';
+const GYM_VIEWS = [
+  { id: 'workouts', label: 'Workouts', target: 'health-workouts-title' },
+  { id: 'progress', label: 'Progress', target: 'health-progress-title' },
+  { id: 'cabinet', label: 'Records and trophies', target: 'health-cabinet-title' },
+  { id: 'scene', label: 'Explore room', target: 'health-scene' },
+] as const;
+type GymView = typeof GYM_VIEWS[number]['id'];
 type RoomRecord = HealthEntry<HealthStat> | HealthEntry<HealthPr>;
 
 /** Moves focus to a deep-linked row once that row is in the document. */
@@ -282,6 +289,10 @@ export class HealthRoomComponent implements OnInit {
   protected readonly workoutDialogOpen = signal(false);
   protected readonly workoutFormError = signal('');
   protected readonly workoutBusy = signal(false);
+  protected readonly gymViews = GYM_VIEWS;
+  protected readonly gymView = signal<GymView>('workouts');
+  private readonly injector = inject(Injector);
+  private linkedRecord: string | null = null;
   protected readonly floorObject = signal<GymFloorId | null>(null);
   protected readonly upObject = signal<GymUpId | null>(null);
   protected readonly clinicObject = signal<ClinicObjectId | null>(null);
@@ -496,10 +507,19 @@ export class HealthRoomComponent implements OnInit {
       if (this.room() === 'gym') {
         this.clinicObject.set(null);
         this.openLabTitle.set(null);
-        this.floorObject.set(gymFloorId(object));
-        this.upObject.set(gymUpId(this.params().get('up')));
+        const floor = gymFloorId(object);
+        const up = gymUpId(this.params().get('up'));
+        this.floorObject.set(floor);
+        this.upObject.set(up);
+        // A linked record takes precedence on entry. Further scene picks keep the room open.
+        const entry = this.entryId();
+        if (entry && entry !== this.linkedRecord) this.gymView.set('cabinet');
+        else if (floor || up) this.gymView.set('scene');
+        this.linkedRecord = entry;
         return;
       }
+      this.linkedRecord = null;
+      this.gymView.set('workouts');
       this.floorObject.set(null);
       this.upObject.set(null);
       const clinicId = clinicObjectId(object);
@@ -544,7 +564,9 @@ export class HealthRoomComponent implements OnInit {
       if (!id || this.phase() !== 'ready' || this.dialogOpen() || this.workoutDialogOpen()) return;
       this.scheduleReturnFocus(
         () => this.returnWorkoutFocus() === id && this.phase() === 'ready' && !this.dialogOpen() && !this.workoutDialogOpen(),
-        () => document.querySelector<HTMLElement>(`#${id} button`),
+        () => document.querySelector<HTMLElement>(`#${id} button`)
+          ?? (this.focusAnchor instanceof HTMLButtonElement && this.focusAnchor.isConnected ? this.focusAnchor : null)
+          ?? document.getElementById(this.gymTarget()),
         () => this.returnWorkoutFocus.set(null),
       );
     });
@@ -701,18 +723,23 @@ export class HealthRoomComponent implements OnInit {
     this.wallDateError.set('');
   }
 
-  protected focusWall(): void {
-    const target = document.getElementById('health-wall-exercise')
-      ?? document.getElementById('health-progress-title');
-    target?.focus();
+  private gymTarget(): string {
+    return GYM_VIEWS.find(view => view.id === this.gymView())?.target ?? 'health-room-title';
+  }
+
+  protected showGym(view: GymView, chart = false): void {
+    this.gymView.set(view);
+    afterNextRender(() => {
+      if (this.dead || this.phase() !== 'ready' || this.room() !== 'gym' || this.gymView() !== view) return;
+      const exercise = chart ? document.getElementById('health-wall-exercise') : null;
+      const target = exercise ?? document.getElementById(this.gymTarget());
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView({ block: 'nearest' });
+    }, { injector: this.injector });
   }
 
   protected focusSection(id: string): void {
     document.getElementById(id)?.focus();
-  }
-
-  protected focusCabinet(): void {
-    this.focusSection('health-cabinet-title');
   }
 
   /** The object id is the durable gym URL. Zoom stays on this floor. */
@@ -1026,6 +1053,7 @@ export class HealthRoomComponent implements OnInit {
     const entry = this.entries().find(item => item.clientId === clientId);
     if (!entry || isStat(entry.value) || !isPrKind(entry.value.kind)) return;
     const kind = entry.value.kind;
+    this.rememberFocusAnchor();
     const measured = entry.value.measured_on;
     const copy = prDeleteCopy(kind);
     void this.confirm.confirmAction({

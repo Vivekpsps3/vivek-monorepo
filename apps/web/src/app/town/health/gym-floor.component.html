@@ -1,7 +1,7 @@
 <div class="room-layout">
   <div class="composition">
     <div #viewport class="viewport" [inert]="gate() !== 'ready'" [attr.aria-hidden]="gate() !== 'ready' ? 'true' : null"
-      [attr.role]="gate() === 'ready' ? 'group' : null" [attr.aria-labelledby]="gate() === 'ready' ? 'gym-floor-hint' : null"
+      [attr.role]="gate() === 'ready' ? 'group' : null" [attr.aria-label]="gate() === 'ready' ? 'Gym floor scene' : null"
       [style.aspect-ratio]="room.width + ' / ' + room.height"
       (pointerdown)="beginPointer($event)" (pointermove)="movePointer($event)"
       (pointerup)="endPointer($event)" (pointercancel)="cancelPointer()" (touchcancel)="cancelPointer()">
@@ -21,7 +21,6 @@
       </div>
     </div>
     @if (gate() === 'ready') {
-      <p id="gym-floor-hint" class="scene-hint">Drag to look around. Choose a station, the bench, or the desk. Dragging does not open it.</p>
       <div class="camera-controls" role="group" aria-label="Scene view">
         <button type="button" class="action" (click)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</button>
         <button type="button" class="action" (click)="zoomOut()" [disabled]="atMinZoom()">Zoom out</button>

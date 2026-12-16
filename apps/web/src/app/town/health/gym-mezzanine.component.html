@@ -1,6 +1,6 @@
 <div class="room-layout">
   <div class="composition">
-    <div #viewport class="viewport" role="group" aria-labelledby="gym-up-hint"
+    <div #viewport class="viewport" role="group" aria-label="Upstairs scene"
       [style.aspect-ratio]="room.width + ' / ' + room.height"
       (pointerdown)="beginPointer($event)" (pointermove)="movePointer($event)"
       (pointerup)="endPointer($event)" (pointercancel)="cancelPointer()" (touchcancel)="cancelPointer()">
@@ -19,7 +19,6 @@
         </div>
       </div>
     </div>
-    <p id="gym-up-hint" class="scene-hint">Drag to look around. Choose the progress wall or the record cabinet. Dragging does not open it.</p>
     <div class="camera-controls" role="group" aria-label="Upstairs view">
       <button type="button" class="action" (click)="zoomIn()" [disabled]="atMaxZoom()">Zoom upstairs in</button>
       <button type="button" class="action" (click)="zoomOut()" [disabled]="atMinZoom()">Zoom upstairs out</button>
