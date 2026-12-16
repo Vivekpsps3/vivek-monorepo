@@ -25,6 +25,31 @@ SCHEDULED_IN = "2027-05-20T22:30:00Z"
 FLIGHT_ID = "UAL837-synthetic-occurrence"
 
 
+def test_settings_distinguish_inherited_and_saved_keys_without_returning_secrets(
+    client, monkeypatch
+):
+    endpoint = "/api/settings/flightaware"
+
+    def status():
+        return client.get("/api/settings").json()["flightaware"]
+
+    assert not status()["personal"]
+    short = client.put(endpoint, json={"api_key": "abcd"}).json()
+    assert short == status()
+    assert short["last4"] is None
+    saved = client.put(endpoint, json={"api_key": "synthetic-1234"}).json()
+    assert saved == status()
+    assert saved == {"source": "database", "configured": True, "personal": True, "last4": "1234"}
+    monkeypatch.setenv("FLIGHTAWARE_API_KEY", "synthetic-site-4567")
+    inherited = {"source": "environment", "configured": True, "personal": True, "last4": None}
+    assert status() == inherited
+    assert client.put(endpoint, json={"api_key": "synthetic-other"}).json() == inherited
+    assert client.delete(endpoint).status_code == 204
+    assert status() == {**inherited, "personal": False}
+    monkeypatch.delenv("FLIGHTAWARE_API_KEY")
+    assert not status()["configured"]
+
+
 def _schedule_row(**extra):
     row = {
         "ident": "UAL837",

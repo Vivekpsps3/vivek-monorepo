@@ -51,8 +51,8 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   },
   {
     path: 'travel',
-    group: 'Connections',
-    label: 'Travel',
+    group: 'Preferences',
+    label: 'Travel time off',
     loadComponent: () => import('../../../../travel/frontend/src/public-api').then(m => m.loadTravelSettings()),
     data: { presentation: 'embedded' },
     canDeactivate: [leaveTravelSettings],
