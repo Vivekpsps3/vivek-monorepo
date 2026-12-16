@@ -709,7 +709,7 @@ export class TripComponent {
           if (!this.data()) {
             afterNextRender(() => {
               if (generation !== this.loadGeneration || this.destroy.destroyed) return;
-              this.host.nativeElement.querySelector<HTMLElement>("h1")?.focus();
+              this.host.nativeElement.querySelector("h1")?.focus();
             }, { injector: this.injector });
           }
         },
