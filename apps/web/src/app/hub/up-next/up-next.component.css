@@ -38,7 +38,12 @@ a { color: var(--accent); display: inline-flex; align-items: center; min-height:
 .finance-row span { flex: 1; }
 .source-state, .loading-source { margin-top: var(--space-3); }
 .source-state > span { font-size: var(--text-sm); color: var(--text-secondary); }
-.empty { color: var(--text-secondary); }
+.result, .filters > span, details { color: var(--text-secondary); font-size: var(--text-sm); }
+.result:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-block: var(--space-3); }
+summary { cursor: pointer; padding-block: var(--space-3); min-height: 44px; }
+details p { margin: 0 0 var(--space-2); }
+h3:has(time) { color: var(--text); font-size: var(--text-base); }
+.source { max-inline-size: 8em; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .up-next { padding: var(--space-4); }
   .compact { padding-block: var(--space-3); }

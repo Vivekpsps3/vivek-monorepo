@@ -136,16 +136,59 @@ describe('Up next reminder actions and source states', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Trip 7');
   });
 
-  it('shows one planning action for a complete empty window, and no empty claim for an unavailable source', () => {
+  it('scopes the empty window to successful reads and keeps one planning action', () => {
     fixture.componentRef.setInput('travel', { next_trip: null, up_next: [] });
     fixture.componentRef.setInput('financeState', 'empty'); fixture.componentRef.setInput('billsDue', 0);
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Nothing due in the next two weeks.');
+    expect(fixture.nativeElement.textContent).toContain('No Travel or Media events in the next 14 days.');
     expect(fixture.nativeElement.querySelectorAll('a').length).toBe(2);
     expect(fixture.nativeElement.querySelector('ui-button a').getAttribute('href')).toBe('/travel/trips/new');
     fixture.componentRef.setInput('mediaState', 'unavailable'); fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).not.toContain('Nothing due');
+    expect(fixture.nativeElement.textContent).toContain('No Travel events in the next 14 days.');
     expect(fixture.nativeElement.textContent).toContain("Couldn't load Media dates.");
   });
 
+  it('keeps slow and failed sources independent of empty and disabled filters', () => {
+    fixture.componentRef.setInput('travel', null);
+    fixture.componentRef.setInput('travelState', 'loading');
+    fixture.componentRef.setInput('financeState', 'unavailable');
+    fixture.detectChanges();
+    const result = fixture.nativeElement.querySelector('.result');
+    expect(result.textContent).toContain('No Media events in the next 14 days.');
+    expect(fixture.nativeElement.textContent).toContain("Couldn't load bill count.");
+    expect(fixture.nativeElement.textContent).not.toContain('Plan a trip');
+    fixture.componentInstance.toggleSource('media');
+    fixture.detectChanges();
+    expect(result.textContent).toContain('Checking dates');
+    fixture.componentRef.setInput('travelState', 'unavailable');
+    fixture.detectChanges();
+    expect(result.textContent.trim()).toBe('');
+    expect(fixture.nativeElement.textContent).toContain("Couldn't load Travel dates.");
+    fixture.componentInstance.toggleSource('travel');
+    fixture.detectChanges();
+    expect(result.textContent).toContain('Select Travel or Media');
+    expect(fixture.nativeElement.textContent).not.toContain("Couldn't load Travel dates.");
+  });
+
+  it('labels release and due dates even after watching or completion', () => {
+    event.reminder!.done = true;
+    fixture.componentRef.setInput('expanded', true);
+    fixture.componentRef.setInput('windowStart', '2026-12-01');
+    fixture.componentRef.setInput('windowEnd', '2026-12-31');
+    fixture.componentRef.setInput('mediaState', 'ready');
+    fixture.componentRef.setInput('media', { calendars: [{ days: [{ date: event.date, events: [
+      { type: 'episode', title: 'Pilot', watched: true, entry_id: 1, release_status: 'scheduled' },
+    ] }] }] });
+    fixture.detectChanges();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.textContent).toContain('2 events in December 2026.');
+    expect(el.textContent).toContain('Release · Watched');
+    expect(el.textContent).toContain('Due · Completed');
+    expect(el.querySelector('time')?.dateTime).toBe(event.date);
+    expect(el.querySelector('time')?.textContent).toContain('December 24, 2026');
+    fixture.componentInstance.toggleSource('media');
+    fixture.detectChanges();
+    expect(el.querySelector('details')?.textContent).not.toContain('Media');
+    expect(el.querySelector('details')?.textContent).toContain('Travel');
+  });
 });

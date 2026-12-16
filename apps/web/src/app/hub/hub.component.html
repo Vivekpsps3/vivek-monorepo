@@ -5,7 +5,7 @@
     <div class="arrival" [class.agenda-only]="expanded">
       <app-up-next
         [ownerId]="userId ?? null" [today]="today"
-        [expanded]="expanded" [windowStart]="windowStart" [windowEnd]="windowEnd" [selectedSources]="agendaSources"
+        [unlockTarget]="unlockTarget" [expanded]="expanded" [windowStart]="windowStart" [windowEnd]="windowEnd" [selectedSources]="agendaSources"
         (windowChange)="changeAgendaWindow($event)" (sourcesChange)="changeAgendaSources($event)"
         [travel]="travel" [travelState]="travelState" [travelPending]="travelPending" [travelUpdatedAt]="travelUpdatedAt"
         [media]="media" [mediaState]="mediaState" [mediaPending]="mediaPending" [mediaUpdatedAt]="mediaUpdatedAt"
