@@ -124,7 +124,7 @@ for (const width of widths) for (const theme of themes) {
     await expect(page.getByLabel('New FlightAware API key')).toHaveValue('');
     await shot('settings-success');
     await page.goto('/travel/trips/999999');
-    await expect(page.locator('main [role=alert]')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Trip unavailable' })).toBeVisible();
     await shot('trip-missing');
     expect(errors).toEqual([]);
   });

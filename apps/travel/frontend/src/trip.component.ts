@@ -682,7 +682,9 @@ export class TripComponent {
     this.loadingRequest?.unsubscribe();
   }
   retryLoad(): void {
-    if (this.readState() === "stalled" || this.readState() === "failed") this.load();
+    if (this.readState() !== "stalled" && this.readState() !== "failed") return;
+    this.host.nativeElement.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+    this.load();
   }
 
   private load(): void {
@@ -706,12 +708,6 @@ export class TripComponent {
           if (e.status === 404 || e.status === 403) this.readState.set("missing");
           else if (e.status === 401) this.readState.set("session");
           else this.readState.set("failed");
-          if (!this.data()) {
-            afterNextRender(() => {
-              if (generation !== this.loadGeneration || this.destroy.destroyed) return;
-              this.host.nativeElement.querySelector<HTMLElement>("h1")?.focus();
-            }, { injector: this.injector });
-          }
         },
       });
   }

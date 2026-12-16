@@ -1,20 +1,29 @@
 <main class="page travel-page">
   @let state = readState();
-  @if (!data()) {
-    @if (state === "missing") {
-      <h1 tabindex="-1">Trip unavailable</h1>
-      <a class="btn btn-primary" [uiReturnLink]="hallBack()">{{ hallBackLabel() }}</a>
-    } @else {
-      <ui-page-header
-        [backLabel]="hallBackLabel()"
-        [backLink]="hallBack()"
-        [backSource]="hallBack()"
-        title="Trip"
-      />
-      @if (state === "loading") {
-        <p class="trip-load" role="status" aria-label="Loading trip…">Loading trip…</p>
+  @let missing = state === "missing" && !data();
+  <ui-page-header
+    [backLabel]="missing ? undefined : hallBackLabel()"
+    [backLink]="hallBack()"
+    [backSource]="hallBack()"
+    [title]="data()?.title ?? (missing ? 'Trip unavailable' : 'Trip')"
+  >
+    @if (data(); as trip) {
+      <p>{{ trip.status }} · {{ trip.phase }}</p>
+      <p>{{ whenText(trip) }}</p>
+      @if (showSubtitle(trip.title, trip.cities)) {
+        <p class="muted">{{ trip.cities.join(" → ") }}</p>
       }
     }
+    <ng-container uiPageActions>
+      @if (data()) {
+        <ui-button variant="secondary" (clicked)="open('trip')">Edit trip</ui-button>
+      }
+    </ng-container>
+  </ui-page-header>
+  @if (missing) {
+    <a class="btn btn-primary" [uiReturnLink]="hallBack()">{{ hallBackLabel() }}</a>
+  } @else if (!data() && state === "loading") {
+    <p class="trip-load" role="status" aria-label="Loading trip…">Loading trip…</p>
   }
   @if (!editor) {
     @if (state === "failed" || state === "stalled") {
@@ -40,21 +49,6 @@
     <p class="save-status" role="status">{{ message() }}</p>
   }
   @if (data(); as trip) {
-    <ui-page-header
-      [backLabel]="hallBackLabel()"
-      [backLink]="hallBack()"
-      [backSource]="hallBack()"
-      [title]="trip.title"
-    >
-      <p>{{ trip.status }} · {{ trip.phase }}</p>
-      <p>{{ whenText(trip) }}</p>
-      @if (showSubtitle(trip.title, trip.cities)) {
-        <p class="muted">{{ trip.cities.join(" → ") }}</p>
-      }
-      <ui-button uiPageActions variant="secondary" (click)="open('trip')"
-        >Edit trip</ui-button
-      >
-    </ui-page-header>
     <div class="button-row">
       <ui-menu label="Add" icon="plus" align="start">
         <button type="button" uiMenuItem (select)="open('transport')">
