@@ -22,6 +22,7 @@ for (const view of views) {
       await expect(nav.getByRole('heading', { name: 'Account and security' })).toBeVisible();
       await expect(nav.getByRole('heading', { name: 'Preferences' })).toBeVisible();
       await expect(nav.getByRole('heading', { name: 'Connections' })).toBeVisible();
+      await expect(nav.getByRole('link', { name: 'About' })).toHaveCount(0);
       await expect(nav.getByRole('link', { name: 'Account', exact: true })).toHaveAttribute('href', '/settings/account');
       await expect(nav.getByRole('link', { name: 'Finance', exact: true })).toHaveAttribute('href', '/settings/finance');
       await expect(nav.getByRole('link', { name: 'Calendar subscriptions' })).toHaveAttribute('href', '/settings/calendars');
@@ -55,6 +56,19 @@ for (const view of views) {
     });
   });
 }
+
+test('an old About bookmark opens the Settings index and keeps Back usable', async ({ page }) => {
+  await page.goto('/hub');
+  await page.goto('/settings/about');
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(page).toHaveTitle('Settings');
+  await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Back to Hub' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('navigation', { name: 'Settings', exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/hub$/);
+});
 
 async function activate(link: Locator, touch: boolean): Promise<void> {
   if (touch) await link.tap();

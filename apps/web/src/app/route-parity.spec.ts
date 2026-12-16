@@ -143,6 +143,10 @@ describe('route parity', () => {
       expect(documentKind(`settings/${section.path}`)).withContext(section.path).toBe('private');
     }
     expect(documentKind('settings')).toBe('private');
+    expect(aliases['settings/about']).toBe('settings');
+    expect(registered.filter(route => route.path === 'settings/about')).toEqual([
+      { path: 'settings/about', kind: 'redirect', target: 'settings' },
+    ]);
     expect(documentKind('settings/not-a-section')).toBe('missing');
   });
 

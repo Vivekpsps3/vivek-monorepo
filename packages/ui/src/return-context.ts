@@ -133,7 +133,6 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   '/settings/travel': {},
   '/settings/calendars': {},
   '/settings/photos': {},
-  '/settings/about': {},
 };
 
 const financeAliases = new Set([
