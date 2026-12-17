@@ -489,22 +489,20 @@
     <h3 id="import-modal-title">Import from bank</h3>
 
     @if (importWorkflow.importStep === 'upload') {
-      <div class="import-instructions">
-        <strong>Import multiple bank CSVs</strong>
-        <ol>
-          <li>Export posted transactions as CSV from each bank.</li>
-          <li>Choose one or more files, then select the matching bank for each file. Supported banks: {{ importWorkflow.supportedImporterNames }}.</li>
-          <li>Preview all files. Nothing is saved until you confirm selected rows.</li>
-          <li>Check duplicates, transfers, card payments, refunds, and account labels before importing.</li>
-        </ol>
-      </div>
-      @if (importWorkflow.activeImportReceiptId && importWorkflow.reattachReceiptFilename) {
-        <p class="import-hint" role="status">Replacing the parse attempt for {{ importWorkflow.reattachReceiptFilename }} in receipt #{{ importWorkflow.activeImportReceiptId }}. Valid rows from other files in that receipt will be kept; choose the same bank and account for the corrected file.</p>
-      }
       <div class="form-group">
         <label for="import-file">Choose CSV files</label>
-        <input id="import-file" type="file" accept=".csv" multiple [disabled]="importWorkflow.importParsing" (change)="onImportFileSelected($event)" />
+        <input id="import-file" type="file" accept=".csv" multiple data-dialog-initial-focus
+          aria-describedby="import-file-help" [disabled]="importWorkflow.importParsing" (change)="onImportFileSelected($event)" />
+        <p id="import-file-help" class="import-hint">Preview your transactions before confirming what to save.</p>
       </div>
+      @if (importWorkflow.activeImportReceiptId && importWorkflow.reattachReceiptFilename) {
+        <p class="import-hint" role="status">Replace {{ importWorkflow.reattachReceiptFilename }} in receipt #{{ importWorkflow.activeImportReceiptId }} using the same bank and account. Valid rows from other files stay saved.</p>
+      }
+      <details class="import-help">
+        <summary tabindex="0">Supported banks and CSV formats</summary>
+        <p class="import-hint">Export posted transactions from your bank. Choose a format for each file.</p>
+        <p class="import-hint">{{ importWorkflow.supportedImporterNames }}</p>
+      </details>
       <div class="import-file-list">
         @for (entry of importWorkflow.importFiles; track entry.id) {
           <div class="import-file-entry">
@@ -519,7 +517,9 @@
               [options]="importBankSelectOptions"
               [disabled]="importWorkflow.importParsing"
               (valueChange)="importWorkflow.onImportBankSelectionChange(entry, $event)" />
-            <p class="import-hint">{{ importWorkflow.importBankHelp(entry.bank_slug) }}</p>
+            @if (entry.bank_slug) {
+              <p class="import-hint">{{ importWorkflow.importBankHelp(entry.bank_slug) }}</p>
+            }
             @if (entry.bank_slug === 'custom_csv') {
               <div class="import-csv-mapping">
                 <p class="import-hint">Detected {{ importWorkflow.delimiterLabel(entry) }} columns: {{ (entry.csv_headers || []).join(', ') || 'none yet' }}.</p>
@@ -740,6 +740,9 @@
                               <option value="transfer">Transfer</option>
                             </select>
                           </label>
+                          @if (row.kind === 'ambiguous_credit') {
+                            <span class="import-hint">Saved on import but excluded from totals until classified.</span>
+                          }
                         } @else {
                           <ui-badge [variant]="row.status === 'duplicate' ? 'default' : row.kind === 'refund' ? 'warning' : 'success'">{{ importWorkflow.importStatusLabel(row) }}</ui-badge>
                           @if (row.review_reason) { <span class="import-hint">{{ row.review_reason }}</span> }

@@ -38,7 +38,7 @@
 .month-hero,
 .import-file-entry,
 .category-tools,
-.import-instructions {
+#import-file {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
@@ -553,23 +553,21 @@ label.form-group,
   justify-content: center;
 }
 
-.import-instructions {
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--accent-glow) 36%, var(--surface-2));
-  padding: var(--space-4);
-  margin-bottom: var(--space-4);
+#import-file {
+  width: 100%;
+  min-height: 44px;
 }
 
-.import-instructions ol {
-  margin: var(--space-2) 0 0;
-  padding-left: 1.25rem;
-  color: var(--text-secondary);
+#import-file-help {
+  margin: 0;
+}
+
+.import-help summary {
+  cursor: pointer;
+  color: var(--accent);
   font-size: var(--text-sm);
-}
-
-.import-instructions li + li {
-  margin-top: var(--space-1);
+  padding-block: var(--space-3);
+  min-height: 44px;
 }
 
 .import-table-scroll {
