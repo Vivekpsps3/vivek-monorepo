@@ -37,6 +37,16 @@
 
 @media (max-width: 640px) {
   .year-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    margin-block: var(--space-3);
+  }
+
+  .year-stats div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+    overflow-wrap: anywhere;
   }
 }

@@ -2,6 +2,59 @@
   display: block;
   min-width: 0;
   max-width: 100%;
+  container-type: inline-size;
+}
+
+.month-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.month-picker :is(select, button) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.month-picker :focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.month-days {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(max(44px, 2.75rem), 1fr));
+}
+
+.month-days button {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+}
+
+.month-days button[aria-pressed="true"] { border-color: var(--accent); }
+
+.month-days .pixel { width: 14px; height: 14px; }
+
+@container (max-width: 20rem) {
+  .year-axis--month::before { writing-mode: vertical-rl; }
+}
+
+@container (max-width: 13rem) {
+  .year-months .year-axis--month[data-month]::before { content: attr(data-month); }
+  .year-grid__row .pixel[data-day] { min-height: .8rem; }
 }
 
 /* Labels read the cells' month and day metadata. Desktop is months down and
@@ -114,7 +167,7 @@
 
 @media (max-width: 640px) {
   .year-frame {
-    max-height: max(140px, calc(100dvh - var(--header-h) - 24rem));
+    max-height: max(200px, 51dvh);
     grid-template-rows: auto minmax(0, 1fr);
   }
 

@@ -9,7 +9,7 @@
   (shift)="shiftYear($event)"
 />
 
-<app-exact-date [value]="pickerValue()" (chosen)="submitDate($event)" />
+<app-exact-date class="year-picker" [value]="pickerValue()" (chosen)="submitDate($event)" />
 
 <ui-state
   [state]="screen()"
@@ -24,10 +24,11 @@
     @for (text of notices(); track text) {
       <p class="pixels-notice" role="status">{{ text }}</p>
     }
-    @if (stats(); as stats) {
-      <app-year-stats [stats]="stats" [financeStatus]="snapshot.financeStatus" />
-    }
     <div class="year-body">
+      @if (stats(); as stats) {
+        <app-year-stats [stats]="stats" [financeStatus]="snapshot.financeStatus" />
+      }
+      <app-color-by-toggle />
       @if (preferences.view() === 'table') {
         <app-year-table [days]="snapshot.days" [currentDate]="day()" (selected)="selectDay($event)" />
       } @else {

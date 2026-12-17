@@ -5,6 +5,7 @@ import { todayIsoDate } from '@vivek/browser';
 import { ReturnContext, UiStateComponent, returnPath, type HubCardState } from '@vivek/ui';
 import { atlasCoverageLines } from './atlas';
 import { AtlasNoteComponent } from './atlas-note.component';
+import { ColorByToggleComponent } from './color-by-toggle.component';
 import { DayDetailComponent } from './day-detail.component';
 import { ExactDateComponent } from './exact-date.component';
 import { PixelsLegendComponent } from './pixels-legend.component';
@@ -27,6 +28,7 @@ function yearKey(year: number): string {
   standalone: true,
   imports: [
     AtlasNoteComponent,
+    ColorByToggleComponent,
     DayDetailComponent,
     ExactDateComponent,
     PixelsLegendComponent,

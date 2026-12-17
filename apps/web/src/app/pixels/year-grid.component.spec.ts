@@ -22,6 +22,24 @@ describe('Year grid', () => {
     cell!.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
   }
 
+  it('uses the same dates and one selection for a month and the overview', () => {
+    const { el, fixture } = render({ year: 2024, phone: true, selected: '2024-02-28' });
+    const select = el.querySelector('select')!;
+    select.value = '2';
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(el.querySelectorAll('[data-month-date]').length).toBe(29);
+    expect(el.querySelector('[aria-pressed="true"]')?.getAttribute('data-month-date')).toBe('2024-02-28');
+    expect(el.querySelector('[aria-selected="true"]')?.getAttribute('data-date')).toBe('2024-02-28');
+    const picked = jasmine.createSpy('picked');
+    fixture.componentInstance.picked.subscribe(picked);
+    el.querySelector<HTMLButtonElement>('[data-month-date="2024-02-29"]')!.click();
+    fixture.detectChanges();
+    expect(picked).toHaveBeenCalledOnceWith('2024-02-29');
+    expect(el.querySelector('[data-month-date]')).toBeNull();
+    expect(select.value).toBe('0');
+  });
+
   it('includes leap day 2024-02-29 and omits 2100-02-29', () => {
     const leap = render({ year: 2024, today: '2024-01-31' });
     expect(leap.el.querySelectorAll('[role="gridcell"]').length).toBe(366);
