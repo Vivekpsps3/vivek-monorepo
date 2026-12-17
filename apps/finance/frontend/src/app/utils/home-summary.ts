@@ -122,7 +122,7 @@ export function firstSteps(s: {
   return [
     { id: 'balance', label: 'Add a balance', done: s.assets + s.liabilities > 0 },
     { id: 'holdings', label: 'Add holdings', done: s.holdings > 0 },
-    { id: 'activity', label: 'Add activity', done: s.transactions > 0 },
+    { id: 'activity', label: s.transactions ? 'Activity' : 'Import card activity', done: s.transactions > 0 },
     { id: 'recurring', label: 'Add pay and bills', done: s.jobIncomes + s.fixed + s.subs > 0 },
   ];
 }

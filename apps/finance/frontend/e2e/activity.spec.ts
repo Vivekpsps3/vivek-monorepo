@@ -21,6 +21,24 @@ const activitySeed = {
   ],
 };
 
+test('a zero-match type link recovers all rows and deleting the last one restores the checklist', async ({ page }) => {
+  const vault = await syntheticVault(page, { transactions: [activitySeed.transactions[1]] });
+  await vault.open('/spending?v=income&month=all');
+  await expect(page.getByText('Nothing matches these filters')).toBeVisible();
+  await expect(page.getByText('No transactions yet')).toHaveCount(0);
+  await page.locator('.empty-actions').getByRole('button', { name: 'Clear filters' }).click();
+  await expect(page).toHaveURL(url => !url.searchParams.has('v') && url.searchParams.get('month') === 'all');
+  const table = page.getByRole('table', { name: 'Transactions history' });
+  await expect(table).toContainText('HARDWARE STORE 22');
+  await table.getByRole('button', { name: 'Delete' }).click();
+  await page.getByRole('dialog', { name: 'Delete transaction?' }).getByRole('button', { name: 'Delete' }).click();
+  await expect(page.getByRole('heading', { name: 'No transactions yet' })).toBeVisible();
+  await expect(page.getByRole('searchbox')).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'Finance sections' }).getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(page.locator('.first-steps')).toContainText('0 of 4 done');
+  await expect(page.locator('.first-steps a')).toHaveCount(4);
+});
+
 function watchConsole(page: Page): string[] {
   const violations: string[] = [];
   page.on('console', message => {
@@ -100,6 +118,10 @@ for (const width of [390, 1280]) {
         await vault.open('/spending?t=activity&month=2026-09');
         await expect(page.getByText('No activity in September.', { exact: true })).toBeVisible();
         await expect(page.locator('.month-totals')).toHaveCount(0);
+        await expect(page.getByText('No transactions yet')).toHaveCount(0);
+        await expect(page.getByText('Nothing matches these filters')).toHaveCount(0);
+        await page.getByRole('button', { name: 'All months' }).click();
+        await expect(page.getByText('Corner Cafe').first()).toBeVisible();
         await expectCleanPage(page, violations);
       });
 

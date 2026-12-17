@@ -11,16 +11,8 @@
       </div>
     </div>
   }
+  @let steps = firstSteps;
   @if (!isLoading && !error && netWorth && isStarterState && !incomeOccurrences.length) {
-    <section class="home-empty" aria-labelledby="home-empty-title">
-      <h2 id="home-empty-title">Start with one number</h2>
-      <p>Add a balance, a holding, or this month's card activity. Home fills in as you go.</p>
-      <div class="home-empty__actions">
-        <a class="home-empty__primary" routerLink="/finance/have">Add a balance</a>
-        <a class="home-empty__secondary" routerLink="/finance/imports" [queryParams]="{ start: 'bank' }">Import card activity</a>
-      </div>
-    </section>
-
     <ng-container *ngTemplateOutlet="firstStepsTpl" />
   } @else if (!isLoading && !error && netWorth) {
     <nav class="home-overview" aria-label="Home overview">
@@ -58,7 +50,7 @@
       } @else {
         <div class="home-tile home-tile--balance home-tile--empty">
           <span class="home-tile__topline">Net worth</span>
-          <p class="home-empty__line">No balances yet. <a routerLink="/finance/have">Add a balance</a></p>
+          <p class="home-empty__line">No balances yet. @if (!steps.visible) { <a routerLink="/finance/have">Add a balance</a> }</p>
         </div>
       }
 
@@ -136,7 +128,7 @@
       </ui-card>
     }
 
-    @if (showFirstSteps) {
+    @if (steps.visible) {
       <ng-container *ngTemplateOutlet="firstStepsTpl" />
     }
 
@@ -163,21 +155,24 @@
     <section class="first-steps" aria-labelledby="first-steps-title">
       <div class="first-steps__head">
         <h2 id="first-steps-title">First steps</h2>
-        <span class="first-steps__progress">{{ firstStepsDoneCount }} of 4 done</span>
+        <span class="first-steps__progress">{{ steps.done }} of {{ steps.rows.length }} done</span>
         @if (!isStarterState) {
           <button type="button" class="first-steps__hide" (click)="hideFirstSteps()">Hide</button>
         }
       </div>
       <ol class="first-steps__list">
-        @for (step of firstStepRows; track step.id) {
+        @for (step of steps.rows; track step.id) {
           <li [class.done]="step.done">
             @if (step.done) {
-              <!-- K1 seam: <ui-icon name="check" size="sm" /> goes here once K1's icon set lands on main. -->
+              <ui-icon name="check" size="sm" />
               <span>{{ step.label }}</span>
               <span class="first-steps__state">Done</span>
             } @else {
-              <span class="first-steps__ring" aria-hidden="true"></span>
-              <a [routerLink]="stepLink(step.id).path" [queryParams]="stepLink(step.id).params">{{ step.label }}</a>
+              @let link = stepLink(step.id);
+              <a [routerLink]="link.path" [queryParams]="link.params">
+                {{ step.label }}
+                <span aria-hidden="true">→</span>
+              </a>
             }
           </li>
         }

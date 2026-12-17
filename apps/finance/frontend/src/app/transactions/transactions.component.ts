@@ -264,7 +264,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
       this.retryRows$,
     ).pipe(
       switchMap(() => {
-        if (!this.allTransactionsLoaded) this.listLoading = true;
+        if (!this.allTransactionsLoaded || !this.allTransactions.length) this.listLoading = true;
         this.applyFilterAndSort();
         return this.financeService.getAllTransactions().pipe(catchError(() => of(null)));
       }),
@@ -274,6 +274,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
       this.allTransactionsLoaded = true;
       if (rows) {
         this.allTransactions = rows;
+        if (!rows.length) this.filtersOpen = false;
         this.listError = '';
         this.openRouteTransactionIfReady();
       } else {
@@ -361,11 +362,12 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
     this.applyFilterAndSort();
   }
 
-  private syncQueryParams(replaceUrl = false): void {
+  private syncQueryParams(replaceUrl = false, clearType = false): void {
     if (this.historyOnly) return;
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {
+        ...(clearType ? { v: null } : {}),
         q: this.searchTerm.trim() || null,
         month: this.summaryMonth || 'all',
         account: this.accountFilter || null,
@@ -465,7 +467,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
   get hasNarrowingFilters(): boolean {
     return !!(this.searchTerm || this.categoryFilter || this.merchantFilter || this.accountFilter
       || this.receiptFilter || this.tripFilter || this.fromDate || this.throughDate || this.selectedCalendarDate
-      || (!this.embedded && this.activityView !== 'all'));
+      || this.activityView !== 'all');
   }
 
   get periodEyebrow(): string {
@@ -577,6 +579,16 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
 
   private get activityRows(): Transaction[] {
     return this.allTransactionsLoaded || this.allTransactions.length ? this.allTransactions : this.transactions;
+  }
+
+  get hasActivityRows(): boolean {
+    return this.activityRows.length > 0;
+  }
+
+  /** A partial page or a failed read cannot establish an empty ledger. */
+  get ledgerEmpty(): boolean {
+    return this.active && this.allTransactionsLoaded && !this.listLoading && !this.listError
+      && !this.loading && !this.allTransactions.length;
   }
 
   get matchingTransactions(): Transaction[] {
@@ -875,12 +887,13 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
     this.fromDate = '';
     this.throughDate = '';
     this.selectedCalendarDate = null;
-    this.applyFilters();
+    this.visibleRowCount = this.pageSize;
+    this.syncQueryParams(false, true);
+    this.applyFilterAndSort();
   }
 
   get hasActiveFilters(): boolean {
-    return !!(this.searchTerm || this.categoryFilter || this.merchantFilter || this.accountFilter || this.receiptFilter
-      || this.tripFilter || this.summaryMonth || this.fromDate || this.throughDate || this.selectedCalendarDate);
+    return !!this.summaryMonth || this.hasNarrowingFilters;
   }
 
   filtersOpen = false;
@@ -889,11 +902,12 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
     summary?.nativeElement.focus();
   }
 
+  @ViewChild('emptyHeading') emptyHeading?: ElementRef<HTMLElement>;
   @ViewChild('filterToggle') filterToggle?: ElementRef<HTMLButtonElement>;
 
   get panelFilterCount(): number {
     let count = 0;
-    if (!this.embedded && this.activityView !== 'all') count += 1;
+    if (this.activityView !== 'all') count += 1;
     if (this.categoryFilter) count += 1;
     if (this.merchantFilter) count += 1;
     if (this.accountFilter) count += 1;
@@ -906,7 +920,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
 
   get filterChips(): { key: string; label: string }[] {
     const chips: { key: string; label: string }[] = [];
-    if (!this.embedded && this.activityView !== 'all') {
+    if (this.activityView !== 'all') {
       chips.push({ key: 'type', label: `Type: ${this.activityView === 'spending' ? 'Spending' : 'Income'}` });
     }
     if (this.categoryFilter) {
@@ -1208,7 +1222,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
         this.showRowRecovery(() => this.toastService.success('Transaction deleted', () => this.restoreTransaction(backup, session)));
         requestAnimationFrame(() => {
           if (this.isCurrent(session) && document.activeElement === document.body) {
-            this.filterToggle?.nativeElement.focus({ preventScroll: true });
+            (this.filterToggle ?? this.emptyHeading)?.nativeElement.focus({ preventScroll: true });
           }
         });
       },

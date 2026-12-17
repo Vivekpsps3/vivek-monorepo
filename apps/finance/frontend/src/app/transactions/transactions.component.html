@@ -3,6 +3,12 @@
     [embedded]="embedded"
     [title]="typeFilter === 'income' ? 'Income' : typeFilter === 'expense' ? 'Spending' : 'Activity'">
 
+    @if (!historyOnly && ledgerEmpty) {
+      <h2 #emptyHeading tabindex="-1" class="empty-ledger">No transactions yet</h2>
+      @if (hasNarrowingFilters) {
+        <ui-button variant="ghost" size="sm" (clicked)="clearFilters()">Clear filters</ui-button>
+      }
+    }
     <div uiPageActions class="header-actions">
       @if (historyOnly) {
         <ui-button variant="secondary" [disabled]="importWorkflow.receiptBusy" (clicked)="openImportModal()">Import</ui-button>
@@ -23,6 +29,18 @@
     }
     <ng-container *ngTemplateOutlet="receiptHistory" />
   } @else {
+  @if (listError) {
+    <div class="activity-load-error" role="alert">
+      <span>{{ listError }}</span>
+      <ui-button variant="secondary" size="sm" (clicked)="retryActivityLoad()">Try again</ui-button>
+    </div>
+  } @else if (loading || listLoading) {
+    <div class="loading-overlay" role="status">
+      <span class="spinner-inline" aria-hidden="true"></span> Loading transactions…
+    </div>
+  }
+
+  @if (hasActivityRows || typeFilter === 'income') {
   <section class="month-hero" aria-labelledby="period-eyebrow">
     <p class="section-eyebrow" id="period-eyebrow">{{ periodEyebrow }}</p>
     <div class="month-summary-row">
@@ -124,6 +142,9 @@
     </ui-card>
   }
 
+  }
+
+  @if (hasActivityRows) {
   <ui-card [title]="'History'">
     <div class="table-actions table-actions--toolbar">
       <input name="searchTerm"
@@ -199,12 +220,6 @@
           </button></li>
         }
       </ul>
-    }
-    @if (listError) {
-      <div class="activity-load-error" role="alert">
-        <span>{{ listError }}</span>
-        <ui-button variant="secondary" size="sm" (clicked)="retryActivityLoad()">Try again</ui-button>
-      </div>
     }
 
     <details class="category-tools">
@@ -313,10 +328,6 @@
       </datalist>
     </details>
 
-    <div *ngIf="loading || listLoading" class="loading-overlay" role="status">
-      <span class="spinner-inline" aria-hidden="true"></span> Loading transactions…
-    </div>
-
     @if (filteredTransactions.length > 0) {
       <p class="list-hint" role="status">
         {{ filteredTransactions.length }} shown of {{ matchingTransactions.length }}@if (hasNarrowingFilters) { matching }
@@ -403,24 +414,16 @@
     }
 
     <ng-template #empty>
-      @if (!loading && !listLoading && !listError) {
-        @if (hasActiveFilters && allTransactions.length) {
-          <ui-empty-state message="Nothing matches these filters">
-            <div class="empty-actions">
-              <ui-button variant="secondary" (clicked)="clearFilters()">Clear filters</ui-button>
-            </div>
-          </ui-empty-state>
-        } @else {
-        <ui-empty-state [title]="'No transactions yet'" message="Import a card statement or add one by hand.">
+      @if (!loading && !listLoading && !listError && hasNarrowingFilters) {
+        <ui-empty-state message="Nothing matches these filters">
           <div class="empty-actions">
-            <ui-button variant="primary" (clicked)="openImportModal()">Import</ui-button>
-            <ui-button variant="secondary" (clicked)="openAddModal()">Add transaction</ui-button>
+            <ui-button variant="secondary" (clicked)="clearFilters()">Clear filters</ui-button>
           </div>
         </ui-empty-state>
-        }
       }
     </ng-template>
   </ui-card>
+  }
   }
 </div>
 

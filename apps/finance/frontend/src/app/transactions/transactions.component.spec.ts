@@ -182,6 +182,27 @@ describe('Transactions multi-file import UI', () => {
     expect(component.importFiles).toEqual([]);
   });
 
+  it('only offers the empty ledger after a successful full read and keeps history available', () => {
+    component.closeImportModal();
+    const pending = new Subject<never[]>();
+    finance.getAllTransactions.and.returnValues(pending, of([]));
+    component.retryActivityLoad();
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.textContent).toContain('Loading transactions');
+    expect(host.querySelector('.empty-ledger')).toBeNull();
+    pending.error(new Error('offline'));
+    fixture.detectChanges();
+    expect(host.textContent).toContain('Activity could not load');
+    expect(host.querySelector('.empty-ledger')).toBeNull();
+    button('Try again').click();
+    fixture.detectChanges();
+    expect(host.querySelector('.empty-ledger')?.textContent).toContain('No transactions yet');
+    expect(host.querySelector('.import-history-link')).not.toBeNull();
+    expect(host.querySelector('.month-hero, .category-tools, .search-input, .filter-toggle')).toBeNull();
+    expect(host.textContent).not.toContain('Export CSV');
+  });
+
   it('shows scheduled work income beside recorded income and reconciles the aggregate overlap', () => {
     component.closeImportModal();
     component.typeFilter = 'income';
