@@ -60,7 +60,7 @@ test.describe('Optional chapter quests', () => {
       await activate(page, entrance, touch);
 
       const quests = page.locator('app-town-quests');
-      const record = quests.getByRole('button', { name: 'Record Enter Home', exact: true });
+      const record = quests.getByRole('button', { name: 'Mark step complete — Enter Home', exact: true });
       await expect(record).toBeVisible();
       const beforeLife = await lifeSnapshot(page);
       const beforeTown = await (await page.request.get('/api/town?tz=America/Los_Angeles')).json();
@@ -69,17 +69,21 @@ test.describe('Optional chapter quests', () => {
       expect(recordBox?.height).toBeGreaterThanOrEqual(44);
       await info.attach(`quests-${width}-${theme}`, { body: await page.screenshot(), contentType: 'image/png' });
       await activate(page, record, touch);
-      const confirmation = quests.getByRole('heading', { name: 'Record Enter Home?' });
+      const confirmation = quests.getByRole('heading', { name: 'Complete “Enter Home”?' });
       await expect(confirmation).toBeFocused();
       const cancel = quests.getByRole('button', { name: 'Cancel', exact: true });
       const cancelBox = await cancel.boundingBox();
       expect(cancelBox?.height).toBeGreaterThanOrEqual(44);
       await info.attach(`confirm-${width}-${theme}`, { body: await page.screenshot(), contentType: 'image/png' });
-      await activate(page, cancel, touch);
+      await expect(cancel).toBeInViewport();
+      await expect(confirmation).toBeInViewport();
+      await expect(quests.locator('[data-step="enter-home"] section')).toContainText('10 Stamps');
+      if (touch) await activate(page, cancel, touch);
+      else await page.keyboard.press('Escape');
       await expect(record).toBeFocused();
       await activate(page, record, touch);
       await activate(page, quests.getByRole('button', { name: 'Confirm step', exact: true }), touch);
-      await expect(quests.getByText('Recorded once.')).toBeFocused();
+      await expect(quests.getByRole('button', { name: 'Mark step complete — Place a starter item' })).toBeFocused();
       const home = quests.locator('[data-quest="make-a-home"]');
       await expect(home).toHaveAttribute('data-completed', '1');
       await expect(quests.locator('main')).toHaveAttribute('data-revision', '1');
@@ -105,7 +109,7 @@ test.describe('Optional chapter quests', () => {
       await expect(home).toHaveAttribute('data-completed', '1');
       await expect(quests.locator('main')).toHaveAttribute('data-revision', '1');
 
-      await activate(page, quests.getByRole('button', { name: 'Record Meet the librarian', exact: true }), touch);
+      await activate(page, quests.getByRole('button', { name: 'Mark step complete — Meet the librarian', exact: true }), touch);
       await activate(page, quests.getByRole('button', { name: 'Confirm step', exact: true }), touch);
       const sample = quests.getByRole('button', { name: 'Use Sample shelf item', exact: true });
       await expect(sample).toBeVisible();
@@ -157,10 +161,10 @@ test.describe('Optional chapter quests', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/town/quests');
     const quests = page.locator('app-town-quests');
-    await quests.getByRole('button', { name: 'Record Enter Home', exact: true }).click();
+    await quests.getByRole('button', { name: 'Mark step complete — Enter Home', exact: true }).click();
     await quests.getByRole('button', { name: 'Confirm step', exact: true }).click();
     await expect(quests.getByRole('button', { name: 'Retry step', exact: true })).toBeVisible();
-    await expect(quests.getByRole('heading', { name: 'Record Enter Home?' })).toBeVisible();
+    await expect(quests.getByRole('heading', { name: 'Complete “Enter Home”?' })).toBeVisible();
     await quests.getByRole('button', { name: 'Retry step', exact: true }).click();
     await expect(quests.locator('[data-quest="make-a-home"]')).toHaveAttribute('data-completed', '1');
     await expect(quests.locator('main')).toHaveAttribute('data-revision', '1');
@@ -189,7 +193,7 @@ test.describe('Optional chapter quests', () => {
     await expect(quests.getByText('0 of 3')).toHaveCount(0);
     await page.unroute(/\/api\/town\/quests(?:\?|$)/);
     await quests.getByRole('button', { name: 'Retry', exact: true }).click();
-    await expect(quests.getByRole('button', { name: 'Record Enter Home', exact: true })).toBeVisible();
+    await expect(quests.getByRole('button', { name: 'Mark step complete — Enter Home', exact: true })).toBeVisible();
   });
 
   test('a ready library records the saved action without showing its title', async ({ page }) => {
@@ -208,11 +212,11 @@ test.describe('Optional chapter quests', () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/town/quests');
     const quests = page.locator('app-town-quests');
-    await quests.getByRole('button', { name: 'Record Meet the librarian', exact: true }).click();
+    await quests.getByRole('button', { name: 'Mark step complete — Meet the librarian', exact: true }).click();
     await quests.getByRole('button', { name: 'Confirm step', exact: true }).click();
     await expect(quests.getByText('Sample book')).toHaveCount(0);
     const posted = page.waitForRequest(request => request.method() === 'POST' && request.url().includes('/api/town/quests/steps'));
-    await quests.getByRole('button', { name: 'Record Inspect a saved item', exact: true }).click();
+    await quests.getByRole('button', { name: 'Mark step complete — Inspect a saved item', exact: true }).click();
     await quests.getByRole('button', { name: 'Confirm step', exact: true }).click();
     expect(((await posted).postDataJSON() as { action_id: string }).action_id).toBe('find-your-shelves:inspect-saved');
     await expect(quests.getByText('Sample book')).toHaveCount(0);
@@ -227,7 +231,7 @@ test.describe('Optional chapter quests', () => {
     await page.addInitScript(() => localStorage.setItem('suite-theme', 'dark'));
     await page.goto('/town/quests');
     const quests = page.locator('app-town-quests');
-    await quests.getByRole('button', { name: 'Record Meet the librarian', exact: true }).click();
+    await quests.getByRole('button', { name: 'Mark step complete — Meet the librarian', exact: true }).click();
     await quests.getByRole('button', { name: 'Confirm step', exact: true }).click();
     await expect(quests.getByText('The library is locked')).toBeVisible();
     await expect(quests.getByRole('button', { name: 'Use Sample shelf item', exact: true })).toBeVisible();
@@ -247,14 +251,14 @@ test.describe('Optional chapter quests', () => {
   async function finishChapters(page: Page, quests: ReturnType<Page['locator']>, touch: boolean, sample: boolean): Promise<void> {
     const saved = sample
       ? ['Use Sample shelf item', 'Use Sample harbor trip', 'Use Sample memory']
-      : ['Record Inspect a saved item', 'Record Inspect a saved trip', 'Record Inspect a saved memory'];
+      : ['Mark step complete — Inspect a saved item', 'Mark step complete — Inspect a saved trip', 'Mark step complete — Inspect a saved memory'];
     const chapters: { id: string; keepsake: string; steps: string[] }[] = [
-      { id: 'make-a-home', keepsake: 'paper-house postcard', steps: ['Record Enter Home', 'Record Place a starter item', 'Record Save the layout'] },
-      { id: 'find-your-shelves', keepsake: 'library seal', steps: ['Record Meet the librarian', saved[0], 'Record Choose a shelf display'] },
-      { id: 'across-the-harbor', keepsake: 'harbor postcard', steps: ['Record Meet the travel keeper', saved[1], 'Record Ring the model ferry bell'] },
-      { id: 'a-place-to-play', keepsake: 'arcade pennant', steps: ['Record Visit the Arcade', 'Record Finish either game', 'Record Inspect its score'] },
-      { id: 'light-the-square', keepsake: 'brass civic seal', steps: ['Record Meet the treasurer', 'Record Inspect the rules board', 'Record Place a lantern'] },
-      { id: 'your-own-little-world', keepsake: 'night-sky print', steps: ['Record Meet the residents', 'Record Customize two rooms', saved[2]] },
+      { id: 'make-a-home', keepsake: 'paper-house postcard', steps: ['Mark step complete — Enter Home', 'Mark step complete — Place a starter item', 'Mark step complete — Save the layout'] },
+      { id: 'find-your-shelves', keepsake: 'library seal', steps: ['Mark step complete — Meet the librarian', saved[0], 'Mark step complete — Choose a shelf display'] },
+      { id: 'across-the-harbor', keepsake: 'harbor postcard', steps: ['Mark step complete — Meet the travel keeper', saved[1], 'Mark step complete — Ring the model ferry bell'] },
+      { id: 'a-place-to-play', keepsake: 'arcade pennant', steps: ['Mark step complete — Visit the Arcade', 'Mark step complete — Finish either game', 'Mark step complete — Inspect its score'] },
+      { id: 'light-the-square', keepsake: 'brass civic seal', steps: ['Mark step complete — Meet the treasurer', 'Mark step complete — Inspect the rules board', 'Mark step complete — Place a lantern'] },
+      { id: 'your-own-little-world', keepsake: 'night-sky print', steps: ['Mark step complete — Meet the residents', 'Mark step complete — Customize two rooms', saved[2]] },
     ];
     for (const [index, chapter] of chapters.entries()) {
       for (const name of chapter.steps) await record(page, quests, name, touch);
@@ -366,12 +370,12 @@ test.describe('Optional chapter quests', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/town/quests');
     const quests = page.locator('app-town-quests');
-    await record(page, quests, 'Record Enter Home', false);
-    await record(page, quests, 'Record Place a starter item', false);
-    await quests.getByRole('button', { name: 'Record Save the layout', exact: true }).click();
+    await record(page, quests, 'Mark step complete — Enter Home', false);
+    await record(page, quests, 'Mark step complete — Place a starter item', false);
+    await quests.getByRole('button', { name: 'Mark step complete — Save the layout', exact: true }).click();
     await quests.getByRole('button', { name: 'Confirm step', exact: true }).click();
     await expect(quests.getByRole('button', { name: 'Retry step', exact: true })).toBeVisible();
-    await expect(quests.getByRole('heading', { name: 'Record Save the layout?' })).toBeVisible();
+    await expect(quests.getByRole('heading', { name: 'Complete “Save the layout”?' })).toBeVisible();
     await expect(quests.locator('[data-keepsake="paper-house-postcard"]')).toHaveCount(0);
     expect((await (await page.request.get('/api/town/stamps')).json()).balance).toBe(0);
     await quests.getByRole('button', { name: 'Retry step', exact: true }).click();

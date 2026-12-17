@@ -21,7 +21,6 @@ interface QuestConfirmation {
   readonly stepId: string;
   readonly actionId: string;
   readonly expectedRevision: number;
-  readonly label: string;
   readonly sample: boolean;
 }
 
@@ -47,6 +46,7 @@ export class QuestsComponent {
   protected readonly loading = signal(false);
   protected readonly busy = signal(false);
   protected readonly loadError = signal(false);
+  protected readonly feedbackStep = signal<string | null>(null);
   protected readonly notice = signal('');
   protected readonly error = signal('');
   protected readonly confirmation = signal<QuestConfirmation | null>(null);
@@ -110,17 +110,17 @@ export class QuestsComponent {
   protected choose(quest: QuestView, step: QuestStepView): void {
     const current = this.journal();
     const offer = this.offer(quest, step);
-    if (!current || this.busy() || this.confirmation() || (offer !== 'record' && offer !== 'sample')) return;
+    if (!current || this.loading() || this.busy() || this.confirmation() || (offer !== 'record' && offer !== 'sample')) return;
     const actionId = offer === 'sample' ? step.sample_action_id : step.action_id;
     if (!actionId) return;
     this.error.set('');
+    this.feedbackStep.set(null);
     this.notice.set('');
     this.confirmation.set({
       questId: quest.id,
       stepId: step.id,
       actionId,
       expectedRevision: current.revision,
-      label: step.label,
       sample: offer === 'sample',
     });
     this.focus('#quest-confirmation');
@@ -130,6 +130,7 @@ export class QuestsComponent {
     if (this.busy()) return;
     const choice = this.confirmation();
     this.confirmation.set(null);
+    this.feedbackStep.set(null);
     this.error.set('');
     if (choice) this.focus(`#quest-step-${choice.questId}-${choice.stepId}`);
   }
@@ -138,6 +139,7 @@ export class QuestsComponent {
     const choice = this.confirmation();
     if (!choice || this.busy() || this.owner === null) return;
     const generation = this.generation;
+    this.feedbackStep.set(`quest-step-${choice.questId}-${choice.stepId}`);
     this.busy.set(true);
     this.api.recordQuestStep({
       quest_id: choice.questId,
@@ -153,7 +155,9 @@ export class QuestsComponent {
         this.confirmation.set(null);
         this.error.set('');
         this.notice.set(notice);
-        this.focus('#quest-notice');
+        const chapter = journal.quests.find(item => item.id === choice.questId);
+        const next = chapter?.steps.find(step => !step.recorded_action);
+        this.focus(chapter && next ? '#' + this.stepButtonId(chapter, next) : '#quest-notice', '#quest-notice');
       },
       error: (failure: unknown) => {
         if (generation !== this.generation) return;
@@ -243,6 +247,7 @@ export class QuestsComponent {
     this.busy.set(false);
     this.loadError.set(false);
     this.confirmation.set(null);
+    this.feedbackStep.set(null);
     this.notice.set('');
     this.error.set('');
     this.library.set('loading');
@@ -250,11 +255,14 @@ export class QuestsComponent {
     this.memory.set('loading');
   }
 
-  private focus(selector: string): void {
+  private focus(selector: string, fallback?: string): void {
     const generation = this.generation;
     afterNextRender(() => {
       if (generation !== this.generation || this.destroy.destroyed) return;
-      this.host.nativeElement.querySelector<HTMLElement>(selector)?.focus();
+      const host = this.host.nativeElement;
+      const target = host.querySelector<HTMLElement>(selector) ?? (fallback ? host.querySelector<HTMLElement>(fallback) : null);
+      target?.focus();
+      if (selector === '#quest-confirmation') target?.parentElement?.scrollIntoView({ block: 'nearest' });
     }, { injector: this.injector });
   }
 }
