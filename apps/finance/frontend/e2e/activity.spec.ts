@@ -121,7 +121,7 @@ for (const width of [390, 1280]) {
         await expect(page.getByText('No transactions yet')).toHaveCount(0);
         await expect(page.getByText('Nothing matches these filters')).toHaveCount(0);
         await page.getByRole('button', { name: 'All months' }).click();
-        await expect(page.getByText('Corner Cafe').first()).toBeVisible();
+        await expect(page.getByRole('table', { name: 'Transactions history' })).toContainText('Corner Cafe');
         await expectCleanPage(page, violations);
       });
 

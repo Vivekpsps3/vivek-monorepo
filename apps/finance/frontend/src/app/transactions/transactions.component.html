@@ -88,7 +88,7 @@
   </section>
 
   @if (typeFilter === 'income') {
-    <ui-card [title]="'Work income'">
+    <ui-card title="Work income" [headingLevel]="2">
 
       @let cashflow = workIncomeSummary;
       @if (workIncomeLoading) {
@@ -143,7 +143,7 @@
   }
 
   @if (hasActivityRows) {
-  <ui-card [title]="'History'">
+  <ui-card title="History" [headingLevel]="2">
     <div class="table-actions table-actions--toolbar">
       <input name="searchTerm"
         type="search"
