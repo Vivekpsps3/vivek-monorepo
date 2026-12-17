@@ -19,9 +19,11 @@
 </ui-card>
 <ui-card>
   <h2>Your data</h2>
-  <p>CSV exports are available in Finance. Unlock your vault to download them.</p>
-  <p><a routerLink="/finance/spending">Export transaction CSV</a></p>
-  <p><a routerLink="/finance/portfolio">Export portfolio CSV</a></p>
+  <p>Review the scope in Finance before downloading an unencrypted CSV.</p>
+  <div class="exports">
+    <ui-button variant="secondary" href="/finance/imports" [state]="returns.link('/settings/account')" [queryParams]="{ start: 'activity-export' }" label="Open activity export" />
+    <ui-button variant="secondary" href="/finance/imports" [state]="returns.link('/settings/account')" [queryParams]="{ start: 'holdings-export' }" label="Open holdings export" />
+  </div>
   <h3>Security and encrypted backups</h3>
   <a routerLink="/settings/finance" [state]="returns.continueSettings()">Change your vault passphrase, manage locks, or back up and restore encrypted data</a>
 </ui-card>

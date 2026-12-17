@@ -38,7 +38,7 @@ import {
   TransactionCreate,
 } from '../models/transaction.model';
 import { ConfirmService, SESSION_CONTEXT, ToastService, failureCopy, isReturnDate, type ConfirmState } from '@vivek/ui';
-import { readLockEpoch } from '../crypto/dek-holder';
+import { hasDek, readLockEpoch } from '../crypto/dek-holder';
 import { bindLockSnapshots } from '../crypto/lock-finance';
 import { normalizeTripId, tripTagChoices, type TripTagHome } from './trip-tag';
 import { downloadCsv, formatDate, plural } from '@vivek/browser';
@@ -197,6 +197,8 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
   private consumedEditLink = '';
   private datedAddLink: string | null = null;
 
+  private readonly exportSession: number;
+
   constructor(
     private financeService: FinanceService,
     private toastService: ToastService,
@@ -206,7 +208,9 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
     private router: Router,
     readonly importWorkflow: TransactionsImportWorkflow,
     readonly transactionEditor: TransactionsEditorWorkflow,
-  ) {}
+  ) {
+    this.exportSession = financeService.sessionToken;
+  }
 
   private currentMonthKey(): string {
     const now = new Date();
@@ -306,6 +310,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
 
   private applyRouteQuery(params: any): void {
     if (this.historyOnly) {
+      this.summaryMonth = '';
       const reattach = params.get('reattach') || '';
       this.reattachReceiptId = /^\d{1,16}$/.test(reattach) ? Number(reattach) : null;
       this.reattachReceiptFilename = params.get('reattach_file') || null;
@@ -1260,6 +1265,7 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   exportToCsv() {
+    if (!hasDek() || !this.isCurrent(this.exportSession) || this.listLoading || this.listError) return;
     downloadCsv(
       'transactions.csv',
       ['Date', 'Type', 'Account', 'Category', 'Description', 'Amount'],

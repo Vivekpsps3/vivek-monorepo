@@ -6,7 +6,8 @@
     <div uiPageActions class="header-actions">
       @if (historyOnly) {
         <ui-button variant="secondary" [disabled]="importWorkflow.receiptBusy" (clicked)="openImportModal()">Import</ui-button>
-        <ui-button variant="secondary" (clicked)="exportToCsv()">Export activity CSV</ui-button>
+        <ui-button variant="secondary" data-export="activity-export" describedBy="activity-export-scope"
+          [ariaDisabled]="listLoading || !!listError" (clicked)="exportToCsv()">Export activity CSV</ui-button>
       } @else {
         <ui-button variant="primary" (clicked)="openAddModal()">Add transaction</ui-button>
         <ui-button variant="secondary" (clicked)="openImportModal()">Import</ui-button>
@@ -18,6 +19,7 @@
   @if (historyOnly) {
     @if (listError) {
       <p class="import-error" role="alert">{{ listError }}</p>
+      <ui-button variant="secondary" (clicked)="retryActivityLoad()">Retry activity</ui-button>
     }
     <ng-container *ngTemplateOutlet="receiptHistory" />
   } @else {
