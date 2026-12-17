@@ -9,7 +9,7 @@ from datetime import UTC, date, datetime
 from typing import Any, NamedTuple, NoReturn
 
 from fastapi import HTTPException
-from sqlalchemy import and_, func, or_
+from sqlalchemy import and_, case, func, or_
 from sqlalchemy.orm import Session, aliased, contains_eager, joinedload
 
 from apps.media.backend.models import (
@@ -333,17 +333,13 @@ def _library_show_progress(db: Session, user_id: int, catalog_ids: list[int]) ->
     return found
 
 
-def _saved_child_ids(db: Session, user_id: int, artist_ids: list[int]) -> dict[int, set[int]]:
-    """Distinct saved album and song entries under these artists. This user's rows only."""
-    found: dict[int, set[int]] = {artist_id: set() for artist_id in artist_ids}
-    if not artist_ids:
-        return found
+def _saved_child_links(db: Session, user_id: int, artist_ids: list[int] | None = None):
+    """Membership edges, including tracks whose parent album is not saved."""
     albums = (
-        db.query(MusicLink.parent_catalog_id, UserEntry.id)
+        db.query(MusicLink.parent_catalog_id.label("artist_id"), UserEntry.id.label("entry_id"))
         .join(UserEntry, UserEntry.catalog_id == MusicLink.child_catalog_id)
         .join(CatalogItem, CatalogItem.id == UserEntry.catalog_id)
         .filter(
-            MusicLink.parent_catalog_id.in_(artist_ids),
             MusicLink.relation.in_(_ALBUM_RELATIONS),
             UserEntry.user_id == user_id,
             CatalogItem.kind == "album",
@@ -351,12 +347,11 @@ def _saved_child_ids(db: Session, user_id: int, artist_ids: list[int]) -> dict[i
     )
     track_link = aliased(MusicLink)
     through_albums = (
-        db.query(MusicLink.parent_catalog_id, UserEntry.id)
+        db.query(MusicLink.parent_catalog_id.label("artist_id"), UserEntry.id.label("entry_id"))
         .join(track_link, track_link.parent_catalog_id == MusicLink.child_catalog_id)
         .join(UserEntry, UserEntry.catalog_id == track_link.child_catalog_id)
         .join(CatalogItem, CatalogItem.id == UserEntry.catalog_id)
         .filter(
-            MusicLink.parent_catalog_id.in_(artist_ids),
             MusicLink.relation.in_(_ALBUM_RELATIONS),
             track_link.relation.in_(_TRACK_RELATIONS),
             UserEntry.user_id == user_id,
@@ -364,17 +359,28 @@ def _saved_child_ids(db: Session, user_id: int, artist_ids: list[int]) -> dict[i
         )
     )
     direct = (
-        db.query(MusicLink.parent_catalog_id, UserEntry.id)
+        db.query(MusicLink.parent_catalog_id.label("artist_id"), UserEntry.id.label("entry_id"))
         .join(UserEntry, UserEntry.catalog_id == MusicLink.child_catalog_id)
         .join(CatalogItem, CatalogItem.id == UserEntry.catalog_id)
         .filter(
-            MusicLink.parent_catalog_id.in_(artist_ids),
             MusicLink.relation == _DIRECT_TRACK,
             UserEntry.user_id == user_id,
             CatalogItem.kind == "track",
         )
     )
-    for parent_id, entry_id in albums.union_all(through_albums).union_all(direct).all():
+    links = [albums, through_albums, direct]
+    if artist_ids is not None:
+        links = [link.filter(MusicLink.parent_catalog_id.in_(artist_ids)) for link in links]
+    return links
+
+
+def _saved_child_ids(db: Session, user_id: int, artist_ids: list[int]) -> dict[int, set[int]]:
+    """Distinct saved album and song entries under these artists. This user's rows only."""
+    found: dict[int, set[int]] = {artist_id: set() for artist_id in artist_ids}
+    if not artist_ids:
+        return found
+    albums, through, direct = _saved_child_links(db, user_id, artist_ids)
+    for parent_id, entry_id in albums.union_all(through, direct):
         if parent_id in found:
             found[parent_id].add(entry_id)
     return found
@@ -385,24 +391,6 @@ def _saved_child_counts(db: Session, user_id: int, artist_ids: list[int]) -> dic
         artist_id: len(entry_ids)
         for artist_id, entry_ids in _saved_child_ids(db, user_id, artist_ids).items()
     }
-
-
-def _saved_group_entries(db: Session, user_id: int, artist_id: int) -> list[UserEntry]:
-    """This user's saved albums and songs under one artist, each entry once."""
-    chosen = _saved_child_ids(db, user_id, [artist_id]).get(artist_id) or set()
-    if not chosen:
-        return []
-    rows = db.query(UserEntry).filter(UserEntry.user_id == user_id, UserEntry.id.in_(chosen)).all()
-    rows.sort(
-        key=lambda entry: (
-            0 if entry.catalog.kind == "album" else 1,
-            entry.catalog.year is None,
-            entry.catalog.year or 0,
-            entry.catalog.title.casefold(),
-            entry.id,
-        )
-    )
-    return rows
 
 
 def _page_artist_groups(
@@ -2946,57 +2934,6 @@ def music_state(db: Session, entry: UserEntry) -> dict:
     }
 
 
-def _grouped_artist_ids(db: Session, user_id: int) -> list[int]:
-    """Canonical artists this user follows or has saved music under. No provider read."""
-    child_catalog = aliased(CatalogItem)
-    saved_albums = (
-        db.query(MusicLink.parent_catalog_id.label("artist_id"))
-        .join(UserEntry, UserEntry.catalog_id == MusicLink.child_catalog_id)
-        .join(child_catalog, child_catalog.id == UserEntry.catalog_id)
-        .filter(
-            UserEntry.user_id == user_id,
-            child_catalog.kind == "album",
-            MusicLink.relation.in_(_ALBUM_RELATIONS),
-        )
-    )
-    direct_tracks = (
-        db.query(MusicLink.parent_catalog_id.label("artist_id"))
-        .join(UserEntry, UserEntry.catalog_id == MusicLink.child_catalog_id)
-        .join(child_catalog, child_catalog.id == UserEntry.catalog_id)
-        .filter(
-            UserEntry.user_id == user_id,
-            child_catalog.kind == "track",
-            MusicLink.relation == _DIRECT_TRACK,
-        )
-    )
-    track_link = aliased(MusicLink)
-    through_albums = (
-        db.query(MusicLink.parent_catalog_id.label("artist_id"))
-        .join(track_link, track_link.parent_catalog_id == MusicLink.child_catalog_id)
-        .join(UserEntry, UserEntry.catalog_id == track_link.child_catalog_id)
-        .join(child_catalog, child_catalog.id == UserEntry.catalog_id)
-        .filter(
-            UserEntry.user_id == user_id,
-            child_catalog.kind == "track",
-            MusicLink.relation.in_(_ALBUM_RELATIONS),
-            track_link.relation.in_(_TRACK_RELATIONS),
-        )
-    )
-    owned = (
-        db.query(UserEntry.catalog_id.label("artist_id"))
-        .join(CatalogItem, CatalogItem.id == UserEntry.catalog_id)
-        .filter(UserEntry.user_id == user_id, CatalogItem.kind == "artist")
-    )
-    union = saved_albums.union(direct_tracks, through_albums, owned).subquery()
-    rows = (
-        db.query(CatalogItem.id)
-        .join(union, union.c.artist_id == CatalogItem.id)
-        .filter(CatalogItem.kind == "artist")
-        .all()
-    )
-    return [row.id for row in rows]
-
-
 def _load_group_children(
     db: Session, user_id: int, child_ids_by_artist: dict[int, set[int]]
 ) -> dict[int, list[UserEntry]]:
@@ -3088,29 +3025,6 @@ def _nests_for_page(
     return nests
 
 
-def _entry_has_tags(entry: UserEntry | None, tags: list[str]) -> bool:
-    if entry is None:
-        return False
-    stored = loads(entry.tags, [])
-    if not isinstance(stored, list):
-        return False
-    keys = {tag.casefold() for tag in stored if isinstance(tag, str)}
-    return all(tag.casefold() in keys for tag in tags)
-
-
-def _group_stamp(
-    entry: UserEntry | None, children: list[UserEntry], catalog: CatalogItem, field: str
-) -> float:
-    values = []
-    if entry is not None:
-        values.append(getattr(entry, field))
-    values.extend(getattr(child, field) for child in children)
-    if not values:
-        values.append(getattr(catalog, field))
-    stamps = [value.timestamp() for value in values if value is not None]
-    return max(stamps) if stamps else 0.0
-
-
 def _group_artwork(catalog: CatalogItem, owned: UserEntry | None) -> str | None:
     """This artist's portrait or catalog image. Album art and ratings stay on the album."""
     if owned is not None and owned.portrait_url:
@@ -3156,75 +3070,85 @@ def list_saved_artist_groups(
         if status in STATUSES:
             return [], 0
         choice(status, ARTIST_STATUSES, "Status")
-    artist_ids = _grouped_artist_ids(db, user_id)
-    if not artist_ids:
-        return [], 0
-    catalogs = {
-        row.id: row for row in db.query(CatalogItem).filter(CatalogItem.id.in_(artist_ids)).all()
-    }
-    owned = {
-        row.catalog_id: row
-        for row in db.query(UserEntry)
-        .filter(UserEntry.user_id == user_id, UserEntry.catalog_id.in_(list(catalogs)))
-        .all()
-    }
-    child_map = _saved_child_ids(db, user_id, list(catalogs))
-    children_of = _load_group_children(db, user_id, child_map)
-    needle = query.strip().casefold() if query and query.strip() else ""
-    chosen: list[tuple[CatalogItem, UserEntry | None, list[UserEntry]]] = []
-    for artist_id, catalog in catalogs.items():
-        entry = owned.get(artist_id)
-        children = children_of.get(artist_id, [])
-        followed = entry is not None and artist_is_followed(entry)
-        if status == "following" and not followed:
-            continue
-        if status == "unfollowed" and followed:
-            continue
-        if favorite and not (
-            (entry is not None and entry.favorite) or any(child.favorite for child in children)
-        ):
-            continue
-        if tags and not (
-            _entry_has_tags(entry, tags) or any(_entry_has_tags(child, tags) for child in children)
-        ):
-            continue
-        if needle:
-            names = [catalog.title, *(child.catalog.title for child in children)]
-            names.extend(child.catalog.creator or "" for child in children)
-            if not any(needle in name.casefold() for name in names):
-                continue
-        chosen.append((catalog, entry, children))
+    from apps.media.backend.services.tag_filter import register_text_filters, tags_clause
 
-    def sort_key(item: tuple[CatalogItem, UserEntry | None, list[UserEntry]]):
-        catalog, entry, children = item
-        title = catalog.title_sort or catalog.title.casefold()
-        ident = catalog.id
-        if sort == "title":
-            return (title, ident)
-        if sort == "rating":
-            rating = None if entry is None else entry.rating
-            return (rating is None, -(rating or 0), title, ident)
-        if sort == "release":
-            years = [
-                child.catalog.year
-                for child in children
-                if child.catalog.kind == "album" and child.catalog.year is not None
-            ]
-            year = max(years) if years else None
-            return (year is None, -(year or 0), title, ident)
-        if sort == "added":
-            return (-_group_stamp(entry, children, catalog, "created_at"), ident)
-        return (-_group_stamp(entry, children, catalog, "updated_at"), -ident)
+    # One row per membership edge. Multiple paths to one track do not change
+    # any maximum or existence check. Count groups, never the joined rows.
+    albums, through, direct = _saved_child_links(db, user_id)
+    owned = (
+        db.query(UserEntry.catalog_id, UserEntry.id)
+        .join(CatalogItem, CatalogItem.id == UserEntry.catalog_id)
+        .filter(UserEntry.user_id == user_id, CatalogItem.kind == "artist")
+    )
+    membership = albums.union_all(through, direct, owned).subquery()
+    # Keep the artist-kind guard on groups. This lets SQLite drive the
+    # joins from owner membership and look up each catalog by primary key.
+    artist = aliased(CatalogItem)
+    groups = (
+        db.query(artist.id)
+        .select_from(membership)
+        .join(artist, artist.id == membership.c.artist_id)
+        .join(UserEntry, UserEntry.id == membership.c.entry_id)
+        .join(CatalogItem, CatalogItem.id == UserEntry.catalog_id)
+        .group_by(membership.c.artist_id)
+        .having(artist.kind == "artist")
+    )
+    is_artist = CatalogItem.id == artist.id
+    if status:
+        followed = and_(is_artist, _artist_followed_filter(True))
+        groups = groups.having(func.max(followed) == (status == "following"))
+    if favorite:
+        groups = groups.having(func.max(UserEntry.favorite).is_(True))
+    if tags:
+        # All tags on the same entry. A different child may match favorite or text.
+        groups = groups.having(func.max(tags_clause(tags, db)).is_(True))
+    needle = (query or "").strip().casefold()
+    register_text_filters(db)
+    if needle:
+        matches = or_(
+            func.instr(func.media_casefold(artist.title), needle) > 0,
+            func.instr(func.media_casefold(CatalogItem.title), needle) > 0,
+            and_(
+                ~is_artist,
+                func.instr(func.media_casefold(func.coalesce(CatalogItem.creator, "")), needle) > 0,
+            ),
+        )
+        groups = groups.having(func.max(matches).is_(True))
 
-    chosen.sort(key=sort_key)
-    total = len(chosen)
-    window = chosen[offset : offset + limit]
-    nests = _nests_for_page(db, {catalog.id: children for catalog, _entry, children in window})
+    title = func.coalesce(func.nullif(artist.title_sort, ""), func.media_casefold(artist.title))
+    if sort == "rating":
+        rating = func.max(case((is_artist, UserEntry.rating)))
+        ordered = groups.order_by(rating.desc(), title, artist.id)
+    elif sort == "release":
+        year = func.max(case((CatalogItem.kind == "album", CatalogItem.year)))
+        ordered = groups.order_by(year.desc(), title, artist.id)
+    elif sort == "title":
+        ordered = groups.order_by(title, artist.id)
+    elif sort == "added":
+        ordered = groups.order_by(func.max(UserEntry.created_at).desc(), artist.id)
+    else:
+        ordered = groups.order_by(func.max(UserEntry.updated_at).desc(), artist.id.desc())
+
+    window = ordered.add_columns(func.count().over()).offset(offset).limit(limit).all()
+    if not window:
+        return [], groups.count() if offset else 0
+    artist_ids = [row[0] for row in window]
+    artists = {
+        catalog.id: (catalog, entry)
+        for catalog, entry in db.query(CatalogItem, UserEntry)
+        .outerjoin(
+            UserEntry, and_(UserEntry.catalog_id == CatalogItem.id, UserEntry.user_id == user_id)
+        )
+        .filter(CatalogItem.id.in_(artist_ids))
+    }
+    children = _load_group_children(db, user_id, _saved_child_ids(db, user_id, artist_ids))
+    nests = _nests_for_page(db, children)
     items = [
-        _artist_group_payload(catalog, entry, children, nests.get(catalog.id))
-        for catalog, entry, children in window
+        _artist_group_payload(*artists[key], children[key], nests[key])
+        for key in artist_ids
+        if key in artists and (artists[key][1] is not None or children[key])
     ]
-    return items, total
+    return items, window[0][1]
 
 
 def saved_artist_group(db: Session, user_id: int, catalog_id: int) -> dict:
@@ -3237,7 +3161,8 @@ def saved_artist_group(db: Session, user_id: int, catalog_id: int) -> dict:
         .filter(UserEntry.user_id == user_id, UserEntry.catalog_id == catalog.id)
         .one_or_none()
     )
-    children = _saved_group_entries(db, user_id, catalog.id)
+    child_ids = _saved_child_ids(db, user_id, [catalog.id])
+    children = _load_group_children(db, user_id, child_ids)[catalog.id]
     if owned is None and not children:
         fail_missing()
     nest = _nests_for_page(db, {catalog.id: children}).get(catalog.id)
