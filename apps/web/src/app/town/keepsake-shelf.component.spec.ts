@@ -92,6 +92,7 @@ describe('Keepsake shelf', () => {
       media: coverage(1, 4), keepsakes: [book('Atlas')], souvenirs: [souvenir('Harbor')],
     })));
     const { fixture, el } = open();
+    expect(el.textContent?.match(/Completions/g)).toHaveSize(1);
     const input = el.querySelector('input')!;
     input.value = 'Harbor';
     input.dispatchEvent(new Event('input'));

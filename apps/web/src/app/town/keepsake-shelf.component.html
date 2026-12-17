@@ -53,12 +53,17 @@
         }
       }
       @for (group of view.groups; track group.id) {
+        @if (group.matched) {
+          <h2 [id]="'keepsake-' + group.id">{{ group.title }}</h2>
+        }
         @if (group.coverage.truncated) {
-          <p>{{ group.title }} · Showing the latest {{ group.coverage.included }} of {{ group.coverage.total }} records.</p>
+          <p>
+            @if (!group.matched) { {{ group.title }} · }
+            Search covers the latest {{ group.coverage.included }} of {{ group.coverage.total }} records.
+          </p>
         }
         @if (group.matched) {
           <section [attr.aria-labelledby]="'keepsake-' + group.id">
-            <h2 [id]="'keepsake-' + group.id">{{ group.title }}</h2>
             <div class="cards">
               @for (item of group.shown; track item.id) {
                 @let selected = selectedId() === item.id;
