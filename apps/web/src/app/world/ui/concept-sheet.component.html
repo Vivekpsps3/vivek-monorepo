@@ -1,6 +1,6 @@
 @if (open()) {
 <section class="concept-study" aria-labelledby="concept-shelf-title">
-  <h2 id="concept-shelf-title">Concept shelf</h2>
+  <h2 #shelf tabindex="-1" id="concept-shelf-title">Concept shelf</h2>
   <div class="concept-tabs" role="tablist" aria-label="Concepts">
     <button type="button" role="tab" class="world-tab" [attr.aria-selected]="tab() === 'notyet'" (click)="tab.set('notyet')">{{ copy.notYet }}</button>
     <button type="button" role="tab" class="world-tab" [attr.aria-selected]="tab() === 'understood'" (click)="tab.set('understood')">{{ copy.understood }}</button>
@@ -69,8 +69,14 @@
   @if (timeline().length === 0) {
     <p>No dated annotation yet.</p>
   } @else {
-    <ol aria-label="Dated annotations">
-      @for (concept of timeline(); track concept.id) {
+    @if (timeline().length > previewCount) {
+      <button type="button" class="world-tab" [attr.aria-expanded]="expanded()" aria-controls="dated-annotations"
+        (click)="expanded.set(!expanded())">
+        {{ expanded() ? 'Show latest ' + previewCount : 'Show all ' + timeline().length + ' entries' }}
+      </button>
+    }
+    <ol id="dated-annotations" aria-label="Dated annotations">
+      @for (concept of visibleTimeline(); track concept.id) {
         <li [attr.data-annotation]="concept.id" [attr.data-understood]="concept.understood_on">
           <a [routerLink]="['/town/library/study', concept.id]">{{ concept.understood_on }} · {{ concept.name }}</a>
           @if (concept.note) { <p>{{ concept.note }}</p> }

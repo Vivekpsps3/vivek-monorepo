@@ -425,6 +425,10 @@ test('keeps the concept when the notebook cannot read notes', async ({ page, req
   await expect(study.locator(`#concept-${owner.id}`)).toContainText('synthetic private note');
   await expect(study.locator(`[data-annotation="${owner.id}"]`)).toHaveAttribute('data-understood', '2026-08-15');
   const day = study.locator('#notebook-day');
+  await study.getByRole('button', { name: 'Concepts', exact: true }).press('Enter');
+  await expect(study.locator('#concept-shelf-title')).toBeFocused();
+  await study.getByRole('button', { name: 'Notebook', exact: true }).press('Enter');
+  await expect(day).toBeFocused();
   await day.fill('1999-01-01');
   const show = study.getByRole('button', { name: 'Show this date', exact: true });
   await atLeast44(show);
@@ -493,6 +497,8 @@ test.describe('Library study on a phone', () => {
     await page.reload();
     await expect(mark).toHaveAttribute('data-understood', '2026-08-02');
     await expect(mark).toContainText('synthetic private note');
+    await study.getByRole('button', { name: 'Notebook', exact: true }).tap();
+    await expect(study.locator('#notebook-day')).toBeFocused();
     const show = study.getByRole('button', { name: 'Show this date', exact: true });
     await atLeast44(show);
     await show.tap();
