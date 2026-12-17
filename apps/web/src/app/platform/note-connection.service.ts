@@ -73,8 +73,8 @@ const PROBE_URL = '/api/notes/vault/probe';
 const READ_URL = '/api/notes/vault/read';
 const DAY_URL = '/api/notes/vault/day';
 const ENTER = 'Enter a vault directory.';
-const BAD_PATH = 'That vault directory is not valid.';
 const BAD_DAILY = 'That daily folder is not valid.';
+export const NOTE_DAY_READ_ERROR = 'Could not read notes for this date.';
 const BAD_DAY = 'Use a real date, like 2024-03-10.';
 const ENTER_DAY = 'Enter a date.';
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -428,7 +428,7 @@ export class NoteConnectionService {
   ): Promise<NoteRead> {
     if (!this.current(generation, owner)) return this.hiddenRead();
     if (response.created !== false) {
-      return this.plain('invalid', 'Could not open that date. The saved date is still here.');
+      return this.plain('invalid', NOTE_DAY_READ_ERROR);
     }
     if (response.state === 'missing-note' && Array.isArray(response.notes) && response.notes.length === 0) {
       return {
@@ -521,17 +521,12 @@ function httpMessage(error: unknown, kind: 'probe' | 'read' | 'day'): string {
   if (error instanceof HttpErrorResponse && error.status === 422) {
     const detail = typeof error.error?.detail === 'string' ? error.error.detail : '';
     if (detail === ENTER || detail === BAD_DAY || detail === ENTER_DAY || detail === BAD_DAILY) return detail;
-    if (detail === BAD_PATH) {
-      return kind === 'day'
-        ? 'Could not open that date. The saved date is still here.'
-        : 'Could not use that vault directory. The saved draft is still here.';
-    }
     return kind === 'day'
-      ? 'Could not open that date. The saved date is still here.'
+      ? NOTE_DAY_READ_ERROR
       : 'Could not use that vault directory. The saved draft is still here.';
   }
   return kind === 'day'
-    ? 'The date did not respond. The saved date is still here.'
+    ? NOTE_DAY_READ_ERROR
     : 'The vault directory did not respond. The saved draft is still here.';
 }
 

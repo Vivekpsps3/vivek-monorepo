@@ -13,6 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import {
+  NOTE_DAY_READ_ERROR,
   NoteConnectionService,
   missingDateMessage,
   realDay,
@@ -24,7 +25,6 @@ import { obsidianNoteUrl } from '../../platform/note-open';
 type DeskKind = 'disconnected' | 'idle' | 'loading' | 'ready' | 'missing' | 'unavailable';
 
 const BAD_DAY = 'Use a real date, like 2024-03-10.';
-const UNREAD = 'Could not read notes for this date.';
 const KEPT = 'Could not refresh notes. Notes already shown stay here.';
 
 /** Notes for one civil date that can be opened. Rejected paths are not shown. */
@@ -219,7 +219,7 @@ export class StudyNotebookComponent {
       this.shown = day;
       this.kind.set('unavailable');
       this.retryable.set(true);
-      this.status.set(UNREAD);
+      this.status.set(NOTE_DAY_READ_ERROR);
     }
     this.focusStatus(token);
   }
