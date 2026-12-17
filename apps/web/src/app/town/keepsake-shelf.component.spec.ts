@@ -78,6 +78,32 @@ describe('Keepsake shelf', () => {
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
+  it('offers both source links on an empty shelf and omits empty groups', () => {
+    const { el } = open();
+    expect(el.textContent).toContain('No keepsakes yet');
+    expect(el.querySelectorAll('h2')).toHaveSize(0);
+    expect(el.querySelector('a[href="/travel"]')).not.toBeNull();
+    expect(el.querySelector('a[href="/media"]')).not.toBeNull();
+    expect(el.querySelector('details')?.open).toBeFalse();
+  });
+
+  it('keeps coverage visible without rendering a filtered-out group', () => {
+    getKeepsakes.and.returnValue(of(shelf({
+      media: coverage(1, 4), keepsakes: [book('Atlas')], souvenirs: [souvenir('Harbor')],
+    })));
+    const { fixture, el } = open();
+    expect(el.textContent?.match(/Completions/g)).toHaveSize(1);
+    const input = el.querySelector('input')!;
+    input.value = 'Harbor';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(el.querySelectorAll('h2')).toHaveSize(1);
+    expect(el.querySelector('h2')?.textContent).toBe('Souvenirs');
+    expect(el.textContent).toContain('latest 1 of 4');
+    expect(el.textContent).toContain('Booked');
+    expect(el.textContent).not.toContain('Atlas');
+  });
+
   it('drops a held shelf when the owner changes', () => {
     const first = new Subject<KeepsakeShelf>();
     const second = new Subject<KeepsakeShelf>();
@@ -222,9 +248,12 @@ describe('Keepsake shelf', () => {
     el.querySelector<HTMLButtonElement>('article button')!.click();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(el.textContent).toContain('Town credits this trip once on 2027-01-01');
+    expect(el.textContent).toContain('Town credit · January 1, 2027');
     expect(el.textContent).toContain('forest');
-    expect(el.textContent).toContain('not a map');
+    expect(el.textContent).toContain('Illustrative scenery');
+    expect(el.textContent).toContain('Portland');
+    expect(el.textContent).not.toContain('The saved destination');
+    expect(el.querySelectorAll('h2')).toHaveSize(1);
     expect(getKeepsakes).toHaveBeenCalledTimes(1);
   });
 

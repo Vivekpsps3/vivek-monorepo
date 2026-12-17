@@ -2,7 +2,7 @@ import type { PortfolioAccount, PositionHighlight } from '../../../../finance/fr
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, Injector, OnInit, ViewChild, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
-import { UiStateComponent } from '@vivek/ui';
+import { UiStateComponent, returnPath } from '@vivek/ui';
 import { formatDateRange, todayIsoDate } from '@vivek/browser';
 import { SessionService as AuthService } from '../platform/session.service';
 import { bindLockNotices, financeVaultPresent, lockFinance } from '../../../../finance/frontend/src/public-api';
@@ -85,6 +85,7 @@ export class HubComponent implements OnInit {
   windowStart = todayIsoDate();
   windowEnd = shiftDay(this.windowStart, 13);
   agendaSources: readonly AgendaSource[] = ['travel', 'media'];
+  unlockTarget = '/hub';
   private viewInitialized = false;
 
   changeAgendaWindow(start: string): void {
@@ -92,11 +93,15 @@ export class HubComponent implements OnInit {
   }
 
   changeAgendaSources(sources: readonly AgendaSource[]): void {
-    this.agendaSources = sources;
-    if (this.expanded) void this.router.navigate(['/hub/agenda'], { queryParams: { sources: sources.join(',') }, queryParamsHandling: 'merge' });
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { sources: sources.length === 2 ? null : sources.join(',') },
+      queryParamsHandling: 'merge',
+    });
   }
 
   private syncAgenda(): void {
+    this.unlockTarget = returnPath(this.router.url) ?? '/hub';
     const expanded = this.router.url.split('?')[0] === '/hub/agenda';
     const params = this.route.snapshot?.queryParamMap;
     const date = params?.get('date');

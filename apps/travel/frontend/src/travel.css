@@ -149,6 +149,17 @@
 .travel-page .travel-form label {
   margin-bottom: 1rem;
 }
+travel-settings .travel-form .ui-field__label label,
+.pto-page .policy-form .ui-field__label label {
+  display: inline;
+  margin: 0;
+}
+.pto-page .policy-form .ui-field__error:empty {
+  display: none;
+}
+.pto-page .policy-form ui-field {
+  margin-bottom: var(--space-4);
+}
 .travel-page .trip-start {
   margin: 0 0 1rem;
 }

@@ -216,10 +216,11 @@ for (const [width, height, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [
       await page.getByRole('button', { name: 'Unlock', exact: true }).click();
       await expect(page).toHaveURL(url => url.pathname + url.search === gym);
       await expect(room).toHaveAttribute('data-health-state', 'ready');
+      await expect(room).toContainText('Squat');
+      await activate(page, room.getByRole('button', { name: 'Explore room', exact: true }), touch);
       await expect(room.getByRole('list', { name: 'Gym floor' }).getByRole('button', { name: 'Routine desk' }))
         .toHaveAttribute('aria-current', 'true');
       await expect(room.locator('#gym-up-object-title')).toHaveText('Record cabinet');
-      await expect(room).toContainText('Squat');
 
       await page.route('**/api/auth/me', route => route.fulfill({
         json: { user: { id: 988, username: 'member', display_name: 'Synthetic member', role: 'user', is_active: true } },
@@ -270,6 +271,8 @@ for (const [width, height, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [
       const start = room.getByRole('button', { name: 'Start workout', exact: true });
       await firstScreen(start);
       await info.attach('gym-ready-after', { body: await page.screenshot(), contentType: 'image/png' });
+      await expect(room.getByRole('button', { name: 'Workouts', exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await expect(room.locator('app-gym-floor, app-gym-mezzanine, [data-progress-wall], [data-record-cabinet]')).toHaveCount(0);
       await activate(page, start, touch);
       const editor = page.getByRole('dialog', { name: 'Add session', exact: true });
       await editor.locator('#health-workout-name').fill('Synthetic first screen');
@@ -304,7 +307,12 @@ for (const [width, height, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [
       await expect(room.locator('#health-cabinet-title')).toBeFocused();
       await activate(page, room.getByRole('button', { name: 'Progress', exact: true }), touch);
       await expect(room.locator('#health-progress-title')).toBeFocused();
+      await expect(room.locator('#health-progress-title')).toBeInViewport();
+      await expect(room.locator('.workouts, [data-record-cabinet], app-gym-floor')).toHaveCount(0);
+      await activate(page, room.getByRole('button', { name: 'Explore room', exact: true }), touch);
       await activate(page, room.getByRole('list', { name: 'Gym floor' }).getByRole('button', { name: 'Exercise station' }), touch);
+      await expect(room.locator('details.scene-help')).toHaveCount(1);
+      await expect(room.locator('details.scene-help p')).toBeHidden();
       const record = room.getByRole('button', { name: 'Record sets' });
       await activate(page, record, touch);
       const resumed = page.getByRole('dialog', { name: 'Resume session' });
@@ -494,6 +502,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(page).toHaveURL(/\/town\/gym$/);
       await expect(room).toHaveAttribute('data-health-room', 'gym');
       await expect(room).toHaveAttribute('data-health-state', 'ready');
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await expect(room).toContainText('220.5 lb');
       await expect(room).toContainText('Squat');
       await expect(room).not.toContainText('176.4');
@@ -1202,8 +1211,10 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await page.getByRole('textbox', { name: 'Vault passphrase', exact: true }).fill(SYNTHETIC_VAULT_PASSPHRASE);
       await page.getByRole('button', { name: 'Unlock', exact: true }).click();
       await expect(room).toHaveAttribute('data-health-state', 'ready', { timeout: 90_000 });
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await expect(room).toContainText('Squat');
       await expect(room).toContainText('220.5 lb');
+      await activate(page, room.getByRole('button', { name: 'Workouts', exact: true }), touch);
       await expect(room).toContainText('No workouts yet.');
       const before = await collectionCipher(page);
       const add = room.locator('#health-add-session button');
@@ -1267,6 +1278,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
 
       await activate(page, room.getByRole('radio', { name: 'Kilograms' }), touch);
       await expect(room).toContainText(kiloLabel);
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await expect(room).toContainText('100.0 kg');
       expect(await collectionCipher(page)).toEqual(saved);
       const backup = await vaultCall(page, '/api/vault/recovery-snapshot');
@@ -1278,6 +1290,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await page.reload();
       await expect(room).toHaveAttribute('data-health-state', 'ready', { timeout: 90_000 });
       await expect(room).not.toContainText('Synthetic press');
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await expect(room).toContainText('Squat');
       await expect(room).toContainText('100.0 kg');
       const removed = await collectionCipher(page);
@@ -1322,10 +1335,12 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await page.reload();
       await expect(room).toHaveAttribute('data-health-state', 'ready', { timeout: 90_000 });
       await expect(room).toContainText(kiloLabel);
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await expect(room).toContainText('Squat');
       const restored = await collectionCipher(page);
       expect(cipherOnly(restored.health_stats)).toEqual(cipherOnly(cipherOf(backup, 'health_stats')));
       expect(cipherOnly(restored.health_prs)).toEqual(cipherOnly(cipherOf(backup, 'health_prs')));
+      await activate(page, room.getByRole('button', { name: 'Workouts', exact: true }), touch);
       expect(cipherOnly(restored.health_workouts)).toEqual(cipherOnly(cipherOf(backup, 'health_workouts')));
 
       await activate(page, room.locator('#health-add-session button'), touch);
@@ -1593,9 +1608,11 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await page.getByRole('textbox', { name: 'Vault passphrase', exact: true }).fill(SYNTHETIC_VAULT_PASSPHRASE);
       await page.getByRole('button', { name: 'Unlock', exact: true }).click();
       await expect(room).toHaveAttribute('data-health-state', 'ready', { timeout: 90_000 });
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await expect(room).toContainText('Squat');
       const before = await collectionCipher(page);
 
+      await activate(page, room.getByRole('button', { name: 'Workouts', exact: true }), touch);
       await activate(page, room.locator('#health-add-session button'), touch);
       const dialog = page.getByRole('dialog', { name: 'Add session' });
       await expect(dialog.locator('#health-workout-measured-on')).toBeFocused();
@@ -1751,9 +1768,10 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       else await page.keyboard.press('Enter');
       await expect(confirm).toHaveCount(0);
       await expect(room.locator('[data-workout-kind="session"]')).toHaveCount(0);
+      await expect(page.locator('#health-add-session button')).toBeFocused();
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await expect(room).toContainText('Squat');
       await expect(room).not.toContainText('Synthetic floor');
-      await expect(page.locator('#health-add-session button')).toBeFocused();
       const removed = await collectionCipher(page);
       expect(removed.health_workouts).toEqual([]);
       expect(removed.health_prs).toEqual(before.health_prs);
@@ -2073,6 +2091,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       await page.getByRole('textbox', { name: 'Vault passphrase', exact: true }).fill(SYNTHETIC_VAULT_PASSPHRASE);
       await page.getByRole('button', { name: 'Unlock', exact: true }).click();
       await expect(room).toHaveAttribute('data-health-state', 'ready', { timeout: 90_000 });
+      await activate(page, room.getByRole('button', { name: 'Progress', exact: true }), touch);
       await expect(room).toContainText(`Current · Squat · ${displayWeight(140, 'lb')} lb × 1`);
       await expect(room).toContainText('Previous best');
       await expect(room).toContainText('220.5 lb');
@@ -2083,6 +2102,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       expect(before.health_prs).toHaveLength(3);
       expect(before.health_workouts).toHaveLength(1);
 
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await target(room.locator('#health-add-lift button'));
       await target(room.locator('#health-add-run button'));
       await target(room.locator('#health-add-other button'));
@@ -2090,7 +2110,9 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       await activate(page, room.getByRole('radio', { name: 'Kilometres' }), touch);
       expect(cipherOnly((await collectionCipher(page)).health_prs)).toEqual(cipherOnly(before.health_prs));
       expect(cipherOnly((await collectionCipher(page)).health_workouts)).toEqual(cipherOnly(before.health_workouts));
+      await activate(page, room.getByRole('button', { name: 'Progress', exact: true }), touch);
       await expect(room).toContainText('140.0 kg');
+      await activate(page, room.getByRole('button', { name: 'Records and trophies' }), touch);
       await expect(room).toContainText('100.0 kg');
       await expect(room).toContainText('5.00 km');
       await expect(room).toContainText('5:00 /km');
@@ -2154,6 +2176,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       await expect(reopened).toHaveCount(0);
       const editedCipher = await collectionCipher(page);
 
+      await activate(page, room.getByRole('button', { name: 'Workouts', exact: true }), touch);
       await activate(page, room.locator(`#health-edit-${sessionId} button`), touch);
       const workout = page.getByRole('dialog', { name: 'Edit session' });
       const box = workout.locator('#health-set-completed-wst_progress01');
@@ -2165,11 +2188,13 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       if (touch) await workout.getByRole('button', { name: 'Save' }).tap();
       else await workout.getByRole('button', { name: 'Save' }).click();
       await expect(workout).toHaveCount(0);
+      await activate(page, room.getByRole('button', { name: 'Progress', exact: true }), touch);
       await expect(room).toContainText('Current · Squat · 100.0 kg × 4');
       await expect(room).toContainText('Previous best · Squat · 90.0 kg × 1');
       await expect(room).not.toContainText('140.0 kg');
       expect(cipherOnly((await collectionCipher(page)).health_prs)).toEqual(cipherOnly(editedCipher.health_prs));
 
+      await activate(page, room.getByRole('button', { name: 'Records and trophies', exact: true }), touch);
       await activate(page, room.locator(`#health-delete-${LIFT_ID} button`), touch);
       const confirm = page.getByRole('dialog', { name: 'Delete this lift?' });
       await confirm.locator('#confirm-phrase-field').fill('DELETE');
@@ -2178,9 +2203,10 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       if (touch) await confirm.getByRole('button', { name: 'Delete lift' }).tap();
       else await confirm.getByRole('button', { name: 'Delete lift' }).click();
       await expect(confirm).toHaveCount(0);
+      await expect(room.locator('#health-add-lift button')).toBeFocused();
+      await activate(page, room.getByRole('button', { name: 'Progress', exact: true }), touch);
       await expect(room).toContainText('Current · Squat · 90.0 kg × 1');
       await expect(room).not.toContainText('100.0 kg');
-      await expect(room.locator('#health-add-lift button')).toBeFocused();
       expect((await collectionCipher(page)).health_prs.map(row => row.client_id).sort()).toEqual([olderId, runId].sort());
       const roomFits = await room.locator('.health-room').evaluate(node => node.scrollWidth <= node.clientWidth + 1);
       expect(roomFits).toBe(true);

@@ -1,10 +1,10 @@
 # Settings
 
-The [registry](settings.registry.ts) mounts sections. Link existing app editors
-and security/export controls. Keep the grouped `/settings` index and manifest
-deep links. Flight schedules use Travel’s transport editor.
-Account and Imports carry owner-bound ReturnContext through sections.
-Keep explicit returns alongside navigation. Direct or expired entries return to Hub.
+The [registry](settings.registry.ts) groups existing editors and security/export
+controls under `/settings`. Preserve manifest links. Connections reuses Travel’s
+Flight schedules editor. Preferences includes Travel time off.
+Carry owner-bound ReturnContext across sections. Keep explicit task returns.
+Direct and expired entries return to Hub.
 Finance `task` links select backup, restore or passphrase across unlock.
 Navigation never submits forms. Clear drafts when tasks change.
 

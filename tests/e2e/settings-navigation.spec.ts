@@ -22,10 +22,13 @@ for (const view of views) {
       await expect(nav.getByRole('heading', { name: 'Account and security' })).toBeVisible();
       await expect(nav.getByRole('heading', { name: 'Preferences' })).toBeVisible();
       await expect(nav.getByRole('heading', { name: 'Connections' })).toBeVisible();
+      await expect(nav.getByRole('link', { name: 'About' })).toHaveCount(0);
       await expect(nav.getByRole('link', { name: 'Account', exact: true })).toHaveAttribute('href', '/settings/account');
       await expect(nav.getByRole('link', { name: 'Finance', exact: true })).toHaveAttribute('href', '/settings/finance');
       await expect(nav.getByRole('link', { name: 'Calendar subscriptions' })).toHaveAttribute('href', '/settings/calendars');
 
+      const preferences = nav.locator('.settings-group').filter({ hasText: 'Preferences' });
+      await expect(preferences.getByRole('link', { name: 'Travel time off' })).toHaveAttribute('href', '/settings/travel');
       const game = nav.getByRole('link', { name: 'Game', exact: true });
       const box = await game.boundingBox();
       expect(box?.height).toBeGreaterThanOrEqual(44);
@@ -56,6 +59,19 @@ for (const view of views) {
   });
 }
 
+test('an old About bookmark opens the Settings index and keeps Back usable', async ({ page }) => {
+  await page.goto('/hub');
+  await page.goto('/settings/about');
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(page).toHaveTitle('Settings');
+  await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Back to Hub' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('navigation', { name: 'Settings', exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/hub$/);
+});
+
 async function activate(link: Locator, touch: boolean): Promise<void> {
   if (touch) await link.tap();
   else await link.press('Enter');
@@ -67,6 +83,18 @@ async function settingsFromAccount(page: Page, touch: boolean): Promise<void> {
   await activate(menu.getByRole('link', { name: 'Settings', exact: true }), touch);
   await expect(page).toHaveURL(/\/settings$/);
 }
+
+test('refreshing a pre-existing About history entry keeps the owner-bound return', async ({ page }) => {
+  await page.goto('/travel');
+  await settingsFromAccount(page, false);
+  const back = page.getByRole('link', { name: 'Back to Travel' });
+  await expect(back).toBeVisible();
+  await page.evaluate(() => history.replaceState(history.state, '', '/settings/about'));
+  await page.reload();
+  await expect(page).toHaveURL(/\/settings$/);
+  await back.click();
+  await expect(page).toHaveURL(/\/travel$/);
+});
 
 for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const) {
   const touch = width === 390;
@@ -157,6 +185,35 @@ for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const)
   });
 }
 
+test('Travel time off guards hours and carries the Terminal return through Flight schedules', async ({ page }) => {
+  await page.goto('/travel/terminal?object=desk');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await settingsFromAccount(page, false);
+  await page.getByRole('link', { name: 'Travel time off' }).press('Enter');
+  await expect(page.getByRole('heading', { level: 1, name: 'Travel time off' })).toBeFocused();
+  const main = page.getByRole('main');
+  await expect(main.getByLabel('New FlightAware API key')).toHaveCount(0);
+  await expect(main.getByRole('link', { name: 'PTO policy' })).toHaveAttribute('href', '/travel/pto');
+  const hours = main.getByLabel('Hours in a workday');
+  await hours.fill('7.25');
+  const connection = main.getByRole('link', { name: 'Flight schedules' });
+  await connection.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('button', { name: 'Keep editing' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(connection).toBeFocused();
+  await expect(page).toHaveURL(/\/settings\/travel$/);
+  await expect(hours).toHaveValue('7.25');
+  await connection.press('Enter');
+  await dialog.getByRole('button', { name: 'Leave settings' }).click();
+  await expect(page).toHaveURL(/\/settings\/connections$/);
+  await page.reload();
+  await expect(main.getByLabel('New FlightAware API key')).toBeVisible();
+  await expect(hours).toHaveCount(0);
+  await main.getByRole('link', { name: 'Back to Travel' }).click();
+  await expect(page).toHaveURL(/\/travel\/terminal\?object=desk$/);
+});
+
 test('keeps a connector draft on cancel and returns to the task after confirming', async ({ page }) => {
   await page.goto('/travel');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
@@ -214,7 +271,7 @@ test('direct, expired and unrelated-owner Settings entries return safely at 320p
 test('signing out clears the connection settings while a key save is pending', async ({ page }) => {
   await page.route('**/travel/api/settings', route => route.fulfill({
     json: {
-      flightaware: { source: 'database', configured: true, last4: 'A791' },
+      flightaware: { source: 'database', configured: true, personal: true, last4: 'A791' },
       pto: { hours_per_day: '8', sick_prompt_dismissed: false },
     },
   }));

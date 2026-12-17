@@ -9,14 +9,13 @@ export function artifactLabel(kind: MediaKeepsake['kind'] | string): string {
   return kind;
 }
 
-export function sceneryFor(item: TripKeepsake): { biome: string; text: string } {
-  const biome = biomeFor({
+export function sceneryFor(item: TripKeepsake) {
+  return biomeFor({
     id: item.trip_id,
     start: item.span_start,
     end: item.span_end,
     place: item.place,
   });
-  return { biome, text: `${item.scenery} The illustrative scenery is ${biome}.` };
 }
 
 export function matchesFind(title: string, draft: string): boolean {

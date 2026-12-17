@@ -2,7 +2,8 @@
   <div class="heading">
     <h2 id="up-next-heading">{{ expanded() ? "Agenda" : "Up next" }}</h2>
     @if (!expanded()) { <a class="agenda-link" routerLink="/hub/agenda" [queryParams]="filters().length === 2 ? null : { sources: filters().join(',') }">Explore agenda</a> }
-    <div class="filters" role="group" aria-label="Upcoming sources">
+    <div class="filters" role="group" aria-label="Filter by source">
+      <span aria-hidden="true">Filter</span>
       @for (source of sources(); track source.id) {
         <ui-button variant="secondary" [pressed]="filters().includes(source.id)" (clicked)="toggleSource(source.id)">{{ source.label }}</ui-button>
       }
@@ -14,7 +15,7 @@
       <h3 aria-live="polite">{{ monthLabel() }}</h3>
       <ui-button variant="secondary" (clicked)="moveMonth(1)">Next month</ui-button>
       <a routerLink="/hub/agenda" [queryParams]="{ sources: filters().join(',') }">This month</a>
-      <a routerLink="/hub">Back to Hub</a>
+      <a routerLink="/hub" [queryParams]="filters().length === 2 ? null : { sources: filters().join(',') }">Back to Hub</a>
     </div>
     <div class="mini-month" role="group" aria-label="Agenda mini-month">
       @for (label of ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']; track label) { <span aria-hidden="true">{{ label }}</span> }
@@ -24,18 +25,34 @@
         } @else { <span></span> }
       }
     </div>
-    <p class="empty">Saved trip dates, departures, reminder due dates and exact Media release dates. Watched episodes retain their release dates; viewing and reminder completion history is unavailable.</p>
   }
   @if (expired()) {
     <ui-state state="expired" thing="what's up next" />
   } @else {
+    <div class="result" role="status">
+      @if (result()) { <span>{{ result() }}</span> }
+      @if (showPlan()) { <ui-button size="sm" href="/travel/trips/new" label="Plan a trip" /> }
+    </div>
+    @if (expanded() && selected().length) {
+      <details>
+        <summary>Which dates count?</summary>
+        @if (filters().includes('travel')) {
+          <p>Travel shows trip dates, departures and reminder due dates. Completed reminders stay on their due date.</p>
+        }
+        @if (filters().includes('media')) {
+          <p>Media shows confirmed release dates, even for episodes you’ve already watched.</p>
+        }
+      </details>
+    }
     @for (group of groups(); track group.date) {
-      @if (group.date) { <h3 [id]="'agenda-' + group.date" tabindex="-1">{{ group.date }}</h3> }
+      @if (group.date) { <h3 [id]="'agenda-' + group.date" tabindex="-1">
+        <time [attr.datetime]="group.date">{{ group.date | date:'fullDate' }}</time>
+      </h3> }
       <ul>
         @for (row of group.rows; track row.key) {
           <li [class.done]="row.reminder?.done">
             @if (row.reminder; as reminder) {
-              <button class="done-check" type="button" [attr.aria-label]="'Mark ' + row.title + ' done'"
+              <button class="done-check" type="button" [attr.aria-label]="reminder.done ? row.title + ' completed' : 'Mark ' + row.title + ' done'"
                 [disabled]="reminder.done || pending.has(reminder.id) || travelState() !== 'ready' || travelPending()"
                 (click)="markDone(reminder)"><ui-icon name="check" /></button>
             } @else { <ui-icon [name]="row.source === 'media' ? 'film' : 'calendar'" /> }
@@ -43,7 +60,11 @@
               <span class="date-chip" [class.overdue]="row.overdue" [attr.title]="row.date">{{ dateLabel(row) }}</span>
               <span class="event-title">{{ row.title }}</span>
             </a>
-            <span class="source">{{ row.source === 'travel' ? 'Travel' : 'Media' }}</span>
+            <span class="source">
+              @if (expanded() && row.source === 'media') { {{ row.watched ? 'Release · Watched' : 'Release' }} }
+              @else if (expanded() && row.reminder) { {{ row.reminder.done ? 'Due · Completed' : 'Due' }} }
+              @else { {{ row.source === 'travel' ? 'Travel' : 'Media' }} }
+            </span>
           </li>
         }
       </ul>
@@ -54,7 +75,7 @@
         @if (moreSources().has('media')) { <a routerLink="/media/calendar">See all in Media</a> }
       </div>
     }
-    @for (source of sources(); track source.id) {
+    @for (source of selected(); track source.id) {
       @if (source.state === 'loading') {
         @if (skeleton()) { <div class="loading-source" [attr.aria-label]="source.label + ' loading'"><ui-skeleton variant="lines" [lines]="1" /></div> }
       } @else if (source.state === 'unavailable' || source.state === 'stale') {
@@ -66,7 +87,7 @@
     @if (financeState() === 'loading' && skeleton()) { <ui-skeleton variant="lines" [lines]="1" /> }
     @if (financeState() === 'locked') {
       <div class="finance-row"><ui-icon name="lock" /><span>Bills hidden: Finance is locked</span>
-        <ui-button variant="secondary" size="sm" href="/finance/vault/unlock" [queryParams]="{ next: expanded() ? '/hub/agenda' : '/hub' }" label="Unlock" /></div>
+        <ui-button variant="secondary" size="sm" href="/finance/vault/unlock" [queryParams]="{ next: unlockTarget() }" label="Unlock" /></div>
     } @else if ((financeState() === 'ready' || financeState() === 'stale' || financeState() === 'empty') && billsDue() !== null) {
       @if (billsDue()! > 0) {
         <div class="finance-row"><ui-icon name="credit-card" /><span>{{ billsDue() }} {{ billsDue() === 1 ? 'bill' : 'bills' }} due this week</span>
@@ -76,7 +97,5 @@
     } @else if (financeState() === 'unavailable') {
       <ui-state state="unavailable" thing="bill count" [pending]="financePending()" (retry)="retryFinance.emit()" />
     }
-    @if (empty()) { <p class="empty">{{ expanded() ? "No dated activity in this window." : "Nothing due in the next two weeks." }}</p><ui-button size="sm" href="/travel/trips/new" label="Plan a trip" /> }
-    @if (rows().length === 0 && filters().length < 2 && !loading()) { <p class="empty">No dated activity in the selected sources.</p> }
   }
 </section>

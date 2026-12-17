@@ -1,42 +1,54 @@
 <main class="page travel-page">
-  @if (!data()) {
-    <a class="ui-page-header__back" [href]="hallBack()">{{ hallBackLabel() }}</a>
-    @if (error()) {
-      <div class="local-error" role="alert">
-        Couldn't load this trip.
-        {{ error() }}
-        <ui-button variant="ghost" (click)="load()">Retry trip</ui-button>
-      </div>
-    } @else {
-      <p class="trip-load" role="status" aria-label="Loading trip…">Loading trip…</p>
-      <ui-button variant="ghost" (click)="load()">Retry trip</ui-button>
-    }
-  }
-  @if (data() && error() && !editor) {
-    <div class="local-error" role="alert">
-      {{ error() }}
-      <ui-button variant="ghost" (click)="load()">Retry trip</ui-button>
-    </div>
-  }
-  @if (message()) {
-    <p class="save-status" role="status">{{ message() }}</p>
-  }
-  @if (data(); as trip) {
-    <ui-page-header
-      [backLabel]="hallBackLabel()"
-      [backLink]="hallBack()"
-      [backSource]="hallBack()"
-      [title]="trip.title"
-    >
+  @let state = readState();
+  @let missing = state === "missing" && !data();
+  <ui-page-header
+    [backLabel]="missing ? undefined : hallBackLabel()"
+    [backLink]="hallBack()"
+    [backSource]="hallBack()"
+    [title]="data()?.title ?? (missing ? 'Trip unavailable' : 'Trip')"
+  >
+    @if (data(); as trip) {
       <p>{{ trip.status }} · {{ trip.phase }}</p>
       <p>{{ whenText(trip) }}</p>
       @if (showSubtitle(trip.title, trip.cities)) {
         <p class="muted">{{ trip.cities.join(" → ") }}</p>
       }
-      <ui-button uiPageActions variant="secondary" (click)="open('trip')"
-        >Edit trip</ui-button
-      >
-    </ui-page-header>
+    }
+    <ng-container uiPageActions>
+      @if (data()) {
+        <ui-button variant="secondary" (clicked)="open('trip')">Edit trip</ui-button>
+      }
+    </ng-container>
+  </ui-page-header>
+  @if (missing) {
+    <a class="btn btn-primary" [uiReturnLink]="hallBack()">{{ hallBackLabel() }}</a>
+  } @else if (!data() && state === "loading") {
+    <p class="trip-load" role="status" aria-label="Loading trip…">Loading trip…</p>
+  }
+  @if (!editor) {
+    @if (state === "failed" || state === "stalled") {
+      <div role="alert" [class.local-error]="state === 'failed'">
+        @if (state === "stalled") {
+          This trip is taking longer than usual to load.
+        } @else {
+          {{ data() ? "Couldn’t refresh this trip. Showing the last saved details." : "Couldn’t load this trip." }}
+        }
+        <ui-button variant="ghost" (clicked)="retryLoad()">Retry trip</ui-button>
+      </div>
+    } @else if (state === "session") {
+      <p role="alert">Sign in to view your trips.</p>
+      <ui-button href="/auth/login" label="Sign in" />
+    } @else if (state === "missing" && data()) {
+      <p role="alert">Trip unavailable. Showing the last saved details.</p>
+    }
+    @if (data() && error()) {
+      <p class="local-error" role="alert">{{ error() }}</p>
+    }
+  }
+  @if (message()) {
+    <p class="save-status" role="status">{{ message() }}</p>
+  }
+  @if (data(); as trip) {
     <div class="button-row">
       <ui-menu label="Add" icon="plus" align="start">
         <button type="button" uiMenuItem (select)="open('transport')">

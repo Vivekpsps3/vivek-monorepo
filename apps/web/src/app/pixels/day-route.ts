@@ -17,15 +17,16 @@ export function parseDayQuery(raw: {
   span: string | null;
 }): { query: DayQuery | null; notice: string | null } {
   const date = (raw.date ?? '').trim();
-  if (!isIsoDate(date)) {
-    const notice = date === '' ? 'No day selected.' : `${date} is not a date.`;
+  if (!isIsoDate(date) || date.startsWith('0000')) {
+    const notice = date === '' ? 'No day selected.'
+      : /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date} is not a date.` : 'This link has an invalid date.';
     return { query: null, notice };
   }
   const from = raw.from === 'life' ? 'life' : 'year';
   const yearText = (raw.year ?? '').trim();
   const year = YEAR.test(yearText) ? yearText : date.slice(0, 4);
   const spanText = (raw.span ?? '').trim();
-  const span = from === 'life' && isIsoDate(spanText) ? spanText : null;
+  const span = from === 'life' && isIsoDate(spanText) && !spanText.startsWith('0000') ? spanText : null;
   return { query: { date, from, year, span }, notice: null };
 }
 

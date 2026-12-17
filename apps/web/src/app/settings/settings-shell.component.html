@@ -12,9 +12,7 @@
   <nav class="settings-nav" aria-label="Settings">
     @for (group of groups; track group.label) {
       <div class="settings-group">
-        @if (group.label) {
-          <h2>{{ group.label }}</h2>
-        }
+        <h2>{{ group.label }}</h2>
         <ul>
           @for (section of group.sections; track section.path) {
             <li>

@@ -399,25 +399,22 @@ type Busy = "" | "policy" | "entry" | "remove";
         }
         <ng-template #policyForm>
           @if (editing(); as name) {
-            <form class="travel-form" novalidate (ngSubmit)="savePolicy(name)">
+            <form class="travel-form policy-form" novalidate (ngSubmit)="savePolicy(name)">
               <ui-field
-                label="Starting balance"
+                label="Starting balance (hours)"
                 [required]="true"
                 [error]="fieldErrors()['start_balance_hours']"
                 [hint]="hintFor(name, 'start_balance_hours')"
               >
-                <span class="suffix">
-                  <input
-                    #startBalance
-                    uiFieldControl
-                    inputmode="decimal"
-                    name="start"
-                    [ngModel]="drafts[name].start_balance_hours"
-                    (ngModelChange)="editHour(name, 'start_balance_hours', $event)"
-                    (blur)="blurHour(name, 'start_balance_hours')"
-                  />
-                  <span aria-hidden="true">h</span>
-                </span>
+                <input
+                  #startBalance
+                  uiFieldControl
+                  inputmode="decimal"
+                  name="start"
+                  [ngModel]="drafts[name].start_balance_hours"
+                  (ngModelChange)="editHour(name, 'start_balance_hours', $event)"
+                  (blur)="blurHour(name, 'start_balance_hours')"
+                />
               </ui-field>
               <ui-field label="Balance as of" [required]="true" [error]="fieldErrors()['balance_as_of']">
                 <input
@@ -432,27 +429,25 @@ type Busy = "" | "policy" | "entry" | "remove";
                 <p class="save-status" role="status">{{ correctionPreview() }}</p>
               }
               <ui-field
-                label="You earn"
+                label="Hours you earn"
                 [required]="true"
                 [error]="fieldErrors()['accrual_hours']"
                 [hint]="hintFor(name, 'accrual_hours')"
               >
-                <span class="suffix">
-                  <input
-                    uiFieldControl
-                    inputmode="decimal"
-                    name="accrual"
-                    [ngModel]="drafts[name].accrual_hours"
-                    (ngModelChange)="editHour(name, 'accrual_hours', $event)"
-                    (blur)="blurHour(name, 'accrual_hours')"
-                  />
-                  <span aria-hidden="true">h</span>
-                </span>
+                <input
+                  uiFieldControl
+                  inputmode="decimal"
+                  name="accrual"
+                  [ngModel]="drafts[name].accrual_hours"
+                  (ngModelChange)="editHour(name, 'accrual_hours', $event)"
+                  (blur)="blurHour(name, 'accrual_hours')"
+                />
               </ui-field>
+              <p id="cadence-prompt">How often is this amount earned?</p>
               <div
                 class="segments"
                 role="radiogroup"
-                aria-label="How often"
+                aria-labelledby="cadence-prompt"
                 [attr.aria-invalid]="fieldErrors()['accrual_cadence'] ? 'true' : null"
                 [attr.aria-describedby]="fieldErrors()['accrual_cadence'] ? 'cadence-error' : null"
               >
@@ -472,10 +467,11 @@ type Busy = "" | "policy" | "entry" | "remove";
               @if (fieldErrors()["accrual_cadence"]; as cadenceError) {
                 <p id="cadence-error" class="field-error">{{ cadenceError }}</p>
               }
+              <p id="credit-prompt">When are the hours credited?</p>
               <div
                 class="segments"
                 role="radiogroup"
-                aria-label="Accrual schedule"
+                aria-labelledby="credit-prompt"
                 [attr.aria-invalid]="fieldErrors()['accrual_mode'] ? 'true' : null"
                 [attr.aria-describedby]="fieldErrors()['accrual_mode'] ? 'mode-error' : null"
               >
@@ -510,12 +506,13 @@ type Busy = "" | "policy" | "entry" | "remove";
                   />
                 </ui-field>
               }
-              <ui-field
-                label="Cap"
-                [error]="fieldErrors()['cap_hours']"
-                [hint]="hintFor(name, 'cap_hours') || capBlurb"
-              >
-                <span class="suffix">
+              <details class="policy-options">
+                <summary>Cap, policy year and carryover{{ optionsSummary(drafts[name]) }}</summary>
+                <ui-field
+                  label="Cap (hours)"
+                  [error]="fieldErrors()['cap_hours']"
+                  [hint]="hintFor(name, 'cap_hours') || capBlurb"
+                >
                   <input
                     uiFieldControl
                     inputmode="decimal"
@@ -524,45 +521,44 @@ type Busy = "" | "policy" | "entry" | "remove";
                     (ngModelChange)="editHour(name, 'cap_hours', $event)"
                     (blur)="blurHour(name, 'cap_hours')"
                   />
-                  <span aria-hidden="true">h</span>
-                </span>
-              </ui-field>
-              <ui-field label="Policy year starts" [error]="fieldErrors()['year_start']">
-                <span class="year-pair">
-                  <select
-                    uiFieldControl
-                    name="year-month"
-                    [(ngModel)]="drafts[name].year_month"
-                    (blur)="blurField(name, 'year_start')"
-                  >
-                    @for (month of months; track month[0]) {
-                      <option [value]="month[0]">{{ month[1] }}</option>
-                    }
-                  </select>
-                  <select
-                    name="year-day"
-                    aria-label="Day"
-                    [(ngModel)]="drafts[name].year_day"
-                    (blur)="blurField(name, 'year_start')"
-                  >
-                    @for (day of days; track day) {
-                      <option [value]="day">{{ day }}</option>
-                    }
-                  </select>
-                </span>
-              </ui-field>
-              <label class="check-row">
-                <input
-                  type="checkbox"
-                  name="carry-forward"
-                  [(ngModel)]="drafts[name].carry_forward"
-                  (change)="blurField(name, 'carry_forward')"
-                />
-                Carry unused hours into the next policy year
-              </label>
-              @if (fieldErrors()["carry_forward"]; as carryError) {
-                <p class="field-error">{{ carryError }}</p>
-              }
+                </ui-field>
+                <ui-field label="Policy year starts" [error]="fieldErrors()['year_start']">
+                  <span class="year-pair">
+                    <select
+                      uiFieldControl
+                      name="year-month"
+                      [(ngModel)]="drafts[name].year_month"
+                      (blur)="blurField(name, 'year_start')"
+                    >
+                      @for (month of months; track month[0]) {
+                        <option [value]="month[0]">{{ month[1] }}</option>
+                      }
+                    </select>
+                    <select
+                      name="year-day"
+                      aria-label="Day"
+                      [(ngModel)]="drafts[name].year_day"
+                      (blur)="blurField(name, 'year_start')"
+                    >
+                      @for (day of days; track day) {
+                        <option [value]="day">{{ day }}</option>
+                      }
+                    </select>
+                  </span>
+                </ui-field>
+                <label class="check-row">
+                  <input
+                    type="checkbox"
+                    name="carry-forward"
+                    [(ngModel)]="drafts[name].carry_forward"
+                    (change)="blurField(name, 'carry_forward')"
+                  />
+                  Carry unused hours into the next policy year
+                </label>
+                @if (fieldErrors()["carry_forward"]; as carryError) {
+                  <p class="field-error">{{ carryError }}</p>
+                }
+              </details>
               <div class="button-row">
                 <ui-button variant="primary" type="submit" [disabled]="busy() === 'policy'">
                   {{ busy() === "policy" ? "Saving…" : "Save" }}
@@ -630,8 +626,12 @@ type Busy = "" | "policy" | "entry" | "remove";
       }
       .segment input { margin: 0; }
       .segment:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-      .suffix, .year-pair { display: flex; align-items: center; gap: 0.4rem; }
-      .suffix input, .year-pair select { min-height: 44px; min-width: 0; flex: 1; }
+      .year-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+      .year-pair select { min-height: 44px; min-width: 0; flex: 1 1 6rem; }
+      .policy-form .segment { margin: 0; flex-basis: max(5.5rem, calc(33.33% - 0.5rem)); }
+      .policy-form .segment span, .policy-options summary { overflow-wrap: anywhere; }
+      .policy-options summary { font-weight: 600; }
+      .policy-form > p[id$="-prompt"] { font-weight: 600; margin: 0; }
       .text-link {
         min-height: 44px;
         background: none;
@@ -670,7 +670,7 @@ type Busy = "" | "policy" | "entry" | "remove";
         .pto-book { grid-column: 2; grid-row: 1; }
         /* Full width so the five cadence choices stay on one row. */
         .pto-editor { grid-column: 1 / -1; grid-row: 2; }
-        .segment { flex: 1 1 0; }
+        .segment, .policy-form .segment { flex: 1 1 0; }
         .pto-chart-skel { height: 300px; }
       }
     `,
@@ -1422,8 +1422,24 @@ export class PtoComponent {
     });
   }
 
+  optionsSummary(draft: PolicyDraft): string {
+    const parts = [];
+    if (draft.cap_hours) parts.push(draft.cap_hours + " h cap");
+    if (draft.year_month !== "01" || draft.year_day !== "01") {
+      const month = this.months.find(([value]) => value === draft.year_month)?.[1];
+      if (month) parts.push("Starts " + month + " " + Number(draft.year_day));
+    }
+    if (!draft.carry_forward) parts.push("No carryover");
+    return parts.length ? " · " + parts.join(" · ") : "";
+  }
+
   private focusPolicy(field: string): void {
     const root = document.querySelector(".pto-page");
+    const options = root?.querySelector<HTMLDetailsElement>(".policy-options");
+    const errors = this.fieldErrors();
+    if (options && (errors["cap_hours"] || errors["year_start"] || errors["carry_forward"])) {
+      options.open = true;
+    }
     const map: Record<string, string> = {
       start_balance_hours: "start",
       balance_as_of: "asof",

@@ -12,6 +12,7 @@ export interface UpNextRow {
   href: string;
   overdue: boolean;
   reminder: TravelReminder | null;
+  watched?: boolean;
 }
 
 export function shiftDay(iso: string, days: number): string {
@@ -34,7 +35,7 @@ export function upNextRows(travel: TravelEvent[], calendars: MediaCalendar[], to
       day.events.forEach((event, index) => {
         if (!['episode', 'anticipated'].includes(event.type) || (!expanded && event.watched) || event.release_status === 'postponed') return;
         rows.push({ key: `media:${day.date}:${event.entry_id}:${index}`, source: 'media', date: day.date,
-          time: null, tz: null, title: event.title, overdue: false, reminder: null,
+          time: null, tz: null, title: event.title, watched: event.watched, overdue: false, reminder: null,
           href: event.entry_id === null ? '/media/calendar' : `/media/item/${event.entry_id}` });
       });
     }

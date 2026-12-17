@@ -117,6 +117,7 @@ for (const width of widths) for (const theme of themes) {
     await expect(page.getByText('PTO policy saved.', { exact: true })).toBeVisible();
     await shot('pto-success');
     await page.goto('/travel/settings');
+    await page.getByRole('link', { name: 'Flight schedules' }).click();
     await page.getByLabel('New FlightAware API key').fill('synthetic-key-1234');
     await shot('settings-filled');
     await page.getByRole('button', { name: 'Save key' }).click();
@@ -124,7 +125,7 @@ for (const width of widths) for (const theme of themes) {
     await expect(page.getByLabel('New FlightAware API key')).toHaveValue('');
     await shot('settings-success');
     await page.goto('/travel/trips/999999');
-    await expect(page.locator('main [role=alert]')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Trip unavailable' })).toBeVisible();
     await shot('trip-missing');
     expect(errors).toEqual([]);
   });

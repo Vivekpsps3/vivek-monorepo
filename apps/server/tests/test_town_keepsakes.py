@@ -207,6 +207,9 @@ def test_records_move_and_retract(tmp_path):
     assert "Episode 1" not in dumped
     assert "Other book" not in dumped
     assert "episode_progress" not in dumped
+    help_text = " ".join(item["text"] for item in body["differences"])
+    assert "watched_on" not in help_text
+    assert "day you watched it" in help_text
     shelf_keys = {(item["entry_id"], item["on"], item["kind"]) for item in body["keepsakes"]}
     world_keys = {(item["entry_id"], item["on"].isoformat(), item["kind"]) for item in world}
     assert shelf_keys == world_keys

@@ -10,16 +10,17 @@ import {
   inject,
   signal,
 } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpErrorResponse } from "@angular/common/http";
 import { NgTemplateOutlet } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { Subscription, filter, firstValueFrom, merge, take } from "rxjs";
+import { Subscription, filter, finalize, firstValueFrom, merge, take } from "rxjs";
 import {
   SESSION_CONTEXT,
   ConfirmService,
   ReturnContext,
+  ReturnLinkDirective,
   ToastService,
   silentErrorToast,
   UiBadgeComponent,
@@ -68,6 +69,7 @@ import { fieldErrors } from "./validate.mjs";
     FormsModule,
     NgTemplateOutlet,
     RouterLink,
+    ReturnLinkDirective,
     UiBadgeComponent,
     UiButtonComponent,
     UiCardComponent,
@@ -208,6 +210,7 @@ export class TripComponent {
   private readonly toast = inject(ToastService);
   private loadingRequest?: Subscription;
   readonly data = signal<Trip | null>(null);
+  readonly readState = signal<"loading" | "stalled" | "missing" | "session" | "failed" | "ready">("loading");
   readonly itinerary = computed(() => {
     const trip = this.data();
     return trip ? projectItinerary(trip) : null;
@@ -678,13 +681,21 @@ export class TripComponent {
     this.loadGeneration += 1;
     this.loadingRequest?.unsubscribe();
   }
-  load(): void {
+  retryLoad(): void {
+    if (this.readState() !== "stalled" && this.readState() !== "failed") return;
+    this.host.nativeElement.querySelector("h1")?.focus({ preventScroll: true });
+    this.load();
+  }
+
+  private load(): void {
+    if (!this.sessionActive) return;
     this.cancelLoad();
     const generation = this.loadGeneration;
-    this.error.set("");
+    this.readState.set("loading");
+    const slow = window.setTimeout(() => this.readState.set("stalled"), 5_000);
     this.loadingRequest = this.http
-      .get<Trip>("/travel/api" + this.path())
-      .pipe(takeUntilDestroyed(this.destroy))
+      .get<Trip>("/travel/api" + this.path(), { context: silentErrorToast() })
+      .pipe(takeUntilDestroyed(this.destroy), finalize(() => window.clearTimeout(slow)))
       .subscribe({
         next: (d) => {
           if (generation !== this.loadGeneration || !this.sessionActive || this.destroy.destroyed) return;
@@ -692,14 +703,17 @@ export class TripComponent {
           this.applyRouteDay();
           this.openSavedLeg();
         },
-        error: (e) => {
-          if (generation !== this.loadGeneration || this.destroy.destroyed) return;
-          this.error.set(travelError(e));
+        error: (e: HttpErrorResponse) => {
+          if (generation !== this.loadGeneration || !this.sessionActive || this.destroy.destroyed) return;
+          if (e.status === 404 || e.status === 403) this.readState.set("missing");
+          else if (e.status === 401) this.readState.set("session");
+          else this.readState.set("failed");
         },
       });
   }
   private applyTrip(trip: Trip, preservePto: boolean): void {
     this.reminderPending = new Map();
+    this.readState.set("ready");
     this.data.set(trip);
     const amounts = new Map(trip.pto_dates.map((day) => [day.on_date, day.amount]));
     // Older automatic trips have a weekday total but no dated rows.
@@ -1134,6 +1148,7 @@ export class TripComponent {
   }
   private clearOwnedDrafts(): void {
     this.sessionActive = false;
+    this.readState.set("session");
     this.inflight += 1;
     this.cancelLoad();
     this.dropEditorDraft();

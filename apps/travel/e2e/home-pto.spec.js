@@ -98,7 +98,7 @@ test('unconfigured, one bucket, and a failed summary keep trip cards usable', as
   expect(created.ok(), await created.text()).toBeTruthy();
 
   await page.goto('/travel');
-  await expect(page.locator('.time-off')).toContainText('PTO and Sick are not set up.');
+  await expect(page.locator('.time-off ui-card')).toHaveCount(0);
   await expect(page.locator('.time-off').getByRole('link', { name: 'Set up PTO', exact: true })).toHaveAttribute('href', '/travel/pto');
   await expect(page.locator('a.trip-card', { hasText: 'Osaka' })).toBeVisible();
 

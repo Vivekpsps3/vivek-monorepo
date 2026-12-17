@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, computed, effect, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -14,7 +15,7 @@ const compactLimit = 3;
 @Component({
   selector: 'app-up-next',
   standalone: true,
-  imports: [RouterLink, UiButtonComponent, UiIconComponent, UiSkeletonComponent, UiStateComponent],
+  imports: [DatePipe, RouterLink, UiButtonComponent, UiIconComponent, UiSkeletonComponent, UiStateComponent],
   templateUrl: './up-next.component.html',
   styleUrl: './up-next.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,6 +23,7 @@ const compactLimit = 3;
 export class UpNextComponent {
   readonly billsPath = financeBillsPath;
   expanded = input(false);
+  unlockTarget = input('/hub');
   windowStart = input('');
   windowEnd = input('');
   selectedSources = input<readonly AgendaSource[]>(['travel', 'media']);
@@ -83,8 +85,10 @@ export class UpNextComponent {
     { id: 'travel' as const, label: 'Travel', state: this.travelState(), pending: this.travelPending(), updatedAt: this.travelUpdatedAt() },
     { id: 'media' as const, label: 'Media', state: this.mediaState(), pending: this.mediaPending(), updatedAt: this.mediaUpdatedAt() },
   ]);
+  readonly selected = computed(() => this.sources().filter(source => this.filters().includes(source.id)));
   readonly expired = computed(() => [...this.sources().map(source => source.state), this.financeState()].includes('expired'));
-  readonly loading = computed(() => this.sources().some(source => source.state === 'loading') || this.financeState() === 'loading' || this.sources().some(source => source.pending) || this.financePending());
+  readonly loading = computed(() => this.selected().some(source => source.state === 'loading' || source.pending)
+    || this.financeState() === 'loading' || this.financePending());
   readonly rows = computed(() => upNextRows(this.travel()?.up_next ?? [], this.media()?.calendars ?? [],
     isoDateInZone(this.today(), browserTimeZone()), this.expanded() ? this.windowStart() : undefined,
     this.expanded() ? this.windowEnd() : undefined, this.expanded()).filter(row => this.filters().includes(row.source)));
@@ -94,8 +98,25 @@ export class UpNextComponent {
     return [...new Set(rows.map(row => row.date))].sort().map(date => ({ date, rows: rows.filter(row => row.date === date) }));
   });
   readonly moreSources = computed(() => new Set(this.rows().slice(compactLimit).map(row => row.source)));
-  readonly empty = computed(() => this.filters().length === 2 && this.rows().length === 0 && this.sources().every(source =>
-    source.state === 'ready' || source.state === 'empty') && (this.financeState() === 'ready' || this.financeState() === 'empty') && this.billsDue() === 0);
+  readonly clearSources = computed(() => this.selected().filter(source =>
+    (source.state === 'ready' || source.state === 'empty') && !source.pending
+    && !this.rows().some(row => row.source === source.id)));
+  readonly showPlan = computed(() => !this.rows().length && !this.travel()?.next_trip
+    && this.clearSources().some(source => source.id === 'travel'));
+  readonly result = computed(() => {
+    if (!this.selected().length) return 'Select Travel or Media to see dates.';
+    const count = this.rows().length;
+    if (count) {
+      if (!this.expanded()) return '';
+      const only = this.selected().find(source => this.rows().every(row => row.source === source.id));
+      const label = only ? only.label + ' ' : '';
+      return `${count} ${label}${count === 1 ? 'event' : 'events'} in ${this.monthLabel()}.`;
+    }
+    const clear = this.clearSources().map(source => source.label).join(' or ');
+    const window = this.expanded() ? `in ${this.monthLabel()}` : 'in the next 14 days';
+    if (clear) return `No ${clear} events ${window}.`;
+    return this.selected().some(source => source.state === 'loading') ? 'Checking dates…' : '';
+  });
 
   constructor() {
     effect(() => this.filters.set(this.selectedSources()));

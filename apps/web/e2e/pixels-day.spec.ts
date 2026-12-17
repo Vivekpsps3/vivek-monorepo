@@ -359,3 +359,28 @@ test('shows a credited trip once on the credit day while its span remains distin
   const vector = JSON.parse(await day.locator('.day-detail').getAttribute('data-score-vector') ?? '{}');
   expect(vector.trip).toBe(0);
 });
+
+test('invalid day waits for a keyboard correction and preserves the Life coordinates', async ({ page, request }) => {
+  expect((await request.post('/e2e/reset?seed=pixels-facts')).ok()).toBeTruthy();
+  const reads: string[] = [];
+  page.on('request', req => {
+    const url = new URL(req.url());
+    if (/^\/api\/(pixels|photos|notes|town\/keepsakes)/.test(url.pathname)) reads.push(url.pathname);
+  });
+  const bad = '/pixels/day?from=life&year=2024&span=2024-02-25&date=2023-02-29';
+  await page.goto(bad);
+  const field = page.getByLabel('Find a date');
+  await expect(field).toHaveAccessibleDescription('2023-02-29 is not a date.');
+  await expect(field).toHaveValue('');
+  await page.getByRole('button', { name: 'Show day' }).press('Enter');
+  await expect(field).toBeFocused();
+  expect(reads).toEqual([]);
+  await field.fill('2024-02-29');
+  await field.press('Enter');
+  await expect(page.locator('app-day-detail')).toContainText('Read synthetic');
+  await expect(page).toHaveURL(/date=2024-02-29&from=life&year=2024&span=2024-02-25/);
+  expect(reads.filter(path => path === '/api/pixels/day')).toHaveLength(1);
+  await page.goBack();
+  await expect(page).toHaveURL(bad);
+  await expect(field).toHaveValue('');
+});

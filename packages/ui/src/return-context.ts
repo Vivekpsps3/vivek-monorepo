@@ -8,6 +8,7 @@ const spendingTabs = ['activity', 'calendar', 'review', 'imports', 'spend', 'pay
 const financeTasks = ['backup', 'restore', 'passphrase'];
 const treasuryTabs = ['hall', 'gallery', 'study'];
 const flag = ['1'];
+const hubSources = ['', 'travel', 'media', 'travel,media', 'media,travel'];
 const recordId = (value: string) => /^[1-9]\d{0,15}$/.test(value) && Number.isSafeInteger(Number(value));
 const month = (value: string) => /^(?!0000)\d{4}-(?:0[1-9]|1[0-2])$/.test(value);
 
@@ -96,9 +97,9 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   },
   '/pixels/life': { span: isReturnDate },
   '/pixels/photos': { month, year: value => /^(?!0000)\d{4}$/.test(value) },
-  '/hub': {},
+  '/hub': { sources: hubSources },
   '/hub/admin': {},
-  '/hub/agenda': { date: isReturnDate, sources: ['', 'travel', 'media', 'travel,media', 'media,travel'] },
+  '/hub/agenda': { date: isReturnDate, sources: hubSources },
   '/media': {},
   '/media/library': {
     kind: ['', 'movie', 'tv', 'book', 'artist', 'album', 'track', 'game'],
@@ -133,7 +134,6 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   '/settings/travel': {},
   '/settings/calendars': {},
   '/settings/photos': {},
-  '/settings/about': {},
 };
 
 const financeAliases = new Set([

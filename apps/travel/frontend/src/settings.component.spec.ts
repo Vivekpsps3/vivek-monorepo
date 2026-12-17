@@ -1,28 +1,25 @@
 import { provideHttpClient } from "@angular/common/http";
 import {
-HttpTestingController,
-provideHttpClientTesting,
+  HttpTestingController,
+  provideHttpClientTesting,
 } from "@angular/common/http/testing";
 import { TestBed } from "@angular/core/testing";
 import { provideRouter } from "@angular/router";
 import { BehaviorSubject, Subject } from "rxjs";
-import { SESSION_CONTEXT, ToastService } from "@vivek/ui";
+import { ConfirmService, SESSION_CONTEXT, ToastService } from "@vivek/ui";
 import { SettingsComponent } from "./settings.component";
 
 function settingsBody(hoursPerDay = "8") {
   return {
-    flightaware: { configured: false, source: "none", last4: null },
-    google_maps_key_configured: false,
-    google_maps_key_source: "none",
-    google_maps_key_last4: null,
+    flightaware: { configured: false, source: null, personal: false, last4: null },
     pto: { hours_per_day: hoursPerDay, sick_prompt_dismissed: false },
   };
 }
 
-describe("SettingsComponent PTO settings (TPTO2A)", () => {
+describe("Travel settings", () => {
   let httpMock: HttpTestingController;
 
-  function setup(hoursPerDay = "8") {
+  function setup(presentation: "page" | "connection" = "page") {
     const users = new BehaviorSubject<{ id: number } | null>({ id: 1 });
     const cleared = new Subject<void>();
     TestBed.configureTestingModule({
@@ -43,8 +40,9 @@ describe("SettingsComponent PTO settings (TPTO2A)", () => {
     });
     httpMock = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(SettingsComponent);
+    fixture.componentRef.setInput("presentation", presentation);
     fixture.detectChanges();
-    httpMock.expectOne("/travel/api/settings").flush(settingsBody(hoursPerDay));
+    httpMock.expectOne("/travel/api/settings").flush(settingsBody());
     fixture.detectChanges();
     const component = fixture.componentInstance as SettingsComponent;
     return { fixture, component, users, cleared };
@@ -69,8 +67,30 @@ describe("SettingsComponent PTO settings (TPTO2A)", () => {
     expect(toast.success).toHaveBeenCalledWith("Hours in a workday saved.");
   });
 
+  it("only offers removal for a saved key when site schedules take precedence", async () => {
+    const { component, fixture } = setup("connection");
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector("input[type=password]")).not.toBeNull();
+    expect(root.textContent).not.toContain("Remove personal key");
+    const flightaware = { configured: true, source: "environment" as const, personal: true, last4: null };
+    component.data.set({ ...settingsBody(), flightaware });
+    fixture.detectChanges();
+    expect(root.querySelector("input[type=password]")).toBeNull();
+    expect(root.textContent).toContain("Using the site’s FlightAware key");
+    expect(root.textContent).toContain("Remove personal key");
+    spyOn(TestBed.inject(ConfirmService), "ask").and.resolveTo(true);
+    await component.clear();
+    const remove = httpMock.expectOne("/travel/api/settings/flightaware");
+    expect(remove.request.method).toBe("DELETE");
+    remove.flush(null, { status: 204, statusText: "No Content" });
+    fixture.detectChanges();
+    expect(root.textContent).toContain("Using the site’s FlightAware key");
+    expect(root.textContent).not.toContain("Remove personal key");
+    expect(root.querySelector("input[type=password]")).toBeNull();
+  });
+
   it("clears pending key work when the signed-in owner changes", () => {
-    const { component, users } = setup();
+    const { component, users } = setup("connection");
     component.key = "synthetic-old-owner-key";
     component.save();
     const pending = httpMock.expectOne("/travel/api/settings/flightaware");

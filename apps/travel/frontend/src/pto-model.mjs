@@ -30,7 +30,7 @@ export const ENTRY_FAILED = "Couldn't add this time off.";
 export const DISMISS_FAILED = "Couldn't save that. Retry";
 export const EMPTY_TITLE = "Set up PTO";
 export const EMPTY_MESSAGE =
-  "Tell Travel your balance and how fast you earn time off, and it will project what's left after each trip.";
+  "See how much time off you’ll have after each trip.";
 export const LOAD_ERROR = "Couldn't load PTO";
 export const PAGE_TITLE = "PTO";
 export const FIRST_RUN_TITLE = "Track sick time too";
@@ -39,11 +39,11 @@ export const SICK_UNSET = "Sick: not set up \u00b7 Set up";
 export const CAP_BLURB = "Leave blank for no cap";
 
 export const CADENCES = [
-  { value: "weekly", label: "Wk", period: "week" },
-  { value: "biweekly", label: "2 wk", period: "two weeks" },
+  { value: "weekly", label: "Every week", period: "week" },
+  { value: "biweekly", label: "Every two weeks", period: "two weeks" },
   { value: "semimonthly", label: "Twice a month", period: "half-month" },
-  { value: "monthly", label: "Mo", period: "month" },
-  { value: "yearly", label: "Yr", period: "year" },
+  { value: "monthly", label: "Every month", period: "month" },
+  { value: "yearly", label: "Every year", period: "year" },
 ];
 
 export const ACCRUAL_MODES = [
@@ -210,7 +210,7 @@ export function formatBalance(hours, hoursPerDay) {
 
 export function daysHelper(hours, hoursPerDay) {
   const days = signedDays(hours, hoursPerDay);
-  return days ? `= ${days} days` : "";
+  return days ? `= ${days} ${days === "1" || days === MINUS + "1" ? "day" : "days"}` : "";
 }
 
 export function softStart(hours, hoursPerDay) {

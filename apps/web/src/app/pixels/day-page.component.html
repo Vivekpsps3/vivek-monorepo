@@ -6,7 +6,8 @@
 }
 
 @if (notice(); as text) {
-  <p class="pixels-notice" role="status">{{ text }}</p>
+  <p class="pixels-notice" role="status" id="day-notice">{{ text }}</p>
+  <app-exact-date description="day-notice" (chosen)="showDay($event)" />
 }
 
 @if (query(); as query) {

@@ -25,24 +25,22 @@ _PROBE = ("user_entries", "catalog_items", "experiences", "trips", "stays")
 _DIFFERENCES = (
     (
         "episode-versus-completion",
-        "A watched episode stays an episode. It can count in Pixels and earn Town "
-        "credit on watched_on. This shelf lists a completed book, movie, TV show, "
-        "or game, or an experience finish. It does not list the episode.",
+        "The shelf shows finished books, movies, shows and games. A watched episode "
+        "can count in Pixels and earn Town credit on the day you watched it.",
     ),
     (
         "planned-versus-credit",
-        "A planned trip is not a souvenir. Town credits a booked or completed trip "
-        "once, on the day after it ends, when it was logged on or before that end.",
+        "Only booked or completed trips logged by their end date can earn a souvenir. "
+        "Planned trips stay separate.",
     ),
     (
         "span-versus-credit",
-        "The span is the saved start and end. Town credit is the day after the saved "
-        "end. This shelf does not invent a return date or a PTO charge.",
+        "Town credits a trip once, the day after its saved end date. "
+        "This credit sets neither a return date nor a PTO charge.",
     ),
     (
         "scenery-versus-place",
-        "A saved destination city is the place. A missing city stays missing. "
-        "Scenery is illustrative and is not a map.",
+        "Destinations come from saved cities. The scenery is illustrative and does not map your trip.",
     ),
 )
 

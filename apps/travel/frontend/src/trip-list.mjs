@@ -55,8 +55,7 @@ export function pastSlice(past, expanded) {
 }
 
 export function isEmpty(home) {
-  if (!home) return true;
-  return !(home.in_progress?.length ?? 0) && !(home.upcoming?.length ?? 0);
+  return !home?.in_progress?.length && !home?.upcoming?.length && !home?.past?.length;
 }
 
 const PLACE_LABEL = { city: "City", airport: "Airport", lodging: "Lodging" };

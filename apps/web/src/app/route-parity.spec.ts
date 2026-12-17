@@ -143,6 +143,11 @@ describe('route parity', () => {
       expect(documentKind(`settings/${section.path}`)).withContext(section.path).toBe('private');
     }
     expect(documentKind('settings')).toBe('private');
+    // Serve the shell for old entries. A server redirect drops the owner-bound history state.
+    expect(documentKind('settings/about')).toBe('private');
+    expect(registered.filter(route => route.path === 'settings/about')).toEqual([
+      { path: 'settings/about', kind: 'redirect', target: 'settings' },
+    ]);
     expect(documentKind('settings/not-a-section')).toBe('missing');
   });
 

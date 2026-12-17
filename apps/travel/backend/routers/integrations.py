@@ -24,10 +24,19 @@ from apps.travel.backend.services.places import cached_search
 router = APIRouter()
 
 
-def _last4(value: str | None) -> str | None:
-    if not value:
-        return None
-    return value[-4:]
+def _flightaware_status(db: Session, user_id: int):
+    key, source = flightaware_key(db, user_id)
+    # A site key takes priority, but the owner can still remove a saved personal key.
+    personal = source == "database"
+    if source == "environment":
+        row = db.get(Setting, settings_key(user_id, "flightaware_api_key"))
+        personal = row is not None and bool(row.value.strip())
+    return {
+        "configured": key is not None,
+        "source": source,
+        "personal": personal,
+        "last4": key[-4:] if source == "database" and key and len(key) > 4 else None,
+    }
 
 
 @router.get("/settings")
@@ -35,14 +44,9 @@ def read_settings(
     db: Session = Depends(get_db, scope="function"),
     principal: Principal = Depends(require_principal),
 ):
-    key, source = flightaware_key(db, principal.id)
     person = principal
     return {
-        "flightaware": {
-            "configured": key is not None,
-            "source": source,
-            "last4": _last4(key),
-        },
+        "flightaware": _flightaware_status(db, principal.id),
         "account": {
             "id": person.id,
             "name": person.display_name,
@@ -75,8 +79,7 @@ def save_flightaware(
     else:
         row.value = text
     db.flush()
-    key, source = flightaware_key(db, principal.id)
-    return {"configured": key is not None, "source": source, "last4": _last4(key)}
+    return _flightaware_status(db, principal.id)
 
 
 @router.delete("/settings/flightaware", status_code=204)

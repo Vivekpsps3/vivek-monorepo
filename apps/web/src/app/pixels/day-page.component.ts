@@ -6,6 +6,7 @@ import { ReturnContext, ReturnLinkDirective, UiStateComponent, isReturnTarget, r
 import { legacyReturnLabel } from '../platform/date-visit';
 import { KeepsakeShelfComponent } from '../town/keepsake-shelf.component';
 import { DayDetailComponent } from './day-detail.component';
+import { ExactDateComponent } from './exact-date.component';
 import { dayOriginPath, parseDayQuery, type DayQuery } from './day-route';
 import { PixelsDataService } from './pixels-data.service';
 import { withoutFinance, yearScreenState } from './pixels-model';
@@ -17,7 +18,7 @@ export type DatedKeepsakes = NonNullable<ReturnType<KeepsakeShelfComponent['shel
 @Component({
   selector: 'app-pixels-day',
   standalone: true,
-  imports: [DayDetailComponent, KeepsakeShelfComponent, ReturnLinkDirective, UiStateComponent],
+  imports: [DayDetailComponent, ExactDateComponent, KeepsakeShelfComponent, ReturnLinkDirective, UiStateComponent],
   templateUrl: './day-page.component.html',
   styleUrl: './pixels.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -68,12 +69,7 @@ export class DayPageComponent {
     });
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
       this.returnTo.set(this.legacyReturn(params));
-      const parsed = parseDayQuery({
-        date: params.get('date'),
-        from: params.get('from'),
-        year: params.get('year'),
-        span: params.get('span'),
-      });
+      const parsed = this.readQuery(params);
       const next = parsed.query;
       const previous = this.query()?.date ?? null;
       this.notice.set(parsed.notice);
@@ -110,6 +106,21 @@ export class DayPageComponent {
       this.load(true);
       this.loadFacts(this.query()?.date ?? null);
     });
+  }
+
+  private readQuery(params: ParamMap, date = params.get('date')) {
+    return parseDayQuery({
+      date,
+      from: params.get('from'),
+      year: params.get('year'),
+      span: params.get('span'),
+    });
+  }
+
+  protected showDay(date: string): void {
+    const { query } = this.readQuery(this.route.snapshot.queryParamMap, date);
+    if (!query) return;
+    void this.router.navigate(['/pixels/day'], { queryParams: { ...query, next: this.returnTo() } });
   }
 
   leave(): void {

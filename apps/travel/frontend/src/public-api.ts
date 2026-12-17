@@ -57,7 +57,7 @@ export const routes: Routes = [
       },
       {
         path: "settings",
-        title: "Travel · Settings",
+        title: "Travel time off",
         data: { presentation: "page" },
         canDeactivate: [leave],
         loadComponent: () =>

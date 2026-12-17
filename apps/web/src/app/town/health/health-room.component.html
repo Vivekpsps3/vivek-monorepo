@@ -27,14 +27,18 @@
       } @else {
         <ui-button id="health-add-session" [disabled]="workoutBusy()" (clicked)="openCurrentWorkout()">{{ canResumeWorkout() ? 'Resume workout' : 'Start workout' }}</ui-button>
       }
-      <nav class="room-sections" aria-label="On this page">
-        <ui-button variant="secondary" (clicked)="focusSection('health-scene')">Explore room</ui-button>
+      @if (workoutFormError() && !workoutDialogOpen()) {
+        <p class="form-error" id="health-floor-error" role="alert" tabindex="-1">{{ workoutFormError() }}</p>
+      }
+      <nav class="room-sections" [attr.aria-label]="room() === 'clinic' ? 'On this page' : 'Gym views'">
         @if (room() === 'clinic') {
+          <ui-button variant="secondary" (clicked)="focusSection('health-scene')">Explore room</ui-button>
           <ui-button variant="secondary" (clicked)="focusSection('health-clinic-records')">Clinic records</ui-button>
         } @else {
-          <ui-button variant="secondary" (clicked)="focusSection('health-workouts-title')">Workouts</ui-button>
-          <ui-button variant="secondary" (clicked)="focusSection('health-progress-title')">Progress</ui-button>
-          <ui-button variant="secondary" (clicked)="focusCabinet()">Records and trophies</ui-button>
+          @for (view of gymViews; track view.id) {
+            @let active = gymView() === view.id;
+            <ui-button [variant]="active ? 'primary' : 'secondary'" [pressed]="active" (clicked)="showGym(view.id)">{{ view.label }}</ui-button>
+          }
         }
       </nav>
     </div>
@@ -44,9 +48,15 @@
     </div>
   }
 
-  @if (phase() !== 'loading') {
+  @if (phase() !== 'loading' && (room() === 'clinic' || phase() !== 'ready' || gymView() === 'scene')) {
     <section id="health-scene" class="room-section" tabindex="-1" [attr.aria-label]="title() + ' scene'">
       @if (room() === 'gym') {
+        @if (phase() === 'ready') {
+          <details class="scene-help">
+            <summary>How to explore the gym</summary>
+            <p>Drag to look around. Tap an object or use the buttons below each scene. Zoom and reset each floor separately.</p>
+          </details>
+        }
         <app-gym-floor [selected]="phase() === 'ready' ? floorObject() : null" [gate]="floorGate()" (chosen)="selectFloor($event)">
           @if (phase() === 'ready') {
             @switch (floorObject()) {
@@ -55,7 +65,7 @@
                   <p>{{ name }}</p>
                   <ui-button id="health-floor-routine" (clicked)="useRoutineDesk()">Use this routine</ui-button>
                 } @else {
-                  <p>Add a routine below to start one here.</p>
+                  <ui-button id="health-floor-add-routine" (clicked)="openWorkout('routine', 'health-floor-add-routine')">Add routine</ui-button>
                 }
               }
               @case ('station') {
@@ -69,18 +79,15 @@
                 }
               }
             }
-            @if (workoutFormError() && !workoutDialogOpen()) {
-              <p class="form-error" id="health-floor-error" role="alert" tabindex="-1">{{ workoutFormError() }}</p>
-            }
           }
         </app-gym-floor>
         @if (phase() === 'ready') {
           <app-gym-mezzanine [selected]="upObject()" (chosen)="selectUp($event)">
             @if (upObject() === 'wall') {
-              <ui-button id="health-up-wall" (clicked)="focusWall()">Show the chart</ui-button>
+              <ui-button id="health-up-wall" (clicked)="showGym('progress', true)">Show the chart</ui-button>
             }
             @if (upObject() === 'cabinet') {
-              <ui-button id="health-up-cabinet" (clicked)="focusCabinet()">Show the cabinet</ui-button>
+              <ui-button id="health-up-cabinet" (clicked)="showGym('cabinet')">Show the cabinet</ui-button>
             }
           </app-gym-mezzanine>
         }
@@ -168,147 +175,152 @@
         <p role="status">That entry is not in this room.</p>
       }
       @if (room() === 'gym') {
-        <section class="progress" aria-labelledby="health-progress-title" data-progress-wall>
-          <h2 class="room-section" id="health-progress-title" tabindex="-1">Progress wall</h2>
-          @if (progress().empty) {
-            <p>No progress yet.</p>
-          } @else {
-            <div class="wall-controls">
-              <ui-select selectId="health-wall-exercise" label="Exercise" [options]="wallChoices()" [value]="wallKey()" (valueChange)="chooseWallExercise($event)" />
-              <ui-input inputId="health-wall-from" label="From" type="date" [value]="wallFrom()" [describedBy]="wallDateError() ? 'health-wall-date-error' : ''" (valueChange)="wallFrom.set($event)" />
-              <ui-input inputId="health-wall-to" label="To" type="date" [value]="wallTo()" [describedBy]="wallDateError() ? 'health-wall-date-error' : ''" (valueChange)="wallTo.set($event)" />
-              <ui-button id="health-wall-apply" (clicked)="applyWallDates()">Apply dates</ui-button>
-              <ui-button id="health-wall-clear" variant="secondary" (clicked)="clearWallDates()">Clear dates</ui-button>
-            </div>
-            @if (wallDateError()) {
-              <p class="form-error" id="health-wall-date-error" role="alert" tabindex="-1">{{ wallDateError() }}</p>
-            }
-            @if (wallSeries(); as series) {
-              <figure class="wall-chart" data-progress-chart [attr.data-wall-count]="wallBound().points.length" [attr.data-wall-omitted]="wallBound().omitted">
-                @if (wallChart().line || wallChart().dot) {
-                  <svg aria-hidden="true" viewBox="0 0 120 36" focusable="false">
-                    @if (wallChart().line) {
-                      <polyline [attr.points]="wallChart().line" />
-                    }
-                    @if (wallChart().dot; as dot) {
-                      <circle [attr.cx]="dot.x" [attr.cy]="dot.y" r="1.8" />
-                    }
-                  </svg>
-                }
-                @if (wallBound().points.length === 0) {
-                  <p>No points in this date range.</p>
-                } @else {
-                  <table class="wall-table" id="health-wall-table">
-                    <caption>History for {{ series.title }}</caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Date</th>
-                        <th scope="col">Result</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      @for (point of wallBound().points; track point.id) {
-                        <tr [attr.data-wall-row]="point.id">
-                          <td>{{ point.measuredOn }}</td>
-                          <td>{{ point.summary }}</td>
-                        </tr>
+        @if (gymView() === 'progress') {
+          <section class="progress" aria-labelledby="health-progress-title" data-progress-wall>
+            <h2 class="room-section" id="health-progress-title" tabindex="-1">Progress wall</h2>
+            @if (progress().empty) {
+              <p>No progress yet.</p>
+            } @else {
+              <div class="wall-controls">
+                <ui-select selectId="health-wall-exercise" label="Exercise" [options]="wallChoices()" [value]="wallKey()" (valueChange)="chooseWallExercise($event)" />
+                <ui-input inputId="health-wall-from" label="From" type="date" [value]="wallFrom()" [describedBy]="wallDateError() ? 'health-wall-date-error' : ''" (valueChange)="wallFrom.set($event)" />
+                <ui-input inputId="health-wall-to" label="To" type="date" [value]="wallTo()" [describedBy]="wallDateError() ? 'health-wall-date-error' : ''" (valueChange)="wallTo.set($event)" />
+                <ui-button id="health-wall-apply" (clicked)="applyWallDates()">Apply dates</ui-button>
+                <ui-button id="health-wall-clear" variant="secondary" (clicked)="clearWallDates()">Clear dates</ui-button>
+              </div>
+              @if (wallDateError()) {
+                <p class="form-error" id="health-wall-date-error" role="alert" tabindex="-1">{{ wallDateError() }}</p>
+              }
+              @if (wallSeries(); as series) {
+                <figure class="wall-chart" data-progress-chart [attr.data-wall-count]="wallBound().points.length" [attr.data-wall-omitted]="wallBound().omitted">
+                  @if (wallChart().line || wallChart().dot) {
+                    <svg aria-hidden="true" viewBox="0 0 120 36" focusable="false">
+                      @if (wallChart().line) {
+                        <polyline [attr.points]="wallChart().line" />
                       }
-                    </tbody>
-                  </table>
-                  @if (wallBound().omitted > 0) {
-                    <p>Older points in this range stay off this chart.</p>
+                      @if (wallChart().dot; as dot) {
+                        <circle [attr.cx]="dot.x" [attr.cy]="dot.y" r="1.8" />
+                      }
+                    </svg>
                   }
-                }
-              </figure>
+                  @if (wallBound().points.length === 0) {
+                    <p>No points in this date range.</p>
+                  } @else {
+                    <table class="wall-table" id="health-wall-table">
+                      <caption>History for {{ series.title }}</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Date</th>
+                          <th scope="col">Result</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (point of wallBound().points; track point.id) {
+                          <tr [attr.data-wall-row]="point.id">
+                            <td>{{ point.measuredOn }}</td>
+                            <td>{{ point.summary }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                    @if (wallBound().omitted > 0) {
+                      <p>Older points in this range stay off this chart.</p>
+                    }
+                  }
+                </figure>
+              }
+              @if (progress().recent.length > 0) {
+                <section aria-labelledby="health-progress-recent">
+                  <h3 id="health-progress-recent">New PR in the last 7 days</h3>
+                  <ul class="entries" aria-label="New personal records">
+                    @for (series of progress().recent; track series.key) {
+                      <li>{{ series.title }} · {{ series.current.summary }}</li>
+                    }
+                  </ul>
+                </section>
+              }
+              @for (group of progress().groups; track group.id) {
+                <section [attr.aria-labelledby]="'health-progress-group-' + group.id">
+                  <h3 [id]="'health-progress-group-' + group.id">{{ group.title }}</h3>
+                  <ul class="entries" [attr.aria-label]="group.title">
+                    @for (series of group.series; track series.key) {
+                      <li class="progress-series" [attr.data-progress-kind]="series.kind" [attr.data-progress-key]="series.key">
+                        <span class="entry-label">{{ series.title }}</span>
+                        <p class="current-best">Current · {{ series.current.summary }}</p>
+                        @if (series.previous; as previous) {
+                          <p class="previous-best">Previous best · {{ previous.summary }}</p>
+                        }
+                        <span class="entry-actions">
+                          @if (series.current.source === 'record') {
+                            <ui-button variant="secondary" [attr.id]="progressId(series.key, 'edit')" [ariaLabel]="'Edit ' + series.title" (clicked)="openEdit(series.current.recordId)">Edit</ui-button>
+                            <ui-button variant="danger" [attr.id]="progressId(series.key, 'delete')" [ariaLabel]="'Delete ' + series.title" (clicked)="removePr(series.current.recordId)">Delete</ui-button>
+                          } @else {
+                            <ui-button variant="secondary" [attr.id]="progressId(series.key, 'session')" [ariaLabel]="'Edit session for ' + series.title" (clicked)="editWorkout(series.current.sessionId)">Edit session</ui-button>
+                          }
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
             }
-            @if (progress().recent.length > 0) {
-              <section aria-labelledby="health-progress-recent">
-                <h3 id="health-progress-recent">New PR in the last 7 days</h3>
-                <ul class="entries" aria-label="New personal records">
-                  @for (series of progress().recent; track series.key) {
-                    <li>{{ series.title }} · {{ series.current.summary }}</li>
+          </section>
+        } @else if (gymView() === 'cabinet') {
+          <section class="record-cabinet" aria-labelledby="health-cabinet-title" data-record-cabinet>
+            <h2 class="room-section" id="health-cabinet-title" tabindex="-1">Record cabinet</h2>
+            <section class="records" aria-labelledby="health-records-title">
+              <h3 id="health-records-title">Personal records</h3>
+              @if (rows().length === 0) {
+                <p>No personal records yet.</p>
+              } @else {
+                <ul class="entries" aria-label="Personal records">
+                  @for (row of rows(); track row.clientId) {
+                    <li [attr.data-health-kind]="row.kind">
+                      <span class="entry-label" [id]="'health-entry-' + row.clientId" tabindex="-1" [appHealthLinkedFocus]="row.clientId === entryId() && !dialogOpen()" [attr.aria-current]="row.clientId === entryId() ? 'true' : null">{{ row.label }}</span>
+                      <span class="entry-actions">
+                        <ui-button variant="secondary" [attr.id]="'health-edit-' + row.clientId" [ariaLabel]="'Edit ' + row.label" (clicked)="openEdit(row.clientId)">Edit</ui-button>
+                        <ui-button variant="danger" [attr.id]="'health-delete-' + row.clientId" [ariaLabel]="'Delete ' + row.label" (clicked)="removePr(row.clientId)">Delete</ui-button>
+                      </span>
+                    </li>
                   }
                 </ul>
-              </section>
-            }
-            @for (group of progress().groups; track group.id) {
-              <section [attr.aria-labelledby]="'health-progress-group-' + group.id">
-                <h3 [id]="'health-progress-group-' + group.id">{{ group.title }}</h3>
-                <ul class="entries" [attr.aria-label]="group.title">
-                  @for (series of group.series; track series.key) {
-                    <li class="progress-series" [attr.data-progress-kind]="series.kind" [attr.data-progress-key]="series.key">
-                      <span class="entry-label">{{ series.title }}</span>
-                      <p class="current-best">Current · {{ series.current.summary }}</p>
-                      @if (series.previous; as previous) {
-                        <p class="previous-best">Previous best · {{ previous.summary }}</p>
-                      }
-                      <span class="entry-actions">
-                        @if (series.current.source === 'record') {
-                          <ui-button variant="secondary" [attr.id]="progressId(series.key, 'edit')" [ariaLabel]="'Edit ' + series.title" (clicked)="openEdit(series.current.recordId)">Edit</ui-button>
-                          <ui-button variant="danger" [attr.id]="progressId(series.key, 'delete')" [ariaLabel]="'Delete ' + series.title" (clicked)="removePr(series.current.recordId)">Delete</ui-button>
-                        } @else {
-                          <ui-button variant="secondary" [attr.id]="progressId(series.key, 'session')" [ariaLabel]="'Edit session for ' + series.title" (clicked)="editWorkout(series.current.sessionId)">Edit session</ui-button>
-                        }
-                      </span>
+              }
+            </section>
+            <div class="add-actions">
+              <ui-button id="health-add-lift" (clicked)="openPr('lift')">Add lift</ui-button>
+              <ui-button id="health-add-run" (clicked)="openPr('run')">Add run</ui-button>
+              <ui-button id="health-add-other" (clicked)="openPr('other')">Add record</ui-button>
+            </div>
+            @if (progress().trophies.length > 0) {
+              <section aria-labelledby="health-progress-trophies" data-award="badge">
+                <h3 id="health-progress-trophies">Trophies</h3>
+                <ul class="entries" aria-label="Trophies">
+                  @for (trophy of progress().trophies; track trophy.id) {
+                    <li class="trophy" [attr.data-trophy]="trophy.id">
+                      <span class="award-kind">Health</span>
+                      <span class="entry-label">{{ trophy.name }}</span>
+                      <p class="trophy-explanation">{{ trophy.explanation }}</p>
                     </li>
                   }
                 </ul>
               </section>
             }
-          }
-        </section>
-        <section class="record-cabinet" aria-labelledby="health-cabinet-title" data-record-cabinet>
-          <h2 class="room-section" id="health-cabinet-title" tabindex="-1">Record cabinet</h2>
-          <section class="records" aria-labelledby="health-records-title">
-            <h3 id="health-records-title">Personal records</h3>
-            @if (rows().length === 0) {
-              <p>No personal records yet.</p>
-            } @else {
-              <ul class="entries" aria-label="Personal records">
-                @for (row of rows(); track row.clientId) {
-                  <li [attr.data-health-kind]="row.kind">
-                    <span class="entry-label" [id]="'health-entry-' + row.clientId" tabindex="-1" [appHealthLinkedFocus]="row.clientId === entryId() && !dialogOpen()" [attr.aria-current]="row.clientId === entryId() ? 'true' : null">{{ row.label }}</span>
-                    <span class="entry-actions">
-                      <ui-button variant="secondary" [attr.id]="'health-edit-' + row.clientId" [ariaLabel]="'Edit ' + row.label" (clicked)="openEdit(row.clientId)">Edit</ui-button>
-                      <ui-button variant="danger" [attr.id]="'health-delete-' + row.clientId" [ariaLabel]="'Delete ' + row.label" (clicked)="removePr(row.clientId)">Delete</ui-button>
-                    </span>
-                  </li>
-                }
-              </ul>
+            @if (progress().medals.length > 0) {
+              <section class="medal-cabinet" data-award="medal" aria-labelledby="health-game-medals">
+                <h3 id="health-game-medals">Game medals</h3>
+                <p class="medal-note">{{ medalNote }}</p>
+                <ul class="entries medals" aria-label="Game medals">
+                  @for (medal of progress().medals; track medal.id) {
+                    <li class="medal" [attr.data-medal]="medal.id">
+                      <span class="award-kind">Minigame</span>
+                      <span class="entry-label">{{ medal.name }}</span>
+                    </li>
+                  }
+                </ul>
+              </section>
             }
           </section>
-          @if (progress().trophies.length > 0) {
-            <section aria-labelledby="health-progress-trophies" data-award="badge">
-              <h3 id="health-progress-trophies">Trophies</h3>
-              <ul class="entries" aria-label="Trophies">
-                @for (trophy of progress().trophies; track trophy.id) {
-                  <li class="trophy" [attr.data-trophy]="trophy.id">
-                    <span class="award-kind">Health</span>
-                    <span class="entry-label">{{ trophy.name }}</span>
-                    <p class="trophy-explanation">{{ trophy.explanation }}</p>
-                  </li>
-                }
-              </ul>
-            </section>
-          }
-          <section class="medal-cabinet" data-award="medal" aria-labelledby="health-game-medals">
-            <h3 id="health-game-medals">Game medals</h3>
-            <p class="medal-note">{{ medalNote }}</p>
-            @if (progress().medals.length === 0) {
-              <p>No game medals yet.</p>
-            } @else {
-              <ul class="entries medals" aria-label="Game medals">
-                @for (medal of progress().medals; track medal.id) {
-                  <li class="medal" [attr.data-medal]="medal.id">
-                    <span class="award-kind">Minigame</span>
-                    <span class="entry-label">{{ medal.name }}</span>
-                    <p class="medal-note">{{ medal.explanation }}</p>
-                  </li>
-                }
-              </ul>
-            }
-          </section>
-        </section>
+        }
       } @else if (rows().length === 0) {
         <p>No entries yet.</p>
       } @else {
@@ -352,12 +364,7 @@
             <ui-button [attr.id]="item.id" (clicked)="openCreate(item.kind)">{{ item.label }}</ui-button>
           }
         </div>
-      } @else {
-        <div class="add-actions">
-          <ui-button id="health-add-lift" (clicked)="openPr('lift')">Add lift</ui-button>
-          <ui-button id="health-add-run" (clicked)="openPr('run')">Add run</ui-button>
-          <ui-button id="health-add-other" (clicked)="openPr('other')">Add record</ui-button>
-        </div>
+      } @else if (gymView() === 'workouts') {
         <section class="workouts" aria-labelledby="health-workouts-title">
           <h2 class="room-section" id="health-workouts-title" tabindex="-1">Workouts</h2>
           @if (workoutRows().length === 0) {

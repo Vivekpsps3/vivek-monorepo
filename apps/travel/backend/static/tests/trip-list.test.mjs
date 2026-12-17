@@ -126,3 +126,10 @@ test("a stale home load or place search does not count as current", () => {
   assert.equal(placeSearchCurrent({ ...current, editor: "destination" }), false);
   assert.equal(placeSearchCurrent({ ...current, currentStayId: 9 }), false);
 });
+
+test("a first trip invitation requires an empty history as well as no upcoming plans", () => {
+  assert.equal(isEmpty({ in_progress: [], upcoming: [], past: [] }), true);
+  for (const group of ["past", "upcoming", "in_progress"]) {
+    assert.equal(isEmpty({ [group]: [{ id: 8 }] }), false);
+  }
+});

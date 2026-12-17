@@ -6,9 +6,10 @@ import { ReturnContext, UiStateComponent, returnPath, type HubCardState } from '
 import { atlasCoverageLines } from './atlas';
 import { AtlasNoteComponent } from './atlas-note.component';
 import { DayDetailComponent } from './day-detail.component';
+import { ExactDateComponent } from './exact-date.component';
 import { PixelsLegendComponent } from './pixels-legend.component';
 import { PixelsDataService } from './pixels-data.service';
-import { clampYearDay, isIsoDate, yearOf } from './pixels-dates';
+import { clampYearDay, yearOf } from './pixels-dates';
 import { sourceNotices, withoutFinance, yearScreenState, yearStats } from './pixels-model';
 import { PixelsPreferences } from './pixels-preferences';
 import type { AnnotationChange, DayFactsStatus, PixelDayFacts, PixelsSnapshot } from './pixels.types';
@@ -27,6 +28,7 @@ function yearKey(year: number): string {
   imports: [
     AtlasNoteComponent,
     DayDetailComponent,
+    ExactDateComponent,
     PixelsLegendComponent,
     UiStateComponent,
     YearGridComponent,
@@ -41,7 +43,7 @@ function yearKey(year: number): string {
 export class YearPageComponent {
   @ViewChild(YearGridComponent) private yearGrid?: YearGridComponent;
   @ViewChild(YearTableComponent) private yearTable?: YearTableComponent;
-  @ViewChild('exactDate') private exactDate?: ElementRef<HTMLInputElement>;
+  @ViewChild(ExactDateComponent) private exactDate?: ExactDateComponent;
   private readonly data = inject(PixelsDataService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -158,9 +160,7 @@ export class YearPageComponent {
     });
   }
 
-  protected submitDate(event: SubmitEvent, date: string): void {
-    event.preventDefault();
-    if (!isIsoDate(date) || yearOf(date) === 0) return;
+  protected submitDate(date: string): void {
     this.pickerSelection = date;
     this.selectDay(date);
   }
@@ -337,7 +337,7 @@ export class YearPageComponent {
         this.host.nativeElement.querySelector<HTMLElement>('[data-open-year-day]')?.focus({ preventScroll: !!view });
       } else if (focus && !this.day()) {
         if (focus === this.pickerSelection || yearOf(focus) !== this.year()) {
-          this.exactDate?.nativeElement.focus({ preventScroll: true });
+          this.exactDate?.focus();
           this.pickerSelection = null;
         } else if (this.yearGrid) {
           this.yearGrid.focusDate(focus, true);
