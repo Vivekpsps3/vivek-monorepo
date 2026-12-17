@@ -1077,7 +1077,7 @@ def test_artist_pages_sort_group_facts_and_only_load_page_details(client):
     }.items():
         for offset in range(5):
             with database.sessionmaker() as db:
-                loaded = []
+                loaded: list[object] = []
 
                 @event.listens_for(db, "loaded_as_persistent")
                 def track_load(_session, instance, loaded=loaded):
