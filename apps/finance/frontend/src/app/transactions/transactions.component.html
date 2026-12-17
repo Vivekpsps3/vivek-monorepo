@@ -156,7 +156,7 @@
         aria-label="Search transactions"
       />
       <button type="button" class="filter-toggle" #filterToggle [attr.aria-expanded]="filtersOpen" aria-controls="activity-filters" (click)="toggleFilters()">{{ panelFilterCount ? 'Filters (' + panelFilterCount + ')' : 'Filters' }}</button>
-      <ui-button variant="ghost" size="sm" (clicked)="exportToCsv()">Export CSV</ui-button>
+      <ui-button variant="ghost" size="sm" [ariaDisabled]="listLoading || !!listError" (clicked)="exportToCsv()">Export CSV</ui-button>
     </div>
 
     <div class="filter-panel" id="activity-filters" role="group" aria-label="Filters" [hidden]="!filtersOpen" (keydown.escape)="closeFiltersPanel()">
@@ -332,9 +332,8 @@
       <p class="list-hint" role="status">
         {{ filteredTransactions.length }} shown of {{ matchingTransactions.length }}@if (hasNarrowingFilters) { matching }
       </p>
-    }
 
-    <div class="tx-table-wrap" *ngIf="filteredTransactions.length > 0; else empty">
+    <div class="tx-table-wrap">
       <ui-data-table ariaLabel="Transactions history">
         <thead>
           <tr>
@@ -405,7 +404,7 @@
       </ui-data-table>
     </div>
 
-    @if (hasMore && filteredTransactions.length > 0) {
+    @if (hasMore) {
       <div class="load-more-row">
         <ui-button variant="secondary" size="sm" (clicked)="loadMoreTransactions()" [disabled]="loadingMore">
           {{ loadingMore ? 'Loading…' : 'Show ' + pageSize + ' more' }}
@@ -413,15 +412,13 @@
       </div>
     }
 
-    <ng-template #empty>
-      @if (!loading && !listLoading && !listError && hasNarrowingFilters) {
+    } @else if (!loading && !listLoading && !listError && hasNarrowingFilters) {
         <ui-empty-state message="Nothing matches these filters">
           <div class="empty-actions">
             <ui-button variant="secondary" (clicked)="clearFilters()">Clear filters</ui-button>
           </div>
         </ui-empty-state>
-      }
-    </ng-template>
+    }
   </ui-card>
   }
   }
