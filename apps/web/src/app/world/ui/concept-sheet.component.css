@@ -87,6 +87,7 @@
 .learning-timeline h2,
 .learning-timeline p { margin: 0; overflow-wrap: anywhere; }
 
+.learning-timeline button { justify-self: start; cursor: pointer; }
 .learning-timeline ol {
   display: grid;
   gap: 8px;

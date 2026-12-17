@@ -1,14 +1,12 @@
 <section class="notebook-desk" aria-labelledby="notebook-desk-title" [attr.data-notebook]="kind()">
   <h2 id="notebook-desk-title">Notebook desk</h2>
-  <p>Concepts stay on the shelf when notes cannot be read. A missing date does not create a note.</p>
   <p #deskStatus id="notebook-status" class="desk-status" role="status" tabindex="-1">{{ status() }}</p>
   <label class="desk-field" for="notebook-day">Look up a date</label>
-  <input id="notebook-day" type="text" inputmode="numeric" autocomplete="off" [value]="day()" [disabled]="busy()" (input)="onDay($event)" (keydown.enter)="lookup()">
+  <input #dateField id="notebook-day" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="notebook-status" autocomplete="off" [value]="day()" [disabled]="busy()" (input)="onDay($event)" (keydown.enter)="lookup()">
   <div class="desk-actions">
-    <button type="button" class="desk-control" [disabled]="busy()" (click)="lookup()">Show this date</button>
-    @if (retryable()) {
-      <button type="button" class="desk-control" [disabled]="busy()" (click)="lookup()">Try this date again</button>
-    }
+    <button type="button" class="desk-control" [disabled]="busy()" (click)="lookup()">
+      {{ retryable() ? 'Try this date again' : 'Show this date' }}
+    </button>
   </div>
   @if (truncated()) {
     <p>Not every note was loaded.</p>
@@ -30,6 +28,6 @@
       }
     </ul>
   }
-  <p><a class="desk-control" routerLink="/town/review">Weekly review</a> stays the only general reflection.</p>
+  <p><a class="desk-control" routerLink="/town/review">Weekly review</a></p>
   <p><a class="desk-control" routerLink="/settings/notes">Note settings</a></p>
 </section>

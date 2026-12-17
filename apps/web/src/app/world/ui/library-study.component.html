@@ -9,8 +9,11 @@
       <a [uiReturnLink]="source">Back to Pixels Day</a>
     }
     <h1>Study</h1>
-    <p>Saved concepts keep their notes, sources, understood dates, and archive state.</p>
+    <nav class="study-crumbs" aria-label="Study sections">
+      <button type="button" (click)="concepts.focusShelf()">Concepts</button>
+      <button type="button" (click)="notebook.focusLookup()">Notebook</button>
+    </nav>
   </header>
-  <app-concept-sheet [open]="true" [today]="today()" [focusId]="focusId()" [absent]="absent()" [creating]="creating()" />
-  <app-study-notebook />
+  <app-concept-sheet #concepts [open]="true" [today]="today()" [focusId]="focusId()" [absent]="absent()" [creating]="creating()" />
+  <app-study-notebook #notebook />
 </main>

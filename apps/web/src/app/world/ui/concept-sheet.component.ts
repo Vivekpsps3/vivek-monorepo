@@ -107,6 +107,11 @@ export class ConceptSheetComponent {
   readonly tab = signal<ConceptTab>('notyet');
   readonly concepts = signal<ConceptRecord[]>([]);
   readonly timeline = computed(() => learningTimeline(this.concepts()));
+  private readonly shelf = viewChild<ElementRef<HTMLElement>>('shelf');
+  protected readonly previewCount = 3;
+  protected readonly expanded = signal(false);
+  protected readonly visibleTimeline = computed(() =>
+    this.expanded() ? this.timeline() : this.timeline().slice(-this.previewCount));
   readonly showForm = signal(false);
   readonly editingId = signal<number | null>(null);
   readonly draft = signal<ConceptDraft>({ name: '', note: '', source: '', understood_on: '' });
@@ -147,6 +152,10 @@ export class ConceptSheetComponent {
       this.seenFocus = focus;
       void this.reload(focus, absent);
     });
+  }
+
+  focusShelf(): void {
+    this.shelf()?.nativeElement.focus();
   }
 
   visibleConcepts(): ConceptRecord[] {
@@ -374,6 +383,7 @@ export class ConceptSheetComponent {
     this.abortRequests();
     this.loadId += 1;
     this.concepts.set([]);
+    this.expanded.set(false);
     this.showForm.set(false);
     this.editingId.set(null);
     this.draft.set({ name: '', note: '', source: '', understood_on: '' });
