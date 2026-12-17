@@ -321,7 +321,11 @@ test.describe('Library study', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/town\/library\/study$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Study' })).toBeVisible();
-    await expect(page.getByText('Saved concepts keep their notes, sources, understood dates, and archive state.')).toBeVisible();
+    for (const name of ['Concepts', 'Notebook']) {
+      const jump = page.getByRole('button', { name, exact: true });
+      await expect(jump).toBeInViewport();
+      await atLeast44(jump);
+    }
     await expect(page.getByRole('button', { name: 'Add a concept', exact: true })).toBeVisible();
     expect(await page.locator('body').innerText()).not.toMatch(/Obsidian|import notes/i);
   });
