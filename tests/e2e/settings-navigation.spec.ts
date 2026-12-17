@@ -84,6 +84,18 @@ async function settingsFromAccount(page: Page, touch: boolean): Promise<void> {
   await expect(page).toHaveURL(/\/settings$/);
 }
 
+test('refreshing a pre-existing About history entry keeps the owner-bound return', async ({ page }) => {
+  await page.goto('/travel');
+  await settingsFromAccount(page, false);
+  const back = page.getByRole('link', { name: 'Back to Travel' });
+  await expect(back).toBeVisible();
+  await page.evaluate(() => history.replaceState(history.state, '', '/settings/about'));
+  await page.reload();
+  await expect(page).toHaveURL(/\/settings$/);
+  await back.click();
+  await expect(page).toHaveURL(/\/travel$/);
+});
+
 for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const) {
   const touch = width === 390;
   test.describe(`task return at ${width}px ${theme}`, () => {
