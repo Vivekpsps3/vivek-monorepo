@@ -284,8 +284,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     return this.dueSoon.reduce((sum, row) => sum + row.amount, 0);
   }
 
-  get firstSteps(): FirstStep[] {
-    return firstStepsFor({
+  get firstSteps() {
+    const rows = firstStepsFor({
       assets: this.assets.length,
       liabilities: this.liabilities.length,
       holdings: this.holdings.length,
@@ -294,30 +294,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
       fixed: this.fixedExpenses.length,
       subs: this.subscriptions.length,
     });
-  }
-
-  get firstStepsDoneCount(): number {
-    return this.firstSteps.filter(step => step.done).length;
-  }
-
-  /** Steps whose action is already on the starter card or the empty balance tile. */
-  get firstStepRows(): FirstStep[] {
-    return this.firstSteps.filter(step => !this.repeatsStarterAction(step.id));
-  }
-
-  get starterCardVisible(): boolean {
-    return !this.isLoading && !this.error && !!this.netWorth && this.isStarterState && !this.incomeOccurrences.length;
-  }
-
-  repeatsStarterAction(id: FirstStep['id']): boolean {
-    const factsVisible = !this.isLoading && !this.error && !!this.netWorth && !this.starterCardVisible;
-    if (id === 'balance') return this.starterCardVisible || (factsVisible && !this.hasBalances);
-    return id === 'activity' && this.starterCardVisible;
-  }
-
-  get showFirstSteps(): boolean {
-    if (this.isStarterState) return true;
-    return this.guide.firstStepsRequested() || (!this.firstStepsHidden && this.firstStepsDoneCount < 4);
+    const done = rows.filter(step => step.done).length;
+    const visible = this.isStarterState || this.guide.firstStepsRequested()
+      || (!this.firstStepsHidden && done < rows.length);
+    return { rows, done, visible };
   }
 
   get today(): string {
