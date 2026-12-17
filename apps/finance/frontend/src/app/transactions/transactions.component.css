@@ -983,6 +983,16 @@ label.form-group,
     width: 100%;
   }
 
+  :host ::ng-deep .ui-page-header__actions:has(.import-history-link),
+  .header-actions:has(.import-history-link) ::ng-deep .ui-btn {
+    width: 100%;
+  }
+
+  .header-actions:has(.import-history-link) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
   .header-actions .import-history-link {
     grid-column: 1 / -1;
   }
