@@ -5,11 +5,11 @@ import { syntheticVault } from './synthetic-vault';
 
 test.use({ hasTouch: true });
 
-async function sources(page: Page) {
+async function sources(page: Page, hasTrip = true) {
   await page.route('**/travel/api/summary?*', route => route.fulfill({ json: {
-    today: '2026-10-15', up_next: [], next_trip: { id: 12, title: 'Harbor tour', destination: 'Kyoto',
+    today: '2026-10-15', up_next: [], next_trip: hasTrip ? { id: 12, title: 'Harbor tour', destination: 'Kyoto',
       start_date: '2026-10-16', end_date: '2026-10-20', phase: 'upcoming', days_until: 1,
-      next_action: 'Leaves tomorrow', href: '/travel/trips/12' },
+      next_action: 'Leaves tomorrow', href: '/travel/trips/12' } : null,
   } }));
   await page.route('**/media/api/summary', route => route.fulfill({ json: {
     currently: [{ id: 4, title: 'Coastal stories', kind: 'book', progress_label: 'Reading' }],
@@ -65,7 +65,8 @@ for (const width of [320, 390, 1280]) {
 for (const mode of ['forced-colors', '200% text'] as const) {
   test(`coastal labels and keyboard remain usable with ${mode}`, async ({ page }, info) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await sources(page);
+    // The primary planning action is available on a clear Travel schedule.
+    await sources(page, mode !== 'forced-colors');
     const vault = await syntheticVault(page, {
       assets: [{ id: 1, name: 'Harbor savings', category: 'cash', current_value: 1234.56, as_of_date: '2026-10-15' }],
     });
