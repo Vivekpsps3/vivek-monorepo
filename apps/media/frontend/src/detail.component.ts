@@ -1,3 +1,4 @@
+import { editUnit, parseProgress, progressUnits } from "./format.mjs";
 import { Subscription } from "rxjs";
 import { MediaDrafts, ItemDraft, ItemFields } from "./drafts.service";
 import { NgTemplateOutlet } from "@angular/common";
@@ -120,6 +121,8 @@ import { addTag, normaliseTags, removeTag } from "./tag-model.mjs";
   templateUrl: "./detail.component.html",
 })
 export class DetailComponent {
+  readonly progressUnits = progressUnits;
+  readonly parseProgress = parseProgress;
   readonly showDay = showDay;
   readonly ratio = artRatio;
   readonly chips = metaChips;
@@ -416,7 +419,7 @@ export class DetailComponent {
           const draft = this.drafts.read(d.id);
           if (draft) {
             if (draft.base === d.updated_at) {
-              Object.assign(this, draft.fields);
+              this.applyFields(draft.fields);
               this.moreOpen = needsMoreOpen(d.kind, this.fields());
               if (d.kind === "tv" && this.dirty) this.seriesEditing = true;
             } else this.recovery.set(draft);
@@ -441,7 +444,7 @@ export class DetailComponent {
       rating: this.rating,
       status: this.status,
       progress: this.progress,
-      unit: this.unit,
+      unit: this.progress == null && !this.item()?.progress_unit ? "" : this.unit,
       favorite: this.favorite,
       anticipated: this.anticipated,
       tags: this.tags,
@@ -467,7 +470,7 @@ export class DetailComponent {
   restoreDraft(): void {
     const draft = this.recovery();
     if (draft) {
-      Object.assign(this, draft.fields);
+      this.applyFields(draft.fields);
       this.tagError = "";
       this.recovery.set(null);
       this.rememberDraft();
@@ -557,7 +560,7 @@ export class DetailComponent {
     this.rating = d.rating;
     this.status = d.status;
     this.progress = d.progress_value;
-    this.unit = d.progress_unit || "";
+    this.unit = editUnit(d.kind, d.progress_value, d.progress_unit);
     this.favorite = d.favorite;
     this.anticipated = d.anticipated;
     this.tags = normaliseTags(d.tags);
@@ -585,7 +588,7 @@ export class DetailComponent {
     this.rating = fields.rating;
     this.status = fields.status;
     this.progress = fields.progress;
-    this.unit = fields.unit;
+    this.unit = editUnit(this.item()?.kind ?? "", fields.progress, fields.unit, this.item()?.progress_unit);
     this.favorite = fields.favorite;
     this.anticipated = fields.anticipated;
     if (fields.tags) this.tags = [...fields.tags];
@@ -796,6 +799,11 @@ export class DetailComponent {
   save(): void {
     if (this.suppressSubmit || this.busy() || !this.item() || !this.ownsSession) return;
     const generation = this.generation;
+    const input = this.host.nativeElement.querySelector<HTMLInputElement>('input[name="progress"]');
+    if (input?.validity.badInput || this.parseProgress(this.progress, this.unit).error) {
+      input?.focus();
+      return;
+    }
     const submitted = this.snapshot();
     const fields = this.cloneFields(this.fields());
     const base = this.cloneFields(this.baseFields!);
@@ -832,7 +840,7 @@ export class DetailComponent {
           } else {
             const current = this.fields();
             this.adopt(d);
-            Object.assign(this, current);
+            this.applyFields(current);
             this.rememberDraft();
           }
           this.busy.set(false);
