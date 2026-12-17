@@ -199,3 +199,58 @@ test('kind disclosure keeps book and movie progress visible and anticipation fol
   await expect(page.getByRole('checkbox', { name: 'Anticipated', exact: true })).toBeVisible();
   await expect(page.getByLabel('Progress', { exact: true })).toBeVisible();
 });
+
+test('progress defaults leave notes independent and Undo restores blank or legacy units', async ({ page, request }) => {
+  const unit = page.getByRole('combobox', { name: 'Unit', exact: true });
+  const progress = page.getByLabel('Progress', { exact: true });
+  const save = page.getByRole('button', { name: 'Save changes' });
+  for (const legacy of [false, true]) {
+    const original = { progress_unit: legacy ? 'episode' : null, progress_value: legacy ? 5 : null };
+    const book = await addItem(request, { title: 'Radio ' + legacy, status: 'completed', rating: 6, ...original });
+    await openItem(page, book.id, book.title);
+    await expect(unit).toHaveValue(legacy ? 'episode' : 'page');
+    await expect(unit.locator('option')).toHaveText([
+      'No unit', 'Pages', 'Percent', 'Hours', ...(legacy ? ['Episodes'] : []),
+    ]);
+    await note(page).fill('Audio version');
+    const patch = page.waitForRequest(req => req.method() === 'PATCH' && req.url().endsWith('/entries/' + book.id));
+    await save.click();
+    expect(Object.keys((await patch).postDataJSON()).sort()).toEqual(['review', 'review_base']);
+    await expect(page.getByText('Changes saved.', { exact: true })).toBeVisible();
+    const unchanged = { ...original, status: 'completed', review: 'Audio version', rating: 6 };
+    expect(await savedItem(request, book.id)).toMatchObject(unchanged);
+
+    await progress.fill('101');
+    await unit.selectOption('percent');
+    await save.click();
+    await expect(progress).toBeFocused();
+    await expect(progress).toHaveAccessibleDescription(/between 0 and 100/);
+    expect(await savedItem(request, book.id)).toMatchObject(unchanged);
+
+    await unit.selectOption('hour');
+    await progress.fill('2.5');
+    await save.click();
+    await expect.poll(() => savedItem(request, book.id)).toMatchObject({
+      ...unchanged, progress_unit: 'hour', progress_value: 2.5,
+    });
+    await page.getByRole('button', { name: 'Undo', exact: true }).click();
+    await expect.poll(() => savedItem(request, book.id)).toMatchObject(unchanged);
+    await expect(save).toBeEnabled();
+    await page.reload();
+    await expect(unit).toHaveValue(legacy ? 'episode' : 'page');
+    await expect(progress).toHaveValue(legacy ? '5' : '');
+  }
+});
+
+test('a series progress value leaves recorded episodes alone', async ({ page, request }) => {
+  const show = await seedShow(request);
+  await openItem(page, show.id, 'Draft show');
+  await page.getByRole('button', { name: 'Edit rating and note' }).click();
+  await expect(page.getByRole('combobox', { name: 'Unit', exact: true })).toHaveValue('episode');
+  await page.getByLabel('Progress', { exact: true }).fill('2');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('Changes saved.', { exact: true })).toBeVisible();
+  expect(await savedItem(request, show.id)).toMatchObject({
+    progress_value: 2, progress_unit: 'episode', status: 'in_progress', show: { watched_count: 0 },
+  });
+});

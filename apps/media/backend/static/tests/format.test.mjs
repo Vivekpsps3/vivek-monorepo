@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { WEEK_STARTS_ON, weekStartsOn, artworkUrl, chooseReview, coverImage, dayLabel, defaultStatus, draftKey, emptyState, escapeHtml, failedNoteAfterReload, genericStatusOptions, libraryStatusForKind, monthCells, monthLabel, normalizeLibraryQuery, progressPreview, progressUnits, ratingText, releaseBand, releaseLabel, routeErrorCopy, safeUrl, seasonLabel, shiftMonth, statusLabel, statusOptions, weekDayLabels, whenLabel } from "../../../frontend/src/format.mjs";
+import { WEEK_STARTS_ON, weekStartsOn, artworkUrl, chooseReview, coverImage, dayLabel, defaultStatus, draftKey, emptyState, escapeHtml, failedNoteAfterReload, genericStatusOptions, libraryStatusForKind, monthCells, monthLabel, normalizeLibraryQuery, editUnit, parseProgress, progressPreview, progressUnits, ratingText, releaseBand, releaseLabel, routeErrorCopy, safeUrl, seasonLabel, shiftMonth, statusLabel, statusOptions, weekDayLabels, whenLabel } from "../../../frontend/src/format.mjs";
 
 test("escapes review text and rejects unsafe artwork urls", () => {
   assert.equal(escapeHtml(`<script>"&'</script>`), "&lt;script&gt;&quot;&amp;&#39;&lt;/script&gt;");
@@ -116,9 +116,27 @@ test("library query drops unknown sort, kind, and status", () => {
   assert.equal(cased.params.get("sort"), "title");
 });
 
-test("progress units and cover images stay inside their own fields", () => {
-  assert.deepEqual(progressUnits("book").map(item => item.value), ["page", "percent"]);
-  assert.deepEqual(progressUnits("game").map(item => item.value), ["percent", "hour"]);
+test("progress units match the item and keep recorded or recovered alternatives", () => {
+  const units = (...args) => progressUnits(...args).map(item => item.value);
+  assert.deepEqual(units("book"), ["page", "percent", "hour"]);
+  assert.deepEqual(units("game"), ["hour", "percent"]);
+  assert.deepEqual(units("tv"), ["episode", "percent", "hour"]);
+  for (const kind of ["album", "track", "movie"]) assert.deepEqual(units(kind), ["percent", "hour"]);
+  assert.deepEqual(units("artist"), []);
+  assert.deepEqual(units("book", "episode", "episode"), ["page", "percent", "hour", "episode"]);
+  assert.deepEqual(units("game", "page", "episode"), ["hour", "percent", "page", "episode"]);
+  assert.equal(editUnit("book", null, null), "page");
+  assert.equal(editUnit("book", 0, null), "");
+  assert.equal(editUnit("book", null, "episode"), "episode");
+  assert.equal(editUnit("book", null, "", "page"), "");
+  assert.equal(parseProgress("", "page").value, null);
+  assert.equal(parseProgress("0", "percent").value, 0);
+  assert.equal(parseProgress("2.5", "hour").value, 2.5);
+  assert.ok(parseProgress("101", "percent").error);
+  assert.ok(parseProgress("-1", "page").error);
+});
+
+test("progress previews and cover images stay inside their own fields", () => {
   assert.equal(progressPreview("120", "page"), "p. 120");
   assert.equal(progressPreview("42", "percent"), "42%");
   assert.equal(progressPreview("", "page"), "");

@@ -6,6 +6,7 @@ import {
   MAX_TAGS,
   normaliseTags,
 } from "./tag-model.mjs";
+import { isProgressUnit } from "./format.mjs";
 import { recordedViewing } from "./theater.mjs";
 export interface ItemFields {
   review: string;
@@ -27,7 +28,6 @@ export interface ItemDraft {
   fields: ItemFields;
 }
 const PREFIX = "media-item-draft:";
-const UNITS = new Set(["", "page", "percent", "episode", "hour"]);
 const STATES = new Set([
   "want",
   "anticipating",
@@ -73,7 +73,7 @@ export class MediaDrafts {
         !number(fields.rating) ||
         (fields.rating !== null && fields.rating > 10) ||
         !number(fields.progress) ||
-        !UNITS.has(fields.unit) ||
+        !isProgressUnit(fields.unit) ||
         !STATES.has(fields.status) ||
         typeof fields.favorite !== "boolean" ||
         typeof fields.anticipated !== "boolean"

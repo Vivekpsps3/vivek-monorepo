@@ -205,9 +205,47 @@ export function libraryStatusForKind(kind, status) {
   return LIBRARY_STATUSES.has(status) ? status : "";
 }
 
-export function progressUnits(kind) {
-  if (kind === "book") return [{ value: "page", label: "Page" }, { value: "percent", label: "Percent" }];
-  return [{ value: "percent", label: "Percent" }, { value: "hour", label: "Hours" }];
+const UNIT_LABELS = new Map([
+  ["page", "Pages"], ["percent", "Percent"], ["hour", "Hours"], ["episode", "Episodes"],
+]);
+
+// The first choice is the editor default only for a completely blank record.
+function unitChoices(kind) {
+  if (kind === "book") return ["page", "percent", "hour"];
+  if (kind === "game") return ["hour", "percent"];
+  if (kind === "tv") return ["episode", "percent", "hour"];
+  if (kind === "artist") return [];
+  return ["percent", "hour"];
+}
+
+export function isProgressUnit(unit) {
+  return unit === "" || UNIT_LABELS.has(unit);
+}
+
+export function progressUnits(kind, saved, draft) {
+  const choices = unitChoices(kind);
+  for (const unit of [saved, draft]) {
+    if (unit && !choices.includes(unit)) choices.push(unit);
+  }
+  return choices.map(value => ({ value, label: UNIT_LABELS.get(value) || value }));
+}
+
+export function editUnit(kind, value, unit, savedUnit) {
+  if (unit || value != null || savedUnit) return unit || "";
+  return unitChoices(kind)[0] || "";
+}
+
+export function parseProgress(text, unit) {
+  const trimmed = String(text ?? "").trim();
+  if (!trimmed) return { value: null, error: "" };
+  const value = Number(trimmed);
+  if ((typeof text === "string" && !/^\d+(\.\d+)?$/.test(trimmed)) || !Number.isFinite(value) || value < 0) {
+    return { value: null, error: "Progress must be zero or more." };
+  }
+  if (unit === "percent" && value > 100) {
+    return { value: null, error: "Percent progress is between 0 and 100." };
+  }
+  return { value, error: "" };
 }
 
 export function progressPreview(value, unit) {

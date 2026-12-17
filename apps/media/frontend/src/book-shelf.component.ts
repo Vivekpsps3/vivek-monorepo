@@ -1,3 +1,4 @@
+import { editUnit, parseProgress, progressUnits } from "./format.mjs";
 import { NgTemplateOutlet } from "@angular/common";
 import { HttpClient } from "@angular/common/http";
 import {
@@ -315,7 +316,7 @@ interface Desk {
               </div>
             } @else {
               <div class="book-desk-progress">
-                <ui-field label="Progress">
+                <ui-field label="Progress" [error]="parseProgress(open.progress, open.unit).error">
                   <input
                     uiFieldControl
                     type="text"
@@ -336,10 +337,8 @@ interface Desk {
                     (ngModelChange)="remember()"
                   >
                     <option value="">No unit</option>
-                    <option value="page">Pages</option>
-                    <option value="percent">Percent</option>
-                    @if (open.unit && open.unit !== "page" && open.unit !== "percent") {
-                      <option [value]="open.unit">{{ open.unit }}</option>
+                    @for (option of progressUnits(item.kind, open.baseUnit, open.unit); track option.value) {
+                      <option [value]="option.value">{{ option.label }}</option>
                     }
                   </select>
                 </ui-field>
@@ -377,6 +376,8 @@ interface Desk {
   </div>`,
 })
 export class BookShelfComponent {
+  readonly progressUnits = progressUnits;
+  readonly parseProgress = parseProgress;
   private readonly http = inject(HttpClient);
   private readonly drafts = inject(MediaDrafts);
   private readonly session = inject(SESSION_CONTEXT);
@@ -653,14 +654,16 @@ export class BookShelfComponent {
     if (!desk || !desk.ready || desk.loading || !this.owns() || this.busy(desk.entryId)) return;
     const parsed = this.parseProgress(desk.progress, desk.unit);
     if (parsed.error) {
-      desk.error = parsed.error;
+      desk.error = "";
+      this.host.nativeElement.querySelector<HTMLInputElement>('input[name="progress"]')?.focus();
       desk.message = "";
       return;
     }
     const body: Record<string, unknown> = {};
-    if (parsed.value !== desk.baseProgress || desk.unit !== desk.baseUnit) {
+    const unit = parsed.value == null && !desk.baseUnit ? "" : desk.unit;
+    if (parsed.value !== desk.baseProgress || unit !== desk.baseUnit) {
       body["progress_value"] = parsed.value;
-      body["progress_unit"] = desk.unit || null;
+      body["progress_unit"] = unit || null;
     }
     if (desk.review !== desk.baseReview) {
       body["review"] = desk.review;
@@ -727,7 +730,7 @@ export class BookShelfComponent {
         rating: desk.rating,
         status: desk.baseStatus,
         progress: parsed.error ? desk.baseProgress : parsed.value,
-        unit: desk.unit,
+        unit: parsed.error || (parsed.value == null && !desk.baseUnit) ? desk.baseUnit : desk.unit,
         favorite: desk.favorite,
         anticipated: desk.anticipated,
         tags: desk.tags,
@@ -784,12 +787,12 @@ export class BookShelfComponent {
     desk.anticipated = Boolean(detail.anticipated);
     desk.tags = [...(detail.tags || [])];
     desk.progress = progress == null ? "" : String(progress);
-    desk.unit = unit;
+    desk.unit = editUnit(detail.kind, progress, unit);
     desk.review = review;
     const draft = this.drafts.read(detail.id);
     if (draft && draft.base === detail.updated_at) {
       desk.progress = draft.fields.progress == null ? "" : String(draft.fields.progress);
-      desk.unit = draft.fields.unit;
+      desk.unit = editUnit(detail.kind, draft.fields.progress, draft.fields.unit, unit);
       desk.review = draft.fields.review;
       desk.baseStatus = draft.fields.status;
     }
@@ -820,20 +823,6 @@ export class BookShelfComponent {
       next.delete(id);
       return next;
     });
-  }
-
-  private parseProgress(text: string, unit: string): { value: number | null; error: string } {
-    const trimmed = text.trim();
-    if (!trimmed) return { value: null, error: "" };
-    if (!/^\d+(\.\d+)?$/.test(trimmed)) {
-      return { value: null, error: "Progress must be zero or more." };
-    }
-    const value = Number(trimmed);
-    if (!Number.isFinite(value)) return { value: null, error: "Progress must be zero or more." };
-    if (unit === "percent" && value > 100) {
-      return { value: null, error: "Percent progress is between 0 and 100." };
-    }
-    return { value, error: "" };
   }
 
   private owns(): boolean {
