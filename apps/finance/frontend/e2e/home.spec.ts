@@ -178,6 +178,8 @@ for (const journey of importJourneys) {
       const dialog = page.getByRole('dialog', { name: 'Import from bank', exact: true });
       await expect(page).toHaveURL(/\/finance\/imports\?start=bank/);
       await expect(dialog).toBeVisible();
+      await expect(dialog.locator('#import-file')).toBeFocused();
+      await expect(dialog.locator('#import-file')).toBeInViewport({ ratio: 1 });
       if (journey.touch) {
         await dialog.locator('#import-file').setInputFiles({
           name: 'chase.csv', mimeType: 'text/csv', buffer: Buffer.from(chaseGood),

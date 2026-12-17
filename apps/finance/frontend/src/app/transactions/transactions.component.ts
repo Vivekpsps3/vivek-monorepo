@@ -760,7 +760,6 @@ export class TransactionsComponent implements OnInit, OnChanges, OnDestroy {
   get selectedImportExpenseTotal(): number { return this.importWorkflow.selectedImportExpenseTotal; }
   setImportKind(row: ImportPreviewRow, value: string): void { this.importWorkflow.setImportKind(row, value); }
   useMerchantSuggestion(row: ImportPreviewRow): void { this.importWorkflow.useMerchantSuggestion(row); }
-  get supportedImporterNames(): string { return this.importWorkflow.supportedImporterNames; }
   commitImport(): void { this.importWorkflow.commitImport(); }
   focusNamed(field: string): void {
     focusField(document.getElementById('transaction-form'), field);

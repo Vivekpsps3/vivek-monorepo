@@ -19,6 +19,26 @@ async function addFileAndChooseBank(page: Page, name: string, csv: string) {
   await page.getByLabel('Account name', { exact: true }).fill('Chase card');
 }
 
+test('a short phone opens on the file picker, keeps bank help optional and cancels without writing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 480 });
+  const vault = await syntheticVault(page, {});
+  await vault.open('/imports?start=bank');
+  const dialog = page.getByRole('dialog', { name: 'Import from bank' });
+  const input = dialog.getByLabel('Choose CSV files', { exact: true });
+  await expect(input).toBeFocused();
+  await expect(input).toBeInViewport({ ratio: 1 });
+  await expect(input).toHaveAccessibleDescription(/Preview your transactions/);
+  await expect(dialog.getByText(/American Express/)).toBeHidden();
+  await page.keyboard.press('Tab');
+  await expect(dialog.locator('summary')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(dialog.getByText(/American Express/)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/\/finance\/imports\/?$/);
+  expect(vault.mutations).toHaveLength(0);
+});
+
 test('a wrong-shape CSV gets the plain not-a-bank-export sentence, never raw parser text', async ({ page }) => {
   const vault = await syntheticVault(page, {});
   await vault.open('/spending?t=imports', page, '/imports');
