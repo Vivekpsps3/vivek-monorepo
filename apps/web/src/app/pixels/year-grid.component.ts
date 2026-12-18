@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, input, output, signal } from '@angular/core';
 import { formatDate } from '@vivek/browser';
 import { adjacentYearDate, daysInMonth, isIsoDate, type YearOrientation } from './pixels-dates';
@@ -87,6 +88,7 @@ function slotLabel(slot: YearSlot, colorBy: PixelsColorBy): string {
 @Component({
   selector: 'app-year-grid',
   standalone: true,
+  imports: [DatePipe],
   templateUrl: './year-grid.component.html',
   styleUrls: ['./pixels.css', './year-grid.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -102,6 +104,8 @@ export class YearGridComponent {
   /** Width ≤ 640px. Columns are months; rows are days. */
   phone = input(false);
   picked = output<string>();
+  protected readonly month = signal(0);
+  protected readonly monthDays = computed(() => this.cells()[this.month() - 1]?.filter(cell => cell.date) ?? []);
 
   /** The one gridcell in the tab order. Arrows move this without changing selection. */
   private readonly roving = signal<{ date: string; selection: string | null } | null>(null);
@@ -156,6 +160,7 @@ export class YearGridComponent {
   }
 
   pick(date: string): void {
+    this.month.set(0);
     this.roving.set({ date, selection: this.selected() });
     this.picked.emit(date);
   }
@@ -167,9 +172,12 @@ export class YearGridComponent {
       if (this.roving()?.date !== date) return;
       const node = this.host.nativeElement.querySelector(`[data-date="${date}"]`) as HTMLElement | null;
       node?.focus({ preventScroll });
+      // A month button can select a day outside the overview's scroll window.
+      if (this.phone() && preventScroll) node?.scrollIntoView({ block: 'nearest' });
     };
-    queueMicrotask(focus);
-    setTimeout(focus, 0);
+    // Route restoration already runs after paint. Resizing rebuilds the rows.
+    if (preventScroll) focus();
+    else requestAnimationFrame(focus);
   }
 
   private orientation(): YearOrientation {

@@ -2,7 +2,10 @@
   display: block;
   min-width: 0;
   max-width: 100%;
+  container-type: inline-size;
 }
+
+app-color-by-toggle { margin-bottom: var(--space-2); }
 
 @media (max-width: 640px) {
   .year-body {
@@ -11,7 +14,21 @@
     min-width: 0;
   }
 
+  .year-body > app-atlas-note { order: 2; }
+
+  .year-body > app-year-stats {
+    order: 1;
+  }
+
+  .year-body > app-color-by-toggle { order: -2; }
+
   .year-body > app-pixels-legend {
     order: -1;
   }
+}
+
+@container (max-width: 16rem) {
+  .year-body > app-color-by-toggle,
+  .year-body > app-pixels-legend { order: 1; }
+  .year-body > app-year-stats { order: 2; }
 }

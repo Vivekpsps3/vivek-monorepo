@@ -1,7 +1,10 @@
 """Saved albums and songs share one canonical artist, without a follow or a discography."""
 
+from datetime import UTC, datetime
+
 import pytest
 from fastapi import HTTPException
+from sqlalchemy import event
 from sqlalchemy.orm import aliased
 
 from apps.media.backend.models import CatalogItem, MusicLink, UserEntry
@@ -1009,3 +1012,94 @@ def test_unfollow_and_delete_keep_the_independently_saved_album(client):
     assert group["artwork_url"] is None
     assert group["albums"][0]["id"] == album_id
     assert group["albums"][0]["rating"] == 6
+
+
+def test_artist_pages_sort_group_facts_and_only_load_page_details(client):
+    """Rating belongs to the artist. Dates include children, release year only albums."""
+    database = client.app.state.database
+    with database.sessionmaker() as db:
+        artist_ids = []
+        for index, name in enumerate(("Zoë", "Ária", "Aria", "Aria")):
+            artist = CatalogItem(kind="artist", title=name)
+            album = CatalogItem(
+                kind="album", title="Straße_%", year=[2022, 2010, 2010, None][index]
+            )
+            song = CatalogItem(kind="track", title="Loose", creator="Σinger", year=2030 + index)
+            db.add_all([artist, album, song])
+            db.flush()
+            artist_ids.append(artist.id)
+            if index != 3:
+                db.add(
+                    UserEntry(
+                        user_id=1,
+                        catalog_id=artist.id,
+                        rating=[None, 0, 9][index],
+                        status="dropped",
+                        followed=True if index == 1 else None,
+                        created_at=datetime(2010, 1, 1, tzinfo=UTC),
+                        updated_at=datetime(2010, 1, 1, tzinfo=UTC),
+                    )
+                )
+            for child, relation in [(album, "artist-album"), (song, "artist-recording")]:
+                db.add(
+                    MusicLink(
+                        parent_catalog_id=artist.id,
+                        child_catalog_id=child.id,
+                        relation=relation,
+                        namespace="manual",
+                        provenance="manual",
+                    )
+                )
+                db.add(
+                    UserEntry(
+                        user_id=1,
+                        catalog_id=child.id,
+                        rating=10,
+                        tags='["Süß", "pop"]' if child == album else '["rock"]',
+                        favorite=child == song and index == 3,
+                        created_at=datetime(2020, 1, 1, tzinfo=UTC),
+                        updated_at=datetime(2021 if index == 1 else 2020, 1, 1, tzinfo=UTC),
+                    )
+                )
+            db.add(
+                UserEntry(
+                    user_id=2, catalog_id=artist.id, favorite=True, rating=10, tags='["hidden"]'
+                )
+            )
+        db.commit()
+
+    for sort, expected in {
+        "title": [1, 2, 3, 0],
+        "activity": [1, 3, 2, 0],
+        "added": [0, 1, 2, 3],
+        "rating": [2, 1, 3, 0],
+        "release": [0, 1, 2, 3],
+    }.items():
+        for offset in range(5):
+            with database.sessionmaker() as db:
+                loaded: list[object] = []
+
+                @event.listens_for(db, "loaded_as_persistent")
+                def track_load(_session, instance, loaded=loaded):
+                    loaded.append(instance)
+
+                items, total = records.list_saved_artist_groups(
+                    db, 1, None, None, sort, offset, 1, False, None
+                )
+                assert total == 4
+                assert [item["catalog_id"] for item in items] == [
+                    artist_ids[i] for i in expected[offset : offset + 1]
+                ]
+                # At most one artist + two children and each matching entry.
+                assert len(loaded) <= (6 if items else 0)
+                assert all(row.user_id == 1 for row in loaded if isinstance(row, UserEntry))
+
+    assert _groups(client, q="ΣINGER")["total"] == 4
+    assert _groups(client, q="STRASSE_%", favorite=True, tags=["SÜSS", "pop"])["total"] == 1
+    assert _groups(client, q="STRASSE__")["total"] == 0
+    assert _groups(client, tags=["pop", "rock"])["total"] == 0
+    assert _groups(client, tags=["hidden"])["total"] == 0
+    assert [row["catalog_id"] for row in _groups(client, status="following")["items"]] == [
+        artist_ids[1]
+    ]
+    assert _groups(client, status="unfollowed")["total"] == 3

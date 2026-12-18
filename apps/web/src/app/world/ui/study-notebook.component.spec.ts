@@ -69,6 +69,31 @@ describe('Study notebook desk', () => {
     fixture.destroy();
   });
 
+  it('validates a civil day and retries a failed leap-day read without changing the date', async () => {
+    const { fixture, notes, component } = setup();
+    fixture.detectChanges();
+    const input = fixture.nativeElement.querySelector('#notebook-day') as HTMLInputElement;
+    expect(input.type).toBe('date');
+    component.day.set('2023-02-29');
+    await component.lookup();
+    expect(component.status()).toContain('Use a real date');
+    expect(notes.openDay).not.toHaveBeenCalled();
+    input.value = '2024-02-29';
+    input.dispatchEvent(new Event('input'));
+    notes.openDay.and.rejectWith(new Error('offline'));
+    await component.lookup();
+    fixture.detectChanges();
+    expect(component.status()).toContain('Could not read notes');
+    const retry = fixture.nativeElement.querySelector('button') as HTMLButtonElement;
+    expect(retry.textContent).toContain('Try this date again');
+    notes.openDay.and.resolveTo(ready([]));
+    retry.click();
+    await fixture.whenStable();
+    expect(notes.openDay.calls.allArgs()).toEqual([['2024-02-29'], ['2024-02-29']]);
+    expect(component.kind()).toBe('missing');
+    expect(component.retryable()).toBeFalse();
+  });
+
   it('shows an explicit open link and hides excluded notes', async () => {
     const { fixture, notes } = setup();
     const trip = note({ id: 'notes/trip.md', identity: '9:2', title: 'Trip page' });

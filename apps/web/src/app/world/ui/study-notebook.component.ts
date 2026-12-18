@@ -13,6 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import {
+  NOTE_DAY_READ_ERROR,
   NoteConnectionService,
   missingDateMessage,
   realDay,
@@ -24,8 +25,7 @@ import { obsidianNoteUrl } from '../../platform/note-open';
 type DeskKind = 'disconnected' | 'idle' | 'loading' | 'ready' | 'missing' | 'unavailable';
 
 const BAD_DAY = 'Use a real date, like 2024-03-10.';
-const UNREAD = 'The date did not respond. The saved date is still here.';
-const KEPT = 'Could not read this date again. Notes already shown stay here.';
+const KEPT = 'Could not refresh notes. Notes already shown stay here.';
 
 /** Notes for one civil date that can be opened. Rejected paths are not shown. */
 export function deskNotes(notes: readonly NoteIdentity[], day: string, vault: string): NoteIdentity[] {
@@ -45,6 +45,7 @@ export class StudyNotebookComponent {
   private readonly destroy = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly statusText = viewChild<ElementRef<HTMLElement>>('deskStatus');
+  private readonly dateField = viewChild<ElementRef<HTMLInputElement>>('dateField');
   private token = 0;
   private gone = false;
   private shown: string | null = null;
@@ -69,8 +70,22 @@ export class StudyNotebookComponent {
     this.connection.invalidated$.pipe(takeUntilDestroyed()).subscribe(() => this.drop());
   }
 
+  focusLookup(): void {
+    if (this.busy()) this.statusText()?.nativeElement.focus();
+    else this.dateField()?.nativeElement.focus();
+  }
+
   onDay(event: Event): void {
     const value = event.target instanceof HTMLInputElement ? event.target.value : '';
+    if (value !== this.day()) {
+      this.clearNotes();
+      this.retryable.set(false);
+      this.shown = null;
+      if (this.connection.capability()) {
+        this.kind.set('idle');
+        this.status.set('Choose a date to read existing notes.');
+      }
+    }
     this.day.set(value);
   }
 
@@ -204,7 +219,7 @@ export class StudyNotebookComponent {
       this.shown = day;
       this.kind.set('unavailable');
       this.retryable.set(true);
-      this.status.set(UNREAD);
+      this.status.set(NOTE_DAY_READ_ERROR);
     }
     this.focusStatus(token);
   }
@@ -214,6 +229,7 @@ export class StudyNotebookComponent {
     this.token += 1;
     this.busy.set(false);
     this.day.set('');
+    this.retryable.set(false);
     this.clearNotes();
     this.shown = null;
     this.kind.set('disconnected');

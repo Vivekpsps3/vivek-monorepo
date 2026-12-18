@@ -5,6 +5,7 @@ import { todayIsoDate } from '@vivek/browser';
 import { ReturnContext, UiStateComponent, returnPath, type HubCardState } from '@vivek/ui';
 import { atlasCoverageLines } from './atlas';
 import { AtlasNoteComponent } from './atlas-note.component';
+import { ColorByToggleComponent } from './color-by-toggle.component';
 import { DayDetailComponent } from './day-detail.component';
 import { ExactDateComponent } from './exact-date.component';
 import { PixelsLegendComponent } from './pixels-legend.component';
@@ -27,6 +28,7 @@ function yearKey(year: number): string {
   standalone: true,
   imports: [
     AtlasNoteComponent,
+    ColorByToggleComponent,
     DayDetailComponent,
     ExactDateComponent,
     PixelsLegendComponent,
@@ -242,7 +244,9 @@ export class YearPageComponent {
     this.day.set(day);
     this.load();
     this.loadDayFacts(day);
-    this.restoreView();
+    // On close, wait for the router's Scroll event. Restoring twice can
+    // move the focused date back below the viewport after the sheet closes.
+    if (!this.returnFocus) this.restoreView();
   }
 
   private async mutate(action: AnnotationChange): Promise<void> {

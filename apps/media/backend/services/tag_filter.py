@@ -65,17 +65,23 @@ def _media_tags_match(stored_json: object, requested_json: object) -> int:
     return int(stored is not None and requested is not None and requested <= stored)
 
 
+def register_text_filters(db: Session) -> None:
+    """SQLite lower() does not cover Unicode case folding."""
+    connection = db.connection()
+    if not connection.info.get("media_text_filters_registered"):
+        driver = connection.connection.driver_connection
+        if not isinstance(driver, sqlite3.Connection):
+            raise RuntimeError("Media filtering requires SQLite")
+        driver.create_function("media_tags_match", 2, _media_tags_match, deterministic=True)
+        driver.create_function("media_casefold", 1, str.casefold, deterministic=True)
+        connection.info["media_text_filters_registered"] = True
+
+
 def tags_clause(tags: list[str], db: Session):
     """AND of casefolded whole tags; ``%`` and ``_`` are ordinary characters."""
     if not tags:
         return true()
-    connection = db.connection()
-    if not connection.info.get("media_tags_match_registered"):
-        driver = connection.connection.driver_connection
-        if not isinstance(driver, sqlite3.Connection):
-            raise RuntimeError("Media tag filtering requires SQLite")
-        driver.create_function("media_tags_match", 2, _media_tags_match, deterministic=True)
-        connection.info["media_tags_match_registered"] = True
+    register_text_filters(db)
     requested = json.dumps([tag.casefold() for tag in tags], separators=(",", ":"))
     return func.media_tags_match(UserEntry.tags, requested) == 1
 
@@ -90,7 +96,7 @@ def available_tags(db: Session, user_id: int) -> list[str]:
         db.query(UserEntry.tags)
         .filter(UserEntry.user_id == user_id, UserEntry.tags.isnot(None))
         .order_by(UserEntry.id.asc())
-        .all()
+        .yield_per(256)
     )
     seen: dict[str, str] = {}
     for row in rows:

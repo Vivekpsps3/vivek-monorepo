@@ -164,6 +164,23 @@ describe('ConceptSheetComponent', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Held private note');
   });
 
+  it('shows the latest three annotations until the full timeline is requested', async () => {
+    const rows = [1, 2, 3, 4].map(id => ({ ...concept, id, understood_on: `2024-01-0${id}` }));
+    api.listConcepts.and.callFake((archived: boolean) => Promise.resolve(archived ? [] : rows));
+    await open();
+    const timeline = fixture.nativeElement.querySelector('.learning-timeline') as HTMLElement;
+    const toggle = timeline.querySelector('button')!;
+    expect(timeline.querySelectorAll('li').length).toBe(3);
+    expect(timeline.querySelector('[data-annotation="1"]')).toBeNull();
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(timeline.querySelector('a')?.getAttribute('href')).toBe('/town/library/study/1');
+    toggle.click();
+    fixture.detectChanges();
+    expect(timeline.querySelectorAll('li').length).toBe(3);
+  });
+
   it('updates the learning timeline on redate, archive, and delete', async () => {
     const rivers: ConceptRecord = { ...concept, id: 4, name: 'Rivers', note: 'Dated annotation', understood_on: '2026-08-15' };
     const tides: ConceptRecord = { ...concept, id: 5, name: 'Tides', note: 'Earlier tide', source: null, understood_on: '2026-08-01' };

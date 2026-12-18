@@ -38,20 +38,22 @@ for (const width of widths) {
       await page.addInitScript(choice => localStorage.setItem('suite-theme', choice), theme);
       const vault = await syntheticVault(page, {});
       await vault.open('/');
-      await expect(page.getByRole('heading', { name: 'Start with one number' })).toBeVisible();
-      await expect(page.locator('.home-empty__primary', { hasText: 'Add a balance' })).toBeVisible();
-      await expect(page.locator('.home-empty__secondary', { hasText: 'Import card activity' })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'First steps' })).toBeVisible();
       await expect(page.locator('.first-steps')).toContainText('0 of 4 done');
-      await expect(page.locator('.first-steps a', { hasText: 'Add a balance' })).toHaveCount(0);
-      await expect(page.locator('.first-steps a', { hasText: 'Add activity' })).toHaveCount(0);
+      const links = page.locator('.first-steps a');
+      await expect(links).toHaveCount(4);
+      await expect(links.first()).toHaveAccessibleName('Add a balance');
+      await expect(page.getByRole('link', { name: 'Add a balance', exact: true })).toHaveCount(1);
+      for (const link of await links.all()) {
+        expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+      }
       await expect(page.locator('.first-steps a', { hasText: 'Add holdings' })).toBeVisible();
       await expect(page.locator('.home-tile')).toHaveCount(0);
       await expect(page.locator('canvas')).toHaveCount(0);
       await expectNoHorizontalScroll(page);
       await page.screenshot({ path: testInfo.outputPath(`home-empty-${width}-${theme}.png`), fullPage: true });
 
-      await page.locator('.home-empty__secondary', { hasText: 'Import card activity' }).click();
+      await page.getByRole('link', { name: 'Import card activity', exact: true }).click();
       await expect(page).toHaveURL(/\/imports\?start=bank/);
       await expect(page.getByRole('heading', { level: 1, name: 'Imports', exact: true })).toBeVisible();
       await expect(page.getByRole('dialog', { name: 'Import from bank', exact: true })).toBeVisible();
@@ -71,9 +73,9 @@ for (const width of widths) {
       await expect(netWorth).toBeVisible();
       await expect(dueSoon).toBeVisible();
       await expect(firstSteps).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Start with one number' })).toHaveCount(0);
-      await expect(page.getByRole('link', { name: 'Import card activity', exact: true })).toHaveCount(0);
-      await expect(page.locator('.first-steps a')).toHaveText('Add activity');
+      await expect(firstSteps.locator('li')).toHaveCount(4);
+      await expect(firstSteps.locator('li.done')).toHaveCount(3);
+      await expect(page.locator('.first-steps a')).toHaveAccessibleName('Import card activity');
       await expect(page.locator('.first-steps a')).toHaveAttribute('href', /\/finance\/imports\?start=bank/);
       const manual = page.locator('.home-tile--activity a', { hasText: 'Add a transaction' });
       await expect(manual).toHaveAttribute('href', /add=1/);
@@ -163,7 +165,7 @@ for (const journey of importJourneys) {
       await page.addInitScript(choice => localStorage.setItem('suite-theme', choice), journey.theme);
       const vault = await syntheticVault(page, {});
       await vault.open('/');
-      const opener = page.locator('.home-empty__secondary', { hasText: 'Import card activity' });
+      const opener = page.getByRole('link', { name: 'Import card activity', exact: true });
       const box = await opener.boundingBox();
       expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
       expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
@@ -176,6 +178,8 @@ for (const journey of importJourneys) {
       const dialog = page.getByRole('dialog', { name: 'Import from bank', exact: true });
       await expect(page).toHaveURL(/\/finance\/imports\?start=bank/);
       await expect(dialog).toBeVisible();
+      await expect(dialog.locator('#import-file')).toBeFocused();
+      await expect(dialog.locator('#import-file')).toBeInViewport({ ratio: 1 });
       if (journey.touch) {
         await dialog.locator('#import-file').setInputFiles({
           name: 'chase.csv', mimeType: 'text/csv', buffer: Buffer.from(chaseGood),
@@ -221,7 +225,7 @@ test('FIXUP-13 previews, confirms a receipt, and returns to Home facts', async (
   await page.addInitScript(choice => localStorage.setItem('suite-theme', choice), 'light');
   const vault = await syntheticVault(page, {});
   await vault.open('/');
-  await page.locator('.home-empty__secondary', { hasText: 'Import card activity' }).click();
+  await page.getByRole('link', { name: 'Import card activity', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Import from bank', exact: true });
   await dialog.locator('#import-file').setInputFiles({
     name: 'chase.csv', mimeType: 'text/csv', buffer: Buffer.from(chaseGood),
@@ -241,7 +245,7 @@ test('FIXUP-13 previews, confirms a receipt, and returns to Home facts', async (
 
   await page.getByRole('navigation', { name: 'Finance sections' }).getByRole('link', { name: 'Home', exact: true }).click();
   await expect(page.getByRole('navigation', { name: 'Home overview' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Start with one number' })).toHaveCount(0);
+  await expect(page.locator('.first-steps')).toContainText('1 of 4 done');
   await expect(page.getByRole('link', { name: 'Import card activity', exact: true })).toHaveCount(0);
   const order = await page.evaluate(() => {
     const y = (sel: string) => document.querySelector(sel)?.getBoundingClientRect().top ?? -1;
@@ -250,10 +254,11 @@ test('FIXUP-13 previews, confirms a receipt, and returns to Home facts', async (
   expect(order.tile).toBeGreaterThanOrEqual(0);
   expect(order.activity).toBeGreaterThanOrEqual(0);
   expect(order.steps).toBeGreaterThan(order.tile);
-  await expect(page.locator('.home-tile--balance')).toContainText('Add a balance');
-  await expect(page.locator('.first-steps a', { hasText: 'Add a balance' })).toHaveCount(0);
-  await expect(page.locator('.first-steps')).toContainText('Done');
-  await expect(page.locator('.first-steps')).toContainText('Add activity');
+  await expect(page.locator('.home-tile--balance')).toContainText('No balances yet');
+  await expect(page.getByRole('link', { name: 'Add a balance', exact: true })).toHaveCount(1);
+  await expect(page.locator('.first-steps li.done')).toContainText('Activity');
+  await page.getByRole('button', { name: 'Hide', exact: true }).click();
+  await expect(page.locator('.home-tile--balance').getByRole('link', { name: 'Add a balance' })).toBeVisible();
   await expect(page.locator('.home-tile--activity .home-tile__value')).toBeVisible();
 });
 

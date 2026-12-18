@@ -321,7 +321,11 @@ test.describe('Library study', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/town\/library\/study$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Study' })).toBeVisible();
-    await expect(page.getByText('Saved concepts keep their notes, sources, understood dates, and archive state.')).toBeVisible();
+    for (const name of ['Concepts', 'Notebook']) {
+      const jump = page.getByRole('button', { name, exact: true });
+      await expect(jump).toBeInViewport();
+      await atLeast44(jump);
+    }
     await expect(page.getByRole('button', { name: 'Add a concept', exact: true })).toBeVisible();
     expect(await page.locator('body').innerText()).not.toMatch(/Obsidian|import notes/i);
   });
@@ -425,6 +429,10 @@ test('keeps the concept when the notebook cannot read notes', async ({ page, req
   await expect(study.locator(`#concept-${owner.id}`)).toContainText('synthetic private note');
   await expect(study.locator(`[data-annotation="${owner.id}"]`)).toHaveAttribute('data-understood', '2026-08-15');
   const day = study.locator('#notebook-day');
+  await study.getByRole('button', { name: 'Concepts', exact: true }).press('Enter');
+  await expect(study.locator('#concept-shelf-title')).toBeFocused();
+  await study.getByRole('button', { name: 'Notebook', exact: true }).press('Enter');
+  await expect(day).toBeFocused();
   await day.fill('1999-01-01');
   const show = study.getByRole('button', { name: 'Show this date', exact: true });
   await atLeast44(show);
@@ -493,6 +501,8 @@ test.describe('Library study on a phone', () => {
     await page.reload();
     await expect(mark).toHaveAttribute('data-understood', '2026-08-02');
     await expect(mark).toContainText('synthetic private note');
+    await study.getByRole('button', { name: 'Notebook', exact: true }).tap();
+    await expect(study.locator('#notebook-day')).toBeFocused();
     const show = study.getByRole('button', { name: 'Show this date', exact: true });
     await atLeast44(show);
     await show.tap();

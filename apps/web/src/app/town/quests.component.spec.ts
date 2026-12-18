@@ -134,7 +134,7 @@ describe('Optional quests', () => {
     harness.detectChanges();
     const el = harness.routeNativeElement!;
     function click(name: string): void {
-      const button = Array.from(el.querySelectorAll('button')).find(item => item.textContent?.trim() === name);
+      const button = Array.from(el.querySelectorAll('button')).find(item => (item.getAttribute('aria-label') ?? item.textContent?.trim()) === name);
       expect(button).withContext(name).toBeTruthy();
       button?.click();
       harness.detectChanges();
@@ -144,21 +144,23 @@ describe('Optional quests', () => {
 
   it('keeps a failed save and retries the same action without applying a stale conflict', async () => {
     const { harness, el, click } = await open(home(0));
-    click('Record Enter Home');
+    click('Mark step complete — Enter Home');
     click('Cancel');
     expect(api.recordQuestStep).not.toHaveBeenCalled();
     expect(el.querySelector('#quest-step-make-a-home-enter-home')).toBeTruthy();
-    click('Record Enter Home');
+    click('Mark step complete — Enter Home');
     click('Confirm step');
     const body = {
       quest_id: 'make-a-home', step_id: 'enter-home',
       action_id: 'make-a-home:enter-home', expected_revision: 0,
     };
     expect(api.recordQuestStep).toHaveBeenCalledOnceWith(body);
+    click('Confirm step');
+    expect(api.recordQuestStep).toHaveBeenCalledTimes(1);
     writes[0].error({ status: 503 });
     harness.detectChanges();
     expect(el.textContent).toContain('Try this step again');
-    expect(el.textContent).toContain('Record Enter Home?');
+    expect(el.textContent).toContain('Complete “Enter Home”?');
     click('Retry step');
     expect(api.recordQuestStep.calls.argsFor(1)).toEqual([body]);
     writes[1].error({ status: 409, error: { code: 'quest_conflict', revision: 9, title: 'STALE' } });
@@ -169,12 +171,12 @@ describe('Optional quests', () => {
     expect(el.textContent).toContain('Current home');
     expect(el.textContent).not.toContain('STALE');
     expect(el.querySelector('main')?.getAttribute('data-revision')).toBe('4');
-    expect(el.textContent).not.toContain('Record Enter Home?');
+    expect(el.textContent).not.toContain('Complete “Enter Home”?');
   });
 
   it('drops a held success after the owner changes', async () => {
     const { harness, el, click } = await open(home(0));
-    click('Record Enter Home');
+    click('Mark step complete — Enter Home');
     click('Confirm step');
     user.next({ id: 2 });
     loads[1].next(home(2, 'Second owner'));
@@ -186,12 +188,12 @@ describe('Optional quests', () => {
     expect(el.textContent).not.toContain('STALE');
     expect(el.textContent).not.toContain('stale postcard');
     expect(el.querySelector('[data-keepsake]')).toBeNull();
-    expect(el.textContent).not.toContain('Record Enter Home?');
+    expect(el.textContent).not.toContain('Complete “Enter Home”?');
   });
 
   it('drops a late error after the owner changes', async () => {
     const { harness, el, click } = await open(home(0));
-    click('Record Enter Home');
+    click('Mark step complete — Enter Home');
     click('Confirm step');
     user.next({ id: 2 });
     writes[0].error({ status: 503 });
@@ -200,14 +202,14 @@ describe('Optional quests', () => {
     harness.detectChanges();
     expect(el.textContent).toContain('Second owner');
     expect(el.textContent).not.toContain('Try this step again');
-    expect(el.textContent).not.toContain('Record Enter Home?');
+    expect(el.textContent).not.toContain('Complete “Enter Home”?');
   });
 
   it('offers a labeled sample when the library is empty and confirms it once', async () => {
     const { el, click } = await open(shelves(true));
     expect(el.textContent).toContain('The library is empty');
     expect(el.textContent).toContain('Use Sample shelf item');
-    expect(el.textContent).not.toContain('Record Inspect a saved item');
+    expect(el.querySelector('[aria-label="Mark step complete — Inspect a saved item"]')).toBeNull();
     click('Use Sample shelf item');
     expect(el.textContent).toContain('does not create a library, trip, or Health record');
     click('Confirm step');
@@ -223,7 +225,7 @@ describe('Optional quests', () => {
     const { el } = await open(shelves(true), {
       body: { currently: [{ title: 'Sample book' }], recent_reviews: [], upcoming: [], next_episodes: [] },
     });
-    expect(el.textContent).toContain('Record Inspect a saved item');
+    expect(el.querySelector('[aria-label="Mark step complete — Inspect a saved item"]')).toBeTruthy();
     expect(el.textContent).not.toContain('Sample book');
     expect(el.textContent).not.toContain('Use Sample shelf item');
   });
@@ -232,18 +234,18 @@ describe('Optional quests', () => {
     const { harness, el, click } = await open(home(0));
     expect(el.textContent).toContain('10 Stamps and the paper-house postcard, once.');
     expect(el.querySelector('[data-keepsake]')).toBeNull();
-    click('Record Enter Home');
+    click('Mark step complete — Enter Home');
     click('Confirm step');
     writes[0].error({ status: 503 });
     harness.detectChanges();
-    expect(el.textContent).toContain('Record Enter Home?');
+    expect(el.textContent).toContain('Complete “Enter Home”?');
     expect(el.querySelector('[data-keepsake]')).toBeNull();
     click('Retry step');
     writes[1].next(home(1, 'Make a home', true));
     harness.detectChanges();
     expect(el.querySelector('[data-keepsake="paper-house-postcard"]')?.textContent).toContain('paper-house postcard');
     expect(el.textContent).toContain('Recorded once. paper-house postcard. 10 Stamps, once.');
-    expect(el.textContent).not.toContain('Record Enter Home?');
+    expect(el.textContent).not.toContain('Complete “Enter Home”?');
   });
 
   it('offers the labeled sample when the library is locked', async () => {

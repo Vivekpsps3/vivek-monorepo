@@ -1587,6 +1587,24 @@ describe('Health room shell', () => {
     expect(el.textContent).toContain(`${displayWeight(40, 'lb')} lb`);
   });
 
+  it('keeps Start workout focused if the user moves there during a view change', async () => {
+    unlock();
+    seed();
+    route.routeData.next({ healthRoom: 'gym' });
+    route.query.next(convertToParamMap({}));
+    const { fixture, el } = await show();
+    showGym(fixture, el, 'Records and trophies');
+    const tab = button(el, 'Workouts');
+    tab.focus();
+    tab.click();
+    const start = el.querySelector<HTMLButtonElement>('#health-add-session button')!;
+    start.focus();
+    fixture.detectChanges();
+    await settle(fixture);
+    expect(tab.getAttribute('aria-pressed')).toBe('true');
+    expect(document.activeElement).toBe(start);
+  });
+
   it('resumes only the entered sets and a losing save keeps the draft', async () => {
     unlock();
     seed();

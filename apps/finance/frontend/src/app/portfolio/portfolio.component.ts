@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
+import { hasDek, readLockEpoch } from '../crypto/dek-holder';
 import { FinanceService } from '../services/finance.service';
 import {
   Holding,
@@ -135,13 +136,18 @@ export class PortfolioComponent implements OnInit, OnChanges, OnDestroy {
   private openedFidelityLink = false;
   private readonly releaseLockSnapshots = bindLockSnapshots(() => this.clearFidelityDraft());
 
+  private readonly openedLock = readLockEpoch();
+  private readonly exportSession: number;
+
   constructor(
     private financeService: FinanceService,
     private marketRefresh: MarketRefreshCoordinatorService,
     private toastService: ToastService,
     private confirmService: ConfirmService,
     private cdr: ChangeDetectorRef
-  ) {}
+  ) {
+    this.exportSession = financeService.sessionToken;
+  }
 
   ngOnInit() {
     this.marketRefresh.status$.pipe(takeUntil(this.destroy$)).subscribe(state => {
@@ -179,7 +185,7 @@ export class PortfolioComponent implements OnInit, OnChanges, OnDestroy {
     this.cdr.markForCheck();
   }
 
-  private sameFidelitySession(session: number): boolean {
+  private sameSession(session: number): boolean {
     return !this.destroyed && session === this.financeService.sessionToken;
   }
 
@@ -567,14 +573,14 @@ export class PortfolioComponent implements OnInit, OnChanges, OnDestroy {
     this.fidelityImportCommitting = true;
     this.financeService.resumeFidelityImportStage(stage.id).pipe(takeUntil(this.destroy$)).subscribe({
       next: result => {
-        if (!this.sameFidelitySession(session)) return;
+        if (!this.sameSession(session)) return;
         this.fidelityImportCommitting = false;
         this.toastService.success(fidelityImportToast(result.inserted));
         this.loadResumableFidelityStages();
         this.cdr.markForCheck();
       },
       error: () => {
-        if (!this.sameFidelitySession(session)) return;
+        if (!this.sameSession(session)) return;
         this.fidelityImportCommitting = false;
         this.toastService.error('Fidelity import is still staged. Resume it after resolving the issue.');
         this.loadResumableFidelityStages();
@@ -644,6 +650,8 @@ export class PortfolioComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   exportToCsv() {
+    if (!hasDek() || this.openedLock !== readLockEpoch() || !this.sameSession(this.exportSession)
+      || this.loading || this.holdingsLoadError) return;
     downloadCsv(
       'holdings.csv',
       ['Symbol', 'Shares', 'Cost Basis', 'Current Price', 'Market Value', 'Gain', 'Price Source', 'Position As Of', 'Quote Date'],
@@ -847,7 +855,7 @@ export class PortfolioComponent implements OnInit, OnChanges, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (res: FidelityCommitResult) => {
-          if (!this.sameFidelitySession(session)) return;
+          if (!this.sameSession(session)) return;
           this.fidelityImportCommitting = false;
           this.closeFidelityImportModal();
           this.toastService.success(fidelityImportToast(res.inserted));
@@ -855,7 +863,7 @@ export class PortfolioComponent implements OnInit, OnChanges, OnDestroy {
           this.cdr.markForCheck();
         },
         error: () => {
-          if (!this.sameFidelitySession(session)) return;
+          if (!this.sameSession(session)) return;
           this.fidelityImportCommitting = false;
           this.toastService.error('Replacement is staged and can be resumed after the interruption.');
           this.loadResumableFidelityStages();

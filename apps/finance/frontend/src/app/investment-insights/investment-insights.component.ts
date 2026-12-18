@@ -34,6 +34,7 @@ import {
   UiIconComponent,
   UiPageHeaderComponent,
 } from '@vivek/ui';
+import { cssVar, isNarrow, prefersReducedMotion, readTablePref, writeTablePref } from '../utils/chart-options';
 import { totalPortfolioValue } from '../utils/portfolio.util';
 import type { Chart as ChartInstance, ChartItem } from 'chart.js';
 import {
@@ -139,7 +140,6 @@ export class InvestmentInsightsComponent implements OnInit, AfterViewInit, OnDes
   }
 
   ngOnInit(): void {
-    this.tableOpen = readTablePref();
     retainPlanningDraftsUntilLock();
     this.releaseDraftLock = bindLockSnapshots(() => this.onPlanningLock());
     this.restoreProjectionDraft();
@@ -222,7 +222,7 @@ export class InvestmentInsightsComponent implements OnInit, AfterViewInit, OnDes
 
   readonly growthOptions: readonly number[] = [5, 7, 10, 12];
 
-  tableOpen = false;
+  tableOpen = readTablePref('projection', false);
   readonly hiddenSeries = new Set<string>();
 
   get answerTitle(): string {
@@ -270,7 +270,7 @@ export class InvestmentInsightsComponent implements OnInit, AfterViewInit, OnDes
 
   toggleTable(): void {
     this.tableOpen = !this.tableOpen;
-    writeTablePref(this.tableOpen);
+    writeTablePref('projection', this.tableOpen);
     this.cdr.markForCheck();
   }
 
@@ -612,9 +612,6 @@ export class InvestmentInsightsComponent implements OnInit, AfterViewInit, OnDes
         plugins: {
           // F20: the HTML legend beside the chart replaces the chart.js one.
           legend: { display: false },
-          // F11 seam: F11's `financeTooltip` spread lands with
-          // utils/chart-options.ts; until then the same theme + callbacks
-          // are inlined here.
           tooltip: {
             ...chartTooltipTheme(),
             callbacks: {
@@ -631,7 +628,7 @@ export class InvestmentInsightsComponent implements OnInit, AfterViewInit, OnDes
             ticks: {
               ...chartCartesianScales().y.ticks,
               callback: (value: string | number) => compact(Number(value)),
-              maxTicksLimit: isNarrowViewport() ? 4 : 8,
+              maxTicksLimit: isNarrow() ? 4 : 8,
             },
           },
           x: {
@@ -660,43 +657,6 @@ export class InvestmentInsightsComponent implements OnInit, AfterViewInit, OnDes
   }
 }
 
-// F11 seam: these mirror F11's utils/chart-options.ts helpers (same
-// localStorage contract) until that file lands on main.
-/** F11's chart-table preference key/format: '1' = table open, '0' = closed. */
-const TABLE_PREF_KEY = 'finance.chartTable.projection';
-const NARROW_QUERY = '(max-width: 640px)';
-
-function readTablePref(): boolean {
-  try {
-    return localStorage.getItem(TABLE_PREF_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeTablePref(open: boolean): void {
-  try {
-    localStorage.setItem(TABLE_PREF_KEY, open ? '1' : '0');
-  } catch {
-    // Preference persistence is best-effort.
-  }
-}
-
-function prefersReducedMotion(): boolean {
-  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false;
-}
-
-function isNarrowViewport(): boolean {
-  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-    ? window.matchMedia(NARROW_QUERY).matches
-    : false;
-}
-
-/** --warning has no chart-theme export yet; read the token like chart-theme does. */
 function warningColor(): string {
-  if (typeof document === 'undefined') return '#f59e0b';
-  const value = getComputedStyle(document.documentElement).getPropertyValue('--warning').trim();
-  return value || '#f59e0b';
+  return typeof document === 'undefined' ? '#f59e0b' : cssVar('--warning', '#f59e0b');
 }

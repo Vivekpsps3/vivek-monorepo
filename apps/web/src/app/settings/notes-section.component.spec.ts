@@ -247,7 +247,7 @@ describe('Notes settings section', () => {
       excluded: false,
       truncated: false,
       notes: [],
-      message: 'The date did not respond. The saved date is still here.',
+      message: 'Could not read notes for this date.',
     });
     void component.openDate();
     flushMicrotasks();

@@ -118,20 +118,21 @@
         <h2>{{ heading(entry.kind) }}</h2>
         <ng-template #progressFields>
           <div class="form-row">
-            <ui-field label="Progress"
+            <ui-field label="Progress" [error]="progressInput.validity.badInput ? 'Enter a number.' : parseProgress(progress, unit).error"
               ><input
                 uiFieldControl
+                #progressInput
                 type="number"
                 min="0"
+                step="any"
                 name="progress"
                 [(ngModel)]="progress" /></ui-field
             ><ui-field label="Unit"
               ><select uiFieldControl name="unit" [(ngModel)]="unit">
                 <option value="">No unit</option>
-                <option value="page">Pages</option>
-                <option value="percent">Percent</option>
-                <option value="episode">Episodes</option>
-                <option value="hour">Hours</option>
+                @for (option of progressUnits(entry.kind, entry.progress_unit, unit); track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
               </select></ui-field
             >
           </div>

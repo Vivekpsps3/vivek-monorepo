@@ -19,6 +19,52 @@ async function addFileAndChooseBank(page: Page, name: string, csv: string) {
   await page.getByLabel('Account name', { exact: true }).fill('Chase card');
 }
 
+test('a short phone opens on the file picker, keeps bank help optional and cancels without writing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 480 });
+  const vault = await syntheticVault(page, {});
+  await vault.open('/imports?start=bank');
+  const dialog = page.getByRole('dialog', { name: 'Import from bank' });
+  const input = dialog.getByLabel('Choose CSV files', { exact: true });
+  await expect(input).toBeFocused();
+  await expect(input).toBeInViewport({ ratio: 1 });
+  await expect(input).toHaveAccessibleDescription(/Preview your transactions/);
+  await expect(dialog.getByText(/American Express/)).toBeHidden();
+  await page.keyboard.press('Tab');
+  await expect(dialog.locator('summary')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(dialog.getByText(/American Express/)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/\/finance\/imports\/?$/);
+  expect(vault.mutations).toHaveLength(0);
+});
+
+test('empty Activity keeps a failed receipt reachable and a corrected preview cancelable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const receipt = {
+    id: 24, record_type: 'bank_receipt', bank_slugs: ['chase'], filenames: ['broken.csv'],
+    status: 'partial', started_at: '2026-10-01', selected_row_count: 0, inserted_count: 0,
+    unresolved: [{ filename: 'broken.csv', line: 2, reason: 'Invalid date' }], account_displays: ['Card'],
+  };
+  const vault = await syntheticVault(page, { import_batches: [receipt] });
+  await vault.open('/spending');
+  await expect(page.getByRole('heading', { name: 'No transactions yet' })).toBeInViewport();
+  await page.getByRole('link', { name: 'Import history', exact: true }).click();
+  await page.getByRole('button', { name: 'Reattach corrected CSV' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Import from bank' });
+  await expect(dialog).toContainText('Replace broken.csv in receipt #24');
+  await expect(dialog.locator('#import-file')).toBeFocused();
+  await addFileAndChooseBank(page, 'corrected.csv', chaseGood);
+  await dialog.getByRole('button', { name: 'Preview all files' }).click();
+  await expect(dialog).toContainText('GROCER');
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page).toHaveURL(/\/finance\/imports\/?$/);
+  await expect(page.getByRole('button', { name: 'Reattach corrected CSV' })).toBeVisible();
+  expect(vault.mutations).toHaveLength(0);
+  expect(vault.data('import_batches')).toEqual([expect.objectContaining(receipt)]);
+});
+
 test('a wrong-shape CSV gets the plain not-a-bank-export sentence, never raw parser text', async ({ page }) => {
   const vault = await syntheticVault(page, {});
   await vault.open('/spending?t=imports', page, '/imports');

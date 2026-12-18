@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ReturnContext, UiButtonComponent, UiPageHeaderComponent } from '@vivek/ui';
+import { ReturnContext, ReturnLinkDirective, UiButtonComponent, UiPageHeaderComponent } from '@vivek/ui';
 import { FinanceLockService } from '../core/finance-lock.service';
 import { financeSettingsTasks } from '../core/layout/finance-navigation';
 import { PortfolioComponent } from '../portfolio/portfolio.component';
@@ -10,7 +10,7 @@ import { TransactionsComponent } from '../transactions/transactions.component';
 @Component({
   selector: 'app-imports',
   standalone: true,
-  imports: [UiPageHeaderComponent, UiButtonComponent, TransactionsComponent, PortfolioComponent],
+  imports: [ReturnLinkDirective, UiPageHeaderComponent, UiButtonComponent, TransactionsComponent, PortfolioComponent],
   templateUrl: './imports.component.html',
   styleUrl: './imports.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,7 +25,7 @@ export class ImportsComponent implements OnInit {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly locks = inject(FinanceLockService);
   private closed = false;
-  start: 'bank' | 'fidelity' | null = null;
+  start: 'bank' | 'fidelity' | 'activity-export' | 'holdings-export' | null = null;
 
   ngOnInit(): void {
     this.destroyRef.onDestroy(() => {
@@ -33,10 +33,20 @@ export class ImportsComponent implements OnInit {
     });
     this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(params => {
       const start = params.get('start');
-      const next = start === 'bank' || start === 'fidelity' ? start : null;
+      const next = start === 'bank' || start === 'fidelity' || start === 'activity-export' || start === 'holdings-export'
+        ? start : null;
       const closedBank = this.start === 'bank' && next !== 'bank';
       this.start = next;
-      if (closedBank) setTimeout(() => this.focusBankImportOpener());
+      if (next === 'activity-export' || next === 'holdings-export') {
+        // Wait for the route heading to receive its default focus first.
+        setTimeout(() => {
+          if (!this.closed && this.start === next) {
+            this.host.nativeElement.querySelector<HTMLButtonElement>(`[data-export="${next}"] button`)?.focus();
+          }
+        });
+      } else if (closedBank && !next) {
+        setTimeout(() => this.focusBankImportOpener());
+      }
       this.cdr.markForCheck();
     });
   }

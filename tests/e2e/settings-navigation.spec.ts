@@ -311,3 +311,11 @@ test('signing out clears the connection settings while a key save is pending', a
     releaseLogout();
   }
 });
+
+test('Account points to vault setup before exporting from an unconfigured workspace', async ({ page }) => {
+  await page.goto('/settings/account');
+  await page.getByRole('link', { name: 'Open holdings export' }).click();
+  await expect(page).toHaveURL(url => url.pathname === '/finance/vault/setup'
+    && url.searchParams.get('next') === '/finance/imports?start=holdings-export');
+  await expect(page.getByRole('heading', { name: 'Create your vault' })).toBeVisible();
+});

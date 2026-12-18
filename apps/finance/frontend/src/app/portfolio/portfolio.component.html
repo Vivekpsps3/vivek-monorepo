@@ -6,7 +6,8 @@
     <div uiPageActions class="header-actions">
       @if (importSurface) {
         <ui-button variant="primary" (clicked)="openFidelityImportModal()">Import from Fidelity</ui-button>
-        <ui-button variant="secondary" (clicked)="exportToCsv()">Export holdings CSV</ui-button>
+        <ui-button variant="secondary" data-export="holdings-export" describedBy="holdings-export-scope"
+          [ariaDisabled]="loading || !!holdingsLoadError" (clicked)="exportToCsv()">Export holdings CSV</ui-button>
       } @else {
         <ui-button variant="primary" (clicked)="openAddModal()">Add holding</ui-button>
         <ui-menu label="Holdings actions">
@@ -19,7 +20,12 @@
   </ui-page-header>
 
   @if (importSurface) {
+    @if (holdingsLoadError) {
+      <p role="alert">Couldn’t load holdings for export.</p>
+      <ui-button variant="secondary" (clicked)="retryLoadHoldings()">Retry holdings</ui-button>
+    }
     @if (resumableFidelityStages.length) {
+      <p class="fidelity-resume-empty">Your existing positions stay until a replacement is verified.</p>
       @for (stage of resumableFidelityStages; track stage.id) {
         <ui-card class="resume-stage" [headingLevel]="2" [title]="stage.filename">
           <ui-button uiCardActions variant="secondary" (clicked)="resumeFidelityStage(stage)" [disabled]="fidelityImportCommitting">

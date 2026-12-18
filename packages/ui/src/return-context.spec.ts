@@ -35,6 +35,8 @@ describe('return context', () => {
       '/finance/bills?kind=subscription&status=active&order=latest',
       '/finance/imports?start=bank',
       '/finance/imports?start=fidelity',
+      '/finance/imports?start=activity-export',
+      '/finance/imports?start=holdings-export',
       '/finance/planning/retirement',
       '/finance/spending?date=2024-02-29&pixelsDay=2024-02-29',
       '/finance/have?t=hall&entry=town',

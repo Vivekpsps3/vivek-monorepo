@@ -17,6 +17,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer, type SafeUrl } from '@angular/platform-browser';
 import { ReturnContext } from '@vivek/ui';
 import {
+  NOTE_DAY_READ_ERROR,
   NoteConnectionService,
   missingDateMessage,
   realDay,
@@ -217,7 +218,7 @@ export class DayNotesComponent {
       this.shownDate = date;
       this.kind.set('unavailable');
       this.retryable.set(true);
-      this.status.set('The date did not respond. The saved date is still here.');
+      this.status.set(NOTE_DAY_READ_ERROR);
     }
     if (focus) this.focusStatus(read);
   }

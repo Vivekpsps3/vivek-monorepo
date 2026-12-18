@@ -1,3 +1,27 @@
+@if (phone()) {
+  <div class="month-picker">
+    <select #chooser aria-label="Month view" [value]="month()" (change)="month.set(chooser.selectedIndex)">
+      <option value="0">Month view</option>
+      @for (row of cells(); track row[0].month) {
+        <option [value]="row[0].month">{{ (row[0].date + 'T00:00:00Z') | date:'MMMM':'UTC' }}</option>
+      }
+    </select>
+    @if (month()) {
+      <button type="button" (click)="month.set(0); chooser.focus()">Back to year</button>
+      <div class="month-days">
+        @for (cell of monthDays(); track cell.date) {
+          @if (cell.date; as date) {
+            <button type="button" [attr.aria-label]="cell.label" [attr.aria-pressed]="date === selected()"
+              [attr.data-month-date]="date" (click)="pick(date)">
+              {{ cell.day }}
+              <span [class]="cell.className" aria-hidden="true"></span>
+            </button>
+          }
+        }
+      </div>
+    }
+  </div>
+}
 <div class="year-frame">
   <div class="year-months" aria-hidden="true">
     @for (month of cells(); track month[0].month) {

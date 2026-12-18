@@ -2,10 +2,19 @@
 main { box-sizing: border-box; max-width: 40rem; margin: auto; padding: clamp(12px, 4vw, 32px); }
 header, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 header { justify-content: space-between; margin-bottom: 16px; }
-h1, h2, p { margin: 0; overflow-wrap: anywhere; }
+h1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }
 article { display: grid; gap: 8px; margin-top: 20px; }
 .keepsake { box-sizing: border-box; max-width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 ol { display: grid; gap: 12px; margin: 0; padding-left: 1.25rem; }
+section {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  scroll-margin-block: calc(var(--header-h, 0px) + 12px) 12px;
+}
 li { display: grid; gap: 8px; justify-items: start; min-width: 0; }
 button, a.action {
   box-sizing: border-box;

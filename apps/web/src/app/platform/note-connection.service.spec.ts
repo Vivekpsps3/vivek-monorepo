@@ -299,6 +299,14 @@ describe('Note connection lifecycle', () => {
     expect(invalidPage?.keepDraft).toBeTrue();
     expect(invalidPage?.message).toBe('Use a real date, like 2024-03-10.');
     http.expectNone(DAY);
+    let failed: Awaited<typeof invalid> | undefined;
+    void service.openDay('2024-02-29').then(value => { failed = value; });
+    flushMicrotasks();
+    http.expectOne(DAY).error(new ProgressEvent('error'));
+    flushMicrotasks();
+    expect(failed?.state).toBe('invalid');
+    expect(failed?.message).toBe('Could not read notes for this date.');
+    expect(failed?.keepDraft).toBeTrue();
     const held = service.openDay('1999-01-01');
     flushMicrotasks();
     const pending = http.expectOne(DAY);

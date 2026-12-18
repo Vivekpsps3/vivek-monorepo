@@ -178,6 +178,8 @@ test.describe('Pixels year', () => {
         await expect(page.getByRole('heading', { name: 'Sat, Aug 15, 2026' })).toHaveCount(0);
 
         if (width === 390) {
+          await expect(index).toBeFocused();
+          await expect(index).toBeInViewport();
           const scroller = page.locator('.year-scroll');
           await scroller.evaluate(node => {
             node.scrollTop = node.scrollHeight;
@@ -296,6 +298,34 @@ test.describe('Pixels year', () => {
 for (const [width, theme] of [[320, 'light'], [320, 'dark'], [390, 'light'], [390, 'dark']] as const) {
   test.describe(`exact Year date by touch at ${width} ${theme}`, () => {
     test.use({ viewport: { width, height: 844 }, hasTouch: true, timezoneId: 'America/Los_Angeles' });
+    test('picks adjacent days by month and keeps the year selection', async ({ page, request }, testInfo) => {
+      expect((await request.post('/e2e/reset?seed=pixels-facts')).ok()).toBeTruthy();
+      await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
+      await page.goto('/pixels?year=2024');
+      const chooser = page.getByRole('combobox', { name: 'Month view' });
+      await expect(chooser).toBeVisible();
+      const rows = await page.locator('.year-grid [data-month="1"]').evaluateAll(cells =>
+        cells.filter(cell => cell.getBoundingClientRect().bottom <= window.innerHeight).length);
+      expect(rows).toBeGreaterThanOrEqual(8);
+      await testInfo.attach('Visible day rows', { body: String(rows), contentType: 'text/plain' });
+      if (width === 320) await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+      for (const date of ['2024-02-28', '2024-02-29', '2024-12-31']) {
+        await chooser.selectOption(String(Number(date.slice(5, 7))));
+        const button = page.locator(`[data-month-date="${date}"]`);
+        const box = await button.boundingBox();
+        expect(box?.height).toBeGreaterThanOrEqual(44);
+        expect(box?.width).toBeGreaterThanOrEqual(44);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+        await button.tap();
+        await expect(page).toHaveURL(url => url.searchParams.get('day') === date);
+        await expect(page.locator('[role="gridcell"][aria-selected="true"]')).toHaveAttribute('data-date', date);
+        await expect(page.getByLabel('Find a date')).toHaveValue(date);
+        await page.getByRole('button', { name: 'Close', exact: true }).tap();
+        await expect(page.locator(`[data-date="${date}"]`)).toBeFocused();
+        await expect(page.locator(`[data-date="${date}"]`)).toBeInViewport();
+      }
+    });
+
     test('keeps an exact date, table preference, score and focus through Day', async ({ page, request }, testInfo) => {
       expect((await request.post('/e2e/reset?seed=pixels-facts')).ok()).toBeTruthy();
       await page.clock.setFixedTime(new Date('2026-10-29T19:00:00Z'));

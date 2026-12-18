@@ -25,7 +25,8 @@ const ROUTES: Array<{
   },
   {
     path: '/spending', slug: 'spending', hub: 'app-spending-hub',
-    present: ['No transactions yet', 'Import a card statement or add one by hand.'],
+    present: ['No transactions yet', 'Import history'],
+    absent: ['Export CSV', 'Category tools', 'Filters', 'All months'],
   },
   {
     path: '/pay', slug: 'pay', hub: 'app-pay',
@@ -106,8 +107,11 @@ test.describe('empty states behavior', () => {
     await holdingsActions.click();
 
     await vault.open('/spending');
-    const spendActions = page.locator('app-spending-hub .empty-actions').first();
-    await expect(spendActions.getByRole('button')).toHaveText(['Import', 'Add transaction']);
+    const activity = page.locator('app-spending-hub');
+    await expect(activity.getByRole('heading', { name: 'No transactions yet', level: 2 })).toBeInViewport();
+    await expect(activity.getByRole('button')).toHaveText(['Add transaction', 'Import']);
+    await expect(activity.getByRole('searchbox')).toHaveCount(0);
+    await expect(activity.getByRole('link', { name: 'Import history' })).toHaveAttribute('href', '/finance/imports');
 
     await vault.open('/pay');
     await expect(page.getByRole('button', { name: 'Add job', exact: true })).toHaveCount(1);

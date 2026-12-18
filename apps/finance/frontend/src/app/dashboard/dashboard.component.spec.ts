@@ -80,12 +80,11 @@ describe('Dashboard', () => {
       assets: [],
       transactions: [],
     });
-    const card = host.querySelector('.home-empty__secondary') as HTMLAnchorElement;
-    expect(card.textContent?.trim()).toBe('Import card activity');
-    expect(card.getAttribute('href')).toBe('/finance/imports?start=bank');
-    expect(card.getAttribute('href')).not.toContain('add=1');
-    const stepLinks = [...host.querySelectorAll('.first-steps a')].map(link => link.textContent?.trim());
-    expect(stepLinks).toEqual(['Add holdings', 'Add pay and bills']);
+    const links = [...host.querySelectorAll('.first-steps a')];
+    expect(links.map(link => link.getAttribute('href'))).toEqual([
+      '/finance/have', '/finance/have?t=holdings', '/finance/imports?start=bank', '/finance/pay',
+    ]);
+    expect(links[2].textContent).toContain('Import card activity');
     expect(host.querySelector('.first-steps__progress')?.textContent).toContain('0 of 4 done');
   });
 
@@ -95,14 +94,15 @@ describe('Dashboard', () => {
       assets: [{ id: 1, name: 'Checking', category: 'cash', current_value: 4200, as_of_date: '2026-10-22' }],
       transactions: [],
     });
-    expect(host.querySelector('.home-empty')).toBeNull();
-    expect(host.textContent).not.toContain('Import card activity');
+    expect(host.querySelector('.first-steps__progress')?.textContent).toContain('1 of 4 done');
+    expect(host.querySelectorAll('.first-steps li')).toHaveSize(4);
+    expect(host.querySelectorAll('.first-steps li.done')).toHaveSize(1);
     const balance = host.querySelector('.home-tile--balance');
     const steps = host.querySelector('.first-steps');
     expect(balance).not.toBeNull();
     expect(steps).not.toBeNull();
     expect(balance!.compareDocumentPosition(steps!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const activity = [...host.querySelectorAll('.first-steps a')].find(link => link.textContent?.trim() === 'Add activity') as HTMLAnchorElement;
+    const activity = [...host.querySelectorAll('.first-steps a')].find(link => link.textContent?.includes('Import card activity')) as HTMLAnchorElement;
     expect(activity.getAttribute('href')).toBe('/finance/imports?start=bank');
     const manual = host.querySelector('.home-tile--activity a') as HTMLAnchorElement;
     expect(manual.textContent).toContain('Add a transaction');

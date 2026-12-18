@@ -3,10 +3,17 @@
     [embedded]="embedded"
     [title]="typeFilter === 'income' ? 'Income' : typeFilter === 'expense' ? 'Spending' : 'Activity'">
 
+    @if (!historyOnly && ledgerEmpty) {
+      <h2 #emptyHeading tabindex="-1" class="empty-ledger">No transactions yet</h2>
+      @if (hasNarrowingFilters) {
+        <ui-button variant="ghost" size="sm" (clicked)="clearFilters()">Clear filters</ui-button>
+      }
+    }
     <div uiPageActions class="header-actions">
       @if (historyOnly) {
         <ui-button variant="secondary" [disabled]="importWorkflow.receiptBusy" (clicked)="openImportModal()">Import</ui-button>
-        <ui-button variant="secondary" (clicked)="exportToCsv()">Export activity CSV</ui-button>
+        <ui-button variant="secondary" data-export="activity-export" describedBy="activity-export-scope"
+          [ariaDisabled]="listLoading || !!listError" (clicked)="exportToCsv()">Export activity CSV</ui-button>
       } @else {
         <ui-button variant="primary" (clicked)="openAddModal()">Add transaction</ui-button>
         <ui-button variant="secondary" (clicked)="openImportModal()">Import</ui-button>
@@ -18,9 +25,22 @@
   @if (historyOnly) {
     @if (listError) {
       <p class="import-error" role="alert">{{ listError }}</p>
+      <ui-button variant="secondary" (clicked)="retryActivityLoad()">Retry activity</ui-button>
     }
     <ng-container *ngTemplateOutlet="receiptHistory" />
   } @else {
+  @if (listError) {
+    <div class="activity-load-error" role="alert">
+      <span>{{ listError }}</span>
+      <ui-button variant="secondary" size="sm" (clicked)="retryActivityLoad()">Try again</ui-button>
+    </div>
+  } @else if (loading || listLoading) {
+    <div class="loading-overlay" role="status">
+      <span class="spinner-inline" aria-hidden="true"></span> Loading transactions…
+    </div>
+  }
+
+  @if (hasActivityRows || typeFilter === 'income') {
   <section class="month-hero" aria-labelledby="period-eyebrow">
     <p class="section-eyebrow" id="period-eyebrow">{{ periodEyebrow }}</p>
     <div class="month-summary-row">
@@ -70,7 +90,7 @@
   </section>
 
   @if (typeFilter === 'income') {
-    <ui-card [title]="'Work income'">
+    <ui-card [title]="'Work income'" [headingLevel]="2">
 
       @let cashflow = workIncomeSummary;
       @if (workIncomeLoading) {
@@ -122,7 +142,10 @@
     </ui-card>
   }
 
-  <ui-card [title]="'History'">
+  }
+
+  @if (hasActivityRows) {
+  <ui-card [title]="'History'" [headingLevel]="2">
     <div class="table-actions table-actions--toolbar">
       <input name="searchTerm"
         type="search"
@@ -133,7 +156,7 @@
         aria-label="Search transactions"
       />
       <button type="button" class="filter-toggle" #filterToggle [attr.aria-expanded]="filtersOpen" aria-controls="activity-filters" (click)="toggleFilters()">{{ panelFilterCount ? 'Filters (' + panelFilterCount + ')' : 'Filters' }}</button>
-      <ui-button variant="ghost" size="sm" (clicked)="exportToCsv()">Export CSV</ui-button>
+      <ui-button variant="ghost" size="sm" [ariaDisabled]="listLoading || !!listError" (clicked)="exportToCsv()">Export CSV</ui-button>
     </div>
 
     <div class="filter-panel" id="activity-filters" role="group" aria-label="Filters" [hidden]="!filtersOpen" (keydown.escape)="closeFiltersPanel()">
@@ -197,12 +220,6 @@
           </button></li>
         }
       </ul>
-    }
-    @if (listError) {
-      <div class="activity-load-error" role="alert">
-        <span>{{ listError }}</span>
-        <ui-button variant="secondary" size="sm" (clicked)="retryActivityLoad()">Try again</ui-button>
-      </div>
     }
 
     <details class="category-tools">
@@ -311,17 +328,12 @@
       </datalist>
     </details>
 
-    <div *ngIf="loading || listLoading" class="loading-overlay" role="status">
-      <span class="spinner-inline" aria-hidden="true"></span> Loading transactions…
-    </div>
-
     @if (filteredTransactions.length > 0) {
       <p class="list-hint" role="status">
         {{ filteredTransactions.length }} shown of {{ matchingTransactions.length }}@if (hasNarrowingFilters) { matching }
       </p>
-    }
 
-    <div class="tx-table-wrap" *ngIf="filteredTransactions.length > 0; else empty">
+    <div class="tx-table-wrap">
       <ui-data-table ariaLabel="Transactions history">
         <thead>
           <tr>
@@ -392,7 +404,7 @@
       </ui-data-table>
     </div>
 
-    @if (hasMore && filteredTransactions.length > 0) {
+    @if (hasMore) {
       <div class="load-more-row">
         <ui-button variant="secondary" size="sm" (clicked)="loadMoreTransactions()" [disabled]="loadingMore">
           {{ loadingMore ? 'Loading…' : 'Show ' + pageSize + ' more' }}
@@ -400,25 +412,15 @@
       </div>
     }
 
-    <ng-template #empty>
-      @if (!loading && !listLoading && !listError) {
-        @if (hasActiveFilters && allTransactions.length) {
-          <ui-empty-state message="Nothing matches these filters">
-            <div class="empty-actions">
-              <ui-button variant="secondary" (clicked)="clearFilters()">Clear filters</ui-button>
-            </div>
-          </ui-empty-state>
-        } @else {
-        <ui-empty-state [title]="'No transactions yet'" message="Import a card statement or add one by hand.">
+    } @else if (!loading && !listLoading && !listError && hasNarrowingFilters) {
+        <ui-empty-state message="Nothing matches these filters">
           <div class="empty-actions">
-            <ui-button variant="primary" (clicked)="openImportModal()">Import</ui-button>
-            <ui-button variant="secondary" (clicked)="openAddModal()">Add transaction</ui-button>
+            <ui-button variant="secondary" (clicked)="clearFilters()">Clear filters</ui-button>
           </div>
         </ui-empty-state>
-        }
-      }
-    </ng-template>
+    }
   </ui-card>
+  }
   }
 </div>
 
@@ -484,22 +486,20 @@
     <h3 id="import-modal-title">Import from bank</h3>
 
     @if (importWorkflow.importStep === 'upload') {
-      <div class="import-instructions">
-        <strong>Import multiple bank CSVs</strong>
-        <ol>
-          <li>Export posted transactions as CSV from each bank.</li>
-          <li>Choose one or more files, then select the matching bank for each file. Supported banks: {{ importWorkflow.supportedImporterNames }}.</li>
-          <li>Preview all files. Nothing is saved until you confirm selected rows.</li>
-          <li>Check duplicates, transfers, card payments, refunds, and account labels before importing.</li>
-        </ol>
-      </div>
-      @if (importWorkflow.activeImportReceiptId && importWorkflow.reattachReceiptFilename) {
-        <p class="import-hint" role="status">Replacing the parse attempt for {{ importWorkflow.reattachReceiptFilename }} in receipt #{{ importWorkflow.activeImportReceiptId }}. Valid rows from other files in that receipt will be kept; choose the same bank and account for the corrected file.</p>
-      }
       <div class="form-group">
         <label for="import-file">Choose CSV files</label>
-        <input id="import-file" type="file" accept=".csv" multiple [disabled]="importWorkflow.importParsing" (change)="onImportFileSelected($event)" />
+        <input id="import-file" type="file" accept=".csv" multiple data-dialog-initial-focus
+          aria-describedby="import-file-help" [disabled]="importWorkflow.importParsing" (change)="onImportFileSelected($event)" />
+        <p id="import-file-help" class="import-hint">Preview your transactions before confirming what to save.</p>
       </div>
+      @if (importWorkflow.activeImportReceiptId && importWorkflow.reattachReceiptFilename) {
+        <p class="import-hint" role="status">Replace {{ importWorkflow.reattachReceiptFilename }} in receipt #{{ importWorkflow.activeImportReceiptId }} using the same bank and account. Valid rows from other files stay saved.</p>
+      }
+      <details class="import-help">
+        <summary tabindex="0">Supported banks and CSV formats</summary>
+        <p class="import-hint">Export posted transactions from your bank. Choose a format for each file.</p>
+        <p class="import-hint">{{ importWorkflow.supportedImporterNames }}</p>
+      </details>
       <div class="import-file-list">
         @for (entry of importWorkflow.importFiles; track entry.id) {
           <div class="import-file-entry">
@@ -514,7 +514,9 @@
               [options]="importBankSelectOptions"
               [disabled]="importWorkflow.importParsing"
               (valueChange)="importWorkflow.onImportBankSelectionChange(entry, $event)" />
-            <p class="import-hint">{{ importWorkflow.importBankHelp(entry.bank_slug) }}</p>
+            @if (entry.bank_slug) {
+              <p class="import-hint">{{ importWorkflow.importBankHelp(entry.bank_slug) }}</p>
+            }
             @if (entry.bank_slug === 'custom_csv') {
               <div class="import-csv-mapping">
                 <p class="import-hint">Detected {{ importWorkflow.delimiterLabel(entry) }} columns: {{ (entry.csv_headers || []).join(', ') || 'none yet' }}.</p>
@@ -670,7 +672,7 @@
         <p class="import-error" role="alert">{{ importWorkflow.importError }}</p>
       }
       <div class="form-actions">
-        <ui-button variant="primary" (clicked)="importWorkflow.runImportPreview()" [disabled]="importWorkflow.importParsing">
+        <ui-button variant="primary" (clicked)="importWorkflow.runImportPreview()" [disabled]="!importWorkflow.importFiles.length || importWorkflow.importParsing">
           {{ importWorkflow.importParsing ? 'Preparing previews…' : 'Preview all files' }}
         </ui-button>
         <ui-button variant="secondary" (clicked)="importWorkflow.closeImportModal()">Cancel</ui-button>
@@ -735,6 +737,9 @@
                               <option value="transfer">Transfer</option>
                             </select>
                           </label>
+                          @if (row.kind === 'ambiguous_credit') {
+                            <span class="import-hint">Saved on import but excluded from totals until classified.</span>
+                          }
                         } @else {
                           <ui-badge [variant]="row.status === 'duplicate' ? 'default' : row.kind === 'refund' ? 'warning' : 'success'">{{ importWorkflow.importStatusLabel(row) }}</ui-badge>
                           @if (row.review_reason) { <span class="import-hint">{{ row.review_reason }}</span> }

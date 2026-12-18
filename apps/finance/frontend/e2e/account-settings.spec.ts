@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { SYNTHETIC_VAULT_PASSPHRASE, syntheticVault } from './synthetic-vault';
 import { createHash } from 'node:crypto';
 import { expect, test } from './frozen-clock';
 import AxeBuilder from '@axe-core/playwright';
@@ -23,16 +25,24 @@ test('Settings reaches real CSV/security flows and signs out this browser once',
   const saved = page.waitForResponse(r => r.url().endsWith('/api/account/name') && r.request().method() === 'PATCH');
   await page.getByRole('button', { name: 'Save name', exact: true }).press('Enter');
   expect((await saved).ok()).toBe(true);
-  for (const [label, filename] of [['Export transaction CSV', 'transactions.csv'], ['Export portfolio CSV', 'holdings.csv']]) {
-    await page.getByRole('link', { name: label, exact: true }).press('Enter');
-    const isPortfolio = filename === 'holdings.csv';
-    if (isPortfolio) await page.getByRole('button', { name: 'Holdings actions', exact: true }).click();
+  const downloads: string[] = [];
+  page.on('download', file => downloads.push(file.suggestedFilename()));
+  for (const [kind, filename] of [['activity', 'transactions.csv'], ['holdings', 'holdings.csv']]) {
+    const link = page.getByRole('link', { name: 'Open ' + kind + ' export', exact: true });
+    expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    await link.press('Enter');
+    await expect(page).toHaveURL('/finance/imports?start=' + kind + '-export');
+    const action = page.getByRole('button', { name: 'Export ' + kind + ' CSV', exact: true });
+    await expect(action).toBeFocused();
+    await expect(action).toHaveAccessibleDescription(/all .*unencrypted/);
+    await expect(action).toBeEnabled();
     const download = page.waitForEvent('download');
-    await page.getByRole(isPortfolio ? 'menuitem' : 'button', { name: 'Export CSV', exact: true }).click();
+    await page.keyboard.press('Enter');
     expect((await download).suggestedFilename()).toBe(filename);
-    await page.goBack();
+    await page.getByRole('link', { name: 'Back to Account settings' }).click();
     await expect(page.getByRole('heading', { name: 'Your data', exact: true })).toBeVisible();
   }
+  expect(downloads).toEqual(['transactions.csv', 'holdings.csv']);
   await page.getByRole('link', { name: 'Change your vault passphrase, manage locks, or back up and restore encrypted data' }).click();
   for (const name of ['Change vault passphrase', 'Encrypted recovery backup', 'Restore encrypted backup']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   await page.goBack();
@@ -48,4 +58,36 @@ test('Settings reaches real CSV/security flows and signs out this browser once',
   expect((await page.request.get('/api/auth/me')).status()).toBe(401);
   await page.goto('/settings/account');
   await expect(page).toHaveURL(/\/auth\/login/);
+});
+
+test('activity export survives unlock and reload, waits for intent and covers every month', async ({ page }) => {
+  await syntheticVault(page, {
+    transactions: ['2023-08-12', '2025-02-24'].map((date, id) => ({
+      id: id + 1, date, type: 'expense', amount: 10, category: 'Travel', description: 'Sample ' + id,
+    })),
+  });
+  const files: string[] = [];
+  page.on('download', file => files.push(file.suggestedFilename()));
+  await page.goto('/settings/account');
+  const entry = page.getByRole('link', { name: 'Open activity export' });
+  await entry.click();
+  await expect(page).toHaveURL(/vault\/unlock\?next=/);
+  await page.getByLabel('Vault passphrase', { exact: true }).fill(SYNTHETIC_VAULT_PASSPHRASE);
+  await page.getByRole('button', { name: 'Unlock', exact: true }).click();
+  const action = page.getByRole('button', { name: 'Export activity CSV' });
+  await expect(action).toBeFocused();
+  await page.getByRole('link', { name: 'Back to Account settings' }).click();
+  await entry.click();
+  await expect(action).toBeFocused();
+  await page.reload();
+  await expect(action).toBeFocused();
+  await expect(action).toBeEnabled();
+  expect(files).toEqual([]);
+  const downloaded = page.waitForEvent('download');
+  await action.click();
+  const csv = await readFile(await (await downloaded).path(), 'utf8');
+  expect(csv.trim().split('\n')).toHaveLength(3);
+  expect(csv).toContain('2023-08-12');
+  expect(csv).toContain('2025-02-24');
+  expect(files).toEqual(['transactions.csv']);
 });
