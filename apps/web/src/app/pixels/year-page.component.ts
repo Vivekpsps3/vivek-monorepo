@@ -244,7 +244,9 @@ export class YearPageComponent {
     this.day.set(day);
     this.load();
     this.loadDayFacts(day);
-    this.restoreView();
+    // On close, wait for the router's Scroll event. Restoring twice can
+    // move the focused date back below the viewport after the sheet closes.
+    if (!this.returnFocus) this.restoreView();
   }
 
   private async mutate(action: AnnotationChange): Promise<void> {

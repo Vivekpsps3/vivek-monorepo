@@ -15,7 +15,9 @@
     @for (quest of journal.quests; track quest.id) {
       <article [attr.data-quest]="quest.id" [attr.data-completed]="quest.completed">
         <h2>{{ quest.title }}</h2>
-        <p>{{ quest.reward_stamps }} Stamps and the {{ quest.keepsake.name }}, once.</p>
+        @if (confirmation()?.questId !== quest.id) {
+          <p>{{ quest.reward_stamps }} Stamps and the {{ quest.keepsake.name }}, once.</p>
+        }
         @if (quest.keepsake.kept) {
           <p class="keepsake" [attr.data-keepsake]="quest.keepsake.id">{{ quest.keepsake.name }}</p>
         }

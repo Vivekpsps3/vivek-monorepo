@@ -90,7 +90,7 @@
   </section>
 
   @if (typeFilter === 'income') {
-    <ui-card title="Work income" [headingLevel]="2">
+    <ui-card [title]="'Work income'" [headingLevel]="2">
 
       @let cashflow = workIncomeSummary;
       @if (workIncomeLoading) {
@@ -145,7 +145,7 @@
   }
 
   @if (hasActivityRows) {
-  <ui-card title="History" [headingLevel]="2">
+  <ui-card [title]="'History'" [headingLevel]="2">
     <div class="table-actions table-actions--toolbar">
       <input name="searchTerm"
         type="search"
@@ -672,7 +672,7 @@
         <p class="import-error" role="alert">{{ importWorkflow.importError }}</p>
       }
       <div class="form-actions">
-        <ui-button variant="primary" (clicked)="importWorkflow.runImportPreview()" [disabled]="importWorkflow.importParsing">
+        <ui-button variant="primary" (clicked)="importWorkflow.runImportPreview()" [disabled]="!importWorkflow.importFiles.length || importWorkflow.importParsing">
           {{ importWorkflow.importParsing ? 'Preparing previews…' : 'Preview all files' }}
         </ui-button>
         <ui-button variant="secondary" (clicked)="importWorkflow.closeImportModal()">Cancel</ui-button>
