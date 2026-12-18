@@ -508,3 +508,19 @@ for (const { width, height, theme, touch } of [
     });
   });
 }
+
+test('Terminal loads dated memories only on entry and recovers a failed download on reload', async ({ page }) => {
+  await page.goto('/travel/terminal');
+  const open = page.getByRole('button', { name: 'Souvenir gallery', exact: true });
+  await expect(open).toBeVisible();
+  await expect(page.locator('app-memory-gallery')).toHaveCount(0);
+
+  // Keep the mounted hall and API online. Only the new gallery scripts fail.
+  await page.route('**/*.js', route => route.abort());
+  await open.click();
+  await expect(page.getByText('Dated memories couldn’t load. Reload the page to try again.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Souvenir gallery', exact: true })).toBeVisible();
+  await page.unroute('**/*.js');
+  await page.reload();
+  await expect(page.locator('[data-gallery-place="terminal"]')).toBeVisible();
+});
