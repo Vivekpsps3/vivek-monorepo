@@ -562,14 +562,17 @@ h2:focus-visible,
   text-align: left;
 }
 
-@media (max-width: 768px) {
+/* Match the fixed-height Finance layout. */
+@media (max-width: 768px) and (height > 480px) {
   html:has(app-main-layout),
   body:has(app-main-layout) {
     height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
   }
+}
 
+@media (max-width: 768px) {
   h1 {
     margin-bottom: var(--space-4);
     font-size: clamp(1.35rem, 6vw, var(--text-2xl));

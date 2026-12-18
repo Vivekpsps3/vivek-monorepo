@@ -20,8 +20,8 @@ opaque during motion and use the shared frame-shadow tokens. Resolve cascade
 ownership instead of stacking specificity overrides. Migrate consumers and remove their old selectors.
 Menus fit the viewport and hide before restoring focus. The next keyboard
 command must see the updated expanded state.
-Phone section navigation wraps real links, up to five per row. Prefer matching
-query-backed views over defaults and ignore unrelated parameters.
+Phone section links wrap five per row at most and scroll away on short screens.
+Prefer matching query-backed views over defaults and ignore unrelated parameters.
 ReturnContext validates owner-bound history and allowlisted vault destinations,
 including Treasury rooms and the public Town entry marker.
 The compact data table owns cell spacing and stacked rows. Use semantic column and

@@ -233,6 +233,15 @@ test('phone section links stay compact and reflow with the focused destination',
         }
       }
     }
+
+    // The final pass left text doubled. The links must not pin the content
+    // below four rows when the user rotates to a short screen.
+    await page.setViewportSize({ width: 568, height: 320 });
+    await page.evaluate(() => window.scrollTo(0, innerHeight));
+    await expect(nav).not.toBeInViewport();
+    await links.first().focus();
+    const header = await page.getByRole('banner').boundingBox();
+    expect((await links.first().boundingBox())!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
   }
 });
 
