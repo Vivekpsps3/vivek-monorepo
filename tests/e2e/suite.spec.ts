@@ -50,7 +50,8 @@ test('Skip to content keeps the current task, filters and unsaved PTO draft', as
   await expect(travel).toHaveAttribute('aria-pressed', 'false');
 
   await toggle.click();
-  await apps.getByRole('link', { name: 'All items', exact: true }).click();
+  await apps.getByRole('combobox', { name: 'Sections in' }).selectOption('Media');
+  await apps.getByRole('link', { name: 'All items in Media', exact: true }).click();
   const query = page.getByRole('searchbox', { name: 'Search your library' });
   await query.fill('Dune');
   await query.press('Enter');
@@ -59,7 +60,8 @@ test('Skip to content keeps the current task, filters and unsaved PTO draft', as
   await expect(query).toHaveValue('Dune');
 
   await toggle.click();
-  await apps.getByRole('link', { name: 'PTO', exact: true }).click();
+  await apps.getByRole('combobox', { name: 'Sections in' }).selectOption('Travel');
+  await apps.getByRole('link', { name: 'PTO in Travel', exact: true }).click();
   const balance = page.getByLabel('Starting balance');
   await balance.fill('48');
   await skipHeader(page.getByRole('link', { name: 'Trips', exact: true }));

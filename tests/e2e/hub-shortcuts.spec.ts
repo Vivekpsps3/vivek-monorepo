@@ -89,6 +89,7 @@ test('Health Quick add and app destinations stay usable at 320px with enlarged t
   await switcher.press('Enter');
   const homePages = page.getByRole('group', { name: 'App home pages' });
   await expect(homePages.getByRole('link', { name: 'Health', exact: true })).toBeInViewport({ ratio: 1 });
+  await page.getByRole('combobox', { name: 'Sections in' }).selectOption('Health');
   const health = page.getByRole('group', { name: 'Health', exact: true });
   const gym = health.getByRole('link', { name: 'Gym' });
   await expect(gym).toBeInViewport({ ratio: 1 });

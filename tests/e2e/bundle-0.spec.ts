@@ -352,7 +352,15 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await page.keyboard.press('ArrowUp');
   await expect(menu.getByRole('link', { name: 'Hub', exact: true })).toBeFocused();
   await page.keyboard.press('End');
-  await expect(menu.getByRole('link', { name: 'Life', exact: true })).toBeFocused();
+  await expect(menu.getByRole('link', { name: 'Agenda in Hub', exact: true })).toBeFocused();
+  await expect(menu.getByRole('link')).toHaveCount(8);
+  await page.keyboard.press('Shift+Tab');
+  const picker = menu.getByRole('combobox', { name: 'Sections in' });
+  await expect(picker).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(picker).toHaveValue('Pixels');
+  await page.keyboard.press('Tab');
+  await expect(menu.getByRole('link', { name: 'Life in Pixels', exact: true })).toBeFocused();
   await page.keyboard.press('Home');
   await expect(menu.getByRole('link', { name: 'Hub', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
@@ -360,6 +368,7 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await expect(toggle).toBeFocused();
   await page.keyboard.press(' ');
   await expect(menu).toBeVisible();
+  await expect(picker).toHaveValue('Hub');
   await page.keyboard.press('End');
   await page.keyboard.press('Tab');
   await expect(menu).toBeHidden();

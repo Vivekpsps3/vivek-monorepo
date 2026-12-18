@@ -24,7 +24,6 @@ export class PrivateLayoutComponent {
   readonly session = inject(SessionService);
   readonly featureMenu = inject(UserMenuContent);
   readonly menuOpen = signal(false);
-  readonly switcherOpen = signal(false);
   readonly searchOpen = signal(false);
 
   @ViewChild(SearchDialogComponent) private searchDialog?: SearchDialogComponent;
@@ -89,6 +88,7 @@ export class PrivateLayoutComponent {
       .filter(item => item.link !== app.href)
       .map(item => ({ ...item, url: this.router.parseUrl(item.link) })),
   }));
+  protected readonly switcherApp = signal<(typeof this.apps)[number] | null>(null);
   protected readonly activeDestination = signal<string | undefined>(undefined);
   private readonly change = inject(ChangeDetectorRef);
   private lastFocusedPlace = '';
@@ -250,7 +250,7 @@ export class PrivateLayoutComponent {
       if (placed && placed.isConnected && target === placed) return;
       if (settingsNavLink(active) && active !== carriedNav) return;
       if (placed && (!placed.isConnected || target !== placed)) placed = null;
-      if (this.menuOpen() || this.switcherOpen()) return;
+      if (this.menuOpen() || this.switcherApp()) return;
       const editing = active instanceof HTMLElement
         && !!active.closest('input, textarea, select, [contenteditable="true"]');
       if (editing) return;
@@ -291,7 +291,13 @@ export class PrivateLayoutComponent {
 
   toggleSwitcher(): void {
     this.closeMenu(false);
-    this.switcherOpen.update(open => !open);
+    this.switcherApp.update(open => open ? null : this.currentApp ?? this.apps[0]);
+    this.paintMenus();
+  }
+
+  protected showSections(index: number): void {
+    this.switcherApp.set(this.apps[index]);
+    this.paintMenus();
   }
 
   closeMenu(restoreFocus = true): void {
@@ -300,9 +306,8 @@ export class PrivateLayoutComponent {
   }
 
   /**
-   * Escape has to remove the menu before the key event returns. The signal
-   * update otherwise waits for a later change-detection turn, so the next
-   * open still sees the menu and skips the click that would show it.
+   * The next keyboard command must see the updated menu immediately.
+   * A quick Tab after choosing an app can otherwise focus a disappearing link.
    */
   private paintMenus(): void {
     if (!this.userButton && !this.switcherButton) return;
@@ -313,12 +318,12 @@ export class PrivateLayoutComponent {
     // Let RouterLink handle the click before removing the link from the DOM.
     // The toggle stays available for focus return if a guard cancels navigation.
     queueMicrotask(() => {
-      if (this.switcherOpen()) this.closeSwitcher();
+      if (this.switcherApp()) this.closeSwitcher();
     });
   }
 
   closeSwitcher(restoreFocus = true): void {
-    this.switcherOpen.set(false);
+    this.switcherApp.set(null);
     if (restoreFocus) {
       this.paintMenus();
       this.switcherButton?.nativeElement.focus({ preventScroll: true });
@@ -336,7 +341,7 @@ export class PrivateLayoutComponent {
   }
 
   onSwitcherKey(event: KeyboardEvent): void {
-    if (!this.switcherOpen()) return;
+    if (!this.switcherApp() || event.target instanceof HTMLSelectElement) return;
     const items = [...(this.switcher?.nativeElement.querySelectorAll<HTMLAnchorElement>('.app-switcher__menu a') ?? [])];
     if (!items.length) return;
     const index = items.indexOf(document.activeElement as HTMLAnchorElement);
@@ -365,12 +370,12 @@ export class PrivateLayoutComponent {
   onOutside(event: Event): void {
     if (!(event.target instanceof Node)) return;
     if (this.menuOpen() && !this.userMenu?.nativeElement.contains(event.target)) this.closeMenu(false);
-    if (this.switcherOpen() && !this.switcher?.nativeElement.contains(event.target)) this.closeSwitcher(false);
+    if (this.switcherApp() && !this.switcher?.nativeElement.contains(event.target)) this.closeSwitcher(false);
   }
 
   @HostListener('document:keydown.escape', ['$event'])
   onEscape(event: Event): void {
-    if (this.switcherOpen()) {
+    if (this.switcherApp()) {
       event.preventDefault();
       event.stopPropagation();
       this.closeSwitcher();
