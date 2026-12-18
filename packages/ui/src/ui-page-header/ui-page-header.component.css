@@ -67,7 +67,8 @@
   margin: 0;
   font-size: var(--text-display);
   font-weight: 700;
-  line-height: 34px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
   color: var(--text);
   letter-spacing: -0.02em;
 }
@@ -128,7 +129,6 @@
 
   .ui-page-header__title {
     font-size: var(--text-2xl);
-    line-height: 28px;
   }
 
   .ui-page-header__actions {
