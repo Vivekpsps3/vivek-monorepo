@@ -16,10 +16,13 @@
 
 .vivek-nav__inner { min-height: 3.75rem; }
 
+.vivek-nav__logo,
 .vivek-nav__tabs a {
+  box-sizing: border-box;
   display: inline-flex;
-  min-height: 2.75rem;
   align-items: center;
+  min-width: var(--control-h);
+  min-height: var(--control-h);
 }
 
 .vivek-nav__logo:focus-visible,
@@ -30,28 +33,29 @@
   outline-offset: 3px;
 }
 
-.vivek-nav__theme button { min-width: 3.25rem; min-height: 2.5rem; }
+.vivek-nav__theme button {
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+}
 
-@media (max-width: 640px) {
+/* Keep focus inside the segmented control's rounded, clipped edge. */
+.vivek-nav__theme button:focus-visible { outline-offset: -3px; }
+
+@container (max-width: 48rem) {
   .vivek-nav__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    flex-wrap: wrap;
     gap: var(--space-2) var(--space-3);
     padding: var(--space-2) var(--space-4);
   }
-
-  .vivek-nav__logo { grid-row: 1; grid-column: 1; align-self: center; }
-  .vivek-nav__end { grid-row: 1; grid-column: 2; margin-left: 0; }
+  .vivek-nav__theme button { padding-inline: var(--space-2); }
   .vivek-nav__tabs {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    justify-content: space-between;
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-around;
     gap: 0;
-    width: 100%;
   }
   .vivek-nav__tabs a {
-    min-height: 2.75rem;
-    padding: var(--space-2) clamp(0.375rem, 2.4vw, var(--space-3));
+    padding-inline: var(--space-1);
     font-size: clamp(0.78rem, 3.6vw, var(--text-sm));
   }
 }
