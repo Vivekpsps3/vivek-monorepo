@@ -45,6 +45,23 @@
 
 @media (max-width: 640px) {
   .ui-section-nav__link {
-    padding-inline: var(--space-2);
+    flex-grow: 1;
+    justify-content: center;
+    text-align: center;
+    font-size: var(--text-base);
+    padding-inline: var(--space-1);
+  }
+
+  /* Give longer lists at most five links per row. Flex wrapping still
+     makes room for longer labels and larger text. */
+  .ui-section-nav__links:has(> :nth-child(6)) .ui-section-nav__link {
+    min-width: max(44px, 17%);
+  }
+}
+
+@media (max-width: 380px) {
+  .ui-section-nav__link {
+    font-size: var(--text-sm);
+    padding-inline: 3px;
   }
 }

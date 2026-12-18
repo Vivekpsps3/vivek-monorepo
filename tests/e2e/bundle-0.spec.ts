@@ -198,6 +198,44 @@ async function focusRingMisses(page: Page): Promise<string[]> {
   return misses;
 }
 
+test('phone section links stay compact and reflow with the focused destination', async ({ page }) => {
+  for (const [path, name, current, count, maxRows] of [
+    ['/media/library', 'Media sections', 'All items', 10, 2],
+    ['/travel/pto', 'Travel sections', 'PTO', 5, 1],
+    ['/finance/spending?t=calendar', 'Finance sections', 'Calendar', 9, 2],
+  ] as const) {
+    if (path.startsWith('/finance')) await (await syntheticVault(page)).open(path);
+    else await page.goto(path);
+    const nav = page.getByRole('navigation', { name });
+    const links = nav.getByRole('link');
+    const active = nav.locator('[aria-current="page"]');
+    await expect(active).toHaveText(current);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+    await active.focus();
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const scale of ['100%', '200%']) {
+        await page.locator('html').evaluate((el, size) => { el.style.fontSize = size; }, scale);
+        await expect(links).toHaveCount(count);
+        await expect(active).toBeFocused();
+        await expect(active).toBeInViewport({ ratio: 1 });
+        const boxes = await links.evaluateAll(elements => elements.map(el => {
+          const { top, left, right, width, height } = el.getBoundingClientRect();
+          return { top, left, right, width, height };
+        }));
+        if (scale === '100%') {
+          expect(new Set(boxes.map(box => box.top)).size, name).toBeLessThanOrEqual(maxRows);
+        }
+        for (const box of boxes) {
+          expect(Math.min(box.width, box.height), name).toBeGreaterThanOrEqual(44);
+          expect(box.left, name).toBeGreaterThanOrEqual(0);
+          expect(box.right, name).toBeLessThanOrEqual(width);
+        }
+      }
+    }
+  }
+});
+
 for (const fontSize of [21, 22]) {
   test(`section navigation keeps keyboard outlines visible with ${fontSize}px text`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
