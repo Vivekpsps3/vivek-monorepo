@@ -151,8 +151,10 @@ describe('route parity', () => {
     expect(documentKind('settings/not-a-section')).toBe('missing');
   });
 
-  it('keeps the private layout behind authGuard', () => {
-    const layout = routes.find(route => route.component === PrivateLayoutComponent);
+  it('loads the private layout lazily behind authGuard', async () => {
+    const layout = routes.find(route => route.children?.some(child => child.path === 'hub'));
+    expect(layout?.component).toBeUndefined();
+    expect(await layout?.loadComponent?.()).toBe(PrivateLayoutComponent);
     expect(layout?.canActivateChild).toEqual([authGuard]);
   });
 

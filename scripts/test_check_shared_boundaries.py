@@ -64,6 +64,16 @@ class PlatformBoundaryTests(unittest.TestCase):
         self.assertTrue(self.allowed(source, "apps.server.main"))
         self.assertTrue(self.allowed(source, "apps.server.migrations"))
 
+    def test_session_cleanup_entry_is_only_for_the_web_session(self):
+        checker = load_checker()
+        web = checker.ROOT / "apps/web/src/app"
+        session = web / "platform/session.service.ts"
+        finance = checker.ROOT / "apps/finance/frontend/src"
+        entry = finance / "public-session.ts"
+        self.assertTrue(checker._feature_entrypoint(session, entry))
+        self.assertFalse(checker._feature_entrypoint(web / "routes.ts", entry))
+        self.assertFalse(checker._feature_entrypoint(session, finance / "app/crypto/dek-store.ts"))
+
     def test_only_web_composes_declared_feature_entrypoints(self):
         checker = load_checker()
         source = checker.ROOT / "apps/web/src/app/routes.ts"

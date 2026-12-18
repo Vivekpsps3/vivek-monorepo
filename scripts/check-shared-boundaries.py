@@ -319,6 +319,8 @@ def _feature_entrypoint(source: Path, target: Path, root: Path = ROOT) -> bool:
         return False
     if source.name.endswith(".spec.ts") and key == _FINANCE_TESTING:
         return True
+    if key == "apps/finance/frontend/src/public-session":
+        return rel_posix(root, source) == "apps/web/src/app/platform/session.service.ts"
     return key in _PUBLIC_ENTRIES
 
 
