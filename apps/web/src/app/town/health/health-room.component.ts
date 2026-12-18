@@ -728,9 +728,12 @@ export class HealthRoomComponent implements OnInit {
   }
 
   protected showGym(view: GymView, chart = false): void {
+    const opener = document.activeElement;
     this.gymView.set(view);
     afterNextRender(() => {
       if (this.dead || this.phase() !== 'ready' || this.room() !== 'gym' || this.gymView() !== view) return;
+      // Keep a newer keyboard target if the user moved on before the view painted.
+      if (document.activeElement !== opener && document.activeElement !== document.body) return;
       const exercise = chart ? document.getElementById('health-wall-exercise') : null;
       const target = exercise ?? document.getElementById(this.gymTarget());
       target?.focus({ preventScroll: true });
