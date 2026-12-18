@@ -31,7 +31,6 @@ import {
   UiCardComponent,
   UiDataTableComponent,
   UiEmptyStateComponent,
-  UiIconComponent,
   UiPageHeaderComponent,
 } from '@vivek/ui';
 import { cssVar, isNarrow, prefersReducedMotion, readTablePref, writeTablePref } from '../utils/chart-options';
@@ -87,7 +86,6 @@ type ChartConstructor = new (
     UiCardComponent,
     UiDataTableComponent,
     UiEmptyStateComponent,
-    UiIconComponent,
   ],
   templateUrl: './investment-insights.component.html',
   styleUrl: './investment-insights.component.css',

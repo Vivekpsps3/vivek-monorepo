@@ -37,7 +37,6 @@ import {
   totalPortfolioValue,
 } from '../utils/portfolio.util';
 import { MoneyPipe } from '@vivek/ui';
-import { AppDatePipe } from '@vivek/ui';
 import { incomeRowSubtitle, incomeRowTitle } from '../utils/income-row-copy';
 import { PluralPipe } from '../shared/pipes/plural.pipe';
 
@@ -46,7 +45,6 @@ import { PluralPipe } from '../shared/pipes/plural.pipe';
   standalone: true,
   imports: [
     PluralPipe,
-    AppDatePipe,
     MoneyPipe,
     CommonModule,
     RouterLink,
