@@ -59,11 +59,12 @@ def test_editing_or_restoring_legacy_progress_keeps_book_completion_day(client, 
         },
     ).json()
     monkeypatch.setenv("MEDIA_TODAY", "2026-10-20")
-    for body in [
+    updates: list[dict[str, str | float]] = [
         {"review": "A note"},
         {"progress_unit": "hour", "progress_value": 2.5},
         {"progress_unit": "episode", "progress_value": 5},
-    ]:
+    ]
+    for body in updates:
         response = client.patch(f"/api/entries/{book['id']}", json=body)
         assert response.status_code == 200
         assert response.json()["status"] == "completed"
