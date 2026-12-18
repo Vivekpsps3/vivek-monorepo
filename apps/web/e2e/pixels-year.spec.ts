@@ -178,6 +178,8 @@ test.describe('Pixels year', () => {
         await expect(page.getByRole('heading', { name: 'Sat, Aug 15, 2026' })).toHaveCount(0);
 
         if (width === 390) {
+          await expect(index).toBeFocused();
+          await expect(index).toBeInViewport();
           const scroller = page.locator('.year-scroll');
           await scroller.evaluate(node => {
             node.scrollTop = node.scrollHeight;

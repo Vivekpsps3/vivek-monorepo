@@ -175,8 +175,9 @@ export class YearGridComponent {
       // A month button can select a day outside the overview's scroll window.
       if (this.phone() && preventScroll) node?.scrollIntoView({ block: 'nearest' });
     };
-    queueMicrotask(focus);
-    setTimeout(focus, 0);
+    // Route restoration already runs after paint. Resizing rebuilds the rows.
+    if (preventScroll) focus();
+    else requestAnimationFrame(focus);
   }
 
   private orientation(): YearOrientation {
