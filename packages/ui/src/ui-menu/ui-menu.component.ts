@@ -213,12 +213,15 @@ export class UiMenuComponent implements OnDestroy {
     const anchor = host.getBoundingClientRect();
     const gap = rect.top - anchor.bottom;
     const above = anchor.top - gap - header - 8;
-    const below = window.innerHeight - rect.top - 8;
-    const up = rect.height > below && above > below;
-    panel.style.maxHeight = `${Math.max(0, up ? above : below)}px`;
-    if (up) {
+    if (rect.bottom > window.innerHeight && rect.height <= above) {
       this.openUp.set(true);
       this.change.detectChanges();
+    } else if (rect.bottom > window.innerHeight) {
+      // Move the page just enough to show the trigger and all its actions.
+      // Only menus taller than the usable screen need their own scrollbar.
+      const available = window.innerHeight - header - anchor.height - gap - 16;
+      panel.style.maxHeight = `${Math.max(0, available)}px`;
+      panel.scrollIntoView({ block: "nearest", behavior: "instant" });
     }
     const active = document.activeElement;
     if (active && panel.contains(active)) active.scrollIntoView({ block: "nearest" });
