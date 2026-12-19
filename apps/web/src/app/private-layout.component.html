@@ -10,13 +10,13 @@
         }
       </div>
       <button #switcherButton class="app-switcher__toggle" type="button"
-        [attr.aria-label]="switcherLabel" [attr.aria-expanded]="switcherOpen()"
+        [attr.aria-label]="switcherLabel" [attr.aria-expanded]="!!switcherApp()"
         aria-controls="app-switcher-menu" (click)="toggleSwitcher()">
         <ui-icon name="grid" />
         <span class="app-switcher__current">{{ appName }}</span>
         <ui-icon name="chevron-down" />
       </button>
-      @if (switcherOpen()) {
+      @if (switcherApp(); as selected) {
         <div id="app-switcher-menu" class="app-switcher__menu" role="group" aria-label="App destinations">
           <div class="app-switcher__primary" role="group" aria-label="App home pages">
             @for (app of apps; track app.href) {
@@ -24,16 +24,19 @@
                 (click)="onSwitcherLink()">{{ app.label }}</a>
             }
           </div>
-          <div class="app-switcher__sections">
-            @for (app of apps; track app.href) {
-              <div class="app-switcher__group" role="group" [attr.aria-label]="app.label">
-                <div class="app-switcher__group-label" aria-hidden="true">{{ app.label }}</div>
-                @for (item of app.destinations; track item.link) {
-                  <a [routerLink]="item.url" [attr.aria-label]="item.ariaLabel ?? null"
-                    [attr.aria-current]="activeDestination() === item.link ? 'page' : null"
-                    (click)="onSwitcherLink()">{{ item.label }}</a>
-                }
-              </div>
+          <label class="app-switcher__picker">
+            Sections in
+            <select #picker (change)="showSections(picker.selectedIndex)">
+              @for (app of apps; track app.href) {
+                <option [selected]="app === selected">{{ app.label }}</option>
+              }
+            </select>
+          </label>
+          <div class="app-switcher__sections" role="group" [attr.aria-label]="selected.label">
+            @for (item of selected.destinations; track item.link) {
+              <a [routerLink]="item.url" [attr.aria-label]="(item.ariaLabel ?? item.label) + ' in ' + selected.label"
+                [attr.aria-current]="activeDestination() === item.link ? 'page' : null"
+                (click)="onSwitcherLink()">{{ item.label }}</a>
             }
           </div>
         </div>
@@ -66,7 +69,11 @@
   @if (session.user$ | async; as user) {
     @for (identity of [user]; track identity.id) { <router-outlet /> }
     @if (galleryPlace(); as place) {
-      <app-memory-gallery [place]="place" />
+      @defer (on immediate) {
+        <app-memory-gallery [place]="place" />
+      } @error {
+        <p role="status">Dated memories couldn’t load. Reload the page to try again.</p>
+      }
     }
   }
   @else {

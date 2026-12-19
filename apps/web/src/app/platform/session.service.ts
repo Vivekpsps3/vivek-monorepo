@@ -4,7 +4,7 @@ import { BehaviorSubject, Subject, Observable, catchError, firstValueFrom, from,
 import { signChallenge, usernameForStorage, type WrappedSigningKey, type SessionUser } from '@vivek/auth';
 import { silentErrorToast } from '@vivek/ui';
 import { authNavigation } from '@vivek/ui';
-import { clearFinanceSessionStorage } from '../../../../finance/frontend/src/public-api';
+import { clearFinanceSessionStorage } from '../../../../finance/frontend/src/public-session';
 import { USERNAME_CHANGE_CHALLENGE, USERNAME_CHANGE_LOOKUP, USERNAME_CHANGE_MISSING, UsernameChangeError } from './auth/username-change';
 
 const apiUrl = (path: string) => `/api${path}`;

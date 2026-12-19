@@ -34,7 +34,11 @@ test('a one-night trip says 1 night', async ({ page }) => {
 });
 
 test('home lists an open reminder and unbooked necessary parking', async ({ page, request }) => {
-  const created = await createTrip(request, 'Lisbon week', '2026-12-16', '2026-12-18');
+  // Only active and upcoming trips contribute to Needs a look.
+  const { today } = await (await request.get('/travel/api/home')).json();
+  const end = new Date(today);
+  end.setUTCDate(end.getUTCDate() + 2);
+  const created = await createTrip(request, 'Lisbon week', today, end.toISOString().slice(0, 10));
   expect((await request.post('/travel/api/trips/' + created.id + '/parking', {
     data: { place_name: 'Airport lot', necessary: 'yes', booked: false },
   })).ok()).toBeTruthy();

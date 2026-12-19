@@ -1,6 +1,5 @@
 import { SessionService } from '../session.service';
 import { environment } from '../../../environments/environment';
-import { createFinanceVaultMaterial } from '../../../../../finance/frontend/src/public-api';
 import { Injectable, Injector, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, firstValueFrom, map, tap } from 'rxjs';
@@ -11,6 +10,10 @@ import { createSigningKey, signChallenge, WrappedSigningKey } from '@vivek/auth'
 import { silentErrorToast } from '@vivek/ui';
 import { AccountFormError, SIGN_IN_FAILED } from './account-error';
 
+const loadFinance = () => import('../../../../../finance/frontend/src/public-api');
+const createFinanceVaultMaterial = async (passphrase: string) =>
+  (await loadFinance()).createFinanceVaultMaterial(passphrase);
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
@@ -18,8 +21,7 @@ export class AuthService {
   private readonly session = inject(SessionService);
   private get checkedSession(): boolean { return this.session.checkedSession; }
   private set checkedSession(value: boolean) { this.session.checkedSession = value; }
-  private async financeVault() { return (await import('../../../../../finance/frontend/src/public-api')).openFinanceVault(this.injector); }
-
+  private async financeVault() { return (await loadFinance()).openFinanceVault(this.injector); }
 
   readonly user$ = this.session.user$;
 

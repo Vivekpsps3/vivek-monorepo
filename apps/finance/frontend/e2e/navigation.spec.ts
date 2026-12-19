@@ -199,7 +199,8 @@ test('an app switcher link to Holdings goes through the locked vault and preserv
   await expect(page).toHaveURL(/\/travel$/);
 
   await apps.getByRole('button', { name: /Switch apps and destinations.*Travel/ }).click();
-  await menu.getByRole('group', { name: 'Finance', exact: true }).getByRole('link', { name: 'Holdings', exact: true }).click();
+  await menu.getByRole('combobox', { name: 'Sections in' }).selectOption('Finance');
+  await menu.getByRole('group', { name: 'Finance', exact: true }).getByRole('link', { name: 'Holdings in Finance', exact: true }).click();
   await expect(unlock).toBeVisible();
   expect(new URL(page.url()).searchParams.get('next')).toBe('/finance/have?t=holdings');
   await expect(page.getByRole('navigation', { name: 'Finance sections' })).toHaveCount(0);
@@ -210,4 +211,34 @@ test('an app switcher link to Holdings goes through the locked vault and preserv
   await expect(page).toHaveURL(/\/finance\/have\?t=holdings$/);
   await expect(page.getByRole('row').filter({ hasText: 'Private Harbor Fund' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Finance sections' }).locator('[aria-current="page"]')).toHaveText('Holdings');
+});
+
+test('the short app switcher labels each Calendar and returns to the selected app', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 420 });
+  const vault = await syntheticVault(page);
+  await vault.open('/');
+  const toggle = page.getByRole('button', { name: /Switch apps and destinations/ });
+  const menu = page.getByRole('group', { name: 'App destinations' });
+  const picker = menu.getByRole('combobox', { name: 'Sections in' });
+  await toggle.press('Enter');
+  for (const [app, path] of [
+    ['Media', '/media/calendar'],
+    ['Travel', '/travel/calendar'],
+    ['Finance', '/finance/spending?t=calendar'],
+  ]) {
+    await picker.selectOption(app);
+    const calendar = menu.getByRole('link', { name: 'Calendar in ' + app, exact: true });
+    await expect(calendar).toHaveAttribute('href', path);
+    await calendar.focus();
+    await expect(calendar).toBeInViewport({ ratio: 1 });
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(url => url.pathname + url.search === path);
+    await expect(toggle).toHaveAccessibleName(new RegExp('Current app ' + app + '$'));
+    await toggle.press('Enter');
+    await expect(picker).toHaveValue(app);
+    await expect(calendar).toHaveAttribute('aria-current', 'page');
+  }
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
 });

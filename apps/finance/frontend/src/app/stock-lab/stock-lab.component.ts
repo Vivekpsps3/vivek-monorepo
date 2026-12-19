@@ -26,7 +26,6 @@ import {
   evidenceKindLabel,
   stockLabEvidenceCards,
 } from '../utils/evidence-labels.util';
-import { AppDatePipe } from '@vivek/ui';
 import { asOfPhrase } from '../planning/planning-copy';
 import { formatEstimate as formatEstimateMoney, formatStoredMoney } from '../shared/stored-money';
 
@@ -34,7 +33,7 @@ import { formatEstimate as formatEstimateMoney, formatStoredMoney } from '../sha
   selector: 'app-stock-lab',
   standalone: true,
   imports: [
-    AppDatePipe, CommonModule, FormsModule, UiPageHeaderComponent, PlanningToolIndexComponent, UiCardComponent, UiButtonComponent, UiDataTableComponent, UiEmptyStateComponent, UiSkeletonComponent],
+    CommonModule, FormsModule, UiPageHeaderComponent, PlanningToolIndexComponent, UiCardComponent, UiButtonComponent, UiDataTableComponent, UiEmptyStateComponent, UiSkeletonComponent],
   templateUrl: './stock-lab.component.html',
   styleUrl: './stock-lab.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

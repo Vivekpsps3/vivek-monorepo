@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, adminGuard } from '@vivek/ui';
 import { legacyWorldGuard } from './platform/legacy-world.guard';
-import { PrivateLayoutComponent } from './private-layout.component';
 import type { WeeklyReviewComponent } from './town/health/review-editor.component';
 
 export const routes: Routes = [
@@ -11,7 +10,7 @@ export const routes: Routes = [
   { path: 'login', redirectTo: 'auth/login', pathMatch: 'full' },
   { path: 'signup', redirectTo: 'auth/signup', pathMatch: 'full' },
   { path: 'enroll', redirectTo: 'auth/signup', pathMatch: 'full' },
-  { path: '', component: PrivateLayoutComponent, canActivateChild: [authGuard], children: [
+  { path: '', loadComponent: () => import('./private-layout.component').then(m => m.PrivateLayoutComponent), canActivateChild: [authGuard], children: [
     { path: 'account', redirectTo: () => '/settings/account', pathMatch: 'full' },
     { path: 'settings/about', redirectTo: '/settings', pathMatch: 'full' },
     { path: 'settings', loadChildren: () => import('./settings/settings.routes').then(m => m.SETTINGS_ROUTES) },

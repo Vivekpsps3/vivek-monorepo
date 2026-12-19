@@ -16,8 +16,8 @@ Use the owning component or service.
 - [Import service](frontend/src/app/services/finance-import.service.ts) and existing
   bank/brokerage import modules own preview, deduplication, receipts and Undo.
   The Imports page is the history and recovery surface; those actions stay here.
-- [Public API](frontend/src/public-api.ts) is the cross-app entry point. Consumers
-  receive narrow projections.
+- Web uses [public-api](frontend/src/public-api.ts) for projections and
+  [public-session](frontend/src/public-session.ts) for immediate session cleanup.
   `openNoteCredential` stores a directory and daily folder, not notes.
   `openFrameBindings` stores a frame id and a photo or note reference, not a
   title, excerpt, or thumbnail.

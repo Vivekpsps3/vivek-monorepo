@@ -75,6 +75,26 @@ describe('Shared private shell', () => {
     expect(open).toHaveBeenCalledTimes(1);
   });
 
+  it('updates the next Tab target immediately and drops the picker choice on Escape', async () => {
+    const { fixture } = await render();
+    const root = fixture.nativeElement as HTMLElement;
+    const toggle = root.querySelector<HTMLButtonElement>('.app-switcher__toggle')!;
+    const firstSection = () => root.querySelector<HTMLAnchorElement>('.app-switcher__sections a');
+    toggle.click();
+    expect(firstSection()?.getAttribute('href')).toBe('/hub/agenda');
+    const picker = root.querySelector('select')!;
+    picker.focus();
+    picker.value = 'Media';
+    picker.dispatchEvent(new Event('change'));
+    expect(document.activeElement).toBe(picker);
+    expect(firstSection()?.getAttribute('href')).toBe('/media/library?kind=movie');
+    picker.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(firstSection()).toBeNull();
+    expect(document.activeElement).toBe(toggle);
+    toggle.click();
+    expect(firstSection()?.getAttribute('href')).toBe('/hub/agenda');
+  });
+
   it('falls back to the workspace if the route never renders a main heading', fakeAsync(() => {
     const events = new Subject<NavigationEnd>();
     let fixture: ReturnType<typeof TestBed.createComponent<PrivateLayoutComponent>> | undefined;

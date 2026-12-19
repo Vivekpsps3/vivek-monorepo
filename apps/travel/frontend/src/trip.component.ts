@@ -376,6 +376,8 @@ export class TripComponent {
         relativeTo: this.route,
         queryParams: { day: iso },
         queryParamsHandling: "merge",
+        // revealDay owns the scroll. A later router reset would hide the selected day.
+        scroll: "manual",
       });
     }
     // An empty day's panel is created by this selection. Focus only after it exists.

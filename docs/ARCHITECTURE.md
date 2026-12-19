@@ -49,10 +49,14 @@ import graph: Python through `ast`, and TypeScript/JavaScript through the repo's
 TypeScript parser, including aliases, type-only imports, dynamic `import()`,
 reexports, and `require()`. Owners are each package, finance/travel/media/site,
 each feature directory under `apps/web/src/app/`, and server town/world/pixels.
-Server identity and the other top-level server modules are platform. Web code may
-import another app only through that app's `public-api` (Finance `testing` from a
-`*.spec.ts`). `routes.ts` and `private-layout.component.ts` may compose web
-features. Domain code may import server platform modules (`database`, `auth`,
+Server identity and the other top-level server modules are platform. Web code
+imports other apps through their `public-api`. Specs can use Finance `testing`.
+Only Web's `platform/session.service.ts` can use Finance `public-session`. That
+entry starts key removal immediately without loading the vault or the workspace.
+The router lazy-loads the private layout behind the child guard. The layout
+loads dated memories only for Home rooms and the Terminal gallery.
+`routes.ts` and `private-layout.component.ts` may compose web features.
+Domain code may import server platform modules (`database`, `auth`,
 `errors`, `path_ids`, `identity`, `api_key`, `rate_limit`); tests may also import
 the factory and migrations. Enumerated server composition files are `main.py`,
 `schema.py`, `search.py`, `world/read.py`, `migrate.py`, and the two migration

@@ -77,6 +77,12 @@ test('Health Quick add and app destinations stay usable at 320px with enlarged t
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto('/hub');
   await page.locator('html').evaluate(element => { element.style.fontSize = '200%'; });
+  const greeting = page.getByRole('heading', { level: 1 });
+  const spacing = await greeting.evaluate(title => {
+    const style = getComputedStyle(title);
+    return parseFloat(style.lineHeight) / parseFloat(style.fontSize);
+  });
+  expect(spacing).toBeGreaterThanOrEqual(1);
   const quick = page.getByRole('button', { name: 'Quick add', exact: true });
   await quick.press('Enter');
   const action = page.getByRole('menuitem', { name: 'Start or resume a workout' });
@@ -89,6 +95,7 @@ test('Health Quick add and app destinations stay usable at 320px with enlarged t
   await switcher.press('Enter');
   const homePages = page.getByRole('group', { name: 'App home pages' });
   await expect(homePages.getByRole('link', { name: 'Health', exact: true })).toBeInViewport({ ratio: 1 });
+  await page.getByRole('combobox', { name: 'Sections in' }).selectOption('Health');
   const health = page.getByRole('group', { name: 'Health', exact: true });
   const gym = health.getByRole('link', { name: 'Gym' });
   await expect(gym).toBeInViewport({ ratio: 1 });

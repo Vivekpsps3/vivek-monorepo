@@ -38,12 +38,13 @@ for (const [width, theme, reducedMotion] of [
       await expect(toggle).toHaveAccessibleName(/Current app Health/);
       for (const [label, heading, path, group, current] of [
         ['Health', 'Clinic', '/town/clinic', 'App home pages', 'location'],
-        ['Gym', 'Gym', '/town/gym', 'Health', 'page'],
+        ['Gym in Health', 'Gym', '/town/gym', 'Health', 'page'],
       ]) {
         await page.goto('/travel');
         await expect(toggle).toHaveAccessibleName(/Current app Travel/);
         if (width === 390) await toggle.tap();
         else await toggle.press('Enter');
+        if (group === 'Health') await apps.getByRole('combobox', { name: 'Sections in' }).selectOption('Health');
         const destination = apps.getByRole('group', { name: group, exact: true }).getByRole('link', { name: label, exact: true });
         await expect(destination).toBeInViewport({ ratio: 1 });
         await destination.click({ trial: true });
@@ -63,7 +64,7 @@ for (const [width, theme, reducedMotion] of [
       }
     });
 
-    test('Travel opens Media Books in two actions from one switcher', async ({ page, request }, info) => {
+    test('Travel switches directly to Books without visiting Media home', async ({ page, request }, info) => {
       await resetMedia(request);
       await addItem(request, { kind: 'book', title: 'Harbor Guide' });
       await addItem(request, { kind: 'movie', title: 'Harbor Matinee' });
@@ -83,9 +84,15 @@ for (const [width, theme, reducedMotion] of [
       await menu.evaluate(async element => {
         await Promise.all(element.getAnimations().map(animation => animation.finished));
       });
+      const picker = menu.getByRole('combobox', { name: 'Sections in' });
+      await expect(picker).toHaveValue('Travel');
+      await expect(menu.getByRole('link', { name: 'Calendar in Travel' })).toBeVisible();
+      await picker.selectOption('Media');
+      await expect(page).toHaveURL(/\/travel$/);
+      await expect(menu.getByRole('link', { name: 'Calendar in Travel' })).toHaveCount(0);
       const media = menu.getByRole('group', { name: 'Media', exact: true });
-      const books = media.getByRole('link', { name: 'Books', exact: true });
-      for (const target of [toggle, books]) {
+      const books = media.getByRole('link', { name: 'Books in Media', exact: true });
+      for (const target of [toggle, picker, books]) {
         const box = (await target.boundingBox())!;
         expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
       }
@@ -146,6 +153,7 @@ test('app switcher and Search have separate targets at the tablet transition', a
   }
   await page.setViewportSize({ width: 768, height: 844 });
   await toggle.press('Enter');
+  await apps.getByRole('combobox', { name: 'Sections in' }).selectOption('Health');
   const gym = apps.getByRole('group', { name: 'Health', exact: true }).getByRole('link', { name: 'Gym' });
   await expect(gym).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
@@ -160,11 +168,9 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
 
     test('all app home pages are visible before any section links', async ({ page, request }, info) => {
       expect((await request.post('/e2e/reset')).ok()).toBeTruthy();
-      await page.addInitScript(([theme, textSize]) => {
-        localStorage.setItem('suite-theme', theme);
-        document.documentElement.style.fontSize = textSize;
-      }, [theme, textSize]);
+      await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
       await page.goto('/travel');
+      await page.evaluate(value => { document.documentElement.style.fontSize = value; }, textSize);
       const apps = page.getByRole('navigation', { name: 'Apps', exact: true });
       const toggle = apps.getByRole('button', { name: /Switch apps and destinations/ });
       const menu = apps.getByRole('group', { name: 'App destinations' });
@@ -176,10 +182,12 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
       let current = 'Travel';
       for (const [label, path] of destinations) {
         await expect(toggle).toHaveAccessibleName(new RegExp(`Current app ${current}$`));
+        await expect(page.locator('.user-menu-toggle')).toBeInViewport({ ratio: 1 });
         await toggle.tap();
         await expect(home.getByRole('link')).toHaveText(destinations.map(([name]) => name));
         await expect(home.locator('[aria-current="location"]')).toHaveText(current);
-        await expect(menu.getByRole('link').nth(7)).toHaveText('Agenda');
+        await expect(menu.getByRole('combobox', { name: 'Sections in' })).toHaveValue(current);
+        await expect(menu.getByRole('link').nth(7)).toHaveAccessibleName(new RegExp(` in ${current}$`));
         await expect(menu).toBeInViewport({ ratio: 1 });
         expect(await menu.evaluate(element => element.scrollTop)).toBe(0);
         for (const [name, href] of destinations) {

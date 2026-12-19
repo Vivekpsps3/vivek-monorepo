@@ -200,7 +200,8 @@
   font-weight: 650;
 }
 
-@media (max-width: 768px) {
+/* Keep the document scrollable when section links can scroll away. */
+@media (max-width: 768px) and (height > 480px) {
   :host {
     display: flex;
     flex-direction: column;
@@ -217,7 +218,9 @@
     overscroll-behavior-y: contain;
     touch-action: pan-y;
   }
+}
 
+@media (max-width: 768px) {
   .main-content > * {
     display: block;
     min-width: 0;

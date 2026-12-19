@@ -1,10 +1,16 @@
 :host {
   display: block;
-  position: sticky;
-  top: calc(var(--header-h) + 4px);
-  z-index: 30;
   background: var(--card-bg);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+/* On short screens leave space for content as the links wrap. */
+@media (height > 480px) {
+  :host {
+    position: sticky;
+    top: calc(var(--header-h) + 4px);
+    z-index: 30;
+  }
 }
 
 :host([hidden]) {
@@ -33,6 +39,7 @@
   padding: 0 var(--space-3);
   border-bottom: 2px solid transparent;
   color: var(--text-secondary);
+  scroll-margin-top: calc(var(--header-h) + var(--space-2));
   overflow-wrap: anywhere;
   text-decoration: none;
 }
@@ -44,7 +51,25 @@
 }
 
 @media (max-width: 640px) {
+  /* Keep room for wider system fonts without shrinking the tap targets. */
   .ui-section-nav__link {
-    padding-inline: var(--space-2);
+    flex-grow: 1;
+    justify-content: center;
+    text-align: center;
+    font-size: var(--text-base);
+    padding-inline: 2px;
+  }
+
+  /* Give longer lists at most five links per row. Flex wrapping still
+     makes room for longer labels and larger text. */
+  .ui-section-nav__links:has(> :nth-child(6)) .ui-section-nav__link {
+    min-width: max(44px, 17%);
+  }
+}
+
+@media (max-width: 380px) {
+  .ui-section-nav__link {
+    font-size: var(--text-sm);
+    padding-inline: 0;
   }
 }
