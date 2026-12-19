@@ -164,13 +164,18 @@ export class UiMenuComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (this.open()) this.releasePanel();
+  }
+
+  private releasePanel(): void {
+    window.removeEventListener("resize", this.placePanel);
     releaseOpenMenu(this);
   }
 
   close(): void {
     if (!this.open()) return;
     this.open.set(false);
-    releaseOpenMenu(this);
+    this.releasePanel();
     // The next keyboard command can arrive before the coalesced render.
     // Closed-menu guards must see the hidden panel before focus returns.
     this.change.detectChanges();
@@ -179,37 +184,45 @@ export class UiMenuComponent implements OnDestroy {
 
   private openMenu(focus: "first" | "last" | "none"): void {
     claimOpenMenu(this);
-    this.openUp.set(false);
     this.open.set(true);
     this.opened.emit(true);
-    // Zone event coalescing paints on the next frame. Focusing in that same
-    // frame runs before the panel leaves `hidden`, so the browser drops it.
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        if (!this.open()) return;
-        this.placePanel();
-        if (focus === "none") return;
-        const enabled = this.enabledItems();
-        if (!enabled.length) {
-          this.panel().nativeElement.focus();
-          return;
-        }
-        (focus === "last" ? enabled[enabled.length - 1] : enabled[0]).focus();
-      });
-    });
+    // Measure the visible panel and settle its position before focus can
+    // scroll the document or a second command can hit the wrong item.
+    this.placePanel();
+    window.addEventListener("resize", this.placePanel);
+    if (focus === "none") return;
+    const enabled = this.enabledItems();
+    const item = focus === "last" ? enabled.at(-1) : enabled[0];
+    (item?.element ?? this.panel().nativeElement).focus();
   }
 
-  private placePanel(): void {
+  private readonly placePanel = (): void => {
+    this.openUp.set(false);
+    this.change.detectChanges();
     const panel = this.panel().nativeElement;
     panel.style.translate = "";
+    panel.style.maxHeight = "";
+    panel.scrollTop = 0;
     const rect = panel.getBoundingClientRect();
     const right = document.documentElement.clientWidth - 8;
     const offset = Math.max(8 - rect.left, Math.min(0, right - rect.right));
     if (offset !== 0) panel.style.translate = `${offset}px`;
-    if (rect.bottom > window.innerHeight) {
+
+    const host = this.host.nativeElement;
+    const header = parseFloat(getComputedStyle(host).getPropertyValue("--suite-header-height")) || 0;
+    const anchor = host.getBoundingClientRect();
+    const gap = rect.top - anchor.bottom;
+    const above = anchor.top - gap - header - 8;
+    const below = window.innerHeight - rect.top - 8;
+    const up = rect.height > below && above > below;
+    panel.style.maxHeight = `${Math.max(0, up ? above : below)}px`;
+    if (up) {
       this.openUp.set(true);
+      this.change.detectChanges();
     }
-  }
+    const active = document.activeElement;
+    if (active && panel.contains(active)) active.scrollIntoView({ block: "nearest" });
+  };
 
   private activate(item: UiMenuItemDirective): void {
     this.close();

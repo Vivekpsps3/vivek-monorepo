@@ -47,6 +47,7 @@ test.beforeEach(async ({ request }) => {
 });
 
 test('ACT1 keyboard opens every Add command on an empty trip', async ({ page, request }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
   const trip = await createTrip(request, 'Empty actions');
   await page.goto('/travel/trips/' + trip.id);
   const trigger = page.getByRole('button', { name: 'Add', exact: true });
@@ -56,7 +57,22 @@ test('ACT1 keyboard opens every Add command on an empty trip', async ({ page, re
   await expect(menu.getByRole('menuitem')).toHaveText([
     'Transport', 'Activity', 'Destination', 'Parking', 'Reminder', 'Note', 'Cost',
   ]);
-  await expect(menu.getByRole('menuitem', { name: 'Transport', exact: true })).toBeFocused();
+  const first = menu.getByRole('menuitem', { name: 'Transport', exact: true });
+  await expect(first).toBeFocused();
+  const header = await page.getByRole('banner').boundingBox();
+  expect((await first.boundingBox()).y).toBeGreaterThanOrEqual(header.y + header.height);
+  expect(await first.evaluate(item => {
+    const box = item.getBoundingClientRect();
+    return item.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+  })).toBe(true);
+  await page.keyboard.press('End');
+  const last = menu.getByRole('menuitem', { name: 'Cost', exact: true });
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 1280, height: 620 });
+  await expect(menu).toBeInViewport({ ratio: 1 });
+  await expect(last).toBeFocused();
+  await expect(last).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
 
