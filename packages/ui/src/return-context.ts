@@ -132,6 +132,7 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   '/settings/connections': {},
   '/settings/finance': { task: financeTasks },
   '/settings/travel': {},
+  '/settings/keys': {},
   '/settings/calendars': {},
   '/settings/photos': {},
 };

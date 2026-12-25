@@ -5,7 +5,10 @@ engine/session lifecycle; [identity](identity/) owns auth/session/credentials.
 [Calendar feeds](calendar.py) compose saved Travel/Media projections; identity
 owns hash-only capabilities and owner-scoped management. URL query tokens must be
 redacted, including exceptions. Reauthorize conditional reads after revocation.
-Town, Pixels, and search are server projections. Day facts and keepsakes project existing rows and leave scores unchanged. Stamps start at zero and are game-only: a minigame's first Town-day win grants 5, cap 10, and /api/town/minigames/runs grants none. Quests and discoveries are stored once. Welcome grants 2 once. Ranks do not decay.
+[API keys](identity/api_keys.py) are identity-owned Bearer credentials. Hash at
+rest, show the secret once, and keep management session-only. Owner APIs accept
+cookie or Bearer through `require_principal`. Mixed credentials are 400.
+Town, Pixels, and search are server projections. Stamps are game-only. Quests and discoveries are stored once.
 
 Shared transport must not import app business rules.
 

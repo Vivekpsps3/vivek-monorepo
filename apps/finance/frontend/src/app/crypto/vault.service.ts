@@ -8,6 +8,8 @@ import {
   decryptJson,
   encryptJson,
   hmacBlindIndex,
+  LEDGER_COLLECTIONS,
+  ledgerKeyFor,
   legacyDekBlindIndex,
   persistVaultKeys,
   readBlindIndexProgress,
@@ -265,6 +267,8 @@ export class VaultService {
     this.reindexGeneration += 1;
     this.reindexTask = null;
     wipeDek();
+    this.financeApiEnabled = false;
+    this.financeApiKnown = false;
     this.credentialGeneration += 1;
     this.credentialAction?.abort();
     this.authWrap = null;
@@ -416,6 +420,21 @@ export class VaultService {
     return this.isUnlocked;
   }
 
+  private async refreshFinanceApiFlag(): Promise<void> {
+    try {
+      const status = await firstValueFrom(this.http.get<{enabled: boolean}>(apiUrl('/account/finance-api'), { context: silentErrorToast() }));
+      this.financeApiEnabled = status?.enabled === true;
+    } catch {
+      this.financeApiEnabled = false;
+    }
+    this.financeApiKnown = true;
+  }
+
+  private async ensureFinanceApiFlag(collection: string): Promise<void> {
+    if (!LEDGER_COLLECTIONS.has(collection) || this.financeApiKnown) return;
+    await this.refreshFinanceApiFlag();
+  }
+
   /** Verify against fresh server wraps without unlocking, persisting, or replacing keys. */
   async verifyRecoveryPassphrase(passphrase: string): Promise<void> {
     const epoch = this.epoch;
@@ -447,6 +466,34 @@ export class VaultService {
     return this.dek;
   }
 
+  private financeApiEnabled = false;
+  private financeApiKnown = false;
+
+  setFinanceApiEnabled(enabled: boolean): void {
+    this.financeApiEnabled = enabled;
+    this.financeApiKnown = true;
+  }
+
+  postFinanceApiEnable(ledgerKeyB64: string) {
+    return this.http.post(apiUrl('/account/finance-api'), { ledger_key_b64: ledgerKeyB64 });
+  }
+
+  deleteFinanceApi() {
+    return this.http.delete(apiUrl('/account/finance-api'));
+  }
+
+  readFinanceApiStatus() {
+    return this.http.get<{enabled: boolean}>(apiUrl('/account/finance-api'), { context: silentErrorToast() });
+  }
+
+  private payloadKey(collection: string): CryptoKey {
+    const dek = this.requireDek();
+    if (this.financeApiEnabled && LEDGER_COLLECTIONS.has(collection)) {
+      try { return ledgerKeyFor(dek); } catch { return dek; }
+    }
+    return dek;
+  }
+
   async encryptPayload(
     value: unknown,
     collection: string,
@@ -454,7 +501,8 @@ export class VaultService {
     schemaVersion: number,
     keyVersion: number
   ): Promise<string> {
-    return encryptJson(this.requireDek(), value, this.recordAdditionalData(collection, clientId, schemaVersion, keyVersion));
+    await this.ensureFinanceApiFlag(collection);
+    return encryptJson(this.payloadKey(collection), value, this.recordAdditionalData(collection, clientId, schemaVersion, keyVersion));
   }
 
   async decryptPayload<T>(
@@ -464,11 +512,15 @@ export class VaultService {
     schemaVersion: number,
     keyVersion: number
   ): Promise<T> {
-    return decryptJson<T>(
-      this.requireDek(),
-      ciphertextB64,
-      this.recordAdditionalData(collection, clientId, schemaVersion, keyVersion)
-    );
+    const aad = this.recordAdditionalData(collection, clientId, schemaVersion, keyVersion);
+    try {
+      return await decryptJson<T>(this.payloadKey(collection), ciphertextB64, aad);
+    } catch (error) {
+      if (!LEDGER_COLLECTIONS.has(collection)) throw error;
+      const dek = this.requireDek();
+      const fallback = this.payloadKey(collection) === dek ? (() => { try { return ledgerKeyFor(dek); } catch { return dek; } })() : dek;
+      return decryptJson<T>(fallback, ciphertextB64, aad);
+    }
   }
 
   private recordAdditionalData(

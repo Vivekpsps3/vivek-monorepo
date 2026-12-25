@@ -63,6 +63,22 @@ FINANCE_OWNER_COLLECTIONS = frozenset(
         "frame_bindings",
     }
 )
+LEDGER_COLLECTIONS = frozenset(
+    {
+        "transactions",
+        "bank_accounts",
+        "import_batches",
+        "assets",
+        "liabilities",
+        "holdings",
+        "brokerage_accounts",
+        "job_incomes",
+        "fixed_expenses",
+        "subscriptions",
+        "planning_profiles",
+        "stock_lab_scenarios",
+    }
+)
 HEALTH_OWNER_COLLECTIONS = frozenset(
     {
         "health_stats",
@@ -558,6 +574,9 @@ def wipe_encrypted_user_data(db: Session, user_id: int) -> None:
         synchronize_session=False
     )
     db.query(UserVault).filter(UserVault.user_id == user_id).delete(synchronize_session=False)
+    from apps.finance.backend.services.ledger_crypto import destroy_ledger_key
+
+    destroy_ledger_key(db, user_id)
 
 
 # Recovery returns only ciphertext. Read through one cursor so the manifest and

@@ -29,7 +29,7 @@ esac
 # behavior. Keep those same source files in Finance's coverage denominator.
 coverage_args=(--cov="$cov")
 if [[ "$suite" == finance ]]; then
-  coverage_args+=(--cov=apps/server/identity --cov=apps.server.api_key --cov=apps.server.rate_limit)
+  coverage_args+=(--cov=apps/server/identity --cov=apps.server.rate_limit)
 fi
 
 read_field() {

@@ -24,6 +24,12 @@ export { DEFAULT_PBKDF2_ITERATIONS, randomBytes };
 const textDecoder = new TextDecoder();
 const textEncoder = new TextEncoder();
 const BLIND_INDEX_INFO = textEncoder.encode('finance-blind-index-v1');
+const LEDGER_KEY_INFO = textEncoder.encode('finance-ledger-v1');
+export const LEDGER_COLLECTIONS = new Set([
+  'transactions', 'bank_accounts', 'import_batches', 'assets', 'liabilities', 'holdings',
+  'brokerage_accounts', 'job_incomes', 'fixed_expenses', 'subscriptions', 'planning_profiles',
+  'stock_lab_scenarios',
+]);
 
 export function recordAad(
   collection: string,
@@ -39,32 +45,58 @@ export function randomClientId(prefix = 'rec'): string {
   return `${prefix}_${id}`;
 }
 
-interface AttachedKeys { blindKey: CryptoKey; legacyBlindKey: CryptoKey | null }
+interface AttachedKeys { blindKey: CryptoKey; legacyBlindKey: CryptoKey | null; ledgerKey: CryptoKey }
 const attached = new WeakMap<CryptoKey, AttachedKeys>();
 
-function remember(dek: CryptoKey, blindKey: CryptoKey, legacyBlindKey: CryptoKey | null): void {
-  attached.set(dek, { blindKey, legacyBlindKey });
+function remember(dek: CryptoKey, blindKey: CryptoKey, legacyBlindKey: CryptoKey | null, ledgerKey: CryptoKey): void {
+  attached.set(dek, { blindKey, legacyBlindKey, ledgerKey });
 }
 function requireAttached(dek: CryptoKey): AttachedKeys {
   const keys = attached.get(dek);
   if (!keys?.blindKey) throw new Error('Vault key is missing blind-index material');
   return keys;
 }
-export async function importVaultKeys(raw: Uint8Array): Promise<{ dek: CryptoKey; blindKey: CryptoKey; legacyBlindKey: CryptoKey }> {
+export async function importVaultKeys(raw: Uint8Array): Promise<{ dek: CryptoKey; blindKey: CryptoKey; legacyBlindKey: CryptoKey; ledgerKey: CryptoKey }> {
   const bytes = toArrayBuffer(raw);
   try {
     const dek = await crypto.subtle.importKey('raw', bytes, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
-    const hkdf = await crypto.subtle.importKey('raw', bytes, 'HKDF', false, ['deriveKey']);
+    const hkdf = await crypto.subtle.importKey('raw', bytes, 'HKDF', false, ['deriveKey', 'deriveBits']);
     const blindKey = await crypto.subtle.deriveKey(
       { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: toArrayBuffer(BLIND_INDEX_INFO) },
       hkdf, { name: 'HMAC', hash: 'SHA-256', length: 256 }, false, ['sign'],
     );
+    const ledgerKey = await crypto.subtle.deriveKey(
+      { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: toArrayBuffer(LEDGER_KEY_INFO) },
+      hkdf, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'],
+    );
     const legacyBlindKey = await crypto.subtle.importKey('raw', bytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-    remember(dek, blindKey, legacyBlindKey);
-    return { dek, blindKey, legacyBlindKey };
+    remember(dek, blindKey, legacyBlindKey, ledgerKey);
+    return { dek, blindKey, legacyBlindKey, ledgerKey };
   } finally {
     new Uint8Array(bytes).fill(0);
   }
+}
+
+export async function exportLedgerKeyRaw(passphrase: string, saltB64: string, iterations: number, wrappedDekB64: string): Promise<Uint8Array> {
+  const salt = b64ToBuf(saltB64);
+  const passKey = await derivePbkdf2AesGcmKey(passphrase, salt, iterations);
+  const raw = new Uint8Array(await decryptPackedAesGcm(wrappedDekB64, passKey));
+  try {
+    const hkdf = await crypto.subtle.importKey('raw', toArrayBuffer(raw), 'HKDF', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits(
+      { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(), info: toArrayBuffer(LEDGER_KEY_INFO) },
+      hkdf, 256,
+    );
+    return new Uint8Array(bits);
+  } finally {
+    raw.fill(0);
+  }
+}
+
+export function ledgerKeyFor(dek: CryptoKey): CryptoKey {
+  const keys = attached.get(dek);
+  if (!keys?.ledgerKey) throw new Error('Vault key is missing ledger material');
+  return keys.ledgerKey;
 }
 
 export async function generateDataKey(): Promise<CryptoKey> {
@@ -153,7 +185,7 @@ export interface StoredVaultKeys {
 }
 
 type DekRecord = StoredVaultKeys & {
-  id: string; owner_id: number | null; blindKey: CryptoKey; legacyBlindKey: CryptoKey | null; write_token?: string;
+  id: string; owner_id: number | null; blindKey: CryptoKey; legacyBlindKey: CryptoKey | null; ledgerKey?: CryptoKey; write_token?: string;
 };
 type Progress = { blind_index_version: number; reindexed: string[] };
 type ProgressRecord = Progress & { id: string; owner_id: number | null };
@@ -202,7 +234,7 @@ export async function persistVaultKeys(keys: StoredVaultKeys, ownerId: number | 
   if (!stillCurrent()) return false;
   const writeToken = bufToB64(randomBytes(8));
   const record = {
-    id: VAULT_KEY_ID, ...keys, owner_id: ownerId, blindKey: extra.blindKey, legacyBlindKey: extra.legacyBlindKey, write_token: writeToken,
+    id: VAULT_KEY_ID, ...keys, owner_id: ownerId, blindKey: extra.blindKey, legacyBlindKey: extra.legacyBlindKey, ledgerKey: extra.ledgerKey, write_token: writeToken,
   } satisfies DekRecord;
   let wrote = false;
   // Read before the put so a stale write can restore the hold it replaced.
@@ -287,7 +319,8 @@ export async function restoreVaultKeys(ownerId: number | null, stillCurrent: () 
     await clearFinanceSessionStorage();
     return null;
   }
-  remember(record.dek, record.blindKey, record.legacyBlindKey ?? null);
+  if (record.ledgerKey) remember(record.dek, record.blindKey, record.legacyBlindKey ?? null, record.ledgerKey);
+  else remember(record.dek, record.blindKey, record.legacyBlindKey ?? null, record.dek);
   return { dek: record.dek, blind_index_version: record.blind_index_version || 1, reindexed: record.reindexed ?? [] };
 }
 

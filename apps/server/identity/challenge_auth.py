@@ -21,7 +21,17 @@ PROTOCOL = "vault-auth-v1"
 PURPOSE_LOGIN = "login"
 PURPOSE_USERNAME_CHANGE = "username_change"
 PURPOSE_CREDENTIAL_ROTATION = "credential_rotation"
-PURPOSES = frozenset({PURPOSE_LOGIN, PURPOSE_USERNAME_CHANGE, PURPOSE_CREDENTIAL_ROTATION})
+PURPOSE_API_KEY_MINT = "api_key_mint"
+PURPOSE_API_KEY_ROTATE = "api_key_rotate"
+PURPOSES = frozenset(
+    {
+        PURPOSE_LOGIN,
+        PURPOSE_USERNAME_CHANGE,
+        PURPOSE_CREDENTIAL_ROTATION,
+        PURPOSE_API_KEY_MINT,
+        PURPOSE_API_KEY_ROTATE,
+    }
+)
 CHALLENGE_FAILURE_DETAIL = "Invalid or expired vault authentication challenge"
 # Documented dev clients and the same-site local server. Production sets CORS_ORIGINS.
 _DEV_ORIGINS = (

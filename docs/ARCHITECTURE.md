@@ -57,7 +57,7 @@ The router lazy-loads the private layout behind the child guard. The layout
 loads dated memories only for Home rooms and the Terminal gallery.
 `routes.ts` and `private-layout.component.ts` may compose web features.
 Domain code may import server platform modules (`database`, `auth`,
-`errors`, `path_ids`, `identity`, `api_key`, `rate_limit`); tests may also import
+`errors`, `path_ids`, `identity`, `rate_limit`); tests may also import
 the factory and migrations. Enumerated server composition files are `main.py`,
 `schema.py`, `search.py`, `world/read.py`, `migrate.py`, and the two migration
 revisions that call domain backfills. Other server modules are not exempt.
@@ -98,8 +98,9 @@ Document paths and aliases are the explicit lists in `apps/web/routes.json`. Ang
 - Login is passwordless: the browser uses a username and vault passphrase to unwrap a browser-held signing key, then signs a server-issued single-use challenge. Successful verification sets an HttpOnly session cookie and readable CSRF cookie.
 - First-run setup generates the first admin's browser-held auth key and vault (`/api/auth/bootstrap-status`, `/api/auth/bootstrap/passwordless`). Self-signup is closed unless `AUTH_SIGNUP_MODE` is `open`, `invite`, or `allowlist`. Admins can still issue one-time enrollment links. Unauthenticated login lookup returns only the signing-key wrap for a username, not for an email alias; the vault data-key wrap is available after the session exists. A signed-in browser can read its signing-key wrap back and re-wrap a legacy iteration count on the next unlock.
 - Legacy password-to-passwordless enrollment remains migration-only. A database with a password-only account must use the previous app release to complete enrollment because current startup preflight refuses that state.
-- All non-health finance APIs require a valid session. Mutating requests require `X-CSRF-Token`.
-- Optional legacy `API_KEY` / `FINANCE_API_KEY` middleware can also gate `/api/*` (except health) for non-browser clients.
+- Browser owner APIs require a valid session. Mutating cookie requests require `X-CSRF-Token`.
+- Owner automations send `Authorization: Bearer` API keys. Mixed cookie and Bearer on one request is `400 mixed_credentials`. A bad Bearer does not fall back to the cookie. Bearer writes skip CSRF and do not set a session cookie.
+- Settings `/settings/keys` mints, lists, renews, rotates, and revokes keys. Default mint covers Town habits, Travel, Media, search, and account read for 90 days. Finance is omitted until the owner enables Finance API access.
 - Auth/session/audit metadata, vault wraps, encrypted records, optional blind indexes, and public market caches live in SQLite.
 - Admin lives at `/hub/admin`, outside Finance. Admins see app health, who needs a vault or an invite, leftover sessions, disable, reset contents, and delete. They cannot reset a vault passphrase or recover a user's keys. The raw SQL console is disabled. Self-delete and deleting or disabling the final active admin are blocked.
 - Finance facts are user-scoped encrypted vault collections, not user-owned plaintext SQL tables.

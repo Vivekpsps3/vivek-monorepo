@@ -451,7 +451,7 @@ def test_upgrade_keeps_discoveries_and_downgrade_drops_only_play_receipts(tmp_pa
         )
         db.commit()
     command.upgrade(config, "head")
-    assert current_revision(database) == "site_town_play_receipts_v1"
+    assert current_revision(database) == "site_api_keys_v1"
     assert model_diff(database) == []
     with sqlite3.connect(database) as db:
         assert db.execute("SELECT revision FROM town_discovery_journals").fetchone() == (3,)

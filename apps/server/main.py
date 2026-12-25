@@ -22,7 +22,6 @@ from sqlalchemy import text
 from starlette.requests import ClientDisconnect
 from starlette.responses import Response
 
-from apps.server.api_key import ApiKeyMiddleware
 from apps.server.auth import Principal, require_principal
 from apps.server.database import Database, database_url, open_database
 from apps.server.errors import APIError
@@ -257,15 +256,20 @@ def create_app(settings: Settings, dependencies: Dependencies | None = None) -> 
             )
         return {"status": "ok", "release": release}
 
+    from apps.finance.backend.routers import finance_api, finance_enable
     from apps.server import calendar, immich_connection, note_connection
-    from apps.server.identity import account, birthday, calendar_feeds
+    from apps.server.identity import account, api_keys, birthday, calendar_feeds
     from apps.server.identity import routes as identity_routes
     from apps.server.search import router as search_router
 
     calendar_feeds.redact_capability_logs()
+    api_keys.redact_api_key_logs()
     immich_connection.redact_immich_logs()
     note_connection.redact_note_logs()
     application.include_router(calendar_feeds.router)
+    application.include_router(api_keys.router)
+    application.include_router(finance_enable.router)
+    application.include_router(finance_api.router)
     application.include_router(immich_connection.router)
     application.include_router(note_connection.router)
     application.include_router(calendar.router)
@@ -342,16 +346,15 @@ def create_app(settings: Settings, dependencies: Dependencies | None = None) -> 
         )
         if item.strip()
     ]
-    # Last added is outermost. Outer to inner: security, API key, rate limit, CORS, observe.
+    # Last added is outermost. Outer to inner: security, rate limit, CORS, observe.
     application.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "Authorization", "X-API-Key", "X-CSRF-Token"],
+        allow_headers=["Content-Type", "Authorization", "X-CSRF-Token"],
     )
     application.add_middleware(RateLimitMiddleware)
-    application.add_middleware(ApiKeyMiddleware)
     application.add_middleware(SecurityHeadersMiddleware)
 
     if dependencies.principal is not None:

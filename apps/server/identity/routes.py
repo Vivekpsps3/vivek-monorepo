@@ -15,6 +15,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from apps.finance.backend.services import encrypted_storage as vault_store
+from apps.server.auth import Principal, require_principal
 from apps.server.database import get_db
 from apps.server.identity.admin import admin_metrics, delete_user_account, reset_user_contents
 from apps.server.identity.auth_decoy import decoy_passwordless_material
@@ -467,9 +468,11 @@ def me(
     request: Request,
     response: Response,
     db: Session = Depends(get_db, scope="function"),
-    current_user: User = Depends(get_current_user),
+    principal: Principal = Depends(require_principal),
 ):
-    repair_csrf_cookie(db, request, response)
+    current_user = db.query(User).filter(User.id == principal.id).one()
+    if principal.auth != "bearer":
+        repair_csrf_cookie(db, request, response)
     return _me_body(request, current_user)
 
 

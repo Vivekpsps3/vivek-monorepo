@@ -175,6 +175,8 @@ def test_fresh_file_startup_creates_only_current_schema(tmp_path, monkeypatch):
         "auth_challenges",
         "auth_enrollments",
         "calendar_feeds",
+        "api_keys",
+        "finance_ledger_keys",
         "user_vaults",
         "encrypted_records",
         "encrypted_record_indexes",
