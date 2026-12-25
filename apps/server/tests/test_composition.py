@@ -212,7 +212,6 @@ def test_middleware_is_registered_once_and_routes_are_explicit(tmp_path):
     names = [middleware.cls.__name__ for middleware in application.user_middleware]
     assert names == [
         "SecurityHeadersMiddleware",
-        "ApiKeyMiddleware",
         "RateLimitMiddleware",
         "CORSMiddleware",
         "BaseHTTPMiddleware",
@@ -247,24 +246,21 @@ def test_health_auth_gate_and_validation(tmp_path, monkeypatch):
         assert "no-store" in travel.headers["cache-control"]
         blocked = client.get("/api/auth/me")
         assert blocked.status_code == 401
-        assert blocked.json()["detail"] == "Invalid or missing API key"
+        assert blocked.json()["detail"] == "Login required"
         signed_out = client.get("/api/auth/me", headers={"X-API-Key": "secret"})
         assert signed_out.json()["detail"] == "Login required"
         first = client.post(
             "/api/auth/passwordless/lookup",
-            headers={"X-API-Key": "secret"},
             json={"username": "nobody"},
         )
         second = client.post(
             "/api/auth/passwordless/lookup",
-            headers={"X-API-Key": "secret"},
             json={"username": "nobody"},
         )
         assert second.status_code == 429
         assert first.status_code != 429
         invalid = client.post(
             "/travel/api/trips",
-            headers={"X-API-Key": "secret"},
             json={
                 "title": "",
                 "start_date": "2026-01-01",
@@ -278,11 +274,12 @@ def test_health_auth_gate_and_validation(tmp_path, monkeypatch):
         clear_limits()  # Validate the next request outside the exhausted login window.
         finance = client.post(
             "/api/auth/passwordless/verify",
-            headers={"X-API-Key": "secret"},
             json={},
         )
         assert finance.status_code == 422
         assert isinstance(finance.json()["detail"], list)
+        retired = client.get("/api/transactions")
+        assert retired.status_code == 404
     clear_limits()
     monkeypatch.delenv("API_KEY", raising=False)
 

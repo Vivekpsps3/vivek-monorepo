@@ -64,6 +64,12 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
     loadComponent: () => import('./finance-section.component').then(m => m.FinanceSectionComponent),
   },
   {
+    path: 'keys',
+    group: 'Account and security',
+    label: 'API keys',
+    loadComponent: () => import('./keys-section.component').then(m => m.KeysSectionComponent),
+  },
+  {
     path: 'calendars',
     group: 'Connections',
     label: 'Calendar subscriptions',

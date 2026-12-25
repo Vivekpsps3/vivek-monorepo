@@ -19,7 +19,12 @@ class APIError(Exception):
     ):
         super().__init__(message)
         # A provider or validation failure must not look like a signed-out session.
-        if status_code == 401:
+        # Site API key failures keep 401 so automations can tell a bad key from a provider outage.
+        if status_code == 401 and code not in {
+            "invalid_api_key",
+            "expired_api_key",
+            "revoked_api_key",
+        }:
             status_code = 502
             if code in {"", "unauthorized"}:
                 code = "provider_auth"

@@ -73,6 +73,9 @@ LATER_THAN_BIRTHDAY = {
     "add_table:town_play_receipts",
     "add_index:ix_town_play_receipts_user_id",
     "add_index:uq_town_play_receipt_nonce",
+    "add_table:api_keys",
+    "add_index:ix_api_keys_user_id",
+    "add_table:finance_ledger_keys",
 }
 
 

@@ -39,6 +39,8 @@ services:
       TMDB_API_KEY: ${TMDB_API_KEY:-}
       RAWG_API_KEY: ${RAWG_API_KEY:-}
       IMMICH_ALLOWED_ORIGINS: ${IMMICH_ALLOWED_ORIGINS:-}
+      SITE_API_KEY_PEPPER: ${SITE_API_KEY_PEPPER:-}
+      FINANCE_API_WRAP_SECRET: ${FINANCE_API_WRAP_SECRET:-}
     volumes: [data:/data]
     ports: ["127.0.0.1:${SITE_PORT:-8085}:8000"]
     networks:

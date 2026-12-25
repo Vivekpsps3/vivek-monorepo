@@ -179,11 +179,11 @@ async def post_habit(
     request: Request,
     tz: str | None = None,
     db: Session = Depends(get_db, scope="function"),
-    user: User = Depends(get_current_user),
+    principal: Principal = Depends(require_principal),
     now: datetime = Depends(get_town_clock),
 ) -> Habit:
     zone, today = _zone(tz, now)
-    payload = await writes.create_habit(db, user.id, today, now, zone, request)
+    payload = await writes.create_habit(db, principal.id, today, now, zone, request)
     return Habit.model_validate(payload)
 
 
@@ -193,11 +193,11 @@ async def patch_habit(
     request: Request,
     tz: str | None = None,
     db: Session = Depends(get_db, scope="function"),
-    user: User = Depends(get_current_user),
+    principal: Principal = Depends(require_principal),
     now: datetime = Depends(get_town_clock),
 ) -> Habit:
     zone, today = _zone(tz, now)
-    payload = await writes.patch_habit(db, user.id, habit_id, today, now, zone, request)
+    payload = await writes.patch_habit(db, principal.id, habit_id, today, now, zone, request)
     return Habit.model_validate(payload)
 
 
@@ -208,11 +208,13 @@ async def post_checkin(
     response: Response,
     tz: str | None = None,
     db: Session = Depends(get_db, scope="function"),
-    user: User = Depends(get_current_user),
+    principal: Principal = Depends(require_principal),
     now: datetime = Depends(get_town_clock),
 ) -> CheckinResult:
     zone, today = _zone(tz, now)
-    payload, status = await writes.create_checkin(db, user.id, habit_id, today, now, zone, request)
+    payload, status = await writes.create_checkin(
+        db, principal.id, habit_id, today, now, zone, request
+    )
     response.status_code = status
     return CheckinResult.model_validate(payload)
 
@@ -223,11 +225,11 @@ def delete_checkin(
     day: str,
     tz: str | None = None,
     db: Session = Depends(get_db, scope="function"),
-    user: User = Depends(get_current_user),
+    principal: Principal = Depends(require_principal),
     now: datetime = Depends(get_town_clock),
 ) -> CheckinResult:
     zone, today = _zone(tz, now)
-    payload = writes.delete_checkin(db, user.id, habit_id, day, today, zone, now)
+    payload = writes.delete_checkin(db, principal.id, habit_id, day, today, zone, now)
     return CheckinResult.model_validate(payload)
 
 

@@ -411,8 +411,15 @@ describe('VaultService whenReady', () => {
 describe('VaultService blind-index upgrade', () => {
   let http: HttpTestingController;
 
+  function flushFinanceApi(): void {
+    for (const request of http.match(req => req.url === apiUrl('/account/finance-api'))) {
+      request.flush({enabled: false});
+    }
+  }
+
   async function requestFor(url: string): Promise<TestRequest> {
     for (let attempt = 0; attempt < 50; attempt += 1) {
+      flushFinanceApi();
       const found = http.match(request => request.url === url);
       if (found.length) return found[0];
       await new Promise(resolve => setTimeout(resolve, 20));
@@ -440,6 +447,7 @@ describe('VaultService blind-index upgrade', () => {
     await deleteFinanceVaultDb();
   });
   afterEach(async () => {
+    if (http) flushFinanceApi();
     http?.verify();
     localStorage.removeItem('finance-dek');
     localStorage.removeItem(VAULT_PRESENCE);

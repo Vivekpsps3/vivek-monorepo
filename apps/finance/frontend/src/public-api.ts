@@ -22,6 +22,17 @@ export async function loadFinanceRoutes(): Promise<Routes> { return (await impor
 export async function createFinanceVaultMaterial(passphrase: string) { return (await import('./app/crypto/vault-crypto')).createVaultMaterial(passphrase); }
 /** Settings, search, and auth still open the Finance vault. Health uses openVaultRecords. */
 export async function openFinanceVault(injector: Injector) { return injector.get((await import('./app/crypto/vault.service')).VaultService); }
+export async function openFinanceStore(injector: Injector) { return injector.get((await import('./app/crypto/encrypted-store.service')).EncryptedStoreService); }
+export async function enableFinanceApiAccess(injector: Injector, passphrase: string) {
+  const vault = await openFinanceVault(injector);
+  const store = await openFinanceStore(injector);
+  return (await import('./app/crypto/finance-api-enable')).enableFinanceApiAccess(vault, store, passphrase);
+}
+export async function disableFinanceApiAccess(injector: Injector) {
+  const vault = await openFinanceVault(injector);
+  const store = await openFinanceStore(injector);
+  return (await import('./app/crypto/finance-api-enable')).disableFinanceApiAccess(vault, store);
+}
 
 /**
  * Whether this account has a vault, without decrypting records.

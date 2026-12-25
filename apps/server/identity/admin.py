@@ -7,7 +7,9 @@ from sqlalchemy.orm import Session
 
 from apps.finance.backend.models import EncryptedRecord, UserVault
 from apps.finance.backend.services.encrypted_storage import wipe_encrypted_user_data
+from apps.finance.backend.services.ledger_crypto import destroy_ledger_key
 from apps.server.identity.models import (
+    ApiKey,
     AuditEvent,
     AuthChallenge,
     AuthEnrollment,
@@ -133,6 +135,7 @@ def reset_user_contents(
     db: Session, user: User, *, actor_user_id: int, revoke_sessions: bool = True
 ) -> None:
     wipe_encrypted_user_data(db, user.id)
+    destroy_ledger_key(db, user.id)
     if revoke_sessions:
         db.query(UserSession).filter(UserSession.user_id == user.id).delete(
             synchronize_session=False
@@ -197,6 +200,8 @@ def delete_user_account(db: Session, user: User, *, actor_user_id: int) -> None:
             text("DELETE FROM settings WHERE key LIKE :prefix"), {"prefix": f"user:{user.id}:%"}
         )
     db.query(CalendarFeed).filter(CalendarFeed.user_id == user.id).delete(synchronize_session=False)
+    db.query(ApiKey).filter(ApiKey.user_id == user.id).delete(synchronize_session=False)
+    destroy_ledger_key(db, user.id)
     db.query(AuthChallenge).filter(AuthChallenge.user_id == user.id).delete(
         synchronize_session=False
     )

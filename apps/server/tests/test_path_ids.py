@@ -10,7 +10,8 @@ from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
 
-from apps.server.auth import Principal
+from apps.finance.backend.services.ledger_crypto import store_ledger_key
+from apps.server.auth import Principal, require_session
 from apps.server.database import open_database
 from apps.server.identity.models import User
 from apps.server.identity.session import get_current_admin, get_current_user
@@ -82,10 +83,16 @@ def client(tmp_path_factory):
         tmp_path_factory.mktemp("path-ids"), principal=Principal(1, "test", "Test")
     )
     app.dependency_overrides[get_current_admin] = lambda: User(id=1)
-    # Town writes call get_current_user. Reads keep the pinned require_principal.
+    # Session-only writes call get_current_user. Reads keep the pinned require_principal.
     app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=1)
+    app.dependency_overrides[require_session] = lambda: Principal(1, "test", "Test")
     # The composition app creates the other apps' tables; town's are its own.
     TownBase.metadata.create_all(database.engine)
+    with database.sessionmaker.begin() as db:
+        if db.get(User, 1) is None:
+            db.add(User(id=1, email="path@example.test", display_name="Test"))
+            db.flush()
+        store_ledger_key(db, 1, b"\x11" * 32)
     with TestClient(app) as client:
         # A real parent ensures nested child-ID checks reach the missing child lookup.
         response = client.post(
@@ -115,6 +122,22 @@ def test_invalid_path_id_matches_unknown(client, path, method, name, value):
     }
     if "transports" in path:
         body.update(role="outbound", mode="flight")
+    if path.endswith("/renew"):
+        body = {"expires_in_days": 90}
+    if path.endswith("/rotate"):
+        body = {
+            "challenge_id": "seed",
+            "challenge": "seed",
+            "message": "seed",
+            "signature_b64": "seed",
+        }
+    if path.startswith("/api/finance/transactions"):
+        body = {
+            "date": "2026-01-02",
+            "type": "expense",
+            "category": "Food",
+            "amount": 1,
+        }
     if "trip-drafts" in path:
         # Draft writes forbid trip fields. A valid body lets a missing id 404.
         body = {

@@ -31,13 +31,19 @@ export class CalendarSectionComponent implements OnInit {
   scope: Feed['scope'] = 'travel';
   timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   private generation = 0;
+  private ownerId: number | undefined;
   @ViewChild('scopeField') private scopeField?: ElementRef<HTMLSelectElement>;
   @ViewChild('urlField') private urlField?: ElementRef<HTMLInputElement>;
   @ViewChild('errorText') private errorText?: ElementRef<HTMLElement>;
 
   ngOnInit(): void {
     this.destroy.onDestroy(() => this.clear());
-    this.session.user$.pipe(takeUntilDestroyed(this.destroy)).subscribe(() => { this.clear(); void this.load(); });
+    this.session.user$.pipe(takeUntilDestroyed(this.destroy)).subscribe(user => {
+      if (user?.id === this.ownerId) return;
+      this.clear();
+      this.ownerId = user?.id;
+      if (user) void this.load();
+    });
     this.session.cleared$.pipe(takeUntilDestroyed(this.destroy)).subscribe(() => this.clear());
   }
 
