@@ -165,3 +165,10 @@ def require_principal(
     username = user.username if isinstance(user.username, str) else None
     display_name = user.display_name if isinstance(user.display_name, str) else None
     return Principal(int(user.id), username, display_name or username or "You")
+
+
+def require_live_principal(
+    request: Request, response: Response, db: Session = Depends(get_db, scope="function")
+) -> Principal:
+    """Resolve the request cookie or Bearer. A pinned test principal must not hide logout."""
+    return require_principal(request, response, db)

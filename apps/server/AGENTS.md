@@ -7,7 +7,7 @@ owns hash-only capabilities and owner-scoped management. URL query tokens must b
 redacted, including exceptions. Reauthorize conditional reads after revocation.
 [API keys](identity/api_keys.py) are identity-owned Bearer credentials. Hash at
 rest, show the secret once, and keep management session-only. Owner APIs accept
-cookie or Bearer through `require_principal`. Mixed credentials are 400.
+cookie or Bearer through `require_principal`. `/auth/me` reads the live cookie or Bearer. Mixed credentials are 400.
 Town, Pixels, and search are server projections. Stamps are game-only. Quests and discoveries are stored once.
 
 Shared transport must not import app business rules.
