@@ -63,8 +63,8 @@ test.describe('QA-03 exterior privacy', () => {
           await expect(town.locator('svg.coast')).toBeVisible();
           const list = page.getByRole('list', { name: 'Town buildings' });
           await expect(list.getByRole('listitem')).toHaveCount(16);
-          expect(await list.evaluate(node => getComputedStyle(node).display)).toBe('flex');
-          expect(await list.evaluate(node => getComputedStyle(node).gridTemplateColumns)).toBe('none');
+          expect(await list.evaluate(node => getComputedStyle(node).display)).toBe('grid');
+          expect(await list.evaluate(node => getComputedStyle(node).gridTemplateColumns)).not.toBe('none');
           const tracks = (await town.locator('.town-layout').evaluate(node => getComputedStyle(node).gridTemplateColumns))
             .split(' ').filter(Boolean);
           expect(tracks.length).toBe(width === 1280 ? 2 : 1);

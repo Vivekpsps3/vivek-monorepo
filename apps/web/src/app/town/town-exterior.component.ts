@@ -1,20 +1,26 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { distinctUntilChanged, map } from 'rxjs';
-import { ReturnContext } from '@vivek/ui';
+import { ReturnContext, UiButtonComponent } from '@vivek/ui';
+import { focusControl } from './town-clock.service';
 import { SessionService } from '../platform/session.service';
 import {
   REST_CAMERA,
   SCENE_SCALES,
+  frontObject,
   movedPastSlop,
   panCamera,
+  screenToRoom,
+  visibleSceneId,
   zoomToward,
   type SceneCamera,
+  type ScenePlacement,
 } from './library-room.scene';
 import {
   DISTRICTS,
+  EXTERIOR_ROOM,
   exteriorBuildings,
   frameDistrict,
   inspectedPlace,
@@ -52,7 +58,7 @@ interface SceneGesture {
 
 @Component({
   selector: 'app-town-exterior',
-  imports: [NgTemplateOutlet, RouterLink, TownPlaceComponent],
+  imports: [NgTemplateOutlet, TownPlaceComponent, UiButtonComponent],
   templateUrl: './town-exterior.component.html',
   styleUrl: './town-exterior.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -71,6 +77,7 @@ export class TownExteriorComponent {
   private alive = true;
   private onScreen = false;
   private sceneObserver: IntersectionObserver | null = null;
+  private resizeObserver: ResizeObserver | null = null;
 
   readonly data = input.required<TownResponse>();
   readonly treasury = input.required<TreasuryView>();
@@ -117,6 +124,20 @@ export class TownExteriorComponent {
   protected readonly ambience = signal<'still' | 'live'>('still');
   private readonly soundOutcome = signal<string | null>(null);
   protected readonly presentation = this.scene.presentation;
+  protected readonly light = computed(() => {
+    if (this.presentation().dayPart === 'night') return 'night';
+    const hour = this.scene.at().getHours();
+    if (hour < 10) return 'morning';
+    if (hour < 16) return 'midday';
+    return 'evening';
+  });
+  protected readonly shoreEdition = computed(() => {
+    const hour = this.scene.at().getHours();
+    if (this.presentation().dayPart === 'night' || hour < 5 || hour >= 21) return 'night';
+    if (hour < 11) return 'morning';
+    if (hour < 17) return 'midday';
+    return 'evening';
+  });
   protected readonly seasonDirty = this.scene.dirty;
   protected readonly feedbackLabel = feedbackLabel;
   protected readonly feedbackAttr = feedbackAttr;
@@ -142,19 +163,14 @@ export class TownExteriorComponent {
       this.gesture = null;
       this.sceneObserver?.disconnect();
       this.sceneObserver = null;
+      this.resizeObserver?.disconnect();
+      this.resizeObserver = null;
       this.onScreen = false;
       this.ambience.set('still');
     });
     afterNextRender(() => {
       this.watchScene(destroyRef);
-      const saved = this.returns.view('/town')?.focus;
-      if (saved === 'inn') {
-        this.showDistrict('harbor');
-        this.focusInspected(saved);
-      } else if (saved === 'treasury' || (this.params().get('building') === 'treasury' && !this.inspected())) {
-        this.showDistrict('civic');
-        this.focusInspected('treasury');
-      }
+      this.restoreReturn();
     });
     this.session.user$.pipe(
       map(user => user?.id ?? null),
@@ -169,7 +185,34 @@ export class TownExteriorComponent {
         this.focusedBuilding.set(null);
         this.clearInspect();
       }
+      if (owner != null) this.restoreReturn();
     });
+  }
+
+  private restoredReturn = false;
+  private restoreTries = 0;
+
+  private restoreReturn(): void {
+    if (this.restoredReturn) return;
+    const saved = this.returns.view('/town')?.focus;
+    const treasury = saved === 'treasury' || (this.params().get('building') === 'treasury' && !this.inspected());
+    const id = saved === 'inn' ? 'inn' : treasury ? 'treasury' : null;
+    if (!id) return;
+    if (!this.host.nativeElement.querySelector(`[data-building="${id}"]`)) {
+      if (this.restoreTries++ < 30) requestAnimationFrame(() => this.restoreReturn());
+      return;
+    }
+    this.restoredReturn = true;
+    this.showDistrict(id === 'inn' ? 'harbor' : 'civic');
+    this.focusReturn(id);
+  }
+
+  private focusReturn(id: string, tries = 0): void {
+    this.focusInspected(id);
+    const node = this.host.nativeElement.querySelector<HTMLElement>(`[data-building="${id}"]`);
+    const inner = node?.matches('a, button') ? node : node?.querySelector<HTMLElement>('a, button');
+    if (inner && document.activeElement === inner) return;
+    if (tries < 30) requestAnimationFrame(() => this.focusReturn(id, tries + 1));
   }
 
   protected habitMark(habitId: number | null): FeedbackMark | null {
@@ -199,9 +242,16 @@ export class TownExteriorComponent {
   }
 
   protected showDistrict(id: DistrictId): void {
-    const district = DISTRICTS.find(item => item.id === id);
-    if (!district) return;
+    if (!DISTRICTS.some(item => item.id === id)) return;
     this.framed.set(id);
+    this.frameCurrentDistrict();
+    requestAnimationFrame(() => this.frameCurrentDistrict());
+  }
+
+  private frameCurrentDistrict(): void {
+    const id = this.framed();
+    const district = id ? DISTRICTS.find(item => item.id === id) : undefined;
+    if (!district) return;
     this.camera.set(frameDistrict(district.focus, this.viewportSize()));
   }
 
@@ -229,7 +279,8 @@ export class TownExteriorComponent {
 
   protected rememberEntrance(building: ExteriorBuilding, event?: MouseEvent): void {
     if (building.id !== 'inn' && building.id !== 'treasury') return;
-    if (event && (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
+    // Router links preventDefault during SPA navigation; still record the Town return.
+    if (event && (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
     this.returns.saveView('/town', building.id);
   }
 
@@ -271,19 +322,55 @@ export class TownExteriorComponent {
     if (movedPastSlop(event.clientX - gesture.startX, event.clientY - gesture.startY)) return;
     const element = this.viewport()?.nativeElement;
     if (!element) return;
-    // The SVG paint participates in native hit testing. Shadows, captions and
-    // empty corners never claim a tap, even when a nearer landmark overlaps.
-    const hit = document.elementFromPoint(event.clientX, event.clientY);
-    const discovery = hit?.closest('[data-discovery]');
-    if (discovery && element.contains(discovery)) {
-      const id = discovery.getAttribute('data-discovery');
-      if (id) void this.router.navigate(['/town/discoveries'], { queryParams: { object: id } });
+    const rect = element.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const paintedDiscovery = visibleSceneId(element, event.clientX, event.clientY, 'data-discovery');
+    if (paintedDiscovery) {
+      void this.router.navigate(['/town/discoveries'], { queryParams: { object: paintedDiscovery } });
       return;
     }
-    const piece = hit?.closest('[data-scene-object]');
-    if (!piece || !element.contains(piece)) return;
-    const building = this.buildings().find(item => item.id === piece.getAttribute('data-scene-object'));
+    const paintedBuilding = visibleSceneId(element, event.clientX, event.clientY, 'data-scene-object');
+    if (paintedBuilding) {
+      const building = this.buildings().find(item => item.id === paintedBuilding);
+      if (building) this.choose(building);
+      return;
+    }
+    if (paintedDiscovery === null || paintedBuilding === null) return;
+    const point = screenToRoom(
+      { x: event.clientX - rect.left, y: event.clientY - rect.top },
+      this.camera(),
+      { width: rect.width, height: rect.height },
+      EXTERIOR_ROOM,
+    );
+    const discovery = frontObject(this.discoveryPlacements(), point);
+    if (discovery) {
+      void this.router.navigate(['/town/discoveries'], { queryParams: { object: discovery.asset.id } });
+      return;
+    }
+    const hit = frontObject(this.buildingPlacements(), point);
+    const building = hit ? this.buildings().find(item => item.id === hit.asset.id) : undefined;
     if (building) this.choose(building);
+  }
+
+  private discoveryPlacements(): ScenePlacement[] {
+    return this.discoveries.map(mark => ({
+      x: mark.x,
+      y: mark.y,
+      asset: { id: mark.id, layer: 6, bounds: { width: mark.width, height: mark.height }, anchor: { x: 0, y: 0 } },
+    }));
+  }
+
+  private buildingPlacements(): ScenePlacement[] {
+    return this.buildings().map(building => ({
+      x: building.rect.left,
+      y: building.rect.top,
+      asset: {
+        id: building.id,
+        layer: building.layer,
+        bounds: { width: building.rect.width, height: building.rect.height },
+        anchor: { x: 0, y: 0 },
+      },
+    }));
   }
 
   protected cancelPointer(): void {
@@ -358,6 +445,12 @@ export class TownExteriorComponent {
         this.syncAmbience();
       });
       this.sceneObserver.observe(viewport);
+    }
+    if (viewport && typeof ResizeObserver === 'function') {
+      this.resizeObserver = new ResizeObserver(() => {
+        if (this.framed()) this.frameCurrentDistrict();
+      });
+      this.resizeObserver.observe(viewport);
     }
     this.syncAmbience();
     destroyRef.onDestroy(() => {
@@ -439,7 +532,7 @@ export class TownExteriorComponent {
       : this.host.nativeElement.querySelector<HTMLElement>(`[data-building="${id}"]`);
     const picker = target?.closest('details');
     if (picker) picker.open = true;
-    target?.focus();
+    focusControl(target);
   }
 
   private dropUncommittedGesture(): void {

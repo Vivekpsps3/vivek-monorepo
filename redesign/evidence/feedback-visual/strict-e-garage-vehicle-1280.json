@@ -1,0 +1,74 @@
+{
+  "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nMonday, Dec 28\n\n12,450 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,450 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nReadings\n\n12,450 mi\n\nMonday, Dec 28\n\nEdit\nRemove\n\n12,449 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 3 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle",
+  "tireCount": 4,
+  "cuts": [
+    {
+      "w": 10,
+      "top": 229,
+      "parent": "VEHICLE Synthetic wagon Overview Schedule History Odometer Monday, Dec 28 12,450",
+      "prev": "Synthetic wagon"
+    }
+  ],
+  "readings": [
+    {
+      "text": "12,450 mi Monday, Dec 28 Edit Remove",
+      "top": 646,
+      "bottom": 699
+    },
+    {
+      "text": "12,449 mi Saturday, Dec 12 Edit Remove",
+      "top": 699,
+      "bottom": 752
+    },
+    {
+      "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+      "top": 874,
+      "bottom": 927
+    }
+  ],
+  "archive": [
+    {
+      "text": "Archive",
+      "top": 997,
+      "bottom": 1025
+    },
+    {
+      "text": "Archive vehicle",
+      "top": 1044,
+      "bottom": 1088
+    }
+  ],
+  "coming": [
+    {
+      "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+      "top": 243,
+      "bottom": 308
+    },
+    {
+      "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+      "top": 308,
+      "bottom": 373
+    },
+    {
+      "text": "Coming up",
+      "top": 827,
+      "bottom": 855
+    },
+    {
+      "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+      "top": 874,
+      "bottom": 927
+    },
+    {
+      "text": "Tire rotation",
+      "top": 878,
+      "bottom": 902
+    },
+    {
+      "text": "Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+      "top": 902,
+      "bottom": 922
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "url": "http://127.0.0.1:4210/town/gym",
+  "h1": "Gym",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nGym\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nGym\nClinic\nGym\nStart workout\nRoutines\n\nNo routines yet.\n\nWorkouts\nProgress\nRecords and trophies\nExplore room\nPounds\nKilograms\nMiles\nKilometres\nWorkouts\n\nNo workouts yet.\n\nAdd exercise\nAdd routine",
+  "nativeBtnVisible": [
+    {
+      "text": "Add",
+      "cls": "btn btn-ghost add-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Search",
+      "cls": "btn btn-ghost search-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Lock",
+      "cls": "btn btn-ghost lock-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "synthetic",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "visible": true,
+      "y": 5
+    }
+  ],
+  "localActionCount": 0,
+  "overlay": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "leafletTiles": 0,
+  "uiButtons": 9
+}

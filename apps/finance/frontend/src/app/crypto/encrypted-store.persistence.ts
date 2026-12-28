@@ -11,11 +11,11 @@ import { randomClientId } from './vault-crypto';
 import { VaultService, type VaultWriteOptions } from './vault.service';
 
 /**
- * Finance-owned bags. Health collections are a different subset and stay out
- * of these bags. `FINANCE_FOREIGN_COLLECTIONS` is the language-boundary copy
- * of the Health owner subset: Finance must not decrypt those names even if a
- * bag is added by mistake. Unknown future names are in neither subset and are
- * left sealed. scripts/check_collection_policy.py pins the copies.
+ * Finance-owned bags. Health collections and Garage books are different subsets
+ * and stay out of these bags. `FINANCE_FOREIGN_COLLECTIONS` is the
+ * language-boundary copy of Health plus Garage: Finance must not decrypt those
+ * names even if a bag is added by mistake. Unknown future names are in neither
+ * subset and are left sealed. scripts/check_collection_policy.py pins the copies.
  */
 export const FINANCE_COLLECTIONS = [
   'transactions',
@@ -44,6 +44,7 @@ export const FINANCE_FOREIGN_COLLECTIONS: ReadonlySet<string> = new Set([
   'health_prs',
   'health_workouts',
   'town_reviews',
+  'garage_books',
 ]);
 
 export interface EncryptedStoreChange {
@@ -136,7 +137,7 @@ export class EncryptedRecordPersistence {
     this.collectionVersions.set(collection, (this.collectionVersions.get(collection) ?? 0) + 1);
   }
 
-  /** Finance plaintext only. Foreign Health rows and unknown future rows stay sealed. */
+  /** Finance plaintext only. Foreign Health, Garage and unknown future rows stay sealed. */
   private isFinanceOwned(collection: string): collection is EncryptedCollection {
     return (FINANCE_COLLECTIONS as readonly string[]).includes(collection)
       && !FINANCE_FOREIGN_COLLECTIONS.has(collection);

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-25",
+  "library": "three@0.188.0",
+  "source": "npm pack into redesign/experiments/three-feasibility; not added to app package.json",
+  "bundler": "repo node_modules/.bin/esbuild --bundle --minify --format=esm",
+  "gzip": "python gzip.compress of the minified file",
+  "unminified": {
+    "build/three.module.js": {"raw": 675006, "gzip": 134007},
+    "build/three.core.js": {"raw": 1500994, "gzip": 296625},
+    "module_plus_core_concat_gzip": 430200,
+    "examples/jsm/controls/OrbitControls.js": {"raw": 41008, "gzip": 8510},
+    "examples/jsm/loaders/GLTFLoader.js": {"raw": 119952, "gzip": 26226},
+    "examples/jsm/loaders/DRACOLoader.js": {"raw": 19155, "gzip": 5884},
+    "examples/jsm/libs/draco/gltf/draco_decoder.wasm": {"raw": 192420, "gzip": 63164}
+  },
+  "minified_bundles": {
+    "full_three_module_entry": {"file": "three.full.min.js", "raw": 760474, "gzip": 192572},
+    "tree_shaken_minimal_webgl_scene": {"file": "three.minimal.min.js", "raw": 547691, "gzip": 135773},
+    "minimal_plus_orbit_controls": {"file": "three.orbit.min.js", "raw": 570589, "gzip": 140865}
+  },
+  "csp_scan": {
+    "eval": 0,
+    "new_Function": 0,
+    "innerHTML": 0,
+    "Worker_in_core_min": 0,
+    "draco_loader_uses_blob_worker": true,
+    "gltf_loader_may_createObjectURL": true
+  },
+  "repo_budgets_for_comparison": {
+    "angular_initial_warning_bytes": 650000,
+    "angular_initial_error_bytes": 1000000,
+    "current_initial_js_css_raw": 616726,
+    "town_lazy_delta_limit_bytes": 153600,
+    "current_town_component_chunk_gzip": 26405,
+    "town_lazy_baseline_gzip": 13119
+  },
+  "notes": [
+    "Full Three.js min+gzip exceeds the Town 150 KiB lazy delta.",
+    "A tree-shaken WebGL scene is about 133 KiB gzip and sits near that delta if loaded on the default /town journey.",
+    "Keep Three off the default SVG Town path, or propose a separate reviewed WebGL budget after measuring routeGzip.",
+    "Do not put Three on the Angular initial bundle."
+  ]
+}

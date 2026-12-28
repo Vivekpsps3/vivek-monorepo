@@ -11,12 +11,12 @@ const CHART_VAR_NAMES = [
 ] as const;
 
 const CHART_FALLBACKS = [
-  '#126963',
-  '#986d33',
-  '#a15c54',
+  '#174bb3',
+  '#a34221',
+  '#006957',
+  '#755192',
   '#3d6f8f',
-  '#6e6a5e',
-  '#827c71',
+  '#50616a',
 ] as const;
 
 export function chartColorAt(index: number): string {
@@ -26,7 +26,7 @@ export function chartColorAt(index: number): string {
 
 /** CHT-05: 2px slice separator in the card color. Chart.js otherwise uses white. */
 export function chartSliceBorder(): { borderColor: string; borderWidth: number } {
-  return { borderColor: cssVar('--card-bg', '#fff9ed'), borderWidth: 2 };
+  return { borderColor: cssVar('--card-bg', '#fffef8'), borderWidth: 2 };
 }
 
 function cssVar(name: string, fallback: string): string {
@@ -36,19 +36,19 @@ function cssVar(name: string, fallback: string): string {
 }
 
 export function chartTextMuted(): string {
-  return cssVar('--text-secondary', '#4c5b60');
+  return cssVar('--text-secondary', '#50616a');
 }
 
 export function chartAccentColor(): string {
-  return cssVar('--accent', '#126963');
+  return cssVar('--accent', '#174bb3');
 }
 
 export function chartSuccessColor(): string {
-  return cssVar('--success', '#22c55e');
+  return cssVar('--success', '#006957');
 }
 
 export function chartDangerColor(): string {
-  return cssVar('--danger', '#ef4444');
+  return cssVar('--danger', '#b33127');
 }
 
 function chartGridColor(): string {
@@ -63,7 +63,7 @@ export function chartTooltipTheme() {
     titleColor: cssVar('--text', '#f5f5f5'),
     bodyColor: cssVar('--text', '#f5f5f5'),
     padding: 10,
-    cornerRadius: 8,
+    cornerRadius: 6,
   };
 }
 

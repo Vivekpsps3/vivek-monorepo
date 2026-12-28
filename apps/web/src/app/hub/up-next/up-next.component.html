@@ -31,7 +31,7 @@
   } @else {
     <div class="result" role="status">
       @if (result()) { <span>{{ result() }}</span> }
-      @if (showPlan()) { <ui-button size="sm" href="/travel/trips/new" label="Plan a trip" /> }
+      @if (showPlan()) { <ui-button size="sm" variant="secondary" href="/travel/trips/new" label="Plan a trip" /> }
     </div>
     @if (expanded() && selected().length) {
       <details>
@@ -43,6 +43,12 @@
           <p>Media shows confirmed release dates, even for episodes you’ve already watched.</p>
         }
       </details>
+    }
+    @if (emptyAgendaDate(); as date) {
+      <h3 [id]="'agenda-' + date" tabindex="-1">
+        <time [attr.datetime]="date">{{ date | date:'fullDate' }}</time>
+      </h3>
+      <p class="empty-day">Nothing on this date.</p>
     }
     @for (group of groups(); track group.date) {
       @if (group.date) { <h3 [id]="'agenda-' + group.date" tabindex="-1">

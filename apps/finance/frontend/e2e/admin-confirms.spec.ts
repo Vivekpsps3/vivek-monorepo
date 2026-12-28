@@ -23,8 +23,8 @@ test('reset needs the typed phrase and shows failures inline', async ({ page }) 
   const vault = await syntheticVault(page, {}, { role: 'admin' });
   await vault.open('/hub/admin');
 
-  await memberRow(page).getByRole('button', { name: 'Reset finance data' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Erase finance data for member?' });
+  await memberRow(page).getByRole('button', { name: 'Reset vault data' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Erase vault data for member?' });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
   await expect(dialog.getByRole('button', { name: 'Erase data' })).toHaveAttribute('aria-disabled', 'true');
@@ -40,7 +40,7 @@ test('reset needs the typed phrase and shows failures inline', async ({ page }) 
   await dialog.getByRole('button', { name: 'Erase data' }).click();
   await expect(dialog).toBeHidden();
   await expect(page.locator('app-suite-admin').getByRole('status')).toHaveText(
-    'Finance data for member was erased, and their sessions were signed out.',
+    'Vault data for member was erased, and their sessions were signed out.',
   );
   expect(bodies).toEqual([{ confirm: 'RESET member' }, { confirm: 'RESET member' }]);
 });
@@ -102,8 +102,8 @@ test('dialog fits at 390 and follows the theme', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const vault = await syntheticVault(page, {}, { role: 'admin' });
   await vault.open('/hub/admin');
-  await memberRow(page).getByRole('button', { name: 'Reset finance data' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Erase finance data for member?' });
+  await memberRow(page).getByRole('button', { name: 'Reset vault data' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Erase vault data for member?' });
   await expect(dialog).toBeVisible();
   const box = await dialog.boundingBox();
   expect(box).not.toBeNull();

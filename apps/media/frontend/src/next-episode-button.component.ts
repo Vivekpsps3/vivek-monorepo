@@ -32,7 +32,7 @@ let nextButtonId = 0;
       [describedBy]="titleId"
       (clicked)="mark()"
     >
-      <span aria-hidden="true">▶ </span>Watched {{ label() }}
+      Watched {{ label() }}
     </ui-button>
     <span class="visually-hidden" [id]="titleId">{{ showTitle() }}</span>
     @if (error()) {

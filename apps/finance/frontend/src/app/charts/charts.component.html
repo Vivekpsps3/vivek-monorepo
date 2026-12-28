@@ -1,6 +1,8 @@
 <div [class.page]="!embedded" [class.embedded]="embedded" class="charts-section">
   @if (!embedded) {
-    <h1>Charts &amp; Insights</h1>
+    <h1 class="charts-page-title">Charts &amp; Insights</h1>
+  } @else {
+    <h2 class="charts-month-heading">Spending and holdings</h2>
   }
 
   @if (loading) {

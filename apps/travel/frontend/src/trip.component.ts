@@ -5,6 +5,7 @@ import {
   ElementRef,
   HostListener,
   Injector,
+  ViewChild,
   afterNextRender,
   computed,
   inject,
@@ -20,7 +21,6 @@ import {
   SESSION_CONTEXT,
   ConfirmService,
   ReturnContext,
-  ReturnLinkDirective,
   ToastService,
   silentErrorToast,
   UiBadgeComponent,
@@ -34,7 +34,7 @@ import {
   UiPageHeaderComponent,
 } from "@vivek/ui";
 import { MapComponent, TravelPlace } from "./map.component";
-import { cardPlaces, daysText, placeSearchCurrent } from "./trip-list.mjs";
+import { cardPlaces, daysText, nextStop, placeSearchCurrent } from "./trip-list.mjs";
 import { PtoDaysComponent } from "./pto-days.component";
 import {
   allocationDraft,
@@ -69,7 +69,6 @@ import { fieldErrors } from "./validate.mjs";
     FormsModule,
     NgTemplateOutlet,
     RouterLink,
-    ReturnLinkDirective,
     UiBadgeComponent,
     UiButtonComponent,
     UiCardComponent,
@@ -216,6 +215,7 @@ export class TripComponent {
     return trip ? projectItinerary(trip) : null;
   });
   readonly listedPlaces = computed(() => cardPlaces(this.data()));
+  readonly nextStop = computed(() => nextStop(this.data(), this.nowMinute()));
   readonly mapPlaces = computed<TravelPlace[]>(() => {
     const trip = this.data();
     if (!trip) return [];
@@ -258,6 +258,11 @@ export class TripComponent {
   }
   editingId: number | null = null;
   mapOpen = false;
+  phonePane: "list" | "map" = "list";
+  selectedStayId: number | null = null;
+  copiedAddress = "";
+  readonly phone = signal(false);
+  @ViewChild(MapComponent) mapView?: MapComponent;
   selectedDay = "";
   rovingDay = "";
   parkingDate = "";
@@ -386,6 +391,66 @@ export class TripComponent {
 
   cityOn(iso: string): string {
     return this.data()?.days.find((day) => day.on_date === iso)?.city || "";
+  }
+
+  mapVisible(): boolean {
+    return this.phone() ? this.phonePane === "map" : this.mapOpen;
+  }
+
+  showPhonePane(pane: "list" | "map"): void {
+    this.phonePane = pane;
+    this.mapOpen = pane === "map";
+    if (pane === "map") {
+      this.refreshMap();
+      const stay = this.data()?.stays.find((item) => item.id === this.selectedStayId);
+      if (stay) afterNextRender(() => this.selectStay(stay), { injector: this.injector });
+    }
+  }
+
+  toggleMap(): void {
+    if (this.phone()) {
+      this.showPhonePane(this.phonePane === "map" ? "list" : "map");
+      return;
+    }
+    this.mapOpen = !this.mapOpen;
+    if (this.mapOpen) this.refreshMap();
+  }
+
+  selectStay(stay: Stay): void {
+    this.selectedStayId = stay.id;
+    const places = this.mapPlaces();
+    const index = places.findIndex(
+      (place) => place.label === stay.city && place.lat === stay.lat && place.lng === stay.lng,
+    );
+    if (index >= 0 && this.mapVisible()) this.mapView?.show(index, false);
+  }
+
+  incomingLeg(stay: Stay): string {
+    const trip = this.data();
+    if (!trip) return "";
+    const city = stay.city.trim().toLowerCase();
+    const move = trip.transports.find(
+      (item) => String(item.arrive_place || "").trim().toLowerCase() === city,
+    );
+    if (!move) return "";
+    const from = move.depart_place || "Departure";
+    const to = move.arrive_place || stay.city;
+    return `${from} → ${to}`;
+  }
+
+  async copyAddress(address: string): Promise<void> {
+    const text = String(address || "").trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      this.copiedAddress = text;
+    } catch {
+      this.copiedAddress = "";
+    }
+  }
+
+  private refreshMap(): void {
+    afterNextRender(() => this.mapView?.refresh(), { injector: this.injector });
   }
 
   planFor(entry: ItineraryEntry): Plan | null {
@@ -637,6 +702,18 @@ export class TripComponent {
       .subscribe(() => this.clearOwnedDrafts());
     const clock = setInterval(() => this.nowMinute.set(localNowMinute()), 60_000);
     this.destroy.onDestroy(() => clearInterval(clock));
+    if (typeof window !== "undefined" && window.matchMedia) {
+      const query = window.matchMedia("(max-width: 759px)");
+      const syncPhone = () => {
+        this.phone.set(query.matches);
+        if (!query.matches) this.mapOpen = true;
+      };
+      syncPhone();
+      query.addEventListener("change", syncPhone);
+      this.destroy.onDestroy(() => query.removeEventListener("change", syncPhone));
+    } else {
+      this.mapOpen = true;
+    }
     this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((p) => {
       this.id = Number(p.get("id"));
       this.appliedTransport = "";

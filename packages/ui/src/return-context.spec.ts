@@ -1,4 +1,4 @@
-import { isHealthEntryId, isReturnTarget, returnPath, vaultSetupHref, vaultUnlockHref } from './return-context';
+import { isGarageVehicleId, isHealthEntryId, isReturnTarget, returnPath, vaultSetupHref, vaultUnlockHref } from './return-context';
 
 describe('return context', () => {
   it('carries known date, collection and pagination coordinates', () => {
@@ -26,6 +26,8 @@ describe('return context', () => {
       '/settings/finance?task=passphrase',
       '/settings/photos',
       '/town/clinic?entry=hlt_SyntheticWeightEntryAB&object=weight',
+      '/garage',
+      '/garage?v=gar_AAAAAAAAAAAAAAAAAAAAAA&tab=overview',
       '/town/gym?entry=hlt_SyntheticLiftEntryABCD&object=desk&up=cabinet',
       '/town/cosmetics?item=oak-seat&part=night',
       '/town/home/living?item=oak-seat&part=night',
@@ -78,6 +80,8 @@ describe('return context', () => {
       .toBe('/media/library?kind=book&status=in_progress&sort=title&face=text');
     expect(returnPath('/media/library?kind=book&face=poster')).toBe('/media/library?kind=book');
     expect(returnPath('/media/library?kind=book&face=text&face=spine')).toBe('/media/library?kind=book');
+    expect(returnPath('/garage?v=BlueHatch&name=private&vin=1HGCM')).toBe('/garage');
+    expect(returnPath('/garage?v=gar_AAAAAAAAAAAAAAAAAAAAAA&v=gar_BBBBBBBBBBBBBBBBBBBBBB')).toBe('/garage');
     expect(returnPath('/town/clinic?entry=hlt_short&kg=80')).toBe('/town/clinic');
     expect(returnPath('/town/clinic?entry=hlt_SyntheticWeightEntryAB&entry=hlt_SyntheticLiftEntryABCD')).toBe('/town/clinic');
     expect(returnPath('/town/clinic?object=station&up=wall')).toBe('/town/clinic');
@@ -130,6 +134,9 @@ describe('return context', () => {
     }
     const clinic = '/town/clinic?entry=hlt_SyntheticWeightEntryAB';
     expect(vaultUnlockHref(clinic)).toBe('/finance/vault/unlock?next=' + encodeURIComponent(clinic));
+    expect(vaultUnlockHref('/garage?v=gar_AAAAAAAAAAAAAAAAAAAAAA')).toBe(
+      '/finance/vault/unlock?next=' + encodeURIComponent('/garage?v=gar_AAAAAAAAAAAAAAAAAAAAAA'),
+    );
     expect(vaultSetupHref(clinic)).toBe('/finance/vault/setup?next=' + encodeURIComponent(clinic));
     expect(vaultSetupHref('/town/clinic?kg=80')).toBe('/finance/vault/setup?next=' + encodeURIComponent('/town/clinic'));
   });
@@ -143,5 +150,11 @@ describe('return context', () => {
     expect(isHealthEntryId('hlt_short')).toBeFalse();
     expect(isHealthEntryId('80')).toBeFalse();
     expect(isHealthEntryId('hlt_SyntheticWeightEntryAB1')).toBeFalse();
+  });
+
+  it('accepts only opaque Garage vehicle ids', () => {
+    expect(isGarageVehicleId('gar_AAAAAAAAAAAAAAAAAAAAAA')).toBeTrue();
+    expect(isGarageVehicleId('Blue hatch')).toBeFalse();
+    expect(isGarageVehicleId('gar_short')).toBeFalse();
   });
 });

@@ -1,0 +1,263 @@
+{
+  "startedAt": "2026-12-25T21:33:16.882Z",
+  "errors": [
+    "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-edit-commit], .phone-dock__commit').first()\n    - locator resolved to <button type=\"submit\" data-edit-commit=\"\" class=\"btn btn-primary\" _ngcontent-ng-c148706437=\"\"> Save reading </button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <section class=\"garage-vehicle\" _ngcontent-ng-c148706437=\"\" aria-labelledby=\"garage-vehicle-name\">…</section> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <section class=\"garage-vehicle\" _ngcontent-ng-c148706437=\"\" aria-labelledby=\"garage-vehicle-name\">…</section> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c1047061836=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c1047061836=\"\">…</header> subtree intercepts pointer events\n  14 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <section class=\"garage-vehicle\" _ngcontent-ng-c148706437=\"\" aria-labelledby=\"garage-vehicle-name\">…</section> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <section class=\"garage-vehicle\" _ngcontent-ng-c148706437=\"\" aria-labelledby=\"garage-vehicle-name\">…</section> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c1047061836=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c1047061836=\"\">…</header> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c1047061836=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c1047061836=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <section class=\"garage-vehicle\" _ngcontent-ng-c148706437=\"\" aria-labelledby=\"garage-vehicle-name\">…</section> intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-a11y/strict-a11y-remainder.mjs:203:46"
+  ],
+  "first": {
+    "hub": {
+      "390": {
+        "overflowX": false,
+        "dockTop": 787,
+        "clippedByDock": [],
+        "h1": "Thursday, October 29"
+      },
+      "1280": {
+        "overflowX": false,
+        "dockTop": 800,
+        "clippedByDock": [
+          {
+            "name": "Lv 10 · Max",
+            "top": 796,
+            "bottom": 820
+          }
+        ],
+        "h1": "Thursday, October 29"
+      }
+    },
+    "finance": {
+      "390": {
+        "overflowX": false,
+        "dockTop": 787,
+        "clippedByDock": [],
+        "h1": "Home"
+      },
+      "1280": {
+        "overflowX": false,
+        "dockTop": 800,
+        "clippedByDock": [],
+        "h1": "Home"
+      }
+    },
+    "garage": {
+      "390": {
+        "overflowX": false,
+        "dockTop": 787,
+        "clippedByDock": [],
+        "h1": "Garage"
+      },
+      "1280": {
+        "overflowX": false,
+        "dockTop": 800,
+        "clippedByDock": [],
+        "h1": "Garage"
+      }
+    },
+    "town": {
+      "390": {
+        "overflowX": false,
+        "dockTop": 787,
+        "clippedByDock": [
+          {
+            "name": "Automatic, Winter. Day. Light snow. Light snow on the roofs.",
+            "top": 701,
+            "bottom": 805
+          }
+        ],
+        "h1": "Terraria-on-Sea"
+      },
+      "1280": {
+        "overflowX": false,
+        "dockTop": 800,
+        "clippedByDock": [
+          {
+            "name": "Music barArtists",
+            "top": 776,
+            "bottom": 828
+          },
+          {
+            "name": "Music barArtists",
+            "top": 776,
+            "bottom": 828
+          },
+          {
+            "name": "ArcadeGames",
+            "top": 776,
+            "bottom": 828
+          },
+          {
+            "name": "ArcadeGames",
+            "top": 776,
+            "bottom": 828
+          }
+        ],
+        "h1": "Terraria-on-Sea"
+      }
+    },
+    "clinic": {
+      "390": {
+        "overflowX": false,
+        "dockTop": 787,
+        "clippedByDock": [
+          {
+            "name": "Reception",
+            "top": 742,
+            "bottom": 806
+          },
+          {
+            "name": "Weight station",
+            "top": 750,
+            "bottom": 821
+          },
+          {
+            "name": "Heart rate station",
+            "top": 739,
+            "bottom": 805
+          },
+          {
+            "name": "Lab folders",
+            "top": 787,
+            "bottom": 848
+          }
+        ],
+        "h1": "Clinic"
+      },
+      "1280": {
+        "overflowX": false,
+        "dockTop": 800,
+        "clippedByDock": [
+          {
+            "name": "Reception",
+            "top": 794,
+            "bottom": 926
+          },
+          {
+            "name": "Heart rate station",
+            "top": 787,
+            "bottom": 924
+          }
+        ],
+        "h1": "Clinic"
+      }
+    },
+    "pixels": {
+      "390": {
+        "overflowX": false,
+        "dockTop": 787,
+        "clippedByDock": [
+          {
+            "name": "Months across, days down. Use arrow keys to move, then Enter",
+            "top": 776,
+            "bottom": 818
+          }
+        ],
+        "h1": "Pixels"
+      },
+      "1280": {
+        "overflowX": false,
+        "dockTop": 800,
+        "clippedByDock": [],
+        "h1": "Pixels"
+      }
+    },
+    "settings": {
+      "390": {
+        "overflowX": false,
+        "dockTop": 787,
+        "clippedByDock": [
+          {
+            "name": "Flight schedulesNo key configured",
+            "top": 782,
+            "bottom": 847
+          },
+          {
+            "name": "Flight schedules",
+            "top": 782,
+            "bottom": 846
+          }
+        ],
+        "h1": "Settings"
+      },
+      "1280": {
+        "overflowX": false,
+        "dockTop": 800,
+        "clippedByDock": [],
+        "h1": "Settings"
+      }
+    }
+  },
+  "garageForm": {
+    "390": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "dockLabel": "Editing",
+      "dockText": "Cancel Save reading",
+      "editingClass": true,
+      "field": {
+        "x": 33,
+        "y": 347,
+        "w": 324,
+        "h": 50,
+        "top": 347,
+        "bottom": 397
+      },
+      "date": {
+        "x": 33,
+        "y": 207,
+        "w": 324,
+        "h": 52,
+        "top": 207,
+        "bottom": 259
+      },
+      "cancel": {
+        "x": 32,
+        "y": -2,
+        "w": 44,
+        "h": 46,
+        "top": -2,
+        "bottom": 44
+      },
+      "save": {
+        "x": 32,
+        "y": 52,
+        "w": 44,
+        "h": 46,
+        "top": 52,
+        "bottom": 98
+      },
+      "dock": {
+        "x": 0,
+        "y": 771,
+        "w": 390,
+        "h": 73,
+        "top": 771,
+        "bottom": 844
+      },
+      "fieldCoveredByDock": false,
+      "labels": [
+        "Reading date (required)",
+        "Reading date",
+        "Odometer (required)",
+        "Odometer",
+        "Unit (required)",
+        "Unit"
+      ],
+      "dateLabelled": true,
+      "valueLabelled": true
+    },
+    "keyboard": {
+      "innerHeight": 420,
+      "field": {
+        "top": 282,
+        "bottom": 332,
+        "inView": true
+      },
+      "dock": {
+        "top": 347,
+        "text": "Cancel Save reading"
+      },
+      "fieldAboveDock": true,
+      "cancelVisible": false,
+      "saveVisible": false
+    }
+  },
+  "finishedAt": "2026-12-25T21:34:12.733Z"
+}

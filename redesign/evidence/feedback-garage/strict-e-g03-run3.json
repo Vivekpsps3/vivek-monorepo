@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-28T00:57:46.871Z",
+  "rows": {},
+  "archiveHint": {
+    "value": "2026-12-20",
+    "hint": "Sunday, Dec 20",
+    "text": "Archive\n\nThese reminders will leave the active schedule. History stays in the book.\n\nTire rotation\nArchive date\n(required)\n\nSunday, Dec 20\n\nConfirm archive\nKeep active"
+  },
+  "archivedNotice": [
+    "Archived on Sunday, Dec 20. History is read-only."
+  ],
+  "archivedBodyTop": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on Sunday, Dec 20. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\n37,000 mi\n\nSaturday, Dec 12\n\nShow all 4 readings\nArchived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it\n(required)\n\n4 readings, 0 visits, and 1 reminder will be removed. Permanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+  "restored": {
+    "logService": 1,
+    "name": "Strict G03 hatch"
+  },
+  "finishedAt": "2026-12-28T00:57:50.854Z"
+}

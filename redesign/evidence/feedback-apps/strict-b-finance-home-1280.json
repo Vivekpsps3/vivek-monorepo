@@ -1,0 +1,282 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "vw": 1280,
+  "vh": 800,
+  "scrollH": 2175,
+  "overflowX": false,
+  "h1": {
+    "text": "Home",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": null,
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Finance",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty is-week-start",
+      "text": "Dec 1, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 2, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 3, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 4, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 5, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 6, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 7, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty is-week-start",
+      "text": "Dec 8, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 9, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 10, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 11, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 12, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 13, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 14, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty is-week-start",
+      "text": "Dec 15, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 16, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 17, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 18, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 19, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 20, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 21, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty is-week-start",
+      "text": "Dec 22, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 23, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 24, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-selected is-empty",
+      "text": "Dec 25, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 26, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 27, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 28, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty is-week-start",
+      "text": "Dec 29, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 30, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 31, in 0, spent 0",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 9,
+  "uiBtnCount": 9,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "text": "Home",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Where did the month go?",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "First steps",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "charts-month-heading",
+      "text": "Spending and holdings",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "input",
+      "type": "date",
+      "label": "From",
+      "value": "2026-12-01",
+      "empty": false,
+      "y": 739,
+      "bottom": 791,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "date",
+      "label": "Through",
+      "value": "2026-12-31",
+      "empty": false,
+      "y": 739,
+      "bottom": 791,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nPosted inflows sit above zero and spending below. Scheduled bills and pay use the same dates. Balances are not derived from these flows.\n\nNo posted activity or scheduled items this month. Due work still appears when a bill or paycheck is on the calendar.\n\nFrom\nThrough\nOpen this range in Activity\n\nSpending rose $⁠0.00 vs Nov 1–25.\n\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation."
+}

@@ -61,6 +61,14 @@
       </ul>
       @if (selected(); as item) {
         <article [attr.data-record]="item.id" [attr.data-kind]="item.kind" data-open="true">
+          @if (item.kind === 'discovery' || item.kind === 'chapter') {
+            <svg class="object-study" aria-hidden="true" viewBox="0 0 120 64">
+              <rect x="1" y="1" width="118" height="62" fill="var(--work)" stroke="var(--rule)" />
+              <path d="M16 46h88" stroke="var(--ink)" stroke-width="1.4" />
+              <path d="M28 46V24h28v22" fill="var(--selection)" stroke="var(--ink)" />
+              <circle cx="78" cy="28" r="8" fill="var(--window-light)" stroke="var(--ink)" />
+            </svg>
+          }
           <h2 id="journal-item" tabindex="-1">{{ item.title }}</h2>
           <p data-explanation>{{ item.explanation }}</p>
           <p data-source>Source {{ item.source }}</p>

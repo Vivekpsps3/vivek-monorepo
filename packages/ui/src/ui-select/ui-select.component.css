@@ -11,14 +11,15 @@
 .ui-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
   width: 100%;
   min-width: 0;
 }
 
 .ui-field__label {
-  font-size: var(--text-sm);
+  font-size: var(--text-index);
   font-weight: 600;
+  line-height: var(--leading-index);
   color: var(--text-secondary);
 }
 
@@ -38,10 +39,10 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: var(--space-3) calc(var(--space-4) + 1.25rem) var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-control);
   background: var(--card-bg);
-  box-shadow: var(--field-shadow);
+  box-shadow: none;
   color: var(--text);
   font-size: var(--text-base);
   font-family: inherit;
@@ -49,7 +50,9 @@
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
-  transition: border-color var(--motion-fast) var(--ease-standard);
+  transition:
+    border-color var(--motion-hover) var(--ease-settle),
+    background-color var(--motion-hover) var(--ease-settle);
 }
 
 .ui-field__chevron {
@@ -64,14 +67,38 @@
   pointer-events: none;
 }
 
+.ui-field__control:hover:not(:disabled):not([aria-invalid="true"]):not([data-success="true"]) {
+  border-color: var(--accent);
+}
+
 .ui-field__control:focus {
   border-color: var(--accent);
-  box-shadow: var(--field-shadow);
+  box-shadow: none;
 }
 
 .ui-field__control:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+.ui-field__control[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.ui-field__control[aria-invalid="true"]:focus-visible {
+  outline-color: var(--danger);
+}
+
+.ui-field__control[data-success="true"] {
+  border-color: var(--success);
+}
+
+.ui-field__control[data-success="true"]:focus-visible {
+  outline-color: var(--success);
+}
+
+.ui-field__control[aria-busy="true"] {
+  cursor: progress;
 }
 
 @media (max-width: 768px), (pointer: coarse) {
@@ -83,4 +110,14 @@
 .ui-field__control:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-field__control {
+    transition: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .ui-field__control {
+  transition: none;
 }

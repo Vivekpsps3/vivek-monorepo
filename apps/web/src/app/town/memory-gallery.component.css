@@ -17,9 +17,9 @@
   gap: var(--space-3);
   margin: 0;
   padding: var(--space-3);
-  background: var(--surface);
+  background: var(--work);
   border-radius: var(--radius-lg);
-  color: var(--text);
+  color: var(--ink);
   overflow-wrap: anywhere;
 }
 .memory-gallery h2,
@@ -30,7 +30,7 @@
   overflow-wrap: anywhere;
 }
 .gallery-heading h2 {
-  font-size: 1.15rem;
+  font-size: var(--text-section);
 }
 .gallery-heading,
 .picker {
@@ -62,12 +62,12 @@
   min-width: 0;
   min-height: 44px;
   padding: var(--space-2);
-  border: 1px solid var(--border-control);
+  border: 1px solid var(--edge);
   border-radius: var(--radius-sm);
   font: inherit;
   font-weight: 400;
-  color: var(--text);
-  background: var(--surface);
+  color: var(--ink);
+  background: var(--work);
 }
 .days {
   display: grid;
@@ -108,10 +108,10 @@
   align-items: center;
   white-space: normal;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
@@ -120,18 +120,18 @@
 .days button {
   width: 100%;
   justify-content: center;
-  border-color: var(--border-control);
+  border-color: var(--edge);
 }
 .days button[aria-pressed="true"] {
-  color: var(--on-accent);
-  background: var(--accent-fill);
+  color: var(--on-action);
+  background: var(--action);
   border-color: transparent;
 }
 .picker select:focus-visible,
 .memory-gallery button:focus-visible,
 .memory-gallery a:focus-visible,
 .memory-gallery .status:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--action);
   outline-offset: 2px;
 }
 .frames li {
@@ -141,8 +141,8 @@
   align-content: start;
   gap: var(--space-2);
   padding: var(--space-2);
-  background: var(--surface-2);
-  color: var(--text);
+  background: var(--selection);
+  color: var(--ink);
 }
 .frames img {
   display: block;

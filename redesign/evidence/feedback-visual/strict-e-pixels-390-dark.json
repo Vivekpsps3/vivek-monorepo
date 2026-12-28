@@ -1,0 +1,9 @@
+{
+  "theme": "dark",
+  "choice": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "stored": "dark",
+  "h1": "Pixels",
+  "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+  "cutCount": 1
+}

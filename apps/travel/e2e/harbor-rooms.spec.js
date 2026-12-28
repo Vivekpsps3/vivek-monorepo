@@ -171,7 +171,7 @@ for (const view of views) {
       expect(await page.locator('.harbor-room').evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await expect.poll(() => page.locator('body').evaluate((node) => getComputedStyle(node).color)).toBe(
-        view.theme === 'dark' ? 'rgb(255, 240, 212)' : 'rgb(24, 46, 64)',
+        view.theme === 'dark' ? 'rgb(238, 242, 233)' : 'rgb(24, 41, 53)',
       );
       const galleryAxe = await new AxeBuilder({ page }).analyze();
       expect(galleryAxe.violations.filter((item) => item.id === 'color-contrast' || ['serious', 'critical'].includes(item.impact))).toEqual([]);
@@ -180,7 +180,7 @@ for (const view of views) {
       const back = page.getByRole('button', { name: '← Terminal', exact: true });
       await press(back, view.hasTouch);
       await expect(page).toHaveURL(/\/travel\/terminal$/);
-      await expect(page.locator('#terminal-souvenir-gallery')).toBeFocused();
+      await expect(page.locator('#terminal-souvenir-gallery button, #terminal-souvenir-gallery a').first()).toBeFocused();
 
       await press(page.getByRole('button', { name: 'Map room', exact: true }), view.hasTouch);
       const mapTitle = page.getByRole('heading', { level: 1, name: 'Map room', exact: true });

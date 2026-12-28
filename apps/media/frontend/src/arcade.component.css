@@ -22,7 +22,8 @@
   overflow-wrap: anywhere;
   padding: var(--space-3);
   border-inline-start: 4px solid var(--wood);
-  background: var(--card-bg);
+  background: var(--work);
+  color: var(--ink);
 }
 
 .arcade-games,

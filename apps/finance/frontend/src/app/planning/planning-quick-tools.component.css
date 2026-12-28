@@ -102,7 +102,7 @@
 }
 
 .tool-check {
-  min-height: 38px;
+  min-height: 44px;
   align-self: end;
 }
 
@@ -116,10 +116,10 @@
 
 .tool-results-grid > div {
   min-width: 0;
-  padding: var(--space-4);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  background: var(--work);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
 }
 
 .tool-results-grid span {
@@ -139,7 +139,8 @@
   overflow-wrap: anywhere;
   font-size: 1.2rem;
   line-height: 1.15;
-  color: var(--text);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .tool-results-grid small {

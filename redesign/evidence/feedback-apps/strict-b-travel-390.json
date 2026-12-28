@@ -1,0 +1,84 @@
+{
+  "url": "http://127.0.0.1:4210/travel",
+  "title": "Travel · Trips",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 1933,
+  "overflowX": false,
+  "h1": {
+    "text": "Trips",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 787,
+    "bottom": 844,
+    "h": 57,
+    "label": "Phone"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Travel",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 6,
+  "uiBtnCount": 6,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title ui-page-header__title--conce",
+      "text": "Trips",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Past",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "emptyFields": [],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections"
+}

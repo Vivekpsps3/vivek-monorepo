@@ -1,0 +1,137 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "title": "Town · Clinic",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 1979,
+  "overflowX": false,
+  "h1": {
+    "text": "Clinic",
+    "font": "Source Sans 3",
+    "size": "21.6px",
+    "weight": "650",
+    "line": "25.92px"
+  },
+  "dock": {
+    "top": 731,
+    "bottom": 775,
+    "h": 44,
+    "label": "On this page"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Health",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "ui-segmented__option ui-segmented__option--checked",
+      "text": "Pounds",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "ui-segmented__option",
+      "text": "Kilograms",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "piece",
+      "text": "Reception",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "piece",
+      "text": "Weight station",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "piece",
+      "text": "Heart rate station",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 26,
+  "uiBtnCount": 26,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "text": "Clinic",
+      "font": "Source Sans 3",
+      "size": "21.6px",
+      "weight": "650",
+      "line": "25.92px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Clinic",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "input",
+      "type": "text",
+      "label": "Weight (lb) (required)",
+      "value": "",
+      "empty": true,
+      "y": 344,
+      "bottom": 394,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "date",
+      "label": "Measured on (required)",
+      "value": "2026-10-29",
+      "empty": false,
+      "y": 434,
+      "bottom": 486,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\nMeasured on (required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections"
+}

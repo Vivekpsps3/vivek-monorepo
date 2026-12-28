@@ -1,0 +1,39 @@
+{
+  "url": "http://127.0.0.1:4210/pixels",
+  "title": "Pixels",
+  "h1": "Pixels",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Pixels"
+  },
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nSelected day\n\nChoose a day to see its records.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 856,
+        "y": 72,
+        "w": 400,
+        "h": 8,
+        "top": 72,
+        "bottom": 80,
+        "left": 856,
+        "right": 1256
+      }
+    }
+  ],
+  "clipped": [],
+  "dockCovered": [],
+  "toastCovered": [],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 1280,
+  "vh": 800
+}

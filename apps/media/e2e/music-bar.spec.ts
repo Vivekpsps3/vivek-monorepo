@@ -260,7 +260,7 @@ test('a late artist wall does not replace movies or open the music link', async 
   await page.goto('/media/library?kind=artist&sort=title');
   await expect.poll(() => started).toBe(true);
   await page.locator('#external-music').fill('https://example.com/keep');
-  await page.getByRole('navigation', { name: 'Media sections' }).getByRole('link', { name: 'Movies', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name: 'Movies', exact: true }).click();
   release();
   await expect(page).toHaveURL(/kind=movie/);
   await expect(page.getByText('Late Voice')).toHaveCount(0);

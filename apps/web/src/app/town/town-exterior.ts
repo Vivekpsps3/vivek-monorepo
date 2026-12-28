@@ -123,6 +123,7 @@ export interface ExteriorBuilding {
   readonly query: Readonly<Record<string, string>> | null;
   readonly slot: number | null;
   readonly habitId: number | null;
+  readonly awning: boolean;
   readonly layer: number;
   readonly rect: RoomRect;
   readonly frame: RoomRect;
@@ -160,8 +161,8 @@ const PLACED: readonly Placement[] = Object.freeze([
   Object.freeze({ id: 'inn', district: 'harbor', x: 762, y: 92, width: 166, height: 128, layer: 3 }),
   Object.freeze({ id: 'library', district: 'culture', x: 127, y: 188, width: 152, height: 128, layer: 3 }),
   Object.freeze({ id: 'theater', district: 'culture', x: 295, y: 176, width: 160, height: 128, layer: 3, captionX: .72 }),
-  Object.freeze({ id: 'music', district: 'culture', x: 244, y: 259, width: 152, height: 128, layer: 4, captionX: .36 }),
-  Object.freeze({ id: 'arcade', district: 'culture', x: 421, y: 251, width: 156, height: 128, layer: 4 }),
+  Object.freeze({ id: 'music', district: 'culture', x: 244, y: 259, width: 152, height: 128, layer: 4, captionX: .5, captionY: -.15 }),
+  Object.freeze({ id: 'arcade', district: 'culture', x: 421, y: 251, width: 156, height: 128, layer: 4, captionX: .5, captionY: -.2 }),
   Object.freeze({ id: 'clinic', district: 'wellness', x: 686, y: 245, width: 152, height: 128, layer: 4 }),
   Object.freeze({ id: 'gym', district: 'wellness', x: 817, y: 324, width: 150, height: 128, layer: 5 }),
   ...([0, 1, 2, 3, 4, 5] as const).map(slot => Object.freeze({
@@ -191,7 +192,7 @@ function placed(id: string): Placement {
 function withFrame(
   placement: Placement,
   sprite: ExteriorSprite,
-  fields: Omit<ExteriorBuilding, 'id' | 'district' | 'layer' | 'rect' | 'frame' | 'landmark' | 'captionAnchor'>,
+  fields: Omit<ExteriorBuilding, 'id' | 'district' | 'layer' | 'rect' | 'frame' | 'landmark' | 'captionAnchor' | 'awning'> & { awning?: boolean },
 ): ExteriorBuilding {
   const object: ScenePlacement = {
     x: placement.x,
@@ -217,6 +218,7 @@ function withFrame(
     },
     landmark: landmarkArt(sprite),
     ...fields,
+    awning: fields.awning === true,
   };
 }
 
@@ -368,6 +370,7 @@ export function exteriorBuildings(input: {
       query: null,
       slot,
       habitId: lot.habit_id,
+      awning: habit?.checked_today === true,
     }));
   }
   return buildings;

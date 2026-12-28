@@ -232,6 +232,7 @@ describe('Optional quests', () => {
 
   it('keeps the reward off the page until the saved journal includes it', async () => {
     const { harness, el, click } = await open(home(0));
+    expect(el.querySelector('[data-chapter-art="make-a-home"]')).not.toBeNull();
     expect(el.textContent).toContain('10 Stamps and the paper-house postcard, once.');
     expect(el.querySelector('[data-keepsake]')).toBeNull();
     click('Mark step complete — Enter Home');

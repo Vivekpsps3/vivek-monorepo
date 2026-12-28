@@ -149,9 +149,9 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
     this.cdr.markForCheck();
     try {
       const cleared = await this.confirm.confirmAction({
-        title: 'Clear all Finance data?',
-        // PLAN ruling: wipe copy includes Town health records.
-        message: 'This permanently deletes every balance, holding, transaction, job, bill and plan in your vault, plus your Town health records. Your account and passphrase stay. This can\'t be undone.',
+        title: 'Clear all vault data?',
+        // Whole-vault wipe removes Finance, Town Health and Garage books.
+        message: 'This permanently deletes every balance, holding, transaction, job, bill and plan in your vault, plus your Town health records and Garage vehicle books. Your account and passphrase stay. This can\'t be undone.',
         phrase: 'CLEAR MY DATA',
         confirmLabel: 'Clear data',
         busyLabel: 'Clearing…',
@@ -160,7 +160,7 @@ export class MainLayoutComponent implements OnInit, OnDestroy {
         run: () => firstValueFrom(this.finance.resetMyData()).then(() => undefined),
       });
       if (!cleared) return;
-      this.toast.success('Finance data cleared.');
+      this.toast.success('Vault data cleared.');
       await this.router.navigate(['/finance/']);
     } finally {
       this.isResettingData = false;

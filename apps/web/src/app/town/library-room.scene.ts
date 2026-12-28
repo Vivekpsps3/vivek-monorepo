@@ -187,3 +187,35 @@ export function cameraFromQuery(params: { get(name: string): string | null }): S
 export function sameCamera(a: SceneCamera, b: SceneCamera): boolean {
   return a.scale === b.scale && a.x === b.x && a.y === b.y;
 }
+
+/**
+ * Painted object under the pointer. `undefined` means hit testing is unavailable
+ * and the caller should use room geometry. `null` means the tap missed every
+ * visible object.
+ */
+export function visibleSceneId(
+  viewport: HTMLElement,
+  clientX: number,
+  clientY: number,
+  attr: string,
+): string | null | undefined {
+  if (typeof document.elementFromPoint !== 'function') return undefined;
+  const stack = typeof document.elementsFromPoint === 'function'
+    ? document.elementsFromPoint(clientX, clientY)
+    : [document.elementFromPoint(clientX, clientY)].filter((node): node is Element => node != null);
+  if (!stack.length) return undefined;
+  let inside = false;
+  for (const node of stack) {
+    if (node === viewport || viewport.contains(node)) inside = true;
+    const found = sceneAttr(viewport, node, attr);
+    if (found) return found;
+  }
+  return inside ? null : undefined;
+}
+
+function sceneAttr(viewport: HTMLElement, node: Element | null, attr: string): string | null {
+  if (!node || (node !== viewport && !viewport.contains(node))) return null;
+  const piece = node.closest(`[${attr}]`);
+  if (!(piece instanceof HTMLElement) || !viewport.contains(piece) || piece.hidden) return null;
+  return piece.getAttribute(attr);
+}

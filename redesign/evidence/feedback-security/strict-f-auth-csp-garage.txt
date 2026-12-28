@@ -1,0 +1,506 @@
+=== session cookie and authenticated APIs 2026-12-28T01:31:58Z ===
+----- GET /api/auth/me session -----
+HTTP/1.1 200 OK
+content-type: application/json
+set-cookie: finance_session=synthetic-session; expires=Mon, 04 Jan 2027 01:31:58 GMT; HttpOnly; Max-Age=604800; Path=/; SameSite=lax
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"user":{"email":"synthetic@example.test","id":1,"username":"synthetic","display_name":"Synthetic User","role":"user","is_active":true,"must_change_password":false,"created_at":"2026-12-28T01:22:04.668276","updated_at":"2026-12-28T01:22:04.668279","last_login_at":null},"csrf_token":null,"local_dev":false}
+[len=306]
+
+----- GET /api/auth/me session via 4210 -----
+HTTP/1.1 200 OK
+content-type: application/json
+set-cookie: finance_session=synthetic-session; expires=Mon, 04 Jan 2027 01:31:58 GMT; HttpOnly; Max-Age=604800; Path=/; SameSite=lax
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"user":{"email":"synthetic@example.test","id":1,"username":"synthetic","display_name":"Synthetic User","role":"user","is_active":true,"must_change_password":false,"created_at":"2026-12-28T01:22:04.668276","updated_at":"2026-12-28T01:22:04.668279","last_login_at":null},"csrf_token":null,"local_dev":false}
+[len=306]
+
+----- GET /api/auth/me wrong cookie -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Session expired"}
+[len=28]
+
+----- GET /api/auth/me csrf only -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET /api/auth/me Authorization bearer -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET /api/vault/status session -----
+HTTP/1.1 200 OK
+content-type: application/json
+set-cookie: finance_session=synthetic-session; expires=Mon, 04 Jan 2027 01:31:58 GMT; HttpOnly; Max-Age=604800; Path=/; SameSite=lax
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"exists":true,"kdf_algorithm":"PBKDF2","kdf_salt_b64":"IxA2V4DlwNN90HsWWL1Fsg==","kdf_iterations":600000,"wrapped_dek_b64":"Jzjpddz1mlUxIXTY7Mrgnc/32hzGOeOt0gzUr+uDyhHE4koO0uh/mtRdx02LUIkxzUs69Ss97jVn0afo","recovery_wrapped_dek_b64":"","key_version":1}
+[len=253]
+
+----- GET /api/auth/passwordless/credentials session -----
+HTTP/1.1 404 Not Found
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Credential wraps are not enrolled"}
+[len=46]
+
+----- GET /api/auth/passwordless/credentials session 4210 -----
+HTTP/1.1 404 Not Found
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Credential wraps are not enrolled"}
+[len=46]
+
+----- GET garage_books session -----
+HTTP/1.1 200 OK
+content-type: application/json
+set-cookie: finance_session=synthetic-session; expires=Mon, 04 Jan 2027 01:31:58 GMT; HttpOnly; Max-Age=604800; Path=/; SameSite=lax
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+[]
+[len=2]
+
+----- GET accounts session -----
+HTTP/1.1 400 Bad Request
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Unknown collection: accounts"}
+[len=41]
+
+----- GET /api/search?q=Kyoto session -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"q":"Kyoto","results":[],"truncated":false}
+[len=44]
+
+----- GET /api/search?q=wagon session -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"q":"wagon","results":[],"truncated":false}
+[len=44]
+
+----- GET /api/search?q=SYNTHETICVIN000E1 session -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"q":"SYNTHETICVIN000E1","results":[],"truncated":false}
+[len=56]
+
+----- GET /travel/api/home unauth -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"in_progress":[],"upcoming":[],"past":[{"days_until":null,"next_action":null,"id":21,"title":"Synthetic overlap or planned 2","start_date":"2026-11-05","end_date":"2026-11-10","phase":"past","status":"booked","origin_label":null,"notes":null,"counts_as_pto":false,"pto_mode":null,"pto_days":null,"pto_days_effective":"4","pto_dates":[],"nights":5,"span_days":6,"cities":[],"stays":[],"transports":[],"days":[{"on_date":"2026-11-05","city":null,"outside":false,"items":[],"transports":[]},{"on_date":"2026-11-06","city":null,"outside":false,"items":[],"transports":[]},{"on_date":"2026-11-07","city":null,"outside":false,"items":[],"transports":[]},{"on_date":"2026-11-08","city":null,"outside":false,"items":[],"transports":[]},{"on_date":"2026-11-09","city":null,"outside":false,"items":[],"transports":[]},{"on_date":"2026-11-10","city":null,"outside":false,"items":[],"transports":[]}],"outside_plans":[],"parking":[],"reminders":[],"note_entries":[],"budget":{"currencies":[],"lines":[],"manual":[]},"pto":{"counts":false,"days":"0","auto":true,"configured":false,"balance_when_you_leave":null,"leftover_after":null,"note":"This trip is not counted as PTO. Day choices are kept.","conflicts":[]}
+[len=25184]
+
+----- GET /media/api/library unauth -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"items":[{"id":180,"kind":"book","title":"Synthetic book 179","creator":null,"year":null,"artwork_url":null,"status":"completed","rating":null,"favorite":false,"anticipated":false,"progress_value":null,"progress_unit":null,"progress_label":null,"updated_at":"2026-10-29T19:00:00+00:00","review_updated_at":null,"author":null,"series":null,"note":null},{"id":179,"kind":"book","title":"Synthetic book 178","creator":null,"year":null,"artwork_url":null,"status":"completed","rating":null,"favorite":false,"anticipated":false,"progress_value":null,"progress_unit":null,"progress_label":null,"updated_at":"2026-10-29T19:00:00+00:00","review_updated_at":null,"author":null,"series":null,"note":null},{"id":178,"kind":"book","title":"Synthetic book 177","creator":null,"year":null,"artwork_url":null,"status":"completed","rating":null,"favorite":false,"anticipated":false,"progress_value":null,"progress_unit":null,"progress_label":null,"updated_at":"2026-10-29T19:00:00+00:00","review_updated_at":null,"author":null,"series":null,"note":null},{"id":177,"kind":"book","title":"Synthetic book 176","creator":null,"year":null,"artwork_url":null,"status":"completed","rating":null,"favorite":false,"anticipat
+[len=17231]
+
+----- GET /travel/api/trips unauth -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET /api/pixels unauth -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET /api/pixels session -----
+HTTP/1.1 422 Unprocessable Entity
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":[{"type":"missing","loc":["query","from"],"msg":"Field required","input":null},{"type":"missing","loc":["query","to"],"msg":"Field required","input":null}]}
+[len=166]
+
+----- GET /api/town session -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"town":{"name":"Terraria-on-Sea","founded_on":"2023-01-01","today":"2026-10-29","tz":"UTC","xp":56990,"level":10,"level_xp_start":5000,"next_level_xp":null},"buildings":{"library":{"xp":70,"level":2,"stage":2,"level_xp_start":50,"next_level_xp":150,"today_xp":0,"today_cap":10,"source":"ok"},"inn":{"xp":0,"level":1,"stage":1,"level_xp_start":0,"next_level_xp":50,"today_xp":0,"today_cap":15,"source":"ok"}},"lots":[{"slot":0,"unlock_level":1,"state":"occupied","habit_id":1},{"slot":1,"unlock_level":1,"state":"occupied","habit_id":2},{"slot":2,"unlock_level":3,"state":"occupied","habit_id":3},{"slot":3,"unlock_level":5,"state":"occupied","habit_id":4},{"slot":4,"unlock_level":7,"state":"occupied","habit_id":5},{"slot":5,"unlock_level":9,"state":"occupied","habit_id":6}],"habits":[{"id":1,"name":"Synthetic habit 0","slot":0,"building_style":"forge","cadence":{"per_week":7,"kind":"daily","pending":null},"created_on":"2023-01-01","archived_on":null,"xp":9320,"level":5,"stage":3,"level_xp_start":1000,"next_level_xp":null,"streak":{"unit":"days","current":4,"best":4,"best_days":4,"best_weeks":0,"rest_day_available":false,"rest_used_on":"2026-10-27"},"week":null,"checked_today":true,"checke
+[len=4120]
+
+----- GET /api/notes/vault unauth -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET /api/photos/immich unauth -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET /api/world unauth -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"meta":{"today":"2026-12-28","current_week":"2026-12-28","start_week":"2022-12-26","version":1},"weeks":[{"week":"2026-07-06","trips":[],"finished":[],"habits":[{"habit_id":1,"name":"Synthetic habit 0","style":"forge","archived":false,"days":["2026-07-06","2026-07-07","2026-07-09","2026-07-10","2026-07-12"]},{"habit_id":2,"name":"Synthetic habit 1","style":"garden","archived":false,"days":["2026-07-06","2026-07-08","2026-07-09","2026-07-11","2026-07-12"]},{"habit_id":3,"name":"Synthetic habit 2","style":"cottage","archived":false,"days":["2026-07-07","2026-07-08","2026-07-10","2026-07-11"]},{"habit_id":4,"name":"Synthetic habit 3","style":"forge","archived":false,"days":["2026-07-06","2026-07-07","2026-07-09","2026-07-10","2026-07-12"]},{"habit_id":5,"name":"Synthetic habit 4","style":"garden","archived":false,"days":["2026-07-06","2026-07-08","2026-07-09","2026-07-11","2026-07-12"]},{"habit_id":6,"name":"Synthetic habit 5","style":"cottage","archived":false,"days":["2026-07-07","2026-07-08","2026-07-10","2026-07-11"]}],"concepts":[{"id":57,"name":"Synthetic concept 56","on":"2026-07-12"}]},{"week":"2026-07-13","trips":[],"finished":[],"habits":[{"habit_id":1,"name":"Synthetic hab
+[len=20809]
+
+----- GET /api/auth/local-dev/vault unauth -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET /api/account unauth -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET /api/account/calendar-feeds unauth -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+BODY:
+[]
+[len=2]
+
+=== CSP private documents :8000 ===
+----- GET :8000/hub -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-NyK8o-c47Cc28mOBGPd-umuc' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-NyK8o-c47Cc28mOBGPd-umuc'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/hub/ -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-5-y8EJ-80Yz3BR4uZx6kXKrI' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-5-y8EJ-80Yz3BR4uZx6kXKrI'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/town -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-m2Wk_54-Nqrw50V6a3qv35EY' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-m2Wk_54-Nqrw50V6a3qv35EY'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/town/ -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-wV0IGlI8mmh9kumhkEWbJ6jE' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-wV0IGlI8mmh9kumhkEWbJ6jE'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/pixels -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-OLDnkyJkOx_lWIoazQCsjY9U' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-OLDnkyJkOx_lWIoazQCsjY9U'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/pixels/ -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-hvYtiNFWOA4hiJPJaMhFWQvU' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-hvYtiNFWOA4hiJPJaMhFWQvU'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/garage -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-MEf6FO5ovSgULididbSmrIE0' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-MEf6FO5ovSgULididbSmrIE0'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/garage/ -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-z1prW5HHASq2d55Y4_gGwwmh' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-z1prW5HHASq2d55Y4_gGwwmh'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/finance -----
+HTTP/1.1 308 Permanent Redirect
+location: /finance/
+content-security-policy: default-src 'self'; script-src 'nonce-0HGju9RBhEx9H45uHtIImw_e' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-0HGju9RBhEx9H45uHtIImw_e'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+title: (none)
+nonce_in_html False
+ngCspNonce False
+len 0
+
+----- GET :8000/finance/ -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-2G8tfskJwEzcwaw-hBqW-O7H' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-2G8tfskJwEzcwaw-hBqW-O7H'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/travel -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-HGhjmPaHABFO8lp3Yg277BDG' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-HGhjmPaHABFO8lp3Yg277BDG'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/travel/ -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-Z2Id3yLT5MVgSaTJxlxGTHyB' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-Z2Id3yLT5MVgSaTJxlxGTHyB'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/media -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-xM0tHyjby8tCuMdHNoIMaBUi' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-xM0tHyjby8tCuMdHNoIMaBUi'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/media/ -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-pE_fxPr88_YymV9la6L0ReQI' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-pE_fxPr88_YymV9la6L0ReQI'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/auth/login -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-bA1Ul57VFStOHJtmFkGQgxXT' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-bA1Ul57VFStOHJtmFkGQgxXT'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/settings -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-6stiaEGZlMgN_xGhhaGyHjs9' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-6stiaEGZlMgN_xGhhaGyHjs9'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+----- GET :8000/account -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-p3e79kytRhSBWni3ij170P-b' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-p3e79kytRhSBWni3ij170P-b'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+title: Vivek Panchagnula
+nonce_in_html True
+ngCspNonce True
+len 2654
+
+=== CSP :4210 documents ===
+----- GET :4210/hub -----
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html
+Location: /hub/
+HTTP/1.1 200 OK
+content-type: text/html;charset=UTF-8
+
+----- GET :4210/town -----
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html
+Location: /town/
+HTTP/1.1 200 OK
+content-type: text/html;charset=UTF-8
+
+----- GET :4210/garage -----
+HTTP/1.1 200 OK
+content-type: text/html;charset=UTF-8
+
+----- GET :4210/finance -----
+HTTP/1.1 301 Moved Permanently
+Content-Type: text/html
+Location: /finance/
+HTTP/1.1 200 OK
+content-type: text/html;charset=UTF-8
+
+----- GET :4210/pixels -----
+HTTP/1.1 200 OK
+content-type: text/html;charset=UTF-8
+
+=== unknown document routes ===
+----- GET http://127.0.0.1:8000/garage/not-a-document -----
+HTTP/1.1 404 Not Found
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-yhrGf2S9T5jk1aVpqQ0q_HSr' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-yhrGf2S9T5jk1aVpqQ0q_HSr'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+len 11154
+title snippet: <title>Page not found · Vivek Panchagnula</title>
+hidden hits 2
+<!doctype html> <html lang="en" data-document="not-found"> <head>   <meta charset="utf-8">   <title>Page not found · Vivek Panchagnula</title>   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="robots" content="noindex">   <meta name="description" content="This address is not a page on this site.">   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon
+
+----- GET http://127.0.0.1:4210/garage/not-a-document -----
+HTTP/1.1 200 OK
+Content-Type: text/html
+Cache-Control: no-cache
+len 1773
+title snippet: <title>Vivek Panchagnula</title>
+hidden hits 0
+<!doctype html> <html lang="en"> <head>   <script type="module" src="/@vite/client"></script>    <meta charset="utf-8">   <title>Vivek Panchagnula</title>   <base href="/">   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">   <meta name="mobile-web-app-capable" content="yes">   <meta name="description" content="Software, infrastructure, and AI by Vivek Panch
+
+----- GET http://127.0.0.1:8000/this-page-does-not-exist-xyz -----
+HTTP/1.1 404 Not Found
+cache-control: no-store
+content-type: text/html; charset=utf-8
+content-security-policy: default-src 'self'; script-src 'nonce-a9XG1JWuBiE3CzKugfQNBVzo' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-a9XG1JWuBiE3CzKugfQNBVzo'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+set-cookie: finance_session=synthetic-session; HttpOnly; Path=/; SameSite=lax
+set-cookie: finance_csrf=synthetic-csrf; Path=/; SameSite=lax
+len 11154
+title snippet: <title>Page not found · Vivek Panchagnula</title>
+hidden hits 2
+<!doctype html> <html lang="en" data-document="not-found"> <head>   <meta charset="utf-8">   <title>Page not found · Vivek Panchagnula</title>   <meta name="viewport" content="width=device-width, initial-scale=1">   <meta name="robots" content="noindex">   <meta name="description" content="This address is not a page on this site.">   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon
+
+----- GET http://127.0.0.1:8000/api/does-not-exist -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+len 22
+title snippet: {"detail":"Not found"}
+hidden hits 0
+{"detail":"Not found"}
+

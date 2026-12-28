@@ -2,12 +2,12 @@
 .date-visit {
   margin: 0 0 24px;
   padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--card-bg);
-  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-overlay);
+  background: var(--work);
+  color: var(--ink);
 }
-.date-visit h2 { margin: 0 0 8px; font-size: 1.125rem; }
+.date-visit h2 { margin: 0 0 8px; font-size: var(--text-section); }
 .date-visit p { margin: 0 0 12px; }
 .actions, form {
   display: flex;
@@ -28,26 +28,26 @@
   display: inline-flex;
   align-items: center;
   padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
 }
 .date-visit input {
   padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card-bg);
-  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--work);
+  color: var(--ink);
   font: inherit;
 }
 .date-visit a:focus-visible,
 .date-visit button:focus-visible,
 .date-visit input:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--action);
   outline-offset: 2px;
 }
 .date-visit ul {

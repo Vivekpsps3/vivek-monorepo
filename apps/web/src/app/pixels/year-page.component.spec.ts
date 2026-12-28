@@ -2,7 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { todayIsoDate } from '@vivek/browser';
+import { signal } from '@angular/core';
 import { Subject } from 'rxjs';
+import { CivilDayService } from '../platform/civil-day.service';
 import { PixelsDataService } from './pixels-data.service';
 import { composeSnapshot, dayScoreVector } from './pixels-model';
 import type {
@@ -60,6 +62,7 @@ describe('Year page', () => {
       providers: [
         provideRouter([{ path: 'pixels', component: YearPageComponent }]),
         { provide: PixelsDataService, useValue: { load, loadDay, changeAnnotation, financeCleared$, userChanged$ } },
+        { provide: CivilDayService, useValue: { today: signal(todayIsoDate()) } },
       ],
     });
   });
@@ -82,12 +85,15 @@ describe('Year page', () => {
     expect(kept?.querySelector('[role="img"]')?.getAttribute('aria-label')).toBe('Finance locked');
     const link = el.querySelector('a');
     expect(link?.textContent?.trim()).toBe('Finance locked · Unlock');
-    expect(link?.getAttribute('href')).toBe('/finance/vault/unlock?next=%2Fpixels%3Fyear%3D2026');
+    expect(link?.getAttribute('href')).toBe(`/finance/vault/unlock?next=${encodeURIComponent(`/pixels?year=${year}`)}`);
     const request = load.calls.mostRecent().args[0] as PixelsLoadRequest;
     expect(request.profile).toBeFalse();
     expect(request.includeTrips).toBeTrue();
     expect(request.from).toBe(`${year}-01-01`);
     expect(request.to).toBe(`${year}-12-31`);
+    expect(el.querySelector('app-day-detail, .year-day-empty')).not.toBeNull();
+    expect(el.querySelector('#pixels-exact-date')).not.toBeNull();
+    expect((el.querySelector('#pixels-exact-date') as HTMLInputElement).value).toBe(todayIsoDate());
   });
 
   it('does not let a dropped result repopulate Finance', async () => {
@@ -122,6 +128,8 @@ describe('Year page', () => {
       includeTrips: true,
       today: todayIsoDate(),
     }, 'locked').days.find(day => day.date === date)!);
+    expect(el.querySelector('.year-stage app-year-grid, .year-stage app-year-table')).not.toBeNull();
+    expect(el.querySelector('.year-stage app-day-detail')).not.toBeNull();
     expect(el.querySelector('.day-detail')?.getAttribute('data-score-vector')).toBe(expected);
     expect(expected).toContain('"town":1');
     const input = el.querySelector<HTMLInputElement>('.redate input');

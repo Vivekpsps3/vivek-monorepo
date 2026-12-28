@@ -1,41 +1,48 @@
-<div class="page dashboard">
-  <ui-page-header [title]="'Home'" [concealTitle]="true" />
-  @if (!isLoading && !error && priceNoticeVisible) {
-    <div class="price-notice" role="status">
-      <p>{{ priceNoticeCopy }}</p>
-      <div class="price-notice__actions">
-        @if (!autoPricesOff) {
-          <ui-button variant="ghost" size="sm" (clicked)="turnOffAutomaticChecks()">Turn off automatic checks</ui-button>
-        }
-        <ui-button variant="ghost" size="sm" (clicked)="dismissPriceNotice()">OK</ui-button>
-      </div>
-    </div>
-  }
+<div class="page dashboard" [class.is-closing]="closeMonthOpen" [attr.data-home-view]="homeView()">
+  <ui-page-header [title]="'Home'" />
   @let steps = firstSteps;
-  @if (!isLoading && !error && netWorth && isStarterState && !incomeOccurrences.length) {
-    <ng-container *ngTemplateOutlet="firstStepsTpl" />
-  } @else if (!isLoading && !error && netWorth) {
+  @if (!isLoading && !error && netWorth) {
+    @if (closeMonthOpen) {
+      <app-close-month
+        [month]="currentMonth"
+        [transactions]="transactions"
+        [bills]="fixedExpenses"
+        [subscriptions]="subscriptions"
+        [assets]="assets"
+        [liabilities]="liabilities"
+        [holdings]="holdings" />
+    }
     <nav class="home-overview" aria-label="Home overview">
-      @if (hasBalances) {
-        <a routerLink="/finance/have" class="home-tile home-tile--balance">
-          <span class="home-tile__topline">Net worth <span class="home-tile__arrow" aria-hidden="true">→</span></span>
-          <span class="home-tile__value money">{{ have | money }}</span>
+      <div class="home-tile home-tile--balance">
+          <p class="home-sheet-label">Today’s balance sheet</p>
+          <div class="home-sheet-lead">
+            <a routerLink="/finance/have" class="home-tile__link">
+              <span class="home-tile__topline">Net worth <span class="home-tile__arrow" aria-hidden="true">→</span></span>
+              <span class="home-tile__value money">{{ have | money }}</span>
+            </a>
+            <dl class="balance-breakdown">
+              <div>
+                <dt>{{ portfolioValueIncomplete ? 'Known holdings' : 'Holdings' }}</dt>
+                <dd class="money">{{ netWorth.portfolio | money }}</dd>
+              </div>
+              <div>
+                <dt>Other assets</dt>
+                <dd class="money">{{ netWorth.other_assets | money }}</dd>
+              </div>
+              <div>
+                <dt>Debts</dt>
+                <dd class="money">{{ (-netWorth.liabilities) | money }}</dd>
+              </div>
+            </dl>
+          </div>
           @if (autoPricesOff) { <span class="home-status">Automatic price checks are off</span> }
-
-          <dl class="balance-breakdown">
-            <div>
-              <dt>{{ portfolioValueIncomplete ? 'Known holdings' : 'Holdings' }}</dt>
-              <dd class="money">{{ netWorth.portfolio | money }}</dd>
-            </div>
-            <div>
-              <dt>Other assets</dt>
-              <dd class="money">{{ netWorth.other_assets | money }}</dd>
-            </div>
-            <div>
-              <dt>Debts</dt>
-              <dd class="money">{{ (-netWorth.liabilities) | money }}</dd>
-            </div>
-          </dl>
+          <p class="home-equation">
+            {{ netWorth.portfolio | money }} holdings
+            + {{ netWorth.other_assets | money }} other assets
+            − {{ netWorth.liabilities | money }} debts
+            = {{ have | money }} net worth.
+          </p>
+          <p class="home-equation home-equation--basis">Manual assets plus available portfolio value, less liabilities.</p>
 
           @if (portfolioValueIncomplete) {
             <span class="home-status">Portfolio value incomplete · {{ unvaluedPositionCount | plural:'unvalued position' }}</span>
@@ -43,20 +50,19 @@
           @if (provisionalPositionCount) {
             <span class="home-status">{{ provisionalPositionCount | plural:'position' }} {{ provisionalPositionCount === 1 ? 'uses' : 'use' }} provisional values</span>
           }
-          @if (asOfLine) {
+          <div class="home-quote-row">
             <span class="home-asof">{{ asOfLine }}</span>
+            @if (showRefreshPrices) {
+              <ui-button variant="secondary" size="sm" class="home-refresh-prices" [disabled]="!canRefreshPrices" (clicked)="refreshPrices()">Refresh prices</ui-button>
+            }
+          </div>
+          @if (sweepReview) {
+            <p class="home-sweep" role="status">Possible sweep duplication. Manual cash and a brokerage sweep may count the same dollars. Review Accounts and Holdings.</p>
           }
-        </a>
-      } @else {
-        <div class="home-tile home-tile--balance home-tile--empty">
-          <span class="home-tile__topline">Net worth</span>
-          <p class="home-empty__line">No balances yet. @if (!steps.visible) { <a routerLink="/finance/have">Add a balance</a> }</p>
+          @if (!hasBalances) {
+            <p class="home-empty__line">No balances yet. @if (!steps.visible) { <a routerLink="/finance/have">Add a balance</a> }</p>
+          }
         </div>
-      }
-
-      @if (autoPricesOff) {
-        <ui-button variant="secondary" size="sm" class="home-refresh-prices" (clicked)="refreshPrices()">Refresh prices</ui-button>
-      }
       @if (hasMonthActivity) {
         <a routerLink="/finance/spending" class="home-tile home-tile--activity">
           <span class="home-tile__topline">{{ monthName }} <span class="home-tile__arrow" aria-hidden="true">→</span></span>
@@ -81,11 +87,38 @@
         </a>
       } @else {
         <div class="home-tile home-tile--activity home-tile--empty">
+          <svg class="home-empty__art" viewBox="0 0 160 72" aria-hidden="true">
+            <path d="M12 48h136" stroke="currentColor" stroke-width="1"/>
+            <path d="M28 48V28M52 48V36M76 48V22M100 48V40M124 48V32" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M72 56l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="78" y="64" width="4" height="4" fill="var(--mark)"/>
+          </svg>
           <span class="home-tile__topline">{{ monthOnlyName }}</span>
-          <p class="home-empty__line">No activity in {{ monthOnlyName }}. <a routerLink="/finance/spending" [queryParams]="{ date: today, add: '1' }">Add a transaction</a></p>
+          <p class="home-empty__line">No posted activity in {{ monthOnlyName }}. Scheduled bills stay on the plot below. <a routerLink="/finance/spending" [queryParams]="{ date: today, add: '1' }">Add a transaction</a></p>
         </div>
       }
     </nav>
+
+    @if (!closeMonthOpen) {
+      <app-month-plot
+        [month]="currentMonth"
+        [transactions]="transactions"
+        [jobIncomes]="jobIncomes"
+        [bills]="fixedExpenses"
+        [subscriptions]="subscriptions" />
+    }
+
+    @if (priceNoticeVisible) {
+      <div class="price-notice" role="status">
+        <p>{{ priceNoticeCopy }}</p>
+        <div class="price-notice__actions">
+          @if (!autoPricesOff) {
+            <ui-button variant="ghost" size="sm" (clicked)="turnOffAutomaticChecks()">Turn off automatic checks</ui-button>
+          }
+          <ui-button variant="ghost" size="sm" (clicked)="dismissPriceNotice()">OK</ui-button>
+        </div>
+      </div>
+    }
 
     @if (hasRecurring) {
       <ui-card class="due-soon" [title]="'Due soon'">
@@ -130,6 +163,10 @@
 
     @if (steps.visible) {
       <ng-container *ngTemplateOutlet="firstStepsTpl" />
+    } @else if (steps.available) {
+      <p class="first-steps-available">
+        <button type="button" class="first-steps__reveal" (click)="showFirstSteps()">First steps</button>
+      </p>
     }
 
     <app-charts [embedded]="true" [dataReady]="!isLoading" [overrideTransactions]="transactions" />
@@ -160,6 +197,7 @@
           <button type="button" class="first-steps__hide" (click)="hideFirstSteps()">Hide</button>
         }
       </div>
+      <p class="first-steps__lead">Add an asset, a debt, a holding, or import activity. Each action names the figure it changes.</p>
       <ol class="first-steps__list">
         @for (step of steps.rows; track step.id) {
           <li [class.done]="step.done">
@@ -167,12 +205,16 @@
               <ui-icon name="check" size="sm" />
               <span>{{ step.label }}</span>
               <span class="first-steps__state">Done</span>
+              <span class="first-steps__figure">{{ stepFigure(step.id) }}</span>
             } @else {
               @let link = stepLink(step.id);
-              <a [routerLink]="link.path" [queryParams]="link.params">
-                {{ step.label }}
-                <span aria-hidden="true">→</span>
-              </a>
+              <div class="first-steps__action">
+                <a [routerLink]="link.path" [queryParams]="link.params">
+                  {{ step.label }}
+                  <span aria-hidden="true">→</span>
+                </a>
+                <span class="first-steps__figure">{{ stepFigure(step.id) }}</span>
+              </div>
             }
           </li>
         }

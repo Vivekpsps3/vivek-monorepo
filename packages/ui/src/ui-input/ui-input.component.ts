@@ -22,6 +22,8 @@ export class UiInputComponent {
   /** Helper text under the control. Included in the input's accessible description. */
   hint = input<string | undefined>(undefined);
   invalid = input(false);
+  success = input(false);
+  busy = input(false);
   showPasswordToggle = input(false);
   passwordVisible = signal(false);
 

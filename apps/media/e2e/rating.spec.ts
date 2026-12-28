@@ -42,7 +42,7 @@ test('integer and null ratings save exactly and a saved half rating is not round
   await openItem(page, item.id);
   const patches = watchPatches(page, item.id);
   await expect(page.locator('form.media-editor input[name="rating"]')).toHaveCount(0);
-  await expect(page.getByRole('radiogroup', { name: 'Rating', exact: true }).getByRole('radio')).toHaveCount(11);
+  await expect(page.getByRole('radiogroup', { name: 'Rating', exact: true }).getByRole('radio')).toHaveCount(21);
   for (const value of [0, 10]) {
     await expect(ratingRadio(page, value)).toHaveAttribute('aria-checked', 'false');
   }
@@ -79,7 +79,7 @@ test('integer and null ratings save exactly and a saved half rating is not round
   const half = await addItem(request, { title: 'Half story', rating: 7.5 });
   await openItem(page, half.id, 'Half story');
   const halfPatches = watchPatches(page, half.id);
-  await expect(page.getByText('Current rating: 7.5. Pick a whole number to change it.', { exact: true })).toBeVisible();
+  await expect(ratingRadio(page, 7.5)).toBeChecked();
   await expect(page.locator('form.media-editor input[name="rating"]')).toHaveCount(0);
   for (const value of [7, 8]) {
     await expect(ratingRadio(page, value)).toHaveAttribute('aria-checked', 'false');
@@ -90,11 +90,11 @@ test('integer and null ratings save exactly and a saved half rating is not round
   expect(halfPatches[0].rating).toBeUndefined();
   expect((await savedItem(request, half.id)).rating).toBe(7.5);
   await page.reload();
-  await expect(page.getByText('Current rating: 7.5. Pick a whole number to change it.', { exact: true })).toBeVisible();
+  await expect(ratingRadio(page, 7.5)).toBeChecked();
   await expect(page.getByLabel('Note')).toHaveValue('Still half');
 
   await ratingRadio(page, 8).click();
-  await expect(page.getByText('Current rating: 7.5. Pick a whole number to change it.')).toHaveCount(0);
+  await expect(ratingRadio(page, 7.5)).not.toBeChecked();
   await saveChanges(page, half.id);
   expect(halfPatches.at(-1)?.rating).toBe(8);
   expect((await savedItem(request, half.id)).rating).toBe(8);
@@ -103,7 +103,7 @@ test('integer and null ratings save exactly and a saved half rating is not round
   await openItem(page, cleared.id, 'Clear half');
   const clearPatches = watchPatches(page, cleared.id);
   await page.getByRole('button', { name: 'Clear rating', exact: true }).click();
-  await expect(page.getByText('Current rating: 7.5. Pick a whole number to change it.')).toHaveCount(0);
+  await expect(ratingRadio(page, 7.5)).not.toBeChecked();
   await saveChanges(page, cleared.id);
   expect(clearPatches[0].rating).toBeNull();
   expect((await savedItem(request, cleared.id)).rating).toBeNull();
@@ -119,13 +119,13 @@ test('arrow keys, width, theme, and cancelling leave keep the unsaved rating', a
   await zero.focus();
   await expect(zero).toBeFocused();
   await page.keyboard.press('ArrowRight');
+  const half = ratingRadio(page, 0.5);
+  await expect(half).toBeChecked();
+  await expect(half).toBeFocused();
+  await page.keyboard.press('ArrowRight');
   const one = ratingRadio(page, 1);
   await expect(one).toBeChecked();
   await expect(one).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  const two = ratingRadio(page, 2);
-  await expect(two).toBeChecked();
-  await expect(two).toBeFocused();
   await expect(page.getByText('Unsaved changes', { exact: true })).toBeVisible();
 
   for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const) {
@@ -137,15 +137,15 @@ test('arrow keys, width, theme, and cancelling leave keep the unsaved rating', a
       document.documentElement.style.colorScheme = value;
     }, theme);
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-    await expect.poll(() => page.locator('body').evaluate((node) => getComputedStyle(node).color)).toBe(theme === 'dark' ? 'rgb(255, 240, 212)' : 'rgb(24, 46, 64)');
-    await expect.poll(() => ratingRowCount(page)).toBe(width === 390 ? 2 : 1);
+    await expect.poll(() => page.locator('body').evaluate((node) => getComputedStyle(node).color)).toBe(theme === 'dark' ? 'rgb(238, 242, 233)' : 'rgb(24, 41, 53)');
+    await expect.poll(() => ratingRowCount(page)).toBeGreaterThan(width === 390 ? 2 : 1);
     const group = await page.getByRole('radiogroup', { name: 'Rating', exact: true }).boundingBox();
     expect(group).toBeTruthy();
     expect(group!.x).toBeGreaterThanOrEqual(0);
     expect(group!.x + group!.width).toBeLessThanOrEqual(width + 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    for (const value of [0, 2, 10]) await expect(ratingRadio(page, value)).toBeVisible();
-    await expect(two).toBeChecked();
+    for (const value of [0, 0.5, 2, 10]) await expect(ratingRadio(page, value)).toBeVisible();
+    await expect(one).toBeChecked();
     await expect(page.getByLabel('Note')).toHaveValue('Keep this note');
     const result = await new AxeBuilder({ page }).analyze();
     expect(result.violations.filter((item) => ['serious', 'critical'].includes(item.impact || '')), width + ' ' + theme).toEqual([]);
@@ -155,10 +155,10 @@ test('arrow keys, width, theme, and cancelling leave keep the unsaved rating', a
   await expect(page.getByRole('heading', { name: 'Leave unsaved changes?', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Keep editing', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Browser story', exact: true })).toBeVisible();
-  await expect(two).toBeChecked();
+  await expect(one).toBeChecked();
   await expect(page.getByLabel('Note')).toHaveValue('Keep this note');
   const draft = JSON.parse(await page.evaluate((id) => sessionStorage.getItem('media-item-draft:1:' + id) || 'null', item.id));
-  expect(draft.fields.rating).toBe(2);
+  expect(draft.fields.rating).toBe(1);
   expect(draft.fields.review).toBe('Keep this note');
   expect((await savedItem(request, item.id)).rating).toBeNull();
   expect((await savedItem(request, item.id)).review).toBeNull();

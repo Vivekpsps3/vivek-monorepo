@@ -1,7 +1,7 @@
 import { Injector } from '@angular/core';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { SESSION_CONTEXT, ToastService, type SessionPort } from '@vivek/ui';
+import { SESSION_CONTEXT, ToastService, endOverlayPrivacyCut, overlayPrivacyCutActive, type SessionPort } from '@vivek/ui';
 import { FinanceService } from '../services/finance.service';
 import { MarketRefreshCoordinatorService } from '../services/market-refresh-coordinator.service';
 import { hasDek, holdDek } from './dek-holder';
@@ -15,6 +15,7 @@ describe('lockFinance', () => {
 
   afterEach(() => {
     while (releases.length) releases.pop()?.();
+    while (overlayPrivacyCutActive()) endOverlayPrivacyCut();
     localStorage.removeItem('finance-dek');
     localStorage.removeItem(VAULT_PRESENCE);
     localStorage.removeItem(LOCK_SIGNAL);

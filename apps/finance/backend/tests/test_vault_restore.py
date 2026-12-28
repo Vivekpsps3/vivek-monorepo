@@ -48,9 +48,12 @@ def client(email="restore@example.com"):
 
 
 def wire(collection, client_id=None, ciphertext=None):
+    default_id = (
+        "gar_AAAAAAAAAAAAAAAAAAAAAA" if collection == "garage_books" else f"restore_{collection}"
+    )
     return {
         "collection": collection,
-        "client_id": client_id or f"restore_{collection}",
+        "client_id": client_id or default_id,
         "ciphertext_b64": ciphertext or b64(),
         "schema_version": 2,
         "key_version": 1,
@@ -472,6 +475,7 @@ def test_new_registered_collection_restores_without_another_membership_list(monk
     policy = store.CollectionPolicy(
         finance=store.COLLECTION_POLICY.finance,
         health=store.COLLECTION_POLICY.health | {"future_review"},
+        garage=store.COLLECTION_POLICY.garage,
     )
     monkeypatch.setattr(store, "COLLECTION_POLICY", policy)
     monkeypatch.setattr(store, "ALLOWED_COLLECTIONS", policy.recovery)

@@ -1,0 +1,163 @@
+{
+  "url": "http://127.0.0.1:4210/travel/trips/21",
+  "title": "Travel · Trip",
+  "h1": "Synthetic overlap or planned 2",
+  "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nSynthetic overlap or planned 2\n\nbooked · past\n\nNov 5 – 10, 2026 · 5 nights · PTO off\n\nEdit trip\nList\nMap\nAdd\nDestinations\n\nNo destinations saved. Add one when you know where you're staying.\n\nItinerary\n\nChoose a date to add a plan. Empty days stay open.\n\nThu, Nov 5\nFri, Nov 6\nSat, Nov 7\nSun, Nov 8\nMon, Nov 9\nTue, Nov 10\n\nNo activities yet. Your dates are saved.\n\nPTO off\nCount selected dates as PTO\n\nWeekends default to None. Turning PTO off keeps these selections. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\nSaved selections\n\nThu, Nov 5\nFull\nHalf\nNone\nFri, Nov 6\nFull\nHalf\nNone\nSat, Nov 7\nWEEKEND\nFull\nHalf\nNone\nSun, Nov 8\nWEEKEND\nFull\nHalf\nNone\nMon, Nov 9\nFull\nHalf\nNone\nTue, Nov 10\nFull\nHalf\nNone\n\nSet your PTO balance to see forecasts.\n\nSave PTO dates\nTrip costs\n\nNo costs yet. Add what you've booked or plan to spend.\n\nAdd a cost\n\nSpent in Finance: no card spend is tagged to this trip.\n\nDelete trip\nHub\nApps\nAdd\nFind\nSections",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 4,
+      "h": 44
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 4,
+      "h": 44
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 17,
+  "overflowX": false,
+  "dock": {
+    "y": 787,
+    "h": 57
+  },
+  "clippedPrimary": [
+    {
+      "text": "Hub",
+      "tag": "a",
+      "cls": "",
+      "x": 8,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Apps",
+      "tag": "button",
+      "cls": "",
+      "x": 83,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Add",
+      "tag": "button",
+      "cls": "",
+      "x": 158,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Find",
+      "tag": "button",
+      "cls": "",
+      "x": 232,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Sections",
+      "tag": "button",
+      "cls": "",
+      "x": 307,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    }
+  ],
+  "shortTargets": [],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Synthetic overlap or planned 2",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "30px"
+    },
+    {
+      "t": "Destinations",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Itinerary",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "PTO off",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Trip costs",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

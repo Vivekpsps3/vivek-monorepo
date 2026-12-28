@@ -26,6 +26,7 @@ import {
   MediaCard,
 } from "./media.models";
 import { externalMusicUrl, rhythmReturnQuery } from "./music-bar.mjs";
+import { patternIndex, workKey } from "./artwork.mjs";
 
 const LINK_PREFIX = "media-music-link:";
 
@@ -175,6 +176,7 @@ export class MusicStageComponent {
           @if (offPage()) {
             @if (groupLoading()) {
               <p role="status">Loading saved music…</p>
+              <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
             }
             @if (groupError()) {
               <p role="alert">{{ groupError() }}</p>
@@ -195,7 +197,7 @@ export class MusicStageComponent {
                 @if (covered(group)) {
                   <img [src]="group.artwork_url" alt="" (error)="markBroken(group.catalog_id)" />
                 } @else {
-                  <span aria-hidden="true">{{ group.title }}</span>
+                  <span aria-hidden="true" [attr.data-pattern]="pattern(group)">{{ group.title }}</span>
                 }
               </button>
               <h2>
@@ -345,6 +347,10 @@ export class MusicRoomsComponent {
 
   covered(group: ArtistGroup): boolean {
     return Boolean(group.artwork_url) && !this.broken().has(group.catalog_id);
+  }
+
+  pattern(group: ArtistGroup): number {
+    return patternIndex(workKey({ kind: "artist", catalog_id: group.catalog_id, title: group.title }));
   }
 
   markBroken(id: number): void {

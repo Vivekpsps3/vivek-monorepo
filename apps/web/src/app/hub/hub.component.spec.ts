@@ -50,6 +50,7 @@ function townBody() {
     xp: 260,
     level_xp_start: 250,
     next_level_xp: 500,
+    today: '2026-10-29',
     today_done: 1,
     today_total: 2,
     longest_streak: 3,
@@ -107,7 +108,7 @@ describe('HubComponent', () => {
   }
 
   function resolveTown(body: unknown = townBody()): void {
-    takeCall('/api/town').resolve(json(200, body));
+    takeCall('/api/town/summary').resolve(json(200, body));
   }
 
   function unlockLinks(): HTMLAnchorElement[] {
@@ -148,6 +149,7 @@ describe('HubComponent', () => {
     holdings$ = new BehaviorSubject<Holding[]>([]);
     spyOn(window, 'fetch').and.callFake((input: RequestInfo | URL) => new Promise<Response>(resolve => {
       if (String(input).includes('/media/api/calendar')) { resolve(json(200, { days: [] })); return; }
+      if (String(input).includes('/api/town/habits')) { resolve(json(200, { items: [] })); return; }
       pending.push({ url: String(input), resolve });
     }));
     const MarketRefreshCoordinatorService = await loadMarketRefreshCoordinatorService();
@@ -307,7 +309,7 @@ describe('HubComponent', () => {
     expect(hub.querySelector('[role="dialog"]')).not.toBeNull();
     const firstTravel = takeCall('/travel/');
     const firstMedia = takeCall('/media/');
-    const firstTown = takeCall('/api/town');
+    const firstTown = takeCall('/api/town/summary');
     users.next(person(2, 'Bea'));
     await Promise.resolve();
     firstTravel.resolve(json(200, { up_next: [], next_trip: trip('Secret') }));
@@ -770,7 +772,7 @@ describe('HubComponent', () => {
     await render();
     takeCall('/travel/').resolve(json(200, { up_next: [], next_trip: null }));
     takeCall('/media/').resolve(json(200, { currently: [], recent_reviews: [], upcoming: [], next_episodes: [] }));
-    takeCall('/api/town').resolve(json(503, {}));
+    takeCall('/api/town/summary').resolve(json(503, {}));
     await paint();
     const text = (fixture.nativeElement.textContent as string).replaceAll('\u2060', '');
     expect(text).toContain("Couldn't load your town.");
@@ -786,7 +788,7 @@ describe('HubComponent', () => {
     await render();
     takeCall('/travel/').resolve(json(200, { up_next: [], next_trip: null }));
     takeCall('/media/').resolve(json(200, { currently: [], recent_reviews: [], upcoming: [], next_episodes: [] }));
-    takeCall('/api/town').resolve(json(401, { detail: 'expired' }));
+    takeCall('/api/town/summary').resolve(json(401, { detail: 'expired' }));
     await paint();
     const text = (fixture.nativeElement.textContent as string).replaceAll('\u2060', '');
     expect(text).toContain('Your session ended. Sign in again to see your town.');
@@ -800,11 +802,199 @@ describe('HubComponent', () => {
     resolveTown();
     await paint();
     const sections = [...fixture.nativeElement.querySelectorAll('.pair > section')].map(section => section.getAttribute('aria-labelledby'));
-    expect(sections).toEqual(['finance-heading', 'town-heading']);
+    expect(sections).toEqual(['town-heading', 'finance-heading']);
     expect(fixture.nativeElement.querySelector('.pixel-strip')).toBeNull();
     expect(fixture.nativeElement.textContent).not.toContain('Year in Pixels');
     expect(fixture.nativeElement.textContent).not.toContain('1990-05-04');
     expect(TestBed.inject(HttpTestingController).match(request => request.url === '/api/pixels')).toEqual([]);
+  });
+
+  it('opens the daily edition with a serif date, shoreline, week ruler and yesterday in Pixels', async () => {
+    await render();
+    takeCall('/travel/').resolve(json(200, { up_next: [], next_trip: trip('Lisbon') }));
+    takeCall('/media/').resolve(json(200, mediaBody()));
+    resolveTown();
+    await paint();
+    const hub = fixture.nativeElement as HTMLElement;
+    const heading = hub.querySelector('h1');
+    expect(heading?.textContent?.trim()).toBe(fixture.componentInstance.dateLabel);
+    expect(heading?.textContent?.trim()).toBe('Thursday, October 29');
+    expect(hub.querySelector('.shoreline')?.getAttribute('aria-label')).toContain(fixture.componentInstance.shore);
+    expect(hub.querySelector('.shoreline img')?.getAttribute('src')).toBe('/hub/shoreline-' + fixture.componentInstance.shore + '.svg');
+    expect(hub.querySelector('.shoreline source')?.getAttribute('srcset')).toBe('/hub/shoreline-' + fixture.componentInstance.shore + '-phone.svg');
+    expect(hub.querySelector('.shoreline source')?.getAttribute('media')).toBe('(max-width: 759px)');
+    expect([...hub.querySelectorAll('.pin-strip a')].map(link => link.textContent?.trim())).toEqual(['Holdings', 'Trips', 'Library']);
+    const ruler = hub.querySelector('nav[aria-label="Seven-day ruler"]');
+    expect(ruler?.querySelectorAll('.week-day').length).toBe(7);
+    const todayLink = ruler?.querySelector('.week-day.today');
+    expect(todayLink?.querySelector('.soundings-cut')).not.toBeNull();
+    expect(todayLink?.getAttribute('aria-label')).toContain(todayLink?.textContent?.replace(/\s+/g, ' ').trim() ?? '');
+    expect(todayLink?.getAttribute('aria-label')).toContain('today');
+    const other = [...(ruler?.querySelectorAll<HTMLAnchorElement>('.week-day') ?? [])]
+      .find(link => !link.classList.contains('today'));
+    expect(other?.getAttribute('href')).toContain('/hub/agenda');
+    expect(other?.getAttribute('href')).toContain('date=');
+    expect(hub.querySelector('.pixels-link')?.getAttribute('href')).toContain('/pixels/day');
+    expect(hub.querySelector('.pixels-link')?.getAttribute('href')).toContain(fixture.componentInstance.yesterdayIso);
+    expect(hub.querySelector('.week-day.yesterday')?.getAttribute('href')).toContain(fixture.componentInstance.yesterdayIso);
+    expect(hub.querySelector('.arrival')?.classList.contains('lead-agenda')).toBeTrue();
+    expect(TestBed.inject(HttpTestingController).match(request => request.url === '/api/pixels')).toEqual([]);
+  });
+
+  it('keeps habit check-in first on a free day and leads with Up next when a trip is present', async () => {
+    await render();
+    takeCall('/travel/').resolve(json(200, { up_next: [], next_trip: null }));
+    takeCall('/media/').resolve(json(200, { currently: [], recent_reviews: [], upcoming: [], next_episodes: [] }));
+    resolveTown();
+    await paint();
+    expect(fixture.nativeElement.querySelector('.arrival')?.classList.contains('lead-agenda')).toBeFalse();
+    expect(fixture.componentInstance.habitDay).toBe('2026-10-29');
+    expect(fixture.nativeElement.textContent).toContain('Today’s habits');
+  });
+
+  it('publishes Town today, Check in, and an answered Up next after the summary 200s', async () => {
+    (window.fetch as jasmine.Spy).and.callFake((input: RequestInfo | URL) => new Promise<Response>(resolve => {
+      if (String(input).includes('/media/api/calendar')) { resolve(json(200, { days: [] })); return; }
+      pending.push({ url: String(input), resolve });
+    }));
+    await render();
+    expect(fixture.nativeElement.textContent).toContain('Checking dates');
+    expect(fixture.nativeElement.querySelector('.ui-page-header--title')).toBeNull();
+    expect(fixture.componentInstance.habitDay).toBeNull();
+    expect(fixture.nativeElement.textContent).not.toContain('Check in');
+    takeCall('/travel/').resolve(json(200, { up_next: [], next_trip: null }));
+    takeCall('/media/').resolve(json(200, { currently: [], recent_reviews: [], upcoming: [], next_episodes: [] }));
+    resolveTown();
+    takeCall('/api/town/habits').resolve(json(200, {
+      items: [
+        { id: 1, name: 'Walk', slot: 0, checked_today: false },
+        { id: 2, name: 'Read', slot: 1, checked_today: true },
+      ],
+    }));
+    await paint();
+    const text = (fixture.nativeElement.textContent as string).replaceAll('\u2060', '');
+    expect(fixture.componentInstance.todayIso).toBe('2026-10-29');
+    expect(fixture.componentInstance.habitDay).toBe('2026-10-29');
+    expect(fixture.componentInstance.dateLabel).toBe('Thursday, October 29');
+    expect(fixture.nativeElement.querySelector('h1')?.textContent?.trim()).toBe('Thursday, October 29');
+    expect(fixture.nativeElement.querySelector('.ui-page-header--title')).not.toBeNull();
+    expect(text).not.toContain('Checking dates');
+    expect(text).toContain('No Travel or Media events in the next 14 days.');
+    expect(text).toContain('Walk');
+    expect(text).toContain('Check in');
+    expect(fixture.componentInstance.travelState).not.toBe('loading');
+    expect(fixture.componentInstance.mediaState).not.toBe('loading');
+    expect(fixture.componentInstance.habitsState).toBe('ready');
+    expect(fixture.componentInstance.townState).toBe('ready');
+  });
+
+  it('still publishes habits and Town today when the session arrives after the first loads start', async () => {
+    users.next(null);
+    (window.fetch as jasmine.Spy).and.callFake((input: RequestInfo | URL) => new Promise<Response>(resolve => {
+      if (String(input).includes('/media/api/calendar')) { resolve(json(200, { days: [] })); return; }
+      pending.push({ url: String(input), resolve });
+    }));
+    await render();
+    users.next(person(1));
+    await Promise.resolve();
+    for (const call of pending.splice(0)) {
+      if (call.url.includes('/travel/')) call.resolve(json(200, { up_next: [], next_trip: null }));
+      else if (call.url.includes('/media/api/summary')) call.resolve(json(200, { currently: [], recent_reviews: [], upcoming: [], next_episodes: [] }));
+      else if (call.url.includes('/api/town/summary')) call.resolve(json(200, townBody()));
+      else if (call.url.includes('/api/town/habits')) {
+        call.resolve(json(200, { items: [{ id: 4, name: 'Walk', slot: 1, checked_today: false }] }));
+      } else call.resolve(json(200, {}));
+    }
+    await paint();
+    expect(fixture.componentInstance.todayIso).toBe('2026-10-29');
+    expect(fixture.nativeElement.querySelector('h1')?.textContent?.trim()).toBe('Thursday, October 29');
+    expect(fixture.nativeElement.textContent).not.toContain('Checking dates');
+    expect(fixture.nativeElement.textContent).toContain('Check in');
+  });
+
+  it('names a free day only after Travel and Media answer, and offers three starts on a new account', async () => {
+    await render();
+    expect(fixture.nativeElement.textContent).not.toContain('Nothing scheduled through');
+    expect(fixture.nativeElement.querySelector('.starts')).toBeNull();
+    takeCall('/travel/').resolve(json(200, { up_next: [], next_trip: null }));
+    takeCall('/media/').resolve(json(200, { currently: [], recent_reviews: [], upcoming: [], next_episodes: [] }));
+    resolveTown({ ...townBody(), founded_on: null, level: 1, xp: 0, level_xp_start: 0, next_level_xp: 100, today_done: 0, today_total: 0, longest_streak: 0, longest_streak_unit: null });
+    await paint();
+    const text = (fixture.nativeElement.textContent as string).replaceAll('\u2060', '');
+    expect(text).toContain('Nothing scheduled through');
+    expect(fixture.nativeElement.querySelector('.starts')?.textContent).toContain('Plan a trip');
+    expect(fixture.nativeElement.querySelector('.starts')?.textContent).toContain('Add media');
+    expect(fixture.nativeElement.querySelector('.starts')?.textContent).toContain('Choose a habit');
+  });
+
+  it('reloads Town summary after habit Undo so today count and longest streak both restore', async () => {
+    (window.fetch as jasmine.Spy).and.callFake((input: RequestInfo | URL) => new Promise<Response>(resolve => {
+      if (String(input).includes('/media/api/calendar')) { resolve(json(200, { days: [] })); return; }
+      pending.push({ url: String(input), resolve });
+    }));
+    await render();
+    takeCall('/travel/').resolve(json(200, { up_next: [], next_trip: null }));
+    takeCall('/media/').resolve(json(200, { currently: [], recent_reviews: [], upcoming: [], next_episodes: [] }));
+    resolveTown({ ...townBody(), today_done: 4, today_total: 6, longest_streak: 4 });
+    takeCall('/api/town/habits').resolve(json(200, {
+      items: [
+        { id: 1, name: 'Synthetic habit 0', slot: 0, checked_today: true },
+        { id: 2, name: 'Synthetic habit 1', slot: 1, checked_today: false },
+      ],
+    }));
+    await paint();
+    expect(fixture.nativeElement.textContent).toContain('4 of 6 habits done today');
+    expect(fixture.nativeElement.textContent).toContain('Longest streak: 4-day streak');
+
+    const check = [...fixture.nativeElement.querySelectorAll('button')].find(node => node.getAttribute('aria-label') === 'Check in Synthetic habit 1') as HTMLButtonElement;
+    check.click();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne(request => request.url.startsWith('/api/town/habits/2/checkins') && request.method === 'POST')
+      .flush({ day: '2026-10-29', checked: true, habit: { id: 2 }, town: { xp: 1, level: 1, level_xp_start: 0, next_level_xp: 10 } });
+    await paint();
+    takeCall('/api/town/summary').resolve(json(200, { ...townBody(), today_done: 5, today_total: 6, longest_streak: 5 }));
+    takeCall('/api/town/habits').resolve(json(200, {
+      items: [
+        { id: 1, name: 'Synthetic habit 0', slot: 0, checked_today: true },
+        { id: 2, name: 'Synthetic habit 1', slot: 1, checked_today: true },
+      ],
+    }));
+    await paint();
+    expect(fixture.nativeElement.textContent).toContain('5 of 6 habits done today');
+    expect(fixture.nativeElement.textContent).toContain('Longest streak: 5-day streak');
+
+    const undo = [...fixture.nativeElement.querySelectorAll('button')].find(node => node.getAttribute('aria-label') === 'Undo Synthetic habit 1') as HTMLButtonElement;
+    undo.click();
+    http.expectOne(request => request.url.startsWith('/api/town/habits/2/checkins/2026-10-29') && request.method === 'DELETE')
+      .flush({ day: '2026-10-29', checked: false, habit: { id: 2 }, town: { xp: 1, level: 1, level_xp_start: 0, next_level_xp: 10 } });
+    await paint();
+    takeCall('/api/town/summary').resolve(json(200, { ...townBody(), today_done: 4, today_total: 6, longest_streak: 4 }));
+    takeCall('/api/town/habits').resolve(json(200, {
+      items: [
+        { id: 1, name: 'Synthetic habit 0', slot: 0, checked_today: true },
+        { id: 2, name: 'Synthetic habit 1', slot: 1, checked_today: false },
+      ],
+    }));
+    await paint();
+    const text = (fixture.nativeElement.textContent as string).replaceAll('\u2060', '');
+    expect(text).toContain('4 of 6 habits done today');
+    expect(text).toContain('Longest streak: 4-day streak');
+    expect(text).not.toContain('Longest streak: 5-day streak');
+  });
+
+  it('keeps heading focus when a later Hub load refreshes the OnPush view', async () => {
+    await render();
+    takeCall('/travel/').resolve(json(200, { up_next: [], next_trip: trip('Lisbon') }));
+    takeCall('/media/').resolve(json(200, mediaBody()));
+    resolveTown();
+    await paint();
+    const heading = fixture.nativeElement.querySelector('h1') as HTMLElement;
+    heading.focus();
+    expect(document.activeElement).toBe(heading);
+    fixture.componentInstance.retryTown();
+    resolveTown();
+    await paint();
+    expect(document.activeElement).toBe(fixture.nativeElement.querySelector('h1'));
   });
 
 });

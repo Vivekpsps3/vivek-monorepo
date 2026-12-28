@@ -122,18 +122,18 @@ describe('Up next reminder actions and source states', () => {
     expect(fixture.nativeElement.textContent).not.toContain('2 bills');
     expect(fixture.nativeElement.textContent).toContain('Bills hidden: Finance is locked');
   });
-  it('shows three chronological actions and keeps an owning-app link for later rows', () => {
+  it('shows the ruled 14-day list and keeps an owning-app link for the source calendar', () => {
     fixture.componentRef.setInput('travel', { next_trip: null, up_next: Array.from({ length: 7 }, (_, index) => ({
       ...event, id: index + 1, kind: 'trip_start', reminder: null, overdue: false, time: null,
       date: index === 0 ? '2026-12-25' : index === 1 ? '2026-12-26' : '2027-01-03', title: `Trip ${index + 1}`,
     })) });
     fixture.detectChanges();
     const links = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('.event-title'));
-    expect(links.map(link => link.textContent?.trim())).toEqual(['Trip 1', 'Trip 2', 'Trip 3']);
+    expect(links.map(link => link.textContent?.trim())).toEqual(['Trip 1', 'Trip 2', 'Trip 3', 'Trip 4', 'Trip 5', 'Trip 6', 'Trip 7']);
     expect(fixture.nativeElement.textContent).toContain('Tomorrow');
     expect(fixture.nativeElement.querySelector('.more a').getAttribute('href')).toBe('/travel/calendar');
-    expect(fixture.nativeElement.textContent).not.toContain('Trip 4');
-    expect(fixture.nativeElement.textContent).not.toContain('Trip 7');
+    expect(fixture.nativeElement.textContent).toContain('Trip 4');
+    expect(fixture.nativeElement.textContent).toContain('Trip 7');
   });
 
   it('scopes the empty window to successful reads and keeps one planning action', () => {
@@ -197,5 +197,19 @@ describe('Up next reminder actions and source states', () => {
     fixture.detectChanges();
     expect(el.textContent).toContain('1 Travel event in December 2026.');
     expect(el.textContent).toContain("Couldn't load Media dates.");
+  });
+
+  it('opens the agenda on the selected date, including an empty day', () => {
+    fixture.componentRef.setInput('expanded', true);
+    fixture.componentRef.setInput('windowStart', '2026-12-01');
+    fixture.componentRef.setInput('windowEnd', '2026-12-31');
+    fixture.componentRef.setInput('agendaDate', '2026-12-24');
+    fixture.componentRef.setInput('focusAgendaDate', true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#agenda-2026-12-24')).not.toBeNull();
+    fixture.componentRef.setInput('agendaDate', '2026-12-26');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Nothing on this date.');
+    expect(fixture.nativeElement.querySelector('#agenda-2026-12-26')).not.toBeNull();
   });
 });

@@ -1,0 +1,400 @@
+{
+  "url": "http://127.0.0.1:4210/finance/vault/unlock?next=%2Ffinance",
+  "title": "Unlock your vault · Finance",
+  "theme": "light",
+  "h1": "Unlock your vault",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Unlock your vault",
+    "box": {
+      "text": "Unlock your vault",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 81,
+      "bottom": 113,
+      "left": 480,
+      "right": 671,
+      "w": 191,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 191,
+      "scrollH": 34,
+      "clientW": 191,
+      "clientH": 32
+    }
+  },
+  "headings": [
+    {
+      "text": "Unlock your vault",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 81,
+      "bottom": 113,
+      "left": 480,
+      "right": 671,
+      "w": 191,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 191,
+      "scrollH": 34,
+      "clientW": 191,
+      "clientH": 32,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Unlock",
+      "bg": "rgb(23, 75, 179)",
+      "top": 661,
+      "bottom": 705,
+      "w": 270,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Finance",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Not you? Sign out",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 298,
+      "bottom": 342,
+      "h": 44
+    },
+    {
+      "text": "Show password",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 481,
+      "bottom": 525,
+      "h": 44
+    },
+    {
+      "text": "Unlock",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 661,
+      "bottom": 705,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "lastUseful": [
+    {
+      "text": "Forgot it? Nobody can reset a lost passphrase. Your encrypted data can't be recovered.",
+      "tag": "p",
+      "x": 505,
+      "y": 721,
+      "w": 270,
+      "h": 72,
+      "top": 721,
+      "bottom": 793,
+      "left": 505,
+      "right": 775,
+      "painted": true,
+      "hit": "Forgot it? Nobody can reset a lost passphrase. Your encrypted data can't be reco",
+      "sample": {
+        "x": 640,
+        "y": 733
+      }
+    },
+    {
+      "text": "Unlock",
+      "tag": "button",
+      "x": 505,
+      "y": 661,
+      "w": 270,
+      "h": 44,
+      "top": 661,
+      "bottom": 705,
+      "left": 505,
+      "right": 775,
+      "painted": true,
+      "hit": "Unlock",
+      "sample": {
+        "x": 640,
+        "y": 673
+      }
+    },
+    {
+      "text": "Your passphrase decrypts your data in this browser. It's never sent to the server.",
+      "tag": "p",
+      "x": 505,
+      "y": 573,
+      "w": 270,
+      "h": 72,
+      "top": 573,
+      "bottom": 645,
+      "left": 505,
+      "right": 775,
+      "painted": true,
+      "hit": "Your passphrase decrypts your data in this browser. It's never sent to the serve",
+      "sample": {
+        "x": 640,
+        "y": 585
+      }
+    },
+    {
+      "text": "",
+      "tag": "p",
+      "x": 505,
+      "y": 532,
+      "w": 270,
+      "h": 41,
+      "top": 532,
+      "bottom": 573,
+      "left": 505,
+      "right": 775,
+      "painted": true,
+      "hit": "P",
+      "sample": {
+        "x": 640,
+        "y": 544
+      }
+    },
+    {
+      "text": "Show password",
+      "tag": "button",
+      "x": 722,
+      "y": 481,
+      "w": 45,
+      "h": 44,
+      "top": 481,
+      "bottom": 525,
+      "left": 722,
+      "right": 767,
+      "painted": true,
+      "hit": "Show",
+      "sample": {
+        "x": 744,
+        "y": 493
+      }
+    },
+    {
+      "text": "Vault passphrase",
+      "tag": "label",
+      "x": 505,
+      "y": 446,
+      "w": 270,
+      "h": 20,
+      "top": 446,
+      "bottom": 466,
+      "left": 505,
+      "right": 775,
+      "painted": true,
+      "hit": "Vault passphrase",
+      "sample": {
+        "x": 640,
+        "y": 456
+      }
+    },
+    {
+      "text": "Finance is locked in this browser. The vault passphrase decrypts your records here. It doe",
+      "tag": "p",
+      "x": 505,
+      "y": 358,
+      "w": 270,
+      "h": 72,
+      "top": 358,
+      "bottom": 430,
+      "left": 505,
+      "right": 775,
+      "painted": true,
+      "hit": "Finance is locked in this browser. The vault passphrase decrypts your records he",
+      "sample": {
+        "x": 640,
+        "y": 370
+      }
+    },
+    {
+      "text": "Signed in as synthetic. This session is still open. Not you? Sign out",
+      "tag": "p",
+      "x": 505,
+      "y": 274,
+      "w": 270,
+      "h": 68,
+      "top": 274,
+      "bottom": 342,
+      "left": 505,
+      "right": 775,
+      "painted": true,
+      "hit": "synthetic",
+      "sample": {
+        "x": 640,
+        "y": 286
+      }
+    },
+    {
+      "text": "Not you? Sign out",
+      "tag": "button",
+      "x": 574,
+      "y": 298,
+      "w": 117,
+      "h": 44,
+      "top": 298,
+      "bottom": 342,
+      "left": 574,
+      "right": 691,
+      "painted": true,
+      "hit": "Not you? Sign out",
+      "sample": {
+        "x": 632,
+        "y": 310
+      }
+    },
+    {
+      "text": "Open Hub",
+      "tag": "a",
+      "x": 40,
+      "y": 6,
+      "w": 44,
+      "h": 44,
+      "top": 6,
+      "bottom": 50,
+      "left": 40,
+      "right": 84,
+      "painted": true,
+      "hit": "V",
+      "sample": {
+        "x": 62,
+        "y": 18
+      }
+    },
+    {
+      "text": "Hub",
+      "tag": "a",
+      "x": 96,
+      "y": 6,
+      "w": 52,
+      "h": 44,
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "painted": true,
+      "hit": "Hub",
+      "sample": {
+        "x": 122,
+        "y": 18
+      }
+    },
+    {
+      "text": "Health",
+      "tag": "a",
+      "x": 148,
+      "y": 6,
+      "w": 68,
+      "h": 44,
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "painted": true,
+      "hit": "Health",
+      "sample": {
+        "x": 182,
+        "y": 18
+      }
+    }
+  ],
+  "shearedUseful": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 842
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "16px"
+  },
+  "artTitles": [],
+  "libraryCards": [],
+  "buildings": [],
+  "pixelSelected": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [],
+  "discoveries": [],
+  "theater": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nsynthetic\nUnlock your vault\n\nSigned in as synthetic. This session is still open. Not you? Sign out\n\nFinance is locked in this browser. The vault passphrase decrypts your records here. It does not start a new session.\n\nVault passphrase\nShow\n\nYour passphrase decrypts your data in this browser. It's never sent to the server.\n\nUnlock\n\nForgot it? Nobody can reset a lost passphrase. Your encrypted data can't be recovered.",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  },
+  "limit": 800
+}

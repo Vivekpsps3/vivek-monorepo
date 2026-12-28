@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 64" width="390" height="64">
+  <title>Town shoreline, night light, phone</title>
+  <rect width="390" height="64" fill="#15232c"/>
+  <path d="M0 32h390v32H0z" fill="#1c3340"/>
+  <path d="M0 38c28-2 52 2 80 0s52-3 80 0 52 2 80 0 52-2 80 0 42 1 70 0v26H0z" fill="#17303c"/>
+  <path d="M0 50h390v14H0z" fill="#2a3338"/>
+  <path d="M0 50h390" stroke="#232c31" stroke-width="1"/>
+  <path d="M8 46h10v6H8zm10-5h10v11H18zm10-5h12v16H28zm12-5h12v21H40z" fill="#232c31"/>
+  <path d="M58 30h82v22H58z" fill="#1c262c"/>
+  <path d="M58 30h82" stroke="#3a4a52" stroke-width="1"/>
+  <path d="M82 2h32v50H82z" fill="#243038" stroke="#8aa0a8" stroke-width="1.4"/>
+  <path d="M87 6h22v42H87z" fill="#f0b56a"/>
+  <path d="M98 6v42M87 18h22M87 30h22M87 42h22" stroke="#ffd7a0" stroke-width="1.2"/>
+  <path d="M82 2h32" stroke="#8aa0a8" stroke-width="1.6"/>
+  <path d="M146 36h12l6-14 6 14h10l7-16 7 16h12l6-13 6 13h12l7-15 7 15h16v16H146z" fill="#222c32"/>
+  <path d="M154 40h22v10h-22zm40 0h28v10h-28z" fill="#1b2429"/>
+  <path d="M160 42h8v5h-8zm40 0h8v5h-8z" fill="#f0b56a"/>
+  <path d="M248 10h3.6v42h-3.6zm28 0h3.6v42h-3.6z" fill="#9aadb3"/>
+  <path d="M240 12h20l-10-10zm28 0h20l-10-10z" fill="#eef2e9"/>
+  <path d="M251.6 20h28" stroke="#9aadb3" stroke-width="1.6"/>
+  <path d="M251.6 27h28" stroke="#9aadb3" stroke-width="1.2"/>
+  <path d="M312 51h30l-6 8h-18z" fill="#ff9b71"/>
+  <path d="M321 44h12v7h-12z" fill="#243038"/>
+  <path d="M327 40v4" stroke="#9aadb3" stroke-width="1.2"/>
+  <path d="M306 56c8 1 20 1 30 0" stroke="#17303c" stroke-width="1.2"/>
+  <path d="M358 46h12v8h-12zm12-6h14v14h-14z" fill="#232c31"/>
+</svg>

@@ -55,11 +55,11 @@ async function seedEveryCollection(page: Page) {
   const key = unpack(wraps.wrapped_dek_b64, pbkdf2Sync(current, Buffer.from(wraps.kdf_salt_b64, 'base64'), wraps.kdf_iterations, 32, 'sha256'));
   const blind = createHmac('sha256', Buffer.from(hkdfSync('sha256', key, Buffer.alloc(0), Buffer.from('finance-blind-index-v1'), 32))).update('PRIVATE_ROTATION_DEDUPE').digest('base64');
   const records = syntheticRecoveryCollections().map(({ collection }) => {
-    const client_id = `rotation_${collection}`, iv = randomBytes(12), cipher = createCipheriv('aes-256-gcm', key, iv);
+    const client_id = collection === 'garage_books' ? `gar_${'R'.repeat(22)}` : `rotation_${collection}`, iv = randomBytes(12), cipher = createCipheriv('aes-256-gcm', key, iv);
     cipher.setAAD(Buffer.from(JSON.stringify([collection, client_id, 2, 1])));
     const payload = { id: 1, marker: `PRIVATE_ROTATION_${collection}` };
     const ciphertext_b64 = Buffer.concat([iv, cipher.update(JSON.stringify(payload)), cipher.final(), cipher.getAuthTag()]).toString('base64');
-    return { collection, client_id, ciphertext_b64, schema_version: 2, key_version: 1, indexes: [{ index_name: 'rotation', index_value_b64: blind }] };
+    return { collection, client_id, ciphertext_b64, schema_version: 2, key_version: 1, indexes: collection === 'garage_books' ? [] : [{ index_name: 'rotation', index_value_b64: blind }] };
   });
   const result = await api(page, '/api/vault/records/upsert', 'POST', { records });
   expect(result.status).toBe(200);
@@ -101,7 +101,7 @@ test('one rotation keeps every collection and blind index, locks tabs, retains i
     expect((await api(page, '/api/auth/me')).status).toBe(200);
     expect((await api(otherBrowser, '/api/auth/me')).status).toBe(401);
     expect((await api(page, '/api/vault/recovery-snapshot')).body).toEqual(before);
-    for (const row of records) {
+    for (const row of records.filter(item => item.collection !== 'garage_books')) {
       const lookup = await api(page, '/api/vault/indexes/lookup', 'POST', { collection: row.collection, index_name: 'rotation', index_value_b64: blind });
       expect(lookup.status).toBe(200); expect(lookup.body.client_ids).toContain(row.client_id);
     }

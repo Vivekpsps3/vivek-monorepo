@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterRenderEffect, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
+import { UiButtonComponent } from '@vivek/ui';
+import { focusControl } from '../town-clock.service';
 import {
   REST_CAMERA,
   SCENE_SCALES,
   movedPastSlop,
   panCamera,
   screenToRoom,
+  visibleSceneId,
   zoomToward,
   type SceneCamera,
 } from '../library-room.scene';
@@ -13,6 +16,7 @@ import {
   gymFaded,
   gymFloorDetail,
   gymFloorHeading,
+  gymFloorId,
   gymFrames,
   gymHit,
   type GymFloorId,
@@ -29,6 +33,7 @@ interface FloorGesture {
 
 @Component({
   selector: 'app-gym-floor',
+  imports: [UiButtonComponent],
   templateUrl: './gym-floor.component.html',
   styleUrl: './gym-floor.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -130,7 +135,7 @@ export class GymFloorComponent {
       const link = id
         ? this.host.nativeElement.querySelector<HTMLElement>(`.objects [data-gym-object="${id}"]`)
         : null;
-      link?.focus();
+      focusControl(link);
     });
   }
 
@@ -174,13 +179,14 @@ export class GymFloorComponent {
     if (!element) return;
     const rect = element.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
+    const painted = visibleSceneId(element, event.clientX, event.clientY, 'data-gym-object');
     const point = screenToRoom(
       { x: event.clientX - rect.left, y: event.clientY - rect.top },
       this.camera(),
       { width: rect.width, height: rect.height },
       GYM_ROOM,
     );
-    const hit = gymHit(point);
+    const hit = painted ? gymFloorId(painted) : gymHit(point);
     if (hit) this.choose(hit);
   }
 

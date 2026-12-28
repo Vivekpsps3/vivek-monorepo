@@ -158,7 +158,7 @@ test('PICK1 an existing trip sends the same Full, Half, and None allocation', as
   });
   await chooseSame(page);
   await page.getByRole('button', { name: 'Save PTO dates' }).click();
-  await expect(page.locator('main [role=status]')).toContainText('Saved');
+  await expect(page.locator('main .save-status')).toContainText('Saved');
   expect(dayAmounts(patched)).toEqual(SAME);
   expect(patched.counts_as_pto).toBe(true);
 });
@@ -217,7 +217,7 @@ test('PICK2 a 390px fractional allocation stays exact through failure and retry'
   await expectFits(page);
   await ptoOption(page, END, 'None').click();
   await page.getByRole('button', { name: 'Save PTO dates' }).click();
-  await expect(page.locator('main [role=status]')).toContainText('Saved');
+  await expect(page.locator('main .save-status')).toContainText('Saved');
   expect(dayAmounts(bodies[0])).toEqual([[START, '0.25'], [MIDDLE, '0.5'], [END, '0.1']]);
   expect(dayAmounts(bodies[1])).toEqual([[START, '0.25'], [MIDDLE, '0.5'], [END, '0']]);
   const saved = await (await request.get('/travel/api/trips/' + trip.id)).json();

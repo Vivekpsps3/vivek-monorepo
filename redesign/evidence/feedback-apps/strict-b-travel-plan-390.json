@@ -1,0 +1,145 @@
+{
+  "url": "http://127.0.0.1:4210/travel/trips/new",
+  "title": "Travel · New trip",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 1668,
+  "overflowX": false,
+  "h1": {
+    "text": "Plan a trip",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 787,
+    "bottom": 844,
+    "h": 57,
+    "label": "Phone"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Travel",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "ui-segmented__option",
+      "text": "Flight/date",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "ui-segmented__option",
+      "text": "Calendar booking",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "ui-segmented__option ui-segmented__option--checked",
+      "text": "Manual",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 9,
+  "uiBtnCount": 9,
+  "cuts": 0,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "text": "Plan a trip",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Time off",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "div",
+      "cls": "pto-dates",
+      "text": "",
+      "font": "Source Sans 3",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "input",
+      "type": "input",
+      "label": "Destination city (required)",
+      "value": "",
+      "empty": true,
+      "y": 436,
+      "bottom": 486,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "date",
+      "label": "Departure date (required)",
+      "value": "",
+      "empty": true,
+      "y": 567,
+      "bottom": 619,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "date",
+      "label": "Return date (required)",
+      "value": "",
+      "empty": true,
+      "y": 699,
+      "bottom": 751,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city (required)\n\nDeparture date (required)\n\nReturn date (required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nHub\nApps\nAdd\nFind\nSections"
+}

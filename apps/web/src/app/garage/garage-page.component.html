@@ -1,0 +1,807 @@
+<main class="garage soundings-page" [attr.data-garage-state]="phase()" aria-labelledby="garage-title">
+  <ui-page-header title="Garage" titleId="garage-title" [subtitle]="headerSubtitle()">
+    @if (headerAdd()) {
+      <ui-button
+        uiPageActions
+        [variant]="selected() ? 'secondary' : 'primary'"
+        [disabled]="atCap()"
+        [describedBy]="atCap() ? 'garage-cap' : undefined"
+        (clicked)="startAdd()"
+        data-garage-add
+      >Add vehicle</ui-button>
+    }
+  </ui-page-header>
+
+  @if (phase() === 'loading') {
+    <ui-state state="loading" thing="Garage" />
+  } @else if (phase() === 'locked') {
+    <section class="garage-gate" role="status">
+      <h2>Vault locked</h2>
+      <p>Unlock to open Garage.</p>
+      <a class="btn btn-primary garage-gate__action" routerLink="/finance/vault/unlock" [queryParams]="returnQuery()">Unlock</a>
+    </section>
+  } @else if (phase() === 'absent') {
+    <section class="garage-gate" role="status">
+      <h2>Vault needed</h2>
+      <p>Set up the vault before Garage can open.</p>
+      <a class="btn btn-primary garage-gate__action" routerLink="/finance/vault/setup" [queryParams]="returnQuery()">Set up vault</a>
+    </section>
+  } @else if (phase() === 'expired') {
+    <ui-state state="expired" thing="Garage" next="/garage" />
+  } @else if (phase() === 'unavailable') {
+    <ui-state state="unavailable" thing="Garage" (retry)="retry()" />
+  } @else if (phase() === 'missing') {
+    <section class="garage-gate" role="status">
+      <h2>Entry unavailable</h2>
+      <p>That vehicle is not in this Garage.</p>
+      <a class="btn btn-secondary garage-gate__action" routerLink="/garage">Back to Garage</a>
+    </section>
+  } @else if (registerOpen()) {
+    @if (phase() === 'incomplete') {
+      <p class="garage-notice garage-notice--caution" role="status">
+        {{ unreadable() }} vehicle {{ unreadable() === 1 ? 'book is' : 'books are' }} unreadable. Those records were kept.
+      </p>
+    }
+    @if (nearCap()) {
+      <p class="garage-notice" id="garage-cap" role="status">{{ usage() }} of 12 vehicle books used.</p>
+    }
+    @if (atCap() && !nearCap()) {
+      <p class="garage-notice" id="garage-cap" role="status">Garage is limited to 12 vehicle books.</p>
+    }
+
+    @if (adding()) {
+      <form class="garage-form soundings-form" (submit)="$event.preventDefault(); save()" novalidate [attr.aria-busy]="busy()">
+        <div class="garage-form__intro">
+          <h2>Add vehicle</h2>
+          <p class="garage-help">Name, distance unit, currency and home time zone are required. Mileage can wait.</p>
+        </div>
+        <ui-field label="Vehicle name" [required]="true" [error]="errors().name ?? null">
+          <input uiFieldControl id="garage-name" name="name" type="text" maxlength="60" autocomplete="off"
+            [value]="draft().name" (input)="patch('name', $any($event.target).value)" />
+        </ui-field>
+        <ui-field label="Distance" [required]="true" [error]="errors().distanceUnit ?? null">
+          <select uiFieldControl id="garage-unit" name="distanceUnit"
+            [value]="draft().distanceUnit" (change)="patch('distanceUnit', $any($event.target).value)">
+            <option value="mi">Miles</option>
+            <option value="km">Kilometres</option>
+          </select>
+        </ui-field>
+        <ui-field label="Currency" [required]="true" hint="Three-letter code" [error]="errors().currency ?? null">
+          <input uiFieldControl id="garage-currency" name="currency" type="text" maxlength="3" autocomplete="off"
+            [value]="draft().currency" (input)="patch('currency', $any($event.target).value)" />
+        </ui-field>
+        <ui-field label="Home time zone" [required]="true" [error]="errors().zone ?? null">
+          <input uiFieldControl id="garage-zone" name="zone" type="text" autocomplete="off"
+            [value]="draft().zone" (input)="patch('zone', $any($event.target).value)" />
+        </ui-field>
+        <ui-button
+          variant="secondary"
+          type="button"
+          [ariaExpanded]="detailsOpen()"
+          [ariaControls]="'garage-details'"
+          (clicked)="detailsOpen.set(!detailsOpen())"
+        >
+          {{ detailsOpen() ? 'Hide vehicle details' : 'Vehicle details' }}
+        </ui-button>
+        @if (detailsOpen()) {
+          <div class="garage-details" id="garage-details">
+            <ui-field label="Year" [optional]="true" [error]="errors().year ?? null">
+              <input uiFieldControl id="garage-year" name="year" type="text" inputmode="numeric"
+                [value]="draft().year" (input)="patch('year', $any($event.target).value)" />
+            </ui-field>
+            <ui-field label="Make" [optional]="true">
+              <input uiFieldControl id="garage-make" autocomplete="off" [value]="draft().make" (input)="patch('make', $any($event.target).value)" />
+            </ui-field>
+            <ui-field label="Model" [optional]="true">
+              <input uiFieldControl id="garage-model" autocomplete="off" [value]="draft().model" (input)="patch('model', $any($event.target).value)" />
+            </ui-field>
+            <ui-field label="Trim" [optional]="true">
+              <input uiFieldControl id="garage-trim" autocomplete="off" [value]="draft().trim" (input)="patch('trim', $any($event.target).value)" />
+            </ui-field>
+            <ui-field label="Powertrain" [optional]="true">
+              <input uiFieldControl id="garage-powertrain" autocomplete="off" [value]="draft().powertrain" (input)="patch('powertrain', $any($event.target).value)" />
+            </ui-field>
+            <ui-field label="Acquired" [optional]="true" [hint]="civilHint(draft().acquiredOn)" [error]="errors().acquiredOn ?? null">
+              <input uiFieldControl id="garage-acquired" type="date"
+                [value]="draft().acquiredOn" (input)="patch('acquiredOn', $any($event.target).value)" />
+            </ui-field>
+            <ui-field label="Plate" [optional]="true">
+              <input uiFieldControl id="garage-plate" [type]="revealPlate() ? 'text' : 'password'" autocomplete="off"
+                [value]="draft().plate" (input)="patch('plate', $any($event.target).value)" />
+            </ui-field>
+            <ui-button variant="ghost" type="button" (clicked)="revealPlate.set(!revealPlate())">
+              {{ revealPlate() ? 'Hide plate' : 'Reveal plate' }}
+            </ui-button>
+            <ui-field label="VIN" [optional]="true" hint="Not required">
+              <input uiFieldControl id="garage-vin" [type]="revealVin() ? 'text' : 'password'" autocomplete="off"
+                [value]="draft().vin" (input)="patch('vin', $any($event.target).value)" />
+            </ui-field>
+            <ui-button variant="ghost" type="button" (clicked)="revealVin.set(!revealVin())">
+              {{ revealVin() ? 'Hide VIN' : 'Reveal VIN' }}
+            </ui-button>
+            <ui-field label="Note" [optional]="true">
+              <textarea uiFieldControl id="garage-note" rows="3"
+                [value]="draft().note" (input)="patch('note', $any($event.target).value)"></textarea>
+            </ui-field>
+          </div>
+        }
+        @if (warning()) { <p class="garage-notice" role="status">{{ warning() }}</p> }
+        @if (formError()) { <p class="garage-error" role="alert">{{ formError() }}</p> }
+        <div class="garage-actions garage-actions--commit">
+          <ui-button variant="secondary" type="button" (clicked)="cancelAdd()">Cancel</ui-button>
+          <ui-button variant="primary" type="submit" [busy]="busy()" [disabled]="busy() || atCap()">
+            {{ uncertain() ? 'Refresh and retry' : 'Save vehicle' }}
+          </ui-button>
+        </div>
+      </form>
+    } @else if (phase() === 'empty') {
+      <ui-empty-state title="Add your first vehicle" message="A name is enough to start. Mileage can wait.">
+        <ui-button variant="primary" data-garage-add (clicked)="startAdd()">Add vehicle</ui-button>
+      </ui-empty-state>
+    } @else {
+      <div
+        class="garage-register"
+        [class.garage-register--split]="books().length > 0"
+        [class.garage-register--vehicle]="!!selected()"
+      >
+        @if (listedBooks().length || archivedBooks().length) {
+          <nav class="garage-index" aria-label="Vehicles">
+            <h2 class="garage-index__title">{{ showArchived() ? 'Archived vehicles' : 'Vehicles' }}</h2>
+            @if ((listedBooks().length > 1 || books().length > 1) && selectedId()) {
+              <a class="garage-all" routerLink="/garage">All vehicles</a>
+            }
+            @if (!activeBooks().length && archivedBooks().length && !showArchived()) {
+              <p class="garage-help">No active vehicles remain.</p>
+              <ui-button variant="secondary" type="button" (clicked)="showArchived.set(true)">View archived</ui-button>
+            }
+            @if (showArchived()) {
+              <ui-button variant="ghost" type="button" (clicked)="showArchived.set(false)">View active</ui-button>
+            } @else if (archivedBooks().length && activeBooks().length) {
+              <ui-button variant="ghost" type="button" (clicked)="showArchived.set(true)">View archived</ui-button>
+            }
+            @if (!selectedId() && !showArchived() && activeBooks().length > 1) {
+              @for (group of fleetGroups(); track group.band; let firstGroup = $first) {
+                <h3 class="garage-index__title">{{ group.band }}</h3>
+                <ul class="garage-list">
+                  @for (entry of group.entries; track entry.clientId; let first = $first) {
+                    <li>
+                      <a class="garage-list__link" [routerLink]="['/garage']" [queryParams]="{ v: entry.clientId }">
+                        <span class="garage-list__name">{{ entry.book.vehicle.name }}</span>
+                        <span class="garage-list__meta">{{ vehicleMeta(entry) }}</span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
+            } @else {
+              <ul class="garage-list">
+                @for (entry of listedBooks(); track entry.clientId; let first = $first) {
+                  <li>
+                    <a
+                      class="garage-list__link"
+                      [routerLink]="['/garage']"
+                      [queryParams]="{ v: entry.clientId }"
+                      [attr.aria-current]="selectedId() === entry.clientId ? 'page' : null"
+                    >
+                      <span class="garage-list__name">{{ entry.book.vehicle.name }}</span>
+                      <span class="garage-list__meta">{{ vehicleMeta(entry) }}</span>
+                    </a>
+                    @if (selectedId() === entry.clientId) {
+                      <span class="soundings-cut garage-cut garage-cut--index" aria-hidden="true"></span>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </nav>
+        } @else {
+          <p class="garage-help">No readable vehicles are available. Unreadable books were kept.</p>
+        }
+
+        @if (selected(); as current) {
+          <section class="garage-vehicle" aria-labelledby="garage-vehicle-name">
+            <p class="garage-vehicle__eyebrow">Vehicle</p>
+            <h2 id="garage-vehicle-name">{{ current.book.vehicle.name }}</h2>
+            <span class="soundings-cut garage-cut" aria-hidden="true"></span>
+            <nav class="garage-tabs" aria-label="Vehicle sections">
+              <a
+                class="garage-tabs__link"
+                [routerLink]="['/garage']"
+                [queryParams]="{ v: current.clientId }"
+                [attr.aria-current]="selectedTab() === 'overview' ? 'page' : null"
+              >Overview</a>
+              <a
+                class="garage-tabs__link"
+                [routerLink]="['/garage']"
+                [queryParams]="{ v: current.clientId, tab: 'schedule' }"
+                [attr.aria-current]="selectedTab() === 'schedule' ? 'page' : null"
+              >Schedule</a>
+              <a
+                class="garage-tabs__link"
+                [routerLink]="['/garage']"
+                [queryParams]="{ v: current.clientId, tab: 'history' }"
+                [attr.aria-current]="selectedTab() === 'history' ? 'page' : null"
+              >History</a>
+            </nav>
+            <section class="garage-odometer" aria-labelledby="garage-odometer-title">
+              <h3 id="garage-odometer-title">Odometer</h3>
+              @if (lastReading(current.book); as latest) {
+                <p class="garage-odometer__date">
+                  <time [attr.datetime]="latest.measuredOn">{{ formatCivil(latest.measuredOn) }}</time>
+                </p>
+                <p class="garage-odometer__last">{{ formatGauge(latest) }}</p>
+                <p class="garage-help">This is the last recorded measurement, not a new observation.</p>
+                @if (comparableDistance(current.book, latest); as continuous) {
+                  <p class="garage-help">Comparable distance {{ continuous }} {{ current.book.vehicle.distanceUnit }}.</p>
+                } @else if (current.book.meterSegments.length > 1) {
+                  <p class="garage-help">Comparable distance stays unknown across the meter gap.</p>
+                }
+              } @else {
+                <p class="garage-help">No odometer reading yet.</p>
+              }
+              @if (continuityGap(current.book); as gap) {
+                <p class="garage-notice garage-notice--caution" role="status">
+                  Meter replaced on {{ formatCivil(gap.startOn) }}. Continuity stays unknown until a closing reading is supplied.
+                </p>
+                @if (!readingEditor() && !isArchived(current)) {
+                  <ui-button variant="secondary" type="button" (clicked)="startClosing(gap.id)">Add closing reading</ui-button>
+                }
+              }
+              @if (current.book.meterSegments.length > 1 && !readingEditor() && !isArchived(current)) {
+                <ui-button variant="secondary" type="button" (clicked)="undoReplacement()">Reverse replacement</ui-button>
+              }
+              @if (readingFormError() && !readingEditor()) {
+                <p class="garage-error" role="alert">{{ readingFormError() }}</p>
+              }
+              @if (isArchived(current)) {
+                <p class="garage-notice" role="status">Archived on {{ formatCivil(current.book.vehicle.archivedOn!) }}. History is read-only.</p>
+              } @else if (!readingEditor() && !visitOpen()) {
+                <div class="garage-actions garage-actions--commit">
+                  <ui-button variant="primary" type="button" data-garage-add-reading (clicked)="startAddReading()">
+                    {{ lastReading(current.book) ? 'Update reading' : 'Add reading' }}
+                  </ui-button>
+                  <ui-button variant="secondary" type="button" (clicked)="startVisit()">Log service</ui-button>
+                  @if (current.book.readings.length) {
+                    <ui-button variant="secondary" type="button" (clicked)="startReplacement()">Record meter replacement</ui-button>
+                  }
+                </div>
+              }
+            </section>
+
+            @if (readingEditor() === 'add' || readingEditor() === 'edit' || readingEditor() === 'close') {
+              <form class="garage-form garage-form--reading soundings-form" data-editing="reading" (submit)="$event.preventDefault(); saveReading()" novalidate [attr.aria-busy]="busy()">
+                <div class="garage-form__intro">
+                  <h3>{{ readingEditor() === 'edit' ? 'Edit reading' : readingEditor() === 'close' ? 'Closing reading' : 'Add reading' }}</h3>
+                  <p class="garage-help" id="garage-reading-vehicle">{{ current.book.vehicle.name }}</p>
+                  @if (lastReadingContext(current.book); as context) {
+                    <p class="garage-help" id="garage-last-reading">{{ context }} Shown as context only.</p>
+                  }
+                  <p class="garage-help">Today in this vehicle’s time zone is {{ formatCivil(vehicleToday(current)) }}.</p>
+                </div>
+                <ui-field label="Reading date" [required]="true" [hint]="civilHint(readingDraft().measuredOn)" [error]="readingErrors().measuredOn ?? null">
+                  <input uiFieldControl id="garage-reading-date" type="date"
+                    [value]="readingDraft().measuredOn" (input)="patchReading('measuredOn', $any($event.target).value)" />
+                </ui-field>
+                <ui-field label="Odometer" [required]="true" [hint]="unitLabel(readingDraft().unit)" [error]="readingErrors().value ?? null">
+                  <input uiFieldControl id="garage-reading-value" inputmode="decimal" autocomplete="off"
+                    [attr.aria-describedby]="lastReadingContext(current.book) ? 'garage-last-reading' : null"
+                    [value]="readingDraft().value" (input)="patchReading('value', $any($event.target).value)" />
+                </ui-field>
+                @if (readingCorrections().length) {
+                  <div class="garage-corrections" role="group" aria-label="Correct this reading">
+                    @for (correction of readingCorrections(); track correction.label) {
+                      <ui-button variant="secondary" type="button" (clicked)="applyCorrection(correction)">{{ correction.label }}</ui-button>
+                    }
+                  </div>
+                }
+                @if (readingEditor() !== 'edit') {
+                  <ui-field label="Unit" [required]="true" [error]="readingErrors().unit ?? null">
+                    <select uiFieldControl id="garage-reading-unit"
+                      [value]="readingDraft().unit" (change)="patchReading('unit', $any($event.target).value)">
+                      <option value="mi">Miles</option>
+                      <option value="km">Kilometres</option>
+                    </select>
+                  </ui-field>
+                } @else {
+                  <p class="garage-help">Saved unit: {{ unitLabel(readingDraft().unit) }}. A reading keeps its original unit.</p>
+                }
+                @if (conflictText()) { <p class="garage-notice garage-notice--caution" role="status">{{ conflictText() }}</p> }
+                @if (readingFormError()) { <p class="garage-error" role="alert">{{ readingFormError() }}</p> }
+                <div class="garage-commit">
+                  <button class="btn btn-secondary" type="button" data-edit-cancel (click)="cancelReadingEditor()">Cancel</button>
+                  <button class="btn btn-primary" type="submit" data-edit-commit [disabled]="busy()" [attr.aria-busy]="busy() ? 'true' : null">
+                    {{ readingUncertain() ? 'Refresh and retry' : conflictText() ? 'Reapply reading' : 'Save reading' }}
+                  </button>
+                </div>
+              </form>
+            }
+
+            @if (readingEditor() === 'replace') {
+              <form class="garage-form garage-form--reading soundings-form" data-editing="replacement" (submit)="$event.preventDefault(); saveReading()" novalidate [attr.aria-busy]="busy()">
+                <div class="garage-form__intro">
+                  <h3>Record meter replacement</h3>
+                  <p class="garage-help" id="garage-replace-vehicle">{{ current.book.vehicle.name }}</p>
+                  @if (lastReadingContext(current.book); as context) {
+                    <p class="garage-help">{{ context }} Shown as context only.</p>
+                  }
+                </div>
+                <ui-field label="Replacement date" [required]="true" [hint]="civilHint(replacementDraft().measuredOn)" [error]="readingErrors().measuredOn ?? null">
+                  <input uiFieldControl id="garage-replace-date" type="date"
+                    [value]="replacementDraft().measuredOn" (input)="patchReplacement('measuredOn', $any($event.target).value)" />
+                </ui-field>
+                <ui-field label="Previous closing reading" [optional]="true" hint="Leave blank if the old meter’s last gauge is unknown"
+                  [error]="readingErrors().closingValue ?? null">
+                  <input uiFieldControl id="garage-replace-closing" inputmode="decimal" autocomplete="off"
+                    [value]="replacementDraft().closingValue" (input)="patchReplacement('closingValue', $any($event.target).value)" />
+                </ui-field>
+                <ui-field label="Closing unit" [optional]="true" [error]="readingErrors().closingUnit ?? null">
+                  <select uiFieldControl id="garage-replace-closing-unit"
+                    [value]="replacementDraft().closingUnit" (change)="patchReplacement('closingUnit', $any($event.target).value)">
+                    <option value="mi">Miles</option>
+                    <option value="km">Kilometres</option>
+                  </select>
+                </ui-field>
+                <ui-field label="New opening reading" [required]="true" [error]="readingErrors().openingValue ?? null">
+                  <input uiFieldControl id="garage-replace-opening" inputmode="decimal" autocomplete="off"
+                    [value]="replacementDraft().openingValue" (input)="patchReplacement('openingValue', $any($event.target).value)" />
+                </ui-field>
+                @if (readingCorrections().length) {
+                  <div class="garage-corrections" role="group" aria-label="Correct this reading">
+                    @for (correction of readingCorrections(); track correction.label) {
+                      <ui-button variant="secondary" type="button" (clicked)="applyCorrection(correction)">{{ correction.label }}</ui-button>
+                    }
+                  </div>
+                }
+                <ui-field label="Opening unit" [required]="true" [error]="readingErrors().openingUnit ?? null">
+                  <select uiFieldControl id="garage-replace-opening-unit"
+                    [value]="replacementDraft().openingUnit" (change)="patchReplacement('openingUnit', $any($event.target).value)">
+                    <option value="mi">Miles</option>
+                    <option value="km">Kilometres</option>
+                  </select>
+                </ui-field>
+                @if (conflictText()) { <p class="garage-notice garage-notice--caution" role="status">{{ conflictText() }}</p> }
+                @if (readingFormError()) { <p class="garage-error" role="alert">{{ readingFormError() }}</p> }
+                <div class="garage-commit">
+                  <button class="btn btn-secondary" type="button" data-edit-cancel (click)="cancelReadingEditor()">Cancel</button>
+                  <button class="btn btn-primary" type="submit" data-edit-commit [disabled]="busy()" [attr.aria-busy]="busy() ? 'true' : null">
+                    {{ readingUncertain() ? 'Refresh and retry' : 'Save replacement' }}
+                  </button>
+                </div>
+              </form>
+            }
+
+            <dl class="garage-facts">
+              <div>
+                <dt>Distance</dt>
+                <dd>{{ unitLabel(current.book.vehicle.distanceUnit) }}</dd>
+              </div>
+              <div>
+                <dt>Currency</dt>
+                <dd>{{ current.book.vehicle.currency }}</dd>
+              </div>
+              <div>
+                <dt>Home time zone</dt>
+                <dd>{{ current.book.vehicle.zone }}</dd>
+              </div>
+              @for (fact of optionalFacts(current.book.vehicle); track fact.label) {
+                <div>
+                  <dt>{{ fact.label }}</dt>
+                  <dd>{{ fact.value }}</dd>
+                </div>
+              }
+              @if (current.book.vehicle.plate) {
+                <div>
+                  <dt>Plate</dt>
+                  <dd class="garage-secret">
+                    <span>{{ revealSavedPlate() ? current.book.vehicle.plate : 'Hidden' }}</span>
+                    <ui-button variant="ghost" type="button" (clicked)="revealSavedPlate.set(!revealSavedPlate())">
+                      {{ revealSavedPlate() ? 'Hide plate' : 'Reveal plate' }}
+                    </ui-button>
+                  </dd>
+                </div>
+              }
+              @if (current.book.vehicle.vin) {
+                <div>
+                  <dt>VIN</dt>
+                  <dd class="garage-secret">
+                    <span>{{ revealSavedVin() ? current.book.vehicle.vin : 'Hidden' }}</span>
+                    <ui-button variant="ghost" type="button" (clicked)="revealSavedVin.set(!revealSavedVin())">
+                      {{ revealSavedVin() ? 'Hide VIN' : 'Reveal VIN' }}
+                    </ui-button>
+                  </dd>
+                </div>
+              }
+            </dl>
+
+            @if (selectedTab() === 'overview' && orderedReadings(current.book).length) {
+              <section class="garage-readings" aria-labelledby="garage-readings-title">
+                <h3 id="garage-readings-title">Readings</h3>
+                <ul class="garage-reading-list">
+                  @for (reading of displayReadings(current.book); track reading.id) {
+                    <li class="garage-reading">
+                      <div>
+                        <p class="garage-reading__value">{{ formatGauge(reading) }}</p>
+                        <p class="garage-list__meta">{{ formatCivil(reading.measuredOn) }}</p>
+                      </div>
+                      @if (!isArchived(current)) {
+                        <div class="garage-actions">
+                          <ui-button variant="secondary" type="button" (clicked)="startEditReading(reading.id)">Edit</ui-button>
+                          <ui-button variant="danger-ghost" type="button" (clicked)="deleteReading(reading.id)">Remove</ui-button>
+                        </div>
+                      }
+                    </li>
+                  }
+                </ul>
+                @if (orderedReadings(current.book).length > 2 && !showAllReadings()) {
+                  <ui-button variant="ghost" type="button" (clicked)="showAllReadings.set(true)">
+                    Show all {{ orderedReadings(current.book).length }} readings
+                  </ui-button>
+                }
+              </section>
+            }
+
+            @if (selectedTab() === 'overview' && upcomingTasks(current).length) {
+              <section class="garage-upcoming" aria-labelledby="garage-upcoming-title">
+                <h3 id="garage-upcoming-title">Coming up</h3>
+                <ul class="garage-reading-list">
+                  @for (row of upcomingTasks(current); track row.taskId) {
+                    <li class="garage-reading">
+                      <div>
+                        <p class="garage-reading__value">{{ row.name }}</p>
+                        <p class="garage-list__meta">{{ row.summary }}</p>
+                      </div>
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+            @if (selectedTab() === 'overview' && latestVisit(current); as visit) {
+              <p class="garage-help">Latest visit {{ formatCivil(visit.performedOn) }} · {{ visit.items[0].label }}</p>
+            }
+
+            @if (visitOpen()) {
+              <form class="garage-form garage-form--reading soundings-form" data-editing="visit" (submit)="$event.preventDefault(); saveVisit()" novalidate [attr.aria-busy]="busy()">
+                <div class="garage-form__intro">
+                  <h3>Log service</h3>
+                  <p class="garage-help">Today in this vehicle’s time zone is {{ formatCivil(vehicleToday(current)) }}. Choose the work that was done.</p>
+                </div>
+                <ui-field label="Visit date" [required]="true" [hint]="civilHint(visitDraft().performedOn)" [error]="visitErrors().performedOn ?? null">
+                  <input uiFieldControl id="garage-visit-date" type="date"
+                    [value]="visitDraft().performedOn" (input)="patchVisit('performedOn', $any($event.target).value)" />
+                </ui-field>
+                <ui-field label="Visit reading" [optional]="visitDraft().readingUnknown" [hint]="unitLabel(current.book.vehicle.distanceUnit)" [error]="visitErrors().readingValue ?? null">
+                  <input uiFieldControl id="garage-visit-reading" inputmode="decimal" autocomplete="off"
+                    [disabled]="visitDraft().readingUnknown"
+                    [value]="visitDraft().readingValue" (input)="patchVisit('readingValue', $any($event.target).value)" />
+                </ui-field>
+                <label class="garage-help">
+                  <input type="checkbox" [checked]="visitDraft().readingUnknown" (change)="patchVisit('readingUnknown', $any($event.target).checked)" />
+                  Reading unknown
+                </label>
+                <fieldset class="garage-visit-tasks">
+                  <legend>Work done</legend>
+                  @for (task of current.book.tasks; track task.id) {
+                    @if (task.status !== 'archived') {
+                      <label>
+                        <input type="checkbox" [checked]="visitDraft().taskIds.includes(task.id)"
+                          (change)="toggleVisitTask(task.id, $any($event.target).checked)" />
+                        {{ task.name }}
+                      </label>
+                    }
+                  }
+                </fieldset>
+                <ui-field label="Custom work" [optional]="true" [error]="visitErrors().items ?? null">
+                  <input uiFieldControl id="garage-visit-custom" maxlength="80" autocomplete="off"
+                    [value]="visitDraft().customLabel" (input)="patchVisit('customLabel', $any($event.target).value)" />
+                </ui-field>
+                <ui-field label="Shop or DIY" [required]="true">
+                  <select uiFieldControl id="garage-visit-kind"
+                    [value]="visitDraft().kind" (change)="patchVisit('kind', $any($event.target).value)">
+                    <option value="shop">Shop</option>
+                    <option value="diy">DIY</option>
+                  </select>
+                </ui-field>
+                <ui-field label="Shop" [optional]="true">
+                  <input uiFieldControl id="garage-visit-shop" maxlength="80" autocomplete="off"
+                    [value]="visitDraft().shop" (input)="patchVisit('shop', $any($event.target).value)" />
+                </ui-field>
+                <ui-field label="Invoice" [optional]="true">
+                  <input uiFieldControl id="garage-visit-invoice" maxlength="80" autocomplete="off"
+                    [value]="visitDraft().invoice" (input)="patchVisit('invoice', $any($event.target).value)" />
+                </ui-field>
+                <ui-field label="Amount" [optional]="true" [hint]="current.book.vehicle.currency" [error]="visitErrors().amount ?? null">
+                  <input uiFieldControl id="garage-visit-amount" inputmode="decimal" autocomplete="off"
+                    [value]="visitDraft().amount" (input)="patchVisit('amount', $any($event.target).value)" />
+                </ui-field>
+                <ui-field label="Notes" [optional]="true" [error]="visitErrors().note ?? null">
+                  <input uiFieldControl id="garage-visit-note" maxlength="2000" autocomplete="off"
+                    [value]="visitDraft().note" (input)="patchVisit('note', $any($event.target).value)" />
+                </ui-field>
+                @for (line of visitPreview(current); track line) {
+                  <p class="garage-notice" role="status">{{ line }}</p>
+                }
+                @if (visitDuplicate()) {
+                  <p class="garage-notice garage-notice--caution" role="status">{{ visitDuplicate() }}</p>
+                  <ui-button variant="secondary" type="button" (clicked)="saveVisit(true)">Save anyway</ui-button>
+                }
+                @if (visitFormError()) { <p class="garage-error" role="alert">{{ visitFormError() }}</p> }
+                <div class="garage-commit">
+                  <button class="btn btn-secondary" type="button" data-edit-cancel (click)="cancelVisit()">Cancel</button>
+                  <button class="btn btn-primary" type="submit" data-edit-commit [disabled]="busy()">Save visit</button>
+                </div>
+              </form>
+            }
+
+            @if (selectedTab() === 'overview' && !reminderOpen() && !readingEditor() && !isArchived(current)) {
+              <ui-button class="garage-add-reminder" variant="secondary" type="button" (clicked)="startAddReminder()">Add reminder</ui-button>
+            }
+            @if (selectedTab() === 'schedule' || reminderOpen()) {
+            <section class="garage-schedule" aria-labelledby="garage-schedule-title">
+              <h3 id="garage-schedule-title">Schedule</h3>
+              @if (isArchived(current)) {
+                <p class="garage-help">Archived vehicles leave the active schedule. History stays in the book.</p>
+              } @else if (!scheduleRows(current).length && !pausedTasks(current).length && !archivedTasks(current).length && !reminderOpen()) {
+                <p class="garage-help">No reminders yet. Intervals stay unset until you enter them.</p>
+              }
+              @if (scheduleRows(current).length) {
+                <ul class="garage-reading-list">
+                  @for (row of scheduleRows(current); track row.taskId) {
+                    <li class="garage-reading">
+                      <div>
+                        <p class="garage-reading__value">{{ row.name }}</p>
+                        <p class="garage-list__meta">{{ row.summary }}</p>
+                        @if (row.sourceReadingOn) {
+                          <p class="garage-list__meta">Source reading {{ formatCivil(row.sourceReadingOn) }}.</p>
+                        }
+                      </div>
+                      @if (!isArchived(current)) {
+                      <div class="garage-actions">
+                        <ui-button variant="secondary" type="button" (clicked)="startEditReminder(row.taskId)">Edit</ui-button>
+                        @if (row.deferredUntil) {
+                          <ui-button variant="secondary" type="button" (clicked)="resumeReminder(row.taskId)">Resume</ui-button>
+                        } @else {
+                          <ui-button variant="secondary" type="button" (clicked)="startDefer(row.taskId)">Defer</ui-button>
+                        }
+                        <ui-button variant="secondary" type="button" (clicked)="setTaskStatus(row.taskId, 'paused')">Pause</ui-button>
+                        <ui-button variant="ghost" type="button" (clicked)="setTaskStatus(row.taskId, 'archived')">Archive</ui-button>
+                      </div>
+                      @if (deferTaskId() === row.taskId) {
+                        <form class="garage-form garage-form--reading soundings-form" data-editing="defer" (submit)="$event.preventDefault(); saveDefer()" novalidate>
+                          <ui-field label="Resume on" [required]="true" [hint]="civilHint(deferOn())">
+                            <input uiFieldControl id="garage-defer-on" type="date"
+                              [value]="deferOn()" (input)="deferOn.set($any($event.target).value)" />
+                          </ui-field>
+                          <div class="garage-commit">
+                            <button class="btn btn-secondary" type="button" data-edit-cancel (click)="deferTaskId.set(null)">Cancel</button>
+                            <button class="btn btn-primary" type="submit" data-edit-commit [disabled]="busy()">Save deferral</button>
+                          </div>
+                        </form>
+                      }
+                      }
+                    </li>
+                  }
+                </ul>
+              }
+              @if (!isArchived(current) && pausedTasks(current).length) {
+                <ul class="garage-reading-list">
+                  @for (task of pausedTasks(current); track task.id) {
+                    <li class="garage-reading">
+                      <div>
+                        <p class="garage-reading__value">{{ task.name }}</p>
+                        <p class="garage-list__meta">Paused. History is kept.</p>
+                      </div>
+                      <div class="garage-actions">
+                        <ui-button variant="secondary" type="button" (clicked)="startEditReminder(task.id)">Edit</ui-button>
+                        <ui-button variant="secondary" type="button" (clicked)="setTaskStatus(task.id, 'active')">Resume</ui-button>
+                        <ui-button variant="ghost" type="button" (clicked)="setTaskStatus(task.id, 'archived')">Archive</ui-button>
+                      </div>
+                    </li>
+                  }
+                </ul>
+              }
+              @if (reminderFormError() && !reminderOpen()) {
+                <p class="garage-error" role="alert">{{ reminderFormError() }}</p>
+              }
+              @if (archivedTasks(current).length) {
+                <ul class="garage-reading-list">
+                  @for (task of archivedTasks(current); track task.id) {
+                    <li class="garage-reading">
+                      <div>
+                        <p class="garage-reading__value">{{ task.name }}</p>
+                        <p class="garage-list__meta">Archived. History is kept.</p>
+                      </div>
+                      @if (!isArchived(current)) {
+                        <div class="garage-actions">
+                          <ui-button variant="secondary" type="button" (clicked)="setTaskStatus(task.id, 'active')">Restore</ui-button>
+                        </div>
+                      }
+                    </li>
+                  }
+                </ul>
+              }
+              @if (reminderOpen()) {
+                <form class="garage-form garage-form--reading soundings-form" data-editing="reminder" (submit)="$event.preventDefault(); saveReminder()" novalidate [attr.aria-busy]="busy()">
+                  <div class="garage-form__intro">
+                    <h3>{{ editingTaskId() ? 'Edit reminder' : 'Add reminder' }}</h3>
+                    <p class="garage-help">Enter only the intervals you want. Nothing is filled in for you.</p>
+                  </div>
+                  <ui-field label="Reminder name" [required]="true" [error]="reminderErrors().name ?? null">
+                    <input uiFieldControl id="garage-reminder-name" maxlength="80" autocomplete="off"
+                      [value]="reminderDraft().name" (input)="patchReminder('name', $any($event.target).value)" />
+                  </ui-field>
+                  <ui-field label="Repeat" [required]="true">
+                    <select uiFieldControl id="garage-reminder-repeat"
+                      [value]="reminderDraft().repeat" (change)="patchReminder('repeat', $any($event.target).value)">
+                      <option value="once">Once</option>
+                      <option value="repeat">Repeat</option>
+                    </select>
+                  </ui-field>
+                  <ui-field label="Calendar months" [optional]="true" [error]="reminderErrors().calendarMonths ?? null">
+                    <input uiFieldControl id="garage-reminder-months" inputmode="numeric" autocomplete="off"
+                      [value]="reminderDraft().calendarMonths" (input)="patchReminder('calendarMonths', $any($event.target).value)" />
+                  </ui-field>
+                  <ui-field label="Distance interval" [optional]="true" [hint]="unitLabel(current.book.vehicle.distanceUnit)" [error]="reminderErrors().distanceValue ?? null">
+                    <input uiFieldControl id="garage-reminder-distance" inputmode="decimal" autocomplete="off"
+                      [value]="reminderDraft().distanceValue" (input)="patchReminder('distanceValue', $any($event.target).value)" />
+                  </ui-field>
+                  <ui-field label="Last service date" [optional]="true" [hint]="civilHint(reminderDraft().baselineOn)" [error]="reminderErrors().baselineOn ?? null">
+                    <input uiFieldControl id="garage-reminder-baseline-on" type="date"
+                      [value]="reminderDraft().baselineOn" (input)="patchReminder('baselineOn', $any($event.target).value)" />
+                  </ui-field>
+                  <ui-field label="Last service reading" [optional]="true" [error]="reminderErrors().baselineValue ?? null">
+                    <input uiFieldControl id="garage-reminder-baseline-value" inputmode="decimal" autocomplete="off"
+                      [value]="reminderDraft().baselineValue" (input)="patchReminder('baselineValue', $any($event.target).value)" />
+                  </ui-field>
+                  <ui-field label="First due date" [optional]="true" [hint]="civilHint(reminderDraft().firstDueOn)" [error]="reminderErrors().firstDueOn ?? null">
+                    <input uiFieldControl id="garage-reminder-first-on" type="date"
+                      [value]="reminderDraft().firstDueOn" (input)="patchReminder('firstDueOn', $any($event.target).value)" />
+                  </ui-field>
+                  <ui-field label="First due reading" [optional]="true" [error]="reminderErrors().firstDueValue ?? null">
+                    <input uiFieldControl id="garage-reminder-first-value" inputmode="decimal" autocomplete="off"
+                      [value]="reminderDraft().firstDueValue" (input)="patchReminder('firstDueValue', $any($event.target).value)" />
+                  </ui-field>
+                  <ui-field label="Date warning lead" [optional]="true" hint="Days" [error]="reminderErrors().leadDays ?? null">
+                    <input uiFieldControl id="garage-reminder-lead-days" inputmode="numeric" autocomplete="off"
+                      [value]="reminderDraft().leadDays" (input)="patchReminder('leadDays', $any($event.target).value)" />
+                  </ui-field>
+                  <ui-field label="Distance warning lead" [optional]="true" [hint]="unitLabel(current.book.vehicle.distanceUnit)" [error]="reminderErrors().leadValue ?? null">
+                    <input uiFieldControl id="garage-reminder-lead-value" inputmode="decimal" autocomplete="off"
+                      [value]="reminderDraft().leadValue" (input)="patchReminder('leadValue', $any($event.target).value)" />
+                  </ui-field>
+                  @if (reminderPreview(current); as preview) {
+                    <p class="garage-notice" role="status">{{ preview.summary }}</p>
+                  }
+                  @if (reminderFormError()) { <p class="garage-error" role="alert">{{ reminderFormError() }}</p> }
+                  <div class="garage-commit">
+                    <button class="btn btn-secondary" type="button" data-edit-cancel (click)="cancelReminder()">Cancel</button>
+                    <button class="btn btn-primary" type="submit" data-edit-commit [disabled]="busy()">Save reminder</button>
+                  </div>
+                </form>
+              } @else if (!readingEditor() && !isArchived(current)) {
+                <ui-button variant="secondary" type="button" (clicked)="startAddReminder()">Add reminder</ui-button>
+              }
+            </section>
+            }
+            @if (selectedTab() === 'history') {
+              <section class="garage-history" aria-labelledby="garage-history-title">
+                <h3 id="garage-history-title">History</h3>
+                <div class="garage-history-filters">
+                  <ui-field label="Year" [optional]="true">
+                    <select uiFieldControl id="garage-history-year" [value]="historyYear()" (change)="historyYear.set($any($event.target).value); historyPage.set(0)">
+                      <option value="all">All years</option>
+                      @for (year of historyYears(current); track year) {
+                        <option [value]="year">{{ year }}</option>
+                      }
+                    </select>
+                  </ui-field>
+                  <ui-field label="Kind" [optional]="true">
+                    <select uiFieldControl id="garage-history-kind" [value]="historyKind()" (change)="setHistoryKind($any($event.target).value)">
+                      <option value="all">All records</option>
+                      <option value="reading">Readings</option>
+                      <option value="service">Service</option>
+                    </select>
+                  </ui-field>
+                  <ui-field label="Category" [optional]="true">
+                    <select uiFieldControl id="garage-history-category" [value]="historyCategory()" (change)="historyCategory.set($any($event.target).value); historyPage.set(0)">
+                      <option value="all">All categories</option>
+                      @for (category of historyCategories(current); track category) {
+                        <option [value]="category">{{ category }}</option>
+                      }
+                    </select>
+                  </ui-field>
+                  <ui-field label="Find in history" [optional]="true">
+                    <input uiFieldControl id="garage-history-query" autocomplete="off"
+                      [value]="historyQuery()" (input)="historyQuery.set($any($event.target).value); historyPage.set(0)" />
+                  </ui-field>
+                  @if (historyFiltersActive()) {
+                    <ui-button variant="ghost" type="button" (clicked)="clearHistoryFilters()">Clear filters</ui-button>
+                  }
+                </div>
+                @if (!filteredHistory(current).length) {
+                  <p class="garage-help">{{ historyRowsEmpty(current) ? 'No readings or service visits yet.' : 'No records match these filters.' }}</p>
+                } @else {
+                  <ul class="garage-reading-list">
+                    @for (row of pagedHistory(current); track row.id) {
+                      <li class="garage-reading">
+                        <div>
+                          <p class="garage-reading__value">{{ row.title }}</p>
+                          <p class="garage-list__meta">{{ row.kind === 'reading' ? 'Reading' : 'Service' }} · {{ row.meta }}</p>
+                        </div>
+                        @if (row.visit; as visit) {
+                          @if (!isArchived(current)) {
+                            <div class="garage-actions">
+                              @for (item of visit.items; track $index) {
+                                <ui-button variant="danger-ghost" type="button" (clicked)="removeHistoryVisitItem(visit.id, $index)">Remove {{ item.label }}</ui-button>
+                              }
+                              <ui-button variant="danger-ghost" type="button" (clicked)="removeHistoryVisit(visit.id)">Remove visit</ui-button>
+                            </div>
+                          }
+                        }
+                      </li>
+                    }
+                  </ul>
+                  @if (historyPageCount(current) > 1) {
+                    <div class="garage-actions">
+                      <ui-button variant="secondary" type="button" [disabled]="historyPage() === 0" (clicked)="historyPage.set(historyPage() - 1)">Previous</ui-button>
+                      <p class="garage-help">Page {{ historyPage() + 1 }} of {{ historyPageCount(current) }}</p>
+                      <ui-button variant="secondary" type="button" [disabled]="historyPage() + 1 >= historyPageCount(current)" (clicked)="historyPage.set(historyPage() + 1)">Next</ui-button>
+                    </div>
+                  }
+                }
+                @if (canUndoVisit(current)) {
+                  <ui-button variant="secondary" type="button" (clicked)="undoLastVisit()">Undo last visit</ui-button>
+                }
+                @if (visitFormError() && !visitOpen()) { <p class="garage-error" role="alert">{{ visitFormError() }}</p> }
+              </section>
+            }
+            @if (selectedTab() === 'overview') {
+              <section class="garage-archive" aria-labelledby="garage-archive-title">
+                <h3 id="garage-archive-title">{{ isArchived(current) ? 'Archived vehicle' : 'Archive' }}</h3>
+                @if (!isArchived(current)) {
+                  @if (archivePreview()) {
+                    <p class="garage-help">These reminders will leave the active schedule. History stays in the book.</p>
+                    <ul>
+                      @for (task of pendingArchiveTasks(current); track task.id) {
+                        <li>{{ task.name }}</li>
+                      }
+                    </ul>
+                    <ui-field label="Archive date" [required]="true" [hint]="civilHint(archiveOn())">
+                      <input uiFieldControl id="garage-archive-on" type="date"
+                        [value]="archiveOn()" (input)="archiveOn.set($any($event.target).value)" />
+                    </ui-field>
+                    <ui-button variant="secondary" type="button" (clicked)="archiveVehicle()">Confirm archive</ui-button>
+                    <ui-button variant="ghost" type="button" (clicked)="archivePreview.set(false)">Keep active</ui-button>
+                  } @else {
+                    <ui-button variant="secondary" type="button" (clicked)="archiveVehicle()">Archive vehicle</ui-button>
+                  }
+                } @else {
+                  <p class="garage-help">Restore preview uses today’s thresholds from the saved book.</p>
+                  @for (row of restorePreviewRows(current); track row.taskId) {
+                    <p class="garage-list__meta">{{ row.summary }}</p>
+                  }
+                  @if (restorePreview()) {
+                    <ui-button variant="secondary" type="button" (clicked)="restoreVehicle()">Confirm restore</ui-button>
+                    <ui-button variant="ghost" type="button" (clicked)="restorePreview.set(false)">Keep archived</ui-button>
+                  } @else {
+                    <ui-button variant="secondary" type="button" (clicked)="restoreVehicle()">Restore vehicle</ui-button>
+                  }
+                  <ui-field label="Type the vehicle name to remove it" [required]="true">
+                    <input uiFieldControl id="garage-delete-phrase" autocomplete="off"
+                      [value]="deletePhrase()" (input)="deletePhrase.set($any($event.target).value)" />
+                  </ui-field>
+                  <p class="garage-help">{{ deleteImpact(current) }} Permanent removal cannot be undone. Export a backup first if you may need this history.</p>
+                  <ui-button variant="danger" type="button" (clicked)="deleteVehicle()">Remove permanently</ui-button>
+                }
+                @if (readingFormError() && !readingEditor()) {
+                  <p class="garage-error" role="alert">{{ readingFormError() }}</p>
+                }
+              </section>
+            }
+          </section>
+        } @else if (listedBooks().length > 1) {
+          <p class="garage-help garage-choose">Choose a vehicle.</p>
+        }
+      </div>
+    }
+  }
+</main>

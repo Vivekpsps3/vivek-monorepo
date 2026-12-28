@@ -1,0 +1,199 @@
+{
+  "state": "empty",
+  "firstPaint": {
+    "dockTop": 787,
+    "last": {
+      "x": 33,
+      "y": 737,
+      "width": 324,
+      "height": 77,
+      "top": 737,
+      "right": 357,
+      "bottom": 814,
+      "left": 33
+    },
+    "edit": {
+      "x": 198,
+      "y": 753,
+      "width": 61.453125,
+      "height": 44,
+      "top": 753,
+      "right": 259.453125,
+      "bottom": 797,
+      "left": 198
+    },
+    "remove": {
+      "x": 267.453125,
+      "y": 753,
+      "width": 89.546875,
+      "height": 44,
+      "top": 753,
+      "right": 357,
+      "bottom": 797,
+      "left": 267.453125
+    },
+    "hitLast": "12,450 mi",
+    "hitEdit": "Edit",
+    "lastFullyAboveDock": false,
+    "editFullyAboveDock": false,
+    "viewport": {
+      "w": 390,
+      "h": 844
+    },
+    "scrollY": 0,
+    "bodyH": 1265
+  },
+  "editing": {
+    "dockLabel": "Editing",
+    "dockText": "CancelSave reading",
+    "cancelTab": -1,
+    "commitTab": -1,
+    "cancelHidden": "true",
+    "commitHidden": "true",
+    "field": {
+      "top": 347,
+      "bottom": 397,
+      "height": 50
+    },
+    "dockTop": 771,
+    "fieldCovered": false
+  },
+  "tabs": [
+    {
+      "id": "garage-reading-date",
+      "tag": "INPUT",
+      "text": "",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "garage-reading-date",
+      "tag": "INPUT",
+      "text": "",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "garage-reading-date",
+      "tag": "INPUT",
+      "text": "",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "garage-reading-value",
+      "tag": "INPUT",
+      "text": "",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "garage-reading-unit",
+      "tag": "SELECT",
+      "text": "MilesKilometres",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "Edit",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "Remove",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "Cancel",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "Save reading",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "BODY",
+      "text": "Skip to contentVHubHealthFinanceTravelMe",
+      "tabIndex": -1,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "A",
+      "text": "Skip to content",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "A",
+      "text": "V",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "Garage",
+      "tabIndex": 0,
+      "hidden": null
+    },
+    {
+      "id": "",
+      "tag": "BUTTON",
+      "text": "synthetic",
+      "tabIndex": 0,
+      "hidden": null
+    }
+  ],
+  "afterEscape": {
+    "dialogs": [
+      {
+        "type": "confirm",
+        "message": "Discard this reading draft?"
+      }
+    ],
+    "formOpen": 0,
+    "value": null,
+    "dock": "Phone"
+  },
+  "zoom": {
+    "field": {
+      "top": 1652,
+      "bottom": 1752,
+      "height": 100
+    },
+    "dock": {
+      "top": 698,
+      "bottom": 844,
+      "height": 146
+    },
+    "save": {
+      "top": 716,
+      "bottom": 828,
+      "height": 112
+    },
+    "cancel": {
+      "top": 716,
+      "bottom": 828,
+      "height": 112
+    },
+    "fieldFully": false,
+    "saveFully": true,
+    "cancelFully": true,
+    "vh": 844,
+    "vw": 390
+  }
+}

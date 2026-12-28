@@ -1,0 +1,65 @@
+{
+  "url": "http://127.0.0.1:4210/pixels",
+  "title": "Pixels",
+  "h1": "Pixels",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Pixels"
+  },
+  "cutCount": 1,
+  "cuts": [
+    {
+      "text": "",
+      "box": {
+        "x": 710.28125,
+        "y": 457.25,
+        "w": 10,
+        "h": 11
+      }
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [],
+  "dockCovered": [],
+  "toastCovered": [],
+  "clipped": [],
+  "overflowX": false,
+  "vermilion": 0,
+  "vermilionHits": [],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Pixels",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "text": "2026",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "22px",
+      "weight": "650",
+      "line": "33px"
+    },
+    {
+      "tag": "h2",
+      "text": "Selected day",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nSelected day\n\nChoose a day to see its records.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

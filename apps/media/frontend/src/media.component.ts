@@ -16,7 +16,7 @@ export class MediaComponent {
   readonly sections = mediaSections;
   private readonly router = inject(Router);
 
-  /** Collection links keep the open library's compatible query. All items stays clean. */
+  /** Discover keeps the open collection kind. Library stays the mixed view. */
   sectionLinks() {
     return mediaSectionLinks(this.router.url, this.sections);
   }

@@ -33,10 +33,14 @@ function treasuryTile(el: HTMLElement): HTMLElement {
   if (!(tile instanceof HTMLElement)) throw new Error('missing treasury');
   return tile;
 }
-function clinicLink(el: HTMLElement): HTMLAnchorElement {
-  const link = el.querySelector('[data-building="clinic"]');
-  if (!(link instanceof HTMLAnchorElement)) throw new Error('missing clinic');
-  return link;
+function clinicLink(el: HTMLElement): HTMLElement {
+  const host = el.querySelector('[data-building="clinic"]');
+  if (!(host instanceof HTMLElement)) throw new Error('missing clinic');
+  return host;
+}
+function buildingHref(host: HTMLElement): string | null {
+  const link = host instanceof HTMLAnchorElement ? host : host.querySelector('a');
+  return link?.getAttribute('href') ?? null;
 }
 function snapshot(): TownResponse {
   const building = { xp: 0, level: 1, stage: 1 as const, level_xp_start: 0, next_level_xp: 50, today_xp: 0, today_cap: 10, source: 'ok' as const };
@@ -62,6 +66,7 @@ describe('Town page', () => {
     cleared$: null as unknown as Subject<void>,
   };
   beforeEach(() => {
+    document.documentElement.setAttribute('data-motion', 'reduce');
     localStorage.clear();
     response = new Subject();
     created = new Subject();
@@ -94,6 +99,7 @@ describe('Town page', () => {
   afterEach(() => {
     localStorage.removeItem('finance-dek');
     localStorage.removeItem(VAULT_PRESENCE);
+    document.documentElement.removeAttribute('data-motion');
   });
   function render(data?: TownResponse) {
     const fixture = TestBed.createComponent(TownComponent);
@@ -188,6 +194,26 @@ describe('Town page', () => {
     fixture.destroy(); tick(300_000); document.dispatchEvent(new Event('visibilitychange'));
     expect(api.getTown).toHaveBeenCalledTimes(2);
   }));
+
+  it('shows the Today count and next unchecked habit on the Today control', () => {
+    const data = snapshot();
+    data.habits = [{
+      id: 4, name: 'Walk 30 minutes', slot: 0, building_style: 'garden',
+      cadence: { per_week: 7, kind: 'daily', pending: null },
+      created_on: '2026-10-05', archived_on: null, stage: 1, xp: 0, level: 1,
+      level_xp_start: 0, next_level_xp: 50,
+      streak: { unit: 'days', current: 0, best: 0, best_days: 0, best_weeks: 0, rest_day_available: true, rest_used_on: null },
+      week: null, checked_today: false, checked_yesterday: false, can_check_yesterday: false, last7: [],
+    }];
+    data.today = { done: 0, total: 1 };
+    const { el } = render(data);
+    const today = el.querySelector('.today-toggle');
+    expect(today?.textContent).toContain('Today');
+    expect(today?.textContent).toContain('0 of 1 checked');
+    expect(today?.textContent).toContain('Next: Walk 30 minutes');
+    expect(el.querySelector('.today-check')?.textContent).toContain('Check in');
+    expect(el.querySelector('[data-check="4"] button')?.textContent).toContain('Check in');
+  });
 
   it('explains a locked Finance vault on the treasury tile and in Today', () => {
     const { el } = render(snapshot());
@@ -315,7 +341,7 @@ describe('Town page', () => {
     expect(el.querySelector('section[aria-label="Found Terraria-on-Sea"]')).not.toBeNull();
     expect(el.textContent).toContain('Choose a first habit');
     expect(el.textContent).toContain('Read 20 pages');
-    expect(el.querySelector('[data-building="library"][href="/town/library"]')?.textContent).toContain('Library');
+    expect(el.querySelector('[data-building="library"] a[href="/town/library"], [data-building="library"][href="/town/library"]')?.textContent).toContain('Library');
     expect(el.querySelector('a[href="/town/keepsakes"]')?.textContent).toContain('Keepsake shelf');
     expect(el.querySelector('.town-destinations a[href="/town/home/living"]')?.textContent).toContain('Visit Home');
     expect(el.querySelector('.town-destinations a[href="/town/hall"]')?.textContent).toContain('Visit the Hall');
@@ -326,12 +352,12 @@ describe('Town page', () => {
     expect(el.querySelector('a[href="/town/rhythm"]')?.textContent).toContain('Harbor Rhythm');
     const list = el.querySelector('[aria-label="Town buildings"]');
     expect(list?.textContent).toContain('Library');
-    expect(list?.querySelector('[data-building="inn"][href="/travel/terminal"]')?.textContent).toContain('Terminal');
+    expect(list?.querySelector('[data-building="inn"] a[href="/travel/terminal"], [data-building="inn"][href="/travel/terminal"]')?.textContent).toContain('Terminal');
     expect(list?.textContent).toContain('Clinic');
     expect(list?.textContent).toContain('Empty lot');
     expect(el.textContent).toContain('Harbor');
     const clinic = clinicLink(el);
-    expect(clinic.getAttribute('href')).toBe('/town/clinic');
+    expect(buildingHref(clinic)).toBe('/town/clinic');
     expect(clinic.textContent).not.toMatch(/\d/);
   });
 
@@ -350,7 +376,7 @@ describe('Town page', () => {
     expect(clinic().textContent).toContain('Health locked');
     expect(clinic().textContent).not.toMatch(/\d/);
     expect(clinic().querySelector('.building-icon')?.getAttribute('data-stage')).toBe('locked');
-    expect(clinic().getAttribute('href')).toBe('/town/clinic');
+    expect(buildingHref(clinic())).toBe('/town/clinic');
     expect(el.querySelector<HTMLInputElement>('#habit-name')?.value).toBe('Walk 30 minutes');
     release({ state: 'ready', clinic: 2, gym: 1 });
     await flushBudget(fixture);
@@ -436,11 +462,12 @@ describe('Town page', () => {
     expect(clinic.textContent).toContain('Open');
     expect(clinic.textContent).not.toMatch(/\d/);
     expect(clinic.querySelector('.building-icon')?.getAttribute('data-stage')).toBe('2');
-    expect(clinic.getAttribute('href')).toBe('/town/clinic');
-    const gym = el.querySelector('[data-building="gym"]') as HTMLAnchorElement;
-    expect(gym.querySelector('.building-icon')?.getAttribute('data-stage')).toBe('1');
-    expect(gym.getAttribute('href')).toBe('/town/gym');
-    expect(gym.textContent).toContain('Open');
+    expect(buildingHref(clinic)).toBe('/town/clinic');
+    const gymHost = el.querySelector('[data-building="gym"]');
+    if (!(gymHost instanceof HTMLElement)) throw new Error('missing gym');
+    expect(gymHost.querySelector('.building-icon')?.getAttribute('data-stage')).toBe('1');
+    expect(buildingHref(gymHost)).toBe('/town/gym');
+    expect(gymHost.textContent).toContain('Open');
   });
 
   it('celebrates one lot only after the check-in succeeds and does not replay it', () => {
@@ -499,7 +526,7 @@ describe('Town page', () => {
     expect(el.querySelector('[data-scene-object="slot-0"] [data-celebration="1"]')).not.toBeNull();
     expect(el.querySelector('[data-scene-object="slot-1"] [data-habit-feedback]')).toBeNull();
     expect(el.querySelector('[data-building="slot-0"]')?.textContent).toContain('Window lit');
-    el.querySelector<HTMLButtonElement>('[data-building="slot-0"]')!.click();
+    (el.querySelector('[data-building="slot-0"] button') as HTMLElement | null)?.click();
     fixture.detectChanges();
     expect(el.querySelector('.inspector')?.textContent).toContain('Window lit');
     const checked = snapshot();
@@ -561,8 +588,8 @@ describe('Town page', () => {
     expect(el.querySelector('app-town-lot')).toBeNull();
     expect(el.querySelector('svg.coast')).not.toBeNull();
     expect(el.querySelectorAll('[aria-label="Town buildings"] [role="listitem"]').length).toBe(16);
-    expect(el.querySelector('[data-building="clinic"]')?.getAttribute('href')).toBe('/town/clinic');
-    expect(el.querySelector('[data-building="gym"]')?.getAttribute('href')).toBe('/town/gym');
+    expect(buildingHref(clinicLink(el))).toBe('/town/clinic');
+    expect(el.querySelector('[data-building="gym"] a, [data-building="gym"][href]')?.getAttribute('href')).toBe('/town/gym');
 
     fixture.componentInstance.reload();
     expect(flights.length).toBe(2);

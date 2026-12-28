@@ -1,7 +1,7 @@
 :host {
   display: block;
   background: var(--card-bg);
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border);
 }
 
 /* On short screens leave space for content as the links wrap. */
@@ -39,15 +39,52 @@
   padding: 0 var(--space-3);
   border-bottom: 2px solid transparent;
   color: var(--text-secondary);
+  font-size: var(--text-index);
+  font-weight: 600;
+  line-height: var(--leading-index);
   scroll-margin-top: calc(var(--header-h) + var(--space-2));
   overflow-wrap: anywhere;
   text-decoration: none;
+  transition:
+    color var(--motion-hover) var(--ease-settle),
+    background-color var(--motion-hover) var(--ease-settle),
+    border-color var(--motion-select) var(--ease-settle),
+    transform var(--motion-fast) var(--ease-settle);
+}
+
+.ui-section-nav__link:hover {
+  color: var(--text);
+  background: var(--selection);
+}
+
+.ui-section-nav__link:active {
+  transform: translateY(1px);
+  transition-duration: var(--motion-hover), var(--motion-hover), var(--motion-select), var(--motion-press);
+}
+
+.ui-section-nav__link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .ui-section-nav__link.is-current {
   color: var(--text);
   border-bottom-color: var(--accent);
-  background: var(--surface-2);
+  background: var(--selection);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-section-nav__link,
+  .ui-section-nav__link:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .ui-section-nav__link,
+:host-context(html[data-motion="reduce"]) .ui-section-nav__link:active {
+  transition: none;
+  transform: none;
 }
 
 @media (max-width: 640px) {
@@ -56,7 +93,7 @@
     flex-grow: 1;
     justify-content: center;
     text-align: center;
-    font-size: var(--text-base);
+    font-size: var(--text-working);
     padding-inline: 2px;
   }
 
@@ -69,7 +106,7 @@
 
 @media (max-width: 380px) {
   .ui-section-nav__link {
-    font-size: var(--text-sm);
+    font-size: var(--text-index);
     padding-inline: 0;
   }
 }

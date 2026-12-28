@@ -10,7 +10,6 @@ import {
   UiButtonComponent,
   UiFieldComponent,
   UiFieldControlDirective,
-  UiCardComponent,
   UiPageHeaderComponent,
   UiEmptyStateComponent,
 } from "@vivek/ui";
@@ -56,12 +55,11 @@ function monthEnd(month: string): string {
     UiButtonComponent,
     UiFieldComponent,
     UiFieldControlDirective,
-    UiCardComponent,
     UiPageHeaderComponent,
     UiEmptyStateComponent,
   ],
   template: `<main class="page travel-page">
-    <ui-page-header title="Travel calendar" [concealTitle]="true">
+    <ui-page-header title="Travel calendar">
       <ui-field uiPageActions label="Month"
         ><input
           uiFieldControl
@@ -77,20 +75,34 @@ function monthEnd(month: string): string {
         Retry calendar
       </ui-button>
     }
+    @if (!data() && !error()) {
+      <p role="status">Loading this month…</p>
+      <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
+    }
     @if (data(); as calendar) {
+      <div class="calendar-index">
       @for (trip of calendar.trips; track trip.id) {
-        <ui-card>
+        <article class="calendar-row">
           <h2>
             <a [routerLink]="['/travel/trips', trip.id]">{{ trip.title }}</a>
           </h2>
           <p>
-            {{ showRange(trip.start_date, trip.end_date) }} ·
-            {{ trip.cities.join(" → ") }}
+            {{ showRange(trip.start_date, trip.end_date) }}
+            @if (trip.cities.length) {
+              · {{ trip.cities.join(" → ") }}
+            }
           </p>
           <p class="muted">
-            PTO dates in this month:
+            Leave in this month:
             {{ trip.pto_dates.length ? showDays(trip.pto_dates) : "None" }}
           </p>
+          @if (trip.pto_dates.length) {
+            <ul class="calendar-leave" aria-label="Leave dates this month">
+              @for (day of trip.pto_dates; track day) {
+                <li>{{ showDay(day) }}</li>
+              }
+            </ul>
+          }
           @for (plan of calendar.plans; track plan.id) {
             @if (plan.trip_id === trip.id) {
               <p>
@@ -100,8 +112,10 @@ function monthEnd(month: string): string {
               </p>
             }
           }
-        </ui-card>
-      } @empty {
+        </article>
+      }
+      </div>
+      @if (!calendar.trips.length) {
         <ui-empty-state
           title="No trips this month"
           message="Choose another month or plan a new trip."

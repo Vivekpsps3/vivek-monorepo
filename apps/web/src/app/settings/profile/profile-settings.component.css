@@ -1,48 +1,87 @@
+:host {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-page);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-page);
+}
+
 .birthday-form {
   display: grid;
   gap: var(--space-4);
-  max-width: 28rem;
+  max-width: var(--form-max);
 }
 
 .birthday-field {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
 .birthday-field label {
+  margin: 0;
   font-weight: 600;
+  color: var(--ink-secondary);
+  font-size: var(--text-index);
+}
+
+.birthday-field input[type='date'] {
+  min-height: var(--target-min);
+  padding: var(--space-2);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--work);
+  color: var(--ink);
+  font: inherit;
+}
+
+.birthday-field input[type='date']:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .birthday-field input[type='date'][aria-invalid='true'] {
-  border-color: var(--danger);
+  border-color: var(--error);
 }
 
 .birthday-help {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-  line-height: 1.4;
+  color: var(--ink-secondary);
+  font-size: var(--text-index);
+  line-height: var(--leading-index);
 }
 
 .birthday-toggle {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 44px;
+  min-height: var(--target-min);
   cursor: pointer;
 }
 
 .birthday-toggle input {
   width: 1.25rem;
   height: 1.25rem;
-  accent-color: var(--accent);
+  accent-color: var(--action);
+}
+
+.birthday-toggle input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .form-error {
   margin: 0;
-  color: var(--danger);
-  font-size: var(--text-sm);
-  line-height: 1.4;
+  color: var(--error);
+  font-size: var(--text-index);
+  line-height: var(--leading-index);
 }
 
 .birthday-actions {
@@ -51,11 +90,20 @@
   gap: var(--space-2);
 }
 
+@media (max-width: 759px) {
+  .birthday-actions {
+    position: sticky;
+    bottom: calc(var(--phone-nav-h) + env(safe-area-inset-bottom));
+    padding-block: var(--space-2);
+    background: var(--ground);
+  }
+}
+
 h2 {
   margin: var(--space-4) 0 var(--space-3);
-  font-size: var(--text-xl);
-  font-weight: 650;
-  line-height: var(--leading-tight);
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: var(--leading-section);
 }
 
 h2:first-child {

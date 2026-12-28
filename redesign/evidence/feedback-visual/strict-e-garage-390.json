@@ -1,0 +1,32 @@
+{
+  "url": "http://127.0.0.1:4210/garage",
+  "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nChoose a vehicle.\n\nHub\nApps\nAdd\nFind\nSections",
+  "dockTop": 787,
+  "cuts": 1,
+  "rows": [
+    {
+      "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+      "top": 224,
+      "bottom": 304,
+      "wrap": "normal"
+    },
+    {
+      "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+      "top": 239,
+      "bottom": 304,
+      "wrap": "normal"
+    },
+    {
+      "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+      "top": 337,
+      "bottom": 402,
+      "wrap": "normal"
+    },
+    {
+      "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+      "top": 337,
+      "bottom": 402,
+      "wrap": "normal"
+    }
+  ]
+}

@@ -111,6 +111,7 @@ interface OpenSeries {
           }
           @if (open.loading) {
             <p role="status">Loading saved episodes…</p>
+            <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
           }
           <ui-button variant="ghost" (clicked)="close()">Close seating</ui-button>
         } @else {

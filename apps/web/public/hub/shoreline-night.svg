@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 64" width="1280" height="64">
+  <title>Town shoreline, night light</title>
+  <rect width="1280" height="64" fill="#15232c"/>
+  <path d="M0 34h1280v30H0z" fill="#1c3340"/>
+  <path d="M0 40c90-3 170 3 260 0s180-4 270 0 180 3 270 0 180-3 270 0 140 2 210 0v24H0z" fill="#17303c"/>
+  <path d="M0 48h1280v16H0z" fill="#2a3338"/>
+  <path d="M0 48h1280" stroke="#232c31" stroke-width="1"/>
+  <path d="M48 44h18v6H48zm18-5h18v11H66zm18-5h20v16H84zm20-5h22v21h-22z" fill="#232c31"/>
+  <path d="M118 50h36v4h-36z" fill="#1c2428"/>
+  <path d="M214 32h148v18H214z" fill="#1c262c"/>
+  <path d="M214 32h148" stroke="#3a4a52" stroke-width="0.8"/>
+  <path d="M278 4h36v46h-36z" fill="#243038" stroke="#8aa0a8" stroke-width="1.2"/>
+  <path d="M284 8h24v38h-24z" fill="#f0b56a"/>
+  <path d="M296 8v38M284 20h24M284 32h24" stroke="#ffd7a0" stroke-width="1.1"/>
+  <path d="M278 4h36" stroke="#8aa0a8" stroke-width="1.4"/>
+  <path d="M430 36h16l7-13 7 13h12l8-16 8 16h14l7-12 7 12h16l8-15 8 15h18l7-12 7 12h78v14H430z" fill="#222c32"/>
+  <path d="M446 40h32v10h-32zm78 0h44v10h-44zm86 0h38v10h-38z" fill="#1b2429"/>
+  <path d="M452 42h8v5h-8zm78 0h8v5h-8zm86 0h8v5h-8z" fill="#f0b56a"/>
+  <path d="M712 14h3.2v36h-3.2zm42 0h3.2v36h-3.2z" fill="#9aadb3"/>
+  <path d="M704 14h20l-10-11zm42 0h20l-10-11z" fill="#eef2e9"/>
+  <path d="M715.2 22h39" stroke="#9aadb3" stroke-width="1.4"/>
+  <path d="M715.2 28h39" stroke="#9aadb3" stroke-width="1"/>
+  <path d="M860 38h54v12H860z" fill="#243038"/>
+  <path d="M868 30h38v8h-38z" fill="#1c262c"/>
+  <path d="M980 42h70v8H980z" fill="#2a3338"/>
+  <path d="M992 36h8v6h-8zm18 0h8v6h-8zm18 0h8v6h-8z" fill="#3a4a52"/>
+  <path d="M1034 49h28l-6 8h-16z" fill="#ff9b71"/>
+  <path d="M1043 42h10v7h-10z" fill="#243038"/>
+  <path d="M1048 38v4" stroke="#9aadb3" stroke-width="1"/>
+  <path d="M1028 54c8 1 18 1 28 0" stroke="#17303c" stroke-width="1"/>
+  <path d="M1176 44h20v8h-20zm20-6h20v14h-20z" fill="#232c31"/>
+  <path d="M1228 40h28v10h-28z" fill="#1c2428"/>
+</svg>

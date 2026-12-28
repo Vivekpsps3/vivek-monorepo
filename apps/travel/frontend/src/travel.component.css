@@ -7,13 +7,21 @@
   align-items: center;
   min-height: 44px;
   margin-right: 0.75rem;
+  color: var(--action);
 }
 
 .trip-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  display: grid;
   min-height: 44px;
+}
+
+.trip-cut {
+  display: block;
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  margin: 0;
+  z-index: 1;
 }
 
 .trip-card-top {
@@ -24,17 +32,19 @@
 
 .trip-card-when {
   margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .trip-card-cost {
   margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .trip-card-next {
   margin: 0;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--accent);
+  font-size: var(--text-index);
+  font-weight: 600;
+  color: var(--action);
 }
 
 .trip-card h3 {

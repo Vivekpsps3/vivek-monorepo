@@ -1,0 +1,88 @@
+{
+  "finance390": {
+    "loaded": false,
+    "ms": 20000,
+    "snippet": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "scrollInfo": {
+    "docH": 844,
+    "clientH": 844,
+    "scrollers": [
+      {
+        "tag": "MAIN",
+        "id": "main-content",
+        "className": "main-content",
+        "scrollHeight": 800,
+        "clientHeight": 631
+      }
+    ]
+  },
+  "finance390Bottom": {
+    "dockTop": 787,
+    "scrollY": 0,
+    "lastVisible": {
+      "name": "Bills",
+      "top": 104,
+      "bottom": 148
+    },
+    "reachable": true,
+    "tail": [
+      "Planning",
+      "Imports",
+      "Home",
+      "Hub",
+      "Apps",
+      "Add",
+      "Find",
+      "Sections"
+    ]
+  },
+  "finance1280": {
+    "loaded": false,
+    "ms": 25000,
+    "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome"
+  },
+  "finance1280Bottom": {
+    "tail": [
+      "Holdings",
+      "Activity",
+      "Calendar",
+      "Bills",
+      "Pay",
+      "Planning",
+      "Imports",
+      "Home"
+    ],
+    "overflowX": false
+  },
+  "finance1280Zoom": {
+    "overflowX": false,
+    "hasNetWorth": false
+  },
+  "finance390Zoom": {
+    "overflowX": false,
+    "hasNetWorth": true
+  },
+  "clinicKeyboard": {
+    "innerHeight": 420,
+    "field": {
+      "top": 281,
+      "bottom": 331,
+      "visible": true
+    },
+    "buttons": [
+      {
+        "name": "Save",
+        "top": 371,
+        "bottom": 415,
+        "visible": true
+      },
+      {
+        "name": "Cancel",
+        "top": 423,
+        "bottom": 467,
+        "visible": false
+      }
+    ]
+  }
+}

@@ -20,6 +20,7 @@ import {
   UiCardComponent,
   UiFieldComponent,
   UiFieldControlDirective,
+  UiPageHeaderComponent,
   UiSkeletonComponent,
   UiStateComponent,
   silentErrorToast,
@@ -129,16 +130,17 @@ type Busy = "" | "policy" | "entry" | "remove";
     UiCardComponent,
     UiFieldComponent,
     UiFieldControlDirective,
+    UiPageHeaderComponent,
     UiSkeletonComponent,
     UiStateComponent,
     PtoChartComponent,
   ],
   template: `<main class="page travel-page pto-page">
     @if (phase() === "error") {
-      <h1>{{ loadError }}</h1>
+      <ui-page-header [title]="loadError" />
       <ui-button variant="primary" (clicked)="load()">Retry</ui-button>
     } @else {
-      <h1 class="visually-hidden">{{ pageTitle }}</h1>
+      <ui-page-header [title]="pageTitle" />
       @if (message()) {
         <p role="status" class="save-status">{{ message() }}</p>
       }
@@ -161,6 +163,10 @@ type Busy = "" | "policy" | "entry" | "remove";
                 <ng-container [ngTemplateOutlet]="policyForm" />
               }
             </ui-card>
+            <aside class="pto-setup-preview" aria-labelledby="pto-setup-preview-title">
+              <h2 id="pto-setup-preview-title">After setup</h2>
+              <p>Today’s balance, accrual, cap, and carryover appear here. Trip hours stay separate from this policy until you save allocations.</p>
+            </aside>
           </section>
         } @else {
           <div class="pto-lead">
@@ -362,9 +368,9 @@ type Busy = "" | "policy" | "entry" | "remove";
                 </div>
               } @else {
                 <h2 id="pto-sick-title" class="visually-hidden">Sick</h2>
-                <button type="button" class="text-link" (click)="openForm('sick', $event)">
+                <ui-button variant="ghost" (clicked)="openForm('sick', $event)">
                   {{ sickUnset }}
-                </button>
+                </ui-button>
               }
               @if (editing() === "sick") {
                 <ng-container [ngTemplateOutlet]="policyForm" />
@@ -400,6 +406,7 @@ type Busy = "" | "policy" | "entry" | "remove";
         <ng-template #policyForm>
           @if (editing(); as name) {
             <form class="travel-form policy-form" novalidate (ngSubmit)="savePolicy(name)">
+              <div class="form-row">
               <ui-field
                 label="Starting balance (hours)"
                 [required]="true"
@@ -425,6 +432,7 @@ type Busy = "" | "policy" | "entry" | "remove";
                   (blur)="blurField(name, 'balance_as_of')"
                 />
               </ui-field>
+              </div>
               @if (correctionPreview()) {
                 <p class="save-status" role="status">{{ correctionPreview() }}</p>
               }
@@ -506,6 +514,12 @@ type Busy = "" | "policy" | "entry" | "remove";
                   />
                 </ui-field>
               }
+              <div class="button-row">
+                <ui-button variant="primary" type="submit" [disabled]="busy() === 'policy'">
+                  {{ busy() === "policy" ? "Saving…" : "Save" }}
+                </ui-button>
+                <ui-button variant="ghost" type="button" (clicked)="cancel(name)">Cancel</ui-button>
+              </div>
               <details class="policy-options">
                 <summary>Cap, policy year and carryover{{ optionsSummary(drafts[name]) }}</summary>
                 <ui-field
@@ -559,12 +573,6 @@ type Busy = "" | "policy" | "entry" | "remove";
                   <p class="field-error">{{ carryError }}</p>
                 }
               </details>
-              <div class="button-row">
-                <ui-button variant="primary" type="submit" [disabled]="busy() === 'policy'">
-                  {{ busy() === "policy" ? "Saving…" : "Save" }}
-                </ui-button>
-                <ui-button variant="ghost" type="button" (clicked)="cancel(name)">Cancel</ui-button>
-              </div>
             </form>
           }
         </ng-template>
@@ -573,8 +581,8 @@ type Busy = "" | "policy" | "entry" | "remove";
   </main>`,
   styles: [
     `
-      .pto-page { max-width: 1080px; --series-2: #7c3aed; }
-      :host-context([data-theme="dark"]) .pto-page { --series-2: #a78bfa; }
+      .pto-page { max-width: var(--content-max); --series-2: var(--hypothesis); }
+      :host-context([data-theme="dark"]) .pto-page { --series-2: var(--hypothesis); }
       .visually-hidden {
         position: absolute;
         width: 1px;
@@ -593,22 +601,67 @@ type Busy = "" | "policy" | "entry" | "remove";
         min-height: 44px;
         margin: 0.25rem 0 0.75rem;
       }
-      .pto-lead { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
-      .pto-tiles { display: grid; grid-template-columns: 1fr; gap: 0.75rem; min-width: 0; }
-      .pto-tiles:has(> :nth-child(2)) { grid-template-columns: 1fr 1fr; }
-      .pto-book { display: grid; gap: 0.75rem; min-width: 0; }
+      .pto-lead { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+      .pto-tiles { display: grid; grid-template-columns: 1fr; gap: 0; min-width: 0; }
+      .pto-page h1 { overflow-wrap: anywhere; }
+      .pto-page h3, .pto-page .trip-row h3 { overflow-wrap: anywhere; }
+      @media (min-width: 760px) {
+        .pto-tiles:has(> :nth-child(2)) { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+      }
+      @media (max-width: 759px) {
+        .pto-tiles:has(> :nth-child(2)) { grid-template-columns: 1fr; gap: 0; }
+      }
+      .pto-book { display: grid; gap: var(--space-4); min-width: 0; }
       .pto-setup, .pto-editor, .pto-planned, .pto-forecast, .pto-sick, .pto-policy { min-width: 0; }
-      .pto-planned, .pto-forecast, .pto-sick, .pto-policy { margin-top: 0.75rem; }
+      .pto-setup {
+        display: grid;
+        gap: var(--space-6);
+      }
+      .pto-setup-preview {
+        min-width: 0;
+        padding: var(--space-4) 0 0;
+        border-top: 1px solid var(--rule);
+      }
+      .pto-setup-preview h2 {
+        margin: 0 0 var(--space-2);
+      }
+      .pto-setup-preview p {
+        margin: 0;
+        max-width: 58ch;
+        color: var(--ink-secondary);
+      }
+      @media (min-width: 1100px) {
+        .pto-setup {
+          grid-template-columns: minmax(0, 560px) minmax(16rem, 1fr);
+          align-items: start;
+        }
+        .pto-setup-preview {
+          padding: 0 0 0 var(--space-6);
+          border-top: 0;
+          border-left: 1px solid var(--rule);
+        }
+      }
+      .pto-planned, .pto-forecast, .pto-sick, .pto-policy { margin-top: var(--space-4); }
       .tile, .pto-book ui-card, .pto-editor ui-card { min-width: 0; }
+      .tile {
+        padding: var(--space-4) 0;
+        border-bottom: 1px solid var(--rule);
+        background: transparent;
+      }
       .tile-kicker, .chip { display: inline-flex; align-items: center; gap: 0.35rem; }
-      .tile-balance { font-size: 1.25rem; }
+      .tile-balance {
+        font-size: var(--text-quantity);
+        line-height: var(--leading-quantity);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
       .chip {
-        border: 1px solid var(--accent);
-        border-radius: 999px;
+        border: 1px solid var(--edge);
+        border-radius: var(--radius-sm);
         padding: 0.1rem 0.55rem;
         margin: 0;
       }
-      .chip-sick { border-color: var(--series-2, #7c3aed); }
+      .chip-sick { border-color: var(--hypothesis); }
       .segments { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
       .segment {
         flex: 1 1 calc(33.33% - 0.5rem);
@@ -619,10 +672,15 @@ type Busy = "" | "policy" | "entry" | "remove";
         justify-content: center;
         gap: 0.35rem;
         box-sizing: border-box;
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
+        border: 1px solid var(--edge);
+        border-radius: var(--radius-sm);
         padding: 0.25rem 0.4rem;
         text-align: center;
+        background: var(--work);
+      }
+      .segment:has(input:checked) {
+        background: var(--selection);
+        border-color: var(--action);
       }
       .segment input { margin: 0; }
       .segment:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -632,33 +690,30 @@ type Busy = "" | "policy" | "entry" | "remove";
       .policy-form .segment span, .policy-options summary { overflow-wrap: anywhere; }
       .policy-options summary { font-weight: 600; }
       .policy-form > p[id$="-prompt"] { font-weight: 600; margin: 0; }
-      .text-link {
-        min-height: 44px;
-        background: none;
-        border: 0;
-        padding: 0;
-        color: var(--accent);
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-      }
-      .text-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
       .field-error { color: var(--danger); }
       .pto-chart-slot { min-width: 0; }
       .pto-chart-slot:empty { min-height: 0; }
       .pto-facts { margin: 0.5rem 0 0.75rem; }
       .pto-facts dt {
         margin: 0.45rem 0 0;
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-size: var(--text-caption);
+        line-height: var(--leading-caption);
+        font-weight: 600;
+        color: var(--ink-secondary);
       }
       .pto-facts dd { margin: 0; }
       .pto-overlaps { margin: 0.75rem 0; min-width: 0; }
       .pto-overlaps ul { list-style: none; margin: 0; padding: 0; }
       .pto-overlaps li { margin: 0.35rem 0 0; }
-      .pto-chart-skel { height: 220px; border-radius: var(--radius-md); background: var(--surface-sunken, var(--surface)); }
+      .pto-chart-skel { height: 220px; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--work); }
+      @media (max-width: 640px) {
+        .tile-balance { font-size: 1.625rem; line-height: 2rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pto-page, .pto-page * { animation: none; transition: none; }
+      }
+      html[data-motion="reduce"] .pto-page,
+      html[data-motion="reduce"] .pto-page * { animation: none; transition: none; }
       @media (min-width: 1280px) {
         .pto-lead {
           display: grid;

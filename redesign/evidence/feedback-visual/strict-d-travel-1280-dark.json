@@ -1,0 +1,41 @@
+{
+  "theme": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "h1": "Trips",
+  "cutCount": 1,
+  "name": "travel-1280-dark",
+  "url": "http://127.0.0.1:4210/travel",
+  "vw": 1280,
+  "vh": 800,
+  "dockTop": null,
+  "townMap": [],
+  "covers": [],
+  "monthDays": [],
+  "yearGrid": null,
+  "scheduled": [],
+  "notesRow": [],
+  "username": null,
+  "pass": null,
+  "lastLibrary": [],
+  "rating": [],
+  "legend": [],
+  "cuts": [
+    {
+      "text": "",
+      "tag": "span",
+      "cls": "soundings-cut trip-cut",
+      "top": 248,
+      "bottom": 259,
+      "left": 42,
+      "right": 52,
+      "w": 10,
+      "h": 11,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "parent": "Jan 1 – 6, 2023 No destination saved. Past 1455 days ago Synthetic journey 0 PTO off Open this trip "
+    }
+  ],
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 1 – 6, 2023\nNo destination saved.\nPast\n1455 days ago\nSynthetic journey 0\n\nPTO off\n\nOpen this trip →\n\nMar 17 – 22, 2023\nNo destination saved.\nPast\n1380 days ago\nSynthetic journey 1\n\nPTO off\n\nOpen this trip →\n\nMay 31 – Jun 5, 2023\nNo destination saved.\nPast\n1305 days ago\nSynthetic journey 2\n\nPTO off\n\nOpen this trip →\n\nAug 14 – 19, 2023\nNo destination saved.\nPast\n1230 days ago\nSynthetic journey 3\n\nPTO off\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO"
+}

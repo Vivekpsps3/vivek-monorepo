@@ -3,20 +3,30 @@
     <use [attr.href]="art.href" />
   </svg>
 </ng-template>
-<div class="exterior">
+<div class="exterior" [attr.data-light]="light()" [attr.data-day]="presentation().dayPart">
+  <div class="scene-column">
+  <div class="town-shoreline" role="img" [attr.aria-label]="'Town shoreline, ' + light() + ' light'">
+    <picture>
+      <source media="(max-width: 759px)" [attr.srcset]="'/hub/shoreline-' + shoreEdition() + '-phone.svg'" width="390" height="64">
+      <img [src]="'/hub/shoreline-' + shoreEdition() + '.svg'" alt="" width="1280" height="64">
+    </picture>
+  </div>
   <div class="districts" role="group" aria-label="Town districts">
     @for (district of districts; track district.id) {
-      <button type="button" class="action" [attr.aria-pressed]="framed() === district.id" (click)="showDistrict(district.id)">{{ district.label }}</button>
+      <ui-button variant="secondary" [pressed]="framed() === district.id" (clicked)="showDistrict(district.id)">{{ district.label }}</ui-button>
     }
+    <ui-button variant="secondary" (clicked)="resetView()">Reset view</ui-button>
   </div>
   <div #viewport class="viewport" role="group" aria-label="Town exterior"
     [attr.data-season]="presentation().season"
     [attr.data-day]="presentation().dayPart"
+    [attr.data-light]="light()"
     [attr.data-weather]="presentation().weather"
     [attr.data-ambience]="ambience()"
     [attr.data-motion]="reducedMotion() ? 'reduce' : 'ok'"
     [attr.data-decoration]="decorationOn() ? 'on' : 'off'"
     [attr.data-hidden]="sceneHidden() ? 'true' : 'false'"
+    [attr.data-framed]="framed()"
     (pointerdown)="beginPointer($event)" (pointermove)="movePointer($event)"
     (pointerup)="endPointer($event)" (pointercancel)="cancelPointer()" (touchcancel)="cancelPointer()">
     <div class="stage" [style.transform]="cameraTransform()" [style.--label-scale]="1 / camera().scale">
@@ -29,11 +39,64 @@
           <span class="discovery" aria-hidden="true" [attr.data-discovery]="mark.id"
             [style.left.%]="mark.frame.left" [style.top.%]="mark.frame.top"
             [style.width.%]="mark.frame.width" [style.height.%]="mark.frame.height">
-            <span class="spot"></span>
+            <svg class="spot" viewBox="0 0 36 36" [attr.data-discovery-art]="mark.id">
+              @switch (mark.id) {
+                @case ('tidepool-shells') {
+                  <ellipse cx="18" cy="24" rx="12" ry="6" fill="var(--sea)" />
+                  <path d="M10 22q4-10 8-2 3-8 8 0" fill="var(--masonry)" stroke="var(--stone-line)" stroke-width="1.2" />
+                }
+                @case ('ferry-bell') {
+                  <path d="M18 8v4" stroke="var(--stone-line)" stroke-width="1.6" />
+                  <path d="M11 22q0-10 7-10t7 10H11z" fill="var(--window)" stroke="var(--stone-line)" stroke-width="1.2" />
+                  <path d="M10 22h16" stroke="var(--foundation)" stroke-width="2" />
+                }
+                @case ('library-globe') {
+                  <circle cx="18" cy="16" r="8" fill="var(--glass)" stroke="var(--stone-line)" stroke-width="1.2" />
+                  <path d="M18 24v5m-5 0h10" stroke="var(--foundation)" stroke-width="1.6" />
+                }
+                @case ('theater-light-booth') {
+                  <path d="M10 24V12h16v12z" fill="var(--indigo)" stroke="var(--stone-line)" stroke-width="1.2" />
+                  <circle cx="18" cy="17" r="3.2" fill="var(--window)" />
+                }
+                @case ('music-mural') {
+                  <path d="M8 10h20v16H8z" fill="var(--masonry)" stroke="var(--stone-line)" stroke-width="1.2" />
+                  <path d="M14 22V14l8-2v8" fill="none" stroke="var(--coral)" stroke-width="1.6" />
+                }
+                @case ('gym-chalkboard') {
+                  <path d="M8 9h20v16H8z" fill="var(--roof-shadow)" stroke="var(--rim)" stroke-width="1.4" />
+                  <path d="M12 14h12m-12 4h8" stroke="var(--window)" stroke-width="1.3" />
+                }
+                @case ('clinic-garden') {
+                  <path d="M8 24h20" stroke="var(--foundation)" stroke-width="2" />
+                  <path d="M12 24c0-8 4-10 6-4 2-7 8-6 8 4" fill="var(--leaf)" />
+                }
+                @case ('hall-sundial') {
+                  <ellipse cx="18" cy="22" rx="10" ry="4" fill="var(--stone)" stroke="var(--stone-line)" stroke-width="1.1" />
+                  <path d="M18 22 24 12" stroke="var(--coral)" stroke-width="1.6" />
+                }
+                @case ('courtyard-birdbath') {
+                  <path d="M12 16h12l-2 5H14z" fill="var(--stone)" stroke="var(--stone-line)" stroke-width="1.1" />
+                  <path d="M18 21v6m-4 0h8" stroke="var(--foundation)" stroke-width="1.6" />
+                }
+                @case ('lantern-alley') {
+                  <path d="M18 8v16" stroke="var(--cliff)" stroke-width="1.8" />
+                  <path d="m13 12 5-4 5 4-1.5 7h-7z" fill="var(--window)" stroke="var(--stone-line)" stroke-width="1.1" />
+                }
+                @case ('rooftop-telescope') {
+                  <path d="M10 24 24 12l3 3-14 12z" fill="var(--indigo)" stroke="var(--stone-line)" stroke-width="1.1" />
+                  <path d="M16 24h8" stroke="var(--foundation)" stroke-width="1.8" />
+                }
+                @default {
+                  <path d="M8 12h20v8H8z" fill="var(--coral)" stroke="var(--stone-line)" stroke-width="1.2" />
+                  <path d="M12 20v6m12-6v6" stroke="var(--foundation)" stroke-width="1.6" />
+                }
+              }
+            </svg>
           </span>
         }
         @for (building of buildings(); track building.id) {
           <div class="piece" aria-hidden="true" [attr.data-scene-object]="building.id"
+            [attr.data-awning]="building.awning ? 'raised' : null"
             [class.selected]="activeBuilding()?.id === building.id"
             [style.left.%]="building.frame.left" [style.top.%]="building.frame.top"
             [style.width.%]="building.frame.width" [style.height.%]="building.frame.height"
@@ -76,11 +139,10 @@
       <summary>View controls</summary>
       <p class="scene-hint">Drag to look around. Choose a district or a building. Dragging does not open it.</p>
       <div class="camera-controls" role="group" aria-label="Scene view">
-        <button type="button" class="action" (click)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</button>
-        <button type="button" class="action" (click)="zoomOut()" [disabled]="atMinZoom()">Zoom out</button>
-        <button type="button" class="action" (click)="resetView()">Reset view</button>
-        <a class="action" routerLink="/settings/appearance">Town season</a>
-        <button type="button" class="action" (click)="playSound()">Play Town sound</button>
+        <ui-button variant="secondary" (clicked)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</ui-button>
+        <ui-button variant="secondary" (clicked)="zoomOut()" [disabled]="atMinZoom()">Zoom out</ui-button>
+        <ui-button variant="secondary" href="/settings/appearance" label="Town season" />
+        <ui-button variant="secondary" (clicked)="playSound()">Play Town sound</ui-button>
       </div>
       <p class="sound-status" role="status">{{ soundStatus() }}</p>
       <p class="scene-presentation" data-scene-presentation>
@@ -96,13 +158,13 @@
           <li role="listitem" [attr.data-district]="building.district"
             (focusin)="focusedBuilding.set(building.id)" (focusout)="focusedBuilding.set(null)">
             @if (building.control === 'link') {
-              <a class="action" [attr.data-building]="building.id" [routerLink]="building.path" [queryParams]="building.query"
-                [state]="harborSource(building)" (click)="rememberEntrance(building, $event)" [attr.aria-current]="inspected() === building.id ? 'true' : null">
+              <ui-button variant="secondary" [attr.data-building]="building.id" [href]="building.path" [queryParams]="building.query ?? undefined"
+                [state]="harborSource(building)" (click)="rememberEntrance(building, $event)" [ariaCurrent]="inspected() === building.id ? 'true' : null">
                 <ng-container *ngTemplateOutlet="buildingIcon; context: { $implicit: building.landmark }" />
                 <span class="copy"><span class="name">{{ building.name }}</span><span class="sub-label">{{ building.label }}</span></span>
-              </a>
+              </ui-button>
             } @else {
-              <button type="button" class="action" [attr.data-building]="building.id" [attr.aria-current]="inspected() === building.id ? 'true' : null" (click)="choose(building)">
+              <ui-button variant="secondary" [attr.data-building]="building.id" [ariaCurrent]="inspected() === building.id ? 'true' : null" (clicked)="choose(building)">
                 <ng-container *ngTemplateOutlet="buildingIcon; context: { $implicit: building.landmark }" />
                 <span class="copy">
                   <span class="name">{{ building.name }}</span>
@@ -111,20 +173,23 @@
                     <span class="habit-response" [attr.data-habit-feedback]="feedbackAttr(mark)" [attr.data-celebration]="mark.celebration">{{ feedbackLabel(mark) }}</span>
                   }
                 </span>
-              </button>
+              </ui-button>
+            }
+            @if (inspected() === building.id) {
+              <span class="soundings-cut building-cut" aria-hidden="true"></span>
             }
           </li>
         }
       </ul>
     </details>
-    <details class="building-picker">
+    <details class="building-picker discoveries-picker">
       <summary>Discoveries</summary>
       <ul class="buildings" role="list" aria-label="Town discoveries">
         @for (mark of discoveries; track mark.id) {
           <li role="listitem">
-            <a class="action" [attr.data-discovery-link]="mark.id" [routerLink]="['/town/discoveries']" [queryParams]="{ object: mark.id }">
+            <ui-button variant="secondary" [attr.data-discovery-link]="mark.id" href="/town/discoveries" [queryParams]="{ object: mark.id }">
               <span class="copy"><span class="name">{{ mark.name }}</span><span class="sub-label">{{ mark.district }}</span></span>
-            </a>
+            </ui-button>
           </li>
         }
       </ul>
@@ -137,15 +202,16 @@
     }
     @for (item of data().archived; track item.id) {
       <li>
-        <button type="button" class="action" [attr.data-archived]="item.id" [attr.aria-current]="inspected() === 'archived-' + item.id ? 'true' : null" (click)="inspectArchived(item.id)">
+        <ui-button variant="secondary" [attr.data-archived]="item.id" [ariaCurrent]="inspected() === 'archived-' + item.id ? 'true' : null" (clicked)="inspectArchived(item.id)">
           <span class="copy"><span class="name">{{ item.name }}</span><span class="sub-label">Archived</span></span>
-        </button>
+        </ui-button>
       </li>
     }
   </ul>
+  </div>
   <aside class="inspector" [class.sheet]="sheet()" [attr.data-inspector]="inspectorState()" aria-label="Town details">
     @if (sheet()) {
-      <button type="button" class="action" (click)="closeSheet()">Close details</button>
+      <ui-button variant="secondary" (clicked)="closeSheet()">Close details</ui-button>
     }
     @if (place(); as place) {
       <h2>{{ place.name }}</h2>
@@ -154,7 +220,7 @@
         <p class="habit-response" [attr.data-habit-feedback]="feedbackAttr(mark)" [attr.data-celebration]="mark.celebration">{{ feedbackLabel(mark) }}</p>
       }
       @if (place.action) {
-        <button type="button" class="action" (click)="invoke(place)">{{ place.action }}</button>
+        <ui-button (clicked)="invoke(place)">{{ place.action }}</ui-button>
       }
     } @else {
       <h2>Town</h2>

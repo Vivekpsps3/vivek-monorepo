@@ -55,6 +55,15 @@ describe('SuiteAdminComponent', () => {
       });
     });
 
+    it('names Finance, Health and Garage in destructive confirmations', () => {
+      fixture.componentInstance.resetUser(member);
+      expect(captured?.message).toContain('Garage vehicle books');
+      expect(captured?.message).toContain('Town health records');
+      fixture.componentInstance.deleteUser(member);
+      expect(captured?.message).toContain('Garage vehicle books');
+      expect(fixture.componentInstance.recordsLabel(member)).toBe('No vault records');
+    });
+
     it('cancelled reset sends nothing and keeps the notice', async () => {
       confirmSpy.and.resolveTo(false);
       fixture.componentInstance.notice = 'Earlier notice';

@@ -98,6 +98,7 @@ test('Health Quick add and app destinations stay usable at 320px with enlarged t
   await page.getByRole('combobox', { name: 'Sections in' }).selectOption('Health');
   const health = page.getByRole('group', { name: 'Health', exact: true });
   const gym = health.getByRole('link', { name: 'Gym' });
+  await gym.scrollIntoViewIfNeeded();
   await expect(gym).toBeInViewport({ ratio: 1 });
   await gym.press('Enter');
   await expect(page.getByRole('heading', { name: 'Gym', level: 1 })).toBeFocused();

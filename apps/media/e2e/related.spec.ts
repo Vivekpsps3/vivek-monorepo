@@ -68,7 +68,7 @@ test('related loads once from a distant sentinel and an artist never requests it
   });
 
   await openItem(page, movie.id, 'Browser film');
-  await expect(page.getByText('Current rating: 7.5. Pick a whole number to change it.')).toBeVisible();
+  await expect(page.getByRole('radio', { name: '7.5 out of 10', exact: true })).toBeChecked();
   await expect(page.getByRole('textbox', { name: 'Tags', exact: true })).toBeVisible();
   await sentinelBelow(page);
   await settle();
@@ -146,7 +146,7 @@ test('a related provider failure stays on the item and retry stops at three requ
   const alert = page.locator('.related-error');
   await expect(alert).toContainText('Related items are unavailable.');
   await expect(page.getByRole('heading', { level: 1, name: 'Failed film', exact: true })).toBeVisible();
-  await expect(page.getByText('Current rating: 7.5. Pick a whole number to change it.')).toBeVisible();
+  await expect(page.getByRole('radio', { name: '7.5 out of 10', exact: true })).toBeChecked();
   await expect(page.getByRole('textbox', { name: 'Tags', exact: true })).toBeVisible();
   await expect(page.locator('.related-card')).toHaveCount(0);
   const retry = page.getByRole('button', { name: 'Retry related', exact: true });

@@ -1,0 +1,275 @@
+{
+  "url": "http://127.0.0.1:4210/travel",
+  "title": "Travel · Trips",
+  "h1": "Trips",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Trips"
+  },
+  "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nJan 30 – Feb 4, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nApr 15 – 20, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nJun 29 – Jul 4, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOct 12 – 20, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nOct 15 – 18, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nNov 5 – 10, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Apr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSy",
+      "box": {
+        "x": 16,
+        "y": 627,
+        "w": 358,
+        "h": 389,
+        "top": 627,
+        "bottom": 1017,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "dockCovered": [
+    {
+      "text": "Apr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSy",
+      "box": {
+        "x": 16,
+        "y": 627,
+        "w": 358,
+        "h": 389,
+        "top": 627,
+        "bottom": 1017,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "toastCovered": [
+    {
+      "toast": "",
+      "action": "Trips",
+      "actionBox": {
+        "x": 16,
+        "y": 60,
+        "w": 55,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 16,
+        "right": 71
+      }
+    },
+    {
+      "toast": "",
+      "action": "Terminal",
+      "actionBox": {
+        "x": 71,
+        "y": 60,
+        "w": 82,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 71,
+        "right": 153
+      }
+    },
+    {
+      "toast": "",
+      "action": "Memories",
+      "actionBox": {
+        "x": 153,
+        "y": 60,
+        "w": 89,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 153,
+        "right": 242
+      }
+    },
+    {
+      "toast": "",
+      "action": "Calendar",
+      "actionBox": {
+        "x": 242,
+        "y": 60,
+        "w": 83,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 242,
+        "right": 325
+      }
+    },
+    {
+      "toast": "",
+      "action": "PTO",
+      "actionBox": {
+        "x": 325,
+        "y": 60,
+        "w": 49,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 325,
+        "right": 374
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

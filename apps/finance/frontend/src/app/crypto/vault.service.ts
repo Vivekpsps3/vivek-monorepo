@@ -1,5 +1,5 @@
 import { Injectable, inject, isDevMode } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { BehaviorSubject, firstValueFrom, fromEvent, Observable, takeUntil } from 'rxjs';
 import { apiUrl } from '../core/api-url';
 import {
@@ -322,6 +322,9 @@ export class VaultService {
       if (error instanceof DOMException && error.name === 'AbortError') return;
       // A lock or a newer manual change makes this background action obsolete.
       if (generation !== this.credentialGeneration || !this.isUnlocked) return;
+      // Password-only vaults have no enrolled wraps to upgrade.
+      if (error instanceof HttpErrorResponse && error.status === 404
+        && error.error?.detail === 'Credential wraps are not enrolled') return;
       this.kdfUpgradeFailures += 1;
       this.toast.error("Couldn't finish a security upgrade. We'll retry next time you unlock.");
     }

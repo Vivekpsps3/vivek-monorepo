@@ -200,6 +200,17 @@ describe('SignupComponent', () => {
     expect(fields()[1].getAttribute('aria-describedby')).toContain('-hint');
   });
 
+  it('keeps Skip to content on signup and focuses the main landmark', () => {
+    const skip = fixture.nativeElement.querySelector('.skip-link') as HTMLAnchorElement;
+    expect(skip?.textContent?.trim()).toBe('Skip to content');
+    expect(skip?.getAttribute('href')).toMatch(/#signup-main$/);
+    expect(skip?.getAttribute('href')).not.toBe('#signup-main');
+    const main = fixture.nativeElement.querySelector('#signup-main') as HTMLElement;
+    expect(main).toBeTruthy();
+    skip.click();
+    expect(document.activeElement).toBe(main);
+  });
+
   it('keeps the status region mounted while idle and while a signup is held', () => {
     expect(fixture.nativeElement.querySelector('[role="status"]').textContent).toContain('then sign up');
     auth.signupPasswordless.and.returnValue(new Promise(() => undefined));

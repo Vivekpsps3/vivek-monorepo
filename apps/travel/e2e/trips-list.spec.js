@@ -72,13 +72,13 @@ test('trips group current, upcoming and past plans with expandable history', asy
   // The API sorts currency buckets by code; the card preserves that order.
   expect(text).toContain('€80.00 · $1,240.00');
 
-  const wanted = ['Away now', 'Upcoming', 'Past'];
+  const wanted = ['Current journey', 'Upcoming', 'Past'];
   await expect(page.locator('main h2')).toHaveText(wanted);
 
   const past = page.locator('section').filter({
     has: page.getByRole('heading', { name: 'Past', exact: true }),
   });
-  await expect(past.locator('a.trip-card')).toHaveCount(6);
+  await expect(past.locator('a.trip-card')).toHaveCount(4);
   const toggle = past.getByRole('button', { name: 'Show all 7 past trips', exact: true });
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await toggle.click();
@@ -86,7 +86,7 @@ test('trips group current, upcoming and past plans with expandable history', asy
   const fewer = past.getByRole('button', { name: 'Show fewer', exact: true });
   await expect(fewer).toHaveAttribute('aria-expanded', 'true');
   await fewer.click();
-  await expect(past.locator('a.trip-card')).toHaveCount(6);
+  await expect(past.locator('a.trip-card')).toHaveCount(4);
   await expect(past.getByRole('button')).toBeFocused();
 
   const mainText = await page.locator('main').textContent();
@@ -117,14 +117,18 @@ test('history leads on a phone, including after opening a trip beyond the previe
   await expect(page.getByText('No upcoming trips.')).toBeInViewport();
   await expect(page.getByRole('main').locator('a[href="/travel/trips/new"]')).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'Plan a trip' })).toBeInViewport();
-  await expect(card(page, 'Visit 1').getByRole('heading')).toBeInViewport();
+  await expect(card(page, 'Visit 7').getByRole('heading')).toBeInViewport();
+  await expect(card(page, 'Visit 6').getByRole('heading')).toBeInViewport();
+  await expect(card(page, 'Visit 1')).toHaveCount(0);
   await expect(page.getByText(/No trips yet/)).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Set up PTO' })).not.toBeInViewport();
+  const history = card(page, 'Visit 7');
+  const setup = page.getByRole('link', { name: 'Set up PTO' });
+  expect((await setup.boundingBox()).y).toBeGreaterThan((await history.boundingBox()).y);
   await page.getByRole('button', { name: 'Show all 7 past trips' }).click();
-  const last = card(page, 'Visit 7');
+  const last = card(page, 'Visit 1');
   await last.focus();
   await last.press('Enter');
-  await expect(page.getByRole('heading', { level: 1, name: 'Visit 7' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Visit 1' })).toBeVisible();
   await page.getByRole('main').getByRole('link', { name: /Trips/ }).click();
   await expect(last).toBeFocused();
   await expect(last).toBeInViewport();

@@ -1,85 +1,111 @@
 <main class="page" id="main-content" tabindex="-1">
-  <header class="page-intro">
-    <h1 class="page-intro__title">About</h1>
+  <header class="page-intro page-intro--open">
+    <p class="page-kicker">About</p>
+    <h1 class="page-intro__title page-intro__title--name">Vivek Panchagnula</h1>
     <p class="page-intro__summary">Computer engineer working across applied AI, software engineering, and systems.</p>
+    <span class="soundings-cut" aria-hidden="true">
+      <svg viewBox="0 0 72 16" width="72" height="16" focusable="false">
+        <path d="M0 4h26l5 5 5-5h36" fill="none" stroke="currentColor" stroke-width="1"></path>
+        <rect x="29" y="12" width="2" height="2"></rect>
+      </svg>
+    </span>
+    <nav class="home-intro__links" aria-label="Contact and site links">
+      <a href="mailto:vivek.panchagnula@gmail.com">Email</a>
+      <a href="https://github.com/Vivekpsps3" target="_blank" rel="noopener noreferrer">GitHub <span class="visually-hidden">(opens in a new tab)</span></a>
+      <a href="https://linkedin.com/in/vivek-panchagnula" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(opens in a new tab)</span></a>
+      <a href="/work">Work</a>
+    </nav>
   </header>
 
-  <section class="editorial-section" aria-labelledby="contact-title">
-    <h2 id="contact-title">Find me</h2>
-    <p class="links">
-      <a href="https://github.com/Vivekpsps3" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://linkedin.com/in/vivek-panchagnula" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:vivek.panchagnula@gmail.com">Email</a>
-    </p>
-  </section>
-
-  <section class="editorial-section" aria-labelledby="experience-title">
+  <section class="ruled-section" aria-labelledby="experience-title">
     <h2 id="experience-title">Experience</h2>
-    <div class="about-history">
-      <article class="editorial-entry">
+    <div class="ruled-index">
+      <article class="ruled-index__row">
+        <p class="ruled-index__num">01</p>
         <div class="history-heading">
           <h3>SpaceX</h3>
           <p class="history-role">Software Engineer</p>
+          <p class="details">Aug 2025–Present</p>
         </div>
-        <p class="details">Aug 2025–Present</p>
         <p>Production applications, distributed infrastructure, and AI tools for engineering and operations.</p>
       </article>
 
-      <article class="editorial-entry">
+      <article class="ruled-index__row">
+        <p class="ruled-index__num">02</p>
         <div class="history-heading">
           <h3>ExxonMobil</h3>
           <p class="history-role">Machine Learning Researcher Intern</p>
+          <p class="details">May–Aug 2025</p>
         </div>
-        <p class="details">May–Aug 2025</p>
         <p>Python and Hugging Face retrieval-augmented generation over more than one million internal records; the work was later adopted into production by internal teams.</p>
       </article>
 
-      <article class="editorial-entry">
+      <article class="ruled-index__row">
+        <p class="ruled-index__num">03</p>
         <div class="history-heading">
           <h3>Purdue University</h3>
           <p class="history-role">Graduate Teaching Assistant &amp; Software Engineer</p>
+          <p class="details">Oct 2024–Aug 2025</p>
         </div>
-        <p class="details">Oct 2024–Aug 2025</p>
         <p>Python 3 migration and grading automation, advanced embedded C, Verilog, and assembly courses, and course-platform updates.</p>
       </article>
 
-      <article class="editorial-entry">
+      <article class="ruled-index__row">
+        <p class="ruled-index__num">04</p>
         <div class="history-heading">
           <h3>IEEE / HKN</h3>
           <p class="history-role">Student leadership</p>
+          <p class="details">May 2022–Aug 2025</p>
         </div>
-        <p class="details">May 2022–Aug 2025</p>
         <p>Roles included Vice President, Lab Coordinator, Facilities Director, and Industrial Leader. Work included POS and containerized data pipelines.</p>
       </article>
 
-      <article class="editorial-entry">
+      <article class="ruled-index__row">
+        <p class="ruled-index__num">05</p>
         <div class="history-heading">
           <h3>Tesla</h3>
           <p class="history-role">Intern</p>
+          <p class="details">Aug–Dec 2023</p>
         </div>
-        <p class="details">Aug–Dec 2023</p>
         <p>LLM/NLP line-item validation, Python analytics, and vehicle-log analysis with Splunk.</p>
       </article>
     </div>
   </section>
 
-  <section class="editorial-section" aria-labelledby="education-title">
+  <section class="ruled-section" aria-labelledby="education-title">
     <h2 id="education-title">Education</h2>
-    <div class="about-history">
-      <article class="editorial-entry">
-        <h3>Purdue University · West Lafayette, Indiana</h3>
-        <p>M.S. Electrical and Computer Engineering, AI/ML concentration · Awarded Aug 2025</p>
-        <p>B.S. Computer Engineering, Mathematics minor · Dec 2024</p>
+    <div class="ruled-index">
+      <article class="ruled-index__row ruled-index__row--span">
+        <p class="ruled-index__num">06</p>
+        <div>
+          <h3>Purdue University · West Lafayette, Indiana</h3>
+          <p>M.S. Electrical and Computer Engineering, AI/ML concentration · Awarded Aug 2025</p>
+          <p>B.S. Computer Engineering, Mathematics minor · Dec 2024</p>
+        </div>
       </article>
     </div>
   </section>
 
-  <section class="editorial-section" aria-labelledby="skills-title">
+  <section class="ruled-section" aria-labelledby="interests-title">
+    <h2 id="interests-title">Interests</h2>
+    <p class="page-intro__summary">Applied AI, software engineering, and systems.</p>
+  </section>
+
+  <section class="ruled-section" aria-labelledby="skills-title">
     <h2 id="skills-title">Tools and languages</h2>
     <div class="skills-list">
       <p><strong>Languages</strong><span>Python, TypeScript, JavaScript, C#, C/C++, SQL, Bash</span></p>
       <p><strong>Infrastructure</strong><span>Angular, Kubernetes, Helm, Docker, CI/CD, Celery, CockroachDB, Prometheus, Grafana</span></p>
       <p><strong>Applied AI</strong><span>AI tools, evaluations, retrieval-augmented generation</span></p>
     </div>
+  </section>
+
+  <section class="ruled-section" aria-labelledby="about-contact-title">
+    <h2 id="about-contact-title">Contact</h2>
+    <p class="links">
+      <a href="mailto:vivek.panchagnula@gmail.com">Email</a>
+      <a href="https://github.com/Vivekpsps3" target="_blank" rel="noopener noreferrer">GitHub <span class="visually-hidden">(opens in a new tab)</span></a>
+      <a href="https://linkedin.com/in/vivek-panchagnula" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(opens in a new tab)</span></a>
+    </p>
   </section>
 </main>

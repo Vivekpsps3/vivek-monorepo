@@ -1,0 +1,141 @@
+{
+  "desktop": {
+    "town": {
+      "name": "Terraria-on-Sea",
+      "founded_on": "2023-01-01",
+      "level": 10,
+      "xp": 56990,
+      "level_xp_start": 5000,
+      "next_level_xp": null,
+      "today": "2026-10-29",
+      "today_done": 4,
+      "today_total": 6,
+      "longest_streak": 4,
+      "longest_streak_unit": "days"
+    },
+    "title": "Thursday, October 29",
+    "crumb": "",
+    "shorelineH": 64,
+    "upNextTop": 317,
+    "habitsTop": 318,
+    "nextTrip": null,
+    "hasDepartureText": false,
+    "upNextEmpty": true,
+    "pixelsWrap": false,
+    "pixelsH": 44,
+    "week": [
+      {
+        "label": "26 Mon",
+        "w": 150,
+        "h": 52,
+        "color": "rgb(24, 41, 53)",
+        "weight": "600"
+      },
+      {
+        "label": "27 Tue",
+        "w": 150,
+        "h": 52,
+        "color": "rgb(24, 41, 53)",
+        "weight": "600"
+      },
+      {
+        "label": "28 Wed",
+        "w": 150,
+        "h": 52,
+        "color": "rgb(24, 41, 53)",
+        "weight": "600"
+      },
+      {
+        "label": "29 Thu",
+        "w": 150,
+        "h": 52,
+        "color": "rgb(24, 41, 53)",
+        "weight": "700"
+      },
+      {
+        "label": "30 Fri",
+        "w": 150,
+        "h": 52,
+        "color": "rgb(24, 41, 53)",
+        "weight": "600"
+      },
+      {
+        "label": "31 Sat",
+        "w": 150,
+        "h": 52,
+        "color": "rgb(24, 41, 53)",
+        "weight": "600"
+      },
+      {
+        "label": "1 Sun",
+        "w": 150,
+        "h": 52,
+        "color": "rgb(24, 41, 53)",
+        "weight": "600"
+      }
+    ],
+    "leadAgenda": false,
+    "checkIn": true,
+    "overlay": false
+  },
+  "phone": {
+    "title": "Thursday, October 29",
+    "shorelineH": 64,
+    "upNextTop": 601,
+    "habitsTop": 384,
+    "dockTop": 787,
+    "upNextVisible": true,
+    "habitsVisible": true,
+    "checkInVisible": true,
+    "pixelsWhiteSpace": "nowrap",
+    "pixelsH": 44,
+    "week": [
+      {
+        "label": "26 Mon",
+        "w": 51,
+        "h": 44
+      },
+      {
+        "label": "27 Tue",
+        "w": 51,
+        "h": 44
+      },
+      {
+        "label": "28 Wed",
+        "w": 51,
+        "h": 44
+      },
+      {
+        "label": "29 Thu",
+        "w": 51,
+        "h": 44
+      },
+      {
+        "label": "30 Fri",
+        "w": 51,
+        "h": 44
+      },
+      {
+        "label": "31 Sat",
+        "w": 51,
+        "h": 44
+      },
+      {
+        "label": "1 Sun",
+        "w": 51,
+        "h": 44
+      }
+    ],
+    "leadAgenda": false,
+    "upNextEmpty": true,
+    "overlay": false
+  },
+  "checkin": {
+    "attempted": true,
+    "habitName": "Synthetic habit 1",
+    "status": 201,
+    "url": "http://127.0.0.1:4210/api/town/habits/2/checkins?tz=UTC",
+    "body": null,
+    "undoVisible": 1
+  }
+}

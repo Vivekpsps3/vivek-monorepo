@@ -25,6 +25,7 @@ interface GymUpFrame {
   readonly top: number;
   readonly width: number;
   readonly height: number;
+  readonly layer: number;
 }
 
 function piece(
@@ -71,7 +72,7 @@ export function gymUpDetail(id: GymUpId | null): string {
 export function gymUpFrames(): readonly GymUpFrame[] {
   return GYM_UP_PIECES.map(item => {
     const frame = sceneFrame(roomRect(item), GYM_UP_ROOM);
-    return { id: item.asset.id, label: item.label, ...frame };
+    return { id: item.asset.id, label: item.label, layer: item.asset.layer, ...frame };
   });
 }
 

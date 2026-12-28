@@ -18,7 +18,7 @@ async function seedCollections(request: Parameters<typeof addItem>[0]) {
 }
 
 function sections(page: Page) {
-  return page.getByRole('navigation', { name: 'Media sections' });
+  return page.getByRole('navigation', { name: 'Library kinds' });
 }
 
 test('each collection shows its own saved items and All items stays deliberate', async ({ page, request }) => {
@@ -63,7 +63,7 @@ test('each collection shows its own saved items and All items stays deliberate',
   }
 
   await sections(page).getByRole('link', { name: 'All items', exact: true }).click();
-  await expect(page).toHaveURL(/\/media\/library$/);
+  await expect(page).toHaveURL(/\/media\/library(?:\?sort=title)?$/);
   await expect(page.getByRole('heading', { name: 'Library', exact: true, level: 1 })).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'Harbor Field Guide', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Harbor Matinee', exact: true })).toBeVisible();

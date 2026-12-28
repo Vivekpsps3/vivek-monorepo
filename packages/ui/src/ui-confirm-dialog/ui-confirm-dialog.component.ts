@@ -1,4 +1,3 @@
-import { AsyncPipe } from '@angular/common';
 import {
   AfterViewChecked,
   ChangeDetectionStrategy,
@@ -9,6 +8,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ConfirmService, type ConfirmState } from '../confirm.service';
 import { UiButtonComponent } from '../ui-button/ui-button.component';
 import { UiDialogComponent } from '../ui-dialog/ui-dialog.component';
@@ -16,7 +16,7 @@ import { UiDialogComponent } from '../ui-dialog/ui-dialog.component';
 @Component({
   selector: 'ui-confirm-dialog',
   standalone: true,
-  imports: [AsyncPipe, UiButtonComponent, UiDialogComponent],
+  imports: [UiButtonComponent, UiDialogComponent],
   templateUrl: './ui-confirm-dialog.component.html',
   styleUrl: './ui-confirm-dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,6 +25,8 @@ export class UiConfirmDialogComponent implements AfterViewChecked {
   private readonly confirmService = inject(ConfirmService);
   readonly state$ = this.confirmService.state$;
   readonly scrollTarget = input('body');
+  readonly shown = signal<ConfirmState | null>(null);
+  readonly dialogOpen = signal(false);
 
   /** K2: the phrase the user has typed so far (exact match, never trimmed). */
   readonly typed = signal('');
@@ -36,9 +38,19 @@ export class UiConfirmDialogComponent implements AfterViewChecked {
   private focusedError: string | null = null;
 
   constructor() {
-    this.state$.subscribe(state => {
+    this.state$.pipe(takeUntilDestroyed()).subscribe(state => {
       this.currentState = state;
+      if (state) {
+        this.shown.set(state);
+        this.dialogOpen.set(true);
+      } else {
+        this.dialogOpen.set(false);
+      }
     });
+  }
+
+  onExited(): void {
+    if (!this.dialogOpen()) this.shown.set(null);
   }
 
   ngAfterViewChecked(): void {

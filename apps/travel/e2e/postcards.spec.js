@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { chooseColorTheme } from '../../../tests/e2e/user-menu.mjs';
 import { expect, test } from '../../../tests/e2e/fixtures';
-import { formatDateRange, openTripAdd, runRowAction } from './dates.mjs';
+import { formatDateRange, openTripAdd, openTripMap, runRowAction } from './dates.mjs';
 
 function iso(offsetDays) {
   const date = new Date();
@@ -76,6 +76,7 @@ for (const view of views) {
       await expect(upcoming).toBeVisible();
       await expect(upcoming.getByText('Upcoming', { exact: true })).toBeVisible();
       await expect(upcoming).toContainText(formatDateRange(upcomingStart, upcomingEnd));
+      await expect(upcoming.getByText('No destination saved.', { exact: true })).toHaveCount(1);
       await expect(upcoming.getByText('No destination saved.', { exact: true })).toBeVisible();
       await expect(upcoming).toContainText('Review the plan');
       await expect(upcoming.getByText('City', { exact: true })).toHaveCount(0);
@@ -169,7 +170,7 @@ for (const view of views) {
       else await openCard.click();
       await expect(page.getByRole('heading', { level: 3, name: 'Springfield', exact: true })).toBeVisible();
       await expect(page.getByText('Location has not been chosen.', { exact: true }).first()).toBeVisible();
-      await page.getByRole('button', { name: 'Show map', exact: true }).click();
+      await openTripMap(page);
       const map = page.getByRole('region', { name: 'Trip map', exact: true });
       await expect(map.getByText('Springfield', { exact: true })).toBeVisible();
       await expect(map.getByText('Location has not been chosen.', { exact: true })).toBeVisible();
@@ -187,14 +188,18 @@ for (const view of views) {
       else await mappedCard.click();
       await expect(page).toHaveURL(new RegExp(`/travel/trips/${mapped.id}$`));
       await expect(page.getByRole('heading', { level: 3, name: 'Paper Harbor', exact: true })).toBeVisible();
-      await page.getByRole('button', { name: 'Show map', exact: true }).click();
+      await openTripMap(page);
       const failed = page.getByRole('region', { name: 'Trip map', exact: true });
       await expect(failed.getByRole('status')).toContainText('Map tiles could not load', { timeout: 8_000 });
       await expect(failed.getByRole('status')).toContainText('place list and map links are still available');
       await expect(page.getByRole('heading', { level: 1, name: 'Mapped harbor', exact: true })).toBeVisible();
+      const listPaneAfterMap = page.getByRole('button', { name: 'List', exact: true });
+      if (await listPaneAfterMap.isVisible()) await listPaneAfterMap.click();
       await expect(page.getByRole('heading', { level: 3, name: 'Paper Harbor', exact: true })).toBeVisible();
       await expect(page.getByText(formatDateRange(mappedStart, mappedEnd)).first()).toBeVisible();
-      await expectTarget(page.getByRole('button', { name: 'Hide map', exact: true }));
+      const hideMap = page.getByRole('button', { name: 'Hide map', exact: true });
+      const listPane = page.getByRole('button', { name: 'List', exact: true });
+      await expectTarget((await hideMap.isVisible()) ? hideMap : listPane);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });
   });

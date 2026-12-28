@@ -109,6 +109,7 @@ interface Desk {
                           }
                           @if (open.loading) {
                             <p role="status">Loading this game…</p>
+                            <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
                           }
                           <ui-button variant="ghost" (click)="close()">Close</ui-button>
                         } @else {

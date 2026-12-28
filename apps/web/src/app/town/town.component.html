@@ -39,8 +39,26 @@
     }
     <div class="town-layout">
       <div class="today-drawer" (keydown.escape)="closeToday($event)">
+        <div class="today-glance">
         <button #todayToggle class="today-toggle" type="button" aria-controls="town-today"
-          [attr.aria-expanded]="todayOpen()" (click)="todayOpen() ? closeToday() : openToday()">Today<span aria-hidden="true">{{ todayOpen() ? '−' : '+' }}</span></button>
+          [attr.aria-expanded]="todayOpen()" (click)="todayOpen() ? closeToday() : openToday()">
+          <span id="town-today-glance" class="today-toggle-copy">
+            <span>Today</span>
+            <span class="today-count">{{ todayCount() }} checked</span>
+            @if (nextUnchecked(); as habit) {
+              <span class="today-next">Next: {{ habit.name }}</span>
+            } @else if (data.habits.length) {
+              <span class="today-next">All habits checked</span>
+            } @else {
+              <span class="today-next">No habits yet</span>
+            }
+          </span>
+          <span aria-hidden="true">{{ todayOpen() ? '−' : '+' }}</span>
+        </button>
+        @if (nextUnchecked(); as habit) {
+          <ui-button class="today-check" (clicked)="checkNextHabit()">Check in</ui-button>
+        }
+        </div>
         <section #todayPanel id="town-today" class="today-panel" [class.is-open]="todayOpen()"
           aria-labelledby="town-today-heading">
           <ui-card>

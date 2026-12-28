@@ -1,0 +1,717 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "title": "Town · Clinic",
+  "theme": "light",
+  "h1": "Clinic",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Clinic",
+    "box": {
+      "text": "Clinic",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 125,
+      "bottom": 157,
+      "left": 12,
+      "right": 72,
+      "w": 60,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 60,
+      "scrollH": 34,
+      "clientW": 60,
+      "clientH": 32
+    }
+  },
+  "headings": [
+    {
+      "text": "Clinic",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 125,
+      "bottom": 157,
+      "left": 12,
+      "right": 72,
+      "w": 60,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 60,
+      "scrollH": 34,
+      "clientW": 60,
+      "clientH": 32,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Clinic",
+      "tag": "h2",
+      "cls": "",
+      "top": 1385,
+      "bottom": 1414,
+      "left": 25,
+      "right": 365,
+      "w": 340,
+      "h": 29,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 340,
+      "scrollH": 29,
+      "clientW": 340,
+      "clientH": 29,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut",
+      "box": {
+        "x": 227,
+        "y": 507,
+        "w": 10,
+        "h": 11,
+        "top": 507,
+        "bottom": 518,
+        "left": 227,
+        "right": 237
+      },
+      "parent": {
+        "tag": "p",
+        "cls": "station-fact clinic-cut-anchor",
+        "text": "Thursday, 29 October 2026"
+      },
+      "prev": null,
+      "next": null,
+      "selectedAncestor": null
+    }
+  ],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    },
+    "text": "Hub Apps Add Find Sections",
+    "labels": [
+      "Hub",
+      "Apps",
+      "Add",
+      "Find",
+      "Sections"
+    ]
+  },
+  "filledInView": [
+    {
+      "text": "Clinic",
+      "bg": "rgb(23, 75, 179)",
+      "top": 169,
+      "bottom": 213,
+      "w": 72,
+      "h": 44
+    },
+    {
+      "text": "Save",
+      "bg": "rgb(23, 75, 179)",
+      "top": 593,
+      "bottom": 637,
+      "w": 67,
+      "h": 44
+    }
+  ],
+  "filledCount": 2,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Health",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "Clinic",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 169,
+      "bottom": 213,
+      "h": 44
+    },
+    {
+      "text": "Gym",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 169,
+      "bottom": 213,
+      "h": 44
+    },
+    {
+      "text": "Add weight",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 267,
+      "bottom": 311,
+      "h": 44
+    },
+    {
+      "text": "Pounds",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 541,
+      "bottom": 585,
+      "h": 44
+    },
+    {
+      "text": "Kilograms",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 541,
+      "bottom": 585,
+      "h": 44
+    },
+    {
+      "text": "Save",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 593,
+      "bottom": 637,
+      "h": 44
+    },
+    {
+      "text": "Cancel",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 593,
+      "bottom": 637,
+      "h": 44
+    },
+    {
+      "text": "Explore room",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 738,
+      "bottom": 782,
+      "h": 44
+    },
+    {
+      "text": "Clinic records",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 738,
+      "bottom": 782,
+      "h": 44
+    },
+    {
+      "text": "Apps",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Find",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Sections",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "lastUseful": [
+    {
+      "text": "Hub",
+      "tag": "a",
+      "x": 8,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 8,
+      "right": 83,
+      "painted": true,
+      "hit": "Hub",
+      "sample": {
+        "x": 45,
+        "y": 800
+      }
+    },
+    {
+      "text": "Apps",
+      "tag": "button",
+      "x": 83,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 83,
+      "right": 158,
+      "painted": true,
+      "hit": "Apps",
+      "sample": {
+        "x": 120,
+        "y": 800
+      }
+    },
+    {
+      "text": "Add",
+      "tag": "button",
+      "x": 158,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 158,
+      "right": 232,
+      "painted": true,
+      "hit": "Add",
+      "sample": {
+        "x": 195,
+        "y": 800
+      }
+    },
+    {
+      "text": "Find",
+      "tag": "button",
+      "x": 232,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 232,
+      "right": 307,
+      "painted": true,
+      "hit": "Find",
+      "sample": {
+        "x": 270,
+        "y": 800
+      }
+    },
+    {
+      "text": "Sections",
+      "tag": "button",
+      "x": 307,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 307,
+      "right": 382,
+      "painted": true,
+      "hit": "Sections",
+      "sample": {
+        "x": 345,
+        "y": 800
+      }
+    },
+    {
+      "text": "Explore room",
+      "tag": "button",
+      "x": 29,
+      "y": 738,
+      "w": 126,
+      "h": 44,
+      "top": 738,
+      "bottom": 782,
+      "left": 29,
+      "right": 155,
+      "painted": true,
+      "hit": "Explore room",
+      "sample": {
+        "x": 92,
+        "y": 750
+      }
+    },
+    {
+      "text": "Clinic records",
+      "tag": "button",
+      "x": 163,
+      "y": 738,
+      "w": 127,
+      "h": 44,
+      "top": 738,
+      "bottom": 782,
+      "left": 163,
+      "right": 290,
+      "painted": true,
+      "hit": "Clinic records",
+      "sample": {
+        "x": 226,
+        "y": 750
+      }
+    },
+    {
+      "text": "Shown in pounds. Stored in kilograms.",
+      "tag": "p",
+      "x": 42,
+      "y": 685,
+      "w": 332,
+      "h": 24,
+      "top": 685,
+      "bottom": 709,
+      "left": 42,
+      "right": 374,
+      "painted": true,
+      "hit": "Shown in pounds. Stored in kilograms.",
+      "sample": {
+        "x": 208,
+        "y": 697
+      }
+    },
+    {
+      "text": "No weight yet.",
+      "tag": "p",
+      "x": 42,
+      "y": 645,
+      "w": 332,
+      "h": 24,
+      "top": 645,
+      "bottom": 669,
+      "left": 42,
+      "right": 374,
+      "painted": true,
+      "hit": "No weight yet.",
+      "sample": {
+        "x": 208,
+        "y": 657
+      }
+    },
+    {
+      "text": "Save",
+      "tag": "button",
+      "x": 42,
+      "y": 593,
+      "w": 67,
+      "h": 44,
+      "top": 593,
+      "bottom": 637,
+      "left": 42,
+      "right": 109,
+      "painted": true,
+      "hit": "Save",
+      "sample": {
+        "x": 75,
+        "y": 605
+      }
+    },
+    {
+      "text": "Cancel",
+      "tag": "button",
+      "x": 117,
+      "y": 593,
+      "w": 80,
+      "h": 44,
+      "top": 593,
+      "bottom": 637,
+      "left": 117,
+      "right": 197,
+      "painted": true,
+      "hit": "Cancel",
+      "sample": {
+        "x": 157,
+        "y": 605
+      }
+    },
+    {
+      "text": "Pounds",
+      "tag": "button",
+      "x": 42,
+      "y": 541,
+      "w": 78,
+      "h": 44,
+      "top": 541,
+      "bottom": 585,
+      "left": 42,
+      "right": 120,
+      "painted": true,
+      "hit": "Pounds",
+      "sample": {
+        "x": 81,
+        "y": 553
+      }
+    }
+  ],
+  "shearedUseful": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 2049
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "16px"
+  },
+  "artTitles": [],
+  "libraryCards": [],
+  "buildings": [
+    {
+      "text": "Clinic",
+      "tag": "a",
+      "cls": "ui-btn ui-btn--md ui-btn--primary",
+      "top": 169,
+      "bottom": 213,
+      "left": 12,
+      "right": 84,
+      "w": 72,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(23, 75, 179)",
+      "color": "rgb(246, 245, 238)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 70,
+      "scrollH": 42,
+      "clientW": 70,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Clinic",
+      "sample": {
+        "x": 48,
+        "y": 181
+      }
+    },
+    {
+      "text": "Gym",
+      "tag": "a",
+      "cls": "ui-btn ui-btn--md ui-btn--secondary",
+      "top": 169,
+      "bottom": 213,
+      "left": 92,
+      "right": 158,
+      "w": 65,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 63,
+      "scrollH": 42,
+      "clientW": 63,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Gym",
+      "sample": {
+        "x": 125,
+        "y": 181
+      }
+    }
+  ],
+  "pixelSelected": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [
+    {
+      "text": "Save",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--md ui-btn--primary",
+      "top": 593,
+      "bottom": 637,
+      "left": 42,
+      "right": 109,
+      "w": 67,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(23, 75, 179)",
+      "color": "rgb(246, 245, 238)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 65,
+      "scrollH": 42,
+      "clientW": 65,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Save",
+      "sample": {
+        "x": 75,
+        "y": 605
+      }
+    }
+  ],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [
+    {
+      "text": "Add weight",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--md ui-btn--secondary",
+      "top": 267,
+      "bottom": 311,
+      "left": 42,
+      "right": 153,
+      "w": 111,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 109,
+      "scrollH": 42,
+      "clientW": 109,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Add weight",
+      "sample": {
+        "x": 98,
+        "y": 279
+      }
+    },
+    {
+      "text": "Save",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--md ui-btn--primary",
+      "top": 593,
+      "bottom": 637,
+      "left": 42,
+      "right": 109,
+      "w": 67,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(23, 75, 179)",
+      "color": "rgb(246, 245, 238)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 65,
+      "scrollH": 42,
+      "clientW": 65,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Save",
+      "sample": {
+        "x": 75,
+        "y": 605
+      }
+    }
+  ],
+  "discoveries": [],
+  "theater": [],
+  "textHead": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  },
+  "limit": 787
+}

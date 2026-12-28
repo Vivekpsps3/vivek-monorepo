@@ -1,0 +1,1445 @@
+[
+  {
+    "name": "public-home",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/"
+  },
+  {
+    "name": "public-home",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/"
+  },
+  {
+    "name": "public-home-alias",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/home"
+  },
+  {
+    "name": "public-home-alias",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/home"
+  },
+  {
+    "name": "public-work",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/work"
+  },
+  {
+    "name": "public-work",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/work"
+  },
+  {
+    "name": "public-about",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/about"
+  },
+  {
+    "name": "public-about",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/about"
+  },
+  {
+    "name": "public-secrets",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/secrets"
+  },
+  {
+    "name": "public-secrets",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/secrets"
+  },
+  {
+    "name": "public-404",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/unknown-page"
+  },
+  {
+    "name": "public-404",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/unknown-page"
+  },
+  {
+    "name": "public-skip-focus",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/",
+    "note": "keyboard skip-link focus"
+  },
+  {
+    "name": "auth-login",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/auth/login"
+  },
+  {
+    "name": "auth-login",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/auth/login"
+  },
+  {
+    "name": "auth-signup",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/auth/signup"
+  },
+  {
+    "name": "auth-signup",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/auth/signup"
+  },
+  {
+    "name": "auth-login-show",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/auth/login",
+    "note": "password visibility control"
+  },
+  {
+    "name": "hub",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "hub",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "hub-agenda",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub/agenda"
+  },
+  {
+    "name": "hub-agenda",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub/agenda"
+  },
+  {
+    "name": "hub-admin",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/"
+  },
+  {
+    "name": "hub-admin",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/"
+  },
+  {
+    "name": "settings",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings"
+  },
+  {
+    "name": "settings",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings"
+  },
+  {
+    "name": "settings-account",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/account"
+  },
+  {
+    "name": "settings-account",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/account"
+  },
+  {
+    "name": "settings-profile",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/profile"
+  },
+  {
+    "name": "settings-profile",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/profile"
+  },
+  {
+    "name": "settings-appearance",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/appearance"
+  },
+  {
+    "name": "settings-appearance",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/appearance"
+  },
+  {
+    "name": "settings-game",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/game"
+  },
+  {
+    "name": "settings-game",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/game"
+  },
+  {
+    "name": "settings-travel",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/travel"
+  },
+  {
+    "name": "settings-travel",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/travel"
+  },
+  {
+    "name": "settings-finance",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/finance"
+  },
+  {
+    "name": "settings-finance",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/finance"
+  },
+  {
+    "name": "settings-keys",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/keys"
+  },
+  {
+    "name": "settings-keys",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/keys"
+  },
+  {
+    "name": "settings-connections",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/connections"
+  },
+  {
+    "name": "settings-connections",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/connections"
+  },
+  {
+    "name": "settings-calendars",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/calendars"
+  },
+  {
+    "name": "settings-calendars",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/calendars"
+  },
+  {
+    "name": "settings-photos",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/photos"
+  },
+  {
+    "name": "settings-photos",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/photos"
+  },
+  {
+    "name": "settings-notes",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/notes"
+  },
+  {
+    "name": "settings-notes",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings/notes"
+  },
+  {
+    "name": "town",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "town",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "town-home-living",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/home/living"
+  },
+  {
+    "name": "town-home-living",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/home/living"
+  },
+  {
+    "name": "town-home-study",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/home/study"
+  },
+  {
+    "name": "town-home-study",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/home/study"
+  },
+  {
+    "name": "town-home-bedroom",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/home/bedroom"
+  },
+  {
+    "name": "town-home-bedroom",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/home/bedroom"
+  },
+  {
+    "name": "town-home-courtyard",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/home/courtyard"
+  },
+  {
+    "name": "town-home-courtyard",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/home/courtyard"
+  },
+  {
+    "name": "town-library",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/library"
+  },
+  {
+    "name": "town-library",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/library"
+  },
+  {
+    "name": "town-study",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/library/study"
+  },
+  {
+    "name": "town-study",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/library/study"
+  },
+  {
+    "name": "town-hall",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/hall"
+  },
+  {
+    "name": "town-hall",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/hall"
+  },
+  {
+    "name": "town-hall-journal",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/hall/journal"
+  },
+  {
+    "name": "town-hall-journal",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/hall/journal"
+  },
+  {
+    "name": "town-quests",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/quests"
+  },
+  {
+    "name": "town-quests",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/quests"
+  },
+  {
+    "name": "town-residents",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/residents"
+  },
+  {
+    "name": "town-residents",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/residents"
+  },
+  {
+    "name": "town-discoveries",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/discoveries"
+  },
+  {
+    "name": "town-discoveries",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/discoveries"
+  },
+  {
+    "name": "town-workshop",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/workshop"
+  },
+  {
+    "name": "town-workshop",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/workshop"
+  },
+  {
+    "name": "town-keepsakes",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/keepsakes"
+  },
+  {
+    "name": "town-keepsakes",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/keepsakes"
+  },
+  {
+    "name": "town-memory",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/memory"
+  },
+  {
+    "name": "town-memory",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/memory"
+  },
+  {
+    "name": "town-rhythm",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/rhythm"
+  },
+  {
+    "name": "town-rhythm",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/rhythm"
+  },
+  {
+    "name": "town-clinic",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/clinic"
+  },
+  {
+    "name": "town-clinic",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/clinic"
+  },
+  {
+    "name": "town-gym",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/gym"
+  },
+  {
+    "name": "town-gym",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/gym"
+  },
+  {
+    "name": "town-review",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/review?week=2026-12-21"
+  },
+  {
+    "name": "town-review",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/review?week=2026-12-21"
+  },
+  {
+    "name": "world-legacy",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "world-legacy",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "pixels-year",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels"
+  },
+  {
+    "name": "pixels-year",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels"
+  },
+  {
+    "name": "pixels-life",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/life"
+  },
+  {
+    "name": "pixels-life",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/life"
+  },
+  {
+    "name": "pixels-photos",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/photos"
+  },
+  {
+    "name": "pixels-photos",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/photos"
+  },
+  {
+    "name": "pixels-day",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/day?date=2026-10-29"
+  },
+  {
+    "name": "pixels-day",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/day?date=2026-10-29"
+  },
+  {
+    "name": "travel-trips",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel"
+  },
+  {
+    "name": "travel-trips",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel"
+  },
+  {
+    "name": "travel-terminal",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/terminal"
+  },
+  {
+    "name": "travel-terminal",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/terminal"
+  },
+  {
+    "name": "travel-new-trip",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/trips/new"
+  },
+  {
+    "name": "travel-new-trip",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/trips/new"
+  },
+  {
+    "name": "travel-memories",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/memories"
+  },
+  {
+    "name": "travel-memories",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/memories"
+  },
+  {
+    "name": "travel-pto",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/pto"
+  },
+  {
+    "name": "travel-pto",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/pto"
+  },
+  {
+    "name": "travel-calendar",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/calendar?month=2026-12"
+  },
+  {
+    "name": "travel-calendar",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/calendar?month=2026-12"
+  },
+  {
+    "name": "travel-settings",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/settings"
+  },
+  {
+    "name": "travel-settings",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel/settings"
+  },
+  {
+    "name": "media-now",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media"
+  },
+  {
+    "name": "media-now",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media"
+  },
+  {
+    "name": "media-library",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library"
+  },
+  {
+    "name": "media-library",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library"
+  },
+  {
+    "name": "media-books",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=book"
+  },
+  {
+    "name": "media-books",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=book"
+  },
+  {
+    "name": "media-movies",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=movie"
+  },
+  {
+    "name": "media-movies",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=movie"
+  },
+  {
+    "name": "media-series",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=tv"
+  },
+  {
+    "name": "media-series",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=tv"
+  },
+  {
+    "name": "media-games",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=game"
+  },
+  {
+    "name": "media-games",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=game"
+  },
+  {
+    "name": "media-music",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=artist"
+  },
+  {
+    "name": "media-music",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library?kind=artist"
+  },
+  {
+    "name": "media-search",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/search"
+  },
+  {
+    "name": "media-search",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/search"
+  },
+  {
+    "name": "media-calendar",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/calendar"
+  },
+  {
+    "name": "media-calendar",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/calendar"
+  },
+  {
+    "name": "media-add",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/add"
+  },
+  {
+    "name": "media-add",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/add"
+  },
+  {
+    "name": "finance-locked",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/setup?next=%2Ffinance"
+  },
+  {
+    "name": "finance-locked",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/setup?next=%2Ffinance"
+  },
+  {
+    "name": "finance-vault-setup",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/setup"
+  },
+  {
+    "name": "finance-vault-setup",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/setup"
+  },
+  {
+    "name": "finance-vault-unlock",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/setup"
+  },
+  {
+    "name": "finance-vault-unlock",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/setup"
+  },
+  {
+    "name": "travel-trip-detail",
+    "viewport": "desktop",
+    "ok": false,
+    "note": "trips 404"
+  },
+  {
+    "name": "media-item-detail",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/item/184"
+  },
+  {
+    "name": "media-item-detail",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/item/184"
+  },
+  {
+    "name": "search-dialog",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "search-results",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "search-dialog",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "account-menu",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "hub-quick-add",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "app-switcher",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "finance-mobile-nav",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/setup?next=%2Ffinance"
+  },
+  {
+    "name": "town-habit-check",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town",
+    "note": "habit check interaction"
+  },
+  {
+    "name": "town-today-disclosure",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "media-add-validation",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/add"
+  },
+  {
+    "name": "town-empty",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "town-empty",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "hub-empty",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "hub-empty",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "media-now-empty",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media"
+  },
+  {
+    "name": "media-now-empty",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media"
+  },
+  {
+    "name": "travel-empty",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel"
+  },
+  {
+    "name": "travel-empty",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel"
+  },
+  {
+    "name": "pixels-year-empty",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels"
+  },
+  {
+    "name": "pixels-year-empty",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels"
+  },
+  {
+    "name": "pixels-life-empty",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/life"
+  },
+  {
+    "name": "pixels-life-empty",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/life"
+  },
+  {
+    "name": "pixels-life-filled",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/life?span=2026-12-21"
+  },
+  {
+    "name": "pixels-life-filled",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels/life?span=2026-12-21"
+  },
+  {
+    "name": "pixels-year-facts",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels"
+  },
+  {
+    "name": "pixels-year-facts",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels"
+  },
+  {
+    "name": "town-study-facts",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/library/study"
+  },
+  {
+    "name": "town-study-facts",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/library/study"
+  },
+  {
+    "name": "public-home-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/"
+  },
+  {
+    "name": "public-home-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/"
+  },
+  {
+    "name": "hub-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "hub-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/hub"
+  },
+  {
+    "name": "town-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "town-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town"
+  },
+  {
+    "name": "travel-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel"
+  },
+  {
+    "name": "travel-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/travel"
+  },
+  {
+    "name": "media-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media"
+  },
+  {
+    "name": "media-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media"
+  },
+  {
+    "name": "pixels-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels"
+  },
+  {
+    "name": "pixels-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/pixels"
+  },
+  {
+    "name": "settings-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings"
+  },
+  {
+    "name": "settings-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/settings"
+  },
+  {
+    "name": "media-library-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library"
+  },
+  {
+    "name": "media-library-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/media/library"
+  },
+  {
+    "name": "finance-home-empty",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance"
+  },
+  {
+    "name": "finance-home-empty",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance"
+  },
+  {
+    "name": "finance-vault-unlock-form",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/unlock"
+  },
+  {
+    "name": "finance-vault-unlock-form",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/vault/unlock"
+  },
+  {
+    "name": "finance-home",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance"
+  },
+  {
+    "name": "finance-have",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have"
+  },
+  {
+    "name": "finance-holdings",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=holdings"
+  },
+  {
+    "name": "finance-hall",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=hall"
+  },
+  {
+    "name": "finance-gallery",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=gallery"
+  },
+  {
+    "name": "finance-study",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=study"
+  },
+  {
+    "name": "finance-activity",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending"
+  },
+  {
+    "name": "finance-activity-december",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending?month=2026-12"
+  },
+  {
+    "name": "finance-activity-october",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending?month=2026-10"
+  },
+  {
+    "name": "finance-activity-all",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending?t=activity&v=all"
+  },
+  {
+    "name": "finance-calendar",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending?t=calendar"
+  },
+  {
+    "name": "finance-imports",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/imports"
+  },
+  {
+    "name": "finance-bills",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/bills"
+  },
+  {
+    "name": "finance-pay",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/pay"
+  },
+  {
+    "name": "finance-planning",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning"
+  },
+  {
+    "name": "finance-planning-retirement",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/retirement"
+  },
+  {
+    "name": "finance-planning-simulation",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/simulation"
+  },
+  {
+    "name": "finance-planning-savings",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/savings"
+  },
+  {
+    "name": "finance-planning-debt",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/debt"
+  },
+  {
+    "name": "finance-planning-projection",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/projection"
+  },
+  {
+    "name": "finance-planning-research",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/research"
+  },
+  {
+    "name": "finance-home",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance"
+  },
+  {
+    "name": "finance-have",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have"
+  },
+  {
+    "name": "finance-holdings",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=holdings"
+  },
+  {
+    "name": "finance-hall",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=hall"
+  },
+  {
+    "name": "finance-gallery",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=gallery"
+  },
+  {
+    "name": "finance-study",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=study"
+  },
+  {
+    "name": "finance-activity",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending"
+  },
+  {
+    "name": "finance-activity-december",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending?month=2026-12"
+  },
+  {
+    "name": "finance-activity-october",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending?month=2026-10"
+  },
+  {
+    "name": "finance-activity-all",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending?t=activity&v=all"
+  },
+  {
+    "name": "finance-calendar",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending?t=calendar"
+  },
+  {
+    "name": "finance-imports",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/imports"
+  },
+  {
+    "name": "finance-bills",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/bills"
+  },
+  {
+    "name": "finance-pay",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/pay"
+  },
+  {
+    "name": "finance-planning",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning"
+  },
+  {
+    "name": "finance-planning-retirement",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/retirement"
+  },
+  {
+    "name": "finance-planning-simulation",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/simulation"
+  },
+  {
+    "name": "finance-planning-savings",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/savings"
+  },
+  {
+    "name": "finance-planning-debt",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/debt"
+  },
+  {
+    "name": "finance-planning-projection",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/projection"
+  },
+  {
+    "name": "finance-planning-research",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/planning/research"
+  },
+  {
+    "name": "finance-add-transaction",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/spending"
+  },
+  {
+    "name": "finance-add-balance",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have"
+  },
+  {
+    "name": "finance-bills-hover",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/bills"
+  },
+  {
+    "name": "town-clinic-vault",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/clinic"
+  },
+  {
+    "name": "town-clinic-vault",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/clinic"
+  },
+  {
+    "name": "town-gym-vault",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/gym"
+  },
+  {
+    "name": "town-gym-vault",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/gym"
+  },
+  {
+    "name": "town-review-vault",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/town/review?week=2026-12-21"
+  },
+  {
+    "name": "finance-home-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance"
+  },
+  {
+    "name": "finance-home-dark",
+    "viewport": "mobile",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance"
+  },
+  {
+    "name": "finance-holdings-dark",
+    "viewport": "desktop",
+    "ok": true,
+    "url": "http://127.0.0.1:8873/finance/have?t=holdings"
+  }
+]

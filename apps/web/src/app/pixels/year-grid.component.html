@@ -1,34 +1,10 @@
-@if (phone()) {
-  <div class="month-picker">
-    <select #chooser aria-label="Month view" [value]="month()" (change)="month.set(chooser.selectedIndex)">
-      <option value="0">Month view</option>
-      @for (row of cells(); track row[0].month) {
-        <option [value]="row[0].month">{{ (row[0].date + 'T00:00:00Z') | date:'MMMM':'UTC' }}</option>
-      }
-    </select>
-    @if (month()) {
-      <button type="button" (click)="month.set(0); chooser.focus()">Back to year</button>
-      <div class="month-days">
-        @for (cell of monthDays(); track cell.date) {
-          @if (cell.date; as date) {
-            <button type="button" [attr.aria-label]="cell.label" [attr.aria-pressed]="date === selected()"
-              [attr.data-month-date]="date" (click)="pick(date)">
-              {{ cell.day }}
-              <span [class]="cell.className" aria-hidden="true"></span>
-            </button>
-          }
-        }
-      </div>
-    }
-  </div>
-}
 <div class="year-frame">
   <div class="year-months" aria-hidden="true">
     @for (month of cells(); track month[0].month) {
       <span class="year-axis year-axis--month" [attr.data-month]="month[0].month"></span>
     }
   </div>
-  <div class="year-scroll">
+  <div class="year-scroll" (scroll)="syncMonthScroll($event)">
     <div class="year-days" aria-hidden="true">
       @for (cell of cells()[0]; track cell.day) {
         <span class="year-axis year-axis--day" [attr.data-day]="cell.day"></span>
@@ -61,7 +37,11 @@
                 [attr.tabindex]="cell.date === tabDate() ? 0 : -1"
                 [attr.aria-colindex]="$index + 1"
                 (click)="pick(cell.date)"
-              ></button>
+              >
+                @if (!phone() && cell.date === cutDate()) {
+                  <span class="soundings-cut" aria-hidden="true"></span>
+                }
+              </button>
             } @else {
               <div
                 class="pixel none"
@@ -77,6 +57,40 @@
     </div>
   </div>
 </div>
+@if (phone()) {
+  <div class="month-picker">
+    <select #chooser aria-label="Month view" (change)="chooseMonth(chooser.selectedIndex)">
+      <option value="0" [selected]="activeMonth() === 0">Year overview</option>
+      @for (row of cells(); track row[0].month) {
+        <option [value]="row[0].month" [selected]="activeMonth() === row[0].month">{{ (row[0].date + 'T00:00:00Z') | date:'MMMM':'UTC' }}</option>
+      }
+    </select>
+    @if (activeMonth()) {
+      <button type="button" (click)="showYear(chooser)">Back to year</button>
+      <div class="month-weekdays" aria-hidden="true">
+        @for (day of weekdays; track day) {
+          <span>{{ day }}</span>
+        }
+      </div>
+      <div class="month-days">
+        @for (cell of monthCells(); track cell.key) {
+          @if (cell.date; as date) {
+            <button type="button" [attr.aria-label]="cell.label" [attr.aria-pressed]="date === selected()"
+              [attr.data-month-date]="date" (click)="pick(date)">
+              {{ cell.day }}
+              <span [class]="cell.className" aria-hidden="true"></span>
+              @if (date === cutDate()) {
+                <span class="soundings-cut" aria-hidden="true"></span>
+              }
+            </button>
+          } @else {
+            <span class="month-pad" aria-hidden="true"></span>
+          }
+        }
+      </div>
+    }
+  </div>
+}
 <p class="key-help" id="pixels-year-grid-keys">
   @if (phone()) {
     Months across, days down.

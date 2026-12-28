@@ -10,15 +10,24 @@
 .ui-field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-1);
   width: 100%;
   min-width: 0;
 }
 
 .ui-field__label {
-  font-size: var(--text-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-1);
+  font-size: var(--text-index);
   font-weight: 600;
+  line-height: var(--leading-index);
   color: var(--text-secondary);
+}
+
+.ui-field__label label {
+  display: inline;
 }
 
 .ui-field__optional,
@@ -29,8 +38,8 @@
 .ui-field__hint,
 .ui-field__error {
   margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.4;
+  font-size: var(--text-index);
+  line-height: var(--leading-index);
 }
 
 .ui-field__hint {
@@ -45,4 +54,8 @@
 /* Fallback when controls.css is absent. That stylesheet owns the invalid border when both load. */
 .ui-field--invalid :where(input, select, textarea) {
   border-color: var(--danger);
+}
+
+.ui-field--success :where(input, select, textarea) {
+  border-color: var(--success);
 }

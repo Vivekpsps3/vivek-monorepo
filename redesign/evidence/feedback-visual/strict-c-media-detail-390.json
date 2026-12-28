@@ -1,0 +1,473 @@
+{
+  "url": "http://127.0.0.1:4210/media/item/180",
+  "title": "Media · Item",
+  "h1": "Synthetic book 179",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "30px",
+    "weight": "550",
+    "line": "34px",
+    "text": "Synthetic book 179",
+    "clip": "auto",
+    "box": {
+      "w": 261,
+      "h": 34,
+      "top": 182
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Synthetic book 179",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "30px",
+      "weight": "550",
+      "line": "34px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 88,
+        "y": 182,
+        "w": 261,
+        "h": 34,
+        "top": 182,
+        "bottom": 216
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Your book",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 37,
+        "y": 319,
+        "w": 316,
+        "h": 24,
+        "top": 319,
+        "bottom": 343
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "filledInView": [
+    {
+      "text": "Save changes",
+      "bg": "rgb(23, 75, 179)",
+      "top": 368,
+      "bottom": 412,
+      "w": 127,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Media",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "0 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 447,
+      "bottom": 491,
+      "h": 44
+    },
+    {
+      "text": "0.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 447,
+      "bottom": 491,
+      "h": 44
+    },
+    {
+      "text": "1 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 447,
+      "bottom": 491,
+      "h": 44
+    },
+    {
+      "text": "1.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 447,
+      "bottom": 491,
+      "h": 44
+    },
+    {
+      "text": "2 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 447,
+      "bottom": 491,
+      "h": 44
+    },
+    {
+      "text": "2.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 447,
+      "bottom": 491,
+      "h": 44
+    },
+    {
+      "text": "3 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 495,
+      "bottom": 539,
+      "h": 44
+    },
+    {
+      "text": "3.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 495,
+      "bottom": 539,
+      "h": 44
+    },
+    {
+      "text": "4 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 495,
+      "bottom": 539,
+      "h": 44
+    },
+    {
+      "text": "4.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 495,
+      "bottom": 539,
+      "h": 44
+    },
+    {
+      "text": "5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 495,
+      "bottom": 539,
+      "h": 44
+    },
+    {
+      "text": "5.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 495,
+      "bottom": 539,
+      "h": 44
+    },
+    {
+      "text": "6 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 543,
+      "bottom": 587,
+      "h": 44
+    },
+    {
+      "text": "6.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 543,
+      "bottom": 587,
+      "h": 44
+    },
+    {
+      "text": "7 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 543,
+      "bottom": 587,
+      "h": 44
+    },
+    {
+      "text": "7.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 543,
+      "bottom": 587,
+      "h": 44
+    },
+    {
+      "text": "8 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 543,
+      "bottom": 587,
+      "h": 44
+    },
+    {
+      "text": "8.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 543,
+      "bottom": 587,
+      "h": 44
+    },
+    {
+      "text": "9 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 591,
+      "bottom": 635,
+      "h": 44
+    },
+    {
+      "text": "9.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 591,
+      "bottom": 635,
+      "h": 44
+    },
+    {
+      "text": "10 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 591,
+      "bottom": 635,
+      "h": 44
+    },
+    {
+      "text": "Clear rating",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 643,
+      "bottom": 687,
+      "h": 44
+    },
+    {
+      "text": "Save changes",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 368,
+      "bottom": 412,
+      "h": 44
+    },
+    {
+      "text": "Apps",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Find",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Sections",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    }
+  ],
+  "dockCovered": [
+    {
+      "text": "No unitPagesPercentHours",
+      "tag": "select",
+      "x": 37,
+      "y": 841,
+      "w": 316,
+      "h": 50,
+      "top": 841,
+      "bottom": 891,
+      "left": 37,
+      "right": 353
+    }
+  ],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [
+    {
+      "tag": "div",
+      "cls": "ui-card",
+      "text": "Your bookRating 0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 6.5 7 7.5 8 8.5 9 9.5 10 Clear ratin",
+      "top": 298,
+      "bottom": 1528,
+      "left": 16,
+      "right": 374,
+      "h": 1230,
+      "w": 358
+    },
+    {
+      "tag": "div",
+      "cls": "ui-card__body",
+      "text": "Your bookRating 0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 6.5 7 7.5 8 8.5 9 9.5 10 Clear ratin",
+      "top": 319,
+      "bottom": 1507,
+      "left": 37,
+      "right": 353,
+      "h": 1188,
+      "w": 316
+    },
+    {
+      "tag": "div",
+      "cls": "form-row",
+      "text": "ProgressUnitNo unitPagesPercentHours",
+      "top": 687,
+      "bottom": 915,
+      "left": 37,
+      "right": 353,
+      "h": 228,
+      "w": 316
+    }
+  ],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Library",
+      "box": {
+        "top": 60,
+        "bottom": 104,
+        "left": 86,
+        "right": 175,
+        "w": 88,
+        "h": 44
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Now",
+      "top": 60,
+      "bottom": 104,
+      "left": 16,
+      "right": 86,
+      "w": 70,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Library",
+      "top": 60,
+      "bottom": 104,
+      "left": 86,
+      "right": 175,
+      "w": 88,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Discover",
+      "top": 60,
+      "bottom": 104,
+      "left": 175,
+      "right": 273,
+      "w": 98,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar",
+      "top": 60,
+      "bottom": 104,
+      "left": 273,
+      "right": 374,
+      "w": 101,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Hub",
+      "top": 788,
+      "bottom": 844,
+      "left": 8,
+      "right": 83,
+      "w": 75,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1906
+  },
+  "qty": [],
+  "mastheadText": "V Media synthetic",
+  "lockInfo": {
+    "display": "none",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 0,
+      "h": 0,
+      "top": 0
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 16,
+    "bottom": 36
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\n← Library\nS\nSynthetic book 179\nSynthetic book 179\nBook\nRead\nYour book\n\nRating\n\n0\n0.5\n1\n1.5\n2\n2.5\n3\n3.5\n4\n4.5\n5\n5.5\n6\n6.5\n7\n7.5\n8\n8.5\n9\n9.5\n10\nClear rating\nProgress\n\nUnit\nNo unit\nPages\nPercent\nHours\n\nNote (optional)\n\nSave changes\nState\nWant to read\nAnticipating\nReading\nRead\nPaused\nDropped\n\nTags\n\nPress Enter to add a tag. Backspace removes the last one.\n\nAnticipation\nFavorite\nRemove from library\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

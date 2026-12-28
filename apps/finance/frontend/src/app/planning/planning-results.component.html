@@ -20,22 +20,77 @@
       <p class="mc-warning" role="status">{{ staleMessage }}</p>
     }
     <ui-card [title]="'Baseline vs scenario'">
-
-      <section class="tool-results-grid" aria-label="Baseline scenario comparison">
-        <div>
-          <span>Baseline median ending net worth</span>
+      <p class="projection-note">Planning does not write actuals. Both columns use the same run horizon.</p>
+      <div class="planning-compare__phone" role="group" aria-label="Show baseline or alternative">
+        <button type="button" [attr.aria-pressed]="phoneSide === 'baseline'" (click)="phoneSide = 'baseline'">Baseline</button>
+        <button type="button" [attr.aria-pressed]="phoneSide === 'alternative'" (click)="phoneSide = 'alternative'">Alternative</button>
+      </div>
+      <section class="planning-compare" aria-label="Baseline scenario comparison">
+        <div class="planning-compare__col" [class.is-phone-hidden]="phoneSide !== 'baseline'">
+          <span>Baseline</span>
           <strong>{{ formatMoney(baselineRun?.result_summary?.terminal_p50) }}</strong>
+          <small>P10 {{ formatMoney(baselineRun?.result_summary?.terminal_p10) }} · P90 {{ formatMoney(baselineRun?.result_summary?.terminal_p90) }}</small>
         </div>
-        <div>
-          <span>Scenario median ending net worth</span>
+        <div class="planning-compare__col planning-compare__col--alt" [class.is-phone-hidden]="phoneSide !== 'alternative'">
+          <span>Alternative</span>
           <strong>{{ formatMoney(scenarioRun?.result_summary?.terminal_p50) }}</strong>
+          <small>P10 {{ formatMoney(scenarioRun?.result_summary?.terminal_p10) }} · P90 {{ formatMoney(scenarioRun?.result_summary?.terminal_p90) }}</small>
         </div>
-        <div>
-          <span>Scenario difference</span>
-          <strong>{{ formatSignedMoney((scenarioRun?.result_summary?.terminal_p50 ?? 0) - (baselineRun?.result_summary?.terminal_p50 ?? 0)) }}</strong>
+        <div class="planning-compare__delta">
+          <span>Outcome delta</span>
+          <strong>{{ formatSignedMoney(outcomeDelta()) }}</strong>
         </div>
       </section>
+      @if (changedAssumptions().length) {
+        <ul class="planning-compare__changes">
+          @for (row of changedAssumptions(); track row) {
+            <li>{{ row }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="projection-note">No changed spending, starting net worth, income, or event count between the two runs.</p>
+      }
+      @if (breakEvenYear(); as year) {
+        <p class="projection-note">Break-even year {{ year }}: the alternative median meets or crosses the baseline.</p>
+      }
     </ui-card>
+    @if (yearRows().length) {
+      <ui-card [title]="'Year by year'">
+        <p class="projection-note">Open a year for the numerical explanation. Both runs share the same years.</p>
+        <ui-data-table ariaLabel="Baseline and alternative by year">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Baseline P50</th>
+                <th>Alternative P50</th>
+                <th>Delta</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of yearRows(); track row.year) {
+                <tr [class.is-selected]="selectedYear === row.year">
+                  <td>
+                    <button type="button" class="planning-year" (click)="selectedYear = selectedYear === row.year ? null : row.year">Year {{ row.year }}</button>
+                  </td>
+                  <td>{{ formatMoney(row.baselineP50) }}</td>
+                  <td>{{ formatMoney(row.scenarioP50) }}</td>
+                  <td>{{ formatSignedMoney((row.scenarioP50 ?? 0) - (row.baselineP50 ?? 0)) }}</td>
+                </tr>
+                @if (selectedYear === row.year) {
+                  <tr class="planning-year-detail">
+                    <td colspan="4">
+                      Year {{ row.year }}: baseline P10 {{ formatMoney(row.baselineP10) }}, P50 {{ formatMoney(row.baselineP50) }}, P90 {{ formatMoney(row.baselineP90) }}.
+                      Alternative P10 {{ formatMoney(row.scenarioP10) }}, P50 {{ formatMoney(row.scenarioP50) }}, P90 {{ formatMoney(row.scenarioP90) }}.
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </ui-data-table>
+      </ui-card>
+    }
     <section class="mc-kpis" aria-label="Monte Carlo result summary">
       @let summary = lastRun.result_summary;
       @if (typeof summary.success_rate_pct === 'number') {

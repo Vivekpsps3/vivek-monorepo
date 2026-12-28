@@ -12,6 +12,11 @@ async function activate(page: Page, action: ReturnType<Page['locator']>, touch: 
   }
 }
 
+function homeAction(page: Page, home: ReturnType<Page['locator']>, name: string) {
+  return page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name, exact: true })
+    .or(home.getByRole('button', { name, exact: true }));
+}
+
 test.describe('Stamp wallet and Workshop', () => {
   test.use({ timezoneId: 'America/Los_Angeles', hasTouch: true });
   test.beforeEach(async ({ request }) => {
@@ -88,7 +93,7 @@ test.describe('Stamp wallet and Workshop', () => {
         await activate(page, home.getByRole('button', { name: 'Place item' }), touch);
       }
       await expect(inventory.locator('option[value="shell-stool"]')).toHaveCount(1);
-      await activate(page, home.getByRole('button', { name: 'Save layout' }), touch);
+      await activate(page, homeAction(page, home, 'Save layout'), touch);
       await expect(home.locator('[data-layout-status]')).toHaveAttribute('data-layout-revision', '1');
       const saved = await (await page.request.get('/api/town/layouts/living')).json();
       const stools = saved.items.filter((item: { catalog_id: string }) => item.catalog_id === 'shell-stool');

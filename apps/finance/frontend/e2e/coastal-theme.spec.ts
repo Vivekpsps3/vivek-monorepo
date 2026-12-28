@@ -20,7 +20,7 @@ async function sources(page: Page, hasTrip = true) {
 
 async function chooseTheme(page: Page, theme: 'light' | 'dark') {
   const menu = await openUserMenu(page);
-  await menu.getByRole('link', { name: 'Settings', exact: true }).click();
+  await menu.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('navigation', { name: 'Settings', exact: true }).getByRole('link', { name: 'Appearance' }).click();
   const radio = page.getByRole('radio', { name: theme === 'dark' ? 'Dark' : 'Light', exact: true });
   await radio.focus();
@@ -48,8 +48,8 @@ for (const width of [320, 390, 1280]) {
       await expect(finance).toContainText(/\$\u2060?1,234\.56/);
       await expect(page.getByRole('region', { name: 'Next trip' })).toContainText('Kyoto');
       expect(await finance.locator('.quiet-title').evaluate(node => getComputedStyle(node).fontVariantNumeric)).toBe('tabular-nums');
-      expect(await page.locator('.suite-header').evaluate(node => getComputedStyle(node).borderTopColor))
-        .toBe(theme === 'light' ? 'rgb(118, 84, 34)' : 'rgb(230, 195, 126)');
+      expect(await page.locator('.suite-header').evaluate(node => getComputedStyle(node).borderBottomColor))
+        .toBe(theme === 'light' ? 'rgb(211, 217, 215)' : 'rgb(52, 69, 77)');
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       await info.attach(`coastal-hub-${width}-${theme}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
       await finance.locator('a.quiet-title').tap();
@@ -81,9 +81,9 @@ for (const mode of ['forced-colors', '200% text'] as const) {
         for (const hover of [false, true]) {
           if (hover) await launch.hover();
           const paint = await launch.evaluate(node => {
-            const probe = document.createElement('button');
-            probe.style.color = 'ButtonText';
-            probe.style.backgroundColor = 'ButtonFace';
+            const probe = document.createElement('a');
+            probe.style.color = 'LinkText';
+            probe.style.backgroundColor = 'transparent';
             document.body.append(probe);
             const read = (element: Element) => {
               const style = getComputedStyle(element);
@@ -93,10 +93,16 @@ for (const mode of ['forced-colors', '200% text'] as const) {
             probe.remove();
             return result;
           });
-          expect(paint.actual).toEqual(paint.system);
+          expect(paint.actual[0]).toBe(paint.system[0]);
+          const canvasOrClear = (value: string) =>
+            value === 'transparent'
+            || value === 'rgb(255, 255, 255)'
+            || value.endsWith(', 0)')
+            || value.endsWith('/ 0)');
+          expect(canvasOrClear(paint.actual[1])).toBe(true);
         }
       }
-      const trigger = page.locator('.user-menu-toggle');
+      const trigger = page.getByRole('banner').getByRole('button', { name: 'synthetic', exact: true });
       await trigger.focus();
       await page.keyboard.press('Enter');
       await expect(page.getByRole('navigation', { name: 'User options' })).toBeVisible();

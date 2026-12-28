@@ -1,0 +1,936 @@
+{
+  "url": "http://127.0.0.1:4210/media/item/180",
+  "title": "Media · Item",
+  "theme": "light",
+  "h1": "Synthetic book 179",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "28px",
+    "weight": "550",
+    "line": "32px",
+    "text": "Synthetic book 179",
+    "box": {
+      "text": "Synthetic book 179",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 154,
+      "bottom": 186,
+      "left": 104,
+      "right": 347,
+      "w": 243,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "28px",
+      "weight": "550",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 243,
+      "scrollH": 35,
+      "clientW": 243,
+      "clientH": 32
+    }
+  },
+  "headings": [
+    {
+      "text": "Synthetic book 179",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 154,
+      "bottom": 186,
+      "left": 104,
+      "right": 347,
+      "w": 243,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "28px",
+      "weight": "550",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 243,
+      "scrollH": 35,
+      "clientW": 243,
+      "clientH": 32,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Your book",
+      "tag": "h2",
+      "cls": "",
+      "top": 407,
+      "bottom": 431,
+      "left": 53,
+      "right": 1227,
+      "w": 1174,
+      "h": 24,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 1174,
+      "scrollH": 25,
+      "clientW": 1174,
+      "clientH": 24,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut detail-cut",
+      "box": {
+        "x": 104,
+        "y": 196,
+        "w": 10,
+        "h": 11,
+        "top": 196,
+        "bottom": 207,
+        "left": 104,
+        "right": 114
+      },
+      "parent": {
+        "tag": "div",
+        "cls": "ui-page-header__extra",
+        "text": "Book Read Note (optional)"
+      },
+      "prev": null,
+      "next": {
+        "tag": "ul",
+        "cls": "meta-chips",
+        "text": "Book Read"
+      },
+      "selectedAncestor": null
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Media",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "0 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "0.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "1 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "1.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "2 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "2.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "3 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "3.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "4 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "4.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 596,
+      "bottom": 640,
+      "h": 44
+    },
+    {
+      "text": "5.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "6 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "6.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "7 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "7.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "8 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "8.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "9 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "9.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "10 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 644,
+      "bottom": 688,
+      "h": 44
+    },
+    {
+      "text": "Clear rating",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 688,
+      "bottom": 732,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "lastUseful": [
+    {
+      "text": "Tags",
+      "tag": "label",
+      "x": 53,
+      "y": 772,
+      "w": 27,
+      "h": 20,
+      "top": 772,
+      "bottom": 792,
+      "left": 53,
+      "right": 80,
+      "painted": true,
+      "hit": "Tags",
+      "sample": {
+        "x": 66,
+        "y": 782
+      }
+    },
+    {
+      "text": "Clear rating",
+      "tag": "button",
+      "x": 53,
+      "y": 688,
+      "w": 114,
+      "h": 44,
+      "top": 688,
+      "bottom": 732,
+      "left": 53,
+      "right": 167,
+      "painted": true,
+      "hit": "Clear rating",
+      "sample": {
+        "x": 110,
+        "y": 700
+      }
+    },
+    {
+      "text": "5.5 out of 10",
+      "tag": "button",
+      "x": 53,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 53,
+      "right": 156,
+      "painted": true,
+      "hit": "5.5",
+      "sample": {
+        "x": 105,
+        "y": 656
+      }
+    },
+    {
+      "text": "6 out of 10",
+      "tag": "button",
+      "x": 160,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 160,
+      "right": 263,
+      "painted": true,
+      "hit": "6",
+      "sample": {
+        "x": 212,
+        "y": 656
+      }
+    },
+    {
+      "text": "6.5 out of 10",
+      "tag": "button",
+      "x": 267,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 267,
+      "right": 370,
+      "painted": true,
+      "hit": "6.5",
+      "sample": {
+        "x": 319,
+        "y": 656
+      }
+    },
+    {
+      "text": "7 out of 10",
+      "tag": "button",
+      "x": 374,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 374,
+      "right": 477,
+      "painted": true,
+      "hit": "7",
+      "sample": {
+        "x": 426,
+        "y": 656
+      }
+    },
+    {
+      "text": "7.5 out of 10",
+      "tag": "button",
+      "x": 481,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 481,
+      "right": 584,
+      "painted": true,
+      "hit": "7.5",
+      "sample": {
+        "x": 533,
+        "y": 656
+      }
+    },
+    {
+      "text": "8 out of 10",
+      "tag": "button",
+      "x": 588,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 588,
+      "right": 692,
+      "painted": true,
+      "hit": "8",
+      "sample": {
+        "x": 640,
+        "y": 656
+      }
+    },
+    {
+      "text": "8.5 out of 10",
+      "tag": "button",
+      "x": 696,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 696,
+      "right": 799,
+      "painted": true,
+      "hit": "8.5",
+      "sample": {
+        "x": 747,
+        "y": 656
+      }
+    },
+    {
+      "text": "9 out of 10",
+      "tag": "button",
+      "x": 803,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 803,
+      "right": 906,
+      "painted": true,
+      "hit": "9",
+      "sample": {
+        "x": 854,
+        "y": 656
+      }
+    },
+    {
+      "text": "9.5 out of 10",
+      "tag": "button",
+      "x": 910,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 910,
+      "right": 1013,
+      "painted": true,
+      "hit": "9.5",
+      "sample": {
+        "x": 961,
+        "y": 656
+      }
+    },
+    {
+      "text": "10 out of 10",
+      "tag": "button",
+      "x": 1017,
+      "y": 644,
+      "w": 103,
+      "h": 44,
+      "top": 644,
+      "bottom": 688,
+      "left": 1017,
+      "right": 1120,
+      "painted": true,
+      "hit": "10",
+      "sample": {
+        "x": 1068,
+        "y": 656
+      }
+    }
+  ],
+  "shearedUseful": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1444
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "16px"
+  },
+  "artTitles": [
+    {
+      "text": "S Synthetic book 179",
+      "tag": "div",
+      "cls": "media-art hero-art",
+      "top": 154,
+      "bottom": 226,
+      "left": 40,
+      "right": 88,
+      "w": 48,
+      "h": 72,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "bg": "rgb(255, 254, 248)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 60,
+      "scrollH": 72,
+      "clientW": 48,
+      "clientH": 72,
+      "rects": [
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 154,
+          "bottom": 226,
+          "left": 36,
+          "right": 92,
+          "w": 56,
+          "h": 72
+        },
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 223,
+          "bottom": 245,
+          "left": 46,
+          "right": 55,
+          "w": 9,
+          "h": 22
+        },
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 222,
+          "bottom": 222,
+          "left": 46,
+          "right": 46,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "painted": true,
+      "hit": "S Synthetic book 179",
+      "sample": {
+        "x": 64,
+        "y": 166
+      }
+    },
+    {
+      "text": "S Synthetic book 179",
+      "tag": "media-art",
+      "cls": "",
+      "top": 154,
+      "bottom": 226,
+      "left": 36,
+      "right": 92,
+      "w": 56,
+      "h": 72,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 64,
+      "scrollH": 72,
+      "clientW": 56,
+      "clientH": 72,
+      "rects": [
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 154,
+          "bottom": 226,
+          "left": 36,
+          "right": 100,
+          "w": 64,
+          "h": 72
+        },
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 223,
+          "bottom": 245,
+          "left": 46,
+          "right": 55,
+          "w": 9,
+          "h": 22
+        },
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 222,
+          "bottom": 222,
+          "left": 46,
+          "right": 46,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "painted": true,
+      "hit": "S Synthetic book 179",
+      "sample": {
+        "x": 64,
+        "y": 166
+      }
+    },
+    {
+      "text": "S Synthetic book 179",
+      "tag": "span",
+      "cls": "art-fallback",
+      "top": 154,
+      "bottom": 226,
+      "left": 44,
+      "right": 100,
+      "w": 56,
+      "h": 72,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "bg": "rgb(255, 254, 248)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 56,
+      "scrollH": 72,
+      "clientW": 56,
+      "clientH": 72,
+      "rects": [
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 160,
+          "bottom": 205,
+          "left": 50,
+          "right": 94,
+          "w": 45,
+          "h": 45
+        },
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 222,
+          "bottom": 223,
+          "left": 46,
+          "right": 47,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 223,
+          "bottom": 245,
+          "left": 46,
+          "right": 55,
+          "w": 9,
+          "h": 22
+        },
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 222,
+          "bottom": 223,
+          "left": 46,
+          "right": 47,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "textHint": "SSynthetic book 179",
+          "top": 222,
+          "bottom": 222,
+          "left": 46,
+          "right": 46,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "painted": true,
+      "hit": "S Synthetic book 179",
+      "sample": {
+        "x": 72,
+        "y": 166
+      }
+    },
+    {
+      "text": "Synthetic book 179",
+      "tag": "span",
+      "cls": "art-title",
+      "top": 222,
+      "bottom": 223,
+      "left": 46,
+      "right": 47,
+      "w": 1,
+      "h": 1,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "0px",
+      "weight": "400",
+      "line": "0px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgba(0, 0, 0, 0)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "nowrap",
+      "scrollW": 1,
+      "scrollH": 1,
+      "clientW": 1,
+      "clientH": 1,
+      "rects": [
+        {
+          "textHint": "Synthetic book 179",
+          "top": 222,
+          "bottom": 222,
+          "left": 46,
+          "right": 46,
+          "w": 0,
+          "h": 0
+        }
+      ],
+      "painted": true,
+      "hit": "S Synthetic book 179",
+      "sample": {
+        "x": 47,
+        "y": 222
+      }
+    }
+  ],
+  "libraryCards": [],
+  "buildings": [
+    {
+      "text": "Library",
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "top": 64,
+      "bottom": 108,
+      "left": 91,
+      "right": 158,
+      "w": 67,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(226, 235, 238)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 67,
+      "scrollH": 42,
+      "clientW": 67,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Library",
+      "sample": {
+        "x": 125,
+        "y": 76
+      }
+    }
+  ],
+  "pixelSelected": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [
+    {
+      "text": "Save changes",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--md ui-btn--primary",
+      "top": 1189,
+      "bottom": 1233,
+      "left": 145,
+      "right": 272,
+      "w": 127,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(23, 75, 179)",
+      "color": "rgb(246, 245, 238)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 125,
+      "scrollH": 42,
+      "clientW": 125,
+      "clientH": 42,
+      "painted": false,
+      "hit": "Tags",
+      "sample": {
+        "x": 208,
+        "y": 798
+      }
+    }
+  ],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [],
+  "discoveries": [],
+  "theater": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\n← Library\nS\nSynthetic book 179\nSynthetic book 179\nBook\nRead\nNote (optional)\n\nYour book\nProgress\n\nUnit\nNo unit\nPages\nPercent\nHours\n\nRating\n\n0\n0.5\n1\n1.5\n2\n2.5\n3\n3.5\n4\n4.5\n5\n5.5\n6\n6.5\n7\n7.5\n8\n8.5\n9\n9.5\n10\nClear rating\nTags\n\nPress Enter to add a tag. Backspace removes the last one.\n\nState\nWant to read\nAnticipating\nReading\nRead\nPaused\nDropped\n\nAnticipation\nFavorite\nCancel\nSave changes\nRemove from library",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  },
+  "limit": 800
+}

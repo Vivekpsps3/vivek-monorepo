@@ -21,13 +21,17 @@
 </button>
 <div
   #panel
-  class="ui-menu__panel"
+  class="ui-menu__panel ui-overlay-label"
   [class.ui-menu__panel--up]="openUp()"
   [class.ui-menu__panel--end]="align() === 'end'"
-  role="menu"
+  [class.ui-menu__panel--exit]="exiting()"
+  [attr.role]="open() ? 'menu' : null"
   [id]="panelId"
   [attr.aria-labelledby]="triggerId"
-  [hidden]="!open()"
+  [attr.aria-hidden]="open() ? null : 'true'"
+  [attr.data-exiting]="exiting() ? 'true' : null"
+  [hidden]="!present()"
+  [attr.inert]="open() ? null : ''"
   tabindex="-1"
   (click)="onPanelClick($event)"
   (keydown)="onPanelKeydown($event)"

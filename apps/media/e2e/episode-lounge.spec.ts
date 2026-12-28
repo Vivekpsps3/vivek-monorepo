@@ -244,7 +244,7 @@ test('a late seating read cannot replace the series on screen', async ({ page, r
     await route.continue();
   });
   await row(page, 'Brass Hour').getByRole('button', { name: 'Open seating for Brass Hour' }).click();
-  await page.getByRole('navigation', { name: 'Media sections' }).getByRole('link', { name: 'Movies', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name: 'Movies', exact: true }).click();
   await expect(page.locator('media-theater')).toBeVisible();
   releaseHeld = true;
   held.resolve();

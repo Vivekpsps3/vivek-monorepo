@@ -22,6 +22,9 @@ export class UiSelectComponent {
   selectId = input<string | undefined>(undefined);
   disabled = input(false);
   required = input(false);
+  invalid = input(false);
+  success = input(false);
+  busy = input(false);
 
   private readonly fallbackId = `ui-select-${++uiSelectIdSeq}`;
   readonly resolvedId = computed(() => this.selectId() ?? this.fallbackId);

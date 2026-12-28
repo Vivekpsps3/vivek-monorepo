@@ -1,0 +1,243 @@
+{
+  "url": "http://127.0.0.1:4210/",
+  "title": "Vivek Panchagnula · Software, infrastructure, and AI",
+  "h1": "Vivek Panchagnula",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "38px",
+    "weight": "600",
+    "line": "40px",
+    "text": "Vivek Panchagnula"
+  },
+  "text": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nSoftware Engineer · SpaceX · Aug 2025–Present\n\nVivek Panchagnula\n\nSoftware, infrastructure, and AI.\n\nEmail\nGitHub\n(opens in a new tab)\nLinkedIn\n(opens in a new tab)\nAbout\nThe Signal House\n\nFictional cutaway of two mechanical dispatch stations. Not an employer system, and not a live session.\n\nArrow keys step the demonstration. Home resets it.\n\nWest bank\n\n·\n·\n·\n·\n\nReady\n\nEast bank\n\nQueue\n\nReady\n\nBoth stations ready. This demonstration is fictional.\n\nSend dispatch\nInterrupt East\nSwitch banks\nPrevious\nNext\nReset\nDispatch\n—\nWheel\n00\nWest semaphore\nReady\nEast semaphore\nReady\nActive bank\nWest\nSurviving queue\n· · · ·\n00\nBoth stations ready. This demonstration is fictional.\nSelected work\nAll work\n→\n\n01\n\nSpaceX · Infrastructure\n\nMulti-region operations infrastructure\n\nLed a multi-region Kubernetes migration supporting production users and global operations.\n\nExplore\n→\n\n02\n\nSpaceX · AI tools\n\nCode review and operations support\n\nBuilt AI code review and operator-reviewed triage tools.\n\nExplore\n→\n\n03\n\nExxonMobil · Applied machine learning\n\nMay–Aug 2025\n\nIterative retrieval and analytics\n\nBuilt retrieval and analytics over 1M+ internal records; later adopted in production.\n\nExplore\n→",
+  "cutCount": 1,
+  "cuts": [
+    {
+      "box": {
+        "x": 16,
+        "y": 244,
+        "w": 72,
+        "h": 16,
+        "top": 244,
+        "bottom": 260,
+        "left": 16,
+        "right": 88
+      },
+      "html": "<span aria-hidden=\"true\" class=\"soundings-cut\"><svg viewBox=\"0 0 72 16\" width=\"72\" height=\"16\" focusable=\"false\"><path d=\"M0 4h26l5 5 5-5h36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"></path>"
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [
+    {
+      "text": "Both stations ready. This demonstration is fictional.",
+      "box": {
+        "x": 17,
+        "y": 337,
+        "w": 1,
+        "h": 1,
+        "top": 337,
+        "bottom": 338,
+        "left": 17,
+        "right": 18
+      }
+    },
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "",
+      "action": "Home",
+      "actionBox": {
+        "x": 27,
+        "y": 62,
+        "w": 44,
+        "h": 44,
+        "top": 62,
+        "bottom": 106,
+        "left": 27,
+        "right": 71
+      }
+    },
+    {
+      "toast": "",
+      "action": "Work",
+      "actionBox": {
+        "x": 92,
+        "y": 62,
+        "w": 44,
+        "h": 44,
+        "top": 62,
+        "bottom": 106,
+        "left": 92,
+        "right": 136
+      }
+    },
+    {
+      "toast": "",
+      "action": "About",
+      "actionBox": {
+        "x": 158,
+        "y": 62,
+        "w": 44,
+        "h": 44,
+        "top": 62,
+        "bottom": 106,
+        "left": 158,
+        "right": 202
+      }
+    },
+    {
+      "toast": "",
+      "action": "Workspace",
+      "actionBox": {
+        "x": 224,
+        "y": 62,
+        "w": 74,
+        "h": 44,
+        "top": 62,
+        "bottom": 106,
+        "left": 224,
+        "right": 298
+      }
+    },
+    {
+      "toast": "",
+      "action": "Demo",
+      "actionBox": {
+        "x": 319,
+        "y": 62,
+        "w": 44,
+        "h": 44,
+        "top": 62,
+        "bottom": 106,
+        "left": 319,
+        "right": 363
+      }
+    }
+  ],
+  "vermilionHits": [
+    {
+      "tag": "rect",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 45,
+        "y": 256,
+        "w": 2,
+        "h": 2,
+        "top": 256,
+        "bottom": 258,
+        "left": 45,
+        "right": 47
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 258,
+        "y": 435,
+        "w": 27,
+        "h": 8,
+        "top": 435,
+        "bottom": 443,
+        "left": 258,
+        "right": 285
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 300,
+        "y": 477,
+        "w": 20,
+        "h": 6,
+        "top": 477,
+        "bottom": 483,
+        "left": 300,
+        "right": 320
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 59,
+        "y": 443,
+        "w": 24,
+        "h": 13,
+        "top": 443,
+        "bottom": 456,
+        "left": 59,
+        "right": 83
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 77,
+        "y": 449,
+        "w": 16,
+        "h": 16,
+        "top": 449,
+        "bottom": 465,
+        "left": 77,
+        "right": 93
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 307,
+        "y": 430,
+        "w": 24,
+        "h": 13,
+        "top": 430,
+        "bottom": 443,
+        "left": 307,
+        "right": 331
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 297,
+        "y": 421,
+        "w": 16,
+        "h": 16,
+        "top": 421,
+        "bottom": 437,
+        "left": 297,
+        "right": 313
+      }
+    }
+  ],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

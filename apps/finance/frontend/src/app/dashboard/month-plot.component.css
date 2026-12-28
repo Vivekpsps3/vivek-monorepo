@@ -1,0 +1,483 @@
+:host { display: block; min-width: 0; }
+
+.month-plot {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--work);
+}
+
+.month-plot__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.month-plot h2,
+.month-plot h3,
+.month-plot h4 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.month-plot h2 { font-size: var(--text-section); line-height: var(--leading-section); }
+.month-plot h3 { font-size: var(--text-working); }
+.month-plot h4 { font-size: var(--text-index); }
+
+.month-plot__close,
+.month-plot__activity,
+.month-plot__table-day {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--action);
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.month-plot__note,
+.month-plot__empty,
+.month-plot__kind,
+.month-plot__week-label,
+.month-plot__axis {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+}
+
+.month-plot__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(16rem, 4fr);
+  gap: var(--space-3);
+}
+
+.month-plot__chart,
+aside.month-plot__day {
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+}
+
+.month-plot__readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  min-height: 28px;
+  align-items: center;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.month-plot__tracks {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: var(--space-2);
+  padding-bottom: 14px;
+  scroll-snap-type: x mandatory;
+}
+
+.month-plot__axis {
+  margin: var(--space-2) 0 var(--space-1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.month-plot__posted,
+.month-plot__scheduled {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(44px, 1fr);
+  gap: 0;
+}
+
+button.month-plot__day {
+  position: relative;
+  display: grid;
+  grid-template-rows: 52px 1px 52px auto;
+  justify-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 0 12px;
+  border: 0;
+  border-left: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  overflow: visible;
+  scroll-snap-align: start;
+}
+
+button.month-plot__day.is-week-start {
+  border-left-color: var(--rule);
+}
+
+button.month-plot__day.is-selected,
+button.month-plot__day.in-range,
+.month-plot__sched-day.is-selected,
+.month-plot__table tr.is-selected {
+  background: var(--selection);
+}
+
+button.month-plot__day.is-empty:not(.is-selected):not(.in-range) {
+  background: transparent;
+}
+
+button.month-plot__day .soundings-cut {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.month-plot__in,
+.month-plot__out {
+  display: block;
+  width: min(10px, 72%);
+  min-height: 0;
+  align-self: end;
+  background: var(--ink);
+}
+
+.month-plot__out {
+  align-self: start;
+  background: var(--ink-secondary);
+}
+
+.month-plot__zero { width: 100%; background: var(--ink); height: 1px; }
+
+.month-plot__tick {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink-secondary);
+}
+
+button.month-plot__day.is-empty .month-plot__tick {
+  color: var(--ink-secondary);
+}
+
+button.month-plot__day.is-selected .month-plot__tick,
+button.month-plot__day:not(.is-empty) .month-plot__tick {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.month-plot__sched-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 22px;
+  padding-bottom: 2px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.month-plot__sched-day.is-empty {
+  min-height: 22px;
+}
+
+.month-plot__sched-day.is-matched::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 10px;
+  background: var(--ink);
+}
+
+.month-plot__staple {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      var(--ink) 0 4px,
+      transparent 4px 8px
+    ) center / 2px 16px no-repeat;
+  cursor: pointer;
+}
+
+.month-plot__staple.is-matched {
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 2px 16px no-repeat;
+}
+
+.month-plot__range,
+.month-plot__week-nav,
+.month-plot__step,
+.month-plot__pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: end;
+  margin-top: var(--space-1);
+}
+
+.month-plot__week-nav {
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+.month-plot__range label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-caption);
+  color: var(--ink-secondary);
+}
+
+.month-plot__civil {
+  color: var(--ink);
+  font-size: var(--text-caption);
+  line-height: 1.15;
+}
+
+@media (min-width: 1100px) and (max-height: 860px) {
+  .month-plot { padding: 2px var(--space-1); gap: 2px; }
+  .month-plot > .month-plot__note { margin: 0; }
+  .month-plot__layout { gap: var(--space-2); }
+  .month-plot__chart,
+  aside.month-plot__day { padding: 2px var(--space-2); }
+  .month-plot__readout { min-height: 22px; }
+  .month-plot__week-nav { margin-top: 0; }
+  .month-plot__tracks { margin-top: 0; padding-bottom: 4px; }
+  button.month-plot__day {
+    grid-template-rows: 52px 1px 52px auto;
+    padding-bottom: 8px;
+    min-height: 44px;
+  }
+  .month-plot__range { margin-top: 0; }
+  .month-plot__civil { line-height: 1; }
+  .month-plot__table--days { margin-top: 0; }
+  .month-plot__pins { margin-top: 0; }
+  button.month-plot__day {
+    grid-template-rows: 40px 1px 40px auto;
+    padding-bottom: 2px;
+  }
+  .month-plot > .month-plot__note { margin-top: 0; }
+}
+
+.month-plot__range input,
+.month-plot__pin {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.month-plot__pin {
+  padding: 0 var(--space-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--work);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.month-plot__pin[aria-pressed="true"] {
+  background: var(--selection);
+  border-color: var(--action);
+}
+
+.month-plot__rows {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+}
+
+.month-plot__rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.month-plot__rows a,
+.month-plot__table a,
+.month-plot__activity,
+.month-plot__close {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--action);
+}
+
+.month-plot__match p { margin: 0 0 var(--space-2); }
+
+.month-plot table,
+.month-plot__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.month-plot th,
+.month-plot td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+
+.month-plot .num { text-align: right; }
+
+.month-plot__day button:focus-visible,
+.month-plot__pin:focus-visible,
+.month-plot__table-day:focus-visible,
+.month-plot__close:focus-visible,
+.month-plot__activity:focus-visible,
+.month-plot__staple:focus-visible,
+button.month-plot__day:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (max-width: 759px) {
+  .month-plot {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-1) var(--space-2);
+    gap: 2px;
+  }
+
+  .month-plot__layout,
+  .month-plot__chart {
+    display: contents;
+  }
+
+  .month-plot__head { order: 1; }
+  .month-plot__readout { order: 2; }
+  .month-plot__week-nav { order: 3; }
+  .month-plot__tracks { order: 4; }
+  aside.month-plot__day { order: 5; }
+  .month-plot > .month-plot__empty { order: 6; }
+  .month-plot__table--days {
+    order: 7;
+    margin-top: 2.75rem;
+  }
+  .month-plot__range { order: 8; }
+  .month-plot__pins { order: 9; }
+  .month-plot > .month-plot__note { order: 10; }
+  .month-plot > .month-plot__table:not(.month-plot__table--days) { order: 11; }
+
+  .month-plot {
+    padding-bottom: calc(var(--phone-nav-h, 56px) + env(safe-area-inset-bottom) + var(--space-8));
+  }
+
+  .month-plot > p.month-plot__note,
+  .month-plot > p.month-plot__empty {
+    display: none;
+  }
+
+  .month-plot__readout { min-height: 24px; }
+  .month-plot__week-nav { margin-top: 0; }
+  .month-plot__axis { 
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .month-plot__close {
+    min-height: 44px;
+  }
+
+  aside.month-plot__day {
+    padding: 2px var(--space-2);
+  }
+
+  .month-plot__step {
+    margin-top: var(--space-1);
+  }
+
+  aside.month-plot__day h3 { font-size: var(--text-index); }
+
+  .month-plot__posted,
+  .month-plot__scheduled {
+    grid-auto-columns: minmax(44px, 1fr);
+    gap: 2px;
+  }
+
+  button.month-plot__day {
+    min-width: 44px;
+    min-height: 44px;
+    grid-template-rows: 24px 1px 24px auto;
+    padding: 2px 0 8px;
+  }
+
+  .month-plot__in,
+  .month-plot__out {
+    width: min(16px, 70%);
+  }
+
+  .month-plot__sched-day {
+    min-width: 44px;
+    min-height: 20px;
+  }
+
+  .month-plot__staple {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 8px 16px;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        var(--ink) 0 4px,
+        transparent 4px 8px
+      ) center / 2px 28px no-repeat;
+  }
+
+  .month-plot__staple.is-matched {
+    background:
+      linear-gradient(var(--ink), var(--ink)) center / 2px 28px no-repeat;
+  }
+}
+
+@media (max-width: 390px) {
+  .month-plot,
+  .month-plot__layout,
+  .month-plot__chart,
+  aside.month-plot__day {
+    max-width: 100%;
+  }
+
+  .month-plot__table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.month-plot__day,
+  .month-plot__pin { transition: none; }
+}
+
+:host-context(html[data-motion="reduce"]) button.month-plot__day,
+:host-context(html[data-motion="reduce"]) .month-plot__pin {
+  transition: none;
+}

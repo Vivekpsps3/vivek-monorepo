@@ -1,4 +1,4 @@
-<div class="ui-field" [class.ui-field--invalid]="!!error()">
+<div class="ui-field" [class.ui-field--invalid]="!!error()" [class.ui-field--success]="success() && !error()">
   @if (label()) {
     <div class="ui-field__label">
       <label [for]="resolvedId()">{{ label() }}@if (optional() && !required()) { <span class="ui-field__optional"> (optional)</span> }</label>

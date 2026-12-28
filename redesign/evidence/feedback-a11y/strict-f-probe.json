@@ -1,0 +1,220 @@
+{
+  "startedAt": "2026-12-28T01:35:49.897Z",
+  "financeMerchant": {
+    "text": "Harbor Ferry",
+    "w": 90.8,
+    "h": 22,
+    "rowH": 41,
+    "rowTag": "TR"
+  },
+  "financeCategory": {
+    "text": "Food",
+    "w": 29.7,
+    "h": 20,
+    "rowH": 38
+  },
+  "financeInspectorLink": {
+    "text": "Harbor Ferry",
+    "w": 266,
+    "h": 24,
+    "liH": 45,
+    "liW": 376
+  },
+  "pixelsOverlapHit": {
+    "cellBox": {
+      "x": 935.5625,
+      "y": 281,
+      "w": 44,
+      "h": 44
+    },
+    "cellPointTop": {
+      "tag": "H2",
+      "id": "day-detail-heading",
+      "text": "Thu, Oct 29, 2026"
+    },
+    "closePointTop": {
+      "tag": "BUTTON",
+      "text": "Close"
+    }
+  },
+  "mediaLibraryA11y": [
+    {
+      "text": "SSynthetic book 179",
+      "aria": null,
+      "labelledBy": null,
+      "html": "<media-art _ngcontent-ng-c3213000328=\"\"><span class=\"media-art-frame\" data-kind=\"book\" data-pattern=\"10\" style=\"aspect-ratio: 2 / 3;\"><!--container--><span data-art-fallback=\"\" class=\"art-fallback\" data-kind-icon=\"book\"><svg viewBox=\"0 0 48",
+      "w": 56,
+      "h": 84
+    },
+    {
+      "text": "Synthetic book 179",
+      "aria": null,
+      "labelledBy": null,
+      "html": "Synthetic book 179",
+      "w": 1132,
+      "h": 44
+    }
+  ],
+  "town390Buildings200": [
+    {
+      "text": "Synthetic habit 0",
+      "w": 0,
+      "h": 0,
+      "y": 0,
+      "lines": []
+    },
+    {
+      "text": "Synthetic habit 1",
+      "w": 0,
+      "h": 0,
+      "y": 0,
+      "lines": []
+    },
+    {
+      "text": "Synthetic habit 2",
+      "w": 0,
+      "h": 0,
+      "y": 0,
+      "lines": []
+    },
+    {
+      "text": "Synthetic habit 3",
+      "w": 0,
+      "h": 0,
+      "y": 0,
+      "lines": []
+    },
+    {
+      "text": "Synthetic habit 4",
+      "w": 0,
+      "h": 0,
+      "y": 0,
+      "lines": []
+    },
+    {
+      "text": "Synthetic habit 5",
+      "w": 0,
+      "h": 0,
+      "y": 0,
+      "lines": []
+    },
+    {
+      "text": "Home",
+      "w": 82,
+      "h": 40,
+      "y": 459,
+      "lines": [
+        "Home"
+      ]
+    },
+    {
+      "text": "Treasury",
+      "w": 102,
+      "h": 80,
+      "y": 459,
+      "lines": [
+        "Treasu",
+        "ry"
+      ]
+    },
+    {
+      "text": "Hall",
+      "w": 55.1,
+      "h": 40,
+      "y": 549,
+      "lines": [
+        "Hall"
+      ]
+    },
+    {
+      "text": "Terminal",
+      "w": 102,
+      "h": 80,
+      "y": 549,
+      "lines": [
+        "Termin",
+        "al"
+      ]
+    },
+    {
+      "text": "Library",
+      "w": 98.4,
+      "h": 40,
+      "y": 639,
+      "lines": [
+        "Library"
+      ]
+    },
+    {
+      "text": "Theater",
+      "w": 102,
+      "h": 80,
+      "y": 639,
+      "lines": [
+        "Theate",
+        "r"
+      ]
+    },
+    {
+      "text": "Music bar",
+      "w": 102,
+      "h": 80,
+      "y": 729,
+      "lines": [
+        "Music ",
+        "bar"
+      ]
+    },
+    {
+      "text": "Arcade",
+      "w": 94.7,
+      "h": 40,
+      "y": 729,
+      "lines": [
+        "Arcade"
+      ]
+    },
+    {
+      "text": "Clinic",
+      "w": 76.6,
+      "h": 40,
+      "y": 819,
+      "lines": [
+        "Clinic"
+      ]
+    },
+    {
+      "text": "Gym",
+      "w": 62.9,
+      "h": 40,
+      "y": 819,
+      "lines": [
+        "Gym"
+      ]
+    }
+  ],
+  "finance390Posted": {
+    "readout": "Dec 15In $⁠0.00Spent $⁠18.40",
+    "links": [
+      {
+        "text": "Harbor Ferry",
+        "w": 212,
+        "h": 24,
+        "liH": 45
+      }
+    ]
+  },
+  "media390LibraryA11y": [
+    {
+      "text": "SSynthetic book 179",
+      "aria": null,
+      "html": "<media-art _ngcontent-ng-c3213000328=\"\"><span class=\"media-art-frame\" data-kind=\"book\" data-pattern=\"10\" style=\"aspect-ratio: 2 / 3;\"><!--container--><span data-art-fallback=\"\" class=\"art-fallback\" data-kind-icon=\"book\"><svg viewBox=\"0 0 48"
+    },
+    {
+      "text": "Synthetic book 179",
+      "aria": null,
+      "html": "Synthetic book 179"
+    }
+  ],
+  "finishedAt": "2026-12-28T01:36:03.450Z"
+}

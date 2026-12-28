@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, OnInit, ViewChild, inject } from '@angular/core';
 import { usernameForStorage } from '@vivek/auth';
 import { accountErrorField, accountErrorMessage, PASSPHRASE_HINT, USERNAME_HINT } from './account-error';
 import { FormsModule } from '@angular/forms';
@@ -9,6 +9,8 @@ import { authPath, continueAfterAuth } from '@vivek/ui';
 import { SignupPolicy } from './auth.models';
 import { AuthService } from './auth.service';
 import { mediaSignup, signupProgress } from './signup-progress';
+import { bindKeyboardInset } from './keyboard-inset';
+import { authSkipHref, skipToAuthLandmark } from './auth-skip';
 import { UiButtonComponent, UiCardComponent, UiInputComponent } from '@vivek/ui';
 
 const INVALID_ENROLLMENT = 'This enrollment link is invalid or expired. Ask an admin for a new one.';
@@ -21,13 +23,14 @@ const INVALID_ENROLLMENT = 'This enrollment link is invalid or expired. Ask an a
   styleUrl: './login.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SignupComponent implements OnInit {
+export class SignupComponent implements OnInit, AfterViewInit {
   private auth = inject(AuthService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private requestId = 0;
   private cdr = inject(ChangeDetectorRef);
   private destroyRef = inject(DestroyRef);
+  private readonly host = inject(ElementRef<HTMLElement>);
   private progressTimers: number[] = [];
 
   username = '';
@@ -77,6 +80,11 @@ export class SignupComponent implements OnInit {
     if (this.state === 'closed') return 'Ask an admin for an enrollment link.';
     if (this.state === 'unavailable') return '';
     return this.inviteToken ? 'Choose a passphrase to finish your account.' : 'Choose your account details, then sign up.';
+  }
+
+  ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+    this.destroyRef.onDestroy(bindKeyboardInset(this.host.nativeElement, () => undefined));
   }
 
   ngOnInit(): void {
@@ -144,6 +152,14 @@ export class SignupComponent implements OnInit {
 
   pageHref(page: 'login' | 'signup'): string {
     return authPath(page);
+  }
+
+  skipHref(): string {
+    return authSkipHref(this.router.url, 'signup-main');
+  }
+
+  skipToMain(event: MouseEvent): void {
+    skipToAuthLandmark(event, 'signup-main');
   }
 
   async submit(): Promise<void> {

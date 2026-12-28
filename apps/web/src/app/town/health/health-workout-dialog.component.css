@@ -8,7 +8,7 @@
 .workout-sheet--logging {
   display: flex;
   flex-direction: column;
-  max-height: calc(100dvh - 4.5rem);
+  max-height: calc(100dvh - var(--phone-nav-h, 56px) - env(safe-area-inset-bottom, 0px) - 7.5rem);
   min-height: 0;
   overflow: hidden;
 }
@@ -51,10 +51,14 @@
 
 .set-dock {
   padding-top: var(--space-2);
-  border-top: 1px solid var(--border);
-  background: var(--card-bg);
-  max-height: 70dvh;
+  border-top: 1px solid var(--rule);
+  background: var(--work);
+  max-height: min(42dvh, 22rem);
   overflow: auto;
+}
+
+.workout-sheet--logging .workout-scroll {
+  min-height: 8rem;
 }
 
 .set-entry,
@@ -82,6 +86,7 @@ textarea {
 }
 
 .logged-on,
+.previous-set,
 .rest h3,
 .rest-clock,
 .rest-status {
@@ -94,7 +99,7 @@ textarea {
   min-width: 0;
   max-width: 100%;
   padding: var(--space-2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-md);
 }
 
@@ -129,7 +134,7 @@ textarea {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-md);
 }
 
@@ -202,12 +207,19 @@ textarea {
 
 .form-error {
   margin: 0;
-  color: var(--danger);
+  color: var(--error);
 }
 
 .form-error:focus {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+@media (max-width: 359px) {
+  .set-entry,
+  .set-edit {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

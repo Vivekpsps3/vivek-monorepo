@@ -1,0 +1,216 @@
+<section class="month-plot" aria-labelledby="month-plot-heading">
+  <div class="month-plot__head">
+    <h2 id="month-plot-heading">Where did the month go?</h2>
+    <a class="month-plot__close" routerLink="/finance" [queryParams]="{ close: '1' }">Close month</a>
+  </div>
+  <div class="month-plot__layout">
+    <div class="month-plot__chart">
+      <div class="month-plot__readout" aria-live="polite">
+        @if (selectedDay; as day) {
+          <strong>{{ dayLabel(day.date) }}</strong>
+          <span>In <span class="money">{{ day.inflow | money }}</span></span>
+          <span>Spent <span class="money">{{ day.spending | money }}</span></span>
+        }
+      </div>
+
+      @if (phone) {
+        <div class="month-plot__week-nav">
+          <ui-button variant="secondary" size="sm" (clicked)="shiftWeek(-1)">Previous week</ui-button>
+          <span class="month-plot__week-label">{{ weekLabel }}</span>
+          <ui-button variant="secondary" size="sm" (clicked)="shiftWeek(1)">Next week</ui-button>
+        </div>
+      }
+
+      <div class="month-plot__tracks" role="listbox" aria-label="Days this month" (pointerup)="onDayPointerUp()" (pointerleave)="onDayPointerUp()">
+        <p class="month-plot__axis">Posted · inflows above zero, spending below</p>
+        <div class="month-plot__posted" role="group" aria-label="Posted activity">
+          @for (day of visibleDays; track day.date) {
+            <button
+              type="button"
+              class="month-plot__day"
+              role="option"
+              [class.is-selected]="day.date === selectedDate"
+              [class.is-empty]="!dayOccupied(day)"
+              [class.is-week-start]="weekStart(day)"
+              [class.in-range]="rangeHighlighted && day.date >= rangeFrom && day.date <= rangeThrough"
+              [attr.aria-selected]="day.date === selectedDate"
+              [attr.aria-label]="dayLabel(day.date) + ', in ' + day.inflow + ', spent ' + day.spending"
+              (click)="selectDay(day.date)"
+              (pointerdown)="onDayPointerDown(day.date)"
+              (pointerenter)="onDayPointerEnter(day.date)"
+              (keydown.arrowleft)="shiftDay(-1)"
+              (keydown.arrowright)="shiftDay(1)"
+            >
+              <span class="month-plot__in" [style.height.px]="barHeight(day.inflow)"></span>
+              <span class="month-plot__zero" aria-hidden="true"></span>
+              <span class="month-plot__out" [style.height.px]="barHeight(day.spending)"></span>
+              <span class="month-plot__tick">{{ day.day }}</span>
+              @if (day.date === selectedDate) {
+                <span class="soundings-cut" aria-hidden="true"></span>
+              }
+            </button>
+          }
+        </div>
+        <p class="month-plot__axis">Scheduled bills and pay</p>
+        <div class="month-plot__scheduled" role="group" aria-label="Scheduled bills and pay">
+          @for (day of visibleDays; track day.date) {
+            <div class="month-plot__sched-day" [class.is-selected]="day.date === selectedDate" [class.is-matched]="day.scheduled.some(item => item.matched)" [class.is-empty]="!day.scheduled.length">
+              @for (item of day.scheduled; track item.key) {
+                <button
+                  type="button"
+                  class="month-plot__staple"
+                  [class.is-matched]="item.matched"
+                  [attr.aria-label]="item.name + (item.matched ? ', matched' : ', scheduled')"
+                  (click)="selectDay(day.date); selectMatch(item)"
+                ></button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="month-plot__day" aria-labelledby="month-plot-day-heading">
+      <h3 id="month-plot-day-heading">{{ selectedDay ? dayLabel(selectedDay.date) : 'Select a day' }}</h3>
+      <div class="month-plot__step">
+        <ui-button variant="secondary" size="sm" (clicked)="shiftDay(-1)">Previous day</ui-button>
+        <ui-button variant="secondary" size="sm" (clicked)="shiftDay(1)">Next day</ui-button>
+      </div>
+      @if (selectedMatch; as match) {
+        <div class="month-plot__match" role="status">
+          <p><strong>{{ match.name }}</strong> · {{ match.amount | money }}</p>
+          <p>{{ match.matchNote }}</p>
+          @if (match.postedDate) {
+            <p>Posted {{ dayLabel(match.postedDate) }} · {{ match.postedAmount | money }}. Counted once in combined cashflow.</p>
+          }
+        </div>
+      }
+      @if (selectedDay; as day) {
+        @if (day.refunds) {
+          <p class="month-plot__note">Refunds {{ day.refunds | money }} reduce spending.</p>
+        }
+        @if (day.transfers) {
+          <p class="month-plot__note">{{ day.transfers }} transfer or payment {{ day.transfers === 1 ? 'row is' : 'rows are' }} excluded from totals.</p>
+        }
+        @if (day.unclassified) {
+          <p class="month-plot__note">{{ day.unclassified }} unclassified {{ day.unclassified === 1 ? 'credit is' : 'credits are' }} excluded until classified.</p>
+        }
+        @if (postedRows(day).length) {
+          <ul class="month-plot__rows">
+            @for (row of postedRows(day); track row.id) {
+              <li>
+                <a [routerLink]="['/finance/spending']" [queryParams]="{ date: day.date, edit: row.id }">{{ row.name }}</a>
+                <span class="month-plot__kind">{{ row.kindLabel }}</span>
+                <span class="money">{{ row.amount | money }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="month-plot__empty">No posted rows on this day.</p>
+        }
+        @if (day.scheduled.length) {
+          <h4>Scheduled</h4>
+          <ul class="month-plot__rows">
+            @for (row of day.scheduled; track row.key) {
+              <li>
+                <span>{{ row.name }}</span>
+                <span class="month-plot__kind">{{ row.direction === 'in' ? 'Scheduled pay' : 'Scheduled bill' }}</span>
+                <span class="money">{{ row.amount | money }}</span>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </aside>
+  </div>
+
+  <p class="month-plot__note">Posted inflows sit above zero and spending below. Scheduled bills and pay use the same dates. Balances are not derived from these flows.</p>
+
+  @if (!plot.hasPosted && !plot.hasScheduled) {
+    <p class="month-plot__empty">No posted activity or scheduled items this month. Due work still appears when a bill or paycheck is on the calendar.</p>
+  }
+
+  <div class="month-plot__range">
+    <label>
+      <span>From</span>
+      <input type="date" name="plotFrom" [(ngModel)]="rangeFrom" (change)="applyRange()" [attr.aria-describedby]="civilDayLabel(rangeFrom) ? 'plot-from-civil' : null" />
+      @if (civilDayLabel(rangeFrom); as day) {
+        <span class="month-plot__civil" id="plot-from-civil">{{ day }}</span>
+      }
+    </label>
+    <label>
+      <span>Through</span>
+      <input type="date" name="plotThrough" [(ngModel)]="rangeThrough" (change)="applyRange()" [attr.aria-describedby]="civilDayLabel(rangeThrough) ? 'plot-through-civil' : null" />
+      @if (civilDayLabel(rangeThrough); as day) {
+        <span class="month-plot__civil" id="plot-through-civil">{{ day }}</span>
+      }
+    </label>
+    <a class="month-plot__activity" routerLink="/finance/spending" [queryParams]="activityRangeQuery">Open this range in Activity</a>
+  </div>
+
+  @if (categories.length) {
+    <div class="month-plot__pins" role="group" aria-label="Pin a category">
+      @for (category of categories; track category) {
+        <button type="button" class="month-plot__pin" [attr.aria-pressed]="pinnedCategory === category" (click)="pinCategory(category)">{{ category }}</button>
+      }
+    </div>
+  }
+
+  @if (comparison.delta.label) {
+    <p class="month-plot__note">
+      Spending {{ comparison.delta.delta >= 0 ? 'rose' : 'fell' }}
+      <strong class="money">{{ (comparison.delta.delta >= 0 ? comparison.delta.delta : -comparison.delta.delta) | money }}</strong>
+      {{ comparison.delta.label }}.
+    </p>
+    @if (comparison.merchants.length) {
+      <table class="month-plot__table">
+        <caption>Merchants that explain the change</caption>
+        <thead>
+          <tr>
+            <th scope="col">Merchant</th>
+            <th scope="col" class="num">This window</th>
+            <th scope="col" class="num">Same days last month</th>
+            <th scope="col" class="num">Change</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of comparison.merchants.slice(0, 8); track row.merchant) {
+            <tr>
+              <th scope="row">
+                <a routerLink="/finance/spending" [queryParams]="merchantActivityQuery(row.merchant)">{{ row.merchant }}</a>
+              </th>
+              <td class="num money">{{ row.current | money }}</td>
+              <td class="num money">{{ row.prior | money }}</td>
+              <td class="num money">{{ row.delta | money }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+
+  <table class="month-plot__table month-plot__table--days">
+    <caption>Daily posted and scheduled amounts</caption>
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col" class="num">Posted in</th>
+        <th scope="col" class="num">Posted spent</th>
+        <th scope="col" class="num">Scheduled</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (day of listDays; track day.date) {
+        <tr [class.is-selected]="day.date === selectedDate">
+          <th scope="row">
+            <button type="button" class="month-plot__table-day" (click)="selectDay(day.date)">{{ dayLabel(day.date) }}</button>
+          </th>
+          <td class="num money">{{ day.inflow | money }}</td>
+          <td class="num money">{{ day.spending | money }}</td>
+          <td class="num money">{{ scheduledTotal(day) | money }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

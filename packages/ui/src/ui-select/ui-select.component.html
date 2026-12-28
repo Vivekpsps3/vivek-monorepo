@@ -8,6 +8,9 @@
       [id]="resolvedId()"
       [disabled]="disabled()"
       [required]="required()"
+      [attr.aria-invalid]="invalid() ? 'true' : null"
+      [attr.aria-busy]="busy() ? 'true' : null"
+      [attr.data-success]="success() && !invalid() ? 'true' : null"
       [value]="value()"
       (change)="value.set($any($event.target).value)">
       @for (opt of options(); track opt.value) {

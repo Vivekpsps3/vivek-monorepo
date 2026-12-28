@@ -60,16 +60,17 @@ async function expectArrival(page) {
   await expect(page.getByRole('radiogroup', { name: 'How should this trip start?' })).toBeVisible();
   for (const name of choices) {
     const radio = choice(page, name);
-    await expect(radio).toHaveAttribute('aria-checked', 'false');
+    await expect(radio).toHaveAttribute('aria-checked', name === 'Manual' ? 'true' : 'false');
     await expectInView(page, radio);
   }
   await expect(page.locator('#trip-start-help')).toHaveText(
-    'Choose a flight and date, a calendar booking, or dates you already know.',
+    'Enter the dates and destination you already know.',
   );
   await expect(page.locator('input[name="flightIdent"]')).toHaveCount(0);
   await expect(page.locator('input[name="calendarBooking"]')).toHaveCount(0);
-  await expect(page.locator('input[name="start"]')).toHaveCount(0);
-  await expect(page.locator('input[name="end"]')).toHaveCount(0);
+  await expect(page.getByLabel('Destination city')).toBeVisible();
+  await expect(page.getByLabel('Departure date')).toBeVisible();
+  await expect(page.getByLabel('Return date')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Start with a flight' })).toHaveCount(0);
   await expect(page.getByText('You can still type the trip below.')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);

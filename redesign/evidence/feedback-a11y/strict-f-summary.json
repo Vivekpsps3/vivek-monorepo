@@ -1,0 +1,45 @@
+{
+  "review": "STRICT-A11Y-2026-12-28-f",
+  "verdict": "FAIL",
+  "display": "",
+  "softwareKeyboard": "unproven",
+  "session": 200,
+  "vault": "unlocked with #vault-passphrase",
+  "textZoomMethod": "document.documentElement.style.fontSize = \"200%\"; computed html/body font-size 16px -> 32px; CSS zoom unused; deviceScaleFactor 1",
+  "eDefectRecheck": {
+    "pixelsYearCells1280": "PASS 44x44; 365 cells; scroller 828/1424",
+    "pixelsYearCells390": "orientation 28.6x2.9; October month cells 48.8x52 PASS",
+    "financeDay1280": "PASS 44x103; tracks scroll 770/1364; day 1 and day 31 reachable",
+    "hubWeekLabels200": "PASS glyphs intact: 26 Mon, 28 Wed",
+    "dockSections200": "PASS Sections 124.7x44, text 80.7; wraps to second row",
+    "townDistricts390_200": "PASS Residential/Wellness full labels, stacked 366x44"
+  },
+  "confirmedDefects": [
+    {
+      "id": 1,
+      "screen": "Finance Home",
+      "viewport": "1280x800 and 390x844",
+      "defect": "action links below 44px",
+      "measures": [
+        { "name": "Harbor Ferry merchant table link", "w": 90.8, "h": 22, "rowH": 41 },
+        { "name": "Food category table link", "w": 29.7, "h": 20, "rowH": 38 },
+        { "name": "Harbor Ferry day-inspector link", "w": 266, "h": 24, "liH": 45 },
+        { "name": "Harbor Ferry day-inspector link at 390", "w": 212, "h": 24, "liH": 45 }
+      ]
+    },
+    {
+      "id": 2,
+      "screen": "Town buildings",
+      "viewport": "390x844 at 200% text",
+      "defect": "building names fracture mid-word",
+      "measures": [
+        { "name": "Treasury", "w": 102, "h": 80, "lines": ["Treasu", "ry"] },
+        { "name": "Terminal", "w": 102, "h": 80, "lines": ["Termin", "al"] },
+        { "name": "Theater", "w": 102, "h": 80, "lines": ["Theate", "r"] }
+      ]
+    }
+  ],
+  "incomplete": [
+    "DISPLAY empty; real software keyboard unproven"
+  ]
+}

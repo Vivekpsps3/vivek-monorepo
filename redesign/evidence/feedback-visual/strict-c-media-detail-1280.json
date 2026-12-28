@@ -1,0 +1,527 @@
+{
+  "url": "http://127.0.0.1:4210/media/item/180",
+  "title": "Media · Item",
+  "h1": "Synthetic book 179",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "40px",
+    "weight": "550",
+    "line": "44px",
+    "text": "Synthetic book 179",
+    "clip": "auto",
+    "box": {
+      "w": 347,
+      "h": 44,
+      "top": 166
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Synthetic book 179",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "40px",
+      "weight": "550",
+      "line": "44px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 112,
+        "y": 166,
+        "w": 347,
+        "h": 44,
+        "top": 166,
+        "bottom": 210
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Your book",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 57,
+        "y": 297,
+        "w": 560,
+        "h": 24,
+        "top": 297,
+        "bottom": 321
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Save changes",
+      "bg": "rgb(23, 75, 179)",
+      "top": 341,
+      "bottom": 385,
+      "w": 127,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Media",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "0 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "0.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "1 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "1.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "2 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "2.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "3 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "3.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "4 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "4.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "5.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "6 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "6.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "7 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "7.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "8 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "8.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "9 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "9.5 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "10 out of 10",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 468,
+      "bottom": 512,
+      "h": 44
+    },
+    {
+      "text": "Clear rating",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 520,
+      "bottom": 564,
+      "h": 44
+    },
+    {
+      "text": "Save changes",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 341,
+      "bottom": 385,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [
+    {
+      "text": "",
+      "tag": "textarea",
+      "x": 57,
+      "y": 734,
+      "w": 560,
+      "h": 96,
+      "top": 734,
+      "bottom": 830,
+      "left": 57,
+      "right": 617
+    }
+  ],
+  "clippedX": [],
+  "clippedRows": [
+    {
+      "tag": "div",
+      "cls": "ui-card",
+      "text": "Your bookRating 0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 6.5 7 7.5 8 8.5 9 9.5 10 Clear ratin",
+      "top": 280,
+      "bottom": 1300,
+      "left": 40,
+      "right": 1240,
+      "h": 1020,
+      "w": 1200
+    },
+    {
+      "tag": "div",
+      "cls": "ui-card__body",
+      "text": "Your bookRating 0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6 6.5 7 7.5 8 8.5 9 9.5 10 Clear ratin",
+      "top": 297,
+      "bottom": 1283,
+      "left": 57,
+      "right": 1223,
+      "h": 986,
+      "w": 1166
+    }
+  ],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Library",
+      "box": {
+        "top": 64,
+        "bottom": 108,
+        "left": 91,
+        "right": 158,
+        "w": 67,
+        "h": 44
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Hub",
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "w": 52,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Health",
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Finance",
+      "top": 6,
+      "bottom": 50,
+      "left": 216,
+      "right": 293,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel",
+      "top": 6,
+      "bottom": 50,
+      "left": 293,
+      "right": 357,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Media",
+      "top": 6,
+      "bottom": 50,
+      "left": 357,
+      "right": 422,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Town",
+      "top": 6,
+      "bottom": 50,
+      "left": 422,
+      "right": 482,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pixels",
+      "top": 6,
+      "bottom": 50,
+      "left": 482,
+      "right": 545,
+      "w": 63,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Garage",
+      "top": 6,
+      "bottom": 50,
+      "left": 545,
+      "right": 616,
+      "w": 71,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Settings",
+      "top": 6,
+      "bottom": 50,
+      "left": 616,
+      "right": 694,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Now",
+      "top": 64,
+      "bottom": 108,
+      "left": 40,
+      "right": 91,
+      "w": 51,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Library",
+      "top": 64,
+      "bottom": 108,
+      "left": 91,
+      "right": 158,
+      "w": 67,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Discover",
+      "top": 64,
+      "bottom": 108,
+      "left": 158,
+      "right": 234,
+      "w": 75,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar",
+      "top": 64,
+      "bottom": 108,
+      "left": 234,
+      "right": 312,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1494
+  },
+  "qty": [],
+  "mastheadText": "V Hub Health Finance Travel Media Town Pixels Garage Settings Library Add Lock synthetic",
+  "lockInfo": {
+    "display": "flex",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 66,
+      "h": 44,
+      "top": 6
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 18,
+    "bottom": 38
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\n← Library\nS\nSynthetic book 179\nSynthetic book 179\nBook\nRead\nYour book\n\nRating\n\n0\n0.5\n1\n1.5\n2\n2.5\n3\n3.5\n4\n4.5\n5\n5.5\n6\n6.5\n7\n7.5\n8\n8.5\n9\n9.5\n10\nClear rating\nProgress\n\nUnit\nNo unit\nPages\nPercent\nHours\n\nNote (optional)\n\nSave changes\nState\nWant to read\nAnticipating\nReading\nRead\nPaused\nDropped\n\nTags\n\nPress Enter to add a tag. Backspace removes the last one.\n\nAnticipation\nFavorite\nRemove from library",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

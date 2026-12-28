@@ -1,0 +1,161 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 844,
+  "overflowX": false,
+  "h1": {
+    "text": "Home",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 787,
+    "bottom": 844,
+    "h": 57,
+    "label": "Phone"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Finance",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty is-week-start",
+      "text": "Dec 22, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 23, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 24, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-selected is-empty",
+      "text": "Dec 25, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 26, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 27, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 28, in 0, spent 0",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__table-day",
+      "text": "Dec 25",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 11,
+  "uiBtnCount": 11,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "text": "Home",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Where did the month go?",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "First steps",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "charts-month-heading",
+      "text": "Spending and holdings",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "emptyFields": [],
+  "lastRows": [
+    {
+      "tag": "tr",
+      "text": "DatePosted inPosted spentScheduled",
+      "y": 803,
+      "bottom": 867,
+      "h": 65,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    }
+  ],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nFrom\nThrough\nOpen this range in Activity\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation.\n\nHub\nApps\nAdd\nFind\nSections"
+}

@@ -1,0 +1,101 @@
+{
+  "steps": [
+    {
+      "step": "vault-returned",
+      "state": "ready",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-25T20:52:57.538Z"
+    },
+    {
+      "step": "vehicle",
+      "vehicleId": "gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "url": "http://127.0.0.1:4210/garage?v=gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "at": "2026-12-25T20:52:57.606Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Reverse this meter replacement?",
+      "at": "2026-12-25T20:52:57.649Z"
+    },
+    {
+      "step": "shot",
+      "name": "coord-g03-reading-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "title": "Garage",
+      "at": "2026-12-25T20:52:58.327Z"
+    },
+    {
+      "step": "shot",
+      "name": "coord-g03-decrease-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "title": "Garage",
+      "at": "2026-12-25T20:52:58.927Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reading draft?",
+      "at": "2026-12-25T20:52:58.968Z"
+    },
+    {
+      "step": "replacement",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nG02 proof wagon\nMiles · USD · America/Los_Angeles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 54,668 mi.\n\nReverse replacement\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN\nReadings\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove\n\n42,180 mi\n\n2026-12-25\n\nEdit\nRemove\n\n42,200 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12 mi\n\n2026-12-25\n\nEdit\nRemove\n\n100 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,480",
+      "at": "2026-12-25T20:52:59.189Z"
+    },
+    {
+      "step": "shot",
+      "name": "coord-g03-replacement-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "title": "Garage",
+      "at": "2026-12-25T20:52:59.628Z"
+    },
+    {
+      "step": "refresh-ok",
+      "url": "http://127.0.0.1:4210/garage?v=gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nG02 proof wagon\nMiles · USD · America/Los_Angeles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 54,668 mi.\n\nReverse replacement\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN\nReadings\n\n12,450 mi\n\n2026",
+      "at": "2026-12-25T20:53:00.474Z"
+    },
+    {
+      "step": "shot",
+      "name": "coord-g03-vehicle-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "title": "Garage",
+      "at": "2026-12-25T20:53:01.443Z"
+    },
+    {
+      "step": "shot",
+      "name": "coord-g03-form-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "title": "Garage",
+      "at": "2026-12-25T20:53:01.956Z"
+    },
+    {
+      "step": "phone-actions",
+      "cancelBox": {
+        "x": 33,
+        "y": 736,
+        "width": 79.890625,
+        "height": 44
+      },
+      "saveBox": {
+        "x": 199,
+        "y": 736,
+        "width": 122.59375,
+        "height": 44
+      },
+      "at": "2026-12-25T20:53:01.970Z"
+    },
+    {
+      "step": "shot",
+      "name": "coord-g03-after-cancel-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_eJ_LOQpZxL3aj0Qh1pDlzA",
+      "title": "Garage",
+      "at": "2026-12-25T20:53:02.446Z"
+    }
+  ],
+  "fail": null,
+  "pass": true,
+  "vehicleId": "gar_eJ_LOQpZxL3aj0Qh1pDlzA"
+}

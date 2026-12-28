@@ -1,0 +1,138 @@
+{
+  "url": "http://127.0.0.1:4210/about",
+  "title": "About · Vivek Panchagnula",
+  "h1": "Vivek Panchagnula",
+  "text": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nAbout\n\nVivek Panchagnula\n\nComputer engineer working across applied AI, software engineering, and systems.\n\nEmail\nGitHub\n(opens in a new tab)\nLinkedIn\n(opens in a new tab)\nWork\nExperience\n\n01\n\nSpaceX\n\nSoftware Engineer\n\nAug 2025–Present\n\nProduction applications, distributed infrastructure, and AI tools for engineering and operations.\n\n02\n\nExxonMobil\n\nMachine Learning Researcher Intern\n\nMay–Aug 2025\n\nPython and Hugging Face retrieval-augmented generation over more than one million internal records; the work was later adopted into production by internal teams.\n\n03\n\nPurdue University\n\nGraduate Teaching Assistant & Software Engineer\n\nOct 2024–Aug 2025\n\nPython 3 migration and grading automation, advanced embedded C, Verilog, and assembly courses, and course-platform updates.\n\n04\n\nIEEE / HKN\n\nStudent leadership\n\nMay 2022–Aug 2025\n\nRoles included Vice President, Lab Coordinator, Facilities Director, and Industrial Leader. Work included POS and containerized data pipelines.\n\n05\n\nTesla\n\nIntern\n\nAug–Dec 2023\n\nLLM/NLP line-item validation, Python analytics, and vehicle-log analysis with Splunk.\n\nEducation\n\n06\n\nPurdue University · West Lafayette, Indiana\n\nM.S. Electrical and Computer Engineering, AI/ML concentration · Awarded Aug 2025\n\nB.S. Computer Engineering, Mathematics minor · Dec 2024\n\nInterests\n\nApplied AI, software engineering, and systems.\n\nTools and languages\n\nLanguages\nPython, TypeScript, JavaScript, C#, C/C++, SQL, Bash\n\nInfrastructure\nAngular, Kubernetes, Helm, Docker, CI/CD, Celery, CockroachDB, Prometheus, Grafana\n\nApplied AI\nAI tools, evaluations, retrieval-augmented generation\n\nContact\n\nEmail\nGitHub\n(opens in a new tab)\nLinkedIn\n(opens in a new tab)",
+  "nativeBtn": [],
+  "nativeBtnVisible": [],
+  "nativeBareVisible": [
+    {
+      "tag": "a",
+      "cls": "vivek-nav__logo",
+      "text": "Vivek Panchagnula home",
+      "y": 9
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Home",
+      "y": 62
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Work",
+      "y": 62
+    },
+    {
+      "tag": "a",
+      "cls": "on",
+      "text": "About",
+      "y": 62
+    },
+    {
+      "tag": "a",
+      "cls": "vivek-nav__workspace",
+      "text": "Workspace",
+      "y": 62
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Encryption demo",
+      "y": 62
+    },
+    {
+      "tag": "button",
+      "cls": "on",
+      "text": "Use the system color theme",
+      "y": 9
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Use light theme",
+      "y": 9
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Use dark theme",
+      "y": 9
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Email",
+      "y": 307
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "GitHub (opens in a new tab)",
+      "y": 307
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "LinkedIn (opens in a new tab)",
+      "y": 307
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Work",
+      "y": 307
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 0,
+  "uiButtonHosts": [],
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "shortTargets": [],
+  "cut": true,
+  "leaflet": {
+    "container": false,
+    "tiles": 0,
+    "loaded": 0
+  },
+  "fonts": [
+    {
+      "t": "Vivek Panchagnula",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "38px"
+    },
+    {
+      "t": "Experience",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px"
+    },
+    {
+      "t": "Education",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px"
+    },
+    {
+      "t": "Interests",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px"
+    },
+    {
+      "t": "Tools and languages",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px"
+    },
+    {
+      "t": "Contact",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px"
+    }
+  ],
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

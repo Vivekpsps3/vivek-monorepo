@@ -1,0 +1,57 @@
+{
+  "startedAt": "2026-12-28T01:38:02.039Z",
+  "rows": {
+    "hatchDirect": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+      "heading": "Strict F hatch",
+      "odometer": "Odometer\n\nSaturday, Dec 12\n\n12,000 km\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,000 km.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "facts": "Distance\nKilometres\nCurrency\nCAD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN",
+      "title": "Garage"
+    },
+    "archivedGap": {
+      "odometer": "Odometer\n\nSunday, Dec 20\n\n10 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance stays unknown across the meter gap.\n\nMeter replaced on Sunday, Dec 20. Continuity stays unknown until a closing reading is supplied.\n\nAdd closing reading\nReverse replacement\n\nArchived on Monday, Dec 28. History is read-only.",
+      "addClosing": 1,
+      "reverse": 1,
+      "update": 0,
+      "log": 0,
+      "replace": 0,
+      "edit": 0,
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nStrict F hatch\nKilometres · CAD · UTC · Inspection\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSunday, Dec 20\n\n10 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance stays unknown across the meter gap.\n\nMeter replaced on Sunday, Dec 20. Continuity stays unknown until a closing reading is supplied.\n\nAdd closing reading\nReverse replacement\n\nArchived on Monday, Dec 28. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n10 mi\n\nSunday, Dec 20\n\n42,180 mi\n\nSaturday, Dec 12\n\nShow all 5 readings\nArchived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nBrake fluid: due Tuesday, Jan 5, 2027, 8 days remaining.\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 41,990 mi remaining, 62 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it\n(required)\n\n5 readings, 0 visits, and 4 reminders will be removed. Permanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently"
+    },
+    "archivedReverseAttempt": {
+      "odometer": "Odometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on Monday, Dec 28. History is read-only.",
+      "stillGap": false,
+      "error": [
+        ""
+      ]
+    },
+    "wagonRestored": {
+      "heading": "Strict F wagon",
+      "odometer": "Odometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "archivedNotice": []
+    },
+    "endRegister": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict F wagon\nMiles · USD · UTC · Tire rotation\nupcoming\nStrict F hatch\nKilometres · CAD · UTC · Inspection\n\nChoose a vehicle.",
+      "links": [
+        {
+          "href": "/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+          "name": "Strict F wagon",
+          "meta": "Miles · USD · UTC · Tire rotation"
+        },
+        {
+          "href": "/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+          "name": "Strict F hatch",
+          "meta": "Kilometres · CAD · UTC · Inspection"
+        }
+      ]
+    }
+  },
+  "defects": [],
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Reverse this meter replacement?"
+    }
+  ],
+  "endedAt": "2026-12-28T01:38:08.610Z"
+}

@@ -1,0 +1,98 @@
+{
+  "url": "http://127.0.0.1:4210/pixels/photos",
+  "title": "Photos in Pixels",
+  "h1": "Pixels",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\nPhotos\n\nImmich timeline\n\nPhoto settings\n\nConnect Immich to see your photos.\n\nConnect Immich",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 2,
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "shortTargets": [],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Pixels",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Photos",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

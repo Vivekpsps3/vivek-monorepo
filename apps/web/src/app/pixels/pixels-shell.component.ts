@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet, type IsActiveMatchOptions } from '@angular/router';
 import { filter } from 'rxjs';
+import { todayIsoDate } from '@vivek/browser';
 import { SessionService } from '../platform/session.service';
 import { atlasLifeQuery, atlasYearQuery } from './atlas';
 import { PixelsDataService } from './pixels-data.service';
@@ -22,6 +23,7 @@ export class PixelsShellComponent {
   };
   protected readonly yearQuery = signal<Record<string, string> | null>(null);
   protected readonly lifeQuery = signal<Record<string, string> | null>(null);
+  protected readonly today = todayIsoDate();
 
   constructor() {
     const session = inject(SessionService);

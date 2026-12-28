@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-12-28T00:57:59.469Z",
+  "preview": "Log service\n\nToday in this vehicle’s time zone is Monday, Dec 28. Choose the work that was done.\n\nVisit date\n(required)\n\nSaturday, Dec 12\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCustom work (optional)\n\nShop or DIY\n(required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 166 days remaining.\n\nCancel\nSave visit",
+  "notices": [
+    "Tire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 166 days remaining."
+  ],
+  "cancelled": true,
+  "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+  "title": "Garage",
+  "finishedAt": "2026-12-28T00:58:00.851Z"
+}

@@ -1,0 +1,444 @@
+{
+  "url": "http://127.0.0.1:4210/settings",
+  "title": "Settings",
+  "h1": "Settings",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Settings",
+    "clip": "auto",
+    "box": {
+      "w": 358,
+      "h": 32,
+      "top": 61
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Settings",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 61,
+        "w": 358,
+        "h": 32,
+        "top": 61,
+        "bottom": 93
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Account and security",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 161,
+        "w": 358,
+        "h": 29,
+        "top": 161,
+        "bottom": 190
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Preferences",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 353,
+        "w": 358,
+        "h": 29,
+        "top": 353,
+        "bottom": 382
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Connections",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 545,
+        "w": 358,
+        "h": 29,
+        "top": 545,
+        "bottom": 574
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Settings",
+    "box": {
+      "top": 161,
+      "bottom": 774,
+      "h": 613
+    }
+  },
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Settings",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "Apps",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Find",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Sections",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    }
+  ],
+  "dockCovered": [
+    {
+      "text": "Account",
+      "tag": "a",
+      "x": 16,
+      "y": 194,
+      "w": 358,
+      "h": 48,
+      "top": 194,
+      "bottom": 242,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Profile",
+      "tag": "a",
+      "x": 16,
+      "y": 243,
+      "w": 358,
+      "h": 48,
+      "top": 243,
+      "bottom": 291,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Finance",
+      "tag": "a",
+      "x": 16,
+      "y": 292,
+      "w": 358,
+      "h": 48,
+      "top": 292,
+      "bottom": 340,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Appearance",
+      "tag": "a",
+      "x": 16,
+      "y": 386,
+      "w": 358,
+      "h": 48,
+      "top": 386,
+      "bottom": 434,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Game",
+      "tag": "a",
+      "x": 16,
+      "y": 435,
+      "w": 358,
+      "h": 48,
+      "top": 435,
+      "bottom": 483,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Travel time off",
+      "tag": "a",
+      "x": 16,
+      "y": 484,
+      "w": 358,
+      "h": 48,
+      "top": 484,
+      "bottom": 532,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Flight schedules",
+      "tag": "a",
+      "x": 16,
+      "y": 578,
+      "w": 358,
+      "h": 48,
+      "top": 578,
+      "bottom": 626,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Calendar subscriptions",
+      "tag": "a",
+      "x": 16,
+      "y": 627,
+      "w": 358,
+      "h": 48,
+      "top": 627,
+      "bottom": 675,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Photos",
+      "tag": "a",
+      "x": 16,
+      "y": 676,
+      "w": 358,
+      "h": 48,
+      "top": 676,
+      "bottom": 724,
+      "left": 16,
+      "right": 374
+    },
+    {
+      "text": "Notes",
+      "tag": "a",
+      "x": 16,
+      "y": 725,
+      "w": 358,
+      "h": 48,
+      "top": 725,
+      "bottom": 773,
+      "left": 16,
+      "right": 374
+    }
+  ],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [],
+  "navLabels": [
+    {
+      "text": "AccountSynthetic User · synthetic",
+      "top": 194,
+      "bottom": 242,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "ProfileNot set",
+      "top": 243,
+      "bottom": 291,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "FinanceUnlocked · Auto-lock 15 min",
+      "top": 292,
+      "bottom": 340,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "AppearanceSystem · Automatic, Winter",
+      "top": 386,
+      "bottom": 434,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "GameMuted · Follow this device",
+      "top": 435,
+      "bottom": 483,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel time off8 hours in a workday",
+      "top": 484,
+      "bottom": 532,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Flight schedulesNo key configured",
+      "top": 578,
+      "bottom": 626,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar subscriptionsNone",
+      "top": 627,
+      "bottom": 675,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "PhotosNot connected",
+      "top": 676,
+      "bottom": 724,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "NotesNot connected",
+      "top": 725,
+      "bottom": 773,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Hub",
+      "top": 788,
+      "bottom": 844,
+      "left": 8,
+      "right": 83,
+      "w": 75,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1150
+  },
+  "qty": [],
+  "mastheadText": "V Settings synthetic",
+  "lockInfo": {
+    "display": "none",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 0,
+      "h": 0,
+      "top": 0
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 16,
+    "bottom": 36
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nSettings\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

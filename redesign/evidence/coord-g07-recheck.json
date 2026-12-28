@@ -1,0 +1,47 @@
+{
+  "archivePreview": {
+    "dateField": 0,
+    "dateValue": "2026-12-25",
+    "pending": [
+      "Tire rotation",
+      "Tire rotation",
+      "Tire rotation"
+    ]
+  },
+  "schedule": [
+    "Tire rotationTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.Source reading 2026-12-25.EditDeferPauseArchive",
+    "Tire rotationTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.Source reading 2026-12-25.EditDeferPauseArchive",
+    "Tire rotationTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.Source reading 2026-12-25.EditDeferPauseArchive"
+  ],
+  "travel": {
+    "heading": " Trips ",
+    "cards": 6,
+    "prints": 0,
+    "empty": [
+      "No upcoming trips."
+    ]
+  },
+  "finance": {
+    "heading": " Home ",
+    "net": 4
+  },
+  "pixels": {
+    "year": 1,
+    "pixel2": "rgb(47, 128, 122)"
+  },
+  "town": {
+    "map": {
+      "x": 40,
+      "y": 221,
+      "width": 856,
+      "height": 360
+    }
+  },
+  "mediaNow": {
+    "heading": {
+      "text": "Now",
+      "clip": "auto",
+      "width": 49.609375
+    }
+  }
+}

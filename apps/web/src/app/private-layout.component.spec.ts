@@ -4,8 +4,12 @@ import { TestBed, fakeAsync, flushMicrotasks, tick } from '@angular/core/testing
 import { NavigationEnd,Router,provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { BehaviorSubject,Subject,of } from 'rxjs';
+import { UiButtonComponent } from '@vivek/ui';
 import { SessionService } from './platform/session.service';
+import { FinanceLockService } from '../../../finance/frontend/src/public-api';
 import { PrivateLayoutComponent } from './private-layout.component';
+
+const financeLock = { provide: FinanceLockService, useValue: { lockNow: async () => undefined } };
 
 @Component({standalone: true, template: '<input aria-label="Shortcut typing"><div contenteditable="true" aria-label="Editable note"></div>'})
 class ShortcutPageComponent {
@@ -15,6 +19,33 @@ class ShortcutPageComponent {
 @Component({standalone: true, template: '<input aria-label="Private draft" value="">'})
 class PrivateDraftComponent {}
 
+@Component({
+  standalone: true,
+  template: `<form>
+    <input aria-label="Vehicle name">
+    <button type="button" (click)="cancelled = cancelled + 1">Cancel</button>
+    <button type="submit">Save vehicle</button>
+  </form>`,
+})
+class EditingFormComponent {
+  cancelled = 0;
+}
+
+@Component({
+  standalone: true,
+  imports: [UiButtonComponent],
+  template: `<form>
+    <input id="garage-reading-value" aria-label="Odometer">
+    <div class="garage-actions garage-actions--commit">
+      <ui-button variant="secondary" type="button" (clicked)="cancelled = cancelled + 1">Cancel</ui-button>
+      <ui-button variant="primary" type="submit">Save reading</ui-button>
+    </div>
+  </form>`,
+})
+class UiButtonEditingFormComponent {
+  cancelled = 0;
+}
+
 describe('Shared private shell', () => {
   it('destroys a mounted private draft when the signed-in identity changes', async () => {
     const users = new BehaviorSubject({id: 1, display_name: 'Ada'});
@@ -22,6 +53,7 @@ describe('Shared private shell', () => {
     TestBed.configureTestingModule({providers: [
       provideRouter([{path: '', component: PrivateLayoutComponent, children: [{path: 'travel', component: PrivateDraftComponent}]}]),
       {provide: SessionService, useValue: session},
+      financeLock,
     ]});
     const harness = await RouterTestingHarness.create('/travel');
     const first = harness.routeNativeElement?.querySelector('input[aria-label="Private draft"]') as HTMLInputElement;
@@ -44,7 +76,7 @@ describe('Shared private shell', () => {
     };
     await TestBed.configureTestingModule({
       imports: [PrivateLayoutComponent],
-      providers: [provideRouter([]), { provide: SessionService, useValue: session }],
+      providers: [provideRouter([]), { provide: SessionService, useValue: session }, financeLock],
     }).compileComponents();
     if (events) spyOnProperty(TestBed.inject(Router), 'events', 'get').and.returnValue(events);
     const fixture = TestBed.createComponent(PrivateLayoutComponent);
@@ -57,6 +89,7 @@ describe('Shared private shell', () => {
     TestBed.configureTestingModule({providers: [
       provideRouter([{path: '', component: PrivateLayoutComponent, children: [{path: 'hub', component: ShortcutPageComponent}]}]),
       {provide: SessionService, useValue: {currentUser: users.value, user$: users, isAdmin: () => false}},
+      financeLock,
     ]});
     const harness = await RouterTestingHarness.create('/hub');
     const shell = harness.routeDebugElement!.componentInstance as PrivateLayoutComponent;
@@ -87,7 +120,7 @@ describe('Shared private shell', () => {
     picker.value = 'Media';
     picker.dispatchEvent(new Event('change'));
     expect(document.activeElement).toBe(picker);
-    expect(firstSection()?.getAttribute('href')).toBe('/media/library?kind=movie');
+    expect(firstSection()?.getAttribute('href')).toBe('/media/library');
     picker.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     expect(firstSection()).toBeNull();
     expect(document.activeElement).toBe(toggle);
@@ -170,7 +203,7 @@ describe('Shared private shell', () => {
     events.next(new NavigationEnd(1, '/travel', '/travel'));
     flushMicrotasks();
     const toggle = fixture!.nativeElement.querySelector('.app-switcher__toggle') as HTMLButtonElement;
-    const account = fixture!.nativeElement.querySelector('.user-menu-toggle') as HTMLButtonElement;
+    const account = fixture!.nativeElement.querySelector('.user-menu-toggle button') as HTMLButtonElement;
     toggle.focus();
     elapsed = 20;
     tick(20);
@@ -317,10 +350,10 @@ describe('Shared private shell', () => {
 
   it('shows administration only for an administrator and signs out through the suite session', async () => {
     const { fixture, session } = await render(true);
-    fixture.nativeElement.querySelector('.user-menu-toggle').click();
+    fixture.nativeElement.querySelector('.user-menu-toggle button').click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('a[href="/hub/admin"]')).not.toBeNull();
-    fixture.nativeElement.querySelector('#user-dropdown button').click();
+    [...fixture.nativeElement.querySelectorAll('#user-dropdown button')].find((node: HTMLButtonElement) => node.textContent?.trim() === 'Sign out')!.click();
     expect(session.logout).toHaveBeenCalledTimes(1);
   });
 
@@ -333,7 +366,7 @@ describe('Shared private shell', () => {
     };
     await TestBed.configureTestingModule({
       imports: [PrivateLayoutComponent],
-      providers: [provideRouter([]), { provide: SessionService, useValue: session }],
+      providers: [provideRouter([]), { provide: SessionService, useValue: session }, financeLock],
     }).compileComponents();
     spyOnProperty(TestBed.inject(Router), 'url', 'get').and.returnValue(url);
     const fixture = TestBed.createComponent(PrivateLayoutComponent);
@@ -357,6 +390,141 @@ describe('Shared private shell', () => {
   it('falls back to the Hub when the current URL is an auth page', async () => {
     const { fixture } = await renderSignedOut('/auth/login');
     expect(fixture.componentInstance.sessionEndedNext).toBe('/hub');
+  });
+
+  it('omits a second Hub label and shows a distinct section', async () => {
+    const users = new BehaviorSubject({id: 1, display_name: 'Ada'});
+    TestBed.configureTestingModule({providers: [
+      provideRouter([{path: '', component: PrivateLayoutComponent, children: [
+        {path: 'hub', children: [{path: '', children: []}, {path: 'agenda', children: []}]},
+      ]}]),
+      {provide: SessionService, useValue: {currentUser: users.value, user$: users.asObservable(), isAdmin: () => false, logout: () => undefined}},
+      financeLock,
+    ]});
+    const harness = await RouterTestingHarness.create('/hub');
+    const root = harness.routeNativeElement as HTMLElement;
+    const current = [...root.querySelectorAll('.app-switcher__overview a')].find(node => node.textContent?.trim() === 'Hub');
+    expect(current?.classList.contains('is-current')).toBeTrue();
+    expect(root.querySelector('.suite-section')).toBeNull();
+    await TestBed.inject(Router).navigateByUrl('/hub/agenda');
+    harness.detectChanges();
+    expect(root.querySelector('.suite-section')?.textContent?.trim()).toBe('Agenda');
+  });
+
+  it('keeps the header switcher toggle and labels the phone destinations', async () => {
+    const { fixture } = await render();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('.app-switcher__toggle')).not.toBeNull();
+    const dock = root.querySelector('.phone-dock') as HTMLElement;
+    expect([...dock.querySelectorAll('a,button')].map(node => node.textContent?.trim())).toEqual([
+      'Hub', 'Apps', 'Add', 'Find', 'Sections',
+    ]);
+    expect(fixture.componentInstance.apps.map(app => app.label)).toContain('Garage');
+    expect(fixture.componentInstance.apps.find(app => app.label === 'Pixels')?.sections.map(item => item.label))
+      .toEqual(['Day', 'Year', 'Life', 'Photos']);
+    expect(fixture.componentInstance.apps.find(app => app.label === 'Pixels')?.destinations.map(item => item.label))
+      .toEqual(['Day', 'Life', 'Photos']);
+    (dock.querySelectorAll('button')[0] as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(root.querySelector('#app-switcher-menu')).not.toBeNull();
+    expect(fixture.componentInstance.phoneSheet()).toBe('apps');
+    expect([...root.querySelectorAll('.app-switcher__primary a')].map(node => node.textContent?.trim()))
+      .toContain('Garage');
+    (dock.querySelectorAll('button')[3] as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.phoneSheet()).toBe('sections');
+  });
+
+  it('replaces the phone dock with Cancel and the commit verb while a form is editing', async () => {
+    const users = new BehaviorSubject({id: 1, display_name: 'Ada'});
+    TestBed.configureTestingModule({providers: [
+      provideRouter([{path: '', component: PrivateLayoutComponent, children: [{path: 'garage', component: EditingFormComponent}]}]),
+      {provide: SessionService, useValue: {currentUser: users.value, user$: users.asObservable(), isAdmin: () => false, logout: () => undefined}},
+      financeLock,
+    ]});
+    const harness = await RouterTestingHarness.create('/garage');
+    const root = harness.routeNativeElement as HTMLElement;
+    const input = root.querySelector('input[aria-label="Vehicle name"]') as HTMLInputElement;
+    input.value = 'Kept draft';
+    input.focus();
+    harness.detectChanges();
+    const dock = root.querySelector('.phone-dock') as HTMLElement;
+    expect(dock.getAttribute('aria-label')).toBe('Editing');
+    expect([...dock.querySelectorAll('button')].map(node => node.textContent?.trim())).toEqual([
+      'Cancel', 'Save vehicle',
+    ]);
+    expect(input.value).toBe('Kept draft');
+    (dock.querySelector('button') as HTMLButtonElement).click();
+    const page = harness.routeDebugElement!.query(By.directive(EditingFormComponent)).componentInstance as EditingFormComponent;
+    expect(page.cancelled).toBe(1);
+    expect(input.value).toBe('Kept draft');
+  });
+
+  it('replaces the phone dock when a ui-button form is focused and keeps the field mounted', async () => {
+    const users = new BehaviorSubject({id: 1, display_name: 'Ada'});
+    spyOn(window, 'matchMedia').and.callFake((query: string) => ({
+      matches: query.includes('max-width: 759px'),
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }) as unknown as MediaQueryList);
+    TestBed.configureTestingModule({providers: [
+      provideRouter([{path: '', component: PrivateLayoutComponent, children: [{path: 'garage', component: UiButtonEditingFormComponent}]}]),
+      {provide: SessionService, useValue: {currentUser: users.value, user$: users.asObservable(), isAdmin: () => false, logout: () => undefined}},
+      financeLock,
+    ]});
+    const harness = await RouterTestingHarness.create('/garage');
+    const root = harness.routeNativeElement as HTMLElement;
+    const input = root.querySelector('#garage-reading-value') as HTMLInputElement;
+    input.value = '12450';
+    input.focus();
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    harness.detectChanges();
+    const dock = root.querySelector('.phone-dock') as HTMLElement;
+    expect(dock.getAttribute('aria-label')).toBe('Editing');
+    expect(dock.classList.contains('is-editing')).toBeTrue();
+    expect([...dock.querySelectorAll('button')].map(node => node.textContent?.trim())).toEqual([
+      'Cancel', 'Save reading',
+    ]);
+    expect(input.value).toBe('12450');
+    expect(root.querySelector('#garage-reading-value')).toBe(input);
+    const cancel = root.querySelector('.garage-actions--commit button') as HTMLButtonElement;
+    const commit = [...root.querySelectorAll('.garage-actions--commit button')].at(-1) as HTMLButtonElement;
+    expect(cancel.tabIndex).toBe(-1);
+    expect(commit.tabIndex).toBe(-1);
+    expect(cancel.getAttribute('aria-hidden')).toBe('true');
+    expect(commit.getAttribute('aria-hidden')).toBe('true');
+    (dock.querySelector('button') as HTMLButtonElement).click();
+    const page = harness.routeDebugElement!.query(By.directive(UiButtonEditingFormComponent)).componentInstance as UiButtonEditingFormComponent;
+    expect(page.cancelled).toBe(1);
+    expect(input.value).toBe('12450');
+  });
+
+  it('keeps visible desktop form Cancel and Save in tab order', async () => {
+    const users = new BehaviorSubject({id: 1, display_name: 'Ada'});
+    spyOn(window, 'matchMedia').and.callFake((query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+    }) as unknown as MediaQueryList);
+    TestBed.configureTestingModule({providers: [
+      provideRouter([{path: '', component: PrivateLayoutComponent, children: [{path: 'garage', component: UiButtonEditingFormComponent}]}]),
+      {provide: SessionService, useValue: {currentUser: users.value, user$: users.asObservable(), isAdmin: () => false, logout: () => undefined}},
+      financeLock,
+    ]});
+    const harness = await RouterTestingHarness.create('/garage');
+    const root = harness.routeNativeElement as HTMLElement;
+    const input = root.querySelector('#garage-reading-value') as HTMLInputElement;
+    input.focus();
+    input.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    harness.detectChanges();
+    const cancel = root.querySelector('.garage-actions--commit button') as HTMLButtonElement;
+    const commit = [...root.querySelectorAll('.garage-actions--commit button')].at(-1) as HTMLButtonElement;
+    expect(cancel.tabIndex).not.toBe(-1);
+    expect(commit.tabIndex).not.toBe(-1);
+    expect(cancel.getAttribute('aria-hidden')).toBeNull();
+    expect(commit.getAttribute('aria-hidden')).toBeNull();
   });
 
 });

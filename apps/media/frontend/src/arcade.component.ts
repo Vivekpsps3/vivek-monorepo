@@ -8,7 +8,7 @@ import { UiButtonComponent, UiPageHeaderComponent } from "@vivek/ui";
   imports: [UiButtonComponent, UiPageHeaderComponent],
   styleUrl: "./arcade.component.css",
   template: `<section class="arcade-launch" aria-labelledby="arcade-heading">
-    <ui-page-header title="Arcade" titleId="arcade-heading" [concealTitle]="true" />
+    <ui-page-header title="Arcade" titleId="arcade-heading" />
     <p class="arcade-boundary">
       Play Memory Shelves or Harbor Rhythm. Starting one does not save a Media game.
     </p>
@@ -20,7 +20,7 @@ import { UiButtonComponent, UiPageHeaderComponent } from "@vivek/ui";
         label="Memory Shelves"
       />
       <ui-button
-        variant="primary"
+        variant="secondary"
         href="/town/rhythm"
         [queryParams]="{ from: 'arcade' }"
         label="Harbor Rhythm"

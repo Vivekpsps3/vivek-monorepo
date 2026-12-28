@@ -1,0 +1,276 @@
+{
+  "url": "http://127.0.0.1:4210/pixels",
+  "title": "Pixels",
+  "h1": "Pixels",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Pixels"
+  },
+  "cutCount": 1,
+  "cuts": [
+    {
+      "text": "",
+      "box": {
+        "x": 295.703125,
+        "y": 921.90625,
+        "w": 10,
+        "h": 11
+      }
+    }
+  ],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "toasts": [],
+  "dockCovered": [
+    {
+      "text": "Sunday, Dec 6, 2026",
+      "tag": "button",
+      "x": 12,
+      "y": 739,
+      "w": 49,
+      "h": 52,
+      "top": 739,
+      "bottom": 791
+    },
+    {
+      "text": "Monday, Dec 7, 2026",
+      "tag": "button",
+      "x": 65,
+      "y": 739,
+      "w": 49,
+      "h": 52,
+      "top": 739,
+      "bottom": 791
+    },
+    {
+      "text": "Tuesday, Dec 8, 2026",
+      "tag": "button",
+      "x": 118,
+      "y": 739,
+      "w": 49,
+      "h": 52,
+      "top": 739,
+      "bottom": 791
+    },
+    {
+      "text": "Wednesday, Dec 9, 2026",
+      "tag": "button",
+      "x": 171,
+      "y": 739,
+      "w": 49,
+      "h": 52,
+      "top": 739,
+      "bottom": 791
+    },
+    {
+      "text": "Thursday, Dec 10, 2026",
+      "tag": "button",
+      "x": 223,
+      "y": 739,
+      "w": 49,
+      "h": 52,
+      "top": 739,
+      "bottom": 791
+    },
+    {
+      "text": "Friday, Dec 11, 2026",
+      "tag": "button",
+      "x": 276,
+      "y": 739,
+      "w": 49,
+      "h": 52,
+      "top": 739,
+      "bottom": 791
+    },
+    {
+      "text": "Saturday, Dec 12, 2026",
+      "tag": "button",
+      "x": 329,
+      "y": 739,
+      "w": 49,
+      "h": 52,
+      "top": 739,
+      "bottom": 791
+    },
+    {
+      "text": "Sunday, Dec 13, 2026",
+      "tag": "button",
+      "x": 12,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Monday, Dec 14, 2026",
+      "tag": "button",
+      "x": 65,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Tuesday, Dec 15, 2026",
+      "tag": "button",
+      "x": 118,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Wednesday, Dec 16, 2026",
+      "tag": "button",
+      "x": 171,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Thursday, Dec 17, 2026",
+      "tag": "button",
+      "x": 223,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Friday, Dec 18, 2026",
+      "tag": "button",
+      "x": 276,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Saturday, Dec 19, 2026",
+      "tag": "button",
+      "x": 329,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    }
+  ],
+  "toastCovered": [],
+  "clipped": [
+    {
+      "text": "Sunday, Dec 13, 2026",
+      "tag": "button",
+      "x": 12,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Monday, Dec 14, 2026",
+      "tag": "button",
+      "x": 65,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Tuesday, Dec 15, 2026",
+      "tag": "button",
+      "x": 118,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Wednesday, Dec 16, 2026",
+      "tag": "button",
+      "x": 171,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Thursday, Dec 17, 2026",
+      "tag": "button",
+      "x": 223,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Friday, Dec 18, 2026",
+      "tag": "button",
+      "x": 276,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    },
+    {
+      "text": "Saturday, Dec 19, 2026",
+      "tag": "button",
+      "x": 329,
+      "y": 805,
+      "w": 49,
+      "h": 52,
+      "top": 805,
+      "bottom": 857
+    }
+  ],
+  "overflowX": false,
+  "vermilion": 0,
+  "vermilionHits": [],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Pixels",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "text": "2026",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "22px",
+      "weight": "650",
+      "line": "33px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

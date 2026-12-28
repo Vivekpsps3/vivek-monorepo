@@ -1,0 +1,112 @@
+{
+  "startedAt": "2026-12-26T01:46:59.719Z",
+  "dialogs": [],
+  "rows": {
+    "lightFirstPaint": {
+      "scrollY": 0,
+      "readingCount": 3,
+      "lastValue": "12,453 mi",
+      "lastRow": {
+        "text": "12,453 mi 2026-12-25 Edit Remove",
+        "top": 775,
+        "bottom": 852,
+        "height": 77,
+        "width": 324,
+        "fullyInViewport": false,
+        "fullyAboveDock": false,
+        "hitText": "Add",
+        "hitIsSelf": false
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 791,
+        "bottom": 835,
+        "height": 44,
+        "width": 61.453125,
+        "fullyInViewport": true,
+        "fullyAboveDock": false,
+        "hitText": "Add",
+        "hitIsSelf": false
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 791,
+        "bottom": 835,
+        "height": 44,
+        "width": 89.546875,
+        "fullyInViewport": true,
+        "fullyAboveDock": false,
+        "hitText": "Sections",
+        "hitIsSelf": false
+      },
+      "dockTop": 787,
+      "dockLabel": "Phone"
+    },
+    "lightLastRowScrolled": {
+      "scrollY": 80,
+      "readingCount": 3,
+      "lastValue": "12,453 mi",
+      "lastRow": {
+        "text": "12,453 mi 2026-12-25 Edit Remove",
+        "top": 695,
+        "bottom": 772,
+        "height": 77,
+        "width": 324,
+        "fullyInViewport": true,
+        "fullyAboveDock": true,
+        "hitText": "12,453 mi 2026-12-25 Edit Remove",
+        "hitIsSelf": true
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 711,
+        "bottom": 755,
+        "height": 44,
+        "width": 61.453125,
+        "fullyInViewport": true,
+        "fullyAboveDock": true,
+        "hitText": "Edit",
+        "hitIsSelf": true
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 711,
+        "bottom": 755,
+        "height": 44,
+        "width": 89.546875,
+        "fullyInViewport": true,
+        "fullyAboveDock": true,
+        "hitText": "Remove",
+        "hitIsSelf": true
+      },
+      "dockTop": 787,
+      "dockLabel": "Phone"
+    },
+    "scrolledEditVisible": true,
+    "scrolledEditOpened": {
+      "form": 1,
+      "value": "12453",
+      "heading": "Edit reading"
+    },
+    "replaceCorrectionVisible": 1,
+    "replaceCorrectionOpened": {
+      "heading": "Record meter replacement",
+      "opening": 1
+    },
+    "desktopConceal": {
+      "innerWidth": 1280,
+      "dockDisplay": "none",
+      "dockLabel": "Editing",
+      "cancelTabIndex": -1,
+      "saveTabIndex": -1,
+      "cancelAriaHidden": "true",
+      "saveAriaHidden": "true",
+      "cancelVisible": true,
+      "saveVisible": true
+    },
+    "desktopReplaceCorrection": {
+      "heading": "Record meter replacement"
+    }
+  },
+  "finishedAt": "2026-12-26T01:47:04.826Z"
+}

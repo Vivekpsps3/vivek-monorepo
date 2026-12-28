@@ -1,0 +1,63 @@
+{
+  "url": "http://127.0.0.1:4210/settings",
+  "title": "Settings",
+  "h1": "Settings",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Settings"
+  },
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [],
+  "dockCovered": [],
+  "toastCovered": [],
+  "clipped": [],
+  "overflowX": false,
+  "vermilion": 0,
+  "vermilionHits": [],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Settings",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "text": "Account and security",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "text": "Preferences",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "text": "Connections",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

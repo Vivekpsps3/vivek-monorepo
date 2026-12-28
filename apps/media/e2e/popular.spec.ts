@@ -62,7 +62,7 @@ test('popular waits for an explicit click and restores the same cards on back', 
   expect(srcs).toEqual(['https://image.tmdb.org/t/p/w500/p.jpg']);
   expect(movies).toHaveLength(1);
 
-  await page.getByRole('navigation', { name: 'Media sections', exact: true }).getByRole('link', { name: 'Add manually', exact: true }).click();
+  await page.locator('main').getByRole('link', { name: 'Add manually', exact: true }).click();
   await expect(page).toHaveURL(/\/media\/add/);
   await page.goBack();
   await expect(page).toHaveURL(/\/media\/search$/);
@@ -183,7 +183,8 @@ test('popular failure retries from the keyboard without unsafe artwork', async (
   await expect(page.locator('#popular-heading')).toBeFocused();
   const srcs = await page.locator('.popular img').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('src')));
   expect(srcs).toEqual(['https://image.tmdb.org/t/p/w500/safe.jpg']);
-  await expect(page.locator('.popular-card', { hasText: 'After retry' }).locator('.media-art span')).toHaveText('AF');
+  await expect(page.locator('.popular-card', { hasText: 'After retry' }).locator('.art-letter')).toHaveText('A');
+  await expect(page.locator('.popular-card', { hasText: 'After retry' }).locator('.art-title')).toHaveText('After retry');
 });
 
 test('an empty popular list retries from the keyboard', async ({ page }) => {
@@ -212,6 +213,7 @@ test('an empty popular list retries from the keyboard', async ({ page }) => {
   release.resolve();
   await expect(page.locator('.popular-card')).toHaveCount(1);
   await expect(page.locator('.popular img')).toHaveCount(0);
-  await expect(page.locator('.popular-card .media-art span')).toHaveText('AF');
+  await expect(page.locator('.popular-card .art-letter')).toHaveText('A');
+  await expect(page.locator('.popular-card .art-title')).toHaveText('After empty');
   await expect(page.locator('#popular-heading')).toBeFocused();
 });

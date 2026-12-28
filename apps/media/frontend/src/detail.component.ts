@@ -22,7 +22,6 @@ import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import {
   SESSION_CONTEXT,
   ReturnContext,
-  ReturnLinkDirective,
   ConfirmService,
   UiBadgeComponent,
   UiButtonComponent,
@@ -30,10 +29,8 @@ import {
   UiDialogComponent,
   UiFieldComponent,
   UiFieldControlDirective,
-  UiIconComponent,
   UiPageHeaderComponent,
   UiSegmentedComponent,
-  type UiIconName,
 } from "@vivek/ui";
 import {
   Detail,
@@ -46,22 +43,21 @@ import {
 import { showDay } from "./display";
 import {
   aboutSummary,
-  artRatio,
   dateOnly,
   episodeDateLine,
   experienceTitle,
-  kindIcon,
   metaChips,
   moreSummary,
   needsMoreOpen,
-  placeholderLetter,
   progressPrimary,
   showsAnticipated,
   showsGenericProgress,
   statusChoices,
   statusFieldLabel,
 } from "./detail-meta.mjs";
+import { MediaArtComponent } from "./media-art.component";
 import { MediaCardComponent } from "./media-card.component";
+import { artRatioFor } from "./artwork.mjs";
 import { NextEpisodeButtonComponent } from "./next-episode-button.component";
 import { episodeLabel } from "./next-episode.mjs";
 import { NextEpisodeUndoService } from "./next-episode-undo.service";
@@ -105,16 +101,15 @@ import { addTag, normaliseTags, removeTag } from "./tag-model.mjs";
   imports: [
     FormsModule,
     NgTemplateOutlet,
-    ReturnLinkDirective,
     UiBadgeComponent,
     UiButtonComponent,
     UiCardComponent,
     UiDialogComponent,
     UiFieldComponent,
     UiFieldControlDirective,
-    UiIconComponent,
     UiPageHeaderComponent,
     UiSegmentedComponent,
+    MediaArtComponent,
     MediaCardComponent,
     NextEpisodeButtonComponent,
   ],
@@ -124,9 +119,8 @@ export class DetailComponent {
   readonly progressUnits = progressUnits;
   readonly parseProgress = parseProgress;
   readonly showDay = showDay;
-  readonly ratio = artRatio;
+  readonly ratioFor = artRatioFor;
   readonly chips = metaChips;
-  readonly letter = placeholderLetter;
   readonly dayOnly = dateOnly;
   readonly choices = statusChoices;
   readonly stateField = statusFieldLabel;
@@ -481,6 +475,13 @@ export class DetailComponent {
     this.drafts.remove(this.item()!.id);
     this.recovery.set(null);
   }
+  cancelEdit(): void {
+    const item = this.item();
+    if (!item || !this.baseFields) return;
+    this.applyFields(this.baseFields);
+    this.drafts.remove(item.id);
+    this.rememberDraft();
+  }
   reloadSaved(): void {
     this.rememberDraft();
     this.host.nativeElement.querySelector<HTMLElement>("h1")?.focus();
@@ -511,7 +512,7 @@ export class DetailComponent {
   get dirty(): boolean {
     return !!this.item() && this.saved !== this.snapshot();
   }
-  /** Integers 0–10 select a segment. A saved half rating stays exact until an explicit choice. */
+  /** Half-point ratings 0–10 select a segment. */
   get ratingChoice(): number | null {
     return segmentValue(this.rating);
   }
@@ -594,9 +595,6 @@ export class DetailComponent {
     if (fields.tags) this.tags = [...fields.tags];
     if (fields.tagText !== undefined) this.tagText = fields.tagText;
     if (fields.viewedOn !== undefined) this.viewedOn = fields.viewedOn;
-  }
-  artIcon(kind: string): UiIconName {
-    return kindIcon(kind) as UiIconName;
   }
   episodeWhen(episode: Episode): string {
     return episodeDateLine(
@@ -793,7 +791,7 @@ export class DetailComponent {
     }
     const button = input
       .closest(".tag-editor")
-      ?.querySelectorAll<HTMLButtonElement>("button.tag-chip-remove")[index];
+      ?.querySelectorAll<HTMLButtonElement>('button[aria-label^="Remove tag "]')[index];
     (button ?? input).focus();
   }
   save(): void {
@@ -1227,7 +1225,7 @@ export class DetailComponent {
   private focusNote(): void {
     queueMicrotask(() => {
       document
-        .querySelector<HTMLTextAreaElement>('form.media-editor textarea[name="review"]')
+        .querySelector<HTMLTextAreaElement>('textarea[name="review"]')
         ?.focus();
     });
   }

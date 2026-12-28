@@ -21,6 +21,13 @@ export const routes: Routes = [
           import("./library.component").then((m) => m.LibraryComponent),
       },
       {
+        path: "discover",
+        title: "Media · Discover",
+        canDeactivate: [leave],
+        loadComponent: () =>
+          import("./search.component").then((m) => m.SearchComponent),
+      },
+      {
         path: "search",
         title: "Media · Search",
         canDeactivate: [leave],

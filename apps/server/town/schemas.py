@@ -94,6 +94,7 @@ class HubTownSummary(_Shape):
     xp: int
     level_xp_start: int
     next_level_xp: int | None
+    today: date
     today_done: int
     today_total: int
     longest_streak: int

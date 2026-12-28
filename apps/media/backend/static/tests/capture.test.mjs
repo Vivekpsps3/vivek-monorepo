@@ -40,7 +40,7 @@ test("selected type is carried and all-types is not a manual default", () => {
     fromKind: "book",
     scroll: "640",
   });
-  assert.deepEqual(manualRouteParams("  ", "all", 0), { kind: "all", fromKind: "all" });
+  assert.deepEqual(manualRouteParams("  ", "all", 0), { kind: "all", fromKind: "all", scroll: "0" });
   assert.deepEqual(searchReturnParams("Paper Harbor", "book", 640.4), {
     q: "Paper Harbor",
     kind: "book",
@@ -49,6 +49,7 @@ test("selected type is carried and all-types is not a manual default", () => {
   assert.deepEqual(searchReturnParams("Paper Harbor", "all", 0), {
     q: "Paper Harbor",
     kind: "all",
+    scroll: "0",
   });
   assert.equal(CAPTURE_KINDS.includes("book"), true);
 });

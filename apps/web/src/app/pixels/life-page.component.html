@@ -92,7 +92,7 @@
           <section class="life-card" aria-labelledby="life-trips-heading">
             <h2 id="life-trips-heading">Trips</h2>
             @if (trips().length === 0) {
-              <p class="life-note">No trips in this range.</p>
+              <p class="life-empty">No trips in this range.</p>
             } @else {
               <ul class="life-trips">
                 @for (trip of trips(); track trip.id) {

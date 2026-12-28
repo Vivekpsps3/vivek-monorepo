@@ -11,6 +11,7 @@ const NEXT = '2027-01-04';
 const EARLIER = '2026-12-21';
 
 async function target(locator: Locator): Promise<void> {
+  await locator.scrollIntoViewIfNeeded();
   await expect.poll(async () => (await locator.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
 }
 
@@ -80,7 +81,7 @@ for (const [width, height, theme] of [[390, 844, 'dark'], [390, 844, 'light'], [
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       const shortcuts = page.getByRole('navigation', { name: 'Shortcuts' });
       const hubLink = shortcuts.getByRole('link', { name: 'Weekly review', exact: true });
-      await expect(page.getByRole('link', { name: 'Weekly review', exact: true })).toHaveCount(1);
+      await expect(shortcuts.getByRole('link', { name: 'Weekly review', exact: true })).toHaveCount(1);
       await expect(hubLink).toHaveAttribute('href', '/town/review');
       expect(await page.locator('body').innerText()).not.toContain(NOTE);
       await activate(page, hubLink, touch);
@@ -141,7 +142,7 @@ for (const [width, height, theme] of [[390, 844, 'dark'], [390, 844, 'light'], [
       expect(townWrites).toEqual([]);
 
       await page.goto('/hub');
-      await expect(page.getByRole('link', { name: 'Weekly review', exact: true })).toHaveCount(1);
+      await expect(shortcuts.getByRole('link', { name: 'Weekly review', exact: true })).toHaveCount(1);
       await expect(shortcuts.getByRole('link', { name: 'Weekly review', exact: true })).toHaveCount(1);
       expect(await page.locator('body').innerText()).not.toContain(EDITED);
       expect(await page.locator('body').innerText()).not.toContain(NEXT_NOTE);
@@ -187,7 +188,9 @@ for (const [width, height, theme] of [[390, 844, 'dark'], [390, 844, 'light'], [
       }));
       const vault = await syntheticVault(page, { town_reviews: weeks });
       await page.goto('/hub');
-      await activate(page, page.getByRole('link', { name: 'Weekly review', exact: true }), touch);
+      const hubReview = page.getByRole('navigation', { name: 'Shortcuts' }).getByRole('link', { name: 'Weekly review', exact: true });
+      await expect(hubReview).toBeVisible();
+      await activate(page, hubReview, touch);
       await unlock(page, touch);
 
       const room = page.locator('app-weekly-review');
@@ -284,7 +287,9 @@ for (const [width, height, theme] of [[390, 844, 'dark'], [390, 844, 'light'], [
       expect(vault.data('town_reviews').find(row => row.week === EARLIER)?.note).toBe(EDITED);
 
       await page.goto('/town/hall?object=rules');
-      await activate(page, page.getByRole('link', { name: 'Weekly review', exact: true }), touch);
+      const hallReview = page.locator('main').getByRole('link', { name: 'Weekly review', exact: true });
+      await expect(hallReview).toBeVisible();
+      await activate(page, hallReview, touch);
       const hall = room.getByRole('link', { name: 'Hall', exact: true });
       await expect(hall).toHaveAttribute('href', '/town/hall?object=rules');
       await history.selectOption(EARLIER);

@@ -1,0 +1,258 @@
+{
+  "url": "http://127.0.0.1:4210/finance/vault/unlock?next=%2Ffinance",
+  "title": "Unlock your vault · Finance",
+  "h1": "Unlock your vault",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Unlock your vault",
+    "clip": "auto",
+    "box": {
+      "w": 191,
+      "h": 32,
+      "top": 81
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Unlock your vault",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 480,
+        "y": 81,
+        "w": 191,
+        "h": 32,
+        "top": 81,
+        "bottom": 113
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Unlock",
+      "bg": "rgb(23, 75, 179)",
+      "top": 661,
+      "bottom": 705,
+      "w": 270,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Finance",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Not you? Sign out",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 298,
+      "bottom": 342,
+      "h": 44
+    },
+    {
+      "text": "Show password",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 481,
+      "bottom": 525,
+      "h": 44
+    },
+    {
+      "text": "Unlock",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 661,
+      "bottom": 705,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [
+    {
+      "tag": "div",
+      "cls": "ui-card",
+      "text": "Signed in as synthetic. This session is still open. Not you? Sign outFinance is locked in ",
+      "top": 249,
+      "bottom": 818,
+      "left": 480,
+      "right": 800,
+      "h": 569,
+      "w": 320
+    }
+  ],
+  "selected": [],
+  "navLabels": [
+    {
+      "text": "Hub",
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "w": 52,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Health",
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Finance",
+      "top": 6,
+      "bottom": 50,
+      "left": 216,
+      "right": 293,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel",
+      "top": 6,
+      "bottom": 50,
+      "left": 293,
+      "right": 357,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Media",
+      "top": 6,
+      "bottom": 50,
+      "left": 357,
+      "right": 422,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Town",
+      "top": 6,
+      "bottom": 50,
+      "left": 422,
+      "right": 482,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pixels",
+      "top": 6,
+      "bottom": 50,
+      "left": 482,
+      "right": 545,
+      "w": 63,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Garage",
+      "top": 6,
+      "bottom": 50,
+      "left": 545,
+      "right": 616,
+      "w": 71,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Settings",
+      "top": 6,
+      "bottom": 50,
+      "left": 616,
+      "right": 694,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 842
+  },
+  "qty": [],
+  "mastheadText": "V Hub Health Finance Travel Media Town Pixels Garage Settings Add synthetic",
+  "lockInfo": null,
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 18,
+    "bottom": 38
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [
+    {
+      "tag": "p",
+      "cls": "vault-unlock__recovery",
+      "w": 270,
+      "h": 72,
+      "src": null
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nsynthetic\nUnlock your vault\n\nSigned in as synthetic. This session is still open. Not you? Sign out\n\nFinance is locked in this browser. The vault passphrase decrypts your records here. It does not start a new session.\n\nVault passphrase\nShow\n\nYour passphrase decrypts your data in this browser. It's never sent to the server.\n\nUnlock\n\nForgot it? Nobody can reset a lost passphrase. Your encrypted data can't be recovered.",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

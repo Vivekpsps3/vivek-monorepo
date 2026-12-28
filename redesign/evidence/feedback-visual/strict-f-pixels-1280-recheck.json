@@ -1,0 +1,59 @@
+{
+  "selected": [
+    {
+      "label": "Thursday, Oct 29, 2026, level 2",
+      "cls": "l2 pixel selected",
+      "top": 695,
+      "bottom": 739,
+      "left": 844,
+      "right": 888,
+      "w": 44,
+      "h": 44,
+      "scroller": {
+        "top": 0,
+        "bottom": 0,
+        "overflow": "visible",
+        "scrollTop": 0,
+        "clientH": 0,
+        "scrollH": 0
+      }
+    }
+  ],
+  "help": [
+    {
+      "text": "Days across, months down. Use arrow keys to move, then Enter or Space to select.",
+      "top": 755,
+      "bottom": 776,
+      "painted": true,
+      "hit": "Days across, months down. Use arrow keys to move, then Enter"
+    },
+    {
+      "text": "Recorded since Jan 1, 2023. Earlier days are lived time with no suite data.",
+      "top": 867,
+      "bottom": 888,
+      "painted": false,
+      "hit": "Less"
+    },
+    {
+      "text": "Days after today are ahead of the calendar. They are not a predicted end.",
+      "top": 896,
+      "bottom": 917,
+      "painted": false,
+      "hit": "Less"
+    },
+    {
+      "text": "How activity colors work",
+      "top": 925,
+      "bottom": 969,
+      "painted": false,
+      "hit": "Less"
+    }
+  ],
+  "cut": {
+    "top": 739,
+    "w": 10,
+    "h": 11,
+    "parent": ""
+  },
+  "figures": "Active days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays acro"
+}

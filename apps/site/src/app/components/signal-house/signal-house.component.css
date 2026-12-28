@@ -1,0 +1,456 @@
+:host {
+  display: block;
+  min-width: 0;
+  --sh-sky: #cfe0e6;
+  --sh-water: #7eacb6;
+  --sh-water-deep: #6b9aa5;
+  --sh-sand: #cbbba0;
+  --sh-stone: #b39f84;
+  --sh-plaster: #f4ecda;
+  --sh-window: #fffaf0;
+  --sh-window-light: #f6d7a4;
+  --sh-roof: #e0d2b8;
+  --sh-roof-dark: #d4c4a8;
+  --sh-mast: #44545a;
+  --sh-wood: #d9c7a6;
+  --sh-wood-dark: #c4b08c;
+  --sh-cutaway: #efe4cc;
+  --sh-brass: #c4a46a;
+  --sh-brass-ink: #5c4a3a;
+  --sh-slot: #fffef8;
+  --sh-edge: #737f85;
+  --sh-mark: #a34221;
+  --sh-line: #4f5e64;
+  --sh-wave: #efe6d2;
+  --sh-label: #182935;
+}
+
+:host-context([data-theme="dark"]) {
+  --sh-sky: #1a2c34;
+  --sh-water: #243f48;
+  --sh-water-deep: #1e353c;
+  --sh-sand: #3a342c;
+  --sh-stone: #4a4338;
+  --sh-plaster: #2a3338;
+  --sh-window: #3a2c22;
+  --sh-window-light: #f3c48a;
+  --sh-roof: #3d3830;
+  --sh-roof-dark: #322e28;
+  --sh-mast: #afc0c5;
+  --sh-wood: #3a342c;
+  --sh-wood-dark: #2e2a24;
+  --sh-cutaway: #243038;
+  --sh-brass: #c4a46a;
+  --sh-brass-ink: #e8d7b0;
+  --sh-slot: #19262d;
+  --sh-edge: #84979f;
+  --sh-mark: #ff9b71;
+  --sh-line: #afc0c5;
+  --sh-wave: #3a4d54;
+  --sh-label: #eef2e9;
+}
+
+:host:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+
+.signal-house {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+  background: var(--work);
+  border: 1px solid var(--rule);
+}
+
+.signal-house__caption {
+  position: relative;
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.signal-house__caption h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-section);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+}
+
+.signal-house__caption p,
+.signal-house__help {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: var(--text-index);
+  line-height: var(--leading-index);
+}
+
+.signal-house__help {
+  margin-top: var(--space-1);
+}
+
+.signal-house__art,
+.signal-house__phone {
+  margin-top: var(--space-2);
+  overflow: hidden;
+  background: var(--sh-sky);
+}
+
+.signal-house__art svg,
+.signal-house__elevation {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.signal-house__phone {
+  display: none;
+}
+
+.signal-house__stations {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1px;
+  background: var(--rule);
+}
+
+.signal-house__station {
+  min-width: 0;
+  padding: var(--space-2);
+  background: var(--sh-wood);
+}
+
+.signal-house__station.is-active {
+  background: var(--sh-cutaway);
+}
+
+.signal-house__station.is-held {
+  box-shadow: inset 0 0 0 1px var(--sh-mark);
+}
+
+.signal-house__station-name,
+.signal-house__station-state {
+  margin: 0;
+  color: var(--sh-label);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: var(--leading-caption, 1.125rem);
+}
+
+.signal-house__station-state {
+  margin-top: var(--space-1);
+  font-weight: 500;
+}
+
+.signal-house__room {
+  display: grid;
+  grid-template-columns: 2.25rem 2.5rem minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-2);
+  min-height: 3.5rem;
+}
+
+.signal-house__pane {
+  display: block;
+  width: 2.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--sh-line);
+  background: var(--sh-window);
+  box-shadow: inset 0 0 0 6px var(--sh-window-light);
+}
+
+.signal-house__wheel {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--sh-brass-ink);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, var(--sh-brass-ink) 0 4px, transparent 5px),
+    conic-gradient(from 0deg, var(--sh-brass) 0 12deg, transparent 12deg 78deg, var(--sh-brass) 78deg 90deg, transparent 90deg 168deg, var(--sh-brass) 168deg 180deg, transparent 180deg 258deg, var(--sh-brass) 258deg 270deg, transparent 270deg 348deg, var(--sh-brass) 348deg 360deg);
+  transform-origin: center;
+  transition: transform var(--motion-scene, 420ms) cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.signal-house__slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.signal-house__slots li,
+.signal-house__receipt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.5rem;
+  border: 1px solid var(--sh-edge);
+  background: var(--sh-slot);
+  color: var(--sh-label);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.signal-house__receipt {
+  min-height: 3.25rem;
+  padding: 0 var(--space-2);
+  text-align: center;
+}
+
+.signal-house__station:last-child .signal-house__room {
+  grid-template-columns: minmax(0, 1fr) 2.25rem;
+}
+
+.sh-sky { fill: var(--sh-sky); }
+.sh-water { fill: var(--sh-water); }
+.sh-water-deep { fill: var(--sh-water-deep); }
+.sh-sand { fill: var(--sh-sand); }
+.sh-stone { fill: var(--sh-stone); }
+.sh-plaster { fill: var(--sh-plaster); }
+.sh-window { fill: var(--sh-window); stroke: var(--sh-line); stroke-width: 1.2; }
+.sh-window-light { fill: var(--sh-window-light); }
+.sh-roof { fill: var(--sh-roof); }
+.sh-roof-dark { fill: var(--sh-roof-dark); }
+.sh-mast { fill: var(--sh-mast); }
+.sh-mark { fill: var(--sh-mark); }
+.sh-mast-flag,
+.sh-arm-flag { fill: var(--sh-mast); }
+.sh-mast-line { fill: none; stroke: var(--sh-mast); stroke-width: 1.4; }
+.sh-wood { fill: var(--sh-wood); }
+.sh-wood-dark { fill: var(--sh-wood-dark); }
+.sh-cutaway { fill: var(--sh-cutaway); }
+.sh-brass { fill: var(--sh-brass); stroke: var(--sh-brass-ink); stroke-width: 1.4; }
+.sh-brass-ink { fill: var(--sh-brass-ink); }
+.sh-brass-stroke { fill: none; stroke: var(--sh-brass-ink); stroke-width: 1.6; }
+.sh-slot rect { fill: var(--sh-slot); stroke: var(--sh-edge); stroke-width: 1; }
+.sh-label,
+.sh-bank,
+.sh-receipt-label {
+  fill: var(--sh-label);
+  font-family: "Source Sans 3", sans-serif;
+}
+.sh-label { font-size: 9px; }
+.sh-bank { font-size: 11px; }
+.sh-receipt { fill: var(--sh-cutaway); stroke: var(--sh-edge); stroke-width: 1; }
+.sh-receipt-label { font-size: 11px; }
+.sh-mast-stroke { fill: none; stroke: var(--sh-mast); stroke-width: 2; }
+.sh-arm-bar { fill: none; stroke: var(--sh-mast); stroke-width: 3; }
+.sh-interrupt { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.sh-wave { fill: none; stroke: var(--sh-wave); stroke-width: 1.2; }
+
+.sh-wheel {
+  transform-box: view-box;
+  transform-origin: 132px 286px;
+  transition: transform var(--motion-scene, 420ms) cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.sh-arm {
+  transform-box: view-box;
+  transform-origin: 78px 176px;
+  transition: transform var(--motion-scene, 420ms) cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.sh-arm--east {
+  transform-origin: 642px 176px;
+}
+
+.sh-phone-arm--west {
+  transform-origin: 42px 18px;
+}
+
+.sh-phone-arm--east {
+  transform-origin: 318px 18px;
+}
+
+.signal-house__readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--rule);
+}
+
+.signal-house__readout div {
+  min-width: 0;
+}
+
+.signal-house__readout dt {
+  color: var(--ink-secondary);
+  font-size: var(--text-caption);
+  font-weight: 500;
+}
+
+.signal-house__readout dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-index);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.signal-house__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.signal-house__actions,
+.signal-house__stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.signal-house__controls ui-button {
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+}
+
+.signal-house__events {
+  margin: 0;
+  padding: 0 var(--space-3) var(--space-3);
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.signal-house__events li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: var(--text-index);
+  line-height: var(--leading-index);
+}
+
+.signal-house__events li[aria-current="step"] {
+  background: var(--selection);
+}
+
+.signal-house__step {
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@media (max-width: 759px) {
+  .signal-house__caption {
+    padding: var(--space-2) var(--space-3) 0;
+  }
+
+  .signal-house__help {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .signal-house__art--cutaway {
+    display: none;
+  }
+
+  .signal-house__phone {
+    display: block;
+    order: 2;
+  }
+
+  .signal-house__caption { order: 1; }
+  .signal-house__controls { order: 3; }
+  .signal-house__readout { order: 4; }
+  .signal-house__events { order: 5; }
+
+  .signal-house__station {
+    padding: var(--space-2);
+  }
+
+  .signal-house__room {
+    min-height: 2.75rem;
+    margin-top: var(--space-1);
+  }
+
+  .signal-house__pane {
+    width: 1.75rem;
+    height: 2.5rem;
+  }
+
+  .signal-house__wheel {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .signal-house__readout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .signal-house__controls {
+    padding-bottom: var(--space-3);
+  }
+
+  .signal-house__actions,
+  .signal-house__stepper {
+    width: 100%;
+  }
+
+  .signal-house__actions ui-button:first-child {
+    flex: 1 1 100%;
+  }
+
+  .signal-house__actions ui-button:not(:first-child),
+  .signal-house__stepper ui-button {
+    flex: 1 1 calc(33.33% - var(--space-2));
+  }
+}
+
+@media (max-width: 320px) {
+  .signal-house__stations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-wheel,
+  .sh-arm,
+  .sh-phone-arm,
+  .signal-house__wheel {
+    transition: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .sh-wheel,
+:host-context(html[data-motion="reduce"]) .sh-arm,
+:host-context(html[data-motion="reduce"]) .sh-phone-arm,
+:host-context(html[data-motion="reduce"]) .signal-house__wheel {
+  transition: none;
+}
+
+@media print {
+  .signal-house__controls,
+  .signal-house__help,
+  .signal-house__phone {
+    display: none;
+  }
+
+  .signal-house__art--cutaway {
+    display: block;
+  }
+
+  .signal-house__art svg {
+    height: auto;
+  }
+}

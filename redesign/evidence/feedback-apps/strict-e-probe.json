@@ -1,0 +1,318 @@
+{
+  "capturedAt": "2026-12-28T01:10:57.029Z",
+  "checkin": {
+    "before": {
+      "habits": "4 of 6 habits done today",
+      "streak": "Longest streak: 4-day streak",
+      "today": "2026-10-29",
+      "today_done": 4,
+      "longest_streak": 4
+    },
+    "afterCheck": {
+      "habits": "5 of 6 habits done today",
+      "streak": "Longest streak: 5-day streak",
+      "today": "2026-10-29",
+      "today_done": 5,
+      "longest_streak": 5
+    },
+    "afterUndo": {
+      "habits": "4 of 6 habits done today",
+      "streak": "Longest streak: 4-day streak",
+      "today": "2026-10-29",
+      "today_done": 4,
+      "longest_streak": 4
+    }
+  },
+  "mediaLib1280": {
+    "rows": [
+      {
+        "text": "SSynthetic book 179 book Synthetic book 179 Completed",
+        "y": 469,
+        "bottom": 579,
+        "sheared": false
+      },
+      {
+        "text": "Synthetic book 179",
+        "y": 498,
+        "bottom": 542,
+        "sheared": false
+      },
+      {
+        "text": "SSynthetic book 178 book Synthetic book 178 Completed",
+        "y": 579,
+        "bottom": 689,
+        "sheared": false
+      },
+      {
+        "text": "Synthetic book 178",
+        "y": 608,
+        "bottom": 652,
+        "sheared": false
+      },
+      {
+        "text": "SSynthetic book 177 book Synthetic book 177 Completed",
+        "y": 689,
+        "bottom": 800,
+        "sheared": false
+      },
+      {
+        "text": "Synthetic book 177",
+        "y": 719,
+        "bottom": 763,
+        "sheared": false
+      },
+      {
+        "text": "SSynthetic book 176 book Synthetic book 176 Completed",
+        "y": 800,
+        "bottom": 910,
+        "sheared": true
+      }
+    ],
+    "titles": [],
+    "vh": 800
+  },
+  "mediaLib390": {
+    "dockTop": 787,
+    "rows": [
+      {
+        "text": "SSynthetic book 179 book Synthetic book 179 Completed",
+        "y": 448,
+        "bottom": 558,
+        "shearedDock": false
+      },
+      {
+        "text": "Synthetic book 179",
+        "y": 477,
+        "bottom": 521,
+        "shearedDock": false
+      },
+      {
+        "text": "SSynthetic book 178 book Synthetic book 178 Completed",
+        "y": 558,
+        "bottom": 668,
+        "shearedDock": false
+      },
+      {
+        "text": "Synthetic book 178",
+        "y": 587,
+        "bottom": 631,
+        "shearedDock": false
+      },
+      {
+        "text": "SSynthetic book 177 book Synthetic book 177 Completed",
+        "y": 668,
+        "bottom": 779,
+        "shearedDock": false
+      },
+      {
+        "text": "Synthetic book 177",
+        "y": 698,
+        "bottom": 742,
+        "shearedDock": false
+      },
+      {
+        "text": "SSynthetic book 176 book Synthetic book 176 Completed",
+        "y": 779,
+        "bottom": 889,
+        "shearedDock": true
+      },
+      {
+        "text": "Synthetic book 176",
+        "y": 808,
+        "bottom": 852,
+        "shearedDock": true
+      }
+    ]
+  },
+  "mediaDetail390": {
+    "dockTop": 787,
+    "rating": {
+      "y": 789,
+      "bottom": 810,
+      "shearedDock": true
+    },
+    "radios": [
+      {
+        "text": "0 out of 10",
+        "y": 816,
+        "bottom": 860,
+        "shearedDock": true
+      },
+      {
+        "text": "0.5 out of 10",
+        "y": 816,
+        "bottom": 860,
+        "shearedDock": true
+      },
+      {
+        "text": "1 out of 10",
+        "y": 816,
+        "bottom": 860,
+        "shearedDock": true
+      },
+      {
+        "text": "1.5 out of 10",
+        "y": 816,
+        "bottom": 860,
+        "shearedDock": true
+      },
+      {
+        "text": "2 out of 10",
+        "y": 816,
+        "bottom": 860,
+        "shearedDock": true
+      },
+      {
+        "text": "2.5 out of 10",
+        "y": 816,
+        "bottom": 860,
+        "shearedDock": true
+      }
+    ],
+    "unit": {
+      "y": 627,
+      "bottom": 647
+    }
+  },
+  "mediaDetailFocus390": {
+    "nav": [
+      {
+        "labels": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "r": {
+          "x": 0,
+          "y": 787,
+          "width": 390,
+          "height": 57,
+          "top": 787,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        }
+      }
+    ],
+    "active": "progress"
+  },
+  "town390": {
+    "dockTop": 787,
+    "rows": {
+      "Library": {
+        "y": 725,
+        "bottom": 745,
+        "h": 20,
+        "shearedDock": false,
+        "inView": true
+      },
+      "Theater": {
+        "y": 725,
+        "bottom": 745,
+        "h": 20,
+        "shearedDock": false,
+        "inView": true
+      },
+      "Music bar": {
+        "y": 773,
+        "bottom": 793,
+        "h": 20,
+        "shearedDock": true,
+        "inView": true
+      },
+      "Arcade": {
+        "y": 773,
+        "bottom": 793,
+        "h": 20,
+        "shearedDock": true,
+        "inView": true
+      },
+      "Clinic": {
+        "y": 821,
+        "bottom": 841,
+        "h": 20,
+        "shearedDock": true,
+        "inView": true
+      },
+      "Gym": {
+        "y": 821,
+        "bottom": 841,
+        "h": 20,
+        "shearedDock": true,
+        "inView": true
+      },
+      "Discoveries": {
+        "y": 759,
+        "bottom": 803,
+        "h": 44,
+        "shearedDock": true,
+        "inView": true
+      }
+    },
+    "scrollY": 0
+  },
+  "pixels390": {
+    "dockTop": 787,
+    "year": {
+      "y": -33,
+      "bottom": 1810,
+      "h": 1843,
+      "w": 366
+    },
+    "month": "October",
+    "dayCount": 31,
+    "minDay": 48.84375,
+    "habit2": {
+      "y": 726,
+      "bottom": 770,
+      "shearedDock": false
+    }
+  },
+  "clinicWeight390": {
+    "dialog": {
+      "y": 240,
+      "bottom": 788,
+      "h": 548
+    },
+    "weight": {
+      "y": 569,
+      "bottom": 619,
+      "h": 50,
+      "clippedByDialog": false,
+      "overlapSave": true
+    },
+    "save": {
+      "y": 603,
+      "bottom": 647
+    },
+    "cancel": {
+      "y": 655,
+      "bottom": 699
+    }
+  },
+  "finance390": {
+    "dockTop": 4,
+    "items": [
+      {
+        "text": "Previous day",
+        "y": 674,
+        "bottom": 718,
+        "shearedDock": true
+      },
+      {
+        "text": "Next day",
+        "y": 674,
+        "bottom": 718,
+        "shearedDock": true
+      },
+      {
+        "text": "No posted rows on this day.",
+        "y": 718,
+        "bottom": 736,
+        "shearedDock": true
+      }
+    ]
+  }
+}

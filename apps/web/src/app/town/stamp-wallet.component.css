@@ -1,7 +1,7 @@
-:host { display: block; color: var(--text); }
+:host { display: block; color: var(--ink); }
 h2, h3 { margin: 0 0 8px; }
-.balance { margin: 0 0 16px; font-size: 1.25rem; }
-.muted { color: var(--text-muted); }
+.balance { margin: 0 0 16px; font-size: var(--text-section); }
+.muted { color: var(--ink-secondary); }
 .uses, .receipts, .unlocks { margin: 0 0 16px; padding: 0; list-style: none; }
 .uses li, .unlocks li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
 .uses a, .unlocks a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }

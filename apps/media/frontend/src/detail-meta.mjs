@@ -101,9 +101,9 @@ export function progressPrimary(kind) {
 
 /** Personal tracking, in the order the editor shows it before catalog maintenance. */
 export function editorLead(kind) {
-  const lead = [];
+  const lead = ["note"];
   if (progressPrimary(kind)) lead.push("progress");
-  lead.push("rating", "note", "save");
+  lead.push("rating", "tags", "history", "save");
   return lead;
 }
 

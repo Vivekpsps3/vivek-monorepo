@@ -1,0 +1,156 @@
+{
+  "url": "http://127.0.0.1:4210/pixels",
+  "h1": "Pixels",
+  "text": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work\nHub\nApps\nAdd\nFind\nSections",
+  "nativeBtnVisible": [
+    {
+      "text": "synthetic",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "visible": true,
+      "y": 4
+    }
+  ],
+  "localActionCount": 0,
+  "overlay": false,
+  "dock": {
+    "y": 787,
+    "h": 57
+  },
+  "clippedPrimary": [
+    {
+      "text": "Sunday, Dec 6, 2026",
+      "y": 739,
+      "h": 52,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Monday, Dec 7, 2026",
+      "y": 739,
+      "h": 52,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Tuesday, Dec 8, 2026",
+      "y": 739,
+      "h": 52,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Wednesday, Dec 9, 2026",
+      "y": 739,
+      "h": 52,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Thursday, Dec 10, 2026",
+      "y": 739,
+      "h": 52,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Friday, Dec 11, 2026",
+      "y": 739,
+      "h": 52,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Saturday, Dec 12, 2026",
+      "y": 739,
+      "h": 52,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Sunday, Dec 13, 2026",
+      "y": 805,
+      "h": 52,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Monday, Dec 14, 2026",
+      "y": 805,
+      "h": 52,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Tuesday, Dec 15, 2026",
+      "y": 805,
+      "h": 52,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Wednesday, Dec 16, 2026",
+      "y": 805,
+      "h": 52,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Thursday, Dec 17, 2026",
+      "y": 805,
+      "h": 52,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Friday, Dec 18, 2026",
+      "y": 805,
+      "h": 52,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Saturday, Dec 19, 2026",
+      "y": 805,
+      "h": 52,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Hub",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Apps",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Add",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Find",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Sections",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    }
+  ],
+  "leafletTiles": 0,
+  "uiButtons": 3
+}

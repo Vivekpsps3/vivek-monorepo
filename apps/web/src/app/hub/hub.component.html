@@ -1,93 +1,212 @@
-<div class="hub">
+<div class="hub soundings-page" [attr.data-view]="viewTick()">
   <main id="hub-main">
-    <ui-page-header [title]="name" [eyebrow]="today.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })"><app-quick-add uiPageActions [locked]="financeState === 'locked'" /></ui-page-header>
+    @if (!expanded) {
+    <ui-page-header [title]="dateLabel" [titleRole]="editionReady ? 'title' : 'page'" [eyebrow]="name">
+      <div uiPageActions class="edition-aside">
+        <app-hub-destinations variant="pins" [ownerId]="userId ?? null" />
+        <app-quick-add [locked]="financeState === 'locked'" />
+      </div>
+    </ui-page-header>
 
-    <div class="arrival" [class.agenda-only]="expanded">
-      <app-up-next
-        [ownerId]="userId ?? null" [today]="today"
-        [unlockTarget]="unlockTarget" [expanded]="expanded" [windowStart]="windowStart" [windowEnd]="windowEnd" [selectedSources]="agendaSources"
-        (windowChange)="changeAgendaWindow($event)" (sourcesChange)="changeAgendaSources($event)"
-        [travel]="travel" [travelState]="travelState" [travelPending]="travelPending" [travelUpdatedAt]="travelUpdatedAt"
-        [media]="media" [mediaState]="mediaState" [mediaPending]="mediaPending" [mediaUpdatedAt]="mediaUpdatedAt"
-        [financeState]="financeState" [financePending]="financePending" [billsDue]="billsDueThisWeek" [financeUpdatedAt]="financeUpdatedAt"
-        (retryTravel)="retryTravel()" (retryMedia)="retryMedia()" (retryFinance)="retryFinance()" />
-      @if (!expanded) { <app-hub-destinations [ownerId]="userId ?? null" /> }
+    <div class="shoreline" role="img" [attr.aria-label]="'Town shoreline, ' + shore + ' light'">
+      <picture>
+        <source media="(max-width: 759px)" [attr.srcset]="'/hub/shoreline-' + shore + '-phone.svg'" width="390" height="64">
+        <img [src]="'/hub/shoreline-' + shore + '.svg'" alt="" width="1280" height="64">
+      </picture>
+    </div>
+
+    @if (editionReady) {
+    <nav class="week-ruler" aria-label="Seven-day ruler">
+      @for (day of weekDays; track day) {
+        <a class="week-day" [class.today]="day === todayIso" [class.yesterday]="day === yesterdayIso"
+          routerLink="/hub/agenda" [queryParams]="agendaQuery(day)"
+          [attr.aria-label]="weekDayName(day)"
+          [attr.aria-current]="day === todayIso ? 'date' : null">
+          @if (day === todayIso) { <span class="soundings-cut" aria-hidden="true"></span> }
+          <span class="week-day__num">{{ weekDayNumber(day) }}</span>
+          {{ ' ' }}
+          <span class="week-day__dow">{{ weekDayShort(day) }}</span>
+        </a>
+      }
+      <a class="pixels-link" routerLink="/pixels/day" [queryParams]="{ date: yesterdayIso }">Open in Pixels</a>
+    </nav>
+    }
+    } @else {
+      <ui-page-header [title]="dateLabel" [titleRole]="editionReady ? 'title' : 'page'" [eyebrow]="name">
+        <app-quick-add uiPageActions [locked]="financeState === 'locked'" />
+      </ui-page-header>
+    }
+
+    @if (!expanded && newAccount) {
+      <nav class="starts" aria-label="Start here">
+        <a routerLink="/travel/trips/new">Plan a trip</a>
+        <a routerLink="/media/search">Add media</a>
+        <a routerLink="/town">Choose a habit</a>
+      </nav>
+    }
+
+    <div class="arrival" [class.agenda-only]="expanded" [class.lead-agenda]="!expanded && leadAgenda" [class.no-trip]="!expanded && !showTrip">
+      <div class="lead">
+        @if (!expanded && showTrip) {
+        <section class="commitment" aria-labelledby="travel-heading" [attr.aria-busy]="travelState === 'loading' || travelPending">
+          <div class="panel-head">
+            <h2 id="travel-heading">{{ trip?.phase === 'in_progress' ? 'Underway' : 'Next trip' }}</h2>
+          </div>
+          <ui-state
+            [state]="travelState === 'empty' ? 'ready' : travelState"
+            thing="trips"
+            [pending]="travelPending"
+            [updatedAt]="travelUpdatedAt"
+            (retry)="retryTravel()">
+            @if (trip) {
+              <p class="when">{{ tripWhen(trip) }}</p>
+              @if (tripLeg; as leg) {
+                <p class="figure-note">{{ tripLegWhen(leg) }} · {{ leg.title }}</p>
+              }
+              <p class="quiet-title">{{ tripPlace(trip) }}</p>
+              @if (trip.phase === 'in_progress' && trip.destination) {
+                <p class="figure-note">Current stay · {{ trip.destination }}</p>
+              }
+              @if (trip.origin_label) {
+                <p class="figure-note">From {{ trip.origin_label }}</p>
+              }
+              @if (trip.destination && trip.title !== trip.destination) {
+                <p class="figure-note">{{ trip.title }}</p>
+              }
+              <p class="figure-note">{{ formatRange(trip.start_date, trip.end_date) }}</p>
+              @if (tripOverdue) {
+                <p class="figure-note">{{ tripOverdue }} overdue {{ tripOverdue === 1 ? 'item' : 'items' }}</p>
+              }
+              <a class="open-link" [routerLink]="trip.href || '/travel/'">{{ trip.next_action }}</a>
+            }
+          </ui-state>
+        </section>
+        }
+
+        <app-up-next
+          [ownerId]="userId ?? null" [today]="today"
+          [unlockTarget]="unlockTarget" [expanded]="expanded" [windowStart]="windowStart" [windowEnd]="windowEnd" [selectedSources]="agendaSources"
+          [agendaDate]="agendaDate" [focusAgendaDate]="focusAgendaDate"
+          (windowChange)="changeAgendaWindow($event)" (sourcesChange)="changeAgendaSources($event)"
+          [travel]="travel" [travelState]="travelState" [travelPending]="travelPending" [travelUpdatedAt]="travelUpdatedAt"
+          [media]="media" [mediaState]="mediaState" [mediaPending]="mediaPending" [mediaUpdatedAt]="mediaUpdatedAt"
+          [financeState]="financeState" [financePending]="financePending" [billsDue]="billsDueThisWeek" [financeUpdatedAt]="financeUpdatedAt"
+          (retryTravel)="retryTravel()" (retryMedia)="retryMedia()" (retryFinance)="retryFinance()" />
+
+        @if (!expanded && freeDayCopy) {
+          <p class="free-day">{{ freeDayCopy }}</p>
+        }
+      </div>
+
+      @if (!expanded) {
+      <aside class="today-col">
+        @if (habitsState === 'unavailable' || habitsState === 'expired' || habitsState === 'stale' || (habitsState === 'loading' && !habits)) {
+          <app-hub-habits
+            [ownerId]="userId ?? null" [habits]="habits" [day]="habitDay" [state]="habitsState" [pending]="habitsPending" [updatedAt]="habitsUpdatedAt"
+            (retry)="retryHabits()" (changed)="onHabitsChanged()" />
+        } @else if (habits?.length) {
+          <app-hub-habits
+            [ownerId]="userId ?? null" [habits]="habits" [day]="habitDay" [state]="habitsState" [pending]="habitsPending" [updatedAt]="habitsUpdatedAt"
+            (retry)="retryHabits()" (changed)="onHabitsChanged()" />
+        } @else if (showTown && town) {
+          <section class="habits-fallback" aria-labelledby="habits-heading">
+            <h2 id="habits-heading">Today’s habits</h2>
+            <p class="figure-note">{{ town.today_done }} of {{ town.today_total }} habits done today</p>
+            <a class="open-link" routerLink="/town">Open Town</a>
+          </section>
+        } @else {
+          <app-hub-habits
+            [ownerId]="userId ?? null" [habits]="habits" [day]="habitDay" [state]="habitsState" [pending]="habitsPending" [updatedAt]="habitsUpdatedAt"
+            (retry)="retryHabits()" (changed)="onHabitsChanged()" />
+        }
+
+        @if (showContinuation) {
+        <section class="continue" aria-labelledby="media-heading" [attr.aria-busy]="mediaState === 'loading' || mediaPending">
+          <div class="panel-head">
+            <h2 id="media-heading" tabindex="-1">In progress</h2>
+          </div>
+          <ui-state
+            [state]="mediaState === 'empty' ? 'ready' : mediaState"
+            thing="in-progress items"
+            [pending]="mediaPending"
+            [updatedAt]="mediaUpdatedAt"
+            (retry)="retryMedia()">
+            @if (media && mediaState !== 'empty') {
+            @let episode = nextEpisode;
+            @if (media.currently[0]; as item) {
+              @if (item.id !== episode?.entry_id) {
+                <ul class="rows">
+                  <li><a [routerLink]="'/media/item/' + item.id">{{ item.title }} <em>{{ kindLabel(item.kind) }}</em></a><strong>{{ item.progress_label || 'In progress' }}</strong></li>
+                </ul>
+              }
+            }
+            @for (item of episode ? [episode] : []; track item.entry_id) {
+              <h3>{{ item.state === 'upcoming' ? 'Upcoming episode' : 'Next episode' }}</h3>
+              <ul class="rows">
+                <li class="next-episode-row"><a [routerLink]="item.entry_id ? '/media/item/' + item.entry_id : '/media/'">{{ item.show_title }}</a><strong>S{{ item.season }} E{{ item.episode }}<em>Series</em></strong>@if (item.state === 'next' && mediaState === 'ready') {<media-next-episode [entryId]="item.entry_id" [episodeId]="item.episode_id" [season]="item.season" [episode]="item.episode" [showTitle]="item.show_title" [compact]="true" (done)="onMediaNextDone($event, item)" (failed)="$event.reload && onMediaNextReload()"></media-next-episode>}</li>
+              </ul>
+            }
+            @if (media.upcoming.length) {
+              <details class="media-more"><summary>More releases</summary>
+                <ul class="rows">
+                  @for (item of media.upcoming.slice(0, 3); track item.id) {
+                    <li><a [routerLink]="'/media/item/' + item.id">{{ item.title }}</a><strong>{{ mediaWhen(item) }}</strong></li>
+                  }
+                </ul>
+              </details>
+            }
+            @if (!media.currently.length && media.recent_reviews.length) {
+              <details class="media-more"><summary>Recent notes</summary>
+                <ul class="rows media-notes">
+                  @for (item of media.recent_reviews.slice(0, 2); track item.id) {
+                    <li><a [routerLink]="'/media/item/' + item.id">{{ item.title }}</a><strong>{{ item.review_excerpt || (item.rating === null ? 'Unrated' : item.rating + '/10') }}</strong></li>
+                  }
+                </ul>
+              </details>
+            }
+          }
+          </ui-state>
+        </section>
+        }
+      </aside>
+      }
     </div>
 
     @if (!expanded) {
-    <div class="pair">
-      @if (showTrip) {
-      <section class="side-panel" aria-labelledby="travel-heading" [attr.aria-busy]="travelState === 'loading' || travelPending">
+    <div class="pair below-fold">
+      @if (showTown) {
+      <section class="side-panel town-bar" aria-labelledby="town-heading" [attr.aria-busy]="townState === 'loading' || townPending">
         <div class="panel-head">
-          <h2 id="travel-heading">Next trip</h2>
+          <h2 id="town-heading">{{ town?.name || 'Your town' }}</h2>
+          <a class="town-preview-link" routerLink="/town" aria-label="Open Town">
+            <span class="town-preview">
+              <img [src]="'/hub/shoreline-' + shore + '-phone.svg'" alt="" width="220" height="64" loading="lazy">
+            </span>
+          </a>
         </div>
         <ui-state
-          [state]="travelState === 'empty' ? 'ready' : travelState"
-          thing="trips"
-          [pending]="travelPending"
-          [updatedAt]="travelUpdatedAt"
-          (retry)="retryTravel()">
-          @if (trip) {
-            <p class="when">{{ tripWhen(trip) }}</p>
-            <p class="quiet-title">{{ tripPlace(trip) }}</p>
-            @if (trip.destination && trip.title !== trip.destination) {
-              <p class="figure-note">{{ trip.title }}</p>
+          [state]="townState === 'empty' ? 'ready' : townState"
+          thing="your town"
+          [pending]="townPending"
+          [updatedAt]="townUpdatedAt"
+          (retry)="retryTown()">
+          @if (town && townState !== 'empty') {
+            @if (town.next_level_xp !== null) {
+              <p class="figure-note">Lv {{ town.level }} · {{ town.xp }} / {{ town.next_level_xp }} XP</p>
+            } @else {
+              <p class="figure-note">Lv {{ town.level }} · Max</p>
             }
-            <p class="figure-note">{{ formatRange(trip.start_date, trip.end_date) }}</p>
-            <a class="open-link" [routerLink]="trip.href || '/travel/'">{{ trip.next_action }}</a>
+            <p class="figure-note">{{ town.today_done }} of {{ town.today_total }} habits done today</p>
+            @if (townStreak(town); as streak) {
+              <p class="figure-note">Longest streak: {{ streak }}</p>
+            }
           }
         </ui-state>
       </section>
       }
 
-      @if (showContinuation) {
-      <section class="side-panel" aria-labelledby="media-heading" [attr.aria-busy]="mediaState === 'loading' || mediaPending">
-        <div class="panel-head">
-          <h2 id="media-heading" tabindex="-1">In progress</h2>
-        </div>
-        <ui-state
-          [state]="mediaState === 'empty' ? 'ready' : mediaState"
-          thing="in-progress items"
-          [pending]="mediaPending"
-          [updatedAt]="mediaUpdatedAt"
-          (retry)="retryMedia()">
-          @if (media && mediaState !== 'empty') {
-          @let episode = nextEpisode;
-          @if (media.currently[0]; as item) {
-            @if (item.id !== episode?.entry_id) {
-              <ul class="rows">
-                <li><a [routerLink]="'/media/item/' + item.id">{{ item.title }} <em>{{ kindLabel(item.kind) }}</em></a><strong>{{ item.progress_label || 'In progress' }}</strong></li>
-              </ul>
-            }
-          }
-          @for (item of episode ? [episode] : []; track item.entry_id) {
-            <h3>{{ item.state === 'upcoming' ? 'Upcoming episode' : 'Next episode' }}</h3>
-            <ul class="rows">
-              <li class="next-episode-row"><a [routerLink]="item.entry_id ? '/media/item/' + item.entry_id : '/media/'">{{ item.show_title }}</a><strong>S{{ item.season }} E{{ item.episode }}<em>Series</em></strong>@if (item.state === 'next' && mediaState === 'ready') {<media-next-episode [entryId]="item.entry_id" [episodeId]="item.episode_id" [season]="item.season" [episode]="item.episode" [showTitle]="item.show_title" [compact]="true" (done)="onMediaNextDone($event, item)" (failed)="$event.reload && onMediaNextReload()"></media-next-episode>}</li>
-            </ul>
-          }
-          @if (media.upcoming.length) {
-            <details class="media-more"><summary>More releases</summary>
-              <ul class="rows">
-                @for (item of media.upcoming.slice(0, 3); track item.id) {
-                  <li><a [routerLink]="'/media/item/' + item.id">{{ item.title }}</a><strong>{{ mediaWhen(item) }}</strong></li>
-                }
-              </ul>
-            </details>
-          }
-          @if (!media.currently.length && media.recent_reviews.length) {
-            <details class="media-more"><summary>Recent notes</summary>
-              <ul class="rows media-notes">
-                @for (item of media.recent_reviews.slice(0, 2); track item.id) {
-                  <li><a [routerLink]="'/media/item/' + item.id">{{ item.title }}</a><strong>{{ item.review_excerpt || (item.rating == null ? 'Unrated' : item.rating + '/10') }}</strong></li>
-                }
-              </ul>
-            </details>
-          }
-        }
-        </ui-state>
-      </section>
-      }
+      <p class="review-link"><a routerLink="/town/review">Weekly review</a></p>
+      <app-hub-destinations [ownerId]="userId ?? null" />
 
       <section class="side-panel finance-bar" aria-labelledby="finance-heading" [attr.aria-busy]="financeState === 'loading' || financePending">
         <div class="panel-head">
@@ -158,40 +277,7 @@
         }
         </ui-state>
       </section>
-
-      @if (showTown) {
-      <section class="side-panel town-bar" aria-labelledby="town-heading" [attr.aria-busy]="townState === 'loading' || townPending">
-        <div class="panel-head">
-          <h2 id="town-heading">{{ town?.name || 'Your town' }}</h2>
-          <a class="town-preview-link" routerLink="/town" aria-label="Open Town">
-            <span class="town-preview">
-              <img src="/town/inn-1.svg" alt="" width="64" height="64" loading="lazy">
-              <img src="/town/library-1.svg" alt="" width="64" height="64" loading="lazy">
-            </span>
-          </a>
-        </div>
-        <ui-state
-          [state]="townState === 'empty' ? 'ready' : townState"
-          thing="your town"
-          [pending]="townPending"
-          [updatedAt]="townUpdatedAt"
-          (retry)="retryTown()">
-          @if (town && townState !== 'empty') {
-            @if (town.next_level_xp !== null) {
-              <p class="figure-note">Lv {{ town.level }} · {{ town.xp }} / {{ town.next_level_xp }} XP</p>
-            } @else {
-              <p class="figure-note">Lv {{ town.level }} · Max</p>
-            }
-            <p class="figure-note">{{ town.today_done }} of {{ town.today_total }} habits done today</p>
-            @if (townStreak(town); as streak) {
-              <p class="figure-note">Longest streak: {{ streak }}</p>
-            }
-          }
-        </ui-state>
-      </section>
-      }
     </div>
-
     }
   </main>
 </div>

@@ -1,0 +1,87 @@
+{
+  "url": "http://127.0.0.1:4210/garage",
+  "title": "Garage",
+  "h1": "Garage",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Garage"
+  },
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [],
+  "dockCovered": [],
+  "toastCovered": [],
+  "clipped": [],
+  "overflowX": false,
+  "vermilion": 0,
+  "vermilionHits": [],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Garage",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "p",
+      "text": "1 vehicle",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "line": "21px"
+    },
+    {
+      "tag": "h2",
+      "text": "Vehicles",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic wagon",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h3",
+      "text": "Odometer",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "time",
+      "text": "2026-12-25",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "16px",
+      "weight": "550",
+      "line": "24px"
+    },
+    {
+      "tag": "h3",
+      "text": "Readings",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,452 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,453 mi\n\n2026-12-25\n\nEdit\nRemove",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

@@ -1,0 +1,195 @@
+<figure class="signal-house">
+  <figcaption class="signal-house__caption">
+    <h2 id="signal-house-title">The Signal House</h2>
+    <p>Fictional cutaway of two mechanical dispatch stations. Not an employer system, and not a live session.</p>
+    <p id="signal-house-help" class="signal-house__help">Arrow keys step the demonstration. Home resets it.</p>
+  </figcaption>
+
+  <div class="signal-house__art signal-house__art--cutaway" aria-hidden="true">
+    <svg viewBox="0 112 720 228" width="720" height="228" focusable="false" preserveAspectRatio="xMidYMid meet">
+      <title>Signal House cutaway on opposite banks</title>
+      <rect class="sh-sky" width="720" height="340"/>
+      <path class="sh-water" d="M0 214h720v126H0z"/>
+      <path class="sh-water-deep" d="M0 214c60-5 120 4 180 0s120-7 180 0 120 6 180 0 120-6 180 0v18H0z"/>
+
+      <path class="sh-sand" d="M0 198h148l18-10h22l12 10h520v16H0z"/>
+      <path class="sh-stone" d="M148 188h16v10h-16zm16-6h16v16h-16zm16-6h18v22h-18zm18-6h20v28h-20z"/>
+      <path class="sh-plaster" d="M248 174h92v24h-92z"/>
+      <path class="sh-window" d="M278 132h28v66h-28z"/>
+      <path class="sh-window-light" d="M284 138h16v54h-16z"/>
+      <path class="sh-mast-line" d="M292 138v54M284 156h16M284 174h16"/>
+      <path class="sh-roof" d="M352 180h28l6-12 6 12h18l7-14 7 14h16l6-12 6 12h18l7-14 7 14h22v18H352z"/>
+      <path class="sh-roof-dark" d="M362 180h24v18h-24zm52 0h28v18h-28zm54 0h26v18h-26z"/>
+      <path class="sh-mast" d="M548 146h4v52h-4zm28 0h4v52h-4z"/>
+      <path class="sh-mast-flag" d="M542 146h16l-8-10zm28 0h16l-8-10z"/>
+      <path class="sh-mast-line" d="M552 154h24M552 162h24"/>
+      <path class="sh-mark" d="M628 204h26l-6 8h-14z"/>
+      <path class="sh-plaster" d="M636 196h10v8h-10z"/>
+      <path class="sh-mast-line" d="M641 190v6"/>
+
+      <path class="sh-wood" d="M28 248h196v78H28z"/>
+      <path class="sh-wood-dark" d="M28 248h196l-18-28H46z"/>
+      <path class="sh-cutaway" d="M46 220h160v28H46z"/>
+      <path class="sh-window" d="M58 258h52v52H58z"/>
+      <circle class="sh-brass" cx="132" cy="286" r="22"/>
+      <circle class="sh-brass-ink" cx="132" cy="286" r="6"/>
+      <g class="sh-wheel" [style.transform]="'rotate(' + frame.wheel * 30 + 'deg)'">
+        <path class="sh-brass-stroke" d="M132 266v8M132 298v8M112 286h8M144 286h8"/>
+      </g>
+      <g class="sh-slot">
+        <rect x="164" y="258" width="22" height="18"/>
+        <rect x="190" y="258" width="22" height="18"/>
+        <rect x="164" y="282" width="22" height="18"/>
+        <rect x="190" y="282" width="22" height="18"/>
+      </g>
+      <text class="sh-label" x="175" y="271" text-anchor="middle">{{ frame.slots[0] || '·' }}</text>
+      <text class="sh-label" x="201" y="271" text-anchor="middle">{{ frame.slots[1] || '·' }}</text>
+      <text class="sh-label" x="175" y="295" text-anchor="middle">{{ frame.slots[2] || '·' }}</text>
+      <text class="sh-label" x="201" y="295" text-anchor="middle">{{ frame.slots[3] || '·' }}</text>
+      <path class="sh-mast-stroke" d="M78 220v-46"/>
+      <g class="sh-arm" [style.transform]="'rotate(' + frame.westArm + 'deg)'">
+        <path class="sh-arm-bar" d="M78 176h36"/>
+        <path class="sh-arm-flag" d="M108 170h12v12h-12z"/>
+      </g>
+      <text class="sh-bank" x="126" y="328" text-anchor="middle">West bank</text>
+
+      <path class="sh-wood" d="M496 248h196v78H496z"/>
+      <path class="sh-wood-dark" d="M496 248h196l-18-28H514z"/>
+      <path class="sh-cutaway" d="M514 220h160v28H514z"/>
+      <path class="sh-window" d="M612 258h52v52h-52z"/>
+      <path class="sh-receipt" d="M526 262h70v40h-70z"/>
+      <text class="sh-receipt-label" x="561" y="286" text-anchor="middle">{{ frame.receipt ? 'Receipt ' + frame.receipt : 'Queue' }}</text>
+      <path class="sh-mast-stroke" d="M642 220v-46"/>
+      <g class="sh-arm sh-arm--east" [style.transform]="'rotate(' + frame.eastArm + 'deg)'">
+        <path class="sh-arm-bar" d="M642 176h-36"/>
+        <path class="sh-arm-flag" d="M600 170h12v12h-12z"/>
+      </g>
+      @if (frame.interrupted === 'east') {
+        <path class="sh-interrupt" d="M508 236h172"/>
+      }
+      <text class="sh-bank" x="594" y="328" text-anchor="middle">East bank</text>
+
+      <path class="sh-wave" d="M250 268c40 10 80-8 120 0s80 12 120 0"/>
+    </svg>
+  </div>
+
+  <div class="signal-house__phone" aria-hidden="true">
+    <svg class="signal-house__elevation" viewBox="0 0 360 88" width="360" height="88" focusable="false" preserveAspectRatio="xMidYMid meet">
+      <title>Signal House shoreline elevation</title>
+      <rect class="sh-sky" width="360" height="88"/>
+      <path class="sh-water" d="M0 58h360v30H0z"/>
+      <path class="sh-water-deep" d="M0 58c30-3 60 2 90 0s60-4 90 0 60 3 90 0 60-3 90 0v10H0z"/>
+
+      <path class="sh-sand" d="M0 52h72l10-8h16l8 8h148l8-6h14l8 6h76v10H0z"/>
+      <path class="sh-stone" d="M108 48h10v10h-10zm10-5h10v15h-10zm10-5h12v20h-12zm12-5h14v25h-14z"/>
+      <path class="sh-plaster" d="M154 38h46v20h-46z"/>
+      <path class="sh-window" d="M168 4h20v54h-20z"/>
+      <path class="sh-window-light" d="M172 8h12v46h-12z"/>
+      <path class="sh-mast-line" d="M178 8v46M172 22h12M172 36h12"/>
+      <path class="sh-roof" d="M204 42h16l4-8 4 8h12l4-10 4 10h12l4-8 4 8h16v16H204z"/>
+      <path class="sh-roof-dark" d="M210 42h14v16h-14zm28 0h14v16h-14z"/>
+      <path class="sh-mast" d="M248 18h3v28h-3zm16 0h3v28h-3z"/>
+      <path class="sh-mast-flag" d="M244 18h11l-5.5-8zm16 0h11l-5.5-8z"/>
+      <path class="sh-mast-line" d="M251 24h13M251 30h13"/>
+      <path class="sh-mark" d="M286 52h20l-4 6h-12z"/>
+      <path class="sh-plaster" d="M292 47h8v5h-8z"/>
+
+      <path class="sh-mast-stroke" d="M42 52V18"/>
+      <g class="sh-arm sh-phone-arm sh-phone-arm--west" [style.transform]="'rotate(' + frame.westArm + 'deg)'">
+        <path class="sh-arm-bar" d="M42 18h28"/>
+        <path class="sh-arm-flag" d="M66 12h12v12h-12z"/>
+      </g>
+
+      <path class="sh-mast-stroke" d="M318 52V18"/>
+      <g class="sh-arm sh-phone-arm sh-phone-arm--east" [style.transform]="'rotate(' + frame.eastArm + 'deg)'">
+        <path class="sh-arm-bar" d="M318 18h-28"/>
+        <path class="sh-arm-flag" d="M282 12h12v12h-12z"/>
+      </g>
+      @if (frame.interrupted === 'east') {
+        <path class="sh-interrupt" d="M292 50h52"/>
+      }
+
+      <path class="sh-wave" d="M96 72c28 6 56-5 84 0s56 7 84 0"/>
+    </svg>
+
+    <div class="signal-house__stations">
+      <div class="signal-house__station" [class.is-active]="frame.activeBank === 'west'">
+        <p class="signal-house__station-name">West bank</p>
+        <div class="signal-house__room">
+          <span class="signal-house__pane"></span>
+          <span class="signal-house__wheel" [style.transform]="'rotate(' + frame.wheel * 30 + 'deg)'"></span>
+          <ol class="signal-house__slots">
+            <li>{{ frame.slots[0] || '·' }}</li>
+            <li>{{ frame.slots[1] || '·' }}</li>
+            <li>{{ frame.slots[2] || '·' }}</li>
+            <li>{{ frame.slots[3] || '·' }}</li>
+          </ol>
+        </div>
+        <p class="signal-house__station-state">{{ westSemaphore }}</p>
+      </div>
+      <div
+        class="signal-house__station"
+        [class.is-active]="frame.activeBank === 'east'"
+        [class.is-held]="frame.interrupted === 'east'"
+      >
+        <p class="signal-house__station-name">East bank</p>
+        <div class="signal-house__room">
+          <span class="signal-house__receipt">{{ frame.receipt ? 'Receipt ' + frame.receipt : 'Queue' }}</span>
+          <span class="signal-house__pane"></span>
+        </div>
+        <p class="signal-house__station-state">{{ eastSemaphore }}</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="signal-house__status visually-hidden" role="status">{{ frame.event }}</p>
+
+  <div class="signal-house__controls">
+    <div class="signal-house__actions">
+      <ui-button variant="primary" type="button" [disabled]="!canSend" (clicked)="sendDispatch()">Send dispatch</ui-button>
+      <ui-button variant="secondary" type="button" [disabled]="!canInterrupt" (clicked)="interruptStation()">Interrupt East</ui-button>
+      <ui-button variant="secondary" type="button" [disabled]="!canSwitch" (clicked)="switchBanks()">Switch banks</ui-button>
+    </div>
+    <div class="signal-house__stepper">
+      <ui-button variant="ghost" type="button" [disabled]="step === 0" (clicked)="previous()">Previous</ui-button>
+      <ui-button variant="ghost" type="button" [disabled]="step === lastStep" (clicked)="next()">Next</ui-button>
+      <ui-button variant="ghost" type="button" [disabled]="step === 0" (clicked)="reset()">Reset</ui-button>
+    </div>
+  </div>
+
+  <dl class="signal-house__readout">
+    <div>
+      <dt>Dispatch</dt>
+      <dd>{{ dispatchLabel }}</dd>
+    </div>
+    <div>
+      <dt>Wheel</dt>
+      <dd>{{ wheelLabel }}</dd>
+    </div>
+    <div>
+      <dt>West semaphore</dt>
+      <dd>{{ westSemaphore }}</dd>
+    </div>
+    <div>
+      <dt>East semaphore</dt>
+      <dd>{{ eastSemaphore }}</dd>
+    </div>
+    <div>
+      <dt>Active bank</dt>
+      <dd>{{ frame.activeBank === 'west' ? 'West' : 'East' }}</dd>
+    </div>
+    <div>
+      <dt>Surviving queue</dt>
+      <dd>{{ frame.slots[0] || '·' }} {{ frame.slots[1] || '·' }} {{ frame.slots[2] || '·' }} {{ frame.slots[3] || '·' }}</dd>
+    </div>
+  </dl>
+
+  <ol class="signal-house__events" aria-label="Synchronized event list">
+    @for (item of events; track item.step) {
+      <li [attr.aria-current]="item.step === step ? 'step' : null">
+        <span class="signal-house__step">{{ item.step.toString().padStart(2, '0') }}</span>
+        <span>{{ item.event }}</span>
+      </li>
+    }
+  </ol>
+</figure>

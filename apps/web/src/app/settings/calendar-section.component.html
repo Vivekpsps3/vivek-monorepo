@@ -6,9 +6,8 @@
 @if (revealed(); as row) {
   <ui-card>
     <div class="revealed">
-      <label>One-time calendar URL
-        <input #urlField readonly [value]="row.url" aria-describedby="calendar-revealed-warning" autocomplete="off" spellcheck="false" />
-      </label>
+      <label for="calendar-revealed-url">One-time calendar URL</label>
+      <input #urlField id="calendar-revealed-url" readonly [value]="row.url" aria-describedby="calendar-revealed-warning" autocomplete="off" spellcheck="false" />
       <p id="calendar-revealed-warning">Keep this URL private. Anyone with it can read the feed.</p>
       <div class="actions">
         <ui-button variant="secondary" (clicked)="copy()">Copy URL</ui-button>
@@ -42,9 +41,10 @@
         <option value="media">Media</option>
       </select>
     </div>
-    <label>Timezone
-      <input name="timezone" [(ngModel)]="timezone" [disabled]="busy()" maxlength="100" required autocomplete="off" />
-    </label>
+    <div class="field">
+      <label for="calendar-feed-timezone">Timezone</label>
+      <input id="calendar-feed-timezone" name="timezone" [(ngModel)]="timezone" [disabled]="busy()" maxlength="100" required autocomplete="off" />
+    </div>
     <ui-button type="submit" [disabled]="busy() || hasScope()" [busy]="busy()" describedBy="calendar-create-warning">Create subscription</ui-button>
     <p id="calendar-create-warning">
       @if (hasScope()) {

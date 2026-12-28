@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Garage · Interactive design preview</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg:#f7f1e5; --card:#fff9ed; --text:#182e40; --muted:#4c5b60; --line:#d8cbb8;
+  --accent:#126963; --ink:white; --danger:#8d433c; --gold:#765422; --soft:#eee5d6;
+  --sky:#e2edea; --blue:#285f78;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#101f2b; --card:#192f3c; --text:#fff0d4; --muted:#d6c8b4; --line:#425561;
+  --accent:#91d0c3; --ink:#07131c; --danger:#e0aaa3; --gold:#e6c37e; --soft:#203641;
+  --sky:#233e4e; --blue:#9bc3d9;
+}
+* {box-sizing:border-box; overflow-wrap:anywhere}
+body {margin:0; background:var(--bg); color:var(--text); font:1rem/1.48 system-ui,sans-serif; font-variant-numeric:tabular-nums}
+header,.row,nav,.action,.brand {display:flex; align-items:center; gap:.65rem; flex-wrap:wrap}
+header,.row {justify-content:space-between}
+header,main {max-width:1192px; margin:auto; padding:0 24px}
+header {padding-block:14px; border-bottom:1px solid var(--line)}
+.brand {font-weight:700}
+small,p {color:var(--muted); margin:0; font-size:.9rem}
+h1,h2,h3 {line-height:1.2; margin:0; letter-spacing:-.025em}
+h1 {font:700 clamp(2.3rem,5vw,3.2rem)/1.1 Georgia,serif}
+h2 {font-size:1.28rem}
+h3 {font-size:1.08rem}
+button,input {min-height:44px; font:inherit; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--text); padding:.55rem .9rem; max-width:100%}
+button {font-size:.93rem; font-weight:650; color:var(--accent); cursor:pointer}
+button:hover {border-color:var(--accent); background:var(--soft)}
+button:focus-visible,input:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+.primary {color:var(--ink); background:var(--accent); border-color:var(--accent); padding-inline:1.35rem}
+.primary:hover {color:var(--accent)}
+.intro {margin:32px 0 24px}
+.layout {display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,2.25fr) minmax(0,1.25fr); gap:24px; align-items:start}
+.card,dialog {background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; box-shadow:0 8px 26px #102e3e08; color:var(--text)}
+.car {padding:0; overflow:hidden}
+.car svg {display:block; width:100%; background:var(--sky)}
+.details {padding:18px}
+.details h2,.entry p,.card h3 {margin-bottom:.28rem}
+.label {font-size:.77rem; letter-spacing:.09em; font-weight:750; text-transform:uppercase; color:var(--muted)}
+.distance {font-size:1.6rem; letter-spacing:-.035em; margin:.15rem 0}
+hr {border:0; border-top:1px solid var(--line); margin:16px 0}
+nav {gap:1.12rem; border-bottom:1px solid var(--line); margin-bottom:20px}
+nav button {background:none; border:0; border-bottom:3px solid transparent; border-radius:0; padding:.5rem 0; color:var(--muted)}
+nav button[aria-pressed="true"] {border-color:var(--accent); color:var(--accent)}
+.entry {margin-top:14px}
+.entry .row {margin-top:.66rem}
+.entry h3 {font-size:1.22rem}
+.urgent {color:var(--danger)}
+.soon {color:var(--gold)}
+.group {display:flex; flex-wrap:wrap; gap:.75rem; align-items:center}
+.symbol {display:grid; place-items:center; width:2.5rem; height:2.5rem; border-radius:12px; flex:none; background:var(--soft); color:var(--accent)}
+.symbol svg {width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7}
+.entry:has(.urgent) .symbol {color:var(--danger); background:color-mix(in srgb,var(--danger) 10%,var(--card))}
+aside h2 {margin-bottom:1rem}
+aside button {width:100%; margin-top:1rem}
+aside .label {color:var(--accent)}
+#feedback {background:var(--soft); color:var(--text); padding:.5rem 1rem; margin-bottom:1rem; border-radius:12px}
+dialog {width:min(430px,94vw); max-height:92dvh; padding:24px}
+dialog::backdrop {background:#0a223493; backdrop-filter:blur(3px)}
+form {display:grid; gap:18px}
+label {display:grid; gap:.45rem; font-weight:600}
+input {min-width:0; width:100%; border-color:var(--muted)}
+form .row {gap:1rem}
+form .primary {flex:1}
+#estimate {padding:1rem; background:var(--soft); border-radius:10px}
+[hidden] {display:none !important}
+footer {padding:24px 0; margin-top:32px; border-top:1px solid var(--line)}
+@media(max-width:960px) {
+  .layout {grid-template-columns:minmax(200px,1fr) minmax(0,2fr)}
+  aside {grid-column:2}
+}
+@media(max-width:720px) {
+  .layout {display:flex; flex-direction:column; align-items:stretch; gap:16px}
+  header,main {padding-inline:16px}
+  .intro {margin:20px 0 16px}
+  .car {display:grid; grid-template-columns:30% 1fr}
+  .car svg {height:100%; min-height:116px}
+  .details {padding:12px}
+  .details h2 {font-size:1.12rem}
+  .details hr,.details .label,.details small {display:none}
+  .details .distance {font-size:1.3rem}
+  nav {margin-bottom:12px; justify-content:space-between; gap:8px}
+  .card:not(.car) {padding:16px}
+  .entry {margin-top:12px}
+  .entry h3 {font-size:1.12rem}
+  header {padding-block:8px}
+  header button {padding-inline:.6rem}
+  .brand {gap:.4rem}
+  #log {padding-inline:1rem}
+  footer {margin-top:20px}
+}
+@media(max-width:355px) {
+  .car {display:block}
+  .car svg {display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="8" fill="#123b38"/>
+      <path d="M7 7h7v7H7zm11 11h7v7h-7z" fill="#f8f4eb"/><path d="M18 7h7v7h-7z" fill="#d8b77c"/><path d="M7 18h7v7H7z" fill="#b8d9ce"/>
+    </svg>
+    <span>Garage preview</span>
+  </div>
+  <button id="theme">Night mode</button>
+</header>
+<main>
+  <div class="intro row"><h1>Garage</h1><button class="primary" id="log">+ Log service</button></div>
+  <div id="feedback" class="row" hidden><span role="status" id="status"></span><button id="undo">Undo</button></div>
+  <div class="layout">
+    <section class="card car" aria-label="Selected vehicle">
+      <svg viewBox="0 0 300 184" aria-hidden="true">
+        <circle cx="226" cy="63" r="33" fill="#e5b768"/>
+        <path d="M0 117 55 77 107 109 166 55 237 100 300 73V184H0" fill="#90b8ae" opacity=".55"/>
+        <path d="M0 114 33 104 86 117 140 83 198 117 300 96V184H0" fill="#47857d" opacity=".6"/>
+        <path d="M0 141H300V184H0" fill="#366761"/>
+        <ellipse cx="150" cy="151" rx="119" ry="8" fill="#152c39" opacity=".63"/>
+        <g stroke="#182e40" stroke-width="2.6" stroke-linejoin="round">
+          <path d="M35 138V108L51 78Q62 72 121 72L158 74Q168 75 207 103L243 110Q261 114 263 139L252 144H46Z" fill="#508bad"/>
+          <path d="M51 101 62 82H104V102Zm61 1V82H153Q163 82 192 103Z" fill="#d6e9e9"/>
+          <path d="M38 130H262L260 140H38Z" fill="#315b75"/>
+          <path d="M35 109H47V121H35Z" fill="#da7555"/><path d="M240 113 256 117 259 123H244Z" fill="#ffe8aa"/>
+          <path d="M107 104V136M185 105V136M116 110H129" fill="none"/>
+          <circle cx="77" cy="139" r="18" fill="#213b49"/><circle cx="221" cy="139" r="18" fill="#213b49"/>
+          <circle cx="77" cy="139" r="9" fill="#d2d9d4"/><circle cx="221" cy="139" r="9" fill="#d2d9d4"/>
+        </g>
+      </svg>
+      <div class="details">
+        <h2>Blue hatch</h2><small>2019 · Hybrid</small>
+        <hr>
+        <span class="label">Odometer</span>
+        <div class="row"><strong class="distance" id="reading"></strong><button id="update">Update</button></div>
+        <p id="measured"></p>
+      </div>
+    </section>
+    <div>
+      <nav aria-label="Garage sections">
+        <button aria-pressed="true">Overview</button>
+        <button aria-pressed="false">Schedule</button>
+        <button aria-pressed="false">History</button>
+      </nav>
+      <section id="tasks" aria-label="Reminders">
+        <article class="card entry">
+          <div class="group">
+            <span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></span>
+            <div><p class="label" id="urgency"></p><h3>Tire rotation</h3></div>
+          </div>
+          <div class="row">
+            <div><strong id="remaining"></strong><p id="target"></p></div>
+            <button id="rotate" aria-label="Log tire rotation for Blue hatch">Log</button>
+          </div>
+          <p id="basis" hidden></p>
+        </article>
+        <article class="card entry">
+          <div class="group">
+            <span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v6m8-6v6m-9 7h5"/></svg></span>
+            <div><p class="label soon">Coming up</p><h3>Registration</h3></div>
+          </div>
+          <div class="row"><strong>Dec 23 · in 11 days</strong><button id="term" aria-expanded="false" aria-controls="termInfo">View</button></div>
+          <p hidden id="termInfo">One-time reminder · Dec 23, 2026</p>
+        </article>
+      </section>
+      <section id="history" aria-label="Service history" hidden></section>
+    </div>
+    <aside class="card">
+      <h2>Last visit</h2>
+      <p class="label" id="latestDate"></p>
+      <h3 id="latestWork"></h3>
+      <p id="latestDetails"></p>
+      <button id="more">View history →</button>
+    </aside>
+  </div>
+  <footer class="row"><small>Sample data · Dec 12, 2026 · Changes stay on this page</small><button id="reset">Reset sample</button></footer>
+</main>
+<dialog aria-labelledby="title">
+  <form>
+    <div><h2 id="title">Log service</h2><p>Blue hatch · Dec 12, 2026</p></div>
+    <div id="work"><p>Work done</p><strong>Tire rotation</strong></div>
+    <label>Odometer (mi)<input type="number" id="gauge" min="0" max="9999999" required inputmode="numeric" aria-describedby="last"></label>
+    <p id="last"></p>
+    <label id="costField">Total paid (USD, optional)<input type="number" min="0" step=".01" max="999999" id="cost" inputmode="decimal"></label>
+    <p id="estimate" aria-live="polite"></p>
+    <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary" id="save">Save visit</button></div>
+  </form>
+</dialog>
+<script>
+const byId = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll('nav button')];
+const modal = document.querySelector('dialog');
+const gauge = byId('gauge');
+const miles = value => value.toLocaleString('en-US') + ' mi';
+const original = {
+  gauge:42180, day:'Dec 11', target:42000, deadline:'Feb 28, 2027',
+  visits:[
+    ['Nov 14, 2026','Inspection','41,380 mi · $45.00'],
+    ['Aug 31, 2026','Tire rotation','37,000 mi · $29.00']
+  ]
+};
+let car = structuredClone(original);
+let previous = null;
+let logging = true;
+function render(){
+  byId('reading').textContent = miles(car.gauge);
+  byId('measured').textContent = 'Recorded ' + car.day;
+  const diff = car.target - car.gauge;
+  byId('urgency').className = 'label ' + (diff <= 0 ? 'urgent' : diff <= 300 ? 'soon' : '');
+  byId('urgency').textContent = diff <= 0 ? 'Needs attention' : diff <= 300 ? 'Coming up' : 'Scheduled';
+  byId('remaining').textContent = diff === 0 ? 'Due now' : miles(Math.abs(diff)) + (diff < 0 ? ' past target' : ' remaining');
+  byId('target').textContent = miles(car.target) + ' or ' + car.deadline;
+  byId('basis').textContent = 'Every 5,000 mi or 6 months · Last rotation ' + car.visits.find(row => row[1] === 'Tire rotation')[0];
+  const latest = car.visits[0];
+  byId('latestDate').textContent = latest[0];
+  byId('latestWork').textContent = latest[1];
+  byId('latestDetails').textContent = latest[2];
+  byId('history').replaceChildren(...car.visits.map(row => {
+    const article = document.createElement('article');
+    article.className = 'entry card';
+    for (const [index, tag] of ['p','h3','p'].entries()) {
+      const line = document.createElement(tag);
+      line.textContent = row[index];
+      article.append(line);
+    }
+    return article;
+  }));
+  byId('feedback').hidden = !previous;
+}
+function select(index){
+  tabs.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+  byId('tasks').hidden = index === 2;
+  byId('basis').hidden = index !== 1;
+  byId('history').hidden = index !== 2;
+}
+tabs.forEach((button,i) => button.onclick = () => select(i));
+byId('more').onclick = () => { select(2); tabs[2].focus(); };
+byId('theme').onclick = event => {
+  const dark = document.documentElement.dataset.theme !== 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  event.currentTarget.textContent = dark ? 'Day mode' : 'Night mode';
+};
+byId('term').onclick = event => {
+  const details = byId('termInfo');
+  details.hidden = !details.hidden;
+  event.currentTarget.setAttribute('aria-expanded', !details.hidden);
+  event.currentTarget.textContent = details.hidden ? 'View' : 'Hide';
+};
+function preview(){
+  const value = gauge.valueAsNumber;
+  byId('estimate').textContent = !gauge.validity.valid ? 'Enter the current reading, at least ' + miles(car.gauge) + '.' :
+    logging ? 'Next rotation at ' + miles(value + 5000) + ' or Jun 12, 2027.' :
+    value >= car.target ? 'Tire rotation target reached.' : miles(car.target - value) + ' to the next rotation.';
+}
+function edit(visit){
+  logging = visit;
+  byId('title').textContent = visit ? 'Log service' : 'Update odometer';
+  byId('save').textContent = visit ? 'Save visit' : 'Save reading';
+  byId('work').hidden = byId('costField').hidden = !visit;
+  byId('cost').value = '';
+  gauge.min = car.gauge;
+  gauge.value = '';
+  byId('last').textContent = 'Last reading · ' + miles(car.gauge) + ' on ' + car.day;
+  byId('estimate').textContent = 'Enter mileage to preview the next rotation.';
+  modal.showModal();
+  gauge.focus();
+}
+gauge.oninput = preview;
+byId('log').onclick = byId('rotate').onclick = () => edit(true);
+byId('update').onclick = () => edit(false);
+byId('cancel').onclick = () => modal.close();
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  previous = structuredClone(car);
+  car.gauge = gauge.valueAsNumber;
+  car.day = 'Dec 12';
+  if (logging) {
+    car.target = car.gauge + 5000;
+    car.deadline = 'Jun 12, 2027';
+    const cost = byId('cost');
+    car.visits.unshift(['Dec 12, 2026','Tire rotation',miles(car.gauge) + (cost.value ? ' · $' + cost.valueAsNumber.toFixed(2) : '')]);
+  }
+  modal.close();
+  render();
+  byId('status').textContent = logging ? 'Visit saved' : 'Reading updated';
+};
+byId('undo').onclick = () => { car = previous; previous = null; render(); byId('log').focus(); };
+byId('reset').onclick = () => {
+  car = structuredClone(original);
+  previous = null;
+  if (!byId('termInfo').hidden) byId('term').click();
+  select(0);
+  render();
+  tabs[0].focus();
+};
+render();
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ for (const viewport of VIEWPORTS) {
         await vault.open('/');
         const menu = await openUserMenu(page);
         await menu.getByRole('button', { name: 'Clear data…', exact: true }).click();
-        const dialog = page.getByRole('dialog', { name: 'Clear all Finance data?', exact: true });
+        const dialog = page.getByRole('dialog', { name: 'Clear all vault data?', exact: true });
         await expect(dialog).toBeVisible();
         await expect(dialog.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
         await expect(dialog.getByRole('button', { name: 'Clear data', exact: true })).not.toBeFocused();

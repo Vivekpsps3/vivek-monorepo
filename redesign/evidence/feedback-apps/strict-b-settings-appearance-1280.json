@@ -1,0 +1,169 @@
+{
+  "url": "http://127.0.0.1:4210/settings/appearance",
+  "title": "Appearance · Settings",
+  "vw": 1280,
+  "vh": 800,
+  "scrollH": 1046,
+  "overflowX": false,
+  "h1": {
+    "text": "Appearance",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": null,
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 7,
+  "uiBtnCount": 7,
+  "cuts": 0,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "",
+      "text": "Appearance",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "ui-card__title",
+      "text": "Town appearance",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "650",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "ui-card__title",
+      "text": "Interface preview",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "650",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Account and security",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Preferences",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Connections",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "select",
+      "type": "select",
+      "label": "Town season",
+      "value": "automatic",
+      "empty": false,
+      "y": 308,
+      "bottom": 352,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "label": "Town sound",
+      "value": "on",
+      "empty": false,
+      "y": 313,
+      "bottom": 331,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "radio",
+      "label": "AaSystem",
+      "value": "system",
+      "empty": false,
+      "y": 712,
+      "bottom": 730,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "radio",
+      "label": "AaLight",
+      "value": "light",
+      "empty": false,
+      "y": 712,
+      "bottom": 730,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "radio",
+      "label": "AaDark",
+      "value": "dark",
+      "empty": false,
+      "y": 712,
+      "bottom": 730,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "label": "Sample field",
+      "value": "Ruled row",
+      "empty": false,
+      "y": 653,
+      "bottom": 703,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [
+    {
+      "tag": "tr",
+      "text": "ItemDayAmount",
+      "y": 773,
+      "bottom": 818,
+      "h": 46,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    }
+  ],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nBack to Hub\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\t12 Mar\t12.40\nReading lamp\t18 Mar\t8.00\nZero balance\t21 Mar\t0.00\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes"
+}

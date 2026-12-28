@@ -87,22 +87,42 @@ test("Following then Books drops the state and keeps the rest of the library que
   assert.equal(elsewhere.find((item) => item.label === "Books").link, "/media/library?kind=book");
 });
 
+test("Library stays the clean mixed view and Discover keeps the open kind", () => {
+  const destinations = [
+    { label: "Now", link: "/media", exact: true },
+    { label: "Library", link: "/media/library", also: ["/media/item"] },
+    { label: "Discover", link: "/media/discover" },
+    { label: "Calendar", link: "/media/calendar" },
+  ];
+  const linked = mediaSectionLinks("/media/library?kind=book&q=harbor&status=want", destinations);
+  assert.equal(linked.find((item) => item.label === "Library").link, "/media/library");
+  assert.equal(linked.find((item) => item.label === "Discover").link, "/media/discover?kind=book");
+  assert.equal(linked.find((item) => item.label === "Now").link, "/media");
+  assert.equal(linked.find((item) => item.label === "Calendar").link, "/media/calendar");
+});
+
 test("Search and Add keep the open collection type", () => {
   const sections = [
     { label: "Search", link: "/media/search" },
+    { label: "Discover", link: "/media/discover" },
     { label: "Add", ariaLabel: "Add manually", link: "/media/add" },
     { label: "Books", link: "/media/library?kind=book" },
   ];
   const linked = mediaSectionLinks("/media/library?kind=book&status=want&q=harbor", sections);
   assert.equal(linked[0].link, "/media/search?kind=book");
-  assert.equal(linked[1].link, "/media/add?kind=book");
-  assert.equal(linked[2].link, "/media/library?kind=book&q=harbor&status=want");
+  assert.equal(linked[1].link, "/media/discover?kind=book");
+  assert.equal(linked[2].link, "/media/add?kind=book");
+  assert.equal(linked[3].link, "/media/library?kind=book&q=harbor&status=want");
   const games = mediaSectionLinks("/media/library?kind=game", sections);
   assert.equal(games[0].link, "/media/search?kind=game");
-  assert.equal(games[1].link, "/media/add?kind=game");
+  assert.equal(games[1].link, "/media/discover?kind=game");
+  assert.equal(games[2].link, "/media/add?kind=game");
   const plain = mediaSectionLinks("/media/search", sections);
   assert.equal(plain[0], sections[0]);
   assert.equal(plain[1], sections[1]);
+  const discover = mediaSectionLinks("/media/discover?kind=book", sections);
+  assert.equal(discover[0].link, "/media/search?kind=book");
+  assert.equal(discover[1].link, "/media/discover?kind=book");
 });
 
 test("an impossible status is a visible normalization, not a silent empty read", () => {

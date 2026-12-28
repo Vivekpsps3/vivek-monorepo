@@ -169,10 +169,10 @@ function carriedLibraryQuery(current, kind) {
 
 /**
  * Section destinations keep the current library search, sort, favorites and tags.
- * All items stays the clean mixed view. Impossible states are not copied.
+ * Library stays the clean mixed view. Impossible states are not copied.
  * Query from another Media page is not the library's query.
  */
-const CAPTURE_PATHS = new Set(["/media/library", "/media/search", "/media/add"]);
+const CAPTURE_PATHS = new Set(["/media/library", "/media/search", "/media/discover", "/media/add"]);
 const CAPTURE_KINDS = new Set(["movie", "tv", "book", "game", "artist", "album", "track"]);
 
 function carriedCaptureKind(parsed) {
@@ -188,7 +188,11 @@ export function mediaSectionLinks(url, sections) {
   const carried = carriedCaptureKind(parsed);
   return sections.map((item) => {
     const link = new URL(item.link, "http://local");
-    if (link.pathname === "/media/search" || link.pathname === "/media/add") {
+    if (
+      link.pathname === "/media/search" ||
+      link.pathname === "/media/discover" ||
+      link.pathname === "/media/add"
+    ) {
       if (!carried) return item;
       const next = new URLSearchParams(link.searchParams);
       next.set("kind", carried);

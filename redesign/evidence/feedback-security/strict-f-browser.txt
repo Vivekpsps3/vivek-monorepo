@@ -1,0 +1,41 @@
+HUB_BEFORE href=http://127.0.0.1:4210/hub title=Workspace
+HUB_BEFORE cookies=finance_csrf=synthetic-csrf
+HUB_BEFORE vaultPresent=(absent)
+HUB_BEFORE dek={"present":false}
+HUB_BEFORE lockedCopy=true
+UNLOCK_COPY sessionStillOpen=true
+UNLOCK_COPY noNewSession=true
+AFTER_UNLOCK href=http://127.0.0.1:4210/hub title=Workspace
+AFTER_UNLOCK vaultPresent=1
+AFTER_UNLOCK dek={"present":true,"userId":null,"keys":["id","dek","blind_index_version","reindexed","owner_id","blindKey","legacyBlindKey","write_token"]}
+AFTER_UNLOCK toast=false
+CREDS [{"url":"http://127.0.0.1:4210/api/auth/passwordless/credentials","status":404,"body":"{\"detail\":\"Credential wraps are not enrolled\"}"}]
+GARAGE href=http://127.0.0.1:4210/garage title=Garage
+GARAGE hrefs=["/garage#workspace-content","/garage","/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw","/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw","/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule","/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=history"]
+GARAGE textHasVin=true
+GARAGE emptyOrReady=Skip to content V Hub Health Finance Travel Media Town Pixels Garage Settings Add Lock synthetic Garage 1 vehicle Add vehicle Vehicles Strict F wagon Miles · USD · UTC VEHICLE Strict F wagon Overview Schedule History Odometer Saturday, Dec 12 42,180 mi This is the last recorded measurement, not a new observation. Comparable distance 42,180 mi. Update reading Log service Record meter replacement Distance Miles Currency USD Home time zone UTC Acquired Saturday, Jun 15, 2024 Readings 42,1
+GARAGE_BAD href=http://127.0.0.1:4210/garage?v=BlueHatch title=Garage
+GARAGE_BAD unavailable=true
+GARAGE_BAD secrets=false
+GARAGE_VINQ href=http://127.0.0.1:4210/garage?vin=SYNTHVIN000000001 title=Garage unavailable=true secrets=false
+FINANCE href=http://127.0.0.1:4210/finance title=Home · Finance
+FINANCE locked=false
+FINANCE snippet=Skip to content V Hub Health Finance Travel Media Town Pixels Garage Settings Home Add Lock synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home TODAY’S BALANCE SHEET Net worth → $⁠4,200.00 Holdings $⁠0.00 Other assets $⁠4,200.00 Debts $⁠0.00 $⁠0.00 holdings + $⁠4,200.00 other assets − $⁠0.00 debts = $⁠4,200.00 net worth. Manual assets plus available portfolio v
+SEARCH_OPEN journey=true otherOwner=false
+AFTER_LOCK href=http://127.0.0.1:4210/finance/vault/unlock?next=%2Ffinance title=Unlock your vault · Finance
+AFTER_LOCK vaultPresent=(absent)
+AFTER_LOCK dek={"present":false}
+AFTER_LOCK cookies=finance_csrf=synthetic-csrf
+AFTER_LOCK localKeys=["ft-theme","suite-theme","finance-vault-lock"]
+AFTER_LOCK financePlain=false
+AFTER_LOCK snippet=Skip to content V Hub Health Finance Travel Media Town Pixels Garage Settings Add synthetic Unlock your vault Signed in as synthetic. This session is still open. Not you? Sign out Finance is locked in this browser. The vault passphrase decrypts your records here. It does not start a new session. Vault passphrase Show Your passphrase decrypts your data in this browser. It's never sent to the server. Unlock Forgot it? Nobody can reset a lost passphrase. Your encrypted data can't be recovered
+GARAGE_LOCKED href=http://127.0.0.1:4210/garage title=Garage
+GARAGE_LOCKED lockedCopy=true
+GARAGE_LOCKED secrets=true
+CLINIC_LOCKED href=http://127.0.0.1:4210/town/clinic lockedCopy=true
+CLINIC_LOCKED snippet=Skip to content V Hub Health Finance Travel Media Town Pixels Garage Settings Clinic Add synthetic Hub HEALTH Clinic Clinic Gym Vault locked Finance is locked. Unlock to open Clinic. Unlock
+HUB_LOCKED href=http://127.0.0.1:4210/hub lockedCopy=true
+HUB_LOCKED vaultPresent=(absent)
+COOKIES [{"name":"finance_session","httpOnly":true,"value":"(session)"},{"name":"finance_csrf","httpOnly":false,"value":"synthetic-csrf"}]
+CSP8000 default-src 'self'; script-src 'nonce-R8kRra6cWrv4vMB7b8nhSZ6L' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-R8kRra6cWrv4vMB7b8nhSZ6L'; style-src-attr 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://static.tvmaze.com https://coverartarchive.org https://covers.openlibrary.org https://archive.org https://*.archive.org https://*.mzstatic.com https://media.rawg.io https://upload.wikimedia.org https://lastfm.freetls.fastly.net https://shared.akamai.steamstatic.com https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+CSP4210 (none)

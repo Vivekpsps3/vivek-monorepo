@@ -1,0 +1,345 @@
+{
+  "startedAt": "2026-12-25T21:36:18.677Z",
+  "errors": [
+    "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Lock' })\n    - locator resolved to <button type=\"button\" _ngcontent-ng-c1047061836=\"\" class=\"btn btn-ghost lock-toggle\">Lock</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <div tabindex=\"-1\" id=\"workspace-content\" _ngcontent-ng-c1047061836=\"\">…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <div tabindex=\"-1\" id=\"workspace-content\" _ngcontent-ng-c1047061836=\"\">…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <div tabindex=\"-1\" id=\"workspace-content\" _ngcontent-ng-c1047061836=\"\">…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-a11y/strict-a11y-final.mjs:198:19"
+  ],
+  "hubPins": [
+    {
+      "name": "Holdings",
+      "w": 61.1,
+      "h": 44
+    },
+    {
+      "name": "Trips",
+      "w": 34.1,
+      "h": 44
+    },
+    {
+      "name": "Library",
+      "w": 49.2,
+      "h": 44
+    },
+    {
+      "name": "Holdings",
+      "w": 175,
+      "h": 44
+    },
+    {
+      "name": "Trips",
+      "w": 175,
+      "h": 44
+    },
+    {
+      "name": "Library",
+      "w": 175,
+      "h": 44
+    }
+  ],
+  "clinicHasAdd": 1,
+  "clinic": {
+    "dialog": true,
+    "title": "Add weight",
+    "fields": [
+      {
+        "id": "health-measured-on",
+        "type": "date",
+        "labelled": true
+      },
+      {
+        "id": "health-weight",
+        "type": "text",
+        "labelled": true
+      }
+    ],
+    "dock": "Cancel Save",
+    "dockLabel": "Editing",
+    "dockRect": {
+      "top": 771,
+      "h": 73,
+      "coveredBy": "dialog"
+    },
+    "dialogActions": [
+      {
+        "name": "Save",
+        "w": 66.921875,
+        "h": 44,
+        "top": 715
+      },
+      {
+        "name": "Cancel",
+        "w": 79.890625,
+        "h": 44,
+        "top": 767
+      }
+    ],
+    "body": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nMeasured on\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nLast observation · Weight · 168.4 lb · 2026-12-25\n\nMeasured on 2026-12-25\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZ"
+  },
+  "clinicErrors": {
+    "invalid": [
+      {
+        "id": "health-weight",
+        "describedBy": "health-weight-error"
+      }
+    ],
+    "alerts": [
+      {
+        "id": "health-measured-on-error",
+        "text": ""
+      },
+      {
+        "id": "health-weight-error",
+        "text": "⚠ Enter a number."
+      },
+      {
+        "id": "",
+        "text": ""
+      }
+    ]
+  },
+  "pixelsMonthVisible": {
+    "count": 31,
+    "first": {
+      "x": 117.703125,
+      "y": 568,
+      "width": 48.859375,
+      "height": 52,
+      "top": 568,
+      "right": 166.5625,
+      "bottom": 620,
+      "left": 117.703125
+    },
+    "last": {
+      "top": 792,
+      "bottom": 844,
+      "w": 48.859375,
+      "h": 52
+    },
+    "dockTop": 787
+  },
+  "lastRows": {
+    "hub": {
+      "dockTop": 787,
+      "last": {
+        "name": "No investment positions yet",
+        "top": 528,
+        "bottom": 552
+      },
+      "reachable": true
+    },
+    "finance": {
+      "dockTop": 787,
+      "last": {
+        "name": "Dec 22, in 0, spent 0",
+        "top": 755,
+        "bottom": 864
+      },
+      "reachable": false
+    },
+    "garage": {
+      "dockTop": 787,
+      "last": {
+        "name": "Synthetic wagonMiles · USD · America/Los_Angeles",
+        "top": 515,
+        "bottom": 580
+      },
+      "reachable": true
+    },
+    "town": {
+      "dockTop": 787,
+      "last": {
+        "name": "Stamps",
+        "top": 548,
+        "bottom": 592
+      },
+      "reachable": true
+    },
+    "clinic": {
+      "dockTop": 787,
+      "last": {
+        "name": "Add checkup",
+        "top": 552,
+        "bottom": 596
+      },
+      "reachable": true
+    },
+    "pixels": {
+      "dockTop": 787,
+      "last": {
+        "name": "App colors show the recorded app with the most points. ",
+        "top": 638,
+        "bottom": 701
+      },
+      "reachable": true
+    },
+    "settings": {
+      "dockTop": 787,
+      "last": {
+        "name": "NotesNot connected",
+        "top": 555,
+        "bottom": 620
+      },
+      "reachable": true
+    }
+  },
+  "showPassword": {
+    "w": 45.125,
+    "h": 44,
+    "label": "Show password"
+  },
+  "loginZoom": {
+    "overflowX": false,
+    "inView": true,
+    "bottom": 723
+  },
+  "zoom200": {
+    "hub": {
+      "390": {
+        "overflowX": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "last": {
+          "dockTop": 787,
+          "last": {
+            "name": "No investment positions yet",
+            "bottom": 480,
+            "top": 384
+          },
+          "reachable": true
+        }
+      },
+      "1280": {
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    "finance": {
+      "390": {
+        "overflowX": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "last": {
+          "dockTop": 787,
+          "last": {
+            "name": "Pay",
+            "bottom": 198,
+            "top": 154
+          },
+          "reachable": true
+        }
+      },
+      "1280": {
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    "garage": {
+      "390": {
+        "overflowX": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "last": {
+          "dockTop": 787,
+          "last": {
+            "name": "Synthetic wagonMiles · USD · America/Los",
+            "bottom": 508,
+            "top": 359
+          },
+          "reachable": true
+        }
+      },
+      "1280": {
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    "town": {
+      "390": {
+        "overflowX": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "last": {
+          "dockTop": 787,
+          "last": {
+            "name": "Rooftop telescoperesidential",
+            "bottom": 581,
+            "top": 439
+          },
+          "reachable": true
+        }
+      },
+      "1280": {
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    "clinic": {
+      "390": {
+        "overflowX": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "last": {
+          "dockTop": 787,
+          "last": {
+            "name": "Add checkup",
+            "bottom": 524,
+            "top": 480
+          },
+          "reachable": true
+        }
+      },
+      "1280": {
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    "pixels": {
+      "390": {
+        "overflowX": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "last": {
+          "dockTop": 787,
+          "last": {
+            "name": "App colors show the recorded app with th",
+            "bottom": 902,
+            "top": 692
+          },
+          "reachable": false
+        }
+      },
+      "1280": {
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    },
+    "settings": {
+      "390": {
+        "overflowX": false,
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "last": {
+          "dockTop": 787,
+          "last": {
+            "name": "NotesNot connected",
+            "bottom": 547,
+            "top": 439
+          },
+          "reachable": true
+        }
+      },
+      "1280": {
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280
+      }
+    }
+  },
+  "lockPresent": 1,
+  "finishedAt": "2026-12-25T21:37:32.546Z"
+}

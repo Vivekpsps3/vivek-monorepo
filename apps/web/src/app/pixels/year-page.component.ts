@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewChild, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, ViewChild, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationStart, Router, Scroll } from '@angular/router';
-import { todayIsoDate } from '@vivek/browser';
 import { ReturnContext, UiStateComponent, returnPath, type HubCardState } from '@vivek/ui';
+import { CivilDayService } from '../platform/civil-day.service';
 import { atlasCoverageLines } from './atlas';
 import { AtlasNoteComponent } from './atlas-note.component';
 import { ColorByToggleComponent } from './color-by-toggle.component';
@@ -53,14 +53,19 @@ export class YearPageComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   protected readonly preferences = inject(PixelsPreferences);
+  private readonly clock = inject(CivilDayService);
 
-  readonly today = todayIsoDate();
-  readonly year = signal(yearOf(this.today));
+  readonly today = this.clock.today;
+  readonly year = signal(yearOf(this.today()));
   readonly day = signal<string | null>(null);
   protected readonly pickerValue = computed(() => this.day()
-    ?? (this.year() === yearOf(this.today) ? this.today : yearKey(this.year()) + '-01-01'));
+    ?? (this.year() === yearOf(this.today()) ? this.today() : yearKey(this.year()) + '-01-01'));
   readonly notice = signal<string | null>(null);
   readonly phone = signal(false);
+  readonly phoneSheet = signal(false);
+  private phoneOpened = false;
+  private clearedDay = false;
+  private heldYear = false;
   private readonly phase = signal<HubCardState>('loading');
   readonly snapshot = signal<PixelsSnapshot | null>(null);
   readonly facts = signal<PixelDayFacts | null>(null);
@@ -78,12 +83,13 @@ export class YearPageComponent {
   private pickerSelection: string | null = null;
   private pendingOpen: string | null = null;
   private returnView: ReturnType<ReturnContext['view']> = null;
+  private seenToday = this.clock.today();
 
   protected unlockSource(): string {
     return returnPath(this.router.url) ?? '/pixels';
   }
 
-  readonly screen = computed(() => yearScreenState(this.snapshot(), this.phase(), this.today));
+  readonly screen = computed(() => yearScreenState(this.snapshot(), this.phase(), this.today()));
   readonly readySnapshot = computed(() => {
     const screen = this.screen();
     const snapshot = this.snapshot();
@@ -129,12 +135,30 @@ export class YearPageComponent {
       this.dayRequest += 1;
       cancelAnimationFrame(this.returnFrame);
     });
+    this.bindPhone();
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
       this.onQuery(params.get('year'), params.get('day'));
     });
+    effect(() => {
+      const today = this.clock.today();
+      if (today === this.seenToday) return;
+      const previousToday = this.seenToday;
+      this.seenToday = today;
+      const params = this.route.snapshot.queryParamMap;
+      const dayRaw = params.get('day');
+      if (dayRaw === previousToday) {
+        void this.router.navigate([], {
+          relativeTo: this.route,
+          queryParams: { year: String(yearOf(today)), day: today },
+          replaceUrl: true,
+        });
+        return;
+      }
+      this.onQuery(params.get('year'), dayRaw);
+    });
     this.data.financeCleared$.pipe(takeUntilDestroyed()).subscribe(() => {
       this.draftEpoch.update(value => value + 1);
-      this.snapshot.update(current => current ? withoutFinance(current, this.today) : current);
+      this.snapshot.update(current => current ? withoutFinance(current, this.today()) : current);
       this.loadedYear = null;
       this.load(true);
       this.loadDayFacts(this.day());
@@ -147,7 +171,6 @@ export class YearPageComponent {
       this.load(true);
       this.loadDayFacts(this.day());
     });
-    this.bindPhone();
   }
 
   shiftYear(delta: number): void {
@@ -168,14 +191,19 @@ export class YearPageComponent {
   }
 
   selectDay(date: string): void {
+    this.clearedDay = false;
+    this.heldYear = true;
+    this.phoneOpened = true;
+    this.phoneSheet.set(true);
     this.pendingOpen = this.phone() ? null : date;
-    if (date === this.day()) {
+    const urlDay = this.route.snapshot.queryParamMap.get('day');
+    if (date === this.day() && urlDay === date) {
       this.restoreView();
       return;
     }
     if (this.pickerSelection !== date) this.pickerSelection = null;
     const year = yearOf(date);
-    const replacing = this.day() !== null && year === this.year();
+    const replacing = !!urlDay && year === this.year();
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { year: String(year), day: date },
@@ -185,6 +213,10 @@ export class YearPageComponent {
   }
 
   clearDay(): void {
+    this.clearedDay = true;
+    this.heldYear = true;
+    this.phoneOpened = false;
+    this.phoneSheet.set(false);
     if (this.context.back('/pixels')) return;
     void this.router.navigate([], {
       relativeTo: this.route,
@@ -211,7 +243,8 @@ export class YearPageComponent {
   }
 
   private onQuery(yearRaw: string | null, dayRaw: string | null): void {
-    const clamped = clampYearDay(yearRaw, dayRaw, this.today);
+    const today = this.today();
+    const clamped = clampYearDay(yearRaw, dayRaw, today);
     if (clamped.notice) {
       this.notice.set(clamped.notice);
       this.correcting = true;
@@ -225,7 +258,21 @@ export class YearPageComponent {
     }
     if (this.correcting) this.correcting = false;
     else this.notice.set(null);
-    this.applyYear(clamped.year, clamped.day);
+    const explicitDay = !!(dayRaw ?? '').trim();
+    if (explicitDay) {
+      this.clearedDay = false;
+      this.heldYear = true;
+    }
+    const day = clamped.day ?? (
+      !this.clearedDay && !this.heldYear && !explicitDay && !this.notice() && clamped.year === yearOf(today) ? today : null
+    );
+    if (this.phone()) {
+      this.phoneOpened = explicitDay;
+      this.phoneSheet.set(this.phoneOpened);
+    } else {
+      this.phoneSheet.set(true);
+    }
+    this.applyYear(clamped.year, day);
   }
 
   private applyYear(year: number, day: string | null): void {
@@ -312,7 +359,7 @@ export class YearPageComponent {
       to: `${key}-12-31`,
       profile: false,
       includeTrips: true,
-      today: this.today,
+      today: this.today(),
     }).then(result => {
       if (requestId !== this.requestId) return;
       if (result.status === 'dropped') return;

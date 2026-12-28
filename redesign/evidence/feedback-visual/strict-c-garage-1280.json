@@ -1,0 +1,590 @@
+{
+  "url": "http://127.0.0.1:4210/garage",
+  "title": "Garage",
+  "h1": "Garage",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Garage",
+    "clip": "auto",
+    "box": {
+      "w": 76,
+      "h": 32,
+      "top": 77
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Garage",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 77,
+        "w": 76,
+        "h": 32,
+        "top": 77,
+        "bottom": 109
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Vehicles",
+      "cls": "garage-index__title",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 166,
+        "w": 208,
+        "h": 33,
+        "top": 166,
+        "bottom": 199
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic wagon",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 293,
+        "y": 209,
+        "w": 926,
+        "h": 24,
+        "top": 209,
+        "bottom": 233
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Odometer",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 293,
+        "y": 314,
+        "w": 926,
+        "h": 24,
+        "top": 314,
+        "bottom": 338
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Readings",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 293,
+        "y": 630,
+        "w": 926,
+        "h": 24,
+        "top": 630,
+        "bottom": 654
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Coming up",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "18.72px",
+      "weight": "700",
+      "line": "28.08px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 293,
+        "y": 868,
+        "w": 926,
+        "h": 28,
+        "top": 868,
+        "bottom": 896
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Schedule",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 293,
+        "y": 976,
+        "w": 926,
+        "h": 24,
+        "top": 976,
+        "bottom": 1000
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Archive",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "18.72px",
+      "weight": "700",
+      "line": "28.08px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 293,
+        "y": 1301,
+        "w": 926,
+        "h": 28,
+        "top": 1301,
+        "bottom": 1329
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut garage-cut",
+      "text": "",
+      "box": {
+        "x": 293,
+        "y": 237,
+        "w": 10,
+        "h": 11,
+        "top": 237,
+        "bottom": 248
+      },
+      "parent": {
+        "tag": "section",
+        "cls": "garage-vehicle",
+        "text": "VehicleSynthetic wagonOverviewScheduleHistoryOdometerFriday, Dec 2512,453 miThis"
+      },
+      "prev": {
+        "tag": "h2",
+        "cls": "",
+        "text": "Synthetic wagon"
+      },
+      "next": {
+        "tag": "nav",
+        "cls": "garage-tabs",
+        "text": "OverviewScheduleHistory"
+      }
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Update reading",
+      "bg": "rgb(23, 75, 179)",
+      "top": 506,
+      "bottom": 550,
+      "w": 140,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Garage",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add vehicle",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 77,
+      "bottom": 121,
+      "h": 44
+    },
+    {
+      "text": "View archived",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 200,
+      "bottom": 244,
+      "h": 44
+    },
+    {
+      "text": "Update reading",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 506,
+      "bottom": 550,
+      "h": 44
+    },
+    {
+      "text": "Log service",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 506,
+      "bottom": 550,
+      "h": 44
+    },
+    {
+      "text": "Record meter replacement",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 506,
+      "bottom": 550,
+      "h": 44
+    },
+    {
+      "text": "Edit",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 674,
+      "bottom": 718,
+      "h": 44
+    },
+    {
+      "text": "Remove",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 674,
+      "bottom": 718,
+      "h": 44
+    },
+    {
+      "text": "Edit",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 735,
+      "bottom": 779,
+      "h": 44
+    },
+    {
+      "text": "Remove",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 735,
+      "bottom": 779,
+      "h": 44
+    },
+    {
+      "text": "Edit",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 796,
+      "bottom": 840,
+      "h": 44
+    },
+    {
+      "text": "Remove",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 796,
+      "bottom": 840,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [
+    {
+      "tag": "li",
+      "cls": "garage-reading",
+      "text": "12,450 miFriday, Dec 25EditRemove",
+      "top": 788,
+      "bottom": 849,
+      "left": 293,
+      "right": 1219,
+      "h": 61,
+      "w": 926
+    }
+  ],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "garage-list__link",
+      "text": "Synthetic wagonMiles · USD · America/Los_Angeles · Tire rotation",
+      "box": {
+        "top": 244,
+        "bottom": 349,
+        "left": 40,
+        "right": 248,
+        "w": 208,
+        "h": 105
+      }
+    },
+    {
+      "tag": "a",
+      "cls": "garage-tabs__link",
+      "text": "Overview",
+      "box": {
+        "top": 256,
+        "bottom": 302,
+        "left": 293,
+        "right": 380,
+        "w": 87,
+        "h": 46
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Hub",
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "w": 52,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Health",
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Finance",
+      "top": 6,
+      "bottom": 50,
+      "left": 216,
+      "right": 293,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel",
+      "top": 6,
+      "bottom": 50,
+      "left": 293,
+      "right": 357,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Media",
+      "top": 6,
+      "bottom": 50,
+      "left": 357,
+      "right": 422,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Town",
+      "top": 6,
+      "bottom": 50,
+      "left": 422,
+      "right": 482,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pixels",
+      "top": 6,
+      "bottom": 50,
+      "left": 482,
+      "right": 545,
+      "w": 63,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Garage",
+      "top": 6,
+      "bottom": 50,
+      "left": 545,
+      "right": 616,
+      "w": 71,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Settings",
+      "top": 6,
+      "bottom": 50,
+      "left": 616,
+      "right": 694,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "All vehicles",
+      "top": 199,
+      "bottom": 243,
+      "left": 40,
+      "right": 114,
+      "w": 74,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Synthetic wagonMiles · USD · America/Los",
+      "top": 244,
+      "bottom": 349,
+      "left": 40,
+      "right": 248,
+      "w": 208,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Overview",
+      "top": 256,
+      "bottom": 302,
+      "left": 293,
+      "right": 380,
+      "w": 87,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Schedule",
+      "top": 256,
+      "bottom": 302,
+      "left": 388,
+      "right": 474,
+      "w": 86,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "History",
+      "top": 256,
+      "bottom": 302,
+      "left": 482,
+      "right": 554,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1517
+  },
+  "qty": [],
+  "mastheadText": "V Hub Health Finance Travel Media Town Pixels Garage Settings Add Lock synthetic",
+  "lockInfo": {
+    "display": "flex",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 66,
+      "h": 44,
+      "top": 6
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 18,
+    "bottom": 38
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,452 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,450 mi\n\nFriday, Dec 25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder\nArchive\nArchive vehicle",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

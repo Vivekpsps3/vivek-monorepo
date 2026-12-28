@@ -1,0 +1,61 @@
+{
+  "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+  "title": "Garage",
+  "h1": "Garage",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Garage"
+  },
+  "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nAdd reading\n\nSynthetic wagon\n\nLast reading 12,453 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,453 mi\n\n2026-12-25\n\nEdit\nRemove\nCancel\nSave reading",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Vehicles",
+    "box": {
+      "top": 1090,
+      "bottom": 1188,
+      "h": 98
+    }
+  },
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "",
+      "action": "Save reading",
+      "actionBox": {
+        "x": 32,
+        "y": 52,
+        "w": 44,
+        "h": 46,
+        "top": 52,
+        "bottom": 98,
+        "left": 32,
+        "right": 76
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

@@ -1,11 +1,16 @@
-@if (open()) {
-  <div class="ui-dialog-backdrop" role="presentation" (click)="onBackdrop()">
+@if (visible()) {
+  <div
+    class="ui-dialog-backdrop"
+    [class.ui-dialog-backdrop--exit]="exitingNow()"
+    role="presentation"
+    (click)="onBackdrop()">
     <div
       #panel
-      class="ui-dialog-panel"
-      [attr.class]="'ui-dialog-panel ' + panelClass()"
-      role="dialog"
-      aria-modal="true"
+      [class]="(panelClass() ? 'ui-dialog-panel ui-overlay-label ' + panelClass() : 'ui-dialog-panel ui-overlay-label') + (exitingNow() ? ' ui-dialog-panel--exit' : '')"
+      [attr.role]="exitingNow() ? null : 'dialog'"
+      [attr.aria-modal]="open() && !exitingNow() ? 'true' : 'false'"
+      [attr.aria-hidden]="open() && !exitingNow() ? null : 'true'"
+      [attr.inert]="open() && !exitingNow() ? null : ''"
       [attr.aria-labelledby]="labelledBy() || null"
       [attr.aria-describedby]="describedBy() || null"
       (click)="$event.stopPropagation()"

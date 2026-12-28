@@ -1,0 +1,74 @@
+{
+  "theme": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "h1": "Thursday, October 29",
+  "cutCount": 1,
+  "name": "hub-1280-dark",
+  "url": "http://127.0.0.1:4210/hub",
+  "vw": 1280,
+  "vh": 800,
+  "dockTop": null,
+  "townMap": [
+    {
+      "text": "",
+      "tag": "img",
+      "cls": "",
+      "top": 149,
+      "bottom": 213,
+      "left": 40,
+      "right": 1240,
+      "w": 1200,
+      "h": 64,
+      "overflow": "clip",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "src": "/hub/shoreline-night.svg"
+    }
+  ],
+  "covers": [],
+  "monthDays": [],
+  "yearGrid": null,
+  "scheduled": [
+    {
+      "text": "Nothing scheduled through Friday",
+      "tag": "p",
+      "cls": "free-day",
+      "top": 422,
+      "bottom": 446,
+      "left": 40,
+      "right": 824,
+      "w": 784,
+      "h": 24,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "notesRow": [],
+  "username": null,
+  "pass": null,
+  "lastLibrary": [],
+  "rating": [],
+  "legend": [],
+  "cuts": [
+    {
+      "text": "",
+      "tag": "span",
+      "cls": "soundings-cut",
+      "top": 262,
+      "bottom": 273,
+      "left": 583,
+      "right": 593,
+      "w": 10,
+      "h": 11,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "parent": "29 Thu"
+    }
+  ],
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Friday\n\nToday’s habits\nOpen Town\nSynthetic habit 0\nUndo\nSynthetic habit 1\nCheck in\nSynthetic habit 2\nUndo\nSynthetic habit 3\nUndo\nSynthetic habit 4\nCheck in\nSynthetic habit 5\nUndo\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips"
+}

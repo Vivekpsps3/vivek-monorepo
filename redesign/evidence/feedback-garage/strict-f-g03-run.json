@@ -1,0 +1,1256 @@
+{
+  "startedAt": "2026-12-28T01:33:05.586Z",
+  "display": "",
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Discard this reading draft?"
+    },
+    {
+      "type": "confirm",
+      "message": "Discard this reading draft?"
+    }
+  ],
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-f-locked-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:06.190Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-empty-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:06.705Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-create-form-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:07.258Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-created-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:08.475Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-schedule-unset-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:08.795Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-reminder-empty-intervals-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:09.143Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-readings-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:58.199Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-reading-form-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:58.540Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-decrease-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:59.161Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reading draft?",
+      "at": "2026-12-28T01:33:59.192Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-future-date-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:33:59.921Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reading draft?",
+      "at": "2026-12-28T01:33:59.962Z"
+    },
+    {
+      "step": "defect",
+      "id": "meter-replacement-unreachable",
+      "detail": "Record meter replacement was not reachable after readings",
+      "at": "2026-12-28T01:33:59.972Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-schedule-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:16.550Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-coming-up-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:20.259Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-visit-date-field-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:20.591Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-visit-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:21.210Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-after-visit-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:22.423Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-schedule-after-visit-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:37.751Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-history-undo-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=history",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:38.090Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-after-undo-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:54.349Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-hatch-create-form-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T01:34:55.419Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-hatch-overview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:16.092Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-unselected-index-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:16.501Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-selected-wagon-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:16.826Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-unselected-index-390",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:17.627Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:18.197Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-coming-up-last-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:18.684Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-wagon-last-reading-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:19.401Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-hatch-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:19.978Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-hatch-coming-up-last-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:20.465Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-f-keyboard-probe-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "at": "2026-12-28T01:35:20.862Z"
+    },
+    {
+      "step": "crash",
+      "message": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('form [data-edit-cancel]').first()\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" data-edit-cancel=\"\" _ngcontent-ng-c2775071074=\"\" class=\"btn btn-secondary is-dock-owned\">Cancel</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  7 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n",
+      "stack": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('form [data-edit-cancel]').first()\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" data-edit-cancel=\"\" _ngcontent-ng-c2775071074=\"\" class=\"btn btn-secondary is-dock-owned\">Cancel</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  7 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at visibleCancel (/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-28-f.mjs:238:19)\n    at async file:///home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-28-f.mjs:988:5",
+      "at": "2026-12-28T01:35:35.869Z"
+    }
+  ],
+  "rows": {
+    "locked": {
+      "state": "locked",
+      "body": "Garage\n\nPrivate vehicle books\n\nVault locked\n\nUnlock to open Garage.\n\nUnlock",
+      "title": "Garage",
+      "cuts": {
+        "url": "http://127.0.0.1:4210/garage",
+        "selected": null,
+        "currentLinks": [],
+        "cutCount": 0,
+        "visibleCuts": 0,
+        "indexCuts": 0,
+        "vehicleCuts": 0,
+        "cuts": [],
+        "chooseCopy": ""
+      }
+    },
+    "afterUnlock": {
+      "state": "empty",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "body": "Garage\n\nNo vehicles yet\n\nAdd your first vehicle\n\nA name is enough to start. Mileage can wait.\n\nAdd vehicle",
+      "cuts": {
+        "url": "http://127.0.0.1:4210/garage",
+        "selected": null,
+        "currentLinks": [],
+        "cutCount": 0,
+        "visibleCuts": 0,
+        "indexCuts": 0,
+        "vehicleCuts": 0,
+        "cuts": [],
+        "chooseCopy": ""
+      },
+      "three": {
+        "canvas": 0,
+        "threeScripts": []
+      }
+    },
+    "wagonCreated": {
+      "created": true,
+      "acquiredHint": "Saturday, Jun 15, 2024",
+      "dateFields": [
+        {
+          "id": "garage-acquired",
+          "label": "Acquired (optional)",
+          "value": "2024-06-15",
+          "hint": "Saturday, Jun 15, 2024",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ],
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "id": "gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "title": "Garage",
+      "heading": "Strict F wagon"
+    },
+    "wagonScheduleUnset": {
+      "text": "Schedule\n\nNo reminders yet. Intervals stay unset until you enter them.\n\nAdd reminder",
+      "names": [],
+      "upcoming": 0
+    },
+    "reminderFormEmpty": {
+      "name": "",
+      "months": "",
+      "distance": "",
+      "baselineOn": "",
+      "baselineValue": "",
+      "firstOn": "",
+      "firstValue": "",
+      "leadDays": "14",
+      "leadValue": "300",
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name\n(required)\n\nRepeat\n(required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nCancel\nSave reminder",
+      "dateFields": [
+        {
+          "id": "garage-reminder-baseline-on",
+          "label": "Last service date (optional)",
+          "value": "",
+          "hint": "",
+          "hintIsCivil": false,
+          "hintIsIso": false
+        },
+        {
+          "id": "garage-reminder-first-on",
+          "label": "First due date (optional)",
+          "value": "",
+          "hint": "",
+          "hintIsCivil": false,
+          "hintIsIso": false
+        }
+      ]
+    },
+    "wagonNoReading": {
+      "odometer": "Odometer\n\nNo odometer reading yet.\n\nAdd reading\nLog service",
+      "addLabel": "Add reading"
+    },
+    "wagonReadingsSeed": [
+      {
+        "last": "",
+        "today": [
+          "Strict F wagon",
+          "Today in this vehicle’s time zone is Monday, Dec 28."
+        ],
+        "dateHint": "Monday, Dec 28",
+        "dateValue": "2026-12-28",
+        "dateHintAfter": "Monday, Aug 31"
+      },
+      {
+        "last": "Last reading 1 mi on Monday, Aug 31. Shown as context only.",
+        "today": [
+          "Strict F wagon",
+          "Last reading 1 mi on Monday, Aug 31. Shown as context only.",
+          "Today in this vehicle’s time zone is Monday, Dec 28."
+        ],
+        "dateHint": "Monday, Dec 28",
+        "dateValue": "2026-12-28",
+        "dateHintAfter": "Tuesday, Sep 1"
+      },
+      {
+        "last": "Last reading 1.610 km on Tuesday, Sep 1. Shown as context only.",
+        "today": [
+          "Strict F wagon",
+          "Last reading 1.610 km on Tuesday, Sep 1. Shown as context only.",
+          "Today in this vehicle’s time zone is Monday, Dec 28."
+        ],
+        "dateHint": "Monday, Dec 28",
+        "dateValue": "2026-12-28",
+        "dateHintAfter": "Saturday, Dec 12"
+      },
+      {
+        "last": "Last reading 37,000 mi on Saturday, Dec 12. Shown as context only.",
+        "today": [
+          "Strict F wagon",
+          "Last reading 37,000 mi on Saturday, Dec 12. Shown as context only.",
+          "Today in this vehicle’s time zone is Monday, Dec 28."
+        ],
+        "dateHint": "Monday, Dec 28",
+        "dateValue": "2026-12-28",
+        "dateHintAfter": "Saturday, Dec 12"
+      }
+    ],
+    "wagonAfterReadings": {
+      "odometer": "Odometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "readings": [
+        "42,180 mi",
+        "37,000 mi"
+      ],
+      "dates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12"
+      ],
+      "lastContextHelp": [
+        "This is the last recorded measurement, not a new observation.",
+        "Comparable distance 42,180 mi."
+      ],
+      "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024",
+      "audit": {
+        "isoCopy": [],
+        "isoBody": [],
+        "civil": [
+          "Saturday, Dec 12",
+          "Saturday, Jun 15, 2024"
+        ],
+        "odometerDate": "Saturday, Dec 12",
+        "readingDates": [
+          "Saturday, Dec 12",
+          "Saturday, Dec 12"
+        ],
+        "latestVisit": [],
+        "archivedNotice": [],
+        "schedule": "",
+        "history": "",
+        "historyTitles": [],
+        "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024",
+        "dateFields": [],
+        "privacy": {
+          "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+          "title": "Garage",
+          "titleIsGarage": true,
+          "vehicleId": "gar_RU0WdWgaCBDZ49VT1JPaIw",
+          "idOpaque": true,
+          "urlHasVin": false,
+          "urlHasPlate": false,
+          "urlHasName": false
+        },
+        "bodySample": "Garage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nAdd reminder\nArchive\nArchive vehicle"
+      }
+    },
+    "readingFormContext": {
+      "last": "Last reading 42,180 mi on Saturday, Dec 12. Shown as context only.",
+      "formText": "Add reading\n\nStrict F wagon\n\nLast reading 42,180 mi on Saturday, Dec 12. Shown as context only.\n\nToday in this vehicle’s time zone is Monday, Dec 28.\n\nReading date\n(required)\n\nMonday, Dec 28\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "dateFields": [
+        {
+          "id": "garage-reading-date",
+          "label": "Reading date",
+          "value": "2026-12-28",
+          "hint": "Monday, Dec 28",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ]
+    },
+    "decrease": {
+      "lastContext": "Last reading 42,180 mi on Saturday, Dec 12. Shown as context only.",
+      "error": [
+        ""
+      ],
+      "fieldError": "Odometer (required) Miles ⚠ This reading is lower than 42,180 mi on Saturday, Dec 12.",
+      "corrections": "Change the date\nCorrect the prior reading\nUse meter replacement",
+      "focused": "garage-reading-value",
+      "formStillOpen": 1
+    },
+    "futureDate": {
+      "error": [
+        "⚠ A reading cannot be dated after today in this vehicle’s time zone.",
+        "",
+        "",
+        ""
+      ],
+      "formText": "Add reading\n\nStrict F wagon\n\nLast reading 42,180 mi on Saturday, Dec 12. Shown as context only.\n\nToday in this vehicle’s time zone is Monday, Dec 28.\n\nReading date\n(required)\n\nTuesday, Dec 29\n\n⚠ A reading cannot be dated after today in this vehicle’s time zone.\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "stillOpen": 1,
+      "dateFields": [
+        {
+          "id": "garage-reading-date",
+          "label": "Reading date",
+          "value": "2026-12-29",
+          "hint": "Tuesday, Dec 29",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ]
+    },
+    "replacementReachable": 0,
+    "wagonReminderPreview": {
+      "empty": {
+        "name": "",
+        "months": "",
+        "distance": "",
+        "baselineOn": "",
+        "baselineValue": "",
+        "firstOn": "",
+        "firstValue": "",
+        "leadDays": "14",
+        "leadValue": "300",
+        "help": [
+          "Enter only the intervals you want. Nothing is filled in for you."
+        ]
+      },
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name\n(required)\n\nRepeat\n(required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nMonday, Aug 31\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nCancel\nSave reminder",
+      "dateFields": [
+        {
+          "id": "garage-reminder-baseline-on",
+          "label": "Last service date (optional)",
+          "value": "2026-08-31",
+          "hint": "Monday, Aug 31",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        },
+        {
+          "id": "garage-reminder-first-on",
+          "label": "First due date (optional)",
+          "value": "",
+          "hint": "",
+          "hintIsCivil": false,
+          "hintIsIso": false
+        }
+      ],
+      "iso": [],
+      "previewNotice": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining."
+      ]
+    },
+    "wagonScheduleAfterReminder": {
+      "isoCopy": [],
+      "isoBody": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Saturday, Jun 15, 2024",
+        "Sunday, Feb 28, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "",
+      "historyTitles": [],
+      "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024",
+      "dateFields": [],
+      "privacy": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule",
+        "title": "Garage",
+        "titleIsGarage": true,
+        "vehicleId": "gar_RU0WdWgaCBDZ49VT1JPaIw",
+        "idOpaque": true,
+        "urlHasVin": false,
+        "urlHasPlate": false,
+        "urlHasName": false
+      },
+      "bodySample": "Garage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder"
+    },
+    "wagonComingUp": {
+      "names": [],
+      "summaries": [],
+      "heading": "Coming up"
+    },
+    "visitFormDefault": {
+      "date": "2026-12-28",
+      "formText": "Log service\n\nToday in this vehicle’s time zone is Monday, Dec 28. Choose the work that was done.\n\nVisit date\n(required)\n\nMonday, Dec 28\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCabin filter\nWiper blades\nBrake fluid\nCustom work (optional)\n\nShop or DIY\n(required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nCancel\nSave visit",
+      "dateFields": [
+        {
+          "id": "garage-visit-date",
+          "label": "Visit date",
+          "value": "2026-12-28",
+          "hint": "Monday, Dec 28",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ]
+    },
+    "visitPreview": {
+      "date": "2026-12-12",
+      "dateFields": [
+        {
+          "id": "garage-visit-date",
+          "label": "Visit date",
+          "value": "2026-12-12",
+          "hint": "Saturday, Dec 12",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ],
+      "notices": [
+        "Tire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 166 days remaining."
+      ],
+      "formText": "Log service\n\nToday in this vehicle’s time zone is Monday, Dec 28. Choose the work that was done.\n\nVisit date\n(required)\n\nSaturday, Dec 12\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCabin filter\nWiper blades\nBrake fluid\nCustom work (optional)\n\nShop or DIY\n(required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 166 days remaining.\n\nCancel\nSave visit"
+    },
+    "afterVisit": {
+      "body": "Garage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Cabin filter\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 5 readings\nComing up\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nBrake fluid\n\nBrake fluid: due Tuesday, Jan 5, 2027, 8 days remaining.\n\nLatest visit Saturday, Dec 12 · Tire rotation\n\nAdd reminder\nArchive\nArchive vehicle",
+      "latestVisit": [
+        "Latest visit Saturday, Dec 12 · Tire rotation"
+      ],
+      "isoCopy": []
+    },
+    "scheduleAfterVisit": {
+      "isoCopy": [],
+      "isoBody": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Saturday, Jun 15, 2024",
+        "Wednesday, Dec 30",
+        "Saturday, Jan 2, 2027",
+        "Tuesday, Jan 5, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12"
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nBrake fluid\n\nBrake fluid: due Tuesday, Jan 5, 2027, 8 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 166 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "",
+      "historyTitles": [],
+      "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024",
+      "dateFields": [],
+      "privacy": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule",
+        "title": "Garage",
+        "titleIsGarage": true,
+        "vehicleId": "gar_RU0WdWgaCBDZ49VT1JPaIw",
+        "idOpaque": true,
+        "urlHasVin": false,
+        "urlHasPlate": false,
+        "urlHasName": false
+      },
+      "bodySample": "Garage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Cabin filter\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 5 readings\nComing up\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nBrake fluid\n\nBrake fluid: due Tuesday, Jan 5, 2027, 8 days remaining.\n\nLatest visit Saturday, Dec 12 · Tire rotation\n\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "historyAfterVisit": {
+      "isoCopy": [],
+      "isoBody": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Saturday, Jun 15, 2024",
+        "Wednesday, Dec 30",
+        "Saturday, Jan 2, 2027",
+        "Tuesday, Jan 5, 2027",
+        "Saturday, Jun 12, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nBrake fluid\n\nBrake fluid: due Tuesday, Jan 5, 2027, 8 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 166 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nTire rotation\nReading\n\nFind in history (optional)\n\nSaturday, Dec 12\n\nService · Tire rotation\n\nRemove Tire rotation\nRemove visit\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 37,000 mi\n\nTuesday, Sep 1\n\nReading · 1.610 km\n\nMonday, Aug 31\n\nReading · 1 mi\n\nUndo last visit",
+      "historyTitles": [],
+      "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024",
+      "dateFields": [],
+      "privacy": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=history",
+        "title": "Garage",
+        "titleIsGarage": true,
+        "vehicleId": "gar_RU0WdWgaCBDZ49VT1JPaIw",
+        "idOpaque": true,
+        "urlHasVin": false,
+        "urlHasPlate": false,
+        "urlHasName": false
+      },
+      "bodySample": "Garage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Cabin filter\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nSchedule\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nBrake fluid\n\nBrake fluid: due Tuesday, Jan 5, 2027, 8 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 166 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder"
+    },
+    "undoPresent": 1,
+    "scheduleAfterUndo": {
+      "isoCopy": [],
+      "isoBody": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Saturday, Jun 15, 2024",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\n\nBrake fluid\n\nBrake fluid: due Tuesday, Jan 5, 2027, 8 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "",
+      "historyTitles": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024",
+      "dateFields": [],
+      "privacy": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw&tab=schedule",
+        "title": "Garage",
+        "titleIsGarage": true,
+        "vehicleId": "gar_RU0WdWgaCBDZ49VT1JPaIw",
+        "idOpaque": true,
+        "urlHasVin": false,
+        "urlHasPlate": false,
+        "urlHasName": false
+      },
+      "bodySample": "Garage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nHistory\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 37,000 mi\n\nTuesday, Sep 1\n\nReading · 1.610 km\n\nMonday, Aug 31\n\nReading · 1 mi"
+    },
+    "hatchCreated": {
+      "created": true,
+      "acquiredHint": "Saturday, Jun 15, 2024",
+      "dateFields": [
+        {
+          "id": "garage-acquired",
+          "label": "Acquired (optional)",
+          "value": "2024-06-15",
+          "hint": "Saturday, Jun 15, 2024",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ],
+      "url": "http://127.0.0.1:4210/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+      "id": "gar_MVpt5u_7wenwP7ADmob31w",
+      "title": "Garage",
+      "heading": "Strict F hatch"
+    },
+    "hatchOverview": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+      "facts": "Distance\nKilometres\nCurrency\nCAD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN",
+      "comingUp": "Coming up\n\nInspection\n\nInspection: due Thursday, Dec 31, 3 days remaining.\n\nOil change\n\nOil change: due Monday, Jan 4, 2027, 7 days remaining.\n\nCabin pollen\n\nCabin pollen: due Friday, Jan 8, 2027, 11 days remaining.",
+      "privacy": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+        "title": "Garage",
+        "titleIsGarage": true,
+        "vehicleId": "gar_MVpt5u_7wenwP7ADmob31w",
+        "idOpaque": true,
+        "urlHasVin": false,
+        "urlHasPlate": false,
+        "urlHasName": false
+      },
+      "cuts": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+        "selected": "Strict F hatch",
+        "currentLinks": [
+          "Strict F hatch"
+        ],
+        "cutCount": 1,
+        "visibleCuts": 1,
+        "indexCuts": 0,
+        "vehicleCuts": 1,
+        "cuts": [
+          {
+            "className": "soundings-cut garage-cut",
+            "inIndex": false,
+            "inVehicle": true,
+            "visible": true,
+            "top": 229,
+            "left": 333,
+            "width": 10,
+            "height": 11
+          }
+        ],
+        "chooseCopy": ""
+      }
+    },
+    "unselected1280": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict F wagon\nMiles · USD · UTC · Tire rotation\nupcoming\nStrict F hatch\nKilometres · CAD · UTC · Inspection\n\nChoose a vehicle.",
+      "links": [
+        {
+          "href": "/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+          "name": "Strict F wagon",
+          "meta": "Miles · USD · UTC · Tire rotation",
+          "current": null
+        },
+        {
+          "href": "/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+          "name": "Strict F hatch",
+          "meta": "Kilometres · CAD · UTC · Inspection",
+          "current": null
+        }
+      ],
+      "cuts": {
+        "url": "http://127.0.0.1:4210/garage",
+        "selected": null,
+        "currentLinks": [],
+        "cutCount": 0,
+        "visibleCuts": 0,
+        "indexCuts": 0,
+        "vehicleCuts": 0,
+        "cuts": [],
+        "chooseCopy": "Choose a vehicle."
+      },
+      "heading": 0
+    },
+    "selectedWagon1280": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "selected": "Strict F wagon",
+      "currentLinks": [
+        "Strict F wagon"
+      ],
+      "cutCount": 1,
+      "visibleCuts": 1,
+      "indexCuts": 0,
+      "vehicleCuts": 1,
+      "cuts": [
+        {
+          "className": "soundings-cut garage-cut",
+          "inIndex": false,
+          "inVehicle": true,
+          "visible": true,
+          "top": 229,
+          "left": 333,
+          "width": 10,
+          "height": 11
+        }
+      ],
+      "chooseCopy": ""
+    },
+    "unselected390": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict F wagon\nMiles · USD · UTC · Tire rotation\nupcoming\nStrict F hatch\nKilometres · CAD · UTC · Inspection\n\nChoose a vehicle.",
+      "links": [
+        {
+          "href": "/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+          "name": "Strict F wagon",
+          "meta": "Miles · USD · UTC · Tire rotation",
+          "current": null
+        },
+        {
+          "href": "/garage?v=gar_MVpt5u_7wenwP7ADmob31w",
+          "name": "Strict F hatch",
+          "meta": "Kilometres · CAD · UTC · Inspection",
+          "current": null
+        }
+      ],
+      "cuts": {
+        "url": "http://127.0.0.1:4210/garage",
+        "selected": null,
+        "currentLinks": [],
+        "cutCount": 0,
+        "visibleCuts": 0,
+        "indexCuts": 0,
+        "vehicleCuts": 0,
+        "cuts": [],
+        "chooseCopy": "Choose a vehicle."
+      },
+      "heading": 0
+    },
+    "wagonSelected390Cuts": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "selected": "Strict F wagon",
+      "currentLinks": [
+        "Strict F wagon"
+      ],
+      "cutCount": 1,
+      "visibleCuts": 1,
+      "indexCuts": 0,
+      "vehicleCuts": 1,
+      "cuts": [
+        {
+          "className": "soundings-cut garage-cut",
+          "inIndex": false,
+          "inVehicle": true,
+          "visible": true,
+          "top": 195,
+          "left": 29,
+          "width": 10,
+          "height": 11
+        }
+      ],
+      "chooseCopy": ""
+    },
+    "wagonComingUpFirstPaint": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "heading": "Coming up",
+      "rowCount": 3,
+      "names": [
+        "Tire rotation",
+        "Cabin filter",
+        "Wiper blades"
+      ],
+      "summaries": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+        "Cabin filter: due Wednesday, Dec 30, 2 days remaining.",
+        "Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining."
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "headingBox": {
+        "text": "Coming up",
+        "top": 694,
+        "bottom": 722.08,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 28.08,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "H3",
+        "hitText": "Coming up"
+      },
+      "lastRow": {
+        "text": "Wiper blades Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining.",
+        "top": 832.08,
+        "bottom": 897.08,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 65,
+        "fullyInViewport": false,
+        "covered": true,
+        "hitTag": null,
+        "hitText": null
+      },
+      "lastRowClearsDock": false,
+      "lastRowFullyAboveDock": false,
+      "lastRowCovered": true
+    },
+    "wagonReadingsFirstPaint": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 2,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "37,000 mi Saturday, Dec 12 Edit Remove",
+        "top": 569,
+        "bottom": 630,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "37,000 mi Saturday, Dec 12 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 577,
+        "bottom": 621,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 577,
+        "bottom": 621,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": {
+        "text": "Show all 4 readings",
+        "top": 642,
+        "bottom": 686,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Show all 4 readings"
+      },
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true
+    },
+    "wagonComingUpAfterScroll": {
+      "scrollY": 125,
+      "innerHeight": 844,
+      "heading": "Coming up",
+      "rowCount": 3,
+      "names": [
+        "Tire rotation",
+        "Cabin filter",
+        "Wiper blades"
+      ],
+      "summaries": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+        "Cabin filter: due Wednesday, Dec 30, 2 days remaining.",
+        "Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining."
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "headingBox": {
+        "text": "Coming up",
+        "top": 569,
+        "bottom": 597.08,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 28.08,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "H3",
+        "hitText": "Coming up"
+      },
+      "lastRow": {
+        "text": "Wiper blades Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining.",
+        "top": 707.08,
+        "bottom": 772.08,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 65,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "P",
+        "hitText": "Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining."
+      },
+      "lastRowClearsDock": true,
+      "lastRowFullyAboveDock": true,
+      "lastRowCovered": false
+    },
+    "wagonReadingsAfterScroll": {
+      "scrollY": 125,
+      "innerHeight": 844,
+      "readingCount": 4,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi",
+        "1.610 km",
+        "1 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "1 mi Monday, Aug 31 Edit Remove",
+        "top": 566,
+        "bottom": 627,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "1 mi Monday, Aug 31 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 574,
+        "bottom": 618,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 574,
+        "bottom": 618,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": null,
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true
+    },
+    "hatchComingUpFirstPaint": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "heading": "Coming up",
+      "rowCount": 3,
+      "names": [
+        "Inspection",
+        "Oil change",
+        "Cabin pollen"
+      ],
+      "summaries": [
+        "Inspection: due Thursday, Dec 31, 3 days remaining.",
+        "Oil change: due Monday, Jan 4, 2027, 7 days remaining.",
+        "Cabin pollen: due Friday, Jan 8, 2027, 11 days remaining."
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "headingBox": {
+        "text": "Coming up",
+        "top": 577,
+        "bottom": 605.08,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 28.08,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "H3",
+        "hitText": "Coming up"
+      },
+      "lastRow": {
+        "text": "Cabin pollen Cabin pollen: due Friday, Jan 8, 2027, 11 days remaining.",
+        "top": 695.08,
+        "bottom": 740.08,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 45,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "P",
+        "hitText": "Cabin pollen"
+      },
+      "lastRowClearsDock": true,
+      "lastRowFullyAboveDock": true,
+      "lastRowCovered": false
+    },
+    "hatchComingUpAfterScroll": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "heading": "Coming up",
+      "rowCount": 3,
+      "names": [
+        "Inspection",
+        "Oil change",
+        "Cabin pollen"
+      ],
+      "summaries": [
+        "Inspection: due Thursday, Dec 31, 3 days remaining.",
+        "Oil change: due Monday, Jan 4, 2027, 7 days remaining.",
+        "Cabin pollen: due Friday, Jan 8, 2027, 11 days remaining."
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "headingBox": {
+        "text": "Coming up",
+        "top": 577,
+        "bottom": 605.08,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 28.08,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "H3",
+        "hitText": "Coming up"
+      },
+      "lastRow": {
+        "text": "Cabin pollen Cabin pollen: due Friday, Jan 8, 2027, 11 days remaining.",
+        "top": 695.08,
+        "bottom": 740.08,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 45,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "P",
+        "hitText": "Cabin pollen"
+      },
+      "lastRowClearsDock": true,
+      "lastRowFullyAboveDock": true,
+      "lastRowCovered": false
+    },
+    "keyboardProbe": {
+      "display": "",
+      "visualViewportHeight": 844,
+      "innerHeight": 844,
+      "keyboardInset": "0px",
+      "focused": "garage-reading-value"
+    }
+  },
+  "defects": [
+    {
+      "id": "meter-replacement-unreachable",
+      "detail": "Record meter replacement was not reachable after readings"
+    }
+  ],
+  "endedAt": "2026-12-28T01:35:35.869Z",
+  "crash": {
+    "message": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('form [data-edit-cancel]').first()\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" data-edit-cancel=\"\" _ngcontent-ng-c2775071074=\"\" class=\"btn btn-secondary is-dock-owned\">Cancel</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  7 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n",
+    "stack": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('form [data-edit-cancel]').first()\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" data-edit-cancel=\"\" _ngcontent-ng-c2775071074=\"\" class=\"btn btn-secondary is-dock-owned\">Cancel</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  7 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c2775071074=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at visibleCancel (/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-28-f.mjs:238:19)\n    at async file:///home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-28-f.mjs:988:5"
+  }
+}

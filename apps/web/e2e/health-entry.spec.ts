@@ -46,6 +46,7 @@ const SEED = {
 };
 
 async function target(locator: Locator): Promise<void> {
+  await locator.scrollIntoViewIfNeeded();
   await expect.poll(async () => (await locator.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
 }
 
@@ -57,6 +58,17 @@ async function activate(page: Page, locator: Locator, touch: boolean): Promise<v
   }
   await locator.focus();
   await page.keyboard.press('Enter');
+}
+
+/** Dialogs keep Cancel/Save. Page forms use the phone Editing dock. */
+function formAction(page: Page, scope: Locator, name: string): Locator {
+  const pattern = name === 'Save' ? /^(Save|Save draft)$/ : name;
+  const exact = name !== 'Save';
+  const local = scope.getByRole('button', { name: pattern, exact });
+  const phone = (page.viewportSize()?.width ?? 1280) <= 759;
+  return phone
+    ? local.or(page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name: pattern, exact }))
+    : local;
 }
 
 async function fromQuickAdd(page: Page, label: string, touch: boolean): Promise<void> {
@@ -104,7 +116,7 @@ firstVaultTest.describe('Health Quick add with a new vault', () => {
     await editor.locator('#health-workout-reps').fill('5');
     await editor.getByRole('button', { name: 'Add set' }).click();
     await expect(editor.locator('#health-workout-state')).toHaveCount(0);
-    await editor.getByRole('button', { name: 'Save draft', exact: true }).click();
+    await formAction(page, editor, 'Save draft').click();
     await expect(page).toHaveURL(/\/hub$/);
     const draft = (await collectionCipher(page)).health_workouts;
     expect(draft).toHaveLength(1);
@@ -251,7 +263,7 @@ for (const [width, height, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [
       const weight = page.getByRole('dialog', { name: 'Add weight', exact: true });
       await expect(weight.locator('#health-measured-on')).toBeFocused();
       await weight.locator('#health-weight').fill('155');
-      await activate(page, weight.getByRole('button', { name: 'Cancel' }), touch);
+      await activate(page, formAction(page, weight, 'Cancel'), touch);
       await expect(add).toBeFocused();
 
       await activate(page, room.getByRole('button', { name: 'Explore room' }), touch);
@@ -260,7 +272,7 @@ for (const [width, height, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [
       const station = room.getByRole('button', { name: 'Record weight' });
       await activate(page, station, touch);
       await expect(weight.locator('#health-weight')).toHaveValue('155');
-      await activate(page, weight.getByRole('button', { name: 'Cancel' }), touch);
+      await activate(page, formAction(page, weight, 'Cancel'), touch);
       await expect(station).toBeFocused();
       await activate(page, room.getByRole('button', { name: 'Clinic records' }), touch);
       await expect(room.getByRole('region', { name: 'Clinic records' })).toBeFocused();
@@ -284,11 +296,11 @@ for (const [width, height, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [
       expect(setId).toMatch(/^wst_/);
       await expect(editor.locator('#health-workout-state')).toHaveCount(0);
       vault.failNextWrites();
-      const save = editor.getByRole('button', { name: 'Save draft', exact: true });
+      const save = formAction(page, editor, 'Save draft');
       await activate(page, save, touch);
       await expect(editor.getByRole('alert')).toContainText('Could not save this workout');
       await expect(set).toHaveAttribute('data-entered-set', setId!);
-      await activate(page, editor.getByRole('button', { name: 'Cancel' }), touch);
+      await activate(page, formAction(page, editor, 'Cancel'), touch);
       const resume = room.getByRole('button', { name: 'Resume workout', exact: true });
       await expect(resume).toBeFocused();
       await firstScreen(resume);
@@ -317,7 +329,7 @@ for (const [width, height, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [
       await activate(page, record, touch);
       const resumed = page.getByRole('dialog', { name: 'Resume session' });
       await expect(resumed.locator('[data-entered-set]')).toHaveAttribute('data-entered-set', setId!);
-      await activate(page, resumed.getByRole('button', { name: 'Cancel' }), touch);
+      await activate(page, formAction(page, resumed, 'Cancel'), touch);
       await expect(record).toBeFocused();
       expect((await collectionCipher(page)).health_workouts).toEqual(stored);
     });
@@ -389,7 +401,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       const dialog = page.getByRole('dialog', { name: 'Add weight' });
       await expect(dialog.locator('#health-measured-on')).toBeFocused();
       await info.attach('measurement-open', { body: await page.screenshot(), contentType: 'image/png' });
-      await activate(page, dialog.getByRole('button', { name: 'Cancel' }), width === 390);
+      await activate(page, formAction(page, dialog, 'Cancel'), width === 390);
       await expect(page).toHaveURL(url => url.pathname + url.search === hub);
       await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
 
@@ -398,7 +410,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await dialog.locator('#health-measured-on').fill(DAY);
       const weight = dialog.locator('#health-weight');
       await weight.fill('155');
-      const save = dialog.getByRole('button', { name: 'Save', exact: true });
+      const save = formAction(page, dialog, 'Save');
       vault.failNextWrites();
       await activate(page, save, width === 390);
       await expect(dialog.getByRole('alert')).toHaveText('Could not save this entry. Try again.');
@@ -470,7 +482,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
         await date.fill(DAY);
         await weight.tap();
         await weight.fill('1');
-        await dialog.getByRole('button', { name: 'Save' }).tap();
+        await formAction(page, dialog, 'Save').tap();
       } else {
         await date.fill(DAY);
         // Chromium's date field keeps Tab inside its month, day, and year stops.
@@ -576,6 +588,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(room.locator('#clinic-object-title')).toHaveText('Sleep station');
       const choose = async (name: string, objectId: string) => {
         const choice = room.locator('.clinic-objects').getByRole('button', { name, exact: true });
+        await choice.scrollIntoViewIfNeeded();
         await target(choice);
         await activate(page, choice, touch);
         await expect(room.locator('#clinic-object-title')).toContainText(name);
@@ -589,7 +602,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
 
       await choose('Weight station', 'weight');
       await expect(room.locator('[data-clinic-date="weight"]')).toHaveText(`Measured on ${DAY}`);
-      await expect(room.locator('[data-clinic-unit="weight"]')).toHaveText('Shown in pounds. Stored in kilograms.');
+      await expect(room.locator('[data-clinic-unit="weight"]').first()).toHaveText('Shown in pounds. Stored in kilograms.');
       await expect(room.locator('[data-clinic-history="weight"] [data-health-latest="weight"]')).toContainText('176.4 lb');
       await expect(room.locator('[data-clinic-history="weight"]')).toContainText(older);
       await expect(room.locator('[data-health-group="health-group-measurements"] [data-health-series="weight"]')).toHaveCount(0);
@@ -601,7 +614,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       expect(stored?.revision).toBe(1);
       await activate(page, room.getByRole('radio', { name: 'Kilograms' }), touch);
       await expect(room.locator('[data-clinic-history="weight"] [data-health-latest="weight"]')).toContainText('80.0 kg');
-      await expect(room.locator('[data-clinic-unit="weight"]')).toHaveText('Shown in kilograms. Stored in kilograms.');
+      await expect(room.locator('[data-clinic-unit="weight"]').first()).toHaveText('Shown in kilograms. Stored in kilograms.');
       await expect(room.locator('[data-clinic-date="weight"]')).toHaveText(`Measured on ${DAY}`);
       expect(await snapshot(WEIGHT_ID)).toEqual(stored);
       expect(await snapshot(olderId)).toEqual(olderStored);
@@ -614,8 +627,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       const editor = page.getByRole('dialog', { name: 'Edit weight' });
       await expect(editor).toBeVisible();
       await enter(page, editor.locator('#health-weight'), '70', touch);
-      if (touch) await editor.getByRole('button', { name: 'Save' }).tap();
-      else await editor.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, editor, 'Save').tap();
+      else await formAction(page, editor, 'Save').click();
       await expect(editor).toHaveCount(0);
       await expect(room.locator('[data-clinic-history="weight"]')).toContainText(`Weight · 70.0 kg · ${DAY}`);
       const corrected = await snapshot(WEIGHT_ID);
@@ -635,8 +648,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await activate(page, heart, touch);
       const heartDialog = page.getByRole('dialog', { name: 'Edit resting heart rate' });
       await enter(page, heartDialog.locator('#health-bpm'), '64', touch);
-      if (touch) await heartDialog.getByRole('button', { name: 'Save' }).tap();
-      else await heartDialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, heartDialog, 'Save').tap();
+      else await formAction(page, heartDialog, 'Save').click();
       await expect(room.locator('[data-clinic-history="rhr"]')).toContainText(`Resting heart rate · 64 bpm · ${DAY}`);
       expect((await snapshot(rhrId))?.revision).toBe(2);
       expect(await snapshot(WEIGHT_ID)).toEqual(corrected);
@@ -649,8 +662,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       const pressureDialog = page.getByRole('dialog', { name: 'Edit blood pressure' });
       await enter(page, pressureDialog.locator('#health-systolic'), '120', touch);
       await enter(page, pressureDialog.locator('#health-diastolic'), '80', touch);
-      if (touch) await pressureDialog.getByRole('button', { name: 'Save' }).tap();
-      else await pressureDialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, pressureDialog, 'Save').tap();
+      else await formAction(page, pressureDialog, 'Save').click();
       await expect(room.locator('[data-clinic-history="bp"]')).toContainText(`Blood pressure · 120/80 · ${DAY}`);
       expect((await snapshot(bpId))?.revision).toBe(2);
       expect(await snapshot(WEIGHT_ID)).toEqual(corrected);
@@ -662,8 +675,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await activate(page, sleep, touch);
       const sleepDialog = page.getByRole('dialog', { name: 'Edit sleep' });
       await enter(page, sleepDialog.locator('#health-sleep'), '7.5', touch);
-      if (touch) await sleepDialog.getByRole('button', { name: 'Save' }).tap();
-      else await sleepDialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, sleepDialog, 'Save').tap();
+      else await formAction(page, sleepDialog, 'Save').click();
       await expect(room.locator('[data-clinic-history="sleep"]')).toContainText(`Sleep · 7.5 h · ${DAY}`);
       expect((await snapshot(sleepId))?.revision).toBe(2);
       expect(await snapshot(WEIGHT_ID)).toEqual(corrected);
@@ -739,8 +752,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(editor).toBeVisible();
       await expect(editor.locator('#health-logged-on')).toContainText(DAY);
       await expect(editor.locator('#health-weight')).toHaveValue('176.4');
-      if (touch) await editor.getByRole('button', { name: 'Save' }).tap();
-      else await editor.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, editor, 'Save').tap();
+      else await formAction(page, editor, 'Save').click();
       await expect(editor).toHaveCount(0);
       expect(writes).toEqual([]);
       expect(await snapshot()).toEqual(saved);
@@ -754,7 +767,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await saveVital(page, room, touch, 'Add blood pressure', 'Add blood pressure', async dialog => {
         await enter(page, dialog.locator('#health-systolic'), '80', touch);
         await enter(page, dialog.locator('#health-diastolic'), '90', touch);
-        if (touch) await dialog.getByRole('button', { name: 'Save' }).tap();
+        if (touch) await formAction(page, dialog, 'Save').tap();
         else {
           await dialog.locator('#health-diastolic').focus();
           await page.keyboard.press('Enter');
@@ -766,7 +779,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       }, `Blood pressure · 118/76 · ${DAY}`);
       await saveVital(page, room, touch, 'Add sleep', 'Add sleep', async dialog => {
         await enter(page, dialog.locator('#health-sleep'), '7.3', touch);
-        if (touch) await dialog.getByRole('button', { name: 'Save' }).tap();
+        if (touch) await formAction(page, dialog, 'Save').tap();
         else await page.keyboard.press('Enter');
         await expect(dialog.locator('#health-sleep')).toBeFocused();
         await expect(dialog).toContainText('Use a quarter-hour step.');
@@ -795,8 +808,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await activate(page, heart, touch);
       const heartDialog = page.getByRole('dialog', { name: 'Edit resting heart rate' });
       await enter(page, heartDialog.locator('#health-bpm'), '64', touch);
-      if (touch) await heartDialog.getByRole('button', { name: 'Save' }).tap();
-      else await heartDialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, heartDialog, 'Save').tap();
+      else await formAction(page, heartDialog, 'Save').click();
       await expect(room).toContainText(`Resting heart rate · 64 bpm · ${DAY}`);
       await expect(room).not.toContainText('62 bpm');
       const revised = await snapshot();
@@ -807,8 +820,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       const weightDialog = page.getByRole('dialog', { name: 'Edit weight' });
       await enter(page, weightDialog.locator('#health-weight'), '150', touch);
       failUpsert = true;
-      if (touch) await weightDialog.getByRole('button', { name: 'Save' }).tap();
-      else await weightDialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, weightDialog, 'Save').tap();
+      else await formAction(page, weightDialog, 'Save').click();
       await expect(weightDialog.locator('#health-form-error')).toBeFocused();
       await expect(weightDialog).toContainText('This entry changed in another tab. Reload and try again.');
       await expect(weightDialog.locator('#health-weight')).toHaveValue('150');
@@ -943,14 +956,14 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await enter(page, draft.locator('#health-lab-unit'), 'u', touch);
       await enter(page, draft.locator('#health-lab-ref-low'), '20', touch);
       await enter(page, draft.locator('#health-lab-ref-high'), '10', touch);
-      if (touch) await draft.getByRole('button', { name: 'Save' }).tap();
-      else await draft.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, draft, 'Save').tap();
+      else await formAction(page, draft, 'Save').click();
       await expect(draft.locator('#health-lab-ref-high')).toBeFocused();
       await expect(draft).toContainText('The high end of the range must be above the low end.');
       await enter(page, draft.locator('#health-lab-ref-low'), '10', touch);
       await enter(page, draft.locator('#health-lab-ref-high'), '20', touch);
-      if (touch) await draft.getByRole('button', { name: 'Save' }).tap();
-      else await draft.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, draft, 'Save').tap();
+      else await formAction(page, draft, 'Save').click();
       await expect(draft).toHaveCount(0);
       await expect(room.locator('[data-clinic-table="below"] [data-field="value"]').filter({ hasText: '8' })).toHaveCount(1);
 
@@ -971,8 +984,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       const editor = page.getByRole('dialog', { name: 'Edit lab result' });
       await enter(page, editor.locator('#health-lab-name'), held, touch);
       failUpsert = true;
-      if (touch) await editor.getByRole('button', { name: 'Save' }).tap();
-      else await editor.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, editor, 'Save').tap();
+      else await formAction(page, editor, 'Save').click();
       await expect(editor.locator('#health-form-error')).toBeFocused();
       await expect(editor).toContainText('Could not save this entry. Try again.');
       await expect(editor.locator('#health-lab-name')).toHaveValue(held);
@@ -1144,7 +1157,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       const nextTheme = theme === 'dark' ? 'light' : 'dark';
       const themeLabel = nextTheme === 'dark' ? 'Dark' : 'Light';
       await activate(page, page.getByRole('button', { name: 'synthetic', exact: true }), touch);
-      await activate(page, page.getByRole('link', { name: 'Settings', exact: true }), touch);
+      await activate(page, page.getByRole('button', { name: 'Settings', exact: true }), touch);
       await expect(page).toHaveURL(/\/settings$/);
       // The shell keeps moving focus to the new heading for a short time.
       // Settings links sit outside main, so Enter before that settles hits the heading.
@@ -1229,8 +1242,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await target(name);
       await target(load);
       await target(reps);
-      await target(dialog.getByRole('button', { name: 'Save' }));
-      await target(dialog.getByRole('button', { name: 'Cancel' }));
+      await target(formAction(page, dialog, 'Save'));
+      await target(formAction(page, dialog, 'Cancel'));
       if (touch) {
         await name.tap();
         await name.fill('Synthetic press');
@@ -1244,7 +1257,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await activate(page, add, touch);
       await expect(name).toHaveValue('Synthetic press');
       await name.fill('');
-      if (touch) await dialog.getByRole('button', { name: 'Save' }).tap();
+      if (touch) await formAction(page, dialog, 'Save').tap();
       else await page.keyboard.press('Enter');
       await expect(name).toBeFocused();
       await expect(name).toHaveAttribute('aria-invalid', 'true');
@@ -1349,7 +1362,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await again.locator('#health-workout-load').fill('40');
       await again.locator('#health-workout-reps').fill('5');
       await again.locator('#health-workout-note').fill('x'.repeat(40_000));
-      const save = again.getByRole('button', { name: 'Save' });
+      const save = formAction(page, again, 'Save');
       await target(save);
       if (touch) await save.tap();
       else {
@@ -1391,8 +1404,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(dialog.locator('#health-workout-measured-on')).toBeFocused();
       const addSet = dialog.getByRole('button', { name: 'Add set' });
       await target(addSet);
-      await target(dialog.getByRole('button', { name: 'Save' }));
-      await target(dialog.getByRole('button', { name: 'Cancel' }));
+      await target(formAction(page, dialog, 'Save'));
+      await target(formAction(page, dialog, 'Cancel'));
       if (touch) {
         await dialog.locator('#health-workout-name').tap();
         await dialog.locator('#health-workout-name').fill('Synthetic press');
@@ -1420,9 +1433,9 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       const box = await entered.boundingBox();
       expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
       await expect(dialog.locator('#health-workout-state')).toHaveCount(0);
-      if (touch) await dialog.getByRole('button', { name: 'Save draft' }).tap();
+      if (touch) await formAction(page, dialog, 'Save draft').tap();
       else {
-        await dialog.getByRole('button', { name: 'Save' }).focus();
+        await formAction(page, dialog, 'Save').focus();
         await page.keyboard.press('Enter');
       }
       await expect(dialog).toHaveCount(0);
@@ -1450,9 +1463,9 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(resumed.locator('.logged-on time')).toHaveAttribute('datetime', measured);
       const fits = await resumed.evaluate(node => node.scrollWidth <= node.clientWidth + 1);
       expect(fits).toBe(true);
-      if (touch) await resumed.getByRole('button', { name: 'Cancel' }).tap();
+      if (touch) await formAction(page, resumed, 'Cancel').tap();
       else {
-        await resumed.getByRole('button', { name: 'Cancel' }).focus();
+        await formAction(page, resumed, 'Cancel').focus();
         await page.keyboard.press('Enter');
       }
       await expect(resumed).toHaveCount(0);
@@ -1495,9 +1508,9 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
         await page.keyboard.press('Enter');
       }
       await expect(winnerDialog.locator('[data-entered-set]')).toHaveCount(2);
-      if (touch) await winnerDialog.getByRole('button', { name: 'Save' }).tap();
+      if (touch) await formAction(page, winnerDialog, 'Save').tap();
       else {
-        await winnerDialog.getByRole('button', { name: 'Save' }).focus();
+        await formAction(page, winnerDialog, 'Save').focus();
         await page.keyboard.press('Enter');
       }
       await expect(winnerDialog).toHaveCount(0);
@@ -1509,13 +1522,13 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
         await other.locator('#health-workout-load').fill('60');
         await other.locator('#health-workout-reps').tap();
         await other.locator('#health-workout-reps').fill('4');
-        await other.getByRole('button', { name: 'Save' }).tap();
+        await formAction(pageB, other, 'Save').tap();
       } else {
         await other.locator('#health-workout-load').focus();
         await pageB.keyboard.type('60');
         await other.locator('#health-workout-reps').focus();
         await pageB.keyboard.type('4');
-        await other.getByRole('button', { name: 'Save' }).focus();
+        await formAction(pageB, other, 'Save').focus();
         await pageB.keyboard.press('Enter');
       }
       await expect(other).toContainText('This entry changed in another tab. Reload and try again.');
@@ -1523,9 +1536,9 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(other.locator('#health-workout-reps')).toHaveValue('4');
       await expect(other.locator('[data-entered-set]')).toHaveCount(1);
       expect(await collectionCipher(page)).toEqual(winner);
-      if (touch) await other.getByRole('button', { name: 'Save' }).tap();
+      if (touch) await formAction(pageB, other, 'Save').tap();
       else {
-        await other.getByRole('button', { name: 'Save' }).focus();
+        await formAction(pageB, other, 'Save').focus();
         await pageB.keyboard.press('Enter');
       }
       await expect(other.locator('#health-workout-load')).toHaveValue('60');
@@ -1690,8 +1703,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(dialog.locator('#health-workout-note')).toHaveValue('Synthetic floor');
       await expect(dialog.locator('[data-entered-set]')).toHaveCount(4);
       expect(await collectionCipher(page)).toEqual(before);
-      await target(dialog.getByRole('button', { name: 'Save', exact: true }));
-      await activate(page, dialog.getByRole('button', { name: 'Save', exact: true }), touch);
+      await target(formAction(page, dialog, 'Save'));
+      await activate(page, formAction(page, dialog, 'Save'), touch);
       await expect(dialog).toHaveCount(0);
       await expect(page.locator('#health-add-session button')).toBeFocused();
       const sessionRow = room.locator('[data-workout-kind="session"]');
@@ -1705,7 +1718,10 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       expect(saved.health_workouts[0].revision).toBe(1);
       const sessionId = saved.health_workouts[0].client_id;
 
+      expect((await page.request.post('/e2e/town/clock', { data: { iso: '2026-11-20T19:00:00Z' } })).ok()).toBeTruthy();
       await page.clock.setFixedTime(new Date('2026-11-20T19:00:00Z'));
+      await page.reload();
+      await expect(room).toHaveAttribute('data-health-state', 'ready', { timeout: 90_000 });
       const edit = room.locator(`#health-edit-${sessionId} button`);
       await target(edit);
       await activate(page, edit, touch);
@@ -1719,11 +1735,11 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(editor).not.toContainText('1 reps');
       await fillControl(page, editor, '#health-workout-note', 'Synthetic floor edited', touch);
       failWorkoutUpsert = true;
-      await activate(page, editor.getByRole('button', { name: 'Save' }), touch);
+      await activate(page, formAction(page, editor, 'Save'), touch);
       await expect(editor).toContainText('Could not save this workout. Try again.');
       await expect(editor.locator('#health-workout-note')).toHaveValue('Synthetic floor edited');
       expect(await collectionCipher(page)).toEqual(saved);
-      await activate(page, editor.getByRole('button', { name: 'Save' }), touch);
+      await activate(page, formAction(page, editor, 'Save'), touch);
       await expect(editor).toHaveCount(0);
       await expect(page.locator(`#health-edit-${sessionId} button`)).toBeFocused();
       const revised = await collectionCipher(page);
@@ -1741,9 +1757,9 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(reopened.locator('.logged-on time')).toHaveAttribute('datetime', measured);
       await expect(reopened.locator('[data-entered-set]')).toHaveCount(4);
       await expect(reopened.locator('[data-canonical-preview]').first()).toContainText(`Stored as ${liftKg} kg`);
-      if (touch) await reopened.getByRole('button', { name: 'Cancel' }).tap();
+      if (touch) await formAction(page, reopened, 'Cancel').tap();
       else {
-        await reopened.getByRole('button', { name: 'Cancel' }).focus();
+        await formAction(page, reopened, 'Cancel').focus();
         await page.keyboard.press('Enter');
       }
       await expect(reopened).toHaveCount(0);
@@ -1823,8 +1839,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await activate(page, room.getByRole('button', { name: 'Add exercise' }), touch);
       const exerciseDialog = page.getByRole('dialog', { name: 'Add exercise' });
       await fillControl(page, exerciseDialog, '#health-workout-name', 'Synthetic press', touch);
-      await target(exerciseDialog.getByRole('button', { name: 'Save' }));
-      await activate(page, exerciseDialog.getByRole('button', { name: 'Save' }), touch);
+      await target(formAction(page, exerciseDialog, 'Save'));
+      await activate(page, formAction(page, exerciseDialog, 'Save'), touch);
       await expect(exerciseDialog).toHaveCount(0);
       const exercise = room.locator('[data-workout-kind="exercise"]');
       await expect(exercise).toContainText('Exercise · Synthetic press · Load and reps');
@@ -1842,7 +1858,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await fillControl(page, routineDialog, '#health-workout-load', '40', touch);
       await fillControl(page, routineDialog, '#health-workout-reps', '8', touch);
       await expect(routineDialog.locator('[data-open-preview]')).toContainText(canonical);
-      await activate(page, routineDialog.getByRole('button', { name: 'Save' }), touch);
+      await activate(page, formAction(page, routineDialog, 'Save'), touch);
       await expect(routineDialog).toHaveCount(0);
       const routine = room.locator('[data-workout-kind="routine"]');
       await expect(routine).toContainText('Routine · Synthetic plan · 1 exercise');
@@ -1887,12 +1903,12 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await fillControl(page, routineEditor, '#health-workout-load', '20', touch);
       await fillControl(page, routineEditor, '#health-workout-reps', '4', touch);
       failWorkoutUpsert = true;
-      await activate(page, routineEditor.getByRole('button', { name: 'Save' }), touch);
+      await activate(page, formAction(page, routineEditor, 'Save'), touch);
       await expect(routineEditor).toContainText('Could not save this workout. Try again.');
       await expect(routineEditor.locator('#health-workout-routine-name')).toHaveValue('Synthetic plan edited');
       await expect(routineEditor.locator('#health-workout-load')).toHaveValue('20');
       expect((await collectionCipher(page)).health_workouts.find(row => row.client_id === sessionId)).toEqual(sessionCipher);
-      await activate(page, routineEditor.getByRole('button', { name: 'Save' }), touch);
+      await activate(page, formAction(page, routineEditor, 'Save'), touch);
       await expect(routineEditor).toHaveCount(0);
       await expect(routine).toContainText('Routine · Synthetic plan edited · 1 exercise');
       expect((await collectionCipher(page)).health_workouts.find(row => row.client_id === sessionId)).toEqual(sessionCipher);
@@ -1905,9 +1921,9 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(sessionEditor.locator('[data-entered-set]')).toHaveAttribute('data-entered-set', plannedId ?? '');
       await expect(sessionEditor).not.toContainText('Synthetic plan edited');
       expect(await selectedDefinition(sessionEditor)).toEqual({ value: exerciseId, label: 'Synthetic press' });
-      if (touch) await sessionEditor.getByRole('button', { name: 'Cancel' }).tap();
+      if (touch) await formAction(page, sessionEditor, 'Cancel').tap();
       else {
-        await sessionEditor.getByRole('button', { name: 'Cancel' }).focus();
+        await formAction(page, sessionEditor, 'Cancel').focus();
         await page.keyboard.press('Enter');
       }
       await expect(sessionEditor).toHaveCount(0);
@@ -1921,7 +1937,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       const copyId = await copy.locator('[data-entered-set]').getAttribute('data-entered-set');
       expect(copyId).toBeTruthy();
       expect(copyId).not.toBe(plannedId);
-      await activate(page, copy.getByRole('button', { name: 'Save' }), touch);
+      await activate(page, formAction(page, copy, 'Save'), touch);
       await expect(copy).toHaveCount(0);
       await expect(room.locator('[data-workout-kind="session"]')).toHaveCount(2);
       const draft = room.locator('[data-workout-state="draft"]');
@@ -1935,7 +1951,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await activate(page, exercise.locator('[id^="health-edit-"] button'), touch);
       const definition = page.getByRole('dialog', { name: 'Edit exercise' });
       await fillControl(page, definition, '#health-workout-name', 'Synthetic push', touch);
-      await activate(page, definition.getByRole('button', { name: 'Save' }), touch);
+      await activate(page, formAction(page, definition, 'Save'), touch);
       await expect(definition).toHaveCount(0);
       await expect(exercise).toContainText('Exercise · Synthetic push · Load and reps');
       expect((await collectionCipher(page)).health_workouts.find(row => row.client_id === sessionId)).toEqual(sessionCipher);
@@ -1946,7 +1962,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(renamed.locator('[data-canonical-preview]')).toContainText(canonical);
       expect(await selectedDefinition(renamed)).toEqual({ value: exerciseId, label: 'Synthetic press' });
       await expect(renamed).not.toContainText('Synthetic push');
-      if (touch) await renamed.getByRole('button', { name: 'Cancel' }).tap();
+      if (touch) await formAction(page, renamed, 'Cancel').tap();
       else await page.keyboard.press('Escape');
       await expect(renamed).toHaveCount(0);
       await expect(room.locator(`#health-edit-${sessionId} button`)).toBeFocused();
@@ -1979,7 +1995,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark']] 
       await expect(archivedView.locator('[data-canonical-preview]')).toContainText(canonical);
       expect(await selectedDefinition(archivedView)).toEqual({ value: exerciseId, label: 'Synthetic press' });
       await expect(archivedView).not.toContainText('Synthetic push');
-      if (touch) await archivedView.getByRole('button', { name: 'Cancel' }).tap();
+      if (touch) await formAction(page, archivedView, 'Cancel').tap();
       else await page.keyboard.press('Escape');
       await expect(archivedView).toHaveCount(0);
 
@@ -2122,8 +2138,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       await expect(runDialog.locator('#health-distance')).toHaveValue('5.00');
       await expect(runDialog.locator('#health-seconds')).toHaveValue('1500');
       await expect(runDialog.locator('.logged-on time')).toHaveAttribute('datetime', '2026-10-20');
-      if (touch) await runDialog.getByRole('button', { name: 'Save' }).tap();
-      else await runDialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, runDialog, 'Save').tap();
+      else await formAction(page, runDialog, 'Save').click();
       await expect(runDialog).toHaveCount(0);
       expect(cipherOnly((await collectionCipher(page)).health_prs)).toEqual(cipherOnly(before.health_prs));
 
@@ -2136,8 +2152,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
         input.value = '1899-01-01';
         input.dispatchEvent(new Event('input', { bubbles: true }));
       });
-      if (touch) await dialog.getByRole('button', { name: 'Save' }).tap();
-      else await dialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, dialog, 'Save').tap();
+      else await formAction(page, dialog, 'Save').click();
       await expect(dialog.locator('#health-measured-on')).toHaveValue('1899-01-01');
       await expect(dialog.locator('#health-measured-on')).toBeFocused();
       await expect(dialog).toContainText('Use a real date from 1900 through today.');
@@ -2149,20 +2165,20 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       });
       await fillControl(page, dialog, '#health-reps', '4', touch);
       failPr = true;
-      if (touch) await dialog.getByRole('button', { name: 'Save' }).tap();
-      else await dialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, dialog, 'Save').tap();
+      else await formAction(page, dialog, 'Save').click();
       await expect(dialog).toContainText('Could not save this entry. Try again.');
       await expect(dialog.locator('#health-reps')).toHaveValue('4');
       await expect(dialog.locator('#health-form-error')).toBeFocused();
       conflictPr = true;
-      if (touch) await dialog.getByRole('button', { name: 'Save' }).tap();
-      else await dialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, dialog, 'Save').tap();
+      else await formAction(page, dialog, 'Save').click();
       await expect(dialog).toContainText('This entry changed in another tab. Reload and try again.');
       await expect(dialog.locator('#health-reps')).toHaveValue('4');
       await expect(dialog.locator('#health-weight')).toHaveValue('100.0');
       await expect(dialog.locator('#health-form-error')).toBeFocused();
-      if (touch) await dialog.getByRole('button', { name: 'Save' }).tap();
-      else await dialog.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, dialog, 'Save').tap();
+      else await formAction(page, dialog, 'Save').click();
       await expect(dialog).toHaveCount(0);
       const edited = (await collectionCipher(page)).health_prs.find(row => row.client_id === LIFT_ID);
       expect(edited?.ciphertext_b64).not.toBe(before.health_prs.find(row => row.client_id === LIFT_ID)?.ciphertext_b64);
@@ -2171,7 +2187,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       await expect(reopened.locator('#health-weight')).toHaveValue('100.0');
       await expect(reopened.locator('#health-reps')).toHaveValue('4');
       await expect(reopened.locator('.logged-on time')).toHaveAttribute('datetime', DAY);
-      if (touch) await reopened.getByRole('button', { name: 'Cancel' }).tap();
+      if (touch) await formAction(page, reopened, 'Cancel').tap();
       else await page.keyboard.press('Escape');
       await expect(reopened).toHaveCount(0);
       const editedCipher = await collectionCipher(page);
@@ -2185,8 +2201,8 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'light'],
       if (touch) await box.tap();
       else await box.click();
       await expect(box).not.toBeChecked();
-      if (touch) await workout.getByRole('button', { name: 'Save' }).tap();
-      else await workout.getByRole('button', { name: 'Save' }).click();
+      if (touch) await formAction(page, workout, 'Save').tap();
+      else await formAction(page, workout, 'Save').click();
       await expect(workout).toHaveCount(0);
       await activate(page, room.getByRole('button', { name: 'Progress', exact: true }), touch);
       await expect(room).toContainText('Current · Squat · 100.0 kg × 4');
@@ -2293,7 +2309,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark'], 
       await activate(page, room.getByRole('button', { name: 'Add exercise' }), touch);
       const exercise = page.getByRole('dialog', { name: 'Add exercise' });
       await expect(exercise.locator('#health-rest-start')).toHaveCount(0);
-      await activate(page, exercise.getByRole('button', { name: 'Cancel' }), touch);
+      await activate(page, formAction(page, exercise, 'Cancel'), touch);
       await expect(exercise).toHaveCount(0);
 
       await activate(page, room.locator('#health-add-session button'), touch);
@@ -2350,7 +2366,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark'], 
       const openScan = await new AxeBuilder({ page }).include('app-health-room').analyze();
       expect(openScan.violations.filter(item => item.impact === 'serious' || item.impact === 'critical')).toEqual([]);
       expect(await audio()).toEqual(quiet);
-      await activate(page, dialog.getByRole('button', { name: 'Save' }), touch);
+      await activate(page, formAction(page, dialog, 'Save'), touch);
       await expect(dialog).toHaveCount(0);
       await expect(room.locator('#health-rest-clock')).toHaveCount(0);
       const draftRow = room.locator('[data-workout-state="draft"]');
@@ -2367,7 +2383,7 @@ for (const [width, height, theme] of [[1280, 800, 'light'], [390, 844, 'dark'], 
       await expect(resumed.locator('[data-entered-set]')).toHaveCount(1);
       await activate(page, resumed.getByRole('button', { name: 'Start rest' }), touch);
       await expect(resumed.locator('[data-rest-phase]')).toHaveAttribute('data-rest-phase', 'running');
-      await activate(page, resumed.getByRole('button', { name: 'Cancel' }), touch);
+      await activate(page, formAction(page, resumed, 'Cancel'), touch);
       await expect(resumed).toHaveCount(0);
       await expect(resume).toBeFocused();
       await page.waitForTimeout(1_200);
@@ -2477,7 +2493,7 @@ test.describe('workout rest timer sound', () => {
     await activate(page, dialog.getByRole('button', { name: 'Pause rest' }), false);
     await page.waitForTimeout(1_200);
     expect(await audio()).toEqual({ ...ticking, started: ticking.started });
-    await activate(page, dialog.getByRole('button', { name: 'Cancel' }), false);
+    await activate(page, formAction(page, dialog, 'Cancel'), false);
     await expect(dialog).toHaveCount(0);
     await page.waitForTimeout(1_200);
     const left = await audio();
@@ -2518,7 +2534,7 @@ test.describe('gym set logging', () => {
     await expect(dialog.locator('#health-workout-state')).toHaveCount(0);
     await expect(dialog.locator('form')).toHaveAttribute('data-session-state', 'draft');
     await expect(dialog.getByRole('button', { name: 'Complete session' })).toHaveCount(0);
-    await expect(dialog.getByRole('button', { name: 'Save draft' })).toBeVisible();
+    await expect(formAction(page, dialog, 'Save draft')).toBeVisible();
     await expect(dialog.getByRole('button', { name: 'Finish session' })).toBeVisible();
     const phone = { width: 390, height: 844 };
     await inViewport(dialog.locator('#health-workout-load'), phone);
@@ -2566,7 +2582,7 @@ test.describe('gym set logging', () => {
     expect(setIds).toHaveLength(3);
     expect(new Set(setIds).size).toBe(3);
 
-    await activate(page, dialog.getByRole('button', { name: 'Save draft' }), true);
+    await activate(page, formAction(page, dialog, 'Save draft'), true);
     await expect(dialog).toHaveCount(0);
     const draftRow = room.locator('[data-workout-state="draft"]');
     await expect(draftRow).toHaveAttribute('data-set-count', '3');
@@ -2575,7 +2591,7 @@ test.describe('gym set logging', () => {
     await expect(resumed.locator('[data-entered-set]')).toHaveCount(3);
     const resumedIds = await resumed.locator('[data-entered-set]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-entered-set')));
     expect(resumedIds).toEqual(setIds);
-    await activate(page, resumed.getByRole('button', { name: 'Cancel' }), true);
+    await activate(page, formAction(page, resumed, 'Cancel'), true);
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
@@ -2608,7 +2624,7 @@ test.describe('gym set logging', () => {
     await expect(editor.getByRole('alert')).toContainText('Could not save this workout');
     await expect(editor.locator('form')).toHaveAttribute('data-session-state', 'completed');
     await expect(editor.getByRole('button', { name: 'Finish session' })).toHaveCount(0);
-    await activate(page, editor.getByRole('button', { name: 'Save', exact: true }), false);
+    await activate(page, formAction(page, editor, 'Save'), false);
     await expect(editor).toHaveCount(0);
     const completed = room.locator('[data-workout-state="completed"]');
     await expect(completed).toHaveAttribute('data-set-count', '4');
@@ -2624,7 +2640,7 @@ test.describe('gym set logging', () => {
     const night = page.getByRole('dialog', { name: 'Add session' });
     await inViewport(night.locator('#health-workout-load'), wide);
     await inViewport(night.getByRole('button', { name: 'Save draft' }), wide);
-    await activate(page, night.getByRole('button', { name: 'Cancel' }), false);
+    await activate(page, formAction(page, night, 'Cancel'), false);
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' });
@@ -2637,19 +2653,21 @@ test.describe('gym set logging', () => {
     await inViewport(dayPhone.locator('#health-workout-load'), phone);
     await inViewport(dayPhone.locator('#health-workout-reps'), phone);
     await inViewport(dayPhone.getByRole('button', { name: 'Finish session' }), phone);
-    await activate(page, dayPhone.getByRole('button', { name: 'Cancel' }), true);
+    await activate(page, formAction(page, dayPhone, 'Cancel'), true);
     await expect(dayPhone).toHaveCount(0);
   });
 });
 
 async function inViewport(locator: Locator, viewport: { width: number; height: number }): Promise<void> {
+  await locator.scrollIntoViewIfNeeded();
   const box = await locator.boundingBox();
   expect(box).not.toBeNull();
   if (!box) return;
   expect(box.height).toBeGreaterThanOrEqual(44);
   expect(box.y).toBeGreaterThanOrEqual(0);
   expect(box.x).toBeGreaterThanOrEqual(-1);
-  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + 1);
+  const dock = viewport.width <= 759 ? 72 : 0;
+  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height - dock + 1);
   expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1);
 }
 
@@ -2847,8 +2865,8 @@ async function openClinicArchive(page: Page, touch: boolean): Promise<void> {
   const editor = page.getByRole('dialog', { name: 'Edit lab result' });
   await enter(page, editor.locator('#health-lab-name'), held, touch);
   vault.failNextWrites(1);
-  if (touch) await editor.getByRole('button', { name: 'Save' }).tap();
-  else await editor.getByRole('button', { name: 'Save' }).click();
+  if (touch) await formAction(page, editor, 'Save').tap();
+  else await formAction(page, editor, 'Save').click();
   await expect(editor).toContainText('Could not save this entry. Try again.');
   await expect(editor.locator('#health-lab-name')).toHaveValue(held);
   await expect(none.locator('[data-field="value"]')).toHaveText('4');
@@ -3006,8 +3024,8 @@ async function saveVital(
     await date.fill(DAY);
   }
   await fill(dialog);
-  if (touch) await dialog.getByRole('button', { name: 'Save' }).tap();
-  else await dialog.getByRole('button', { name: 'Save' }).click();
+  if (touch) await formAction(page, dialog, 'Save').tap();
+  else await formAction(page, dialog, 'Save').click();
   await expect(dialog).toHaveCount(0);
   await expect(room).toContainText(saved);
 }

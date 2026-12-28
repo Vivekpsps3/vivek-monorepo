@@ -4,7 +4,7 @@ import { UiSkeletonComponent } from './ui-skeleton.component';
 describe('UiSkeletonComponent', () => {
   afterEach(() => document.documentElement.removeAttribute('data-theme'));
 
-  it('shimmers with the skeleton tones, lightened in dark mode (B0F2 P5)', () => {
+  it('uses static skeleton tones in both themes without a repeating shimmer', () => {
     TestBed.configureTestingModule({ imports: [UiSkeletonComponent] });
     const fixture = TestBed.createComponent(UiSkeletonComponent);
     fixture.detectChanges();
@@ -12,14 +12,14 @@ describe('UiSkeletonComponent', () => {
     expect(block).not.toBeNull();
 
     document.documentElement.dataset['theme'] = 'light';
-    const light = getComputedStyle(block!).backgroundImage;
-    expect(light).toContain('rgb(238, 229, 214)');
-    expect(light).toContain('rgb(227, 215, 195)');
+    const light = getComputedStyle(block!);
+    expect(light.backgroundImage).toBe('none');
+    expect(light.animationName === 'none' || light.animationName === '').toBeTrue();
+    expect(light.backgroundColor).toBe('rgb(231, 236, 235)');
 
     document.documentElement.dataset['theme'] = 'dark';
-    const dark = getComputedStyle(block!).backgroundImage;
-    expect(dark).toContain('rgb(43, 70, 80)');
-    expect(dark).toContain('rgb(55, 84, 98)');
-    expect(dark).not.toContain('rgb(29, 50, 61)');
+    const dark = getComputedStyle(block!);
+    expect(dark.backgroundImage).toBe('none');
+    expect(dark.backgroundColor).toBe('rgb(36, 56, 68)');
   });
 });

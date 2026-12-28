@@ -1,0 +1,65 @@
+{
+  "startedAt": "2026-12-26T03:24:29.741Z",
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Discard this reminder draft?"
+    }
+  ],
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-c-hatch-duplicate-reminder-error-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "at": "2026-12-26T03:24:31.157Z"
+    },
+    {
+      "step": "dialog",
+      "message": "Discard this reminder draft?",
+      "at": "2026-12-26T03:24:31.190Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-archive-confirm-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "at": "2026-12-26T03:24:31.938Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-archived-hatch-top-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "at": "2026-12-26T03:24:33.005Z"
+    },
+    {
+      "step": "crash",
+      "message": "TimeoutError: locator.click: Timeout 12000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Log service' })\n",
+      "stack": "locator.click: Timeout 12000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Log service' })\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-c3.mjs:144:61",
+      "at": "2026-12-26T03:24:45.493Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-final-cleanup-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "at": "2026-12-26T03:24:46.903Z"
+    }
+  ],
+  "rows": {
+    "duplicateErrorVisible": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name\n(required)\n\n⚠ A reminder with this name is already on this vehicle.\n\nRepeat\n(required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nCancel\nSave reminder",
+    "archiveConfirmVisible": "Archive\n\nThese reminders will leave the active schedule. History stays in the book.\n\nTire rotation\nArchive date\n(required)\n\nConfirm archive\nKeep active",
+    "archivedNoticeTop": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on 2026-12-20. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\n37,000 mi\n\nSaturday, Dec 12\n\n1.610 km\n\nTuesday, Sep 1\n\n1 mi\n\nMonday, Aug 31\n\nSchedule\n\nArchived vehicles leave the active schedule. History stays in the book.\n\nArchived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it\n(required)\n\nPermanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+    "beforeVisit": {
+      "odometer": "Odometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on 2026-12-20. History is read-only.",
+      "schedule": "Schedule\n\nArchived vehicles leave the active schedule. History stays in the book."
+    },
+    "cleanup": {
+      "hatch": "already-active",
+      "wagon": "already-active"
+    },
+    "cleanupRegister": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,452 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,450 mi\n\nFriday, Dec 25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder\nArchive\nArchive vehicle"
+  },
+  "crash": {
+    "message": "TimeoutError: locator.click: Timeout 12000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Log service' })\n",
+    "stack": "locator.click: Timeout 12000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Log service' })\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-c3.mjs:144:61"
+  },
+  "finishedAt": "2026-12-26T03:24:46.910Z"
+}

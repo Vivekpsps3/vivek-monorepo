@@ -112,9 +112,102 @@ export function memoryLoggedDay(memory) {
   return text.startsWith("Logged on ") ? text : "";
 }
 
+export function memoryYears(memories) {
+  const years = new Set();
+  for (const memory of memories ?? []) {
+    const start = Number(String(memory?.span_start ?? "").slice(0, 4));
+    const end = Number(String(memory?.span_end ?? "").slice(0, 4));
+    if (Number.isInteger(start) && start > 0) years.add(start);
+    if (Number.isInteger(end) && end > 0) years.add(end);
+  }
+  return [...years].sort((left, right) => left - right);
+}
+
+export function memoriesInYear(memories, year) {
+  const wanted = Number(year);
+  if (!Number.isInteger(wanted)) return [...(memories ?? [])];
+  return (memories ?? []).filter((memory) => {
+    const start = Number(String(memory?.span_start ?? "").slice(0, 4));
+    const end = Number(String(memory?.span_end ?? "").slice(0, 4));
+    return start <= wanted && wanted <= end;
+  });
+}
+
+export function repeatPlaces(memories) {
+  const counts = new Map();
+  for (const memory of memories ?? []) {
+    for (const name of memory?.destinations ?? []) {
+      const label = String(name ?? "").trim();
+      if (!label) continue;
+      counts.set(label, (counts.get(label) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([label, count]) => ({ label, count }));
+}
+
 export function memoryOverlapNames(memory) {
   const titles = (Array.isArray(memory?.overlaps) ? memory.overlaps : []).map((item) =>
     String(item?.title ?? "").trim(),
   );
   return joinNames(titles);
+}
+
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Pixels Day for a saved civil date. The href keeps the ISO day; labels do not. */
+export function pixelsDayHref(iso) {
+  const day = String(iso ?? "").trim();
+  if (!ISO_DAY.test(day) || !civilDay(day)) return "";
+  return `/pixels/day?date=${day}`;
+}
+
+/** Saved span start, plus the end when the visit lasted more than one day. */
+export function memoryVisitDays(memory) {
+  const start = String(memory?.span_start ?? "").trim();
+  const end = String(memory?.span_end ?? "").trim();
+  const days = [];
+  if (ISO_DAY.test(start) && civilDay(start)) {
+    days.push({ iso: start, label: civilDay(start), href: pixelsDayHref(start) });
+  }
+  if (ISO_DAY.test(end) && civilDay(end) && end !== start) {
+    days.push({ iso: end, label: civilDay(end), href: pixelsDayHref(end) });
+  }
+  return days;
+}
+
+/** Keep at most two visit ids. A third choice replaces the older one. */
+export function toggleCompareIds(selected, tripId) {
+  const id = Number(tripId);
+  const current = (Array.isArray(selected) ? selected : [])
+    .map((value) => Number(value))
+    .filter((value) => Number.isInteger(value));
+  if (!Number.isInteger(id)) return current;
+  if (current.includes(id)) return current.filter((value) => value !== id);
+  if (current.length < 2) return [...current, id];
+  return [current[1], id];
+}
+
+/** Two saved visits, in the order they were chosen. */
+export function compareVisits(memories, selected) {
+  const ids = (Array.isArray(selected) ? selected : []).map((value) => Number(value));
+  if (ids.length !== 2 || ids[0] === ids[1]) return null;
+  const left = (memories ?? []).find((item) => Number(item?.trip_id) === ids[0]);
+  const right = (memories ?? []).find((item) => Number(item?.trip_id) === ids[1]);
+  if (!left || !right) return null;
+  return { left, right };
+}
+
+/** Return postcard from saved trip facts. A missing city stays missing. */
+export function returnPostcard(memory) {
+  const title = String(memory?.title ?? "").trim();
+  if (!title) return null;
+  return {
+    title,
+    dates: memoryDates(memory),
+    place: memoryPlace(memory),
+    credit: memoryCredit(memory),
+    days: memoryVisitDays(memory),
+  };
 }

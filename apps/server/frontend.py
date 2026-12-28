@@ -8,11 +8,13 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 
-from apps.server.security_headers import SHELL_HEADER
+from apps.server.not_found import NOT_FOUND_HTML
+from apps.server.security_headers import SHELL_HEADER, classify
 
 ROUTES = json.loads((Path(__file__).resolve().parents[1] / "web/routes.json").read_text())
+_JSON_NOT_FOUND = {"detail": "Not found"}
 
 
 def document_kind(routes: dict[str, Any], normalized: str) -> str:
@@ -30,6 +32,27 @@ def document_kind(routes: dict[str, Any], normalized: str) -> str:
     return "missing"
 
 
+def _json_not_found() -> JSONResponse:
+    return JSONResponse(
+        status_code=404,
+        content=_JSON_NOT_FOUND,
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+def _document_not_found() -> HTMLResponse:
+    return HTMLResponse(
+        NOT_FOUND_HTML,
+        status_code=404,
+        headers={"Cache-Control": "no-store", SHELL_HEADER: "1"},
+    )
+
+
+def _missing_asset(path: str) -> bool:
+    """True when the last URL segment looks like a file rather than a document."""
+    return "." in path.rsplit("/", 1)[-1]
+
+
 def register_frontend(application: FastAPI, web_root: Path) -> None:
     web_root = web_root.resolve()
 
@@ -43,7 +66,7 @@ def register_frontend(application: FastAPI, web_root: Path) -> None:
             return RedirectResponse(f"/{alias}{query}", status_code=308)
         file = (web_root / path).resolve()
         if not file.is_relative_to(web_root):
-            return JSONResponse(status_code=404, content={"detail": "Not found"})
+            return _json_not_found()
         if file.is_file() and file.suffix != ".html":
             immutable = bool(re.search(r"-[A-Za-z0-9_-]{8}\.(?:js|css)$", file.name))
             return FileResponse(
@@ -58,12 +81,10 @@ def register_frontend(application: FastAPI, web_root: Path) -> None:
             document = web_root / normalized / "index.html"
         elif kind == "private":
             document = web_root / "index.csr.html"
+        elif _missing_asset(path) or classify(request.url.path) == "api":
+            return _json_not_found()
         else:
-            return JSONResponse(
-                status_code=404,
-                content={"detail": "Not found"},
-                headers={"Cache-Control": "no-store"},
-            )
+            return _document_not_found()
         if not document.is_file():
             return JSONResponse(
                 status_code=503,

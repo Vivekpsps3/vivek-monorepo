@@ -417,7 +417,7 @@ export function emptyState({ title = "", body = "", primary = null, secondary = 
   const heading = title ? `<h2>${escapeHtml(title)}</h2>` : "";
   const sentence = body ? `<p>${escapeHtml(body)}</p>` : "";
   const cta = primary
-    ? `<a class="btn btn-primary" href="${escapeHtml(primary.href)}">${escapeHtml(primary.label)}</a>`
+    ? `<a href="${escapeHtml(primary.href)}">${escapeHtml(primary.label)}</a>`
     : "";
   const extra = secondary
     ? `<a href="${escapeHtml(secondary.href)}">${escapeHtml(secondary.label)}</a>`

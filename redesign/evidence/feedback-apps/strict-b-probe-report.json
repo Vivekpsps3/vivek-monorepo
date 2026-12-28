@@ -1,0 +1,4552 @@
+{
+  "capturedAt": "2026-12-26T02:31:08.234Z",
+  "seed": "none",
+  "screens": {
+    "login-1280": {
+      "url": "http://127.0.0.1:4210/auth/login",
+      "title": "Sign in",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1052,
+      "overflowX": false,
+      "h1": {
+        "text": "Sign in",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 1,
+      "uiBtnCount": 1,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Sign in",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "Username",
+          "value": "",
+          "empty": true,
+          "y": 663,
+          "bottom": 713,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "password",
+          "label": "Vault passphrase",
+          "value": "",
+          "empty": true,
+          "y": 785,
+          "bottom": 835,
+          "underDock": true,
+          "clipped": true
+        }
+      ],
+      "lastRows": [
+        {
+          "tag": "button",
+          "text": "Show password",
+          "y": 788,
+          "bottom": 832,
+          "h": 44,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nAccount\nThe username names this workspace account.\nSession\nSign-in opens the session. The passphrase is also the vault key.\nRecovery\nA lost passphrase cannot be reset. Encrypted records stay unreadable.\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+    },
+    "finance-home-1280": {
+      "url": "http://127.0.0.1:4210/finance",
+      "title": "Home · Finance",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 2175,
+      "overflowX": false,
+      "h1": {
+        "text": "Home",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Finance",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty is-week-start",
+          "text": "Dec 1, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 2, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 3, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 4, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 5, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 6, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 7, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty is-week-start",
+          "text": "Dec 8, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 9, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 10, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 11, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 12, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 13, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 14, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty is-week-start",
+          "text": "Dec 15, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 16, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 17, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 18, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 19, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 20, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 21, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty is-week-start",
+          "text": "Dec 22, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 23, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 24, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-selected is-empty",
+          "text": "Dec 25, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 26, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 27, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 28, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty is-week-start",
+          "text": "Dec 29, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 30, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 31, in 0, spent 0",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 9,
+      "uiBtnCount": 9,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Home",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Where did the month go?",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "First steps",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "charts-month-heading",
+          "text": "Spending and holdings",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "From",
+          "value": "2026-12-01",
+          "empty": false,
+          "y": 739,
+          "bottom": 791,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Through",
+          "value": "2026-12-31",
+          "empty": false,
+          "y": 739,
+          "bottom": 791,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nPosted inflows sit above zero and spending below. Scheduled bills and pay use the same dates. Balances are not derived from these flows.\n\nNo posted activity or scheduled items this month. Due work still appears when a bill or paycheck is on the calendar.\n\nFrom\nThrough\nOpen this range in Activity\n\nSpending rose $⁠0.00 vs Nov 1–25.\n\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation."
+    },
+    "hub-1280": {
+      "url": "http://127.0.0.1:4210/hub",
+      "title": "Workspace",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1350,
+      "overflowX": false,
+      "h1": {
+        "text": "Friday, December 25",
+        "font": "Source Serif 4",
+        "size": "40px",
+        "weight": "550",
+        "line": "44px"
+      },
+      "dock": {
+        "top": 861,
+        "bottom": 1178,
+        "h": 317,
+        "label": "Shortcuts"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Hub",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "help",
+          "text": "Keyboard shortcuts",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 7,
+      "uiBtnCount": 8,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Friday, December 25",
+          "font": "Source Serif 4",
+          "size": "40px",
+          "weight": "550",
+          "line": "44px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Next trip",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Up next",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Today’s habits",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "In progress",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Your town",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Shortcuts",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Net worth",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [
+        {
+          "tag": "a",
+          "text": "Weekly review",
+          "y": 797,
+          "bottom": 841,
+          "h": 44,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nFriday, December 25\nHoldings\nTrips\nLibrary\nQuick add\n?\n22 Tue\n23 Wed\n24 Thu\n25 Fri\n26 Sat\n27 Sun\n28 Mon\nOpen in Pixels\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-hub-1280.png"
+    },
+    "town-1280": {
+      "url": "http://127.0.0.1:4210/town",
+      "title": "Town",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1315,
+      "overflowX": false,
+      "h1": {
+        "text": "Terraria-on-Sea",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 1222,
+        "bottom": 1291,
+        "h": 69,
+        "label": "More in Town"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Town",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 53,
+      "uiBtnCount": 53,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Terraria-on-Sea",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Today",
+          "font": "Source Sans 3",
+          "size": "24px",
+          "weight": "700",
+          "line": "36px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Town",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "700",
+          "line": "28.5px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [
+        {
+          "tag": "div",
+          "text": "Travel · +0/15 XP todayTravel",
+          "y": 774,
+          "bottom": 834,
+          "h": 60,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-town-1280.png"
+    },
+    "clinic-1280": {
+      "url": "http://127.0.0.1:4210/town/clinic",
+      "title": "Town · Clinic",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1690,
+      "overflowX": false,
+      "h1": {
+        "text": "Clinic",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 814,
+        "bottom": 858,
+        "h": 44,
+        "label": "On this page"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Health",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option ui-segmented__option--checked",
+          "text": "Pounds",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Kilograms",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 26,
+      "uiBtnCount": 26,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Clinic",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Clinic",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "700",
+          "line": "28.5px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "Weight (lb) (required)",
+          "value": "",
+          "empty": true,
+          "y": 379,
+          "bottom": 429,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Measured on (required)",
+          "value": "2026-10-29",
+          "empty": false,
+          "y": 493,
+          "bottom": 545,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [
+        {
+          "tag": "ui-button",
+          "text": "Explore room",
+          "y": 814,
+          "bottom": 858,
+          "h": 44,
+          "underDock": true,
+          "shearedDock": true,
+          "shearedFrame": false
+        },
+        {
+          "tag": "button",
+          "text": "Explore room",
+          "y": 814,
+          "bottom": 858,
+          "h": 44,
+          "underDock": true,
+          "shearedDock": true,
+          "shearedFrame": false
+        },
+        {
+          "tag": "ui-button",
+          "text": "Clinic records",
+          "y": 814,
+          "bottom": 858,
+          "h": 44,
+          "underDock": true,
+          "shearedDock": true,
+          "shearedFrame": false
+        },
+        {
+          "tag": "button",
+          "text": "Clinic records",
+          "y": 814,
+          "bottom": 858,
+          "h": 44,
+          "underDock": true,
+          "shearedDock": true,
+          "shearedFrame": false
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\n\nMeasured on (required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-clinic-1280.png"
+    },
+    "pixels-year-1280": {
+      "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+      "title": "Pixels",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1854,
+      "overflowX": false,
+      "h1": {
+        "text": "Pixels",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Pixels",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Show day",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option ui-segmented__option--checked",
+          "text": "Activity",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "By app",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Thursday, Jan 1, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Friday, Jan 2, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Saturday, Jan 3, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Sunday, Jan 4, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Monday, Jan 5, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Tuesday, Jan 6, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Wednesday, Jan 7, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Thursday, Jan 8, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Friday, Jan 9, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Saturday, Jan 10, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Sunday, Jan 11, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Monday, Jan 12, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Tuesday, Jan 13, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Wednesday, Jan 14, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Thursday, Jan 15, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Friday, Jan 16, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Saturday, Jan 17, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Sunday, Jan 18, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Monday, Jan 19, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Tuesday, Jan 20, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Wednesday, Jan 21, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Thursday, Jan 22, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Friday, Jan 23, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Saturday, Jan 24, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Sunday, Jan 25, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Monday, Jan 26, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Tuesday, Jan 27, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Wednesday, Jan 28, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Thursday, Jan 29, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l3 pixel trip",
+          "text": "Friday, Jan 30, 2026, Synthetic journey 15, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l3 pixel trip",
+          "text": "Saturday, Jan 31, 2026, Synthetic journey 15, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l3 pixel trip",
+          "text": "Sunday, Feb 1, 2026, Synthetic journey 15, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l3 pixel trip",
+          "text": "Monday, Feb 2, 2026, Synthetic journey 15, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l3 pixel trip",
+          "text": "Tuesday, Feb 3, 2026, Synthetic journey 15, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l3 pixel trip",
+          "text": "Wednesday, Feb 4, 2026, Synthetic journey 15, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "l2 pixel",
+          "text": "Thursday, Feb 5, 2026, level 2",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 7,
+      "uiBtnCount": 7,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Pixels",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "year-toolbar__year",
+          "text": "2026",
+          "font": "Source Sans 3",
+          "size": "22px",
+          "weight": "650",
+          "line": "33px"
+        },
+        {
+          "tag": "form",
+          "cls": "exact-date",
+          "text": "Find a dateShow day",
+          "font": "Source Sans 3",
+          "size": "16px",
+          "weight": "400",
+          "line": "24px"
+        },
+        {
+          "tag": "div",
+          "cls": "exact-date__controls",
+          "text": "Show day",
+          "font": "Source Sans 3",
+          "size": "16px",
+          "weight": "400",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "is-today",
+          "text": "Thu, Oct 29, 2026",
+          "font": "Source Serif 4",
+          "size": "30px",
+          "weight": "550",
+          "line": "34px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Find a date",
+          "value": "2026-10-29",
+          "empty": false,
+          "y": 172,
+          "bottom": 224,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [
+        {
+          "tag": "article",
+          "text": "Town check-in · Synthetic habit 2Checked in 2026-10-29Open Town check-",
+          "y": 718,
+          "bottom": 852,
+          "h": 134,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        },
+        {
+          "tag": "a",
+          "text": "Open Town check-in · Synthetic habit 2",
+          "y": 795,
+          "bottom": 839,
+          "h": 44,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-pixels-year-1280.png"
+    },
+    "pixels-year-alt-1280": {
+      "url": "http://127.0.0.1:4210/pixels/year",
+      "title": "Vivek Panchagnula",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 800,
+      "overflowX": false,
+      "h1": null,
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 0,
+      "uiBtnCount": 0,
+      "cuts": 0,
+      "typeSample": [],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-pixels-year-alt-1280.png"
+    },
+    "travel-1280": {
+      "url": "http://127.0.0.1:4210/travel",
+      "title": "Travel · Trips",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1353,
+      "overflowX": false,
+      "h1": {
+        "text": "Trips",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Travel",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 6,
+      "uiBtnCount": 6,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title ui-page-header__title--conce",
+          "text": "Trips",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Past",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [
+        {
+          "tag": "a",
+          "text": "Oct 12 – 20, 2026No destination saved.Past74 days agoSynthetic overlap",
+          "y": 730,
+          "bottom": 885,
+          "h": 155,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nPTO off\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nPTO off\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nPTO off\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nPTO off\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-travel-1280.png"
+    },
+    "travel-trips-1280": {
+      "url": "http://127.0.0.1:4210/travel/trips",
+      "title": "Vivek Panchagnula",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 800,
+      "overflowX": false,
+      "h1": null,
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 0,
+      "uiBtnCount": 0,
+      "cuts": 0,
+      "typeSample": [],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-travel-trips-1280.png"
+    },
+    "travel-plan-1280": {
+      "url": "http://127.0.0.1:4210/travel/trips/new",
+      "title": "Travel · New trip",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1317,
+      "overflowX": false,
+      "h1": {
+        "text": "Plan a trip",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Travel",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Flight/date",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Calendar booking",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option ui-segmented__option--checked",
+          "text": "Manual",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 9,
+      "uiBtnCount": 9,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Plan a trip",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Time off",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "div",
+          "cls": "pto-dates",
+          "text": "",
+          "font": "Source Sans 3",
+          "size": "16px",
+          "weight": "400",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "input",
+          "label": "Destination city (required)",
+          "value": "",
+          "empty": true,
+          "y": 452,
+          "bottom": 502,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Departure date (required)",
+          "value": "",
+          "empty": true,
+          "y": 583,
+          "bottom": 635,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Return date (required)",
+          "value": "",
+          "empty": true,
+          "y": 583,
+          "bottom": 635,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "input",
+          "label": "Trip name (optional)",
+          "value": "",
+          "empty": true,
+          "y": 832,
+          "bottom": 882,
+          "underDock": false,
+          "clipped": true
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city (required)\n\nDeparture date (required)\n\nReturn date (required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-travel-plan-1280.png"
+    },
+    "media-now-1280": {
+      "url": "http://127.0.0.1:4210/media",
+      "title": "Media · Now",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 801,
+      "overflowX": false,
+      "h1": {
+        "text": "Now",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Media",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 6,
+      "uiBtnCount": 6,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title ui-page-header__title--conce",
+          "text": "Now",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "In progress",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Coming out",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nNow\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-media-now-1280.png"
+    },
+    "media-now-alt-1280": {
+      "url": "http://127.0.0.1:4210/media/now",
+      "title": "Vivek Panchagnula",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 800,
+      "overflowX": false,
+      "h1": null,
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 0,
+      "uiBtnCount": 0,
+      "cuts": 0,
+      "typeSample": [],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-media-now-alt-1280.png"
+    },
+    "settings-1280": {
+      "url": "http://127.0.0.1:4210/settings",
+      "title": "Settings",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 800,
+      "overflowX": false,
+      "h1": {
+        "text": "Settings",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 4,
+      "uiBtnCount": 4,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Settings",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account and security",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Preferences",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Connections",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-settings-1280.png"
+    },
+    "settings-appearance-1280": {
+      "url": "http://127.0.0.1:4210/settings/appearance",
+      "title": "Appearance · Settings",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1046,
+      "overflowX": false,
+      "h1": {
+        "text": "Appearance",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 7,
+      "uiBtnCount": 7,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Appearance",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "ui-card__title",
+          "text": "Town appearance",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "650",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "ui-card__title",
+          "text": "Interface preview",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "650",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account and security",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Preferences",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Connections",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "select",
+          "type": "select",
+          "label": "Town season",
+          "value": "automatic",
+          "empty": false,
+          "y": 308,
+          "bottom": 352,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "label": "Town sound",
+          "value": "on",
+          "empty": false,
+          "y": 313,
+          "bottom": 331,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "label": "AaSystem",
+          "value": "system",
+          "empty": false,
+          "y": 712,
+          "bottom": 730,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "label": "AaLight",
+          "value": "light",
+          "empty": false,
+          "y": 712,
+          "bottom": 730,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "label": "AaDark",
+          "value": "dark",
+          "empty": false,
+          "y": 712,
+          "bottom": 730,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "Sample field",
+          "value": "Ruled row",
+          "empty": false,
+          "y": 653,
+          "bottom": 703,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [
+        {
+          "tag": "tr",
+          "text": "ItemDayAmount",
+          "y": 773,
+          "bottom": 818,
+          "h": 46,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nBack to Hub\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\t12 Mar\t12.40\nReading lamp\t18 Mar\t8.00\nZero balance\t21 Mar\t0.00\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-settings-appearance-1280.png"
+    },
+    "settings-profile-1280": {
+      "url": "http://127.0.0.1:4210/settings/profile",
+      "title": "Profile · Settings",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 818,
+      "overflowX": false,
+      "h1": {
+        "text": "Profile",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 5,
+      "uiBtnCount": 5,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Profile",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Birthday",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account and security",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Preferences",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Connections",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Birthday",
+          "value": "",
+          "empty": true,
+          "y": 287,
+          "bottom": 339,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "label": "Show my age on Life in Pixels",
+          "value": "on",
+          "empty": false,
+          "y": 391,
+          "bottom": 411,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nBack to Hub\nProfile\nBirthday\nBirthday\n\nUsed for Life in Pixels. Only you can see the date itself.\n\nShow my age on Life in Pixels\nSave\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-settings-profile-1280.png"
+    },
+    "settings-account-1280": {
+      "url": "http://127.0.0.1:4210/settings/account",
+      "title": "Account · Settings",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1325,
+      "overflowX": false,
+      "h1": {
+        "text": "Account",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 9,
+      "uiBtnCount": 9,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Account",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account settings",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Change username",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Your data",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Sessions",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account and security",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Preferences",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Connections",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "Name",
+          "value": "Synthetic User",
+          "empty": false,
+          "y": 294,
+          "bottom": 344,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "New username",
+          "value": "",
+          "empty": true,
+          "y": 488,
+          "bottom": 538,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "password",
+          "label": "Current passphrase",
+          "value": "",
+          "empty": true,
+          "y": 610,
+          "bottom": 660,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nBack to Hub\nAccount\nAccount settings\nName\nSave name\nChange username\nNew username\n\n3–64 letters, numbers, dots, underscores, or hyphens.\n\nCurrent passphrase\nShow\n\nSave\nYour data\n\nReview the scope in Finance before downloading an unencrypted CSV.\n\nOpen activity export\nOpen holdings export\nSecurity and encrypted backups\nChange your vault passphrase, manage locks, or back up and restore encrypted data\nSessions\n\nSign out of this browser, including its other open tabs, and clear its local vault keys. Other browsers stay signed in.\n\nSign out of this browser\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-settings-account-1280.png"
+    },
+    "travel-plan-manual-1280": {
+      "url": "http://127.0.0.1:4210/travel/trips/new",
+      "title": "Travel · New trip",
+      "vw": 1280,
+      "vh": 800,
+      "scrollH": 1317,
+      "overflowX": false,
+      "h1": {
+        "text": "Plan a trip",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Travel",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Flight/date",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Calendar booking",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option ui-segmented__option--checked",
+          "text": "Manual",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 9,
+      "uiBtnCount": 9,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Plan a trip",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Time off",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "div",
+          "cls": "pto-dates",
+          "text": "",
+          "font": "Source Sans 3",
+          "size": "16px",
+          "weight": "400",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "input",
+          "label": "Destination city (required)",
+          "value": "",
+          "empty": true,
+          "y": 452,
+          "bottom": 502,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Departure date (required)",
+          "value": "",
+          "empty": true,
+          "y": 583,
+          "bottom": 635,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Return date (required)",
+          "value": "",
+          "empty": true,
+          "y": 583,
+          "bottom": 635,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "input",
+          "label": "Trip name (optional)",
+          "value": "",
+          "empty": true,
+          "y": 832,
+          "bottom": 882,
+          "underDock": false,
+          "clipped": true
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city (required)\n\nDeparture date (required)\n\nReturn date (required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel",
+      "dates": {
+        "labels": [
+          "Destination city (required)",
+          "Destination city (required)",
+          "Departure date (required)",
+          "Departure date (required)",
+          "Return date (required)",
+          "Return date (required)",
+          "Trip name (optional)",
+          "Trip name (optional)",
+          "Count selected dates as PTO",
+          ""
+        ],
+        "inputs": [
+          {
+            "type": "text",
+            "name": "city-0",
+            "id": "city-0",
+            "aria": null,
+            "label": "Destination city (required)",
+            "value": ""
+          },
+          {
+            "type": "date",
+            "name": "start",
+            "id": "ui-field-2",
+            "aria": null,
+            "label": "Departure date (required)",
+            "value": ""
+          },
+          {
+            "type": "date",
+            "name": "end",
+            "id": "ui-field-3",
+            "aria": null,
+            "label": "Return date (required)",
+            "value": ""
+          },
+          {
+            "type": "text",
+            "name": "title",
+            "id": "ui-field-4",
+            "aria": null,
+            "label": "Trip name (optional)",
+            "value": ""
+          },
+          {
+            "type": "checkbox",
+            "name": "pto",
+            "id": "",
+            "aria": null,
+            "label": "Count selected dates as PTO",
+            "value": "on"
+          }
+        ],
+        "dateLike": [
+          {
+            "tag": "HTML",
+            "text": "Travel · New trip (function () { var choice = null; try { choice = localStorage."
+          },
+          {
+            "tag": "BODY",
+            "text": "Skip to contentVHubHealthFinanceTravelMediaTownPixelsGarageTravelTrips Add Lock "
+          },
+          {
+            "tag": "DIV",
+            "text": "Trips Terminal Memories Calendar PTO ← Trips Plan a trip Flight/date Calendar bo"
+          },
+          {
+            "tag": "NG-COMPONENT",
+            "text": "Trips Terminal Memories Calendar PTO ← Trips Plan a trip Flight/date Calendar bo"
+          },
+          {
+            "tag": "DIV",
+            "text": "Trips Terminal Memories Calendar PTO ← Trips Plan a trip Flight/date Calendar bo"
+          },
+          {
+            "tag": "NG-COMPONENT",
+            "text": "← Trips Plan a trip Flight/date Calendar booking Manual Enter the dates and dest"
+          },
+          {
+            "tag": "UI-CARD",
+            "text": "Destination city (required)Departure date (required)Return date (required)Pick t"
+          },
+          {
+            "tag": "DIV",
+            "text": "Destination city (required)Departure date (required)Return date (required)Pick t"
+          },
+          {
+            "tag": "DIV",
+            "text": "Destination city (required)Departure date (required)Return date (required)Pick t"
+          },
+          {
+            "tag": "DIV",
+            "text": "Departure date (required)Return date (required)"
+          },
+          {
+            "tag": "UI-FIELD",
+            "text": "Departure date (required)"
+          },
+          {
+            "tag": "DIV",
+            "text": "Departure date (required)"
+          },
+          {
+            "tag": "DIV",
+            "text": "Departure date (required)"
+          },
+          {
+            "tag": "LABEL",
+            "text": "Departure date (required)"
+          },
+          {
+            "tag": "UI-FIELD",
+            "text": "Return date (required)"
+          },
+          {
+            "tag": "DIV",
+            "text": "Return date (required)"
+          },
+          {
+            "tag": "DIV",
+            "text": "Return date (required)"
+          },
+          {
+            "tag": "LABEL",
+            "text": "Return date (required)"
+          },
+          {
+            "tag": "P",
+            "text": "Save draft keeps a confirmed outbound leg when the return is still unknown. It d"
+          }
+        ],
+        "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city (required)\n\nDeparture date (required)\n\nReturn date (required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel"
+      }
+    },
+    "pixels-year-crop-1280": {
+      "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+      "h1": "Pixels",
+      "dockTop": null,
+      "grid": {
+        "y": 57,
+        "bottom": 1854,
+        "h": 1797,
+        "w": 1280
+      },
+      "cellCount": 420,
+      "sheared": [
+        {
+          "text": "Open Town check-in · Synthetic habit 2",
+          "y": 795,
+          "bottom": 839,
+          "h": 44
+        }
+      ],
+      "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work"
+    },
+    "login-390": {
+      "url": "http://127.0.0.1:4210/auth/login",
+      "title": "Sign in",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 844,
+      "overflowX": false,
+      "h1": {
+        "text": "Sign in",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 1,
+      "uiBtnCount": 1,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Sign in",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "Username",
+          "value": "",
+          "empty": true,
+          "y": 324,
+          "bottom": 374,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "password",
+          "label": "Vault passphrase",
+          "value": "",
+          "empty": true,
+          "y": 446,
+          "bottom": 496,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+    },
+    "finance-home-390": {
+      "url": "http://127.0.0.1:4210/finance",
+      "title": "Home · Finance",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 844,
+      "overflowX": false,
+      "h1": {
+        "text": "Home",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Finance",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty is-week-start",
+          "text": "Dec 22, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 23, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 24, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-selected is-empty",
+          "text": "Dec 25, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 26, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 27, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__day is-empty",
+          "text": "Dec 28, in 0, spent 0",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "month-plot__table-day",
+          "text": "Dec 25",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 11,
+      "uiBtnCount": 11,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Home",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Where did the month go?",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "First steps",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "charts-month-heading",
+          "text": "Spending and holdings",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [
+        {
+          "tag": "tr",
+          "text": "DatePosted inPosted spentScheduled",
+          "y": 803,
+          "bottom": 867,
+          "h": 65,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nFrom\nThrough\nOpen this range in Activity\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation.\n\nHub\nApps\nAdd\nFind\nSections"
+    },
+    "hub-390": {
+      "url": "http://127.0.0.1:4210/hub",
+      "title": "Workspace",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1867,
+      "overflowX": false,
+      "h1": {
+        "text": "Thursday, October 29",
+        "font": "Source Serif 4",
+        "size": "30px",
+        "weight": "550",
+        "line": "34px"
+      },
+      "dock": {
+        "top": 1137,
+        "bottom": 1454,
+        "h": 317,
+        "label": "Shortcuts"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Hub",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "help",
+          "text": "Keyboard shortcuts",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "more",
+          "text": "Show all 6 habits",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 11,
+      "uiBtnCount": 12,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Thursday, October 29",
+          "font": "Source Serif 4",
+          "size": "30px",
+          "weight": "550",
+          "line": "34px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Up next",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Today’s habits",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Terraria-on-Sea",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Shortcuts",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Net worth",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "28.5px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Thursday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-hub-390.png"
+    },
+    "town-390": {
+      "url": "http://127.0.0.1:4210/town",
+      "title": "Town",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1628,
+      "overflowX": false,
+      "h1": {
+        "text": "Terraria-on-Sea",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 1155,
+        "bottom": 1380,
+        "h": 225,
+        "label": "More in Town"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Town",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "today-toggle",
+          "text": "Today",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 53,
+      "uiBtnCount": 53,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Terraria-on-Sea",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Today",
+          "font": "Source Sans 3",
+          "size": "24px",
+          "weight": "700",
+          "line": "36px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Town",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "700",
+          "line": "28.5px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [
+        {
+          "tag": "li",
+          "text": "Synthetic habit 4Lv 5 · 4-day streak",
+          "y": 841,
+          "bottom": 887,
+          "h": 46,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        },
+        {
+          "tag": "ui-button",
+          "text": "Synthetic habit 4Lv 5 · 4-day streak",
+          "y": 841,
+          "bottom": 887,
+          "h": 46,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        },
+        {
+          "tag": "button",
+          "text": "Synthetic habit 4Lv 5 · 4-day streak",
+          "y": 841,
+          "bottom": 887,
+          "h": 46,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        },
+        {
+          "tag": "li",
+          "text": "Synthetic habit 5Lv 5 · 3-day streak",
+          "y": 841,
+          "bottom": 887,
+          "h": 46,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        },
+        {
+          "tag": "ui-button",
+          "text": "Synthetic habit 5Lv 5 · 3-day streak",
+          "y": 841,
+          "bottom": 887,
+          "h": 46,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        },
+        {
+          "tag": "button",
+          "text": "Synthetic habit 5Lv 5 · 3-day streak",
+          "y": 841,
+          "bottom": 887,
+          "h": 46,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-town-390.png"
+    },
+    "clinic-390": {
+      "url": "http://127.0.0.1:4210/town/clinic",
+      "title": "Town · Clinic",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1979,
+      "overflowX": false,
+      "h1": {
+        "text": "Clinic",
+        "font": "Source Sans 3",
+        "size": "21.6px",
+        "weight": "650",
+        "line": "25.92px"
+      },
+      "dock": {
+        "top": 731,
+        "bottom": 775,
+        "h": 44,
+        "label": "On this page"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Health",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option ui-segmented__option--checked",
+          "text": "Pounds",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Kilograms",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "piece",
+          "text": "Reception",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "piece",
+          "text": "Weight station",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "piece",
+          "text": "Heart rate station",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 26,
+      "uiBtnCount": 26,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Clinic",
+          "font": "Source Sans 3",
+          "size": "21.6px",
+          "weight": "650",
+          "line": "25.92px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Clinic",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "700",
+          "line": "28.5px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "Weight (lb) (required)",
+          "value": "",
+          "empty": true,
+          "y": 344,
+          "bottom": 394,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Measured on (required)",
+          "value": "2026-10-29",
+          "empty": false,
+          "y": 434,
+          "bottom": 486,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\nMeasured on (required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-clinic-390.png"
+    },
+    "pixels-year-390": {
+      "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+      "title": "Pixels",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 2109,
+      "overflowX": false,
+      "h1": {
+        "text": "Pixels",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Pixels",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Show day",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Back to year",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Thursday, Oct 1, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Friday, Oct 2, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Saturday, Oct 3, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sunday, Oct 4, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Monday, Oct 5, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Tuesday, Oct 6, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Wednesday, Oct 7, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Thursday, Oct 8, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Friday, Oct 9, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Saturday, Oct 10, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sunday, Oct 11, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Monday, Oct 12, 2026, Synthetic overlap or planned 0, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Tuesday, Oct 13, 2026, Synthetic overlap or planned 0, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Wednesday, Oct 14, 2026, Synthetic overlap or planned 0, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Thursday, Oct 15, 2026, Synthetic overlap or planned 1, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Friday, Oct 16, 2026, Synthetic overlap or planned 1, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Saturday, Oct 17, 2026, Synthetic overlap or planned 1, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sunday, Oct 18, 2026, Synthetic overlap or planned 1, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Monday, Oct 19, 2026, Synthetic overlap or planned 0, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Tuesday, Oct 20, 2026, Synthetic overlap or planned 0, level 3",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Wednesday, Oct 21, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Thursday, Oct 22, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Friday, Oct 23, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Saturday, Oct 24, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sunday, Oct 25, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Monday, Oct 26, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Tuesday, Oct 27, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Wednesday, Oct 28, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Thursday, Oct 29, 2026, level 2",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Friday, Oct 30, 2026",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Saturday, Oct 31, 2026",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "close",
+          "text": "Close",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 7,
+      "uiBtnCount": 7,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Pixels",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "year-toolbar__year",
+          "text": "2026",
+          "font": "Source Sans 3",
+          "size": "22px",
+          "weight": "650",
+          "line": "33px"
+        },
+        {
+          "tag": "form",
+          "cls": "exact-date",
+          "text": "Find a dateShow day",
+          "font": "Source Sans 3",
+          "size": "16px",
+          "weight": "400",
+          "line": "24px"
+        },
+        {
+          "tag": "div",
+          "cls": "exact-date__controls",
+          "text": "Show day",
+          "font": "Source Sans 3",
+          "size": "16px",
+          "weight": "400",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "is-today",
+          "text": "Thu, Oct 29, 2026",
+          "font": "Source Serif 4",
+          "size": "30px",
+          "weight": "550",
+          "line": "34px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Find a date",
+          "value": "2026-10-29",
+          "empty": false,
+          "y": 55,
+          "bottom": 107,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "select",
+          "type": "select",
+          "label": "Month view",
+          "value": "10",
+          "empty": false,
+          "y": 115,
+          "bottom": 159,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [
+        {
+          "tag": "li",
+          "text": "Town check-in · Synthetic habit 3",
+          "y": 774,
+          "bottom": 818,
+          "h": 44,
+          "underDock": true,
+          "shearedDock": true,
+          "shearedFrame": false
+        },
+        {
+          "tag": "a",
+          "text": "Town check-in · Synthetic habit 3",
+          "y": 774,
+          "bottom": 818,
+          "h": 44,
+          "underDock": true,
+          "shearedDock": true,
+          "shearedFrame": false
+        },
+        {
+          "tag": "li",
+          "text": "Town check-in · Synthetic habit 5",
+          "y": 822,
+          "bottom": 866,
+          "h": 44,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        },
+        {
+          "tag": "a",
+          "text": "Town check-in · Synthetic habit 5",
+          "y": 822,
+          "bottom": 866,
+          "h": 44,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-pixels-year-390.png"
+    },
+    "pixels-year-alt-390": {
+      "url": "http://127.0.0.1:4210/pixels/year",
+      "title": "Vivek Panchagnula",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 844,
+      "overflowX": false,
+      "h1": null,
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 0,
+      "uiBtnCount": 0,
+      "cuts": 0,
+      "typeSample": [],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-pixels-year-alt-390.png"
+    },
+    "travel-390": {
+      "url": "http://127.0.0.1:4210/travel",
+      "title": "Travel · Trips",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1933,
+      "overflowX": false,
+      "h1": {
+        "text": "Trips",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Travel",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 6,
+      "uiBtnCount": 6,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title ui-page-header__title--conce",
+          "text": "Trips",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Past",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-travel-390.png"
+    },
+    "travel-trips-390": {
+      "url": "http://127.0.0.1:4210/travel/trips",
+      "title": "Vivek Panchagnula",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 844,
+      "overflowX": false,
+      "h1": null,
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 0,
+      "uiBtnCount": 0,
+      "cuts": 0,
+      "typeSample": [],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-travel-trips-390.png"
+    },
+    "travel-plan-390": {
+      "url": "http://127.0.0.1:4210/travel/trips/new",
+      "title": "Travel · New trip",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1668,
+      "overflowX": false,
+      "h1": {
+        "text": "Plan a trip",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Travel",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Flight/date",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Calendar booking",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option ui-segmented__option--checked",
+          "text": "Manual",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 9,
+      "uiBtnCount": 9,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Plan a trip",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Time off",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "div",
+          "cls": "pto-dates",
+          "text": "",
+          "font": "Source Sans 3",
+          "size": "16px",
+          "weight": "400",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "input",
+          "label": "Destination city (required)",
+          "value": "",
+          "empty": true,
+          "y": 436,
+          "bottom": 486,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Departure date (required)",
+          "value": "",
+          "empty": true,
+          "y": 567,
+          "bottom": 619,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Return date (required)",
+          "value": "",
+          "empty": true,
+          "y": 699,
+          "bottom": 751,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city (required)\n\nDeparture date (required)\n\nReturn date (required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-travel-plan-390.png"
+    },
+    "media-now-390": {
+      "url": "http://127.0.0.1:4210/media",
+      "title": "Media · Now",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1005,
+      "overflowX": false,
+      "h1": {
+        "text": "Now",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Media",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 6,
+      "uiBtnCount": 6,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title ui-page-header__title--conce",
+          "text": "Now",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "In progress",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Coming out",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit\n\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-media-now-390.png"
+    },
+    "media-now-alt-390": {
+      "url": "http://127.0.0.1:4210/media/now",
+      "title": "Vivek Panchagnula",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 844,
+      "overflowX": false,
+      "h1": null,
+      "dock": null,
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 0,
+      "uiBtnCount": 0,
+      "cuts": 0,
+      "typeSample": [],
+      "emptyFields": [],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-media-now-alt-390.png"
+    },
+    "settings-390": {
+      "url": "http://127.0.0.1:4210/settings",
+      "title": "Settings",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1309,
+      "overflowX": false,
+      "h1": {
+        "text": "Settings",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 4,
+      "uiBtnCount": 4,
+      "cuts": 1,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Settings",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account and security",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Preferences",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Connections",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [],
+      "lastRows": [
+        {
+          "tag": "li",
+          "text": "Flight schedulesNo key configured",
+          "y": 769,
+          "bottom": 834,
+          "h": 65,
+          "underDock": true,
+          "shearedDock": true,
+          "shearedFrame": false
+        },
+        {
+          "tag": "a",
+          "text": "Flight schedules",
+          "y": 769,
+          "bottom": 833,
+          "h": 64,
+          "underDock": true,
+          "shearedDock": true,
+          "shearedFrame": false
+        },
+        {
+          "tag": "li",
+          "text": "Calendar subscriptionsNone",
+          "y": 834,
+          "bottom": 899,
+          "h": 65,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        },
+        {
+          "tag": "a",
+          "text": "Calendar subscriptions",
+          "y": 834,
+          "bottom": 898,
+          "h": 64,
+          "underDock": false,
+          "shearedDock": false,
+          "shearedFrame": true
+        }
+      ],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nApps\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-settings-390.png"
+    },
+    "settings-appearance-390": {
+      "url": "http://127.0.0.1:4210/settings/appearance",
+      "title": "Appearance · Settings",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 2055,
+      "overflowX": false,
+      "h1": {
+        "text": "Appearance",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 7,
+      "uiBtnCount": 7,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Appearance",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "ui-card__title",
+          "text": "Town appearance",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "650",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "ui-card__title",
+          "text": "Interface preview",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "650",
+          "line": "28.5px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account and security",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Preferences",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Connections",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "select",
+          "type": "select",
+          "label": "Town season",
+          "value": "automatic",
+          "empty": false,
+          "y": 292,
+          "bottom": 336,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "label": "Town sound",
+          "value": "on",
+          "empty": false,
+          "y": 297,
+          "bottom": 315,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "label": "AaSystem",
+          "value": "system",
+          "empty": false,
+          "y": 688,
+          "bottom": 706,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "label": "AaLight",
+          "value": "light",
+          "empty": false,
+          "y": 688,
+          "bottom": 706,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "label": "AaDark",
+          "value": "dark",
+          "empty": false,
+          "y": 748,
+          "bottom": 766,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nApps\nsynthetic\nBack to Hub\n← Settings\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\n12 Mar\n12.40\nReading lamp\n18 Mar\n8.00\nZero balance\n21 Mar\n0.00\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-settings-appearance-390.png"
+    },
+    "settings-profile-390": {
+      "url": "http://127.0.0.1:4210/settings/profile",
+      "title": "Profile · Settings",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 844,
+      "overflowX": false,
+      "h1": {
+        "text": "Profile",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 5,
+      "uiBtnCount": 5,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Profile",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Birthday",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account and security",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Preferences",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Connections",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Birthday",
+          "value": "",
+          "empty": true,
+          "y": 271,
+          "bottom": 323,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "label": "Show my age on Life in Pixels",
+          "value": "on",
+          "empty": false,
+          "y": 375,
+          "bottom": 395,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nApps\nsynthetic\nBack to Hub\n← Settings\nProfile\nBirthday\nBirthday\n\nUsed for Life in Pixels. Only you can see the date itself.\n\nShow my age on Life in Pixels\nSave\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-settings-profile-390.png"
+    },
+    "settings-account-390": {
+      "url": "http://127.0.0.1:4210/settings/account",
+      "title": "Account · Settings",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1609,
+      "overflowX": false,
+      "h1": {
+        "text": "Account",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 9,
+      "uiBtnCount": 9,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "",
+          "text": "Account",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account settings",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Change username",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Your data",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Sessions",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Account and security",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Preferences",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Connections",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "Name",
+          "value": "Synthetic User",
+          "empty": false,
+          "y": 278,
+          "bottom": 328,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "text",
+          "label": "New username",
+          "value": "",
+          "empty": true,
+          "y": 472,
+          "bottom": 522,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "password",
+          "label": "Current passphrase",
+          "value": "",
+          "empty": true,
+          "y": 594,
+          "bottom": 644,
+          "underDock": false,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nApps\nsynthetic\nBack to Hub\n← Settings\nAccount\nAccount settings\nName\nSave name\nChange username\nNew username\n\n3–64 letters, numbers, dots, underscores, or hyphens.\n\nCurrent passphrase\nShow\n\nSave\nYour data\n\nReview the scope in Finance before downloading an unencrypted CSV.\n\nOpen activity export\nOpen holdings export\nSecurity and encrypted backups\nChange your vault passphrase, manage locks, or back up and restore encrypted data\nSessions\n\nSign out of this browser, including its other open tabs, and clear its local vault keys. Other browsers stay signed in.\n\nSign out of this browser\nHub\nApps\nAdd\nFind\nSections",
+      "shot": "/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-apps/strict-b-settings-account-390.png"
+    },
+    "travel-plan-manual-390": {
+      "url": "http://127.0.0.1:4210/travel/trips/new",
+      "title": "Travel · New trip",
+      "vw": 390,
+      "vh": 844,
+      "scrollH": 1728,
+      "overflowX": false,
+      "h1": {
+        "text": "Plan a trip",
+        "font": "Source Sans 3",
+        "size": "26px",
+        "weight": "650",
+        "line": "32px"
+      },
+      "dock": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57,
+        "label": "Phone"
+      },
+      "nativeBtn": [],
+      "nativeButtonsNoUi": [
+        {
+          "tag": "button",
+          "cls": "app-switcher__toggle",
+          "text": "Switch apps and destinations. Current app Travel",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Flight/date",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option",
+          "text": "Calendar booking",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "ui-segmented__option ui-segmented__option--checked",
+          "text": "Manual",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Apps",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Add",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Find",
+          "inUi": false
+        },
+        {
+          "tag": "button",
+          "cls": "",
+          "text": "Sections",
+          "inUi": false
+        }
+      ],
+      "localActionCount": 0,
+      "localActionVisible": [],
+      "uiButtonCount": 9,
+      "uiBtnCount": 9,
+      "cuts": 0,
+      "typeSample": [
+        {
+          "tag": "h1",
+          "cls": "ui-page-header__title",
+          "text": "Plan a trip",
+          "font": "Source Sans 3",
+          "size": "26px",
+          "weight": "650",
+          "line": "32px"
+        },
+        {
+          "tag": "h2",
+          "cls": "",
+          "text": "Time off",
+          "font": "Source Sans 3",
+          "size": "19px",
+          "weight": "600",
+          "line": "24px"
+        },
+        {
+          "tag": "div",
+          "cls": "pto-dates",
+          "text": "",
+          "font": "Source Sans 3",
+          "size": "16px",
+          "weight": "400",
+          "line": "24px"
+        }
+      ],
+      "emptyFields": [
+        {
+          "tag": "input",
+          "type": "input",
+          "label": "Destination city",
+          "value": "",
+          "empty": true,
+          "y": 456,
+          "bottom": 506,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Departure date",
+          "value": "",
+          "empty": true,
+          "y": 607,
+          "bottom": 659,
+          "underDock": false,
+          "clipped": false
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "label": "Return date",
+          "value": "",
+          "empty": true,
+          "y": 759,
+          "bottom": 811,
+          "underDock": true,
+          "clipped": false
+        }
+      ],
+      "lastRows": [],
+      "overlayText": "",
+      "errorOverlay": false,
+      "bodyText": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nHub\nApps\nAdd\nFind\nSections",
+      "dates": {
+        "labels": [
+          "Destination city (required)",
+          "Destination city",
+          "Departure date (required)",
+          "Departure date",
+          "Return date (required)",
+          "Return date",
+          "Trip name (optional)",
+          "Trip name (optional)",
+          "Count selected dates as PTO",
+          ""
+        ],
+        "inputs": [
+          {
+            "type": "text",
+            "name": "city-0",
+            "id": "city-0",
+            "aria": null,
+            "label": "Destination city",
+            "value": ""
+          },
+          {
+            "type": "date",
+            "name": "start",
+            "id": "ui-field-2",
+            "aria": null,
+            "label": "Departure date",
+            "value": ""
+          },
+          {
+            "type": "date",
+            "name": "end",
+            "id": "ui-field-3",
+            "aria": null,
+            "label": "Return date",
+            "value": ""
+          },
+          {
+            "type": "text",
+            "name": "title",
+            "id": "ui-field-4",
+            "aria": null,
+            "label": "Trip name (optional)",
+            "value": ""
+          },
+          {
+            "type": "checkbox",
+            "name": "pto",
+            "id": "",
+            "aria": null,
+            "label": "Count selected dates as PTO",
+            "value": "on"
+          }
+        ],
+        "dateLike": [
+          {
+            "tag": "HTML",
+            "text": "Travel · New trip (function () { var choice = null; try { choice = localStorage."
+          },
+          {
+            "tag": "BODY",
+            "text": "Skip to contentVHubHealthFinanceTravelMediaTownPixelsGarageTravelTrips Add Lock "
+          },
+          {
+            "tag": "DIV",
+            "text": "Trips Terminal Memories Calendar PTO ← Trips Plan a trip Flight/date Calendar bo"
+          },
+          {
+            "tag": "NG-COMPONENT",
+            "text": "Trips Terminal Memories Calendar PTO ← Trips Plan a trip Flight/date Calendar bo"
+          },
+          {
+            "tag": "DIV",
+            "text": "Trips Terminal Memories Calendar PTO ← Trips Plan a trip Flight/date Calendar bo"
+          },
+          {
+            "tag": "NG-COMPONENT",
+            "text": "← Trips Plan a trip Flight/date Calendar booking Manual Enter the dates and dest"
+          },
+          {
+            "tag": "UI-CARD",
+            "text": "Destination city (required)Departure date (required)Return date (required)Pick t"
+          },
+          {
+            "tag": "DIV",
+            "text": "Destination city (required)Departure date (required)Return date (required)Pick t"
+          },
+          {
+            "tag": "DIV",
+            "text": "Destination city (required)Departure date (required)Return date (required)Pick t"
+          },
+          {
+            "tag": "DIV",
+            "text": "Departure date (required)Return date (required)"
+          },
+          {
+            "tag": "UI-FIELD",
+            "text": "Departure date (required)"
+          },
+          {
+            "tag": "DIV",
+            "text": "Departure date (required)"
+          },
+          {
+            "tag": "DIV",
+            "text": "Departure date (required)"
+          },
+          {
+            "tag": "LABEL",
+            "text": "Departure date"
+          },
+          {
+            "tag": "UI-FIELD",
+            "text": "Return date (required)"
+          },
+          {
+            "tag": "DIV",
+            "text": "Return date (required)"
+          },
+          {
+            "tag": "DIV",
+            "text": "Return date (required)"
+          },
+          {
+            "tag": "LABEL",
+            "text": "Return date"
+          },
+          {
+            "tag": "P",
+            "text": "Save draft keeps a confirmed outbound leg when the return is still unknown. It d"
+          }
+        ],
+        "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nHub\nApps\nAdd\nFind\nSections"
+      }
+    },
+    "pixels-year-crop-390": {
+      "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+      "h1": "Pixels",
+      "dockTop": 787,
+      "grid": {
+        "y": -102,
+        "bottom": 1794,
+        "h": 1896,
+        "w": 390
+      },
+      "cellCount": 49,
+      "sheared": [
+        {
+          "text": "Town check-in · Synthetic habit 3",
+          "y": 774,
+          "bottom": 818,
+          "h": 44
+        },
+        {
+          "text": "Town check-in · Synthetic habit 5",
+          "y": 822,
+          "bottom": 866,
+          "h": 44
+        }
+      ],
+      "text": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earl"
+    }
+  },
+  "unlock-1280": {
+    "ok": false,
+    "published": null,
+    "url": "http://127.0.0.1:4210/finance",
+    "waitedMs": 60056,
+    "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Schedul"
+  },
+  "unlock-390": {
+    "ok": false,
+    "published": null,
+    "url": "http://127.0.0.1:4210/finance",
+    "waitedMs": 60375,
+    "snippet": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled"
+  }
+}

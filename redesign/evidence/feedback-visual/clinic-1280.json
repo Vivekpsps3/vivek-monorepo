@@ -1,0 +1,39 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "title": "Town · Clinic",
+  "h1": "Clinic",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Clinic"
+  },
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nMeasured on\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nLast observation · Weight · 168.4 lb · 2026-12-25\n\nMeasured on 2026-12-25\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nMeasurements\nWeight\n\nLatest · Weight · 168.4 lb · 2026-12-25\n\nWeight · 168.4 lb · 2026-12-25\nWeight · 168.4 lb · 2026-12-25\nEdit\nDelete\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 856,
+        "y": 72,
+        "w": 400,
+        "h": 8,
+        "top": 72,
+        "bottom": 80,
+        "left": 856,
+        "right": 1256
+      }
+    }
+  ],
+  "clipped": [],
+  "dockCovered": [],
+  "toastCovered": [],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 1280,
+  "vh": 800
+}

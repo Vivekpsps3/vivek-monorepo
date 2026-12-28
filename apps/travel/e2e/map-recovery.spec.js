@@ -2,7 +2,7 @@ import { chooseColorTheme } from '../../../tests/e2e/user-menu.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '../../../tests/e2e/fixtures';
-import { openTripAdd, openTripFromList, ptoOption, runRowAction } from './dates.mjs';
+import { openTripAdd, openTripFromList, openTripMap, ptoOption, runRowAction } from './dates.mjs';
 import AxeBuilder from '@axe-core/playwright';
 
 const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64');
@@ -53,7 +53,7 @@ for (const [width, theme] of [[390, 'light']]) test.describe(`map recovery at ${
       ? route.abort('failed') : route.fulfill({ contentType: 'image/png', body: tile }));
     await page.goto('/travel/trips/' + trip.id + '?private=never-send-to-tiles');
     await chooseColorTheme(page, theme);
-    await page.getByRole('button', { name: 'Show map', exact: true }).click();
+    await openTripMap(page);
     const map = mapRegion(page);
     await expect(map.getByRole('button', { name: 'Retry map' })).toBeVisible();
     await map.getByRole('button', { name: 'Show on map' }).click();
@@ -87,7 +87,7 @@ for (const [width, theme] of [[390, 'light']]) test.describe(`map recovery at ${
     await page.route(tileUrl, route => route.fulfill({ contentType: 'image/png', body: tile }));
     await page.goto('/travel/trips/' + trip.id);
     await chooseColorTheme(page, theme);
-    await page.getByRole('button', { name: 'Show map', exact: true }).click();
+    await openTripMap(page);
     const map = mapRegion(page);
     await expect(map.getByRole('status')).toContainText('Map ready', { timeout: 3000 });
     const zooms = () => map.locator('.leaflet-tile[src]').evaluateAll(images => [...new Set(images.map(image => Number(new URL(image.src).pathname.split('/')[1])))].sort((a, b) => a - b));
@@ -97,9 +97,11 @@ for (const [width, theme] of [[390, 'light']]) test.describe(`map recovery at ${
     await expect.poll(zooms).toEqual([13]);
     const oldCanvas = await map.locator('.map-canvas').elementHandle();
     for (let visit = 0; visit < 3; visit++) {
-      await page.getByRole('button', { name: 'Hide map', exact: true }).click();
+      const hide = page.getByRole('button', { name: 'Hide map', exact: true });
+      if (await hide.isVisible()) await hide.click();
+      else await page.getByRole('button', { name: 'List', exact: true }).click();
       await expect(map).toHaveCount(0);
-      await page.getByRole('button', { name: 'Show map', exact: true }).click();
+      await openTripMap(page);
       await expect(map.locator('.leaflet-tile-pane')).toHaveCount(1);
       await expect(map.locator('.leaflet-interactive')).toHaveCount(1);
       await expect(map.getByRole('status')).toContainText('Map ready');
@@ -108,7 +110,9 @@ for (const [width, theme] of [[390, 'light']]) test.describe(`map recovery at ${
     await page.getByRole('navigation', { name: 'Travel sections', exact: true }).getByRole('link', { name: 'Trips', exact: true }).click();
     await expect(page.locator('.leaflet-container')).toHaveCount(0);
     await openTripFromList(page, 'Map recovery trip');
-    await expect(page.getByRole('button', { name: 'Show map', exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'Show map', exact: true }).or(page.getByRole('button', { name: 'Map', exact: true })),
+    ).toBeVisible();
     await expect(page.locator('.leaflet-container')).toHaveCount(0);
     await clean();
   });
@@ -121,7 +125,7 @@ for (const [width, theme] of [[390, 'light']]) test.describe(`map recovery at ${
       return route.fulfill({ contentType: 'image/png', body: tile });
     });
     await page.goto('/travel/trips/' + trip.id);
-    await page.getByRole('button', { name: 'Show map', exact: true }).click();
+    await openTripMap(page);
     const map = mapRegion(page);
     await expect(map.getByRole('button', { name: 'Retry map' })).toBeVisible();
     await openTripAdd(page, 'Note');
@@ -147,10 +151,12 @@ for (const [width, theme] of [[390, 'light']]) test.describe(`map recovery at ${
     });
     await page.goto('/travel/trips/' + trip.id);
     await chooseColorTheme(page, theme);
-    await page.getByRole('button', { name: 'Show map', exact: true }).click();
+    await openTripMap(page);
     await expect(mapRegion(page).getByText('Location has not been chosen.', { exact: true })).toBeVisible();
     await expect(mapRegion(page).locator('.leaflet-interactive')).toHaveCount(0);
     expect(tiles).toBe(0);
+    const list = page.getByRole('button', { name: 'List', exact: true });
+    if (await list.isVisible()) await list.click();
     await runRowAction(page.locator('article').filter({ hasText: 'Springfield' }).first(), 'Choose location');
     const dialog = page.getByRole('dialog', { name: 'Choose location', exact: true });
     const query = dialog.getByLabel('Place search');
@@ -179,6 +185,7 @@ for (const [width, theme] of [[390, 'light']]) test.describe(`map recovery at ${
     expect(before.stays[0].lat).toBeNull();
     await dialog.getByRole('button', { name: 'Springfield, Australia', exact: true }).click();
     await expect(dialog).toHaveCount(0);
+    await openTripMap(page);
     await expect(mapRegion(page).locator('.leaflet-interactive')).toHaveCount(1);
     await expect.poll(() => tiles).toBeGreaterThan(0);
     const after = await (await request.get('/travel/api/trips/' + trip.id)).json();
@@ -200,6 +207,8 @@ test('changing a place query cancels the old request and cannot select an obsole
     if (old) finished();
   });
   await page.goto('/travel/trips/' + trip.id);
+  const list = page.getByRole('button', { name: 'List', exact: true });
+  if (await list.isVisible()) await list.click();
   await runRowAction(page.locator('article').filter({ hasText: 'Zero Island' }).first(), 'Choose location');
   const dialog = page.getByRole('dialog', { name: 'Choose location', exact: true });
   await dialog.getByLabel('Place search').fill('Old city');
@@ -229,11 +238,12 @@ test('multiple places retain literal labels and selected-place focus after resiz
   const clean = await observeSecurity(page);
   await page.route(tileUrl, route => route.fulfill({ contentType: 'image/png', body: tile }));
   await page.goto('/travel/trips/' + trip.id);
-  await page.getByRole('button', { name: 'Show map', exact: true }).click();
+  await openTripMap(page);
   const map = mapRegion(page);
   await expect(map.locator('.leaflet-interactive')).toHaveCount(2);
   await expect(map.getByRole('status')).toContainText('2 chosen locations');
   await page.setViewportSize({ width: 390, height: 900 });
+  await openTripMap(page);
   await map.getByRole('button', { name: 'Show on map' }).nth(1).click();
   await expect(map.locator('.map-canvas')).toBeFocused();
   await expect(map.locator('.leaflet-popup-content')).toHaveText(label);
@@ -252,7 +262,7 @@ test('missing map module reload protects unsaved PTO and works after the module 
   await page.route('**/' + chunks[0], route => missing ? route.abort('failed') : route.continue());
   await page.route(tileUrl, route => route.fulfill({ contentType: 'image/png', body: tile }));
   await page.goto('/travel/trips/' + trip.id);
-  await page.getByRole('button', { name: 'Show map', exact: true }).click();
+  await openTripMap(page);
   await expect(mapRegion(page).getByRole('status')).toContainText('The map could not start');
   await expect(mapRegion(page).getByRole('link', { name: 'Open map', exact: false })).toBeVisible();
   await page.getByText('PTO · 3 days', { exact: true }).click();
@@ -268,7 +278,7 @@ test('missing map module reload protects unsaved PTO and works after the module 
   missing = false;
   page.once('dialog', dialog => dialog.accept());
   await mapRegion(page).getByRole('button', { name: 'Reload map page' }).click();
-  await page.getByRole('button', { name: 'Show map', exact: true }).click();
+  await openTripMap(page);
   await expect(mapRegion(page).getByRole('status')).toContainText('Map ready');
   await expect(page.getByRole('heading', { name: 'Map recovery trip', exact: true })).toBeVisible();
 });

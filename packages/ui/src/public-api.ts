@@ -20,6 +20,12 @@ export { UiSkeletonComponent, type UiSkeletonVariant } from './ui-skeleton/ui-sk
 export { UiDataTableComponent } from './ui-data-table/ui-data-table.component';
 export { UiDialogComponent } from './ui-dialog/ui-dialog.component';
 export {
+  beginOverlayPrivacyCut,
+  cutOpenOverlays,
+  endOverlayPrivacyCut,
+  overlayPrivacyCutActive,
+} from './overlay-motion';
+export {
   chartColorAt,
   chartSliceBorder,
   chartTextMuted,
@@ -99,5 +105,5 @@ export {
   type PixelApp,
   type SundayWeekScore,
 } from '../pixels/pixels-score';
-export { ReturnContext, currentVaultReturn, isHealthEntryId, isReturnDate, isReturnTarget, returnPath, vaultReturnQuery, vaultSetupHref, vaultUnlockHref } from './return-context';
+export { ReturnContext, currentVaultReturn, isGarageVehicleId, isHealthEntryId, isReturnDate, isReturnTarget, returnPath, vaultReturnQuery, vaultSetupHref, vaultUnlockHref } from './return-context';
 export { ReturnLinkDirective } from './ui-page-header/return-link.directive';

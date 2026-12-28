@@ -18,7 +18,7 @@ for (const width of [390, 1280]) for (const theme of ['light', 'dark']) {
       const dialog = page.getByRole('dialog', { name: 'Add bill', exact: true });
       const name = dialog.getByLabel('Name', { exact: true });
       await expect(name).toBeFocused();
-      if (motion === 'reduce') await expect(dialog).toHaveCSS('animation-name', 'none');
+      if (motion === 'reduce' || width === 390) await expect(dialog).toHaveCSS('animation-name', 'none');
       else await expect(dialog).toHaveCSS('animation-name', /ui-dialog-in$/);
       const cancel = dialog.getByRole('button', { name: 'Cancel', exact: true });
       await cancel.focus();

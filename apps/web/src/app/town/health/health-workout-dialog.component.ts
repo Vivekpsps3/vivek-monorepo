@@ -67,6 +67,7 @@ interface FloorLineView {
 })
 export class HealthWorkoutDialogComponent {
   readonly open = input(false);
+  readonly cut = input(false);
   readonly today = input.required<string>();
   readonly units = input.required<HealthUnits>();
   readonly draft = input<WorkoutDraft>(emptyWorkoutDraft('exercise', ''));
@@ -188,6 +189,12 @@ export class HealthWorkoutDialogComponent {
 
   protected openPreview(): string {
     return openCanonicalPreview(this.local(), this.units());
+  }
+
+  protected previousSet(): string {
+    const sets = this.local().sets;
+    if (!sets.length) return '';
+    return formatEnteredSet(sets[sets.length - 1], sets.length - 1, this.units());
   }
 
   protected loggedOn(): string {

@@ -1,0 +1,81 @@
+{
+  "url": "http://127.0.0.1:4210/auth/login",
+  "title": "Sign in",
+  "h1": "Sign in",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Sign in"
+  },
+  "text": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account",
+  "cutCount": 1,
+  "cuts": [
+    {
+      "box": {
+        "x": 16,
+        "y": 124,
+        "w": 10,
+        "h": 11,
+        "top": 124,
+        "bottom": 135,
+        "left": 16,
+        "right": 26
+      },
+      "html": "<span _ngcontent-ng-c965450924=\"\" aria-hidden=\"true\" class=\"soundings-cut\"></span>"
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 37,
+        "y": 548,
+        "w": 316,
+        "h": 8,
+        "top": 548,
+        "bottom": 556,
+        "left": 37,
+        "right": 353
+      }
+    },
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "",
+      "action": "Account",
+      "actionBox": {
+        "x": 16,
+        "y": 24,
+        "w": 48,
+        "h": 44,
+        "top": 24,
+        "bottom": 68,
+        "left": 16,
+        "right": 64
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

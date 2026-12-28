@@ -9,7 +9,7 @@ Use the map below to find the owner; read linked detail only when the task needs
 | Encrypted Finance, accounting, import | [Finance](apps/finance/AGENTS.md) |
 | Trips and PTO | [Travel](apps/travel/AGENTS.md) |
 | Media catalog and journal | [Media](apps/media/AGENTS.md) |
-| Shell, Hub, search, Town, World, Pixels | [Web](apps/web/AGENTS.md) |
+| Shell, Hub, search, Town, World, Pixels, Garage | [Web](apps/web/AGENTS.md) |
 | Identity, database, server composition | [Server](apps/server/AGENTS.md) |
 | Public pages | [Site](apps/site/AGENTS.md) |
 | Reusable UI and browser utilities | [Packages](packages/AGENTS.md) |

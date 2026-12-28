@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "start": "ng serve web --configuration development",
+    "gallery": "ng serve gallery --port 4300",
     "build": "ng build web --configuration production",
     "test:finance": "SUITE_TEST_PROJECT=finance-app ng test finance-app",
     "test:site": "SUITE_TEST_PROJECT=personal-website ng test personal-website",

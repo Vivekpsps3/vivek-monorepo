@@ -98,10 +98,10 @@ test('turning automatic checks off persists for this user and the next unlock se
   page.on('request', onRequest);
 
   const menu = await openUserMenu(page);
-  const toggle = menu.getByRole('menuitemcheckbox', { name: 'Check prices when I unlock' });
-  await expect(toggle).toHaveAttribute('aria-checked', 'true');
+  const toggle = menu.getByRole('button', { name: 'Check prices when I unlock' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await expect(menu).toBeVisible();
   await expect.poll(() => page.evaluate(() => localStorage.getItem('finance-auto-price-check:987'))).toBe('off');
   await page.keyboard.press('Escape');
@@ -142,11 +142,11 @@ test('a blocked Home opt-out stays off through lock and can be saved without che
   const banner = page.locator('.market-banner').filter({ hasText: warning });
   await expect(banner).toBeVisible();
   const menu = await openUserMenu(page);
-  const toggle = menu.getByRole('menuitemcheckbox', { name: 'Check prices when I unlock' });
-  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  const toggle = menu.getByRole('button', { name: 'Check prices when I unlock' });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await expect(menu).toContainText(warning);
   await menu.getByRole('button', { name: 'Retry preference' }).click();
-  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
   await menu.getByRole('button', { name: 'Lock Finance', exact: true }).click();
   await page.getByRole('textbox', { name: 'Vault passphrase', exact: true }).fill(PASSPHRASE);
   await page.getByRole('button', { name: 'Unlock', exact: true }).click();
@@ -183,20 +183,20 @@ for (const viewport of VIEWPORTS) {
       await expect(page.locator('.price-notice')).toHaveCount(0);
 
       let menu = await openUserMenu(page);
-      const toggle = menu.getByRole('menuitemcheckbox', { name: 'Check prices when I unlock' });
+      const toggle = menu.getByRole('button', { name: 'Check prices when I unlock' });
       await toggle.focus();
-      await expect(toggle).toHaveAttribute('aria-checked', 'true');
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
       await expect(toggle.locator('ui-icon')).toHaveCount(1);
       await page.keyboard.press('Space');
       await expect(menu).toBeVisible();
-      await expect(toggle).toHaveAttribute('aria-checked', 'false');
+      await expect(toggle).toHaveAttribute('aria-pressed', 'false');
       await expect(toggle.locator('ui-icon')).toHaveCount(0);
       await page.keyboard.press('Space');
       await expect(menu).toBeVisible();
-      await expect(toggle).toHaveAttribute('aria-checked', 'true');
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
       await expect(toggle.locator('ui-icon')).toHaveCount(1);
       await page.keyboard.press('Space');
-      await expect(toggle).toHaveAttribute('aria-checked', 'false');
+      await expect(toggle).toHaveAttribute('aria-pressed', 'false');
       await expect(menu).toBeVisible();
       const toggleBox = await toggle.boundingBox();
       expect(Math.round(toggleBox?.height ?? 0)).toBeGreaterThanOrEqual(44);

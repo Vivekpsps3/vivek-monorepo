@@ -33,9 +33,9 @@
         </div>
       </div>
       <div class="camera-controls" role="group" aria-label="Scene view">
-        <button type="button" class="action" (click)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</button>
-        <button type="button" class="action" (click)="zoomOut()" [disabled]="atMinZoom()">Zoom out</button>
-        <button type="button" class="action" (click)="resetView()">Reset view</button>
+        <ui-button variant="secondary" (clicked)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</ui-button>
+        <ui-button variant="secondary" (clicked)="zoomOut()" [disabled]="atMinZoom()">Zoom out</ui-button>
+        <ui-button variant="secondary" (clicked)="resetView()">Reset view</ui-button>
       </div>
       @if (failed().length) {
         <p role="status">Some room artwork is unavailable. You can still select each object below.</p>
@@ -44,8 +44,8 @@
       <ul class="objects" aria-label="Room objects">
         @for (object of objects; track object.asset.id) {
           <li>
-            <a class="action" [attr.data-object]="object.asset.id" [routerLink]="[]" [queryParams]="linkQuery(object.asset.id)" [replaceUrl]="true"
-              [attr.aria-current]="selected() === object ? 'true' : null">{{ object.label }}</a>
+            <ui-button variant="secondary" [attr.data-object]="object.asset.id" href="/town/library" [queryParams]="linkQuery(object.asset.id)" [replaceUrl]="true"
+              [ariaCurrent]="selected() === object ? 'true' : null" [label]="object.label" />
           </li>
         }
       </ul>
@@ -64,7 +64,7 @@
   </div>
   @if (sheet()) {
     <aside class="inspector sheet phone-sheet" [attr.data-inspector]="inspectorState()" aria-label="Reading Hall details">
-      <button type="button" class="action" (click)="closeSheet()">Close details</button>
+      <ui-button variant="secondary" (clicked)="closeSheet()">Close details</ui-button>
       <ng-container *ngTemplateOutlet="objectDetails" />
     </aside>
   }
@@ -97,7 +97,7 @@
     } @else {
       <p>Level {{ building.level }} · {{ building.today_xp }} / {{ building.today_cap }} Media XP today</p>
     }
-    <p><a class="action" routerLink="/town/library/study">Open study</a></p>
-    <p><a class="action" routerLink="/town/keepsakes">Keepsake shelf</a></p>
+    <p><ui-button variant="secondary" href="/town/library/study" label="Open study" /></p>
+    <p><ui-button variant="secondary" href="/town/keepsakes" label="Keepsake shelf" /></p>
   </section>
 </ng-template>

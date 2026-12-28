@@ -29,6 +29,7 @@ interface ClinicFrame {
   readonly top: number;
   readonly width: number;
   readonly height: number;
+  readonly layer: number;
 }
 
 function piece(
@@ -49,18 +50,17 @@ function piece(
 }
 
 /**
- * Reception sits back. Weight overlaps it, heart rate overlaps weight,
- * blood pressure overlaps weight, and sleep overlaps blood pressure.
- * The lab folders and checkup book sit clear of those stations.
+ * Reception, the vital stations, the lab folders, and the checkup book keep
+ * separate hit boxes so each station stays a distinct target.
  */
 export const CLINIC_PIECES: readonly ClinicPiece[] = [
-  piece('reception', 1, 24, 20, 280, 140, 'Reception'),
-  piece('weight', 2, 200, 80, 200, 120, 'Weight station'),
-  piece('rhr', 3, 360, 40, 200, 120, 'Heart rate station'),
-  piece('bp', 4, 40, 180, 240, 130, 'Blood pressure station'),
-  piece('sleep', 5, 240, 200, 260, 120, 'Sleep station'),
-  piece('labs', 6, 508, 168, 120, 100, 'Lab folders'),
-  piece('checkups', 7, 508, 276, 120, 72, 'Checkup book'),
+  piece('reception', 1, 28, 78, 176, 112, 'Reception'),
+  piece('weight', 2, 216, 78, 140, 112, 'Weight station'),
+  piece('rhr', 3, 368, 78, 140, 112, 'Heart rate station'),
+  piece('bp', 4, 28, 206, 176, 120, 'Blood pressure station'),
+  piece('sleep', 5, 216, 206, 200, 120, 'Sleep station'),
+  piece('labs', 6, 520, 78, 100, 112, 'Lab folders'),
+  piece('checkups', 7, 428, 206, 192, 120, 'Checkup book'),
 ];
 
 const DETAILS: Record<ClinicObjectId | 'room', string> = {
@@ -131,7 +131,7 @@ export function clinicRoomDetail(id: ClinicObjectId | null): string {
 export function clinicFrames(): readonly ClinicFrame[] {
   return CLINIC_PIECES.map(item => {
     const frame = sceneFrame(roomRect(item), CLINIC_ROOM);
-    return { id: item.asset.id, label: item.label, ...frame };
+    return { id: item.asset.id, label: item.label, layer: item.asset.layer, ...frame };
   });
 }
 

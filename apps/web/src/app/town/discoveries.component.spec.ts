@@ -81,6 +81,7 @@ describe('Town discoveries', () => {
   it('keeps hints hidden until asked and does not show a timer', async () => {
     const { el, click } = await open();
     expect(el.querySelector('main')?.getAttribute('data-hints')).toBe('hidden');
+    expect(el.querySelector('[data-discovery-art="ferry-bell"]')).not.toBeNull();
     expect(el.textContent).not.toContain('Beside the model ferry');
     expect(el.textContent).toContain('These discoveries stay found.');
     expect(el.textContent).not.toMatch(/\bdue\b/i);

@@ -56,12 +56,12 @@ for (const [width, height, theme, pointer] of [
     expect(await page.content()).not.toContain('Lantern Kart');
     expect(await page.content()).not.toContain('Untouched Quest');
     if (width === 390) {
-      const today = page.getByRole('button', { name: 'Today', exact: true });
+      const today = page.getByRole('button', { name: /^Today/ });
       if (pointer === 'touch') await today.tap();
       else await today.press('Enter');
     }
     const button = page.locator('app-town-today li').filter({ hasText: 'Read 20 pages' }).getByRole('button');
-    await expect(button).toHaveAccessibleName('Mark Read 20 pages done for today');
+    await expect(button).toHaveAccessibleName('Check in Read 20 pages');
     await button.scrollIntoViewIfNeeded();
     const bounds = await button.boundingBox();
     expect(Math.min(bounds!.width, bounds!.height)).toBeGreaterThanOrEqual(44);
@@ -70,7 +70,7 @@ for (const [width, height, theme, pointer] of [
       await button.focus();
       await button.press('Enter');
     }
-    await expect(button).toHaveAccessibleName('Read 20 pages, done today. Undo');
+    await expect(button).toHaveAccessibleName('Undo Read 20 pages');
     await expect(button).toHaveAttribute('aria-pressed', 'true');
     expect(writes).toEqual([]);
     const after = await libraryRows(request);

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '../../../tests/e2e/fixtures';
 import { chooseColorTheme } from '../../../tests/e2e/user-menu.mjs';
+import { pageAddButton } from './dates.mjs';
 
 test.use({ hasTouch: true });
 
@@ -75,7 +76,7 @@ for (const view of [
     await expect(page.getByRole('button', { name: 'Edit PTO', exact: true })).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Edit PTO policy', exact: true })).toHaveCount(0);
     await expect(page.locator('main button.ui-btn--primary')).toHaveText('Add');
-    const addButton = page.getByRole('button', { name: 'Add', exact: true });
+    const addButton = pageAddButton(page);
     expect((await addButton.boundingBox()).height).toBeGreaterThanOrEqual(44);
     if (view.width < 800) await addButton.tap();
     else {
@@ -115,7 +116,7 @@ test('a half-day request previews, survives a failed add, and stays on the plan'
       ? route.fulfill({ status: 502, json: { message: 'down' } })
       : route.continue();
   });
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await pageAddButton(page).click();
   const alert = page.getByRole('alert');
   await expect(alert).toContainText("Couldn't add this time off.");
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Clinic');

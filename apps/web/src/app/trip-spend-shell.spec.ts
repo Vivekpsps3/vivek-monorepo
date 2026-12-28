@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { BehaviorSubject } from 'rxjs';
 import { FinanceTripSpendRegistry } from '@vivek/ui';
-import { VAULT_PRESENCE, VAULT_SYNC_CHANNEL, startFinanceTripSpend, tripSpendLoad } from '../../../finance/frontend/src/public-api';
+import { FinanceLockService, VAULT_PRESENCE, VAULT_SYNC_CHANNEL, startFinanceTripSpend, tripSpendLoad } from '../../../finance/frontend/src/public-api';
 import { PrivateLayoutComponent } from './private-layout.component';
 import { SessionService } from './platform/session.service';
 
@@ -62,6 +62,7 @@ describe('Private shell trip spend', () => {
       providers: [
         provideRouter([{ path: '', component: PrivateLayoutComponent, children: [{ path: 'travel', component: TripPageComponent }] }]),
         { provide: SessionService, useValue: session },
+        { provide: FinanceLockService, useValue: {} },
       ],
     });
     const harness = await RouterTestingHarness.create('/travel');

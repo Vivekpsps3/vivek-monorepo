@@ -1,0 +1,237 @@
+{
+  "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+  "h1": "Garage",
+  "dock": {
+    "top": 787
+  },
+  "cuts": [
+    {
+      "text": "",
+      "tag": "span",
+      "cls": "soundings-cut garage-cut",
+      "top": 195,
+      "bottom": 206,
+      "left": 29,
+      "right": 39,
+      "w": 10,
+      "h": 11,
+      "parent": "Synthetic wagon Overview Schedule History Odometer Saturday, Dec 26 12,453 mi Update reading Log ser"
+    }
+  ],
+  "readings": [
+    {
+      "text": "12,453 mi",
+      "tag": "p",
+      "cls": "garage-odometer__last",
+      "top": 314,
+      "bottom": 338,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 24
+    },
+    {
+      "text": "12,453 mi Saturday, Dec 26 Edit Remove",
+      "tag": "li",
+      "cls": "garage-reading",
+      "top": 468,
+      "bottom": 529,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 61
+    },
+    {
+      "text": "12,453 mi Saturday, Dec 26",
+      "tag": "div",
+      "cls": "",
+      "top": 476,
+      "bottom": 520,
+      "left": 29,
+      "right": 126,
+      "w": 97,
+      "h": 44
+    },
+    {
+      "text": "12,453 mi",
+      "tag": "p",
+      "cls": "garage-reading__value",
+      "top": 476,
+      "bottom": 500,
+      "left": 29,
+      "right": 126,
+      "w": 97,
+      "h": 24
+    },
+    {
+      "text": "Edit Remove",
+      "tag": "div",
+      "cls": "garage-actions",
+      "top": 468,
+      "bottom": 528,
+      "left": 202,
+      "right": 361,
+      "w": 159,
+      "h": 60
+    },
+    {
+      "text": "12,452 mi Saturday, Dec 12 Edit Remove",
+      "tag": "li",
+      "cls": "garage-reading",
+      "top": 529,
+      "bottom": 590,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 61
+    },
+    {
+      "text": "12,452 mi Saturday, Dec 12",
+      "tag": "div",
+      "cls": "",
+      "top": 537,
+      "bottom": 581,
+      "left": 29,
+      "right": 126,
+      "w": 97,
+      "h": 44
+    },
+    {
+      "text": "12,452 mi",
+      "tag": "p",
+      "cls": "garage-reading__value",
+      "top": 537,
+      "bottom": 561,
+      "left": 29,
+      "right": 126,
+      "w": 97,
+      "h": 24
+    },
+    {
+      "text": "Edit Remove",
+      "tag": "div",
+      "cls": "garage-actions",
+      "top": 529,
+      "bottom": 589,
+      "left": 202,
+      "right": 361,
+      "w": 159,
+      "h": 60
+    }
+  ],
+  "coming": [
+    {
+      "text": "Coming up Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.",
+      "tag": "section",
+      "cls": "garage-upcoming",
+      "top": 658,
+      "bottom": 751,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 93
+    },
+    {
+      "text": "Coming up",
+      "tag": "h3",
+      "cls": "",
+      "top": 658,
+      "bottom": 686,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 28
+    },
+    {
+      "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.",
+      "tag": "li",
+      "cls": "garage-reading",
+      "top": 686,
+      "bottom": 751,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 65
+    },
+    {
+      "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.",
+      "tag": "div",
+      "cls": "",
+      "top": 686,
+      "bottom": 750,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 64
+    },
+    {
+      "text": "Tire rotation",
+      "tag": "p",
+      "cls": "garage-reading__value",
+      "top": 686,
+      "bottom": 710,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 24
+    },
+    {
+      "text": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.",
+      "tag": "p",
+      "cls": "garage-list__meta",
+      "top": 710,
+      "bottom": 750,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 40
+    },
+    {
+      "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining. Source reading Saturday, Dec 26.",
+      "tag": "div",
+      "cls": "",
+      "top": 843,
+      "bottom": 947,
+      "left": 29,
+      "right": 231,
+      "w": 202,
+      "h": 104
+    },
+    {
+      "text": "Tire rotation",
+      "tag": "p",
+      "cls": "garage-reading__value",
+      "top": 843,
+      "bottom": 867,
+      "left": 29,
+      "right": 231,
+      "w": 202,
+      "h": 24
+    },
+    {
+      "text": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.",
+      "tag": "p",
+      "cls": "garage-list__meta",
+      "top": 867,
+      "bottom": 927,
+      "left": 29,
+      "right": 231,
+      "w": 202,
+      "h": 60
+    }
+  ],
+  "filled": [
+    {
+      "text": "Update reading",
+      "filled": true,
+      "top": 350,
+      "bottom": 412
+    }
+  ],
+  "tireCount": 7,
+  "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 26\n\n12,453 mi\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nAcquired\n2024-06-15\nReadings\n\n12,453 mi\n\nSaturday, Dec 26\n\nEdit\nRemove\n\n12,452 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 3 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder\nArchive\nArchive vehicle\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

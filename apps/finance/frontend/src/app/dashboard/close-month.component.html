@@ -1,0 +1,26 @@
+<section class="close-month" aria-labelledby="close-month-heading">
+  <div class="close-month__head">
+    <h2 id="close-month-heading">Close month</h2>
+    <a routerLink="/finance">Back to Home</a>
+  </div>
+  <p>Review {{ windowLabel }}. Each item opens the existing record. Nothing here writes a second ledger.</p>
+  <p class="close-month__note">{{ coverageNote }}</p>
+  @if (groups.length) {
+    @for (group of groups; track group.kind) {
+      <section class="close-month__group" [attr.aria-labelledby]="'close-month-' + group.kind">
+        <h3 [id]="'close-month-' + group.kind">{{ group.label }}</h3>
+        <ol class="close-month__list">
+          @for (item of group.rows; track item.id) {
+            <li>
+              <span class="close-month__kind">{{ kindLabel(item.kind) }}</span>
+              <a [routerLink]="item.path" [queryParams]="item.query">{{ item.title }}</a>
+              <p>{{ item.detail }}</p>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+  } @else {
+    <p role="status">Nothing left to review for this window. Posted rows, commitments, and dated balances are current.</p>
+  }
+</section>

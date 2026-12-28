@@ -1,0 +1,152 @@
+{
+  "url": "http://127.0.0.1:4210/settings",
+  "title": "Settings",
+  "h1": "Settings",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Settings"
+  },
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Settings",
+    "box": {
+      "top": 205,
+      "bottom": 1042,
+      "h": 837
+    }
+  },
+  "toasts": [],
+  "dockCovered": [
+    {
+      "text": "Account",
+      "tag": "a",
+      "x": 16,
+      "y": 246,
+      "w": 358,
+      "h": 64,
+      "top": 246,
+      "bottom": 310
+    },
+    {
+      "text": "Profile",
+      "tag": "a",
+      "x": 16,
+      "y": 311,
+      "w": 358,
+      "h": 64,
+      "top": 311,
+      "bottom": 375
+    },
+    {
+      "text": "Finance",
+      "tag": "a",
+      "x": 16,
+      "y": 376,
+      "w": 358,
+      "h": 64,
+      "top": 376,
+      "bottom": 440
+    },
+    {
+      "text": "Appearance",
+      "tag": "a",
+      "x": 16,
+      "y": 514,
+      "w": 358,
+      "h": 64,
+      "top": 514,
+      "bottom": 578
+    },
+    {
+      "text": "Game",
+      "tag": "a",
+      "x": 16,
+      "y": 579,
+      "w": 358,
+      "h": 64,
+      "top": 579,
+      "bottom": 643
+    },
+    {
+      "text": "Travel time off",
+      "tag": "a",
+      "x": 16,
+      "y": 644,
+      "w": 358,
+      "h": 64,
+      "top": 644,
+      "bottom": 708
+    },
+    {
+      "text": "Flight schedules",
+      "tag": "a",
+      "x": 16,
+      "y": 782,
+      "w": 358,
+      "h": 64,
+      "top": 782,
+      "bottom": 846
+    }
+  ],
+  "toastCovered": [],
+  "clipped": [
+    {
+      "text": "Flight schedules",
+      "tag": "a",
+      "x": 16,
+      "y": 782,
+      "w": 358,
+      "h": 64,
+      "top": 782,
+      "bottom": 846
+    }
+  ],
+  "overflowX": false,
+  "vermilion": 0,
+  "vermilionHits": [],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Settings",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "text": "Account and security",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "text": "Preferences",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "text": "Connections",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nApps\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

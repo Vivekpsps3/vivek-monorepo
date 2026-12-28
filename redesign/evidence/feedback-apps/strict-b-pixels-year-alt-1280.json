@@ -1,0 +1,23 @@
+{
+  "url": "http://127.0.0.1:4210/pixels/year",
+  "title": "Vivek Panchagnula",
+  "vw": 1280,
+  "vh": 800,
+  "scrollH": 800,
+  "overflowX": false,
+  "h1": null,
+  "dock": null,
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 0,
+  "uiBtnCount": 0,
+  "cuts": 0,
+  "typeSample": [],
+  "emptyFields": [],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": ""
+}

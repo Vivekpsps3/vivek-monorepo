@@ -7,14 +7,78 @@
       (pointerup)="endPointer($event)" (pointercancel)="cancelPointer()" (touchcancel)="cancelPointer()">
       <div class="stage" [style.transform]="cameraTransform()">
         <div class="scene">
-          <div class="room-art" [class.cutaway]="selected()" aria-hidden="true"></div>
+          <svg class="room-art" [class.cutaway]="selected()" aria-hidden="true" viewBox="0 0 640 360" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="gym-wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--ink) 10%, var(--work))" />
+                <stop offset="1" stop-color="var(--work)" />
+              </linearGradient>
+              <linearGradient id="gym-floor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--ink) 6%, var(--work))" />
+                <stop offset="1" stop-color="color-mix(in srgb, var(--ink) 14%, var(--work))" />
+              </linearGradient>
+              <linearGradient id="gym-rake" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--window-light) 38%, transparent)" />
+                <stop offset=".5" stop-color="transparent" />
+                <stop offset="1" stop-color="color-mix(in srgb, var(--ink) 14%, transparent)" />
+              </linearGradient>
+            </defs>
+            <rect x="16" y="16" width="608" height="328" fill="url(#gym-wall)" stroke="var(--edge)" />
+            <path d="M16 16h608v40H16z" fill="color-mix(in srgb, var(--ink) 12%, var(--work))" />
+            <path d="M16 56h608" stroke="var(--rule)" />
+            <path d="M64 24h96v28H64z" fill="var(--window-light)" stroke="var(--edge)" />
+            <path d="M112 24v28M64 38h96" stroke="var(--work)" stroke-width="1.4" />
+            <path d="M172 24h52v28h-52z" fill="color-mix(in srgb, var(--window-light) 65%, var(--work))" stroke="var(--edge)" />
+            <rect x="16" y="236" width="608" height="108" fill="url(#gym-floor)" />
+            <path d="M16 236h608" stroke="var(--rule)" />
+            <path d="M40 268h80m40 0h80m40 0h80m40 0h80m40 0h80" stroke="color-mix(in srgb, var(--rule) 85%, transparent)" />
+            <path d="M40 300h560" stroke="var(--rule)" />
+            <path d="M120 300v-16m80 16v-16m80 16v-16m80 16v-16m80 16v-16" stroke="var(--rule)" />
+            <path d="M492 78h84v48h-84z" fill="color-mix(in srgb, var(--ink) 55%, var(--work))" stroke="var(--edge)" />
+            <path d="M502 90h64M502 102h48M502 114h56" stroke="var(--window-light)" />
+            <path d="M500 250h28v18h-28zm40 0h28v18h-28z" fill="var(--ink-secondary)" />
+            <rect x="16" y="16" width="608" height="328" fill="url(#gym-rake)" />
+          </svg>
           @for (frame of frames; track frame.id) {
             <button type="button" class="piece" tabindex="-1" [class.faded]="isFaded(frame.id)"
               [attr.data-gym-object]="frame.id" [attr.aria-label]="frame.label"
               [attr.aria-current]="selected() === frame.id ? 'true' : null"
               [style.left.%]="frame.left" [style.top.%]="frame.top"
-              [style.width.%]="frame.width" [style.height.%]="frame.height">
-              <span class="prop" [attr.data-gym-prop]="frame.id" aria-hidden="true"></span>
+              [style.width.%]="frame.width" [style.height.%]="frame.height"
+              [style.z-index]="frame.layer">
+              <span class="prop" [attr.data-gym-prop]="frame.id" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  @switch (frame.id) {
+                    @case ('desk') {
+                      <ellipse cx="50" cy="90" rx="40" ry="6" fill="color-mix(in srgb, var(--ink) 16%, transparent)" />
+                      <path d="M12 52h76v18H12z" fill="color-mix(in srgb, var(--caution) 24%, var(--work))" stroke="var(--edge)" />
+                      <path d="M10 42h80v12H10z" fill="color-mix(in srgb, var(--caution) 38%, var(--work))" stroke="var(--edge)" />
+                      <path d="M20 46h24v6H20z" fill="var(--work)" stroke="var(--rule)" />
+                      <path d="M50 44h18v8H50z" fill="var(--selection)" stroke="var(--rule)" />
+                      <path d="M74 30h12v14H74z" fill="var(--window-light)" stroke="var(--edge)" />
+                      <path d="M22 70h8v18h-8zm48 0h8v18h-8z" fill="var(--ink-secondary)" />
+                      <path d="M28 28h26v12H28z" fill="var(--work)" stroke="var(--rule)" />
+                      <path d="M32 32h18M32 36h12" stroke="var(--ink-secondary)" />
+                    }
+                    @case ('bench') {
+                      <ellipse cx="50" cy="90" rx="42" ry="6" fill="color-mix(in srgb, var(--ink) 16%, transparent)" />
+                      <path d="M14 48h72v16H14z" fill="var(--action)" stroke="var(--edge)" />
+                      <path d="M18 40h64v10H18z" fill="color-mix(in srgb, var(--action) 70%, var(--work))" stroke="var(--edge)" />
+                      <path d="M22 64h8v24h-8zm48 0h8v24h-8z" fill="var(--ink-secondary)" />
+                      <path d="M30 64h40v6H30z" fill="var(--ink-secondary)" />
+                    }
+                    @case ('station') {
+                      <ellipse cx="50" cy="92" rx="38" ry="5" fill="color-mix(in srgb, var(--ink) 16%, transparent)" />
+                      <path d="M18 18h10v70H18zm54 0h10v70H72z" fill="var(--ink-secondary)" />
+                      <path d="M18 34h64v8H18z" fill="var(--action)" />
+                      <path d="M12 30h10v16H12zm66 0h10v16H78z" fill="var(--ink)" />
+                      <circle cx="22" cy="80" r="8" fill="var(--ink-secondary)" stroke="var(--edge)" />
+                      <circle cx="78" cy="80" r="8" fill="var(--ink-secondary)" stroke="var(--edge)" />
+                      <path d="M28 80h44" stroke="var(--ink)" stroke-width="3" />
+                    }
+                  }
+                </svg>
+              </span>
             </button>
           }
         </div>
@@ -22,16 +86,16 @@
     </div>
     @if (gate() === 'ready') {
       <div class="camera-controls" role="group" aria-label="Scene view">
-        <button type="button" class="action" (click)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</button>
-        <button type="button" class="action" (click)="zoomOut()" [disabled]="atMinZoom()">Zoom out</button>
-        <button type="button" class="action" (click)="resetView()">Reset view</button>
+        <ui-button variant="secondary" (clicked)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</ui-button>
+        <ui-button variant="secondary" (clicked)="zoomOut()" [disabled]="atMinZoom()">Zoom out</ui-button>
+        <ui-button variant="secondary" (clicked)="resetView()">Reset view</ui-button>
       </div>
       <ul class="objects" aria-label="Gym floor">
         @for (frame of frames; track frame.id) {
           <li>
-            <button type="button" class="action" [attr.data-gym-object]="frame.id"
-              [attr.aria-current]="selected() === frame.id ? 'true' : null"
-              (click)="choose(frame.id)">{{ frame.label }}</button>
+            <ui-button variant="secondary" [attr.data-gym-object]="frame.id"
+              [ariaCurrent]="selected() === frame.id ? 'true' : null"
+              (clicked)="choose(frame.id)">{{ frame.label }}</ui-button>
           </li>
         }
       </ul>
@@ -40,7 +104,7 @@
   @if (gate() === 'ready') {
     <aside class="inspector" [class.sheet]="sheet()" aria-label="Gym floor details">
       @if (sheet()) {
-        <button type="button" class="action" (click)="choose(null)">Close details</button>
+        <ui-button variant="secondary" (clicked)="choose(null)">Close details</ui-button>
       }
       <h2 id="gym-floor-object-title" tabindex="-1">{{ heading() }}</h2>
       <p>{{ detail() }}</p>

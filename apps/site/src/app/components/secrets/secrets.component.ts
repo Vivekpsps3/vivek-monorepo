@@ -71,4 +71,14 @@ export class SecretsComponent implements OnInit {
       this.change.markForCheck();
     }
   }
+
+  clearDemo(): void {
+    this.message = '';
+    this.encryptedData = null;
+    this.decryptedMessage = '';
+    this.messageMissing = false;
+    this.errorMessage = '';
+    this.decryptError = '';
+    this.change.markForCheck();
+  }
 }

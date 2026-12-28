@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-26T02:32:52.055Z",
+  "rows": {
+    "start": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\n\nNo active vehicles remain.\n\nView archived\nView archived\n\nChoose a vehicle.",
+    "restoreHatchFromArchivedView": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nArchived vehicles\nAll vehicles\nView active\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Archived 2026-12-25\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\n2026-12-12\n\nEdit\nRemove\n\n37,000 mi\n\n2026-12-12\n\nEdit\nRemove\n\n1.610 km\n\n2026-09-01\n\nEdit\nRemove\n\n1 mi\n\n2026-08-31\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle",
+      "unreadable": false,
+      "index": "Archived vehicles\nAll vehicles\nView active\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Archived 2026-12-25"
+    },
+    "restoreWagonFromArchivedView": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\n\nNo readable vehicles are available. Unreadable books were kept.\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,452 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle",
+      "unreadable": true,
+      "index": ""
+    },
+    "finalRegister": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nChoose a vehicle."
+  }
+}

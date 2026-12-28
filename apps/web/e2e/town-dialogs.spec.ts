@@ -27,7 +27,7 @@ test.describe('Town dialogs', () => {
     const tile = page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: /^Read 20 pages/ });
     await expect(tile.locator('.building-icon')).toHaveAttribute('data-stage', /^[12]$/);
     await expect(tile.locator('use')).toHaveAttribute('href', '/town/exterior/landmarks.svg#forge');
-    await expect(page.getByRole('button', { name: 'Mark Read 20 pages done for today' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Check in Read 20 pages' })).toBeVisible();
     await expect(page.getByRole('status').filter({ hasText: /reached Lv|Level up!/ })).toHaveCount(0);
     expect(await page.content()).not.toContain(FOREIGN_HABIT);
   });

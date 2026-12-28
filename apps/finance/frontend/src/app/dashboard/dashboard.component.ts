@@ -1,10 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, NgZone, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { formatDate, formatDay, formatRelativeDay, todayIsoDate } from '@vivek/browser';
 import { Subject, combineLatest, finalize, forkJoin, takeUntil } from 'rxjs';
 import { SESSION_CONTEXT } from '@vivek/ui';
 import { ChartsComponent } from '../charts/charts.component';
+import { CloseMonthComponent } from './close-month.component';
+import { MonthPlotComponent } from './month-plot.component';
 import { FinancePricePrefsService, automaticPriceNotice } from '../core/finance-price-prefs.service';
 import {
   Asset,
@@ -20,8 +22,10 @@ import {
 import { FinanceService } from '../services/finance.service';
 import {
   dueSoon as dueSoonItems,
+  firstStepFigure,
   firstSteps as firstStepsFor,
   homeAsOfLine,
+  potentialSweepDuplication,
   type DueItem,
   type FirstStep,
 } from '../utils/home-summary';
@@ -49,6 +53,8 @@ import { PluralPipe } from '../shared/pipes/plural.pipe';
     CommonModule,
     RouterLink,
     ChartsComponent,
+    CloseMonthComponent,
+    MonthPlotComponent,
     UiButtonComponent,
     UiCardComponent,
     UiIconComponent,
@@ -71,18 +77,23 @@ export class DashboardComponent implements OnInit, OnDestroy {
   subscriptions: Subscription[] = [];
   isLoading = true;
   error: string | null = null;
-  showSkeleton = false;
+  showSkeleton = true;
   firstStepsHidden = false;
+  closeMonthOpen = false;
+  /** Bumps when vault reads publish so the live OnPush view can repaint. */
+  readonly homeView = signal(0);
   /** One-time ticker-privacy notice, shown after the first automatic check. */
   priceNoticeVisible = false;
 
   protected readonly guide = inject(FinanceGuideService);
+  private readonly zone = inject(NgZone);
 
   private skeletonTimer: ReturnType<typeof setTimeout> | null = null;
   private destroy$ = new Subject<void>();
   private readonly marketRefresh = inject(MarketRefreshCoordinatorService, { optional: true });
   private readonly pricePrefs = inject(FinancePricePrefsService, { optional: true });
   private readonly session = inject(SESSION_CONTEXT, { optional: true });
+  private readonly route = inject(ActivatedRoute, { optional: true });
 
   constructor(
     private finance: FinanceService,
@@ -112,16 +123,20 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.fixedExpenses = fixedExpenses;
         this.jobIncomes = jobIncomes;
         this.subscriptions = subscriptions;
-        this.cdr.markForCheck();
+        this.refreshView();
       });
-    this.pricePrefs?.changes$.pipe(takeUntil(this.destroy$)).subscribe(() => this.cdr.markForCheck());
+    this.pricePrefs?.changes$.pipe(takeUntil(this.destroy$)).subscribe(() => this.refreshView());
     this.marketRefresh?.firstAutoCheck$?.pipe(takeUntil(this.destroy$)).subscribe(() => {
       this.revealPriceNotice();
     });
     this.marketRefresh?.status$?.pipe(takeUntil(this.destroy$)).subscribe(() => {
-      if (this.priceNoticeVisible) this.cdr.markForCheck();
+      if (this.priceNoticeVisible) this.refreshView();
     });
     if (this.marketRefresh?.automaticCheckAnnounced) this.revealPriceNotice();
+    this.route?.queryParamMap.pipe(takeUntil(this.destroy$)).subscribe(params => {
+      this.closeMonthOpen = params.get('close') === '1';
+      this.refreshView();
+    });
     this.load();
     this.readFirstStepsHidden();
   }
@@ -140,7 +155,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const userId = this.session?.currentUser?.id;
     if (userId != null) this.pricePrefs?.markNoticeSeen(userId);
     this.priceNoticeVisible = false;
-    this.cdr.markForCheck();
+    this.refreshView();
   }
 
   turnOffAutomaticChecks(): void {
@@ -153,7 +168,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private revealPriceNotice(): void {
     const id = this.session?.currentUser?.id;
     if (id != null && this.pricePrefs && !this.pricePrefs.noticeSeen(id)) this.priceNoticeVisible = true;
-    this.cdr.markForCheck();
+    this.refreshView();
   }
 
   refreshPrices(): void {
@@ -270,6 +285,22 @@ export class DashboardComponent implements OnInit, OnDestroy {
     return homeAsOfLine(this.assets, this.liabilities, this.holdings);
   }
 
+  get sweepReview(): boolean {
+    return potentialSweepDuplication(this.assets, this.holdings);
+  }
+
+  get showRefreshPrices(): boolean {
+    return true;
+  }
+
+  get canRefreshPrices(): boolean {
+    return this.holdings.length > 0;
+  }
+
+  stepFigure(id: FirstStep['id']): string {
+    return firstStepFigure(id);
+  }
+
   get hasRecurring(): boolean {
     return this.fixedExpenses.length + this.subscriptions.length > 0;
   }
@@ -293,9 +324,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
       subs: this.subscriptions.length,
     });
     const done = rows.filter(step => step.done).length;
-    const visible = this.isStarterState || this.guide.firstStepsRequested()
-      || (!this.firstStepsHidden && done < rows.length);
-    return { rows, done, visible };
+    const occupyHome = this.isStarterState
+      || (!this.hasBalances && !this.firstStepsHidden && done < rows.length);
+    const visible = occupyHome || this.guide.firstStepsRequested();
+    return { rows, done, visible, available: !visible };
   }
 
   get today(): string {
@@ -314,7 +346,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
       // Private mode: hide for this page session only.
     }
     this.guide.clear();
-    this.cdr.markForCheck();
+    this.refreshView();
+  }
+
+  showFirstSteps(): void {
+    this.guide.requestFirstSteps();
+    this.refreshView();
   }
 
   dueLabel(iso: string): string {
@@ -355,13 +392,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
   private load(force = false): void {
     this.isLoading = true;
     this.error = null;
-    this.showSkeleton = false;
-    if (this.skeletonTimer) clearTimeout(this.skeletonTimer);
-    this.skeletonTimer = setTimeout(() => {
-      this.showSkeleton = true;
-      this.cdr.markForCheck();
-    }, 150);
-    this.cdr.markForCheck();
+    this.showSkeleton = true;
+    if (this.skeletonTimer) {
+      clearTimeout(this.skeletonTimer);
+      this.skeletonTimer = null;
+    }
+    this.refreshView();
     forkJoin({
       dashboard: this.finance.loadDashboard(force),
       liabilities: this.finance.getLiabilities(),
@@ -374,15 +410,24 @@ export class DashboardComponent implements OnInit, OnDestroy {
             this.skeletonTimer = null;
           }
           this.isLoading = false;
-          this.cdr.markForCheck();
+          this.showSkeleton = false;
+          this.refreshView();
         })
       )
       .subscribe({
-        next: () => this.cdr.markForCheck(),
+        next: () => this.refreshView(),
         error: () => {
           this.error = 'load-failed';
-          this.cdr.markForCheck();
+          this.refreshView();
         },
       });
+  }
+
+  /** Vault reads resolve on native promises; refresh OnPush after they publish. */
+  private refreshView(): void {
+    this.zone.run(() => {
+      this.homeView.update(n => n + 1);
+      this.cdr.markForCheck();
+    });
   }
 }

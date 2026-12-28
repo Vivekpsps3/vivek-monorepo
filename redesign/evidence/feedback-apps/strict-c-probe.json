@@ -1,0 +1,185 @@
+{
+  "hub1280": {
+    "teaser": {
+      "y": 732,
+      "bottom": 788,
+      "sheared": false
+    },
+    "streak": "Lv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak",
+    "habits": "4 of 6 habits done today"
+  },
+  "planFilled": {
+    "rangeCount": 3,
+    "nights": 1,
+    "civil": [
+      "Thu, Oct 29",
+      "Mon, Nov 2",
+      "Thu, Oct 29",
+      "Mon, Nov 2"
+    ],
+    "octLines": [
+      "Thu, Oct 29",
+      "Mon, Nov 2",
+      "Oct 29 – Nov 2 · 4 nights",
+      "Thu, Oct 29",
+      "Mon, Nov 2"
+    ]
+  },
+  "financeCivil": {
+    "resolved": [],
+    "fromThrough": [
+      "2026-12-01",
+      "2026-12-31"
+    ],
+    "nearby": [
+      "December",
+      "No posted activity in December. Scheduled bills stay on the plot below. Add a transaction",
+      "From",
+      "Through",
+      "Spending rose $⁠0.00 vs Nov 1–26."
+    ]
+  },
+  "mediaCover": [
+    {
+      "text": "S\nSynthetic book 179",
+      "w": 56,
+      "h": 84
+    },
+    {
+      "text": "S\nSynthetic book 179",
+      "w": 64,
+      "h": 84
+    },
+    {
+      "text": "S\nSynthetic book 179",
+      "w": 56,
+      "h": 84
+    },
+    {
+      "text": "Synthetic book 179",
+      "w": 43,
+      "h": 44
+    },
+    {
+      "text": "book\nSynthetic book 179\n\nCompleted",
+      "w": 1132,
+      "h": 101
+    },
+    {
+      "text": "Synthetic book 179",
+      "w": 1132,
+      "h": 44
+    },
+    {
+      "text": "S\nSynthetic book 178",
+      "w": 56,
+      "h": 84
+    },
+    {
+      "text": "S\nSynthetic book 178",
+      "w": 64,
+      "h": 84
+    }
+  ],
+  "pixels390days": [
+    {
+      "text": "1",
+      "w": 49,
+      "h": 52,
+      "y": 392
+    },
+    {
+      "text": "15",
+      "w": 49,
+      "h": 52,
+      "y": 508
+    },
+    {
+      "text": "29",
+      "w": 49,
+      "h": 52,
+      "y": 624
+    },
+    {
+      "text": "31",
+      "w": 49,
+      "h": 52,
+      "y": 624
+    }
+  ],
+  "phoneAccount": "Skip to content\nV\nHub\nsynthetic\nSettings\nLock\nSign out\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Friday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLong",
+  "town390buildings": [
+    {
+      "text": "Library",
+      "y": 683,
+      "bottom": 727,
+      "shearedDock": false
+    },
+    {
+      "text": "Library",
+      "y": 683,
+      "bottom": 727,
+      "shearedDock": false
+    },
+    {
+      "text": "Theater",
+      "y": 683,
+      "bottom": 727,
+      "shearedDock": false
+    },
+    {
+      "text": "Theater",
+      "y": 683,
+      "bottom": 727,
+      "shearedDock": false
+    },
+    {
+      "text": "Music bar",
+      "y": 735,
+      "bottom": 779,
+      "shearedDock": false
+    },
+    {
+      "text": "Music bar",
+      "y": 735,
+      "bottom": 779,
+      "shearedDock": false
+    },
+    {
+      "text": "Arcade",
+      "y": 735,
+      "bottom": 779,
+      "shearedDock": false
+    },
+    {
+      "text": "Arcade",
+      "y": 735,
+      "bottom": 779,
+      "shearedDock": false
+    },
+    {
+      "text": "Clinic",
+      "y": 787,
+      "bottom": 831,
+      "shearedDock": false
+    },
+    {
+      "text": "Clinic",
+      "y": 787,
+      "bottom": 831,
+      "shearedDock": false
+    },
+    {
+      "text": "Gym",
+      "y": 787,
+      "bottom": 831,
+      "shearedDock": false
+    },
+    {
+      "text": "Gym",
+      "y": 787,
+      "bottom": 831,
+      "shearedDock": false
+    }
+  ]
+}

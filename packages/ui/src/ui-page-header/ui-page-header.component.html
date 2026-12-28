@@ -1,4 +1,8 @@
-<header class="ui-page-header" [class.ui-page-header--embed]="embedded()">
+<header
+  class="ui-page-header"
+  [class.ui-page-header--embed]="embedded()"
+  [class.ui-page-header--title]="titleRole() === 'title'"
+>
   @if (!embedded() && backLabel() && backLink()) {
     @if (backSource(); as source) {
       <a class="ui-page-header__back" [uiReturnLink]="backLink()!" [uiReturnSource]="source">{{ backLabel() }}</a>

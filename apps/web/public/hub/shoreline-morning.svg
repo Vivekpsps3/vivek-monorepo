@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 64" width="1280" height="64">
+  <title>Town shoreline, morning light</title>
+  <rect width="1280" height="64" fill="#d7e4ea"/>
+  <path d="M0 34h1280v30H0z" fill="#8fb4be"/>
+  <path d="M0 40c90-3 170 3 260 0s180-4 270 0 180 3 270 0 180-3 270 0 140 2 210 0v24H0z" fill="#7aa3ae"/>
+  <path d="M0 48h1280v16H0z" fill="#c4b49a"/>
+  <path d="M0 48h1280" stroke="#b7a48a" stroke-width="1"/>
+  <path d="M48 44h18v6H48zm18-5h18v11H66zm18-5h20v16H84zm20-5h22v21h-22z" fill="#b7a48a"/>
+  <path d="M118 50h36v4h-36z" fill="#a89074"/>
+  <path d="M214 32h148v18H214z" fill="#efe6d2"/>
+  <path d="M214 32h148" stroke="#8d7d66" stroke-width="0.8"/>
+  <path d="M278 4h36v46h-36z" fill="#f7f1e4" stroke="#5c6b70" stroke-width="1.2"/>
+  <path d="M284 8h24v38h-24z" fill="#f3c48a"/>
+  <path d="M296 8v38M284 20h24M284 32h24" stroke="#fff6e4" stroke-width="1.1"/>
+  <path d="M278 4h36" stroke="#5c6b70" stroke-width="1.4"/>
+  <path d="M430 36h16l7-13 7 13h12l8-16 8 16h14l7-12 7 12h16l8-15 8 15h18l7-12 7 12h78v14H430z" fill="#d9cbb3"/>
+  <path d="M446 40h32v10h-32zm78 0h44v10h-44zm86 0h38v10h-38z" fill="#cfc0a6"/>
+  <path d="M438 36h8v4h-8zm52 0h8v4h-8zm56 0h8v4h-8zm54 0h8v4h-8z" fill="#c4b498"/>
+  <path d="M712 14h3.2v36h-3.2zm42 0h3.2v36h-3.2z" fill="#4d5c62"/>
+  <path d="M704 14h20l-10-11zm42 0h20l-10-11z" fill="#182935"/>
+  <path d="M715.2 22h39" stroke="#4d5c62" stroke-width="1.4"/>
+  <path d="M715.2 28h39" stroke="#4d5c62" stroke-width="1"/>
+  <path d="M860 38h54v12H860z" fill="#eadcc4"/>
+  <path d="M868 30h38v8h-38z" fill="#e0d0b4"/>
+  <path d="M980 42h70v8H980z" fill="#b7a48c"/>
+  <path d="M992 36h8v6h-8zm18 0h8v6h-8zm18 0h8v6h-8z" fill="#8d7d66"/>
+  <path d="M1034 49h28l-6 8h-16z" fill="#a34221"/>
+  <path d="M1043 42h10v7h-10z" fill="#efe6d2"/>
+  <path d="M1048 38v4" stroke="#5c6b70" stroke-width="1"/>
+  <path d="M1028 54c8 1 18 1 28 0" stroke="#7aa3ae" stroke-width="1"/>
+  <path d="M1176 44h20v8h-20zm20-6h20v14h-20z" fill="#b7a48a"/>
+  <path d="M1228 40h28v10h-28z" fill="#c4b498"/>
+</svg>

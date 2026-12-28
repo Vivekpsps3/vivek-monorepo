@@ -1,14 +1,18 @@
-:host { display: block; min-width: 0; }
-.exterior { min-width: 0; }
+:host { display: block; min-width: 0; max-width: 100%; overflow-x: clip; }
+.exterior, .scene-column { min-width: 0; max-width: 100%; }
+.town-shoreline { height: 64px; margin: 0 0 8px; }
+.town-shoreline picture,
+.town-shoreline img { display: block; width: 100%; height: 64px; object-fit: contain; object-position: center bottom; }
 .districts, .camera-controls, .buildings { display: flex; flex-wrap: wrap; gap: 8px; }
-.districts .action { justify-content: center; text-align: center; overflow-wrap: anywhere; }
+.districts ui-button { width: 100%; }
+.districts ui-button ::ng-deep .ui-btn { width: 100%; justify-content: center; text-align: center; overflow-wrap: break-word; hyphens: manual; white-space: normal; }
 .scene-actions { margin-top: 8px; }
 .scene-actions summary {
   box-sizing: border-box;
   min-height: 44px;
   padding: 10px 12px;
   align-content: center;
-  color: var(--text);
+  color: var(--ink);
   font-weight: 700;
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -18,15 +22,31 @@
   outline-offset: var(--focus-ring-offset);
 }
 .scene-settings, .building-picker {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-elevated);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--work);
 }
 .scene-settings { margin-bottom: 8px; }
 .scene-settings[open] { padding: 0 12px 12px; }
 .scene-settings[open] summary { margin-inline: -12px; }
 .building-picker .buildings { box-sizing: border-box; margin: 0; padding: 0 8px 8px; }
-.building-picker li { min-width: 0; max-width: 100%; }
+.building-picker li { position: relative; min-width: 0; max-width: 100%; }
+.building-picker .building-cut {
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.building-picker summary { position: relative; }
+.buildings ui-button { display: flex; width: 100%; min-width: 0; }
+.buildings ui-button ::ng-deep .ui-btn {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+  min-height: 44px;
+  padding-block: 4px;
+}
 .buildings { width: 100%; list-style: none; padding: 0; margin: 12px 0 0; }
 .action, .static {
   display: inline-flex;
@@ -38,16 +58,16 @@
   max-width: 100%;
   overflow: hidden;
   padding: 4px 10px;
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   text-decoration: none;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border-control);
-  border-radius: var(--radius-sm);
+  background: var(--work);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
 }
 button.action { cursor: pointer; }
-.action[aria-pressed="true"], .action[aria-current="true"] { border-color: var(--accent); }
+.action[aria-pressed="true"], .action[aria-current="true"] { border-color: var(--action); }
 .action:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 .copy { display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
 .name {
@@ -56,7 +76,9 @@ button.action { cursor: pointer; }
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  hyphens: manual;
   white-space: normal;
   text-overflow: ellipsis;
 }
@@ -64,13 +86,13 @@ button.action { cursor: pointer; }
   overflow-wrap: anywhere;
   white-space: normal;
 }
-.sub-label, .scene-hint { color: var(--text-muted); }
+.sub-label, .scene-hint { color: var(--ink-secondary); }
 .sub-label { font-size: 0.75rem; font-weight: 500; }
 .building-icon { width: 32px; height: 32px; flex: none; }
 .scene-hint { margin: 8px 0 0; }
 .camera-controls { margin-top: 12px; }
 .scene-presentation { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
-.scene-note, .scene-draft, .sound-status { color: var(--text-muted); }
+.scene-note, .scene-draft, .sound-status { color: var(--ink-secondary); }
 .sound-status { margin: 8px 0 0; }
 .sky { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
 .idle-mark {
@@ -80,24 +102,24 @@ button.action { cursor: pointer; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--text) 40%, transparent);
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
   opacity: 0.7;
 }
-.viewport[data-weather="rain"] .sky { background-image: repeating-linear-gradient(100deg, transparent 0 14px, rgb(126 182 216 / 35%) 14px 15px); }
+.viewport[data-weather="rain"] .sky { background-image: repeating-linear-gradient(100deg, transparent 0 14px, color-mix(in srgb, var(--action) 35%, transparent) 14px 15px); }
 .viewport[data-weather="snow"] .sky {
-  background-image: radial-gradient(circle, rgb(255 255 255 / 75%) 1px, transparent 1.6px);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--work) 75%, transparent) 1px, transparent 1.6px);
   background-size: 28px 22px;
 }
 .viewport[data-weather="leaves"] .sky {
   background-image:
-    radial-gradient(circle at 20% 30%, rgb(196 122 58 / 70%) 0 3px, transparent 4px),
-    radial-gradient(circle at 70% 22%, rgb(166 92 46 / 65%) 0 2px, transparent 3px);
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--mark) 70%, transparent) 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 22%, color-mix(in srgb, var(--caution) 65%, transparent) 0 2px, transparent 3px);
 }
-.viewport[data-weather="sun"] .sky { background-image: radial-gradient(circle at 84% 18%, rgb(240 193 74 / 90%) 0 14px, transparent 16px); }
-.viewport[data-weather="rain"] .idle-mark { width: 2px; height: 14px; border-radius: 2px; background: rgb(90 150 190 / 80%); }
-.viewport[data-weather="snow"] .idle-mark { background: #fff; }
-.viewport[data-weather="leaves"] .idle-mark { border-radius: 40% 0; background: #c47a3a; }
-.viewport[data-weather="sun"] .idle-mark { width: 14px; height: 14px; background: #f0c14a; }
+.viewport[data-weather="sun"] .sky { background-image: radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--window-light) 90%, transparent) 0 14px, transparent 16px); }
+.viewport[data-weather="rain"] .idle-mark { width: 2px; height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--action) 80%, var(--ink)); }
+.viewport[data-weather="snow"] .idle-mark { background: var(--work); }
+.viewport[data-weather="leaves"] .idle-mark { border-radius: 40% 0; background: var(--mark); }
+.viewport[data-weather="sun"] .idle-mark { width: 14px; height: 14px; background: var(--window-light); }
 .viewport[data-ambience="live"] .idle-mark { animation: scene-idle 4.8s ease-in-out infinite alternate; }
 @keyframes scene-idle {
   from { transform: translate3d(0, 0, 0); }
@@ -110,10 +132,10 @@ button.action { cursor: pointer; }
   touch-action: none;
   cursor: grab;
   width: 100%;
-  height: clamp(280px, 52vw, 480px);
+  height: clamp(240px, 42vw, 400px);
   margin-top: 12px;
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: var(--radius-art);
+  box-shadow: inset 0 0 0 1px var(--rule);
   background: var(--sea);
 }
 .exterior, .viewport {
@@ -144,7 +166,7 @@ button.action { cursor: pointer; }
   --window: #f0d89b;
   --stone-line: #625b53;
 }
-:host-context([data-theme="dark"]) :is(.exterior, .viewport), .viewport[data-day="night"] {
+.exterior[data-light="night"], .viewport[data-light="night"], .viewport[data-day="night"] {
   --sea: #274955;
   --wave: #557982;
   --shore: #3a5d65;
@@ -198,33 +220,77 @@ button.action { cursor: pointer; }
   --night-lawn: #586f6c;
 }
 .stage { position: absolute; inset: 0; transform-origin: 0 0; }
-.discovery { position: absolute; z-index: 6; }
+.discovery { position: absolute; z-index: 6; overflow: visible; }
 .discovery .spot {
   display: block;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  border-radius: 999px;
-  background: var(--accent, var(--text));
-  box-shadow: inset 0 0 0 2px var(--text);
+  overflow: visible;
+  pointer-events: visiblePainted;
 }
 .scene { position: absolute; inset: 0; }
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--sea) 22%, transparent), transparent 24%),
+    linear-gradient(180deg, transparent 56%, color-mix(in srgb, var(--cliff) 20%, transparent));
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+.viewport[data-light="morning"] .scene::after {
+  background:
+    linear-gradient(118deg, color-mix(in srgb, var(--window-light) 46%, transparent), transparent 36%, color-mix(in srgb, var(--ink) 28%, transparent) 80%),
+    linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--ink) 18%, transparent));
+}
+.viewport[data-light="midday"] .scene::after {
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--work) 16%, transparent), transparent 32%),
+    radial-gradient(ellipse at 50% 90%, color-mix(in srgb, var(--ink) 16%, transparent), transparent 26%);
+}
+.viewport[data-light="evening"] .scene::after {
+  background:
+    radial-gradient(circle at 22% 28%, color-mix(in srgb, var(--window-light) 42%, transparent), transparent 16%),
+    radial-gradient(circle at 68% 46%, color-mix(in srgb, var(--window-light) 34%, transparent), transparent 15%),
+    radial-gradient(circle at 48% 72%, color-mix(in srgb, var(--window-light) 26%, transparent), transparent 13%),
+    linear-gradient(180deg, color-mix(in srgb, var(--mark) 16%, transparent), color-mix(in srgb, var(--ink) 28%, transparent));
+}
+.viewport[data-light="night"] .scene::after {
+  background:
+    radial-gradient(circle at 30% 34%, color-mix(in srgb, var(--window-light) 30%, transparent), transparent 10%),
+    radial-gradient(circle at 62% 48%, color-mix(in srgb, var(--window-light) 22%, transparent), transparent 8%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 44%, transparent), color-mix(in srgb, var(--ground) 16%, transparent));
+}
 .coast, .piece svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .piece { position: absolute; pointer-events: none; }
-.landmark use { pointer-events: visiblePainted; }
+.landmark, .landmark use, .piece .old, .piece .old use { pointer-events: visiblePainted; }
+.piece .landmark { filter: drop-shadow(1px 3px 0 color-mix(in srgb, var(--ink) 18%, transparent)); }
+.piece[data-scene-object="clinic"] .landmark { filter: drop-shadow(1px 3px 0 color-mix(in srgb, var(--coral) 28%, transparent)); }
+.piece[data-scene-object="gym"] .landmark { filter: drop-shadow(1px 3px 0 color-mix(in srgb, var(--indigo) 32%, transparent)); }
+.piece[data-scene-object="library"] .landmark { filter: drop-shadow(1px 3px 0 color-mix(in srgb, var(--window) 22%, transparent)); }
 .piece .old { opacity: 0.45; }
-.piece.selected .landmark { filter: drop-shadow(0 0 2px var(--focus-ring)) drop-shadow(0 0 1px var(--focus-ring)); }
+.piece.selected .landmark { filter: drop-shadow(0 0 2px var(--focus-ring)) drop-shadow(0 0 1px var(--focus-ring)); outline: 2px solid var(--action); outline-offset: 1px; }
 .exterior [data-stage="2"], .exterior [data-stage="3"] { --upgrade: inline; }
 .exterior [data-stage="3"] { --landmark: inline; }
 .exterior [data-stage="locked"] { --lock: inline; --unlocked: none; }
+.piece[data-awning="raised"] { --awning: inline; }
 .caption, .active-name {
   position: absolute;
   z-index: 7;
   padding: 3px 8px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-elevated);
-  color: var(--text);
-  font-size: 0.8125rem;
+  border-radius: var(--radius-control);
+  background: var(--work);
+  color: var(--ink);
+  font-size: var(--text-caption);
   font-weight: 700;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -248,7 +314,7 @@ button.action { cursor: pointer; }
   inset: 8px auto auto 8px;
   box-sizing: border-box;
   max-width: calc(100% - 16px);
-  border: 1px solid var(--border-control);
+  border: 1px solid var(--edge);
 }
 .habit-mark {
   position: absolute;
@@ -262,7 +328,7 @@ button.action { cursor: pointer; }
   top: 6px;
   right: 6px;
   box-sizing: border-box;
-  border: 2px solid var(--text);
+  border: 2px solid var(--ink);
   border-radius: 50%;
   background: transparent;
   animation: habit-pending 900ms ease-in-out infinite alternate;
@@ -271,30 +337,30 @@ button.action { cursor: pointer; }
   top: 8px;
   left: 8px;
   border-radius: 50% 0;
-  background: #3d8a5a;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 70%, transparent), 7px 0 0 #e07a8a, -2px 6px 0 #f0c14a;
+  background: var(--confirmed);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 70%, transparent), 7px 0 0 var(--mark), -2px 6px 0 var(--window-light);
   animation: habit-grow 280ms ease-out both;
 }
 .habit-mark[data-habit-feedback="light"] {
   top: 10px;
   right: 12px;
-  border: 2px solid #8a6a1f;
+  border: 2px solid var(--caution);
   border-radius: 2px;
-  background: #f0c14a;
-  box-shadow: 0 0 10px 3px rgb(240 193 74 / 75%);
+  background: var(--window-light);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--window-light) 75%, transparent);
   animation: habit-light 320ms ease-out both;
 }
 .viewport[data-day="night"] .habit-mark[data-habit-feedback="light"] {
-  box-shadow: 0 0 12px 5px rgb(240 193 74 / 90%);
+  box-shadow: 0 0 12px 5px color-mix(in srgb, var(--window-light) 90%, transparent);
 }
 .habit-mark[data-habit-feedback="smoke"] {
   top: 4px;
   left: 46%;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--text) 55%, transparent);
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
   animation: habit-smoke 400ms ease-out both;
 }
-.habit-response { color: var(--text); font-size: 0.75rem; font-weight: 700; }
+.habit-response { color: var(--ink); font-size: 0.75rem; font-weight: 700; }
 @keyframes habit-pending { from { opacity: 0.45; } to { opacity: 1; } }
 @keyframes habit-grow { from { transform: scale(0.4); opacity: 0.4; } to { transform: none; opacity: 1; } }
 @keyframes habit-light { from { opacity: 0.2; } to { opacity: 1; } }
@@ -304,23 +370,77 @@ button.action { cursor: pointer; }
   min-width: 0;
   margin-top: 12px;
   padding: 16px;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: var(--work);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-overlay);
 }
-.inspector h2 { margin: 0; font-size: 1.15rem; }
+.inspector h2 { margin: 0; font-size: var(--text-section); }
 .inspector p { margin: 8px 0 12px; }
 @media (max-width: 799px) {
-  .districts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); gap: 6px; }
-  .districts .action { padding-inline: 4px; font-size: .875rem; }
-  .viewport { height: 270px; margin-top: 8px; }
+  .exterior { display: flex; flex-direction: column; overflow-x: clip; }
+  .scene-column { display: contents; }
+  .districts { order: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 6px; margin-top: 0; }
+  .districts ui-button ::ng-deep .ui-btn { min-width: 0; padding-inline: 4px; font-size: .875rem; overflow-wrap: normal; white-space: nowrap; word-break: keep-all; }
+  .town-shoreline { order: 1; margin-bottom: 2px; }
+  .viewport { order: 1; width: 100%; max-width: 100%; height: min(18vw, 64px); min-height: 64px; margin-top: 2px; }
+  .buildings,
+  .building-picker .buildings { max-height: calc(3 * 44px + 2 * 4px); overflow: auto; }
+  .discoveries-picker { margin-top: 2.75rem; }
+  .building-picker[open] { margin-bottom: 2.75rem; }
+  .viewport[data-framed] { height: 6.5rem; min-height: 104px; }
+  .scene-actions { order: 3; min-width: 0; margin-top: 2px; }
+  .scene-column > app-town-place { order: 4; }
+  .scene-column > .buildings { order: 5; margin-top: 8px; max-height: calc(3 * 44px + 2 * 4px); overflow: auto; }
+  .buildings .building-icon { width: 28px; height: 28px; }
+  .buildings .sub-label { display: none; }
+  .buildings ui-button ::ng-deep .ui-btn { min-height: 44px; padding-block: 2px; }
+  .inspector { order: 6; }
+  .inspector:not(.sheet) {
+    margin-top: calc(var(--phone-nav-h, 56px) + env(safe-area-inset-bottom) + 8px);
+  }
   .inspector.sheet {
     position: sticky;
-    bottom: 0;
+    bottom: calc(var(--phone-nav-h, 56px) + env(safe-area-inset-bottom));
     z-index: 2;
     max-height: min(420px, 55vh);
     overflow: auto;
   }
+  .buildings { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 4px; min-width: 0; }
+  .buildings .name { max-width: 100%; overflow-wrap: normal; word-break: keep-all; }
+  .buildings ui-button { width: 100%; min-width: 0; }
+  .scene-actions, .buildings, .inspector {
+    scroll-margin-bottom: calc(var(--phone-nav-h, 56px) + env(safe-area-inset-bottom) + 12px);
+  }
+}
+@media (min-width: 1024px) {
+  :host { display: contents; }
+  .exterior { display: contents; }
+  .scene-column { grid-column: 1; grid-row: 1 / span 2; }
+  .districts { display: flex; flex-wrap: wrap; }
+  .districts ui-button { width: auto; flex: 1 1 6.25rem; min-width: 6.25rem; }
+  .districts ui-button ::ng-deep .ui-btn { width: 100%; overflow-wrap: normal; white-space: nowrap; }
+  .viewport { margin-top: 4px; height: clamp(160px, 18vw, 188px); }
+  .building-picker .buildings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .scene-actions { margin-top: 6px; }
+  .scene-settings { margin-bottom: 6px; }
+  .inspector {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+    position: sticky;
+    top: calc(var(--header-h, 56px) + 12px);
+  }
+}
+@media (min-width: 1024px) and (max-height: 860px) {
+  .town-shoreline { margin-bottom: 0; }
+  .viewport { height: 56px; margin-top: 0; }
+  .building-picker .buildings { gap: 2px; }
+  .buildings { margin-top: 4px; }
+  .scene-actions { margin-top: 0; }
+  .scene-settings { margin-bottom: 0; }
+  .building-picker { overflow: hidden; }
+  .inspector { margin-top: 8px; padding: 10px 12px; }
+  .inspector p { margin: 4px 0 8px; }
 }
 @media (max-width: 359px) {
   .caption[data-building-label="library"] { margin-left: 0.125rem; }

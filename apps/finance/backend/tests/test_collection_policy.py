@@ -66,6 +66,7 @@ def test_contract_rejects_overlap_equal_subsets_and_unaccepted_policy_names():
     overlap = CollectionPolicy(
         finance=frozenset({"transactions", "health_stats"}),
         health=frozenset({"health_stats", "health_prs"}),
+        garage=frozenset({"garage_books"}),
     )
     with pytest.raises(CollectionContractError, match="overlap"):
         assert_collection_contract(overlap.recovery, overlap)
@@ -73,6 +74,7 @@ def test_contract_rejects_overlap_equal_subsets_and_unaccepted_policy_names():
     empty_finance = CollectionPolicy(
         finance=frozenset(),
         health=frozenset({"health_stats"}),
+        garage=frozenset({"garage_books"}),
     )
     with pytest.raises(CollectionContractError, match="must differ"):
         assert_collection_contract(empty_finance.recovery, empty_finance)
@@ -80,29 +82,34 @@ def test_contract_rejects_overlap_equal_subsets_and_unaccepted_policy_names():
     extra = CollectionPolicy(
         finance=frozenset({"transactions", "assets"}),
         health=frozenset({"health_stats"}),
+        garage=frozenset({"garage_books"}),
     )
     with pytest.raises(CollectionContractError, match="does not accept"):
         assert_collection_contract(frozenset({"transactions", "health_stats"}), extra)
 
 
-def test_foreign_copy_must_match_the_health_subset():
+def test_foreign_copy_must_match_health_plus_garage():
     script = _policy_script()
     errors = script.evaluate(
         set(ALLOWED_COLLECTIONS),
         set(COLLECTION_POLICY.finance),
         set(COLLECTION_POLICY.health),
         set(),
+        set(COLLECTION_POLICY.garage),
     )
     assert any("Finance foreign subset" in error for error in errors)
 
 
 def test_local2_owner_subsets_differ_and_allowed_records_stay():
     assert COLLECTION_POLICY.finance.isdisjoint(COLLECTION_POLICY.health)
+    assert COLLECTION_POLICY.finance.isdisjoint(COLLECTION_POLICY.garage)
+    assert COLLECTION_POLICY.health.isdisjoint(COLLECTION_POLICY.garage)
     assert COLLECTION_POLICY.finance != COLLECTION_POLICY.health
     assert COLLECTION_POLICY.recovery == ALLOWED_COLLECTIONS
     assert COLLECTION_POLICY.health == frozenset(
         {"health_stats", "health_prs", "health_workouts", "town_reviews"}
     )
+    assert COLLECTION_POLICY.garage == frozenset({"garage_books"})
 
     client = authenticated_client(app, email="con03-owners@example.com")
     _setup(client)
@@ -113,7 +120,11 @@ def test_local2_owner_subsets_differ_and_allowed_records_stay():
                 "records": [
                     {
                         "collection": name,
-                        "client_id": f"rec_{name}",
+                        "client_id": (
+                            "gar_AAAAAAAAAAAAAAAAAAAAAA"
+                            if name == "garage_books"
+                            else f"rec_{name}"
+                        ),
                         "ciphertext_b64": _cipher(name),
                         "schema_version": 2,
                         "key_version": 1,

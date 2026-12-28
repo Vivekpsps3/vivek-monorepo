@@ -1,0 +1,136 @@
+{
+  "url": "http://127.0.0.1:4210/",
+  "title": "Vivek Panchagnula · Software, infrastructure, and AI",
+  "h1": "Vivek Panchagnula",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "56px",
+    "weight": "600",
+    "line": "56px",
+    "text": "Vivek Panchagnula"
+  },
+  "cutCount": 1,
+  "cuts": [
+    {
+      "text": "",
+      "box": {
+        "x": 40,
+        "y": 274,
+        "w": 72,
+        "h": 16
+      }
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [],
+  "dockCovered": [],
+  "toastCovered": [],
+  "clipped": [
+    {
+      "text": "Explore multi-region operations infrastructure",
+      "tag": "a",
+      "x": 446,
+      "y": 779,
+      "w": 61,
+      "h": 44,
+      "top": 779,
+      "bottom": 823
+    }
+  ],
+  "overflowX": false,
+  "vermilion": 7,
+  "vermilionHits": [
+    {
+      "tag": "rect",
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+    }
+  ],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Vivek Panchagnula",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "56px",
+      "weight": "600",
+      "line": "56px"
+    },
+    {
+      "tag": "h2",
+      "text": "The Signal House",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "text": "Selected work",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h3",
+      "text": "Multi-region operations infrastructure",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h3",
+      "text": "Code review and operations support",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h3",
+      "text": "Iterative retrieval and analytics",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "textHead": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nSoftware Engineer · SpaceX · Aug 2025–Present\n\nVivek Panchagnula\n\nSoftware, infrastructure, and AI.\n\nEmail\nGitHub\n(opens in a new tab)\nLinkedIn\n(opens in a new tab)\nAbout\nThe Signal House\n\nFictional cutaway of two mechanical dispatch stations. Not an employer system, and not a live session.\n\nArrow keys step the demonstration. Home resets it.\n\n·\n·\n·\n·\nWest bank\nQueue\nEast bank\n\nBoth stations ready. This demonstration is fictional.\n\nSend dispatch\nInterrupt East\nSwitch banks\nPrevious\nNext\nReset\nDispatch\n—\nWheel\n00\nWest semaphore\nReady\nEast semaphore\nReady\nActive bank\nWest\nSurviving queue\n· · · ·\n00\nBoth stations ready. This demonstration is fictional.\nSelected work\nAll work\n→\n\n01\n\nSpaceX · Infrastructure\n\nMulti-region operations infrastructure\n\nLed a multi-region Kubernetes migration supporting production users and global operations.\n\nExplore\n→\n\n02\n\nSpaceX · AI tools\n\nCode review and operations support\n\nBuilt AI code review and operator-reviewed triage tools.\n\nExplore\n→\n\n03\n\nExxonMobil · Applied machine learning\n\nMay–Aug 2025\n\nIterative retrieval and analytics\n\nBuilt retrieval and analytics over 1M+ internal records; later adopted in production.\n\nExplore\n→",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "url": "http://127.0.0.1:4210/settings/appearance",
+  "title": "Appearance · Settings",
+  "h1": "Appearance",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nBack to Hub\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Day. Light snow. Light snow on the roofs.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\t12 Mar\t12.40\nReading lamp\t18 Mar\t8.00\nZero balance\t21 Mar\t0.00\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 6,
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "shortTargets": [
+    {
+      "text": "",
+      "tag": "input",
+      "cls": "",
+      "x": 694,
+      "y": 313,
+      "w": 18,
+      "h": 18,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": false,
+      "shortTarget": true,
+      "display": "grid"
+    },
+    {
+      "text": "system",
+      "tag": "input",
+      "cls": "",
+      "x": 409,
+      "y": 712,
+      "w": 18,
+      "h": 18,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": false,
+      "shortTarget": true,
+      "display": "grid"
+    },
+    {
+      "text": "light",
+      "tag": "input",
+      "cls": "",
+      "x": 548,
+      "y": 712,
+      "w": 18,
+      "h": 18,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": false,
+      "shortTarget": true,
+      "display": "grid"
+    },
+    {
+      "text": "dark",
+      "tag": "input",
+      "cls": "",
+      "x": 675,
+      "y": 712,
+      "w": 18,
+      "h": 18,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": false,
+      "shortTarget": true,
+      "display": "grid"
+    }
+  ],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Appearance",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Town appearance",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Interface preview",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Account and security",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Preferences",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Connections",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

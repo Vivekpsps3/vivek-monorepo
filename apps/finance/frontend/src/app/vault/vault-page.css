@@ -2,6 +2,9 @@
   display: flex;
   flex-direction: column;
   min-height: calc(100dvh - var(--header-h) - 4px);
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
 }
 
 ui-input + ui-input {
@@ -9,29 +12,53 @@ ui-input + ui-input {
   margin-top: var(--space-4);
 }
 
+.vault-page__art {
+  display: block;
+  width: 10rem;
+  height: 4.5rem;
+  margin: 0 auto var(--space-4);
+  overflow: visible;
+  color: var(--ink-secondary);
+}
+
 .vault-page {
   box-sizing: border-box;
   flex: 1 1 auto;
-  width: min(100%, 26.5rem);
-  max-width: 26.5rem;
+  width: min(100%, 400px);
+  max-width: 400px;
   min-height: 0;
   justify-content: safe center;
   margin-inline: auto;
-  padding: max(var(--space-6), env(safe-area-inset-top)) max(var(--space-4), env(safe-area-inset-right))
-    max(var(--space-6), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left));
+  padding: max(var(--space-6), env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    max(var(--space-6), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+}
+
+.vault-page ::ng-deep .ui-page-header__title,
+.vault-page ::ng-deep h1.ui-page-header__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-page);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-page);
+  color: var(--ink);
 }
 
 .error {
   margin: var(--space-3) 0 0;
-  color: var(--danger);
-  font-size: var(--text-sm);
+  color: var(--error);
+  font-size: var(--text-index);
+  line-height: var(--leading-index);
 }
 
-.muted {
+.muted,
+.vault-unlock__help,
+.vault-unlock__recovery,
+.vault-unlock__who,
+.vault-unlock__session {
   margin: 0 0 var(--space-4);
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-  line-height: 1.55;
+  color: var(--ink-secondary);
+  font-size: var(--text-working);
+  line-height: var(--leading-working);
 }
 
 .form-actions {
@@ -45,49 +72,70 @@ ui-input + ui-input {
 
 .form-actions ::ng-deep .ui-btn {
   width: 100%;
-  min-height: 44px;
+  min-height: var(--target-min);
 }
 
 /* F5 §4.7 unlock screen */
 .vault-unlock__error {
-  /* The wrong-passphrase sentence wraps to two lines in the 26.5rem card,
+  /* The wrong-passphrase sentence wraps to two lines in the 400px column,
      so reserve two lines: showing an error never moves the Unlock button
      (vault-return.spec.ts asserts the button's bounding box is stable). */
   line-height: 1.45;
   min-height: 2.9em;
   margin: var(--space-1) 0 0;
-  color: var(--danger);
-  font-size: var(--text-sm);
-}
-
-.vault-unlock__help,
-.vault-unlock__recovery,
-.vault-unlock__who {
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-  line-height: 1.55;
+  color: var(--error);
+  font-size: var(--text-index);
 }
 
 .vault-unlock__notice {
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
+  margin: 0 0 var(--space-3);
+  color: var(--ink-secondary);
+  font-size: var(--text-index);
+  line-height: var(--leading-index);
+}
+
+.vault-unlock__who strong,
+.vault-unlock__session strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .vault-unlock__link {
-  color: var(--accent);
+  color: var(--action);
   text-decoration: underline;
   background: none;
   border: 0;
   padding: 0;
   font: inherit;
   cursor: pointer;
-  min-height: 44px;
+  min-height: var(--target-min);
+}
+
+.vault-unlock__link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .vault-unlock__recovery {
   margin: var(--space-4) 0 0;
 }
 
+.vault-page ::ng-deep .ui-field__control,
+.vault-page ::ng-deep .ui-field__password-toggle {
+  min-height: var(--target-min);
+}
+
+.vault-page ::ng-deep .ui-field__password-toggle {
+  min-width: var(--target-min);
+}
+
 :host ::ng-deep .vault-page .ui-btn {
   white-space: normal;
+}
+
+@media (max-width: 390px) {
+  .vault-page {
+    width: 100%;
+    max-width: 100%;
+  }
 }

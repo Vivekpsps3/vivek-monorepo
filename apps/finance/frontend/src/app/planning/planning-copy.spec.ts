@@ -1,5 +1,5 @@
 import type { PlanningInputs } from './planning-copy';
-import { planningFactsCopy } from './planning-copy';
+import { formatPlanningPct, planningFactsCopy } from './planning-copy';
 
 function inputs(partial: Partial<PlanningInputs>): PlanningInputs {
   return {
@@ -24,6 +24,14 @@ function inputs(partial: Partial<PlanningInputs>): PlanningInputs {
     ...partial,
   };
 }
+
+describe('planning percent format', () => {
+  it('formats 7% as 7%', () => {
+    expect(formatPlanningPct(0.07)).toBe('7%');
+    expect(formatPlanningPct(7, 'percent')).toBe('7%');
+    expect(formatPlanningPct(0.075)).toBe('7.5%');
+  });
+});
 
 describe('planning-copy (F18)', () => {
 

@@ -1,0 +1,492 @@
+{
+  "startedAt": "2026-12-25T21:31:11.022Z",
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-g03-vehicle-after-save-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_1k5h1QvsUsDhgBsqpzN1-Q",
+      "title": "Garage",
+      "at": "2026-12-25T21:31:12.520Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-correct-prior-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_1k5h1QvsUsDhgBsqpzN1-Q",
+      "title": "Garage",
+      "at": "2026-12-25T21:31:13.387Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-correct-replace-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_1k5h1QvsUsDhgBsqpzN1-Q",
+      "title": "Garage",
+      "at": "2026-12-25T21:31:14.255Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-zoom-scrolled-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_1k5h1QvsUsDhgBsqpzN1-Q",
+      "title": "Garage",
+      "at": "2026-12-25T21:31:14.717Z"
+    },
+    {
+      "step": "crash",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Update reading|Add reading/ })\n    - locator resolved to <button type=\"button\" _ngcontent-ng-c628586273=\"\" class=\"ui-btn ui-btn--md ui-btn--primary\"> Update reading </button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <h2 id=\"garage-vehicle-name\" _ngcontent-ng-c148706437=\"\">Synthetic wagon</h2> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <p class=\"garage-help\" _ngcontent-ng-c148706437=\"\">Comparable distance 12,457 mi.</p> intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <h2 id=\"garage-vehicle-name\" _ngcontent-ng-c148706437=\"\">Synthetic wagon</h2> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c328282829=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c328282829=\"\">…</header> subtree intercepts pointer events\n  14 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <p class=\"garage-help\" _ngcontent-ng-c148706437=\"\">Comparable distance 12,457 mi.</p> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <h2 id=\"garage-vehicle-name\" _ngcontent-ng-c148706437=\"\">Synthetic wagon</h2> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c328282829=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c328282829=\"\">…</header> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c328282829=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c328282829=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <p class=\"garage-help\" _ngcontent-ng-c148706437=\"\">Comparable distance 12,457 mi.</p> intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-rest.mjs:285:76",
+      "at": "2026-12-25T21:31:44.771Z"
+    }
+  ],
+  "rows": {
+    "desktopResumeState": {
+      "initial": "locked",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage"
+    },
+    "desktopVehicleTargets": [
+      {
+        "tag": "BUTTON",
+        "text": "Lock",
+        "w": 74.4,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "A",
+        "text": "Synthetic wagonMiles · USD · America/Los",
+        "w": 208,
+        "h": 85,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Update reading",
+        "w": 139.8,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Record meter replacement",
+        "w": 216.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Edit",
+        "w": 61.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Remove",
+        "w": 89.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Edit",
+        "w": 61.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Remove",
+        "w": 89.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "A",
+        "text": "Hub",
+        "w": 0,
+        "h": 0,
+        "pass": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Apps",
+        "w": 0,
+        "h": 0,
+        "pass": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Add",
+        "w": 0,
+        "h": 0,
+        "pass": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Find",
+        "w": 0,
+        "h": 0,
+        "pass": false
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sections",
+        "w": 0,
+        "h": 0,
+        "pass": false
+      }
+    ],
+    "desktopCorrectionVisible": [
+      {
+        "text": "Change the date",
+        "w": 145.421875,
+        "h": 44,
+        "fullyInViewport": true,
+        "top": 434,
+        "bottom": 478
+      },
+      {
+        "text": "Correct the prior reading",
+        "w": 203.734375,
+        "h": 44,
+        "fullyInViewport": true,
+        "top": 434,
+        "bottom": 478
+      },
+      {
+        "text": "Record a meter replacement",
+        "w": 227.9375,
+        "h": 44,
+        "fullyInViewport": true,
+        "top": 486,
+        "bottom": 530
+      }
+    ],
+    "correctionDate": {
+      "activeId": "garage-reading-date",
+      "form": "Add reading"
+    },
+    "correctionPrior": {
+      "heading": "Edit reading",
+      "value": "12457",
+      "date": "2026-12-25"
+    },
+    "correctionReplace": {
+      "heading": "Record meter replacement",
+      "opening": ""
+    },
+    "desktopZoomScroll": {
+      "zoomBeforeScroll": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_1k5h1QvsUsDhgBsqpzN1-Q",
+        "title": "Garage",
+        "theme": "light",
+        "zoom": "2",
+        "inner": {
+          "w": 1280,
+          "h": 800
+        },
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "dockLabel": "Phone",
+        "dockEditing": false,
+        "dockButtons": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "dockDisplay": "none",
+        "formMounted": true,
+        "fieldValue": "",
+        "activeId": "garage-reading-value",
+        "lastGauge": "12,457 mi",
+        "lastContext": "Last reading 12,457 mi on 2026-12-25. Shown as context only.",
+        "vehicleName": "Synthetic wagon",
+        "errorText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,457 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+        "corrections": [],
+        "saveClass": "btn btn-primary",
+        "saveDisabled": false,
+        "nativeBtns": [
+          "Cancel",
+          "Save reading"
+        ],
+        "uiButtons": [],
+        "commitPosition": "static",
+        "formCancelVisible": true,
+        "bodyHasWagon": true,
+        "bodyHasDraftMarker": false,
+        "field": {
+          "selector": "#garage-reading-value",
+          "text": "",
+          "x": 586,
+          "y": 744,
+          "width": 572,
+          "height": 100,
+          "top": 744,
+          "bottom": 844,
+          "inViewport": true,
+          "fullyInViewport": false,
+          "covered": false,
+          "hitText": "INPUT"
+        },
+        "cancel": {
+          "selector": "form.garage-form--reading [data-edit-cancel]",
+          "text": "Cancel",
+          "x": 586,
+          "y": 1242,
+          "width": 175.765625,
+          "height": 92,
+          "top": 1242,
+          "bottom": 1334,
+          "inViewport": false,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitText": "INPUT"
+        },
+        "save": {
+          "selector": "form.garage-form--reading [data-edit-commit]",
+          "text": "Save reading",
+          "x": 777.765625,
+          "y": 1242,
+          "width": 261.171875,
+          "height": 92,
+          "top": 1242,
+          "bottom": 1334,
+          "inViewport": false,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitText": "INPUT"
+        },
+        "dock": {
+          "selector": ".phone-dock",
+          "text": "HubAppsAddFindSections",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "bottom": 0,
+          "inViewport": false,
+          "fullyInViewport": true,
+          "covered": true,
+          "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+        },
+        "dockCancel": null,
+        "dockSave": null,
+        "fieldCoveredByDock": false,
+        "cancelCoveredByDock": false,
+        "saveCoveredByDock": false,
+        "fieldCoveredByFormActions": false
+      },
+      "zoomAfterScroll": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_1k5h1QvsUsDhgBsqpzN1-Q",
+        "title": "Garage",
+        "theme": "light",
+        "zoom": "2",
+        "inner": {
+          "w": 1280,
+          "h": 800
+        },
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "dockLabel": "Phone",
+        "dockEditing": false,
+        "dockButtons": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "dockDisplay": "none",
+        "formMounted": true,
+        "fieldValue": "",
+        "activeId": "garage-reading-value",
+        "lastGauge": "12,457 mi",
+        "lastContext": "Last reading 12,457 mi on 2026-12-25. Shown as context only.",
+        "vehicleName": "Synthetic wagon",
+        "errorText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,457 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+        "corrections": [],
+        "saveClass": "btn btn-primary",
+        "saveDisabled": false,
+        "nativeBtns": [
+          "Cancel",
+          "Save reading"
+        ],
+        "uiButtons": [],
+        "commitPosition": "static",
+        "formCancelVisible": true,
+        "bodyHasWagon": true,
+        "bodyHasDraftMarker": false,
+        "field": {
+          "selector": "#garage-reading-value",
+          "text": "",
+          "x": 586,
+          "y": -144,
+          "width": 572,
+          "height": 100,
+          "top": -144,
+          "bottom": -44,
+          "inViewport": false,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+        },
+        "cancel": {
+          "selector": "form.garage-form--reading [data-edit-cancel]",
+          "text": "Cancel",
+          "x": 586,
+          "y": 354,
+          "width": 175.765625,
+          "height": 92,
+          "top": 354,
+          "bottom": 446,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "Cancel"
+        },
+        "save": {
+          "selector": "form.garage-form--reading [data-edit-commit]",
+          "text": "Save reading",
+          "x": 777.765625,
+          "y": 354,
+          "width": 261.171875,
+          "height": 92,
+          "top": 354,
+          "bottom": 446,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "Save reading"
+        },
+        "dock": {
+          "selector": ".phone-dock",
+          "text": "HubAppsAddFindSections",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "bottom": 0,
+          "inViewport": false,
+          "fullyInViewport": true,
+          "covered": true,
+          "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+        },
+        "dockCancel": null,
+        "dockSave": null,
+        "fieldCoveredByDock": false,
+        "cancelCoveredByDock": false,
+        "saveCoveredByDock": false,
+        "fieldCoveredByFormActions": false
+      },
+      "zoomFieldAfterScroll": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_1k5h1QvsUsDhgBsqpzN1-Q",
+        "title": "Garage",
+        "theme": "light",
+        "zoom": "2",
+        "inner": {
+          "w": 1280,
+          "h": 800
+        },
+        "overflowX": false,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "dockLabel": "Phone",
+        "dockEditing": false,
+        "dockButtons": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "dockDisplay": "none",
+        "formMounted": true,
+        "fieldValue": "",
+        "activeId": "garage-reading-value",
+        "lastGauge": "12,457 mi",
+        "lastContext": "Last reading 12,457 mi on 2026-12-25. Shown as context only.",
+        "vehicleName": "Synthetic wagon",
+        "errorText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,457 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+        "corrections": [],
+        "saveClass": "btn btn-primary",
+        "saveDisabled": false,
+        "nativeBtns": [
+          "Cancel",
+          "Save reading"
+        ],
+        "uiButtons": [],
+        "commitPosition": "static",
+        "formCancelVisible": true,
+        "bodyHasWagon": true,
+        "bodyHasDraftMarker": false,
+        "field": {
+          "selector": "#garage-reading-value",
+          "text": "",
+          "x": 586,
+          "y": 230,
+          "width": 572,
+          "height": 100,
+          "top": 230,
+          "bottom": 330,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "INPUT"
+        },
+        "cancel": {
+          "selector": "form.garage-form--reading [data-edit-cancel]",
+          "text": "Cancel",
+          "x": 586,
+          "y": 728,
+          "width": 175.765625,
+          "height": 92,
+          "top": 728,
+          "bottom": 820,
+          "inViewport": true,
+          "fullyInViewport": false,
+          "covered": false,
+          "hitText": "Cancel"
+        },
+        "save": {
+          "selector": "form.garage-form--reading [data-edit-commit]",
+          "text": "Save reading",
+          "x": 777.765625,
+          "y": 728,
+          "width": 261.171875,
+          "height": 92,
+          "top": 728,
+          "bottom": 820,
+          "inViewport": true,
+          "fullyInViewport": false,
+          "covered": false,
+          "hitText": "Save reading"
+        },
+        "dock": {
+          "selector": ".phone-dock",
+          "text": "HubAppsAddFindSections",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "bottom": 0,
+          "inViewport": false,
+          "fullyInViewport": true,
+          "covered": true,
+          "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+        },
+        "dockCancel": null,
+        "dockSave": null,
+        "fieldCoveredByDock": false,
+        "cancelCoveredByDock": false,
+        "saveCoveredByDock": false,
+        "fieldCoveredByFormActions": false
+      }
+    }
+  },
+  "crash": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /Update reading|Add reading/ })\n    - locator resolved to <button type=\"button\" _ngcontent-ng-c628586273=\"\" class=\"ui-btn ui-btn--md ui-btn--primary\"> Update reading </button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <h2 id=\"garage-vehicle-name\" _ngcontent-ng-c148706437=\"\">Synthetic wagon</h2> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <p class=\"garage-help\" _ngcontent-ng-c148706437=\"\">Comparable distance 12,457 mi.</p> intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <h2 id=\"garage-vehicle-name\" _ngcontent-ng-c148706437=\"\">Synthetic wagon</h2> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c328282829=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c328282829=\"\">…</header> subtree intercepts pointer events\n  14 × retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <p class=\"garage-help\" _ngcontent-ng-c148706437=\"\">Comparable distance 12,457 mi.</p> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <h2 id=\"garage-vehicle-name\" _ngcontent-ng-c148706437=\"\">Synthetic wagon</h2> intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c328282829=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c328282829=\"\">…</header> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n       - waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c328282829=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c328282829=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <p class=\"garage-help\" _ngcontent-ng-c148706437=\"\">Comparable distance 12,457 mi.</p> intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-rest.mjs:285:76"
+}

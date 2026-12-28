@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   DestroyRef,
   ElementRef,
@@ -116,7 +117,7 @@ import { dateOrderError, requiredText } from "./validate.mjs";
     @if (mode() === "manual") {
     <ui-card
       ><form
-      class="travel-form"
+      class="travel-form soundings-form"
       novalidate
       (ngSubmit)="save()"
       (input)="live()"
@@ -144,8 +145,26 @@ import { dateOrderError, requiredText } from "./validate.mjs";
             </p>
           }
         }
+        <section class="destination-segment">
+          <ui-field
+            label="Destination city"
+            [required]="true"
+            [error]="field('city-0')"
+          >
+            <input
+              uiFieldControl
+              id="city-0"
+              name="city-0"
+              required
+              maxlength="200"
+              [ngModel]="destinationCity()"
+              (ngModelChange)="setDestinationCity($event)"
+              autocomplete="address-level2"
+            />
+          </ui-field>
+        </section>
         <div class="form-row">
-          <ui-field label="Departure date" [required]="true" [error]="field('start')"
+          <ui-field label="Departure date" [required]="true" [error]="field('start')" [hint]="start ? showDay(start) : ''"
             ><input
               uiFieldControl
               required
@@ -153,7 +172,7 @@ import { dateOrderError, requiredText } from "./validate.mjs";
               name="start"
               [(ngModel)]="start"
               (change)="range()" /></ui-field
-          ><ui-field label="Return date" [required]="true" [error]="field('end')"
+          ><ui-field label="Return date" [required]="true" [error]="field('end')" [hint]="end ? showDay(end) : ''"
             ><input
               uiFieldControl
               required
@@ -166,11 +185,10 @@ import { dateOrderError, requiredText } from "./validate.mjs";
         </div>
         <p role="status">{{ summary(model().start, model().end) }}</p>
         @for (segment of parts(); track segment.key; let index = $index) {
+          @if (index > 0) {
           <section class="destination-segment">
             <ui-field
-              [label]="
-                index === 0 ? 'Destination city' : 'Next destination city'
-              "
+              label="Next destination city"
               [required]="true"
               [error]="field('city-' + index)"
             >
@@ -188,21 +206,18 @@ import { dateOrderError, requiredText } from "./validate.mjs";
             </ui-field>
             <p class="muted">
               {{ showRange(segment.arrive, segment.leave) }}
-              @if (index > 0) {
-                · First day here: {{ showDay(segment.arrive) }}
-              }
+              · First day here: {{ showDay(segment.arrive) }}
             </p>
-            @if (index > 0) {
-              <ui-button
-                variant="ghost"
-                size="sm"
-                type="button"
-                (click)="remove(segment.key)"
-              >
-                Remove destination change
-              </ui-button>
-            }
+            <ui-button
+              variant="ghost"
+              size="sm"
+              type="button"
+              (click)="remove(segment.key)"
+            >
+              Remove destination change
+            </ui-button>
           </section>
+          }
         }
         @if (model().start && model().end && model().start < model().end) {
           <details>
@@ -355,7 +370,7 @@ import { dateOrderError, requiredText } from "./validate.mjs";
     }
   </main>`,
 })
-export class NewTripComponent {
+export class NewTripComponent implements AfterViewInit {
   private readonly session = inject(SESSION_CONTEXT);
   private readonly ownerId = this.session.currentUser?.id;
   private get ownsSession(): boolean {
@@ -373,7 +388,7 @@ export class NewTripComponent {
     { value: "calendar", label: "Calendar booking" },
     { value: "manual", label: "Manual" },
   ];
-  readonly mode = signal<TripStart | null>(null);
+  readonly mode = signal<TripStart | null>("manual");
   /** Bumped to remount the choice control when a settings draft blocks the switch. */
   readonly startStamp = signal(0);
   flightDraft: FlightStartMemory | null = null;
@@ -407,6 +422,9 @@ export class NewTripComponent {
       });
     }
   }
+  ngAfterViewInit(): void {
+    if (this.mode() === "manual") this.focusNamed("city-0");
+  }
   chooseMode(value: string | number | null): void {
     if (value !== "flight" && value !== "calendar" && value !== "manual") return;
     void this.switchMode(value);
@@ -423,6 +441,7 @@ export class NewTripComponent {
     }
     this.captureActive();
     this.mode.set(next);
+    if (next === "manual") queueMicrotask(() => this.focusNamed("city-0"));
   }
   private captureActive(): void {
     if (this.mode() === "flight" && this.flightStart) this.flightDraft = this.flightStart.capture();
@@ -464,6 +483,7 @@ export class NewTripComponent {
   readonly stagedFlightNumber = signal("");
   readonly flightProposal = signal<AcceptedFlight["proposal"]>(null);
   confirmedDestination = "";
+  pendingCity = "";
   private stagedStart = "";
   private sessionActive = true;
   private epoch = 0;
@@ -526,7 +546,7 @@ export class NewTripComponent {
     if (this.mode() === "calendar") {
       if (this.calendarImport?.unfinished()) return true;
     } else if (this.calendarDraft?.dirty) return true;
-    if (!(this.start || this.end || this.transports.length || this.confirmedDestination)) return false;
+    if (!(this.start || this.end || this.transports.length || this.confirmedDestination || this.pendingCity.trim())) return false;
     const built = draftRequest(this.draftSnapshot());
     return !(built.ok && this.savedDraftBody === JSON.stringify(built.body));
   }
@@ -572,20 +592,23 @@ export class NewTripComponent {
     this.stagedFlightNumber.set("");
     this.flightProposal.set(null);
     this.confirmedDestination = "";
+    this.pendingCity = "";
     this.stagedStart = "";
     this.flightStart?.clear();
     this.calendarImport?.clear();
     this.flightDraft = null;
     this.calendarDraft = null;
-    this.mode.set(null);
+    this.mode.set("manual");
   }
   calendarLeaving(): void {
     this.saved = true;
   }
   private draftSnapshot() {
     const parts = this.parts();
-    const typed = parts.length ? (this.model().cities[parts[0].key] || "").trim() : "";
-    const destination = typed || this.confirmedDestination.trim();
+    const typed = parts.length
+      ? (this.model().cities[parts[0].key] || "").trim()
+      : this.pendingCity.trim();
+    const destination = typed || this.confirmedDestination.trim() || this.pendingCity.trim();
     return {
       start: this.start,
       end: this.end,
@@ -603,12 +626,24 @@ export class NewTripComponent {
     });
   }
   private applyConfirmedCity(next = this.model()) {
-    if (!this.confirmedDestination) return next;
+    const named = (this.confirmedDestination || this.pendingCity).trim();
+    if (!named) return next;
     const parts = segments(next);
     if (!parts.length) return next;
     const key = parts[0].key;
     if ((next.cities[key] || "").trim()) return next;
-    return { ...next, cities: { ...next.cities, [key]: this.confirmedDestination } };
+    return { ...next, cities: { ...next.cities, [key]: named } };
+  }
+  destinationCity(): string {
+    const parts = this.parts();
+    if (parts.length) return this.model().cities[parts[0].key] || this.pendingCity;
+    return this.pendingCity;
+  }
+  setDestinationCity(value: string): void {
+    this.pendingCity = value;
+    const parts = this.parts();
+    if (parts.length) this.city(parts[0].key, value);
+    else if (this.flightProposal()) this.confirmedDestination = value.trim();
   }
   private responseApplies(epoch: number): boolean {
     return this.sessionActive && epoch === this.epoch;
@@ -647,6 +682,8 @@ export class NewTripComponent {
   }
   city(key: string, value: string): void {
     this.model.update((m) => ({ ...m, cities: { ...m.cities, [key]: value } }));
+    const parts = this.parts();
+    if (parts[0]?.key === key) this.pendingCity = value;
     if (this.flightProposal()) this.confirmedDestination = value.trim();
   }
   rename(value: string): void {

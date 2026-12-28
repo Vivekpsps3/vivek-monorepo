@@ -1,5 +1,5 @@
 import { expect, test } from '../../../tests/e2e/fixtures';
-import { expectSectionHeading } from './dates.mjs';
+import { expectSectionHeading, pageAddButton } from './dates.mjs';
 
 const policy = { balance_days: '10', balance_as_of: '2026-01-01', accrual_amount: '1', accrual_unit: 'day', accrual_cadence: 'monthly', hours_per_day: '8' };
 const travelNav = page => page.getByRole('navigation', { name: 'Travel sections', exact: true });
@@ -74,7 +74,7 @@ test('saving and removing leave refreshes totals without replacing an unsaved po
   await openPolicy(page);
   await page.getByLabel('Starting balance').fill('12.5');
   await leaveDraft(page);
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
+  await pageAddButton(page).click();
   await expect(page.locator('main [role=status]')).toContainText('other edits still need saving');
   await expect(page.getByLabel('Starting balance')).toHaveValue('12.5');
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('');

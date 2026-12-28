@@ -1,0 +1,382 @@
+{
+  "startedAt": "2026-12-26T02:30:16.155Z",
+  "display": "",
+  "base": "http://127.0.0.1:4210",
+  "chrome": "/home/vivek/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome",
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Discard this reading draft?"
+    }
+  ],
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-b-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T02:30:17.304Z"
+    },
+    {
+      "step": "phoneFirstPaint",
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 9,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, ",
+        "top": 1577.515625,
+        "bottom": 1802.515625,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 225,
+        "fullyInViewport": false,
+        "covered": true,
+        "hitTag": null,
+        "hitText": null
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 1589.515625,
+        "bottom": 1633.515625,
+        "left": 233.890625,
+        "right": 295.34375,
+        "width": 61.453125,
+        "height": 44,
+        "fullyInViewport": false,
+        "covered": true,
+        "hitTag": null,
+        "hitText": null
+      },
+      "remove": null,
+      "lastRowClearsDock": false,
+      "editClearsDock": false,
+      "removeClearsDock": null,
+      "lastRowAboveDock": false,
+      "at": "2026-12-26T02:30:17.304Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-last-row-scrolled-390",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T02:30:17.804Z"
+    },
+    {
+      "step": "phoneAfterScroll",
+      "scrollY": 1304,
+      "innerHeight": 844,
+      "readingCount": 9,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, ",
+        "top": 273.515625,
+        "bottom": 498.515625,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 225,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "P",
+        "hitText": "Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remai"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 285.515625,
+        "bottom": 329.515625,
+        "left": 233.890625,
+        "right": 295.34375,
+        "width": 61.453125,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": null,
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": null,
+      "lastRowAboveDock": true,
+      "at": "2026-12-26T02:30:17.804Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-edit-390",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T02:30:18.409Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-decrease-390",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T02:30:19.693Z"
+    },
+    {
+      "step": "phoneDecrease",
+      "lastContext": "Last reading 12,453 mi on 2026-12-25. Shown as context only.",
+      "error": [
+        ""
+      ],
+      "fieldError": "Odometer (required) Miles ⚠ This reading is lower than 12,453 mi on 2026-12-25.",
+      "corrections": "Change the date\nCorrect the prior reading\nRecord a meter replacement",
+      "focused": "garage-reading-value",
+      "formStillOpen": 1,
+      "bodyHasDecrease": true,
+      "at": "2026-12-26T02:30:19.693Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reading draft?",
+      "at": "2026-12-26T02:30:19.719Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-hatch-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:30:21.745Z"
+    },
+    {
+      "step": "crash",
+      "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[aria-label=\"Editing\"] button, .phone-dock button').filter({ hasText: /Save reading|Reapply reading/ }).first()\n    - locator resolved to <button type=\"button\" class=\"phone-dock__commit\" _ngcontent-ng-c3771675989=\"\">Save reading</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[aria-label=\"Editing\"] button, .phone-dock button').filter({ hasText: /Save reading|Reapply reading/ }).first()\n    - locator resolved to <button type=\"button\" class=\"phone-dock__commit\" _ngcontent-ng-c3771675989=\"\">Save reading</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at saveReading (/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-b.mjs:227:28)\n    at async file:///home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-b.mjs:378:7",
+      "at": "2026-12-26T02:30:51.812Z"
+    }
+  ],
+  "rows": {
+    "phoneFirstPaint": {
+      "opened": {
+        "state": "ready",
+        "url": "http://127.0.0.1:4210/garage",
+        "title": "Garage",
+        "name": "Synthetic wagon"
+      },
+      "firstPaint": {
+        "scrollY": 0,
+        "innerHeight": 844,
+        "readingCount": 9,
+        "readingValues": [
+          "12,453 mi",
+          "12,452 mi",
+          "12,450 mi",
+          "Tire rotation",
+          "Tire rotation",
+          "Tire rotation",
+          "Tire rotation",
+          "Tire rotation",
+          "Tire rotation"
+        ],
+        "dock": {
+          "text": "Hub Apps Add Find Sections",
+          "top": 787,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 57,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitTag": "BUTTON",
+          "hitText": "Add"
+        },
+        "lastRow": {
+          "text": "Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, ",
+          "top": 1577.515625,
+          "bottom": 1802.515625,
+          "left": 33,
+          "right": 357,
+          "width": 324,
+          "height": 225,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitTag": null,
+          "hitText": null
+        },
+        "edit": {
+          "text": "Edit",
+          "top": 1589.515625,
+          "bottom": 1633.515625,
+          "left": 233.890625,
+          "right": 295.34375,
+          "width": 61.453125,
+          "height": 44,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitTag": null,
+          "hitText": null
+        },
+        "remove": null,
+        "lastRowClearsDock": false,
+        "editClearsDock": false,
+        "removeClearsDock": null,
+        "lastRowAboveDock": false
+      }
+    },
+    "phoneAfterScroll": {
+      "scrollY": 1304,
+      "innerHeight": 844,
+      "readingCount": 9,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, ",
+        "top": 273.515625,
+        "bottom": 498.515625,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 225,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "P",
+        "hitText": "Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remai"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 285.515625,
+        "bottom": 329.515625,
+        "left": 233.890625,
+        "right": 295.34375,
+        "width": 61.453125,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": null,
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": null,
+      "lastRowAboveDock": true
+    },
+    "phoneEdit": {
+      "editOpened": false,
+      "value": null,
+      "heading": [
+        "Odometer",
+        "Readings",
+        "Coming up",
+        "Schedule",
+        "Edit reminder",
+        "Archive"
+      ]
+    },
+    "phoneDecrease": {
+      "lastContext": "Last reading 12,453 mi on 2026-12-25. Shown as context only.",
+      "error": [
+        ""
+      ],
+      "fieldError": "Odometer (required) Miles ⚠ This reading is lower than 12,453 mi on 2026-12-25.",
+      "corrections": "Change the date\nCorrect the prior reading\nRecord a meter replacement",
+      "focused": "garage-reading-value",
+      "formStillOpen": 1,
+      "bodyHasDecrease": true
+    },
+    "millimetreUiPhone": {
+      "mentionsMillimetre": false,
+      "snippets": [],
+      "bodySample": "Skip to content V Garage synthetic Garage 1 vehicle Add vehicle Vehicles Synthetic wagon Miles · USD · America/Los_Angeles · Tire rotation Synthetic wagon Overview Schedule History Odometer 2026-12-25 12,453 mi This is the last recorded measurement, not a new observation. Comparable distance 12,453 mi. Add reading Synthetic wagon Last reading 12,453 mi on 2026-12-25. Shown as context only. Today in this vehicle’s time zone is 2026-12-25. Reading date (required) Odometer (required) Miles ⚠ This reading is lower than 12,453 mi on 2026-12-25. Change the date Correct the prior reading Record a meter replacement Unit (required) Miles Kilometres Cancel Save reading Distance Miles Currency USD Home time zone America/Los_Angeles Readings 12,453 mi 2026-12-25 Edit Remove 12,452 mi 2026-12-25 Edit Remove 12,450 mi 2026-12-25 Edit Remove Coming up Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining. Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining. Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining. Schedule Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining. Source reading 2026-12-25. Edit Defer Pause Archive Tire rotation Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining. Source reading 2026-12-25. Edit Defer Pause Archive Tire rotation Tire rotation: due 2027-02-28"
+    },
+    "keyboardProbe": {
+      "display": "",
+      "visualViewport": {
+        "height": 844,
+        "width": 390
+      },
+      "innerHeight": 844,
+      "keyboardInset": "0px"
+    },
+    "hatchCreated": true,
+    "hatchOpen": {
+      "state": "ready",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "name": "Strict G03 hatch"
+    },
+    "millimetreUiDesktop": {
+      "mentionsMillimetre": false,
+      "snippets": []
+    }
+  },
+  "defects": [],
+  "crash": {
+    "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[aria-label=\"Editing\"] button, .phone-dock button').filter({ hasText: /Save reading|Reapply reading/ }).first()\n    - locator resolved to <button type=\"button\" class=\"phone-dock__commit\" _ngcontent-ng-c3771675989=\"\">Save reading</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n",
+    "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[aria-label=\"Editing\"] button, .phone-dock button').filter({ hasText: /Save reading|Reapply reading/ }).first()\n    - locator resolved to <button type=\"button\" class=\"phone-dock__commit\" _ngcontent-ng-c3771675989=\"\">Save reading</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n\n    at saveReading (/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-b.mjs:227:28)\n    at async file:///home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-b.mjs:378:7"
+  },
+  "finishedAt": "2026-12-26T02:30:51.812Z"
+}

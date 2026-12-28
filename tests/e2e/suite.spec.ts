@@ -31,7 +31,7 @@ test('Skip to content keeps the current task, filters and unsaved PTO draft', as
   const skip = page.getByRole('link', { name: 'Skip to content', exact: true });
   async function skipHeader(next: Locator) {
     const url = page.url();
-    await apps.getByRole('link', { name: 'Hub', exact: true }).press('Shift+Tab');
+    await page.getByRole('link', { name: 'Open Hub', exact: true }).press('Shift+Tab');
     await expect(skip).toBeFocused();
     await expect(skip).toBeInViewport();
     await page.keyboard.press('Enter');
@@ -51,7 +51,7 @@ test('Skip to content keeps the current task, filters and unsaved PTO draft', as
 
   await toggle.click();
   await apps.getByRole('combobox', { name: 'Sections in' }).selectOption('Media');
-  await apps.getByRole('link', { name: 'All items in Media', exact: true }).click();
+  await apps.getByRole('link', { name: 'Library in Media', exact: true }).click();
   const query = page.getByRole('searchbox', { name: 'Search your library' });
   await query.fill('Dune');
   await query.press('Enter');
@@ -146,7 +146,7 @@ for (const viewport of demoViewports) for (const input of ['keyboard', 'touch'] 
       const editor = page.getByRole('textbox', { name: 'Message', exact: true });
       const encrypt = page.getByRole('button', { name: 'Encrypt message', exact: true });
       const decrypt = page.getByRole('button', { name: 'Decrypt message', exact: true });
-      const details = page.locator('summary').filter({ hasText: 'IV and ciphertext' });
+      const clear = page.getByRole('button', { name: 'Clear', exact: true });
       const help = page.locator('summary').filter({ hasText: 'How the demo works' });
       const ciphertext = page.locator('.ciphertext code');
       const message = 'Synthetic browser-local text 🌊.\n'.repeat(64);
@@ -195,8 +195,14 @@ for (const viewport of demoViewports) for (const input of ['keyboard', 'touch'] 
       await activate(encrypt);
       await releaseCrypto('encrypt');
       await expect(decrypt).toBeInViewport({ ratio: 1 });
-      await expect(ciphertext.first()).toBeHidden();
-      if (keyboard) await page.keyboard.press('Tab');
+      await expect(ciphertext.first()).toBeVisible();
+      expect((await ciphertext.first().textContent())?.split(', ')).toHaveLength(12);
+      expect((await ciphertext.last().textContent())?.split(', ')).toHaveLength(new TextEncoder().encode(message).length);
+      if (keyboard) {
+        await page.keyboard.press('Tab');
+        await expect(clear).toBeFocused();
+        await page.keyboard.press('Tab');
+      }
 
       await activate(decrypt);
       const decrypting = page.getByRole('button', { name: 'Decrypting…' });
@@ -205,26 +211,21 @@ for (const viewport of demoViewports) for (const input of ['keyboard', 'touch'] 
       if (keyboard) await expect(decrypting).toBeFocused();
       await releaseCrypto('decrypt', true);
       await expect(alert).toContainText('Decryption failed');
-      await expect(page.getByRole('heading', { name: 'Decrypted message' })).toBeHidden();
+      await expect(page.getByRole('heading', { name: 'Recovered message', exact: true })).toBeHidden();
 
       await activate(decrypt);
       await releaseCrypto('decrypt');
+      await expect(page.getByRole('heading', { name: 'Recovered message', exact: true })).toBeVisible();
       await expect(page.getByText('Authentication tag verified.')).toBeVisible();
       expect(await page.locator('.decrypted-message').textContent()).toBe(message);
       await expect(editor).toHaveValue(message);
-
-      if (keyboard) await page.keyboard.press('Tab');
-      await activate(details);
-      await expect(ciphertext.first()).toBeVisible();
-      expect((await ciphertext.first().textContent())?.split(', ')).toHaveLength(12);
-      expect((await ciphertext.last().textContent())?.split(', ')).toHaveLength(new TextEncoder().encode(message).length);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await activate(details);
+
       if (keyboard) await page.keyboard.press('Tab');
       await activate(help);
       await expect(page.getByText('Two independent key pairs', { exact: false })).toBeVisible();
 
-      for (const button of [encrypt, decrypt, details, help]) {
+      for (const button of [encrypt, decrypt, clear, help]) {
         expect((await button.boundingBox())?.height).toBeGreaterThanOrEqual(44);
       }
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);

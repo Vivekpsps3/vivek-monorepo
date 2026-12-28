@@ -1,0 +1,81 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "h1": "Home",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Home"
+  },
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [
+    {
+      "text": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+      "box": {
+        "x": 40,
+        "y": 186,
+        "w": 1200,
+        "h": 70,
+        "top": 186,
+        "bottom": 256,
+        "left": 40,
+        "right": 1240
+      }
+    },
+    {
+      "text": "",
+      "box": {
+        "x": 856,
+        "y": 72,
+        "w": 400,
+        "h": 8,
+        "top": 72,
+        "bottom": 80,
+        "left": 856,
+        "right": 1256
+      }
+    }
+  ],
+  "clipped": [],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+      "action": "Turn off automatic checks",
+      "actionBox": {
+        "x": 990,
+        "y": 199,
+        "w": 181,
+        "h": 44,
+        "top": 199,
+        "bottom": 243,
+        "left": 990,
+        "right": 1171
+      }
+    },
+    {
+      "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+      "action": "OK",
+      "actionBox": {
+        "x": 1179,
+        "y": 199,
+        "w": 44,
+        "h": 44,
+        "top": 199,
+        "bottom": 243,
+        "left": 1179,
+        "right": 1223
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 1280,
+  "vh": 800
+}

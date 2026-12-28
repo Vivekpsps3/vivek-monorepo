@@ -109,16 +109,15 @@
 
 <ng-template #userMenuActions>
   <div class="finance-user-actions">
-    <button class="btn btn-ghost" type="button" (click)="openTutorial()">Guide</button>
-    <button class="btn btn-ghost" type="button" (click)="lockVault()">Lock Finance</button>
+    <ui-button variant="ghost" (clicked)="openTutorial()">Guide</ui-button>
+    <ui-button variant="ghost" (clicked)="lockVault()">Lock Finance</ui-button>
     <hr class="finance-user-actions__divider" />
-    <button class="btn btn-ghost finance-price-toggle" type="button" role="menuitemcheckbox"
-      [attr.aria-checked]="autoPricesOn ? 'true' : 'false'" (click)="toggleAutoPrices($event)">
+    <ui-button class="finance-price-toggle" variant="ghost" [pressed]="autoPricesOn" (clicked)="toggleAutoPrices($event)">
       <span class="finance-price-toggle__check" aria-hidden="true">
         @if (autoPricesOn) { <ui-icon name="check" size="sm" /> }
       </span>
       <span>Check prices when I unlock</span>
-    </button>
+    </ui-button>
     @if (pricePreferenceProblem; as problem) {
       <p class="finance-user-actions__note">{{ problem }}
         <button class="finance-user-actions__link" type="button" (click)="retryPricePreference($event)">Retry preference</button>
@@ -128,7 +127,7 @@
       <button class="finance-user-actions__link" type="button" (click)="openPriceDetails()">About price checks</button></p>
     <hr class="finance-user-actions__divider" />
     <p class="finance-user-actions__label" id="finance-danger-label">Danger zone</p>
-    <button class="btn btn-ghost danger" type="button" aria-describedby="finance-danger-label"
-      [disabled]="isResettingData" (click)="clearMyData()">Clear data…</button>
+    <ui-button variant="danger-ghost" describedBy="finance-danger-label"
+      [disabled]="isResettingData" (clicked)="clearMyData()">Clear data…</ui-button>
   </div>
 </ng-template>

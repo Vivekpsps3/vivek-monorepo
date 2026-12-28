@@ -132,6 +132,7 @@ import { forecastHistory } from "./pto-model.mjs";
             </ul>
           </section>
         }
+        <div class="pto-forecast-table-wrap">
         <table class="pto-forecast-table">
           <caption>Balance by month</caption>
           <thead>
@@ -155,6 +156,7 @@ import { forecastHistory } from "./pto-model.mjs";
             }
           </tbody>
         </table>
+        </div>
       </figure>
     }
   `,
@@ -163,30 +165,30 @@ import { forecastHistory } from "./pto-model.mjs";
       :host {
         display: block;
         width: 100%;
-        --series-2: #7c3aed;
+        --series-2: var(--hypothesis);
       }
       :host-context([data-theme="dark"]) {
-        --series-2: #a78bfa;
+        --series-2: var(--hypothesis);
       }
       .pto-forecast-figure { position: relative; margin: 0; min-width: 0; overflow: hidden; }
       .pto-forecast-legend { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin: 0 0 0.35rem; }
-      .pto-key-pto { color: var(--accent); }
+      .pto-key-pto { color: var(--action); }
       .pto-key-sick { color: var(--series-2); }
       .pto-forecast-warning { margin: 0 0 0.35rem; }
       .pto-forecast { width: 100%; max-width: 100%; display: block; overflow: hidden; }
       .pto-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-      .pto-line-pto { stroke: var(--accent); }
+      .pto-line-pto { stroke: var(--action); }
       .pto-line-sick { stroke: var(--series-2); }
       .pto-future { stroke-dasharray: 6 4; }
-      .pto-marker-pto { fill: var(--accent); }
+      .pto-marker-pto { fill: var(--action); }
       .pto-marker-sick { fill: var(--series-2); }
       .pto-grid, .pto-zero, .pto-today { vector-effect: non-scaling-stroke; }
-      .pto-grid { stroke: var(--border-subtle); stroke-width: 1; }
-      .pto-zero { stroke: var(--text); stroke-width: 1; }
-      .pto-today { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 1 3; }
+      .pto-grid { stroke: var(--rule); stroke-width: 1; }
+      .pto-zero { stroke: var(--ink); stroke-width: 1; }
+      .pto-today { stroke: var(--ink-secondary); stroke-width: 1; stroke-dasharray: 1 3; }
       .pto-band { fill: var(--danger); fill-opacity: 0.12; }
-      .pto-tick, .pto-xtick, .pto-today-label, .pto-axis-name { fill: var(--text-secondary); font-size: 12px; }
-      .pto-end-label { fill: var(--text); font-size: 12px; }
+      .pto-tick, .pto-xtick, .pto-today-label, .pto-axis-name { fill: var(--ink-secondary); font-size: 13px; font-family: var(--font-sans); }
+      .pto-end-label { fill: var(--ink); font-size: 13px; font-family: var(--font-sans); }
       .pto-forecast-caption { margin: 0.35rem 0 0; }
       .pto-history { margin: 0.75rem 0 0; }
       .pto-history h2 { font-size: 1rem; margin: 0 0 0.5rem; }
@@ -196,39 +198,65 @@ import { forecastHistory } from "./pto-model.mjs";
         gap: 0.1rem;
         margin: 0;
         padding: 0.65rem 0.75rem;
-        border: 1px solid var(--border);
-        border-left: 4px solid var(--teal, var(--accent));
-        border-radius: var(--radius-md);
-        background: var(--card-bg, var(--surface));
-        color: var(--text);
+        border: 0;
+        border-bottom: 1px solid var(--rule);
+        border-left: 4px solid var(--action);
+        border-radius: 0;
+        background: transparent;
+        color: var(--ink);
       }
-      .pto-accrual-boundary { border-left-color: var(--coral, var(--accent)); }
+      .pto-accrual-boundary { border-left-color: var(--caution); }
       .pto-history-label,
       .pto-history-when,
       .pto-history-amount { margin: 0; }
       .pto-history-label {
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-size: var(--text-caption);
+        line-height: var(--leading-caption);
+        font-weight: 600;
+        color: var(--ink-secondary);
       }
       .pto-history-amount { font-variant-numeric: tabular-nums; font-weight: 650; }
       @media (prefers-reduced-motion: reduce) {
         .pto-history, .pto-history-row { animation: none; transition: none; }
       }
+      .pto-forecast-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 0.75rem 0 0;
+      }
       .pto-forecast-table {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: 0;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-        border: 0;
+        width: 100%;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      .pto-forecast-table caption {
+        margin: 0 0 0.5rem;
+        text-align: left;
+        font-weight: 600;
+      }
+      .pto-forecast-table th,
+      .pto-forecast-table td {
+        padding: 0.45rem 0.5rem;
+        border-bottom: 1px solid var(--rule);
+        text-align: right;
+        font-weight: 400;
+      }
+      .pto-forecast-table th:first-child,
+      .pto-forecast-table td:first-child {
+        text-align: left;
+      }
+      .pto-forecast-table thead th {
+        font-size: var(--text-caption);
+        color: var(--ink-secondary);
+        font-weight: 500;
+      }
+      @media (max-width: 640px) {
+        .pto-forecast-table th:first-child,
+        .pto-forecast-table td:first-child {
+          position: sticky;
+          left: 0;
+          background: var(--ground);
+        }
       }
     `,
   ],

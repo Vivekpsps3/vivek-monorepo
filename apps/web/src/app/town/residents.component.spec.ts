@@ -109,6 +109,8 @@ describe('Residents', () => {
   it('shows each purpose and keeps an away resident talkable', async () => {
     const { el } = await open();
     expect(el.querySelectorAll('article').length).toBe(6);
+    expect(el.querySelector('[data-resident-art="mara"]')).not.toBeNull();
+    expect(el.querySelector('[data-resident-art="ada"]')).not.toBeNull();
     expect(el.textContent).toContain('Mara keeps the Reading Hall and explains the shelves.');
     expect(el.textContent).toContain('Ada explains the public rules of the square.');
     expect(el.textContent).toContain('Imani points toward the harbor terminal.');

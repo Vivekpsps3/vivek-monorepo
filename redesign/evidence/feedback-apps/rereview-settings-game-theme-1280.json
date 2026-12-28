@@ -1,0 +1,43 @@
+{
+  "url": "http://127.0.0.1:4210/settings/game",
+  "h1": "Game",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nBack to Hub\nGame\nSound, motion, and decoration\nAudio\nMute\n\nSound stays off until you unmute. Nothing plays by itself, and changing these controls does not start audio.\n\nVolume\n70%\n\nVolume is saved for this account on this device. Mute keeps the level for later.\n\nMotion\n\nReduce motion uses a static light or color change. Harbor Rhythm keeps an untimed sequence and does not travel notes.\n\nFollow this device\nReduce motion\nTown play\nGame decoration and feedback\n\nTurning this off hides optional marks. Rooms, objects, and Today still open.\n\nHarbor Rhythm\nColor theme\nOpen Town\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes",
+  "nativeBtnVisible": [
+    {
+      "text": "Add",
+      "cls": "btn btn-ghost add-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Search",
+      "cls": "btn btn-ghost search-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Lock",
+      "cls": "btn btn-ghost lock-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "synthetic",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Color theme",
+      "cls": "btn",
+      "visible": true,
+      "y": 665
+    }
+  ],
+  "localActionCount": 0,
+  "overlay": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "leafletTiles": 0,
+  "uiButtons": 2
+}

@@ -1,0 +1,557 @@
+<a class="skip-link" href="#gallery-main">Skip to gallery</a>
+
+<header class="gallery-chrome">
+  <div class="gallery-chrome__brand">
+    <p class="gallery-kicker">Development only</p>
+    <p class="gallery-chrome__title">Soundings gallery</p>
+  </div>
+  <div class="gallery-chrome__tools">
+    <div class="gallery-theme" role="group" aria-label="Theme">
+      <ui-button
+        variant="secondary"
+        size="sm"
+        [pressed]="resolvedTheme() === 'light'"
+        (clicked)="setTheme('light')"
+      >Light</ui-button>
+      <ui-button
+        variant="secondary"
+        size="sm"
+        [pressed]="resolvedTheme() === 'dark'"
+        (clicked)="setTheme('dark')"
+      >Dark</ui-button>
+    </div>
+    <ui-button
+      variant="ghost"
+      size="sm"
+      [pressed]="reducedMotion()"
+      (clicked)="toggleReducedMotion()"
+    >{{ reducedMotion() ? 'Reduced motion on' : 'Reduce motion' }}</ui-button>
+  </div>
+</header>
+
+<main id="gallery-main" class="soundings-page gallery-page">
+  <ui-page-header
+    title="Component gallery"
+    eyebrow="Soundings"
+    subtitle="Production @vivek/ui controls with synthetic fixtures. Nothing here reads a vault."
+    backLabel="Back to tokens"
+    backLink="/"
+  />
+
+  <p class="gallery-note" role="status">
+    Viewport {{ viewportWidth() }}px. {{ viewportNote() }}
+    Review at 390×844 and 1280×800. Resize the window or use the 390px frame below.
+    Reduced motion: {{ reducedMotion() ? 'html[data-motion=reduce] is set.' : 'follows the system unless you turn the toggle on.' }}
+  </p>
+
+  <nav class="gallery-toc" aria-label="Gallery sections">
+    <a href="#tokens">Tokens</a>
+    <a href="#type">Type</a>
+    <a href="#buttons">Buttons</a>
+    <a href="#native">Native</a>
+    <a href="#fields">Fields</a>
+    <a href="#choice">Choice</a>
+    <a href="#badges">Badges</a>
+    <a href="#cards">Cards</a>
+    <a href="#states">States</a>
+    <a href="#dialogs">Dialogs</a>
+    <a href="#menus">Menus</a>
+    <a href="#tables">Tables</a>
+    <a href="#skeletons">Skeletons</a>
+    <a href="#segmented">Segmented</a>
+    <a href="#cut">Cut</a>
+    <a href="#motion">Motion</a>
+  </nav>
+
+  <section id="tokens" class="gallery-section">
+    <h2>Tokens and swatches</h2>
+    <p class="gallery-lead">Day and night share token names. Vermilion is reserved for the cut.</p>
+    <ul class="gallery-swatches">
+      @for (swatch of swatches; track swatch.token) {
+        <li class="gallery-swatch">
+          <span class="gallery-swatch__chip" [style.background]="'var(' + swatch.token + ')'"></span>
+          <span class="gallery-swatch__name">{{ swatch.name }}</span>
+          <code>{{ swatch.token }}</code>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section id="type" class="gallery-section">
+    <h2>Type scale</h2>
+    <p class="soundings-prose gallery-lead">
+      Source Sans 3 for controls and figures. Source Serif 4 for dates and titles.
+      Tabular digits for comparisons. This paragraph is set to the prose measure.
+    </p>
+    <dl class="gallery-type">
+      @for (sample of typeSamples; track sample.role) {
+        <div>
+          <dt>{{ sample.role }} <code>{{ sample.token }}</code></dt>
+          <dd [class]="sample.className">{{ sample.sample }}</dd>
+        </div>
+      }
+    </dl>
+    <p class="gallery-mono">ID fx-2048 · ciphertext sample 7a3c</p>
+  </section>
+
+  <section id="buttons" class="gallery-section">
+    <h2>Buttons</h2>
+    <p class="gallery-lead">
+      Hover a control to see the 90ms tint. This page cannot freeze <code>:hover</code>.
+      Focus is the 2px action outline. Press moves the surface down 1px.
+    </p>
+    @for (variant of buttonVariants; track variant) {
+      <div class="gallery-row" [attr.data-variant]="variant">
+        <p class="gallery-row__label">{{ variant }}</p>
+        <ui-button [variant]="variant">Default</ui-button>
+        <ui-button [variant]="variant" size="sm">Small</ui-button>
+        <ui-button [variant]="variant" [pressed]="selectedPreset()">Selected</ui-button>
+        <ui-button [variant]="variant" [disabled]="true">Disabled</ui-button>
+        <ui-button [variant]="variant" [ariaDisabled]="true" describedBy="blocked-save">Blocked</ui-button>
+        <ui-button [variant]="variant" [busy]="saving()" (clicked)="simulateSave()">Save row</ui-button>
+        <ui-button [variant]="variant" [busy]="true">Saving</ui-button>
+      </div>
+    }
+    <p id="blocked-save" class="gallery-help">Blocked actions stay in the tab order and explain the reason nearby.</p>
+    <div class="gallery-row">
+      <ui-button variant="secondary" (clicked)="selectedPreset.set(!selectedPreset())">
+        {{ selectedPreset() ? 'Clear selected' : 'Mark selected' }}
+      </ui-button>
+    </div>
+  </section>
+
+  <section id="native" class="gallery-section">
+    <h2>Native buttons and fields</h2>
+    <p class="gallery-lead">Native <code>.btn</code> utilities share the same 44px targets, press, and reduced-motion rules.</p>
+    <div class="gallery-row">
+      <button class="btn" type="button">Default</button>
+      <button class="btn btn-primary" type="button">Primary</button>
+      <button class="btn btn-secondary" type="button">Secondary</button>
+      <button class="btn btn-ghost" type="button">Ghost</button>
+      <button class="btn btn-primary" type="button" aria-pressed="true">Selected</button>
+      <button class="btn btn-primary" type="button" disabled>Disabled</button>
+      <button class="btn btn-primary" type="button" aria-disabled="true">Blocked</button>
+      <button class="btn btn-primary" type="button" aria-busy="true">Saving</button>
+    </div>
+    <form class="soundings-form gallery-form" (submit)="$event.preventDefault()">
+      <label class="gallery-native">
+        Native default
+        <input type="text" value="Harbor checking" />
+      </label>
+      <label class="gallery-native">
+        Native invalid
+        <input type="text" value="" aria-invalid="true" />
+      </label>
+      <label class="gallery-native">
+        Native success
+        <input type="text" value="1240.00" data-success="true" />
+      </label>
+      <label class="gallery-native">
+        Native loading
+        <input type="text" value="Checking…" aria-busy="true" />
+      </label>
+      <label class="gallery-native">
+        Native disabled
+        <input type="text" value="Read only fixture" disabled />
+      </label>
+      <label class="gallery-native">
+        Native select invalid
+        <select aria-invalid="true">
+          <option>Choose a status</option>
+        </select>
+      </label>
+      <label class="gallery-native">
+        Disabled range
+        <input type="range" min="0" max="100" value="40" disabled />
+      </label>
+    </form>
+  </section>
+
+  <section id="fields" class="gallery-section">
+    <h2>Inputs and selects</h2>
+    <form class="soundings-form gallery-form" (submit)="$event.preventDefault()">
+      <ui-input
+        label="Account name"
+        hint="Permanent label. Example: Harbor checking."
+        [(value)]="fieldName"
+      />
+      <ui-input
+        label="Amount"
+        type="text"
+        hint="Incomplete decimals stay visible while typing."
+        [(value)]="fieldAmount"
+      />
+      <ui-input
+        label="Passphrase"
+        type="password"
+        [showPasswordToggle]="true"
+        autocomplete="off"
+        [(value)]="fieldSecret"
+      />
+      <ui-input
+        label="Disabled field"
+        value="Read only fixture"
+        [disabled]="true"
+      />
+      <ui-input
+        label="Invalid amount"
+        hint="Validate on blur or submit."
+        [invalid]="true"
+        [(value)]="fieldInvalid"
+      />
+      <ui-input
+        label="Confirmed amount"
+        hint="Success keeps the value and the confirmed edge."
+        [success]="true"
+        [(value)]="fieldAmount"
+      />
+      <ui-input
+        label="Checking amount"
+        [busy]="true"
+        [(value)]="fieldAmount"
+      />
+      <ui-field
+        label="Civil day"
+        hint="Native date beside the resolved day."
+        [error]="civilDayError()"
+      >
+        <input uiFieldControl type="date" [value]="civilDay()" (change)="civilDay.set($any($event.target).value)" />
+      </ui-field>
+      <ui-field
+        label="Confirmed civil day"
+        hint="Success uses the confirmed token, not the cut mark."
+        [success]="true"
+      >
+        <input uiFieldControl type="date" value="2026-03-12" />
+      </ui-field>
+      <p class="gallery-help">Resolved day: {{ resolvedCivilDay() }}</p>
+      <ui-select
+        label="Status"
+        [options]="selectOptions"
+        [(value)]="selectValue"
+      />
+      <ui-select
+        label="Disabled status"
+        [options]="selectOptions"
+        value="posted"
+        [disabled]="true"
+      />
+      <ui-select
+        label="Invalid status"
+        [options]="selectOptions"
+        value=""
+        [invalid]="true"
+      />
+      <ui-select
+        label="Confirmed status"
+        [options]="selectOptions"
+        value="posted"
+        [success]="true"
+      />
+      <ui-select
+        label="Loading status"
+        [options]="selectOptions"
+        value="pending"
+        [busy]="true"
+      />
+      <label class="gallery-native">
+        Native select
+        <select [value]="nativeSelect()" (change)="nativeSelect.set($any($event.target).value)">
+          <option value="week">This week</option>
+          <option value="month">This month</option>
+        </select>
+      </label>
+      <label class="gallery-native">
+        Range
+        <input type="range" min="0" max="100" [value]="rangeValue()" (input)="rangeValue.set(+$any($event.target).value)" />
+        <span>{{ rangeValue() }}</span>
+      </label>
+    </form>
+  </section>
+
+  <section id="choice" class="gallery-section">
+    <h2>Checkboxes and radios</h2>
+    <p class="gallery-lead">
+      Drawn checks for multiple choice, radio dots for one. No switch control is exported from
+      <code>@vivek/ui</code>; immediate reversible effects would use a switch if one lands.
+    </p>
+    <label>
+      <input type="checkbox" [checked]="includeZero()" (change)="includeZero.set($any($event.target).checked)" />
+      Show zero balances
+    </label>
+    <label>
+      <input type="checkbox" [checked]="comparePrior()" (change)="comparePrior.set($any($event.target).checked)" />
+      Compare the same elapsed days
+    </label>
+    <label>
+      <input type="checkbox" disabled />
+      Disabled checkbox
+    </label>
+    <label>
+      <input type="checkbox" [indeterminate]="true" />
+      Mixed selection
+    </label>
+    <label>
+      <input type="checkbox" aria-invalid="true" />
+      Invalid checkbox
+    </label>
+    <label>
+      <input type="checkbox" checked data-success="true" />
+      Confirmed checkbox
+    </label>
+    <fieldset class="gallery-fieldset">
+      <legend>Sort ledger</legend>
+      <label>
+        <input type="radio" name="sort" value="name" [checked]="sortKey() === 'name'" (change)="sortKey.set('name')" />
+        Name
+      </label>
+      <label>
+        <input type="radio" name="sort" value="value" [checked]="sortKey() === 'value'" (change)="sortKey.set('value')" />
+        Value
+      </label>
+      <label>
+        <input type="radio" name="sort" value="date" disabled />
+        Date unavailable
+      </label>
+    </fieldset>
+  </section>
+
+  <section id="badges" class="gallery-section">
+    <h2>Badges</h2>
+    <div class="gallery-row">
+      @for (variant of badgeVariants; track variant) {
+        <ui-badge [variant]="variant">{{ variant }}</ui-badge>
+      }
+      <ui-icon name="check" />
+      <ui-icon name="alert" />
+      <ui-icon name="lock" />
+    </div>
+  </section>
+
+  <section id="cards" class="gallery-section">
+    <h2>Cards</h2>
+    <div class="gallery-cards">
+      <ui-card title="Next commitment" [headingLevel]="2">
+        <div uiCardActions>
+          <ui-button variant="ghost" size="sm">Open</ui-button>
+        </div>
+        <p>North quay, 12 Mar, 09:40. Synthetic fixture.</p>
+      </ui-card>
+      <ui-card title="Flat card" padding="none">
+        <p class="gallery-card-pad">Independent identity, no resting shadow.</p>
+      </ui-card>
+    </div>
+  </section>
+
+  <section id="states" class="gallery-section">
+    <h2>Empty, error, and loading</h2>
+    <div class="gallery-row">
+      @for (kind of stateKinds; track kind) {
+        <ui-button
+          variant="secondary"
+          size="sm"
+          [pressed]="stateKind() === kind"
+          (clicked)="stateKind.set(kind)"
+        >{{ kind }}</ui-button>
+      }
+    </div>
+    <ui-card title="ui-state">
+      <ui-state
+        [state]="stateKind()"
+        thing="synthetic rows"
+        detail="sample balances"
+        emptyTitle="Nothing posted yet"
+        emptyMessage="Add a synthetic row to fill this index."
+        emptyAction="Add row"
+        emptyLink="/"
+        emptyIcon="document"
+        [updatedAt]="stateKind() === 'stale' ? 1 : null"
+        next="/"
+      >
+        <p>Ready fixture: three synthetic ledger rows.</p>
+      </ui-state>
+    </ui-card>
+    <ui-empty-state
+      title="No matches"
+      message="The filter hid every synthetic row."
+      icon="search"
+    >
+      <ui-button variant="secondary">Clear filter</ui-button>
+    </ui-empty-state>
+  </section>
+
+  <section id="dialogs" class="gallery-section">
+    <h2>Dialogs</h2>
+    <div class="gallery-row">
+      <ui-button variant="primary" (clicked)="dialogOpen.set(true)">Open decision</ui-button>
+      <ui-button variant="secondary" (clicked)="sheetOpen.set(true)">Open edit sheet</ui-button>
+      <ui-button variant="danger-ghost" (clicked)="askConfirm()">Confirm remove</ui-button>
+      <ui-button variant="secondary" (clicked)="toggleDialogRapid()">Rapid open/close</ui-button>
+      <ui-button variant="ghost" (clicked)="cutOverlaysNow()">Simulate lock cut</ui-button>
+    </div>
+    <p class="gallery-help">{{ confirmResult() }} Exit uses 120ms unless reduced motion or a lock cut is active. {{ overlayNote() }}</p>
+    <ui-dialog
+      [open]="dialogOpen()"
+      labelledBy="gallery-dialog-title"
+      describedBy="gallery-dialog-copy"
+      (closed)="dialogOpen.set(false)"
+    >
+      <h2 id="gallery-dialog-title">Remove Harbor checking?</h2>
+      <p id="gallery-dialog-copy">Consequences come before commit. Cancel stays adjacent.</p>
+      <div class="gallery-row">
+        <ui-button variant="secondary" (clicked)="dialogOpen.set(false)">Cancel</ui-button>
+        <ui-button variant="danger" (clicked)="dialogOpen.set(false)">Remove</ui-button>
+      </div>
+    </ui-dialog>
+    <ui-dialog
+      [open]="sheetOpen()"
+      labelledBy="gallery-sheet-title"
+      panelClass="gallery-sheet"
+      (closed)="sheetOpen.set(false)"
+    >
+      <h2 id="gallery-sheet-title">Edit synthetic amount</h2>
+      <ui-input label="Amount" [(value)]="fieldAmount" />
+      <div class="gallery-row">
+        <ui-button variant="secondary" (clicked)="sheetOpen.set(false)">Cancel</ui-button>
+        <ui-button variant="primary" (clicked)="sheetOpen.set(false)">Save</ui-button>
+      </div>
+    </ui-dialog>
+    <ui-confirm-dialog />
+  </section>
+
+  <section id="menus" class="gallery-section">
+    <h2>Menus</h2>
+    <div class="gallery-row gallery-row--menus">
+      <ui-menu label="Row actions">
+        <button uiMenuItem (select)="menuChoice.set('Opened synthetic detail')">Open detail</button>
+        <button uiMenuItem (select)="menuChoice.set('Renamed synthetic row')">Rename</button>
+        <button uiMenuItem [disabled]="true">Archive unavailable</button>
+        <button uiMenuItem [danger]="true" (select)="menuChoice.set('Removed synthetic row')">Remove</button>
+      </ui-menu>
+      <ui-menu label="More" [iconOnly]="true" variant="ghost" align="end">
+        <button uiMenuItem (select)="menuChoice.set('Copied synthetic id')">Copy id</button>
+      </ui-menu>
+    </div>
+    <p class="gallery-help">{{ menuChoice() }}</p>
+  </section>
+
+  <section id="tables" class="gallery-section">
+    <h2>Tables</h2>
+    <ui-data-table caption="Synthetic ledger" [stickyHeader]="true">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Quantity</th>
+          <th scope="col" class="num">Value</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of ledger; track row.name) {
+          <tr [class.is-selected]="row.name === 'Harbor checking'" [attr.aria-selected]="row.name === 'Harbor checking' ? 'true' : null">
+            <th scope="row">{{ row.name }}</th>
+            <td>{{ row.quantity }}</td>
+            <td class="num">{{ row.value }}</td>
+            <td>{{ row.status }}</td>
+          </tr>
+        }
+      </tbody>
+    </ui-data-table>
+    <div class="gallery-phone" aria-label="390 pixel table preview">
+      <p class="gallery-kicker">390px frame</p>
+      <ui-data-table caption="Narrow synthetic ledger" [compact]="true">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col" class="num">Value</th>
+            <th scope="col">When</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Harbor checking</th>
+            <td class="num">1,240.00</td>
+            <td>12 Mar</td>
+          </tr>
+          <tr>
+            <th scope="row">Paper coast savings</th>
+            <td class="num">0.00</td>
+            <td>12 Mar</td>
+          </tr>
+        </tbody>
+      </ui-data-table>
+    </div>
+  </section>
+
+  <section id="skeletons" class="gallery-section">
+    <h2>Skeletons</h2>
+    <p class="gallery-lead">Static placeholders. No repeating shimmer.</p>
+    <div class="gallery-skel">
+      <ui-skeleton variant="lines" [lines]="3" />
+      <ui-skeleton variant="block" height="72px" />
+      <ui-skeleton variant="circle" width="48px" />
+    </div>
+  </section>
+
+  <section id="segmented" class="gallery-section">
+    <h2>Segmented controls</h2>
+    <ui-segmented
+      label="Arrangement"
+      [options]="segmentedOptions"
+      [(value)]="segmentedValue"
+    />
+    <ui-segmented
+      label="Range"
+      size="compact"
+      [options]="compactOptions"
+      [(value)]="compactSegment"
+    />
+    <ui-segmented
+      label="Disabled range"
+      [options]="compactOptions"
+      value="week"
+      [disabled]="true"
+    />
+    <ui-section-nav label="Gallery specimen sections" [items]="sectionItems" />
+  </section>
+
+  <section id="cut" class="gallery-section">
+    <h2>The cut</h2>
+    <p class="gallery-lead">A hairline dips into a 10×5 V, then a 2px vermilion square. Use it once per view.</p>
+    <div class="gallery-cut-row">
+      <span>Selected day</span>
+      <span class="soundings-cut" aria-hidden="true"></span>
+      <span>Friday 12 March</span>
+    </div>
+  </section>
+
+  <section id="motion" class="gallery-section">
+    <h2>Motion samples</h2>
+    <p class="gallery-lead">
+      Contact, reveal, and sheet timings use the shared tokens. Reduced motion places immediately.
+    </p>
+    <div class="gallery-row">
+      <ui-button variant="secondary" (clicked)="replayMotion()">Replay reveal</ui-button>
+      <ui-button variant="secondary" (clicked)="dialogOpen.set(true)">Dialog travel 8px</ui-button>
+      <ui-button variant="secondary" (clicked)="dialogOpen.set(false)">Play dialog exit 120ms</ui-button>
+      <ui-button variant="ghost" (clicked)="cutOverlaysNow()">Cut exit immediately</ui-button>
+    </div>
+    @for (tick of [motionReplay()]; track tick) {
+      <div class="gallery-motion ui-overlay-enter">
+        Overlay reveal, 180ms, labels stay opaque.
+      </div>
+      <div class="gallery-motion gallery-motion--sheet ui-sheet-enter">
+        Sheet travel, 220ms.
+      </div>
+    }
+    <ul class="gallery-tokens">
+      <li><code>--motion-press</code> 60ms</li>
+      <li><code>--motion-hover</code> 90ms</li>
+      <li><code>--motion-select</code> 140ms</li>
+      <li><code>--motion-reveal</code> 180ms</li>
+      <li><code>--motion-sheet</code> 220ms</li>
+      <li><code>--motion-exit</code> 120ms</li>
+      <li><code>--motion-fast</code> 110ms release</li>
+    </ul>
+  </section>
+</main>

@@ -1,0 +1,77 @@
+/* Layout primitives for index+inspector, editor+preview, and scene+list. */
+
+.soundings-page {
+  box-sizing: border-box;
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+  padding: var(--space-5) max(var(--gutter), env(safe-area-inset-right))
+    calc(var(--space-8) + env(safe-area-inset-bottom))
+    max(var(--gutter), env(safe-area-inset-left));
+}
+
+.soundings-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gutter);
+  min-width: 0;
+}
+
+.soundings-index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.soundings-form {
+  width: min(100%, var(--form-max));
+}
+
+.soundings-prose {
+  max-width: var(--measure-prose);
+}
+
+.soundings-cut {
+  display: inline-block;
+  width: var(--cut-width);
+  height: calc(var(--cut-depth) + 6px);
+  position: relative;
+  vertical-align: middle;
+}
+
+.soundings-cut::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--cut-depth);
+  border-left: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  clip-path: polygon(0 0, 50% 100%, 100% 0, 100% 1px, 50% calc(100% - 0.5px), 0 1px);
+}
+
+.soundings-cut::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 2px;
+  height: 2px;
+  background: var(--mark);
+  transform: translateX(-50%);
+}
+
+@media (min-width: 1100px) {
+  .soundings-index--inspector {
+    grid-template-columns: minmax(var(--index-w), 1fr) var(--inspector-w);
+    align-items: start;
+  }
+}
+
+@media (max-width: 759px) {
+  .soundings-page {
+    padding-top: var(--space-4);
+  }
+}

@@ -12,6 +12,7 @@ export interface TownSummary {
   xp: number;
   level_xp_start: number;
   next_level_xp: number | null;
+  today: string;
   today_done: number;
   today_total: number;
   longest_streak: number;

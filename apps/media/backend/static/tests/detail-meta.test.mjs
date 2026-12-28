@@ -69,10 +69,10 @@ test("detail copy, ratio, dates and disclosure follow the kind", () => {
   assert.equal(progressPrimary("movie"), true);
   assert.equal(progressPrimary("track"), true);
   assert.equal(progressPrimary("artist"), false);
-  assert.deepEqual(editorLead("movie"), ["progress", "rating", "note", "save"]);
-  assert.deepEqual(editorLead("book"), ["progress", "rating", "note", "save"]);
-  assert.deepEqual(editorLead("track"), ["progress", "rating", "note", "save"]);
-  assert.deepEqual(editorLead("artist"), ["rating", "note", "save"]);
+  assert.deepEqual(editorLead("movie"), ["note", "progress", "rating", "tags", "history", "save"]);
+  assert.deepEqual(editorLead("book"), ["note", "progress", "rating", "tags", "history", "save"]);
+  assert.deepEqual(editorLead("track"), ["note", "progress", "rating", "tags", "history", "save"]);
+  assert.deepEqual(editorLead("artist"), ["note", "rating", "tags", "history", "save"]);
   assert.equal(moreSummary("tv"), "Anticipation");
   assert.equal(moreSummary("book"), "Anticipation");
   assert.equal(moreSummary("movie"), "Anticipation");

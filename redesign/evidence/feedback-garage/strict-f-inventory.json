@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-28T01:31:55.775Z",
+  "display": "",
+  "start": {
+    "state": "locked",
+    "url": "http://127.0.0.1:4210/garage",
+    "title": "Garage",
+    "body": "Garage\n\nPrivate vehicle books\n\nVault locked\n\nUnlock to open Garage.\n\nUnlock"
+  },
+  "after": {
+    "state": "empty",
+    "url": "http://127.0.0.1:4210/garage",
+    "title": "Garage",
+    "heading": null,
+    "links": [],
+    "cuts": 0,
+    "body": "Garage\n\nNo vehicles yet\n\nAdd your first vehicle\n\nA name is enough to start. Mileage can wait.\n\nAdd vehicle",
+    "three": {
+      "canvas": 0,
+      "threeScripts": []
+    }
+  }
+}

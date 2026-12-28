@@ -14,17 +14,17 @@
   margin-bottom: var(--space-4);
   display: flex;
   justify-content: space-between;
-  gap: var(--space-6);
+  gap: var(--space-4);
   align-items: flex-end;
   flex-wrap: wrap;
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
-  background: var(--card-bg);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
-  padding: var(--space-8);
-  box-shadow: var(--shadow-card);
+  background: var(--work);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+  box-shadow: none;
 }
 
 .summary-caption {
@@ -41,8 +41,8 @@
 
 .net-preview div {
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
+  border-radius: var(--radius-control);
+  background: var(--work);
   padding: var(--space-3);
 }
 
@@ -55,8 +55,8 @@
 
 .tax-helper {
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
+  border-radius: var(--radius-control);
+  background: var(--work);
   padding: var(--space-4);
   margin-bottom: var(--space-4);
 }
@@ -199,7 +199,7 @@
 .stock-valuations-heading { margin-top: var(--space-5); }
 .stock-preview {
   border-radius: var(--radius-md);
-  background: var(--surface-2);
+  background: var(--work);
   color: var(--text-secondary);
   margin: var(--space-3) 0;
   padding: var(--space-3);
@@ -212,8 +212,8 @@
   margin-top: var(--space-3);
   padding: var(--space-3);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
+  border-radius: var(--radius-control);
+  background: var(--work);
 }
 
 .stock-quote-controls__heading strong { display: block; }
@@ -241,8 +241,8 @@
 .pay-disclosure,
 .job-history {
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
+  border-radius: var(--radius-control);
+  background: var(--work);
   padding: var(--space-4);
   margin: var(--space-3) 0;
 }
@@ -416,4 +416,14 @@ textarea {
 .link-button {
   min-width: 44px;
   min-height: 44px;
+}
+
+@media (max-width: 390px) {
+  :host,
+  .income-summary,
+  .net-preview,
+  .tax-helper {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
 }

@@ -43,7 +43,7 @@ export function searchReturnParams(query, kind, scroll) {
   if (q) params.q = q;
   if (kind === "all" || CAPTURE_KINDS.includes(kind)) params.kind = kind;
   const top = Number(scroll);
-  if (Number.isFinite(top) && top >= 1) params.scroll = String(Math.round(top));
+  if (Number.isFinite(top) && top >= 0) params.scroll = String(Math.round(top));
   return params;
 }
 

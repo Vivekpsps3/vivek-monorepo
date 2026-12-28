@@ -87,11 +87,17 @@ def test_rotation_rewraps_the_same_keys_without_changing_any_collection_or_index
     records = [
         {
             "collection": name,
-            "client_id": "synthetic_0001",
+            "client_id": (
+                "gar_AAAAAAAAAAAAAAAAAAAAAA" if name == "garage_books" else "synthetic_0001"
+            ),
             "ciphertext_b64": _pack(dek, b"private fixture"),
             "schema_version": 2,
             "key_version": 1,
-            "indexes": [{"index_name": "synthetic", "index_value_b64": _b64(b"blind index")}],
+            "indexes": (
+                []
+                if name == "garage_books"
+                else [{"index_name": "synthetic", "index_value_b64": _b64(b"blind index")}]
+            ),
         }
         for name in sorted(encrypted_storage.ALLOWED_COLLECTIONS)
     ]

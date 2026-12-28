@@ -1,0 +1,65 @@
+<main class="page page--home" id="main-content" tabindex="-1">
+  <header class="home-opening">
+    <div class="home-opening__copy">
+      <p class="home-intro__role">Software Engineer · SpaceX · Aug 2025–Present</p>
+      <h1 class="home-intro__title">Vivek Panchagnula</h1>
+      <p class="home-intro__summary">Software, infrastructure, and AI.</p>
+      <span class="soundings-cut" aria-hidden="true">
+        <svg viewBox="0 0 72 16" width="72" height="16" focusable="false">
+          <path d="M0 4h26l5 5 5-5h36" fill="none" stroke="currentColor" stroke-width="1"></path>
+          <rect x="29" y="12" width="2" height="2"></rect>
+        </svg>
+      </span>
+      <nav class="home-intro__links" aria-label="Contact and site links">
+        <a href="mailto:vivek.panchagnula@gmail.com">Email</a>
+        <a href="https://github.com/Vivekpsps3" target="_blank" rel="noopener noreferrer">GitHub <span class="visually-hidden">(opens in a new tab)</span></a>
+        <a href="https://linkedin.com/in/vivek-panchagnula" target="_blank" rel="noopener noreferrer">LinkedIn <span class="visually-hidden">(opens in a new tab)</span></a>
+        <a routerLink="/about">About</a>
+      </nav>
+    </div>
+    <app-signal-house />
+  </header>
+
+  <section class="home-work" aria-labelledby="home-work-title">
+    <div class="home-work__heading">
+      <h2 id="home-work-title">Selected work</h2>
+      <a routerLink="/work">All work <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="ruled-index">
+      <article class="ruled-index__row">
+        <p class="ruled-index__num">01</p>
+        <div class="work-entry__heading">
+          <p class="work-entry__role">SpaceX · Infrastructure</p>
+        </div>
+        <div class="work-entry__copy">
+          <h3>Multi-region operations infrastructure</h3>
+          <p>Led a multi-region Kubernetes migration supporting production users and global operations.</p>
+          <a routerLink="/work" fragment="multi-region" aria-label="Explore multi-region operations infrastructure">Explore <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="ruled-index__row">
+        <p class="ruled-index__num">02</p>
+        <div class="work-entry__heading">
+          <p class="work-entry__role">SpaceX · AI tools</p>
+        </div>
+        <div class="work-entry__copy">
+          <h3>Code review and operations support</h3>
+          <p>Built AI code review and operator-reviewed triage tools.</p>
+          <a routerLink="/work" fragment="ai-tools" aria-label="Explore AI tools">Explore <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="ruled-index__row">
+        <p class="ruled-index__num">03</p>
+        <div class="work-entry__heading">
+          <p class="work-entry__role">ExxonMobil · Applied machine learning</p>
+          <p class="details">May–Aug 2025</p>
+        </div>
+        <div class="work-entry__copy">
+          <h3>Iterative retrieval and analytics</h3>
+          <p>Built retrieval and analytics over 1M+ internal records; later adopted in production.</p>
+          <a routerLink="/work" fragment="exxonmobil" aria-label="Explore ExxonMobil work">Explore <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,61 @@
+{
+  "idle": {
+    "dockTop": 787,
+    "last": {
+      "top": 814,
+      "bottom": 891,
+      "text": "12,453 mi\n\n2026-12-25\n\nEdit\nRemove"
+    },
+    "edit": {
+      "top": 830,
+      "bottom": 874,
+      "h": 44
+    },
+    "lastCoveredByDock": true,
+    "hit": "Hub",
+    "paddingBottom": "88px"
+  },
+  "hidden": {
+    "commit": {
+      "position": "absolute",
+      "width": "1px",
+      "height": "1px",
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "overflow": "hidden",
+      "opacity": "1"
+    },
+    "cancelTabIndex": 0,
+    "saveTabIndex": 0,
+    "cancelAriaHidden": null,
+    "saveAriaHidden": null,
+    "commitAriaHidden": null
+  },
+  "keyboard": {
+    "keyboardInset": "0px",
+    "visualViewport": {
+      "height": 844,
+      "offsetTop": 0
+    },
+    "innerHeight": 844
+  },
+  "zoom": {
+    "field": {
+      "top": 412,
+      "bottom": 512,
+      "fully": true
+    },
+    "save": {
+      "top": 910,
+      "bottom": 1002,
+      "fully": false
+    },
+    "cancel": {
+      "top": 910,
+      "bottom": 1002,
+      "fully": false
+    },
+    "innerHeight": 800
+  },
+  "url": "http://127.0.0.1:4210/garage",
+  "title": "Garage"
+}

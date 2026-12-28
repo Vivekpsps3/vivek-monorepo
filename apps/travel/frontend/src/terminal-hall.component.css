@@ -1,5 +1,5 @@
 .terminal-hall {
-  border-top: 3px solid var(--brass);
+  border-top: 1px solid var(--rule);
 }
 
 .terminal-hall [hidden] {
@@ -14,21 +14,36 @@
 }
 
 .terminal-objects button,
-.terminal-exit,
+.terminal-objects ui-button,
+.terminal-hall table ui-button,
+.terminal-hall > ui-button,
+.terminal-hall section > ui-button {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.terminal-objects button,
 .terminal-hall table button,
 .terminal-hall > button,
 .terminal-hall section > button {
   min-height: 44px;
   min-width: 44px;
   padding: 0.5rem 0.75rem;
-  color: var(--text);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: var(--work);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
 }
 
 .terminal-objects button[aria-pressed="true"] {
-  border-color: var(--brass);
+  border-color: var(--action);
+  background: var(--selection);
+}
+
+.terminal-hall h2,
+.terminal-hall td,
+.terminal-hall th {
+  overflow-wrap: anywhere;
 }
 
 .terminal-hall section {
@@ -36,7 +51,7 @@
 }
 
 .terminal-hall section:focus {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--action);
   outline-offset: 2px;
 }
 
@@ -48,8 +63,8 @@
 .terminal-hall table {
   width: 100%;
   border-collapse: collapse;
-  color: var(--text);
-  background: var(--card-bg);
+  color: var(--ink);
+  background: var(--work);
 }
 
 .terminal-hall caption {
@@ -63,13 +78,22 @@
   padding: 0.5rem;
   text-align: left;
   vertical-align: middle;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule);
 }
 
 .terminal-hall button:focus-visible,
 .terminal-objects button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--action);
   outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .terminal-hall th:first-child,
+  .terminal-hall td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--work);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -78,4 +102,10 @@
     animation: none;
     transition: none;
   }
+}
+
+html[data-motion="reduce"] .terminal-hall,
+html[data-motion="reduce"] .terminal-hall * {
+  animation: none;
+  transition: none;
 }

@@ -85,7 +85,7 @@ for (const { width, height, theme, touch } of [
       const unlock = page.getByRole('link', { name: 'Unlock Finance' });
       const photoStatus = page.locator('#photo-status');
       await expect(photoStatus).toHaveText('Finance is locked.', { timeout: 20_000 });
-      await expect(page.getByLabel('API key')).toHaveCount(0);
+      await expect(page.getByLabel('API key', { exact: true })).toHaveCount(0);
       await expect(unlock).toBeVisible();
       await atLeast44(unlock);
       await page.screenshot({ path: info.outputPath(`locked-${theme}.png`) });

@@ -302,7 +302,7 @@ test('movie and series URLs keep sort and filters', async ({ page, request }) =>
   await expect(page).toHaveURL(/kind=movie/);
   await expect(page).toHaveURL(/sort=title/);
   await expect(page).toHaveURL(/status=want/);
-  await page.getByRole('navigation', { name: 'Media sections' }).getByRole('link', { name: 'Series', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name: 'Series', exact: true }).click();
   await expect(page).toHaveURL(/kind=tv/);
   await expect(page).toHaveURL(/sort=title/);
   await expect(page).toHaveURL(/status=want/);
@@ -390,7 +390,7 @@ test('a stale library response cannot undo a mark, and Movies ignore a late seri
   });
   const pending = show.getByRole('button', { name: /Watched S1E2/ }).click();
   await held.promise;
-  await page.getByRole('navigation', { name: 'Media sections' }).getByRole('link', { name: 'Movies', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name: 'Movies', exact: true }).click();
   await expect(card(page, 'Lobby Card').locator('.poster-fact')).toHaveText('Planned');
   await expect(page.getByRole('button', { name: /Watched S/ })).toHaveCount(0);
   await expect(page.getByText('Next S1E2', { exact: true })).toHaveCount(0);

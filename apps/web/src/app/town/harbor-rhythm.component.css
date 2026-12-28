@@ -20,7 +20,7 @@ p {
 
 .sound-settings,
 details {
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
 }
 
 summary {
@@ -61,6 +61,20 @@ details p + p {
   perspective: 900px;
   min-width: 0;
 }
+.signal-mast {
+  display: block;
+  width: min(100%, 320px);
+  height: 72px;
+  margin: 0 auto 8px;
+  color: var(--ink);
+}
+.rhythm[data-phase="playing"] .signal-mast path:nth-of-type(2) {
+  transform-origin: 160px 18px;
+}
+.rhythm[data-motion="reduce"] .signal-mast,
+.rhythm[data-phase="paused"] .signal-mast {
+  transform: none;
+}
 
 .lanes {
   display: grid;
@@ -70,10 +84,10 @@ details p + p {
   transform: rotateX(16deg);
   transform-origin: center bottom;
   padding: 12px 8px 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: 16px 16px 8px 8px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, var(--surface-2)), var(--surface-2));
-  box-shadow: 0 12px 0 color-mix(in srgb, var(--text) 12%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--action) 16%, var(--selection)), var(--selection));
+  box-shadow: 0 12px 0 color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .lane-well {
@@ -82,9 +96,9 @@ details p + p {
   min-height: 168px;
   border-radius: 12px 12px 6px 6px;
   background:
-    linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 8%, transparent) 50%, transparent),
-    color-mix(in srgb, var(--card-bg) 72%, var(--surface-2));
-  box-shadow: inset 0 0 0 1px var(--border);
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 8%, transparent) 50%, transparent),
+    color-mix(in srgb, var(--work) 72%, var(--selection));
+  box-shadow: inset 0 0 0 1px var(--rule);
 }
 
 .note {
@@ -94,8 +108,8 @@ details p + p {
   width: 64%;
   height: 16px;
   border-radius: 6px;
-  background: var(--accent);
-  box-shadow: 0 6px 0 color-mix(in srgb, var(--text) 18%, transparent);
+  background: var(--action);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 .lane {
@@ -112,15 +126,15 @@ details p + p {
   border: 0;
   border-radius: 12px 12px 6px 6px;
   background: transparent;
-  box-shadow: inset 0 -4px 0 var(--accent);
-  color: var(--text);
+  box-shadow: inset 0 -4px 0 var(--action);
+  color: var(--ink);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
 }
 
 .lane[data-due="true"] {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  background: color-mix(in srgb, var(--action) 22%, transparent);
 }
 
 .lane:focus-visible {

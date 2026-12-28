@@ -15,7 +15,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from apps.server.frontend import document_kind
-from apps.server.security_headers import classify, content_security_policy
+from apps.server.security_headers import (
+    classify,
+    content_security_policy,
+    validate_response_headers,
+)
 
 ROOT = Path(__file__).resolve().parents[3]
 MANIFEST_PATH = ROOT / "apps/web/routes.json"
@@ -209,7 +213,8 @@ def test_omitted_profile_fails_with_the_missing_owner(tmp_path):
             missing = client.get("/settings/profile")
             # The document handler 404s. That status is the old passing assertion.
             assert missing.status_code == 404
-            assert missing.json()["detail"] == "Not found"
+            assert "text/html" in missing.headers["content-type"]
+            assert "This page is not here" in missing.text
             assert "<app-root" not in missing.text
             account = client.get("/settings/account")
             assert account.status_code == 200
@@ -299,14 +304,39 @@ def test_every_settings_section_is_a_private_document(client):
     assert "<app-root" in bare.text
 
 
+def _assert_designed_document_404(response, path: str) -> None:
+    assert response.status_code == 404, path
+    assert "text/html" in response.headers["content-type"]
+    assert response.headers["cache-control"] == "no-store"
+    assert "<app-root" not in response.text
+    assert 'data-document="not-found"' in response.text
+    assert "This page is not here" in response.text
+    assert ">Back<" in response.text
+    assert 'href="/home"' in response.text
+    assert 'href="/hub"' in response.text
+    lowered = response.text.lower()
+    for hint in ("passphrase", "vault", "signed in", "account", "traceback"):
+        assert hint not in lowered, hint
+    validate_response_headers(response.headers, path, response.content)
+
+
+@pytest.mark.parametrize("example", _examples("unknown-page"), ids=lambda row: row["id"])
+def test_unknown_document_paths_return_designed_html_404(client, example):
+    path = "/" + example["path"]
+    _assert_designed_document_404(client.get(path), path)
+    head = client.head(path)
+    assert head.status_code == 404, example["id"]
+    assert "text/html" in head.headers["content-type"]
+
+
 @pytest.mark.parametrize(
     "example",
-    _examples("unknown-page") + _examples("unknown-asset") + _examples("unknown-api"),
+    _examples("unknown-asset") + _examples("unknown-api"),
     ids=lambda row: row["id"],
 )
-def test_unknown_page_asset_and_api_paths_stay_404(client, example):
+def test_unknown_asset_and_api_paths_stay_json_404(client, example):
     response = client.get("/" + example["path"])
     assert response.status_code == 404, example["id"]
     assert "<app-root" not in response.text
-    assert response.json()["detail"]
+    assert response.json()["detail"] == "Not found"
     assert "text/html" not in response.headers["content-type"]

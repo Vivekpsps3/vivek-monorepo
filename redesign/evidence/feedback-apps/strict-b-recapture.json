@@ -1,0 +1,971 @@
+{
+  "capturedAt": "2026-12-26T02:41:11.239Z",
+  "login-1280": {
+    "vw": 1280,
+    "vh": 800,
+    "scrollH": 800,
+    "layout": {
+      "x": 200,
+      "y": 72,
+      "w": 880,
+      "h": 447,
+      "bottom": 519
+    },
+    "form": {
+      "x": 705,
+      "y": 97,
+      "w": 350,
+      "h": 335,
+      "bottom": 432
+    },
+    "signIn": {
+      "x": 705,
+      "y": 388,
+      "w": 350,
+      "h": 44,
+      "bottom": 432
+    },
+    "passphrase": {
+      "x": 705,
+      "y": 270,
+      "w": 350,
+      "h": 50,
+      "bottom": 320
+    },
+    "signInVisible": true,
+    "passphraseVisible": true,
+    "cols": "440px 400px"
+  },
+  "login-390": {
+    "vw": 390,
+    "vh": 844,
+    "scrollH": 844,
+    "layout": {
+      "x": 16,
+      "y": 24,
+      "w": 358,
+      "h": 661,
+      "bottom": 685
+    },
+    "form": {
+      "x": 37,
+      "y": 273,
+      "w": 316,
+      "h": 335,
+      "bottom": 608
+    },
+    "signIn": {
+      "x": 37,
+      "y": 564,
+      "w": 316,
+      "h": 44,
+      "bottom": 608
+    },
+    "passphrase": {
+      "x": 37,
+      "y": 446,
+      "w": 316,
+      "h": 50,
+      "bottom": 496
+    },
+    "signInVisible": true,
+    "passphraseVisible": true,
+    "cols": "358px"
+  },
+  "unlock-1280": {
+    "ok": true,
+    "ms": 269,
+    "url": "http://127.0.0.1:4210/finance"
+  },
+  "finance-1280": {
+    "url": "http://127.0.0.1:4210/finance",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Home",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 25\nPrevious d"
+  },
+  "hub-1280": {
+    "ready": false,
+    "waitedMs": 20205,
+    "url": "http://127.0.0.1:4210/hub",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Checking dates…",
+      "font": "Source Serif 4",
+      "size": "40px",
+      "weight": "550"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nChecking dates…\nHoldings\nTrips\nLibrary\nQuick add\n?\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth"
+  },
+  "pixels-1280": {
+    "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Pixels",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in ",
+    "year": {
+      "cells": 275,
+      "first": "Thursday, Jan 1, 2026, level 2",
+      "last": "Thursday, Oct 29, 2026, level 2",
+      "months": []
+    }
+  },
+  "town-first-1280": {
+    "url": "http://127.0.0.1:4210/town",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Terraria-on-Sea",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGy"
+  },
+  "town-scrolled-1280": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 1347,
+        "clientH": 800,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "",
+        "scrollH": 1250,
+        "clientH": 1250,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/town",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Terraria-on-Sea",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGy"
+  },
+  "clinic-first-1280": {
+    "url": "http://127.0.0.1:4210/town/clinic",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Clinic",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup"
+  },
+  "clinic-scrolled-1280": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 1145,
+        "clientH": 800,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "health-room",
+        "scrollH": 1088,
+        "clientH": 1088,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/town/clinic",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Clinic",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup"
+  },
+  "travel-first-1280": {
+    "url": "http://127.0.0.1:4210/travel",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Trips",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nPTO off\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nPTO off\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nPTO off\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago"
+  },
+  "travel-scrolled-1280": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 1374,
+        "clientH": 800,
+        "overflow": "visible"
+      },
+      {
+        "tag": "DIV",
+        "cls": "travel-workspace",
+        "scrollH": 1317,
+        "clientH": 1317,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "page travel-page",
+        "scrollH": 1264,
+        "clientH": 1264,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/travel",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Trips",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nPTO off\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nPTO off\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nPTO off\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago"
+  },
+  "media-library-first-1280": {
+    "url": "http://127.0.0.1:4210/media/library",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Library",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSy"
+  },
+  "media-library-scrolled-1280": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 3702,
+        "clientH": 800,
+        "overflow": "visible"
+      },
+      {
+        "tag": "DIV",
+        "cls": "media-workspace",
+        "scrollH": 3645,
+        "clientH": 3645,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "page media-page",
+        "scrollH": 3592,
+        "clientH": 3592,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/media/library",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Library",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSy"
+  },
+  "settings-first-1280": {
+    "url": "http://127.0.0.1:4210/settings",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Settings",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected"
+  },
+  "settings-scrolled-1280": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 800,
+        "clientH": 800,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "settings-main",
+        "scrollH": 108,
+        "clientH": 108,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/settings",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Settings",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected"
+  },
+  "settings-appearance-first-1280": {
+    "url": "http://127.0.0.1:4210/settings/appearance",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Appearance",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nBack to Hub\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\t12 Mar\t12.40\nReading lamp\t18 Mar\t8.00\nZero balance\t21 Mar\t0.00\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTra"
+  },
+  "settings-appearance-scrolled-1280": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 1046,
+        "clientH": 800,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "settings-main",
+        "scrollH": 905,
+        "clientH": 905,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/settings/appearance",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Appearance",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nBack to Hub\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\t12 Mar\t12.40\nReading lamp\t18 Mar\t8.00\nZero balance\t21 Mar\t0.00\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTra"
+  },
+  "settings-notes-first-1280": {
+    "url": "http://127.0.0.1:4210/settings/notes",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Notes",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nBack to Hub\nNotes\n\nNot connected.\n\nConnection\nVault directory\n\nThe directory is saved in Finance. Notes stay where they are.\n\nDaily folder\n\nYYYY-MM-DD.md files in this folder. Connect again after changing it. Empty means a filename is not a date.\n\nConnect\nDisconnect\nDate\nDate\n\nShows notes already dated on this day. A missing date does not create a note.\n\nOpen date\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes"
+  },
+  "settings-notes-scrolled-1280": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 984,
+        "clientH": 800,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "settings-main",
+        "scrollH": 843,
+        "clientH": 843,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/settings/notes",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Notes",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nBack to Hub\nNotes\n\nNot connected.\n\nConnection\nVault directory\n\nThe directory is saved in Finance. Notes stay where they are.\n\nDaily folder\n\nYYYY-MM-DD.md files in this folder. Connect again after changing it. Empty means a filename is not a date.\n\nConnect\nDisconnect\nDate\nDate\n\nShows notes already dated on this day. A missing date does not create a note.\n\nOpen date\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes"
+  },
+  "finance-first-1280": {
+    "url": "http://127.0.0.1:4210/finance",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Home",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 25\nPrevious d"
+  },
+  "finance-scrolled-1280": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 2175,
+        "clientH": 800,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "main-content",
+        "scrollH": 2065,
+        "clientH": 2065,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/finance",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": {
+      "text": "Home",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 25\nPrevious d"
+  },
+  "plan-1280": {
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nOct 29 – Nov 2 · 4 nights\n\nOct 29 – Nov 2, 2026\n\nAdd destination\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\nThu, Oct 29\nFull\nHalf\nNone\nFri, Oct 30\nFull\nHalf\nNone\nSat, Oct 31\nWEEKEND\nFull\nHalf\nNone\nSun, Nov 1\nWEEKEND\nFull\nHalf\nNone\nMon, Nov 2\nFull\nHalf\nNone\n\n3 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It d",
+    "fields": [
+      {
+        "name": "start",
+        "value": "2026-10-29",
+        "y": 623,
+        "bottom": 675,
+        "visible": true
+      },
+      {
+        "name": "end",
+        "value": "2026-11-02",
+        "y": 623,
+        "bottom": 675,
+        "visible": true
+      },
+      {
+        "name": "changeDate",
+        "value": "",
+        "y": 906,
+        "bottom": 958,
+        "visible": false
+      }
+    ]
+  },
+  "unlock-390": {
+    "ok": true,
+    "ms": 295,
+    "url": "http://127.0.0.1:4210/finance"
+  },
+  "finance-390": {
+    "url": "http://127.0.0.1:4210/finance",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Home",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nFrom\nThrough\nOpen this range in Activity\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic che"
+  },
+  "hub-390": {
+    "ready": true,
+    "waitedMs": 871,
+    "url": "http://127.0.0.1:4210/hub",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Thursday, October 29",
+      "font": "Source Serif 4",
+      "size": "30px",
+      "weight": "550"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Thursday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "pixels-390": {
+    "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Pixels",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2",
+    "year": {
+      "cells": 295,
+      "first": "Thursday, Jan 1, 2026, level 2",
+      "last": "Thursday, Oct 29, 2026, level 2",
+      "months": [
+        "May"
+      ]
+    }
+  },
+  "town-first-390": {
+    "url": "http://127.0.0.1:4210/town",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Terraria-on-Sea",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "town-scrolled-390": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 1799,
+        "clientH": 844,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "",
+        "scrollH": 1490,
+        "clientH": 1490,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/town",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Terraria-on-Sea",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "clinic-first-390": {
+    "url": "http://127.0.0.1:4210/town/clinic",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Clinic",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "clinic-scrolled-390": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 2025,
+        "clientH": 844,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "health-room",
+        "scrollH": 1812,
+        "clientH": 1812,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/town/clinic",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Clinic",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "travel-first-390": {
+    "url": "http://127.0.0.1:4210/travel",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Trips",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "travel-scrolled-390": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 1954,
+        "clientH": 844,
+        "overflow": "visible"
+      },
+      {
+        "tag": "DIV",
+        "cls": "travel-workspace",
+        "scrollH": 1741,
+        "clientH": 1741,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "page travel-page",
+        "scrollH": 1688,
+        "clientH": 1688,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/travel",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Trips",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "media-library-first-390": {
+    "url": "http://127.0.0.1:4210/media/library",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Library",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSynthetic book 170\n\nCompleted\n\nS\nSynthetic book 169\nbook\nSynthetic book 169"
+  },
+  "media-library-scrolled-390": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 3956,
+        "clientH": 844,
+        "overflow": "visible"
+      },
+      {
+        "tag": "DIV",
+        "cls": "media-workspace",
+        "scrollH": 3743,
+        "clientH": 3743,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "page media-page",
+        "scrollH": 3690,
+        "clientH": 3690,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/media/library",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Library",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSynthetic book 170\n\nCompleted\n\nS\nSynthetic book 169\nbook\nSynthetic book 169"
+  },
+  "settings-first-390": {
+    "url": "http://127.0.0.1:4210/settings",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Settings",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nSettings\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "settings-scrolled-390": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 1378,
+        "clientH": 844,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "settings-main",
+        "scrollH": 108,
+        "clientH": 108,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/settings",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Settings",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nSettings\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "settings-appearance-first-390": {
+    "url": "http://127.0.0.1:4210/settings/appearance",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Appearance",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nSettings\nsynthetic\nBack to Hub\n← Settings\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\n12 Mar\n12.40\nReading lamp\n18 Mar\n8.00\nZero balance\n21 Mar\n0.00\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "settings-appearance-scrolled-390": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 2151,
+        "clientH": 844,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "settings-main",
+        "scrollH": 1710,
+        "clientH": 1710,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/settings/appearance",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Appearance",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nSettings\nsynthetic\nBack to Hub\n← Settings\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\n12 Mar\n12.40\nReading lamp\n18 Mar\n8.00\nZero balance\n21 Mar\n0.00\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "settings-notes-first-390": {
+    "url": "http://127.0.0.1:4210/settings/notes",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Notes",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nSettings\nsynthetic\nBack to Hub\n← Settings\nNotes\n\nNot connected.\n\nConnection\nVault directory\n\nThe directory is saved in Finance. Notes stay where they are.\n\nDaily folder\n\nYYYY-MM-DD.md files in this folder. Connect again after changing it. Empty means a filename is not a date.\n\nConnect\nDisconnect\nDate\nDate\n\nShows notes already dated on this day. A missing date does not create a note.\n\nOpen date\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "settings-notes-scrolled-390": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 1360,
+        "clientH": 844,
+        "overflow": "visible"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "settings-main",
+        "scrollH": 919,
+        "clientH": 919,
+        "overflow": "visible"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/settings/notes",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Notes",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nSettings\nsynthetic\nBack to Hub\n← Settings\nNotes\n\nNot connected.\n\nConnection\nVault directory\n\nThe directory is saved in Finance. Notes stay where they are.\n\nDaily folder\n\nYYYY-MM-DD.md files in this folder. Connect again after changing it. Empty means a filename is not a date.\n\nConnect\nDisconnect\nDate\nDate\n\nShows notes already dated on this day. A missing date does not create a note.\n\nOpen date\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "finance-first-390": {
+    "url": "http://127.0.0.1:4210/finance",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Home",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nFrom\nThrough\nOpen this range in Activity\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic che"
+  },
+  "finance-scrolled-390": {
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollH": 844,
+        "clientH": 844,
+        "overflow": "hidden"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "main-content",
+        "scrollH": 2637,
+        "clientH": 587,
+        "overflow": "auto"
+      }
+    ],
+    "url": "http://127.0.0.1:4210/finance",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": {
+      "text": "Home",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650"
+    },
+    "nativeBtn": [],
+    "text": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nFrom\nThrough\nOpen this range in Activity\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic che"
+  },
+  "plan-390": {
+    "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nOct 29 – Nov 2 · 4 nights\n\nOct 29 – Nov 2, 2026\n\nAdd destination\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\nThu, Oct 29\nFull\nHalf\nNone\nFri, Oct 30\nFull\nHalf\nNone\nSat, Oct 31\nWEEKEND\nFull\nHalf\nNone\nSun, Nov 1\nWEEKEND\nFull\nHalf\nNone\nMon, Nov 2\nFull\nHalf\nNone\n\n3 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nCancel\nSave tri",
+    "fields": [
+      {
+        "name": "start",
+        "value": "2026-10-29",
+        "y": 552,
+        "bottom": 604,
+        "visible": true
+      },
+      {
+        "name": "end",
+        "value": "2026-11-02",
+        "y": 704,
+        "bottom": 756,
+        "visible": true
+      },
+      {
+        "name": "changeDate",
+        "value": "",
+        "y": 987,
+        "bottom": 1039,
+        "visible": false
+      }
+    ]
+  }
+}

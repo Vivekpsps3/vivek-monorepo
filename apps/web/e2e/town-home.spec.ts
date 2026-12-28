@@ -20,6 +20,11 @@ async function activate(page: Page, locator: ReturnType<Page['locator']>, touch:
   }
 }
 
+function homeAction(page: Page, home: ReturnType<Page['locator']>, name: string) {
+  return page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name, exact: true })
+    .or(home.getByRole('button', { name, exact: true }));
+}
+
 test.describe('Home rooms', () => {
   test.use({ timezoneId: 'America/Los_Angeles', hasTouch: true });
 
@@ -172,7 +177,7 @@ test.describe('Home rooms', () => {
     await info.attach('edit-320-dark-200-percent', { body: await home.screenshot(), contentType: 'image/png' });
     await page.keyboard.press('Escape');
     await expect(home.getByLabel('Add furniture')).toBeFocused();
-    await activate(page, home.getByRole('button', { name: 'Cancel editing' }), false);
+    await activate(page, homeAction(page, home, 'Cancel editing'), false);
     await expect(decorate).toBeFocused();
   });
 
@@ -252,7 +257,7 @@ test.describe('Home rooms', () => {
       await expect(place).toBeDisabled();
       await activate(page, home.getByRole('button', { name: 'Cancel placement' }), touch);
       await expect(inventory).toBeFocused();
-      await expect(home.getByRole('button', { name: 'Save layout' })).toBeDisabled();
+      await expect(homeAction(page, home, 'Save layout')).toBeDisabled();
 
       await inventory.selectOption('low-table');
       if (touch) {
@@ -296,7 +301,7 @@ test.describe('Home rooms', () => {
         const { left, top } = (element as HTMLElement).style;
         return { left, top };
       });
-      const save = home.getByRole('button', { name: 'Save layout', exact: true });
+      const save = homeAction(page, home, 'Save layout');
       for (const target of [save, inventory]) {
         const box = await target.boundingBox();
         expect(box?.width).toBeGreaterThanOrEqual(44);
@@ -343,7 +348,7 @@ test.describe('Home rooms', () => {
       const home = page.locator('app-town-home');
       const status = home.locator('[data-layout-status]');
       const touch = width === 390;
-      const button = (name: string) => home.getByRole('button', { name, exact: true });
+      const button = (name: string) => homeAction(page, home, name);
       const press = (name: string) => activate(page, button(name), touch);
       const desk = home.locator('[data-object="study-desk"]');
       const palette = (id: string) => home.locator(`[data-scene-object="${id}"] img`);
@@ -488,7 +493,7 @@ test.describe('Home rooms', () => {
     await home.getByRole('button', { name: 'Decorate room' }).click();
     await home.getByLabel('Building level 2', { exact: true }).selectOption('small-planter');
     await home.getByRole('button', { name: 'Place item' }).click();
-    await home.getByRole('button', { name: 'Save layout' }).click();
+    await homeAction(page, home, 'Save layout').click();
     const ornament = home.locator('[data-scene-object="habit-level-2"]');
     await expect(ornament).toBeVisible();
     await expect(ornament.locator('img')).toHaveAttribute('src', /milestones\.svg#planter/);
@@ -534,7 +539,7 @@ test.describe('Home rooms', () => {
       await home.getByLabel('Add furniture').selectOption('oak-seat');
       await home.getByRole('button', { name: 'Place item' }).click();
       const issued = page.waitForRequest(request => request.method() === 'PUT' && request.url().includes('/layouts/study'));
-      await home.getByRole('button', { name: 'Save layout' }).click();
+      await homeAction(page, home, 'Save layout').click();
       await issued;
       await page.evaluate(() => {
         const remote = new BroadcastChannel('finance-vault-sync-v1');

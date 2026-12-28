@@ -1,0 +1,72 @@
+{
+  "theme": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "h1": "Settings",
+  "cutCount": 1,
+  "name": "settings-390-dark",
+  "url": "http://127.0.0.1:4210/settings",
+  "vw": 390,
+  "vh": 844,
+  "dockTop": 787,
+  "townMap": [],
+  "covers": [],
+  "monthDays": [],
+  "yearGrid": null,
+  "scheduled": [],
+  "notesRow": [
+    {
+      "text": "Notes Not connected",
+      "tag": "li",
+      "cls": "settings-register-row",
+      "top": 725,
+      "bottom": 774,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "h": 49,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "text": "Notes Not connected",
+      "tag": "a",
+      "cls": "",
+      "top": 725,
+      "bottom": 773,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "h": 48,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "username": null,
+  "pass": null,
+  "lastLibrary": [],
+  "rating": [],
+  "legend": [],
+  "cuts": [
+    {
+      "text": "",
+      "tag": "span",
+      "cls": "soundings-cut settings-cut",
+      "top": 238,
+      "bottom": 248,
+      "left": 340,
+      "right": 351,
+      "w": 11,
+      "h": 10,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "parent": "Account Synthetic User · synthetic"
+    }
+  ],
+  "text": "Skip to content\nV\nSettings\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nDark · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections"
+}

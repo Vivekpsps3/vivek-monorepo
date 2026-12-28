@@ -62,6 +62,7 @@ interface Discography {
     }
     @if (loading()) {
       <p role="status">Loading releases…</p>
+      <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
     }
     @if (data(); as discography) {
       @if (discography.partial) {

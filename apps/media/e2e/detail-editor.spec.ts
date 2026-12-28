@@ -69,10 +69,11 @@ for (const [width, height, mode, pointer] of faces) {
       const rating = page.getByRole('radiogroup', { name: 'Rating', exact: true });
       const save = page.getByRole('button', { name: 'Save changes', exact: true });
       const state = page.getByRole('combobox', { name: 'State', exact: true });
+      above(await note(page).boundingBox(), await progress.boundingBox());
       above(await progress.boundingBox(), await rating.boundingBox());
-      above(await rating.boundingBox(), await note(page).boundingBox());
-      above(await note(page).boundingBox(), await save.boundingBox());
-      above(await save.boundingBox(), await state.boundingBox());
+      above(await rating.boundingBox(), await page.getByLabel('Tags', { exact: true }).boundingBox());
+      above(await page.getByLabel('Tags', { exact: true }).boundingBox(), await state.boundingBox());
+      above(await state.boundingBox(), await save.boundingBox());
       await expect(page.getByLabel('Watched on', { exact: true })).toBeVisible();
       await expect(page.getByRole('heading', { name: 'Catalog details', exact: true })).toHaveCount(0);
       await targetHeight(note(page));
@@ -91,6 +92,10 @@ for (const [width, height, mode, pointer] of faces) {
       await page.goto('/media/item/' + book.id);
       await expect(page.getByRole('heading', { name: 'Your book', exact: true })).toBeVisible();
       above(
+        await note(page).boundingBox(),
+        await page.getByLabel('Progress', { exact: true }).boundingBox(),
+      );
+      above(
         await page.getByLabel('Progress', { exact: true }).boundingBox(),
         await page.getByRole('button', { name: 'Save changes', exact: true }).boundingBox(),
       );
@@ -106,6 +111,10 @@ for (const [width, height, mode, pointer] of faces) {
       await expect(page.getByLabel('Progress', { exact: true })).toBeVisible();
       above(
         await note(page).boundingBox(),
+        await page.getByLabel('Progress', { exact: true }).boundingBox(),
+      );
+      above(
+        await page.getByLabel('Progress', { exact: true }).boundingBox(),
         await page.getByRole('button', { name: 'Save changes', exact: true }).boundingBox(),
       );
       const songBack = page.getByRole('link', { name: '← Library' });
@@ -117,6 +126,10 @@ for (const [width, height, mode, pointer] of faces) {
       await page.goto('/media/item/' + game.id);
       await expect(page.getByRole('heading', { name: 'Your game', exact: true })).toBeVisible();
       above(
+        await note(page).boundingBox(),
+        await page.getByLabel('Progress', { exact: true }).boundingBox(),
+      );
+      above(
         await page.getByLabel('Progress', { exact: true }).boundingBox(),
         await page.getByRole('radiogroup', { name: 'Rating', exact: true }).boundingBox(),
       );
@@ -125,11 +138,12 @@ for (const [width, height, mode, pointer] of faces) {
       await expect(page.getByRole('heading', { name: 'Your artist', exact: true })).toBeVisible();
       await expect(page.getByLabel('Progress', { exact: true })).toHaveCount(0);
       const artistSave = page.getByRole('button', { name: 'Save changes', exact: true });
-      above(await page.getByRole('radiogroup', { name: 'Rating', exact: true }).boundingBox(), await note(page).boundingBox());
-      above(await note(page).boundingBox(), await artistSave.boundingBox());
+      above(await note(page).boundingBox(), await page.getByRole('radiogroup', { name: 'Rating', exact: true }).boundingBox());
+      above(await page.getByRole('radiogroup', { name: 'Rating', exact: true }).boundingBox(), await page.getByLabel('Tags', { exact: true }).boundingBox());
+      above(await page.getByLabel('Tags', { exact: true }).boundingBox(), await page.getByRole('combobox', { name: 'Relationship', exact: true }).boundingBox());
       above(
-        await artistSave.boundingBox(),
         await page.getByRole('combobox', { name: 'Relationship', exact: true }).boundingBox(),
+        await artistSave.boundingBox(),
       );
       const photo = page.getByRole('button', { name: 'Choose photo', exact: true });
       await expect(photo).toBeVisible();
@@ -175,8 +189,7 @@ for (const [width, height, mode, pointer] of [
       await targetHeight(undo);
       await note(page).fill('Newer harbor note');
       if (pointer === 'keyboard') {
-        await note(page).focus();
-        await page.keyboard.press('Tab');
+        await undo.focus();
         await expect(undo).toBeFocused();
         await page.keyboard.press('Enter');
       } else {

@@ -1,7 +1,25 @@
-@if (href(); as link) {
-  <a [class]="hostClass()" [routerLink]="link" [queryParams]="queryParams()" [state]="state()">{{
-    label()
-  }}</a>
+@if (returnLink(); as back) {
+  <a
+    [class]="hostClass()"
+    [uiReturnLink]="back"
+    [uiReturnSource]="returnSource()"
+    [uiReturnFallback]="returnFallback()"
+    >{{ label() }}</a
+  >
+} @else if (href(); as link) {
+  <a
+    [class]="hostClass()"
+    [routerLink]="link"
+    [queryParams]="queryParams()"
+    [state]="state()"
+    [replaceUrl]="replaceUrl()"
+    [attr.aria-current]="ariaCurrent()"
+    [attr.aria-label]="ariaLabel()"
+  >
+    @if (label()) {
+      {{ label() }}
+    }
+  </a>
 } @else {
   <button
     [type]="type()"
@@ -13,6 +31,7 @@
     [attr.aria-pressed]="
       pressed() === null ? null : pressed() ? 'true' : 'false'
     "
+    [attr.aria-current]="ariaCurrent()"
     [attr.aria-label]="ariaLabel()"
     [attr.aria-expanded]="
       ariaExpanded() === null ? null : ariaExpanded() ? 'true' : 'false'
@@ -20,7 +39,6 @@
     [attr.aria-controls]="ariaControls() || null"
     [attr.title]="tooltip()"
     (click)="onClick($event)"
-  >
-    <ng-content />
-  </button>
+  ></button>
 }
+<ng-content />

@@ -20,7 +20,7 @@ export type { PlanningStudyProjection, StudyBill, StudyModel, StudyPayDrawer } f
 export type { PortfolioAccount, PositionHighlight } from './app/hub/finance-hub-snapshot';
 export async function loadFinanceRoutes(): Promise<Routes> { return (await import('./app/app.routes')).routes; }
 export async function createFinanceVaultMaterial(passphrase: string) { return (await import('./app/crypto/vault-crypto')).createVaultMaterial(passphrase); }
-/** Settings, search, and auth still open the Finance vault. Health uses openVaultRecords. */
+/** Settings, search, and auth still open the Finance vault. Health and Garage use openVaultRecords. */
 export async function openFinanceVault(injector: Injector) { return injector.get((await import('./app/crypto/vault.service')).VaultService); }
 export async function openFinanceStore(injector: Injector) { return injector.get((await import('./app/crypto/encrypted-store.service')).EncryptedStoreService); }
 export async function enableFinanceApiAccess(injector: Injector, passphrase: string) {

@@ -1,0 +1,2132 @@
+{
+  "capturedAt": "2026-12-28T01:33:59.922Z",
+  "garageWaitMs": 25344,
+  "garageIndexText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle",
+  "garageIndex1280": {
+    "url": "http://127.0.0.1:4210/garage",
+    "h1": "Garage",
+    "cutCount": 1,
+    "cuts": [
+      {
+        "w": 10,
+        "h": 11,
+        "top": 229,
+        "parent": "VEHICLE Strict F wagon Overview Schedule History Odometer Saturday, Dec 12 42,180 mi This is the last recorded measurement, not a new observ",
+        "selected": null
+      }
+    ],
+    "rows": [
+      {
+        "text": "Strict F wagon Miles · USD · UTC · Tire rotation",
+        "tag": "li",
+        "cls": "",
+        "top": 199,
+        "bottom": 264,
+        "left": 40,
+        "right": 296,
+        "w": 256,
+        "h": 65
+      },
+      {
+        "text": "Strict F wagon Miles · USD · UTC · Tire rotation",
+        "tag": "a",
+        "cls": "garage-list__link",
+        "top": 199,
+        "bottom": 264,
+        "left": 40,
+        "right": 296,
+        "w": 256,
+        "h": 65
+      }
+    ],
+    "filled": [
+      "Update reading"
+    ],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle"
+  },
+  "garageIndex390": {
+    "url": "http://127.0.0.1:4210/garage",
+    "cutCount": 1,
+    "cuts": [
+      {
+        "w": 10,
+        "h": 11,
+        "top": 195,
+        "parent": "Strict F wagon Overview Schedule History Odometer Saturday, Dec 12 42,180 mi Update reading Log service Record meter replacement Distance Mi"
+      }
+    ],
+    "dockTop": 787,
+    "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Cabin filter\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 5 readings\nComing up\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nBrake fluid\n\nBrake fluid: due Tuesday, Jan 5, 2027, 8 days remaining.\n\nLatest visit Saturday, Dec 12 · Tire rotation\n\nAdd reminder\nArchive\nArchive vehicle\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "garageShop1280": {
+    "url": "http://127.0.0.1:4210/garage",
+    "cuts": [
+      {
+        "w": 10,
+        "top": 229,
+        "prev": "Strict F wagon",
+        "parent": "VEHICLE Strict F wagon Overview Schedule History Odometer Saturday, Dec 12 42,180 mi This is the last recorded measureme"
+      }
+    ],
+    "coming": [
+      {
+        "text": "Strict F wagon Miles · USD · UTC · Tire rotation",
+        "top": 199,
+        "bottom": 264,
+        "h": 65
+      },
+      {
+        "text": "Coming up",
+        "top": 827,
+        "bottom": 855,
+        "h": 28
+      },
+      {
+        "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+        "top": 874,
+        "bottom": 927,
+        "h": 53
+      },
+      {
+        "text": "Tire rotation",
+        "top": 878,
+        "bottom": 902,
+        "h": 24
+      },
+      {
+        "text": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+        "top": 902,
+        "bottom": 922,
+        "h": 20
+      },
+      {
+        "text": "Cabin filter Cabin filter: due Wednesday, Dec 30, 2 days remaining.",
+        "top": 927,
+        "bottom": 980,
+        "h": 53
+      },
+      {
+        "text": "Cabin filter: due Wednesday, Dec 30, 2 days remaining.",
+        "top": 955,
+        "bottom": 975,
+        "h": 20
+      },
+      {
+        "text": "Wiper blades Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining.",
+        "top": 980,
+        "bottom": 1033,
+        "h": 53
+      },
+      {
+        "text": "Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining.",
+        "top": 1008,
+        "bottom": 1028,
+        "h": 20
+      }
+    ],
+    "readings": [
+      {
+        "text": "42,180 mi",
+        "top": 374,
+        "bottom": 410,
+        "h": 36
+      },
+      {
+        "text": "Comparable distance 42,180 mi.",
+        "top": 458,
+        "bottom": 482,
+        "h": 24
+      },
+      {
+        "text": "42,180 mi Saturday, Dec 12 Edit Remove",
+        "top": 646,
+        "bottom": 699,
+        "h": 53
+      },
+      {
+        "text": "42,180 mi",
+        "top": 650,
+        "bottom": 674,
+        "h": 24
+      },
+      {
+        "text": "37,000 mi Saturday, Dec 12 Edit Remove",
+        "top": 699,
+        "bottom": 752,
+        "h": 53
+      },
+      {
+        "text": "37,000 mi",
+        "top": 703,
+        "bottom": 727,
+        "h": 24
+      },
+      {
+        "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+        "top": 874,
+        "bottom": 927,
+        "h": 53
+      },
+      {
+        "text": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+        "top": 902,
+        "bottom": 922,
+        "h": 20
+      }
+    ],
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle",
+    "filled": [
+      "Update reading"
+    ]
+  },
+  "garageShop390": {
+    "url": "http://127.0.0.1:4210/garage",
+    "dockTop": 787,
+    "coming": [
+      {
+        "text": "Strict F wagon Miles · USD · UTC · Tire rotation",
+        "top": 1309,
+        "bottom": 1374,
+        "h": 65,
+        "painted": false,
+        "hit": "Hub"
+      },
+      {
+        "text": "Coming up",
+        "top": 694,
+        "bottom": 722,
+        "h": 28,
+        "painted": true,
+        "hit": "Coming up"
+      },
+      {
+        "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+        "top": 722,
+        "bottom": 787,
+        "h": 65,
+        "painted": true,
+        "hit": "Tire rotation"
+      },
+      {
+        "text": "Tire rotation",
+        "top": 722,
+        "bottom": 746,
+        "h": 24,
+        "painted": true,
+        "hit": "Tire rotation"
+      },
+      {
+        "text": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+        "top": 746,
+        "bottom": 786,
+        "h": 40,
+        "painted": true,
+        "hit": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, "
+      },
+      {
+        "text": "Cabin filter Cabin filter: due Wednesday, Dec 30, 2 days remaining.",
+        "top": 787,
+        "bottom": 832,
+        "h": 45,
+        "painted": false,
+        "hit": "Hub"
+      },
+      {
+        "text": "Cabin filter: due Wednesday, Dec 30, 2 days remaining.",
+        "top": 811,
+        "bottom": 831,
+        "h": 20,
+        "painted": false,
+        "hit": "Hub"
+      },
+      {
+        "text": "Wiper blades Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining.",
+        "top": 832,
+        "bottom": 897,
+        "h": 65,
+        "painted": false,
+        "hit": "Hub"
+      },
+      {
+        "text": "Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining.",
+        "top": 856,
+        "bottom": 896,
+        "h": 40,
+        "painted": false,
+        "hit": "Hub"
+      }
+    ],
+    "cuts": [
+      {
+        "top": 195,
+        "prev": "Strict F wagon"
+      }
+    ],
+    "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nStrict F wagon\nMiles · USD · UTC · Tire rotation\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "town390": {
+    "dockTop": 787,
+    "rows": [
+      {
+        "label": "Home",
+        "tag": "li",
+        "top": 617,
+        "bottom": 661,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Home",
+        "tag": "a",
+        "top": 617,
+        "bottom": 661,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Treasury",
+        "tag": "li",
+        "top": 617,
+        "bottom": 661,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Treasury",
+        "tag": "a",
+        "top": 617,
+        "bottom": 661,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Hall",
+        "tag": "li",
+        "top": 665,
+        "bottom": 709,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Hall",
+        "tag": "a",
+        "top": 665,
+        "bottom": 709,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Terminal",
+        "tag": "li",
+        "top": 665,
+        "bottom": 709,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Terminal",
+        "tag": "a",
+        "top": 665,
+        "bottom": 709,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Library",
+        "tag": "li",
+        "top": 713,
+        "bottom": 757,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Library",
+        "tag": "a",
+        "top": 713,
+        "bottom": 757,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Theater",
+        "tag": "li",
+        "top": 713,
+        "bottom": 757,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Theater",
+        "tag": "a",
+        "top": 713,
+        "bottom": 757,
+        "painted": true,
+        "hit": "",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Music bar",
+        "tag": "li",
+        "top": 761,
+        "bottom": 805,
+        "painted": true,
+        "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Music bar",
+        "tag": "a",
+        "top": 761,
+        "bottom": 805,
+        "painted": true,
+        "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Arcade",
+        "tag": "li",
+        "top": 761,
+        "bottom": 805,
+        "painted": true,
+        "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Arcade",
+        "tag": "a",
+        "top": 761,
+        "bottom": 805,
+        "painted": true,
+        "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Clinic",
+        "tag": "li",
+        "top": 809,
+        "bottom": 853,
+        "painted": false,
+        "hit": "Hub",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Clinic",
+        "tag": "a",
+        "top": 809,
+        "bottom": 853,
+        "painted": false,
+        "hit": "Hub",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Gym",
+        "tag": "li",
+        "top": 809,
+        "bottom": 853,
+        "painted": false,
+        "hit": "Add",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Gym",
+        "tag": "a",
+        "top": 809,
+        "bottom": 853,
+        "painted": false,
+        "hit": "Add",
+        "parentOverflow": "auto/auto",
+        "parentBox": {
+          "top": 617,
+          "bottom": 757,
+          "clientH": 140,
+          "scrollH": 394
+        }
+      },
+      {
+        "label": "Discoveries",
+        "tag": "summary",
+        "top": 803,
+        "bottom": 847,
+        "painted": false,
+        "hit": "Hub",
+        "parentOverflow": "visible/visible",
+        "parentBox": {
+          "top": 802,
+          "bottom": 848,
+          "clientH": 44,
+          "scrollH": 44
+        }
+      },
+      {
+        "label": "Discoveries",
+        "tag": "a",
+        "top": 1178,
+        "bottom": 1222,
+        "painted": false,
+        "hit": "Add",
+        "parentOverflow": null,
+        "parentBox": null
+      }
+    ]
+  },
+  "library1280": [
+    {
+      "text": "S Synthetic book 179 book Synthetic book 179 Completed",
+      "tag": "article",
+      "top": 469,
+      "bottom": 579,
+      "painted": true,
+      "hit": "S Synthetic book 179"
+    },
+    {
+      "text": "S Synthetic book 179",
+      "tag": "a",
+      "top": 473,
+      "bottom": 557,
+      "painted": true,
+      "hit": "S Synthetic book 179"
+    },
+    {
+      "text": "Synthetic book 179",
+      "tag": "a",
+      "top": 498,
+      "bottom": 542,
+      "painted": true,
+      "hit": "Synthetic book 179"
+    },
+    {
+      "text": "S Synthetic book 178 book Synthetic book 178 Completed",
+      "tag": "article",
+      "top": 579,
+      "bottom": 689,
+      "painted": true,
+      "hit": "S Synthetic book 178"
+    },
+    {
+      "text": "S Synthetic book 178",
+      "tag": "a",
+      "top": 583,
+      "bottom": 667,
+      "painted": true,
+      "hit": "S Synthetic book 178"
+    },
+    {
+      "text": "Synthetic book 178",
+      "tag": "a",
+      "top": 608,
+      "bottom": 652,
+      "painted": true,
+      "hit": "Synthetic book 178"
+    },
+    {
+      "text": "S Synthetic book 177 book Synthetic book 177 Completed",
+      "tag": "article",
+      "top": 689,
+      "bottom": 800,
+      "painted": true,
+      "hit": "S Synthetic book 177"
+    },
+    {
+      "text": "S Synthetic book 177",
+      "tag": "a",
+      "top": 693,
+      "bottom": 777,
+      "painted": true,
+      "hit": "S Synthetic book 177"
+    },
+    {
+      "text": "Synthetic book 177",
+      "tag": "a",
+      "top": 719,
+      "bottom": 763,
+      "painted": true,
+      "hit": "Synthetic book 177"
+    },
+    {
+      "text": "S Synthetic book 176 book Synthetic book 176 Completed",
+      "tag": "article",
+      "top": 800,
+      "bottom": 910,
+      "painted": false,
+      "hit": "S Synthetic book 177 book Synthetic book 177 Completed"
+    },
+    {
+      "text": "S Synthetic book 176",
+      "tag": "a",
+      "top": 804,
+      "bottom": 888,
+      "painted": false,
+      "hit": "S Synthetic book 177 book Synthetic book 177 Completed"
+    },
+    {
+      "text": "Synthetic book 176",
+      "tag": "a",
+      "top": 829,
+      "bottom": 873,
+      "painted": false,
+      "hit": "S Synthetic book 177 book Synthetic book 177 Completed"
+    }
+  ],
+  "library390": {
+    "dockTop": 787,
+    "cards": [
+      {
+        "text": "S Synthetic book 179 book Synthetic book 179 Completed",
+        "top": 448,
+        "bottom": 558
+      },
+      {
+        "text": "S Synthetic book 178 book Synthetic book 178 Completed",
+        "top": 562,
+        "bottom": 672
+      },
+      {
+        "text": "S Synthetic book 177 book Synthetic book 177 Completed",
+        "top": 676,
+        "bottom": 787
+      },
+      {
+        "text": "S Synthetic book 176 book Synthetic book 176 Completed",
+        "top": 791,
+        "bottom": 901
+      }
+    ]
+  },
+  "pixels1280": {
+    "selected": [
+      {
+        "label": "Thursday, Oct 29, 2026, level 2",
+        "cls": "l2 pixel selected",
+        "top": 695,
+        "bottom": 739,
+        "left": 844,
+        "right": 888,
+        "w": 44,
+        "h": 44,
+        "scroller": {
+          "top": 0,
+          "bottom": 0,
+          "overflow": "visible",
+          "scrollTop": 0,
+          "clientH": 0,
+          "scrollH": 0
+        }
+      }
+    ],
+    "help": [
+      {
+        "text": "Days across, months down. Use arrow keys to move, then Enter or Space to select.",
+        "top": 755,
+        "bottom": 776,
+        "painted": true,
+        "hit": "Days across, months down. Use arrow keys to move, then Enter"
+      },
+      {
+        "text": "Recorded since Jan 1, 2023. Earlier days are lived time with no suite data.",
+        "top": 867,
+        "bottom": 888,
+        "painted": false,
+        "hit": "Less"
+      },
+      {
+        "text": "Days after today are ahead of the calendar. They are not a predicted end.",
+        "top": 896,
+        "bottom": 917,
+        "painted": false,
+        "hit": "Less"
+      },
+      {
+        "text": "How activity colors work",
+        "top": 925,
+        "bottom": 969,
+        "painted": false,
+        "hit": "Less"
+      }
+    ],
+    "cut": {
+      "top": 739,
+      "w": 10,
+      "h": 11,
+      "parent": ""
+    },
+    "figures": "Active days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays acro"
+  },
+  "clinicWeight": {
+    "inputs": [
+      {
+        "type": "text",
+        "name": "weight",
+        "id": "health-clinic-weight",
+        "aria": null,
+        "top": 351,
+        "bottom": 401,
+        "h": 50,
+        "w": 332,
+        "value": ""
+      },
+      {
+        "type": "date",
+        "name": "measured_on",
+        "id": "health-clinic-date",
+        "aria": null,
+        "top": 441,
+        "bottom": 493,
+        "h": 52,
+        "w": 332,
+        "value": "2026-10-29"
+      },
+      {
+        "type": "date",
+        "name": "measured_on",
+        "id": "health-measured-on",
+        "aria": null,
+        "top": 393,
+        "bottom": 445,
+        "h": 52,
+        "w": 356,
+        "value": "2026-10-29"
+      },
+      {
+        "type": "text",
+        "name": "weight",
+        "id": "health-weight",
+        "aria": null,
+        "top": 573,
+        "bottom": 623,
+        "h": 50,
+        "w": 356,
+        "value": ""
+      }
+    ],
+    "labels": [
+      {
+        "text": "Weight (lb)",
+        "tag": "label",
+        "top": 319,
+        "bottom": 339
+      },
+      {
+        "text": "Measured on",
+        "tag": "label",
+        "top": 409,
+        "bottom": 429
+      },
+      {
+        "text": "Save",
+        "tag": "button",
+        "top": 593,
+        "bottom": 637
+      },
+      {
+        "text": "Cancel",
+        "tag": "button",
+        "top": 593,
+        "bottom": 637
+      },
+      {
+        "text": "Weight station",
+        "tag": "button",
+        "top": 1160,
+        "bottom": 1204
+      },
+      {
+        "text": "Measured on",
+        "tag": "label",
+        "top": 361,
+        "bottom": 381
+      },
+      {
+        "text": "Weight (lb)",
+        "tag": "label",
+        "top": 541,
+        "bottom": 561
+      },
+      {
+        "text": "Save",
+        "tag": "button",
+        "top": 667,
+        "bottom": 711
+      },
+      {
+        "text": "Cancel",
+        "tag": "button",
+        "top": 719,
+        "bottom": 763
+      }
+    ],
+    "dockTop": 787
+  },
+  "town1280Habits200": [
+    {
+      "text": "Synthetic habit 0 Forge 4-day streak Undo",
+      "html": "Synthetic habit 0Forge4-day streakUndo",
+      "top": 303,
+      "bottom": 541,
+      "w": 270,
+      "scrollW": 270,
+      "clientW": 270,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 305,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 234
+        },
+        {
+          "top": 306,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 354,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 402,
+          "left": 945,
+          "right": 1011,
+          "w": 66,
+          "h": 40
+        },
+        {
+          "top": 444,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 492,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        },
+        {
+          "top": 400,
+          "left": 1106,
+          "right": 1215,
+          "w": 109,
+          "h": 44
+        },
+        {
+          "top": 399,
+          "left": 1123,
+          "right": 1198,
+          "w": 75,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 0 Forge 4-day streak",
+      "html": "Synthetic habit 0Forge4-day streak",
+      "top": 305,
+      "bottom": 539,
+      "w": 153,
+      "scrollW": 153,
+      "clientW": 153,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 305,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 96
+        },
+        {
+          "top": 306,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 354,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 401,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 42
+        },
+        {
+          "top": 402,
+          "left": 945,
+          "right": 1011,
+          "w": 66,
+          "h": 40
+        },
+        {
+          "top": 443,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 96
+        },
+        {
+          "top": 444,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 492,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 0",
+      "html": "Synthetic habit 0",
+      "top": 305,
+      "bottom": 401,
+      "w": 153,
+      "scrollW": 153,
+      "clientW": 153,
+      "overflow": "hidden",
+      "rects": [
+        {
+          "top": 306,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 354,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 1 Garden 4-day streak Check in",
+      "html": "Synthetic habit 1Garden4-day streakCheck in",
+      "top": 541,
+      "bottom": 780,
+      "w": 270,
+      "scrollW": 270,
+      "clientW": 270,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 544,
+          "left": 945,
+          "right": 1056,
+          "w": 111,
+          "h": 234
+        },
+        {
+          "top": 545,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 593,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 641,
+          "left": 945,
+          "right": 1031,
+          "w": 86,
+          "h": 40
+        },
+        {
+          "top": 683,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 731,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        },
+        {
+          "top": 639,
+          "left": 1064,
+          "right": 1215,
+          "w": 151,
+          "h": 44
+        },
+        {
+          "top": 638,
+          "left": 1081,
+          "right": 1198,
+          "w": 117,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 1 Garden 4-day streak",
+      "html": "Synthetic habit 1Garden4-day streak",
+      "top": 544,
+      "bottom": 778,
+      "w": 111,
+      "scrollW": 111,
+      "clientW": 111,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 544,
+          "left": 945,
+          "right": 1056,
+          "w": 111,
+          "h": 96
+        },
+        {
+          "top": 545,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 593,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 640,
+          "left": 945,
+          "right": 1056,
+          "w": 111,
+          "h": 42
+        },
+        {
+          "top": 641,
+          "left": 945,
+          "right": 1031,
+          "w": 86,
+          "h": 40
+        },
+        {
+          "top": 682,
+          "left": 945,
+          "right": 1056,
+          "w": 111,
+          "h": 96
+        },
+        {
+          "top": 683,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 731,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 1",
+      "html": "Synthetic habit 1",
+      "top": 544,
+      "bottom": 640,
+      "w": 111,
+      "scrollW": 127,
+      "clientW": 111,
+      "overflow": "hidden",
+      "rects": [
+        {
+          "top": 545,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 593,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 2 Cottage 3-day streak Undo",
+      "html": "Synthetic habit 2Cottage3-day streakUndo",
+      "top": 780,
+      "bottom": 1019,
+      "w": 270,
+      "scrollW": 270,
+      "clientW": 270,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 783,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 234
+        },
+        {
+          "top": 784,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 832,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 880,
+          "left": 945,
+          "right": 1035,
+          "w": 90,
+          "h": 40
+        },
+        {
+          "top": 922,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 970,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        },
+        {
+          "top": 878,
+          "left": 1106,
+          "right": 1215,
+          "w": 109,
+          "h": 44
+        },
+        {
+          "top": 877,
+          "left": 1123,
+          "right": 1198,
+          "w": 75,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 2 Cottage 3-day streak",
+      "html": "Synthetic habit 2Cottage3-day streak",
+      "top": 783,
+      "bottom": 1017,
+      "w": 153,
+      "scrollW": 153,
+      "clientW": 153,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 783,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 96
+        },
+        {
+          "top": 784,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 832,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 879,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 42
+        },
+        {
+          "top": 880,
+          "left": 945,
+          "right": 1035,
+          "w": 90,
+          "h": 40
+        },
+        {
+          "top": 921,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 96
+        },
+        {
+          "top": 922,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 970,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 2",
+      "html": "Synthetic habit 2",
+      "top": 783,
+      "bottom": 879,
+      "w": 153,
+      "scrollW": 153,
+      "clientW": 153,
+      "overflow": "hidden",
+      "rects": [
+        {
+          "top": 784,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 832,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 3 Forge 4-day streak Undo",
+      "html": "Synthetic habit 3Forge4-day streakUndo",
+      "top": 1019,
+      "bottom": 1258,
+      "w": 270,
+      "scrollW": 270,
+      "clientW": 270,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 1022,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 234
+        },
+        {
+          "top": 1023,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1071,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 1119,
+          "left": 945,
+          "right": 1011,
+          "w": 66,
+          "h": 40
+        },
+        {
+          "top": 1161,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 1209,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        },
+        {
+          "top": 1117,
+          "left": 1106,
+          "right": 1215,
+          "w": 109,
+          "h": 44
+        },
+        {
+          "top": 1116,
+          "left": 1123,
+          "right": 1198,
+          "w": 75,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 3 Forge 4-day streak",
+      "html": "Synthetic habit 3Forge4-day streak",
+      "top": 1022,
+      "bottom": 1256,
+      "w": 153,
+      "scrollW": 153,
+      "clientW": 153,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 1022,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 96
+        },
+        {
+          "top": 1023,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1071,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 1118,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 42
+        },
+        {
+          "top": 1119,
+          "left": 945,
+          "right": 1011,
+          "w": 66,
+          "h": 40
+        },
+        {
+          "top": 1160,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 96
+        },
+        {
+          "top": 1161,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 1209,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 3",
+      "html": "Synthetic habit 3",
+      "top": 1022,
+      "bottom": 1118,
+      "w": 153,
+      "scrollW": 153,
+      "clientW": 153,
+      "overflow": "hidden",
+      "rects": [
+        {
+          "top": 1023,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1071,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 4 Garden 4-day streak Check in",
+      "html": "Synthetic habit 4Garden4-day streakCheck in",
+      "top": 1258,
+      "bottom": 1497,
+      "w": 270,
+      "scrollW": 270,
+      "clientW": 270,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 1261,
+          "left": 945,
+          "right": 1056,
+          "w": 111,
+          "h": 234
+        },
+        {
+          "top": 1262,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1310,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 1358,
+          "left": 945,
+          "right": 1031,
+          "w": 86,
+          "h": 40
+        },
+        {
+          "top": 1400,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 1448,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        },
+        {
+          "top": 1356,
+          "left": 1064,
+          "right": 1215,
+          "w": 151,
+          "h": 44
+        },
+        {
+          "top": 1355,
+          "left": 1081,
+          "right": 1198,
+          "w": 117,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 4 Garden 4-day streak",
+      "html": "Synthetic habit 4Garden4-day streak",
+      "top": 1261,
+      "bottom": 1495,
+      "w": 111,
+      "scrollW": 111,
+      "clientW": 111,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 1261,
+          "left": 945,
+          "right": 1056,
+          "w": 111,
+          "h": 96
+        },
+        {
+          "top": 1262,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1310,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 1357,
+          "left": 945,
+          "right": 1056,
+          "w": 111,
+          "h": 42
+        },
+        {
+          "top": 1358,
+          "left": 945,
+          "right": 1031,
+          "w": 86,
+          "h": 40
+        },
+        {
+          "top": 1399,
+          "left": 945,
+          "right": 1056,
+          "w": 111,
+          "h": 96
+        },
+        {
+          "top": 1400,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 1448,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 4",
+      "html": "Synthetic habit 4",
+      "top": 1261,
+      "bottom": 1357,
+      "w": 111,
+      "scrollW": 127,
+      "clientW": 111,
+      "overflow": "hidden",
+      "rects": [
+        {
+          "top": 1262,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1310,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 5 Cottage 3-day streak Undo",
+      "html": "Synthetic habit 5Cottage3-day streakUndo",
+      "top": 1497,
+      "bottom": 1736,
+      "w": 270,
+      "scrollW": 270,
+      "clientW": 270,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 1500,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 234
+        },
+        {
+          "top": 1501,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1549,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 1597,
+          "left": 945,
+          "right": 1035,
+          "w": 90,
+          "h": 40
+        },
+        {
+          "top": 1639,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 1687,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        },
+        {
+          "top": 1595,
+          "left": 1106,
+          "right": 1215,
+          "w": 109,
+          "h": 44
+        },
+        {
+          "top": 1594,
+          "left": 1123,
+          "right": 1198,
+          "w": 75,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 5 Cottage 3-day streak",
+      "html": "Synthetic habit 5Cottage3-day streak",
+      "top": 1500,
+      "bottom": 1734,
+      "w": 153,
+      "scrollW": 153,
+      "clientW": 153,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 1500,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 96
+        },
+        {
+          "top": 1501,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1549,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        },
+        {
+          "top": 1596,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 42
+        },
+        {
+          "top": 1597,
+          "left": 945,
+          "right": 1035,
+          "w": 90,
+          "h": 40
+        },
+        {
+          "top": 1638,
+          "left": 945,
+          "right": 1098,
+          "w": 153,
+          "h": 96
+        },
+        {
+          "top": 1639,
+          "left": 945,
+          "right": 1020,
+          "w": 75,
+          "h": 46
+        },
+        {
+          "top": 1687,
+          "left": 945,
+          "right": 1027,
+          "w": 82,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 5",
+      "html": "Synthetic habit 5",
+      "top": 1500,
+      "bottom": 1596,
+      "w": 153,
+      "scrollW": 153,
+      "clientW": 153,
+      "overflow": "hidden",
+      "rects": [
+        {
+          "top": 1501,
+          "left": 945,
+          "right": 1072,
+          "w": 127,
+          "h": 46
+        },
+        {
+          "top": 1549,
+          "left": 945,
+          "right": 1037,
+          "w": 92,
+          "h": 46
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 0 Lv 5 · 4-day streak",
+      "html": "Synthetic habit 0Lv 5 · 4-day streak",
+      "top": 1023,
+      "bottom": 1103,
+      "w": 418,
+      "scrollW": 418,
+      "clientW": 418,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 1023,
+          "left": 49,
+          "right": 467,
+          "w": 418,
+          "h": 80
+        },
+        {
+          "top": 1025,
+          "left": 106,
+          "right": 339,
+          "w": 233,
+          "h": 46
+        },
+        {
+          "top": 1065,
+          "left": 106,
+          "right": 286,
+          "w": 180,
+          "h": 35
+        }
+      ]
+    },
+    {
+      "text": "Synthetic habit 0 Lv 5 · 4-day streak",
+      "html": "Synthetic habit 0Lv 5 · 4-day streak",
+      "top": 1023,
+      "bottom": 1103,
+      "w": 418,
+      "scrollW": 416,
+      "clientW": 416,
+      "overflow": "visible",
+      "rects": [
+        {
+          "top": 1047,
+          "left": 66,
+          "right": 98,
+          "w": 32,
+          "h": 32
+        },
+        {
+          "top": 1028,
+          "left": 106,
+          "right": 339,
+          "w": 233,
+          "h": 70
+        },
+        {
+          "top": 1025,
+          "left": 106,
+          "right": 339,
+          "w": 233,
+          "h": 46
+        },
+        {
+          "top": 1065,
+          "left": 106,
+          "right": 286,
+          "w": 180,
+          "h": 35
+        }
+      ]
+    }
+  ],
+  "hub1280Habits200": {
+    "habits": [
+      {
+        "text": "Synthetic habit 0 Undo",
+        "top": 616,
+        "bottom": 665
+      },
+      {
+        "text": "Synthetic habit 0",
+        "top": 617,
+        "bottom": 665
+      },
+      {
+        "text": "Undo",
+        "top": 619,
+        "bottom": 663
+      },
+      {
+        "text": "Synthetic habit 1 Check in",
+        "top": 665,
+        "bottom": 714
+      },
+      {
+        "text": "Synthetic habit 1",
+        "top": 666,
+        "bottom": 714
+      },
+      {
+        "text": "Check in",
+        "top": 668,
+        "bottom": 712
+      },
+      {
+        "text": "Synthetic habit 2 Undo",
+        "top": 714,
+        "bottom": 763
+      },
+      {
+        "text": "Synthetic habit 2",
+        "top": 715,
+        "bottom": 763
+      },
+      {
+        "text": "Undo",
+        "top": 717,
+        "bottom": 761
+      },
+      {
+        "text": "Synthetic habit 3 Undo",
+        "top": 763,
+        "bottom": 812
+      },
+      {
+        "text": "Synthetic habit 3",
+        "top": 764,
+        "bottom": 812
+      },
+      {
+        "text": "Undo",
+        "top": 766,
+        "bottom": 810
+      },
+      {
+        "text": "Synthetic habit 4 Check in",
+        "top": 812,
+        "bottom": 861
+      },
+      {
+        "text": "Synthetic habit 4",
+        "top": 813,
+        "bottom": 861
+      },
+      {
+        "text": "Check in",
+        "top": 815,
+        "bottom": 859
+      },
+      {
+        "text": "Synthetic habit 5 Undo",
+        "top": 861,
+        "bottom": 910
+      },
+      {
+        "text": "Synthetic habit 5",
+        "top": 862,
+        "bottom": 910
+      },
+      {
+        "text": "Undo",
+        "top": 864,
+        "bottom": 908
+      }
+    ],
+    "vh": 800
+  },
+  "hub390Text200": {
+    "dockTop": 755,
+    "dockH": 89,
+    "habits": [
+      {
+        "text": "Today’s habits",
+        "tag": "h2",
+        "top": 647,
+        "bottom": 761,
+        "painted": true
+      },
+      {
+        "text": "Synthetic habit 1 Check in",
+        "tag": "li",
+        "top": 761,
+        "bottom": 858,
+        "painted": false
+      },
+      {
+        "text": "Check in",
+        "tag": "button",
+        "top": 774,
+        "bottom": 846,
+        "painted": false
+      },
+      {
+        "text": "Synthetic habit 4 Check in",
+        "tag": "li",
+        "top": 858,
+        "bottom": 955,
+        "painted": false
+      },
+      {
+        "text": "Check in",
+        "tag": "button",
+        "top": 871,
+        "bottom": 943,
+        "painted": false
+      },
+      {
+        "text": "Show all 6 habits",
+        "tag": "button",
+        "top": 955,
+        "bottom": 1003,
+        "painted": false
+      }
+    ],
+    "week": [
+      {
+        "text": "26 Mon",
+        "top": 520,
+        "w": 49,
+        "h": 72,
+        "scrollW": 51,
+        "clientW": 49
+      },
+      {
+        "text": "27 Tue",
+        "top": 520,
+        "w": 49,
+        "h": 72,
+        "scrollW": 49,
+        "clientW": 49
+      },
+      {
+        "text": "28 Wed",
+        "top": 520,
+        "w": 49,
+        "h": 72,
+        "scrollW": 51,
+        "clientW": 49
+      },
+      {
+        "text": "29 Thu",
+        "top": 520,
+        "w": 49,
+        "h": 72,
+        "scrollW": 49,
+        "clientW": 49
+      },
+      {
+        "text": "30 Fri",
+        "top": 520,
+        "w": 49,
+        "h": 72,
+        "scrollW": 49,
+        "clientW": 49
+      },
+      {
+        "text": "31 Sat",
+        "top": 520,
+        "w": 49,
+        "h": 72,
+        "scrollW": 49,
+        "clientW": 49
+      },
+      {
+        "text": "1 Sun",
+        "top": 520,
+        "w": 49,
+        "h": 72,
+        "scrollW": 49,
+        "clientW": 49
+      }
+    ]
+  }
+}

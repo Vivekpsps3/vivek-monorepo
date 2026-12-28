@@ -1,0 +1,315 @@
+{
+  "startedAt": "2026-12-26T01:54:27.543Z",
+  "errors": [],
+  "finance": {
+    "390": {
+      "loaded": true,
+      "ms": 435,
+      "snippet": "Skip to content V Finance synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home TODAY’S BALANCE SHEET Net worth → $⁠0.00 Holdings $⁠0.00 Other assets $⁠0.00 Debts $⁠0.00 $⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth. Manual assets plus available portfolio value, less liabilities. Quote date: none Refresh prices No balances yet. December No pos"
+    },
+    "1280": {
+      "loaded": false,
+      "ms": 25374,
+      "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add Lock synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home"
+    },
+    "390-bottom": {
+      "text": "ding and holdings Monthly cashflow Hide Add pay or card activity to see cashflow over time. Spending by category Hide Add expense transactions to see category mix. Holdings mix Hide Add holdings to see allocation. Hub Apps Add Find Sections",
+      "last": {
+        "name": "Add holdings to see allocation.",
+        "top": 2976.3125,
+        "bottom": 3000.3125,
+        "dockTop": 787
+      },
+      "reachable": false,
+      "overflowX": false
+    },
+    "390-zoom": {
+      "overflowX": false,
+      "snippet": "Skip to content V Finance synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home TODAY’S BALANCE SHEET Net worth → $⁠0.00 Holdings $⁠0.00 Other assets $⁠0.00 Debts $⁠0.00 $⁠0.00 holdings + $⁠0.00 other assets − $",
+      "hasNetWorth": true
+    },
+    "1280-bottom": {
+      "text": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add Lock synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home",
+      "last": {
+        "name": "Home",
+        "top": 64,
+        "bottom": 108,
+        "dockTop": 800
+      },
+      "reachable": true,
+      "overflowX": false
+    },
+    "1280-zoom": {
+      "overflowX": false,
+      "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add Lock synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home",
+      "hasNetWorth": false
+    }
+  },
+  "lockLoad": {
+    "loaded": true,
+    "ms": 4632,
+    "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add Lock synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home TODAY’S BALANCE SHEET Net worth → $⁠0.00 Holdings $⁠0.00 Other assets $⁠0.00 Debts $⁠0.00 $⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth. Manual assets plus available portfolio value, less liabilities. Quote d"
+  },
+  "lock": {
+    "beforeHasPrivate": true,
+    "samples": [
+      {
+        "t": 0,
+        "figures": true,
+        "lockedUi": false,
+        "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add Lock synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home TODAY’S BALANCE SHEET Net worth → $⁠0.00 Holdings $⁠0.00 Other assets $⁠0.00 Debts $⁠0.00 $⁠0.00 holdings + $⁠0.00"
+      },
+      {
+        "t": 17,
+        "figures": false,
+        "lockedUi": false,
+        "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home"
+      },
+      {
+        "t": 51,
+        "figures": false,
+        "lockedUi": false,
+        "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home"
+      },
+      {
+        "t": 121,
+        "figures": false,
+        "lockedUi": false,
+        "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home"
+      },
+      {
+        "t": 401,
+        "figures": false,
+        "lockedUi": false,
+        "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home"
+      },
+      {
+        "t": 1200,
+        "figures": false,
+        "lockedUi": false,
+        "snippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home"
+      }
+    ],
+    "garage": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Add synthetic Garage Private vehicle books Vault locked Unlock to open Garage. Unlock"
+  },
+  "garage1280Errors": {
+    "valueInvalid": "true",
+    "describedBy": "garage-reading-value-hint garage-reading-value-error",
+    "error": "⚠ Enter the odometer reading.",
+    "focused": "garage-reading-value"
+  },
+  "lastDialog": "Discard this reading draft?",
+  "garageEscape": {
+    "dialog": "Discard this reading draft?",
+    "formOpen": 0
+  },
+  "clinicLanding": {
+    "dock": "Hub Apps Add Find Sections",
+    "dockLabel": "Phone",
+    "inlineSave": true,
+    "inlineCancel": true
+  },
+  "clinicKeyboard": {
+    "fieldId": "health-weight",
+    "field": {
+      "top": 329,
+      "bottom": 379,
+      "visible": true,
+      "coveredByDock": true
+    },
+    "dock": {
+      "text": "Cancel Save",
+      "top": 347
+    },
+    "buttons": [
+      {
+        "name": "Save",
+        "top": 672.5,
+        "bottom": 716.5,
+        "h": 44,
+        "visible": false
+      },
+      {
+        "name": "Cancel",
+        "top": 672.5,
+        "bottom": 716.5,
+        "h": 44,
+        "visible": false
+      },
+      {
+        "name": "Save",
+        "top": 419,
+        "bottom": 463,
+        "h": 44,
+        "visible": false
+      },
+      {
+        "name": "Cancel",
+        "top": 471,
+        "bottom": 515,
+        "h": 44,
+        "visible": false
+      },
+      {
+        "name": "Cancel",
+        "top": 356,
+        "bottom": 412,
+        "h": 56,
+        "visible": true
+      },
+      {
+        "name": "Save",
+        "top": 356,
+        "bottom": 412,
+        "h": 56,
+        "visible": true
+      }
+    ]
+  },
+  "pixelsMonth": {
+    "monthCount": 31,
+    "monthMinW": 48.84375,
+    "monthMinH": 52,
+    "monthUndersized": 0,
+    "yearSample": [
+      {
+        "name": "Thursday, Jan 1, 2026, level 2",
+        "w": 28.625,
+        "h": 3.828125
+      },
+      {
+        "name": "Sunday, Feb 1, 2026, Synthetic journey 15, level 3",
+        "w": 28.640625,
+        "h": 3.828125
+      },
+      {
+        "name": "Sunday, Mar 1, 2026, level 2",
+        "w": 28.625,
+        "h": 3.828125
+      }
+    ]
+  },
+  "town1280Bottom": {
+    "scrollY": 515,
+    "scrollHeight": 1315,
+    "clientHeight": 800,
+    "last": {
+      "name": "Rooftop telescoperesidential",
+      "top": 847,
+      "bottom": 899
+    },
+    "inView": false,
+    "fullyVisible": false
+  },
+  "hubZoom": {
+    "overflowX": false,
+    "pins": [
+      {
+        "name": "Holdings",
+        "x": 16,
+        "y": 302,
+        "w": 93.75,
+        "h": 48,
+        "right": 109.75
+      },
+      {
+        "name": "Trips",
+        "x": 121.75,
+        "y": 302,
+        "w": 68.109375,
+        "h": 48,
+        "right": 189.859375
+      },
+      {
+        "name": "Library",
+        "x": 201.859375,
+        "y": 302,
+        "w": 93.75,
+        "h": 48,
+        "right": 295.609375
+      },
+      {
+        "name": "Holdings",
+        "x": 16,
+        "y": 1911,
+        "w": 175,
+        "h": 57,
+        "right": 191
+      },
+      {
+        "name": "Trips",
+        "x": 16,
+        "y": 1976,
+        "w": 175,
+        "h": 57,
+        "right": 191
+      },
+      {
+        "name": "Library",
+        "x": 199,
+        "y": 1976,
+        "w": 175,
+        "h": 57,
+        "right": 374
+      }
+    ],
+    "overlaps": [],
+    "days": [
+      {
+        "name": "26 Mon, Monday, October 26",
+        "w": 51.140625,
+        "h": 50,
+        "x": 16
+      },
+      {
+        "name": "27 Tue, Tuesday, October 27",
+        "w": 51.140625,
+        "h": 50,
+        "x": 67.140625
+      },
+      {
+        "name": "28 Wed, Wednesday, October 28, yesterday",
+        "w": 51.140625,
+        "h": 50,
+        "x": 118.28125
+      },
+      {
+        "name": "29 Thu, Thursday, October 29, today",
+        "w": 51.140625,
+        "h": 50,
+        "x": 169.421875
+      },
+      {
+        "name": "30 Fri, Friday, October 30",
+        "w": 51.140625,
+        "h": 50,
+        "x": 220.5625
+      },
+      {
+        "name": "31 Sat, Saturday, October 31",
+        "w": 51.140625,
+        "h": 50,
+        "x": 271.703125
+      },
+      {
+        "name": "1 Sun, Sunday, November 1",
+        "w": 51.140625,
+        "h": 50,
+        "x": 322.84375
+      }
+    ]
+  },
+  "town390Bottom": {
+    "name": "Stamps",
+    "top": 547.5,
+    "bottom": 591.5,
+    "dockTop": 787,
+    "reachable": true
+  },
+  "darkFinance": {
+    "loaded": false,
+    "ms": 25363,
+    "snippet": "Skip to content V Finance synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home Hub Apps Add Find Sections"
+  },
+  "finishedAt": "2026-12-26T01:55:43.093Z"
+}

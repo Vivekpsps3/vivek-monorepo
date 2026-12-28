@@ -160,11 +160,11 @@ for (const [width, height, theme, pointer] of [
       const missing = box(page, 'Paper Cartridge', 'want');
       await expect(missing).toHaveAttribute('data-art', 'missing');
       await expect(missing.locator('img')).toHaveCount(0);
-      await expect(missing.locator('.box-title-face')).toHaveText('Paper Cartridge');
+      await expect(missing.locator('.art-title')).toHaveText('Paper Cartridge');
       const broken = box(page, 'Broken Box', 'want');
       await broken.scrollIntoViewIfNeeded();
       await expect(broken).toHaveAttribute('data-art', 'missing');
-      await expect(broken.locator('.box-title-face')).toHaveText('Broken Box');
+      await expect(broken.locator('.art-title')).toHaveText('Broken Box');
       await expect(box(page, 'Glass Circuit').getByText('40 percent recorded', { exact: true })).toBeVisible();
       await expect(box(page, 'Untouched Quest').getByText('3 hours recorded', { exact: true })).toBeVisible();
 
@@ -368,7 +368,7 @@ test('an empty cabinet says so, and books, movies, and all items stay themselves
   }
   await page.goto('/media/library?kind=game');
   await expect(page.getByText('No games saved yet', { exact: true })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Search Media', exact: true })).toBeVisible();
+  await expect(page.locator('ui-empty-state').getByRole('link', { name: 'Search Media', exact: true })).toBeVisible();
   await expect(page.locator('ui-empty-state .ui-empty__message')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Playing', exact: true })).toBeVisible();
   await expect(page.locator('media-game-cabinet')).toHaveCount(0);

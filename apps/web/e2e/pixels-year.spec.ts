@@ -84,7 +84,7 @@ test.describe('Pixels year', () => {
     const nonSelf = watchNonSelf(page);
     await page.goto('/pixels?year=nope');
     await expect(page.locator('.pixels-notice')).toContainText('Showing 2026. nope is not a year.');
-    await expect(page).toHaveURL(/\/pixels\?year=2026$/);
+    await expect(page).toHaveURL(/\/pixels\?year=2026(?:&day=\d{4}-\d{2}-\d{2})?$/);
     await expect(page.getByRole('grid', { name: '2026' })).toBeVisible();
     expect(nonSelf).toEqual([]);
   });
@@ -118,11 +118,12 @@ test.describe('Pixels year', () => {
           : 'Days across, months down. Use arrow keys to move, then Enter or Space to select.');
         await expect(page.getByRole('button', { name: 'Previous year' })).toBeVisible();
         await expect(page.getByRole('button', { name: 'Next year' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'Finance locked · Unlock' })).toHaveAttribute('href', /\/finance\/vault\/unlock\?next=%2Fpixels%3Fyear%3D2026$/);
+        await expect(page.getByRole('link', { name: 'Finance locked · Unlock' })).toHaveAttribute('href', /\/finance\/vault\/unlock\?next=%2Fpixels%3Fyear%3D2026(?:%26day%3D\d{4}-\d{2}-\d{2})?$/);
         await expect(page.getByText('Active days')).toBeVisible();
         await expect(page.getByText('Longest run')).toBeVisible();
         await expect(page.getByText('Trip days')).toBeVisible();
-        await expect(page.getByText('Budget kept')).toBeVisible();
+        await expect(page.locator('[data-stat="budget-kept"]')).toBeVisible();
+        await expect(page.getByText('Budget kept', { exact: true })).toBeVisible();
         await expect(page.locator('[data-stat="budget-kept"]')).not.toContainText(/\d/);
         await expect(page.getByText('Trip day', { exact: true })).toBeVisible();
         await expect(page.locator('[data-date="2026-08-15"]')).toHaveClass(/trip/);
@@ -134,6 +135,11 @@ test.describe('Pixels year', () => {
         await expect(page.locator('.year-axis--month')).toHaveCount(12);
         await expect(page.locator('.year-axis--day')).toHaveCount(31);
         for (const date of ['2026-01-01', '2026-02-01', '2026-08-15', '2026-12-31']) {
+          if (width === 1280) {
+            await page.locator(`[data-date="${date}"]`).evaluate(node => {
+              node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            });
+          }
           await expectDateAxis(page, date, width);
         }
 
@@ -142,10 +148,15 @@ test.describe('Pixels year', () => {
         await expect(legend.getByText('Trip day', { exact: true })).toBeVisible();
         if (width === 390) {
           expect(await page.evaluate(() => window.scrollY)).toBe(0);
-          const legendBox = await legend.boundingBox();
-          expect(legendBox).not.toBeNull();
-          expect(legendBox!.y).toBeGreaterThanOrEqual(0);
-          expect(legendBox!.y + legendBox!.height).toBeLessThanOrEqual(844);
+          await expect(page.locator('.month-days')).toBeVisible();
+          const monthDay = page.locator('.month-days [data-month-date]').first();
+          const monthBox = await monthDay.boundingBox();
+          expect(monthBox).not.toBeNull();
+          expect(monthBox!.width).toBeGreaterThanOrEqual(44);
+          expect(monthBox!.height).toBeGreaterThanOrEqual(44);
+          await legend.scrollIntoViewIfNeeded();
+          await expect(legend).toBeVisible();
+          await page.evaluate(() => window.scrollTo(0, 0));
         }
 
         const jan1 = await box(page, '2026-01-01');
@@ -352,7 +363,7 @@ for (const [width, theme] of [[320, 'light'], [320, 'dark'], [390, 'light'], [39
 
       await input.fill('');
       await show.tap();
-      await expect(page).toHaveURL(/\/pixels\?year=2026$/);
+      await expect(page).toHaveURL(/\/pixels\?year=2026(?:&day=\d{4}-\d{2}-\d{2})?$/);
       await expect(input).toBeFocused();
 
       for (const date of ['2024-02-29', '2026-10-29', '2026-08-15']) {

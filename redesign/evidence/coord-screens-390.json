@@ -1,0 +1,91 @@
+{
+  "hub": {
+    "title": "Workspace",
+    "h1": "Thursday, October 29",
+    "dockTop": 787,
+    "cut": 1,
+    "clipped": [],
+    "overlay": null
+  },
+  "finance": {
+    "title": "Home · Finance",
+    "h1": "Home",
+    "dockTop": 787,
+    "cut": 0,
+    "clipped": [],
+    "overlay": null
+  },
+  "garage": {
+    "title": "Garage",
+    "h1": "Garage",
+    "dockTop": 787,
+    "cut": 1,
+    "clipped": [],
+    "overlay": null
+  },
+  "town": {
+    "title": "Town",
+    "h1": "Terraria-on-Sea",
+    "dockTop": 787,
+    "cut": 1,
+    "clipped": [],
+    "overlay": null
+  },
+  "clinic": {
+    "title": "Town · Clinic",
+    "h1": "Clinic",
+    "dockTop": 787,
+    "cut": 1,
+    "clipped": [],
+    "overlay": null
+  },
+  "pixels": {
+    "title": "Pixels",
+    "h1": "Pixels",
+    "dockTop": 787,
+    "cut": 1,
+    "clipped": [
+      {
+        "text": "Town check-in · Synthetic habit 2",
+        "top": 760,
+        "bottom": 804
+      },
+      {
+        "text": "Town check-in · Synthetic habit 2",
+        "top": 760,
+        "bottom": 804
+      }
+    ],
+    "overlay": null
+  },
+  "travel": {
+    "title": "Travel · Trips",
+    "h1": "Trips",
+    "dockTop": 787,
+    "cut": 1,
+    "clipped": [
+      {
+        "text": "Apr 15 – 20, 2026No destination saved.Pa",
+        "top": 534,
+        "bottom": 820
+      }
+    ],
+    "overlay": null
+  },
+  "media": {
+    "title": "Media · Now",
+    "h1": "Now",
+    "dockTop": 787,
+    "cut": 1,
+    "clipped": [],
+    "overlay": null
+  },
+  "settings": {
+    "title": "Settings",
+    "h1": "Settings",
+    "dockTop": 787,
+    "cut": 1,
+    "clipped": [],
+    "overlay": null
+  }
+}

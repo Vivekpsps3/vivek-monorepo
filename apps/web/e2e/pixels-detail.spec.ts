@@ -55,7 +55,8 @@ test.describe('Pixels day detail', () => {
         await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
         await page.goto('/pixels?year=2026&day=2026-08-15');
         await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-        await expect(page.locator('app-day-detail')).toBeVisible();
+        const day = width === 390 ? page.getByRole('dialog') : page.locator('app-day-detail');
+        await expect(day).toBeVisible();
         await expect(page.getByRole('heading', { name: 'Synthetic concept' })).toBeVisible();
         const scan = await new AxeBuilder({ page }).analyze();
         expect(scan.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);

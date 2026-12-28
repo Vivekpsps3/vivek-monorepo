@@ -1,0 +1,592 @@
+{
+  "capturedAt": "2026-12-28T01:36:43.919Z",
+  "vault": "unlocked",
+  "cover1280": {
+    "article": {
+      "tag": "a",
+      "cls": "media-art",
+      "text": "S Synthetic book 179",
+      "x": 40,
+      "y": 473,
+      "w": 56,
+      "h": 84,
+      "bottom": 557,
+      "fontSize": "16px",
+      "color": "rgb(24, 41, 53)",
+      "overflow": "hidden",
+      "clip": "auto",
+      "clipPath": "none",
+      "opacity": "1",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "cover": {
+      "tag": "span",
+      "cls": "media-art-frame",
+      "text": "S Synthetic book 179",
+      "x": 40,
+      "y": 473,
+      "w": 64,
+      "h": 84,
+      "bottom": 557,
+      "fontSize": "16px",
+      "color": "rgb(24, 41, 53)",
+      "overflow": "hidden",
+      "clip": "auto",
+      "clipPath": "none",
+      "opacity": "1",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "title": {
+      "tag": "span",
+      "cls": "art-title",
+      "text": "Synthetic book 179",
+      "x": 50,
+      "y": 553,
+      "w": 1,
+      "h": 1,
+      "bottom": 554,
+      "fontSize": "0px",
+      "color": "rgba(0, 0, 0, 0)",
+      "overflow": "hidden",
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "inset(50%)",
+      "opacity": "1",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "painted": [
+      {
+        "tag": "span",
+        "cls": "art-letter",
+        "text": "S",
+        "w": 1,
+        "h": 1,
+        "fontSize": "16px",
+        "color": "rgb(24, 41, 53)",
+        "clipPath": "none",
+        "overflow": "hidden"
+      },
+      {
+        "tag": "span",
+        "cls": "art-title",
+        "text": "Synthetic book 179",
+        "w": 1,
+        "h": 1,
+        "fontSize": "0px",
+        "color": "rgba(0, 0, 0, 0)",
+        "clipPath": "inset(50%)",
+        "overflow": "hidden"
+      }
+    ],
+    "coverHtml": "<span class=\"media-art-frame\" data-kind=\"book\" data-pattern=\"10\" style=\"aspect-ratio: 2 / 3;\"><!--container--><span data-art-fallback=\"\" class=\"art-fallback\" data-kind-icon=\"book\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" class=\"art-device\"><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><path d=\"M6 12h36M6 24h36M6 36h36\"></path><!--container--><!--container--></svg"
+  },
+  "mediaLib1280Last": {
+    "vh": 800,
+    "rows": [
+      {
+        "text": "SSynthetic book 179 book Synthetic book 179 Completed",
+        "y": 469,
+        "bottom": 579,
+        "h": 110
+      },
+      {
+        "text": "Synthetic book 179",
+        "y": 498,
+        "bottom": 542,
+        "h": 44
+      },
+      {
+        "text": "SSynthetic book 178 book Synthetic book 178 Completed",
+        "y": 579,
+        "bottom": 689,
+        "h": 110
+      },
+      {
+        "text": "Synthetic book 178",
+        "y": 608,
+        "bottom": 652,
+        "h": 44
+      },
+      {
+        "text": "SSynthetic book 177 book Synthetic book 177 Completed",
+        "y": 689,
+        "bottom": 800,
+        "h": 110
+      },
+      {
+        "text": "Synthetic book 177",
+        "y": 719,
+        "bottom": 763,
+        "h": 44
+      }
+    ]
+  },
+  "detailCover1280": {
+    "cover": {
+      "x": 46,
+      "y": 222,
+      "w": 1,
+      "h": 1
+    },
+    "title": {
+      "text": "Synthetic book 179",
+      "w": 1,
+      "h": 1,
+      "fontSize": "0px",
+      "color": "rgba(0, 0, 0, 0)",
+      "clipPath": "inset(50%)"
+    },
+    "painted": "Synthetic book 179"
+  },
+  "cover390": {
+    "article": {
+      "tag": "a",
+      "cls": "media-art",
+      "text": "S Synthetic book 179",
+      "x": 16,
+      "y": 452,
+      "w": 56,
+      "h": 84,
+      "bottom": 536,
+      "fontSize": "16px",
+      "color": "rgb(24, 41, 53)",
+      "overflow": "hidden",
+      "clip": "auto",
+      "clipPath": "none",
+      "opacity": "1",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "cover": {
+      "tag": "span",
+      "cls": "media-art-frame",
+      "text": "S Synthetic book 179",
+      "x": 16,
+      "y": 452,
+      "w": 88,
+      "h": 84,
+      "bottom": 536,
+      "fontSize": "16px",
+      "color": "rgb(24, 41, 53)",
+      "overflow": "hidden",
+      "clip": "auto",
+      "clipPath": "none",
+      "opacity": "1",
+      "visibility": "visible",
+      "display": "flex"
+    },
+    "title": {
+      "tag": "span",
+      "cls": "art-title",
+      "text": "Synthetic book 179",
+      "x": 26,
+      "y": 532,
+      "w": 1,
+      "h": 1,
+      "bottom": 533,
+      "fontSize": "0px",
+      "color": "rgba(0, 0, 0, 0)",
+      "overflow": "hidden",
+      "clip": "rect(0px, 0px, 0px, 0px)",
+      "clipPath": "inset(50%)",
+      "opacity": "1",
+      "visibility": "visible",
+      "display": "block"
+    },
+    "painted": [
+      {
+        "tag": "span",
+        "cls": "art-letter",
+        "text": "S",
+        "w": 1,
+        "h": 1,
+        "fontSize": "16px",
+        "color": "rgb(24, 41, 53)",
+        "clipPath": "none",
+        "overflow": "hidden"
+      },
+      {
+        "tag": "span",
+        "cls": "art-title",
+        "text": "Synthetic book 179",
+        "w": 1,
+        "h": 1,
+        "fontSize": "0px",
+        "color": "rgba(0, 0, 0, 0)",
+        "clipPath": "inset(50%)",
+        "overflow": "hidden"
+      }
+    ],
+    "coverHtml": "<span class=\"media-art-frame\" data-kind=\"book\" data-pattern=\"10\" style=\"aspect-ratio: 2 / 3;\"><!--container--><span data-art-fallback=\"\" class=\"art-fallback\" data-kind-icon=\"book\"><svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" class=\"art-device\"><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><!--container--><path d=\"M6 12h36M6 24h36M6 36h36\"></path><!--container--><!--container--></svg"
+  },
+  "mediaLib390": {
+    "dockTop": 787,
+    "rows": [
+      {
+        "text": "SSynthetic book 179 book Synthetic book 179 Completed",
+        "y": 448,
+        "bottom": 558,
+        "h": 110,
+        "visibleAboveDock": true,
+        "shearedDock": false,
+        "fullyBelowDock": false
+      },
+      {
+        "text": "Synthetic book 179",
+        "y": 477,
+        "bottom": 521,
+        "h": 44,
+        "visibleAboveDock": true,
+        "shearedDock": false,
+        "fullyBelowDock": false
+      },
+      {
+        "text": "SSynthetic book 178 book Synthetic book 178 Completed",
+        "y": 562,
+        "bottom": 672,
+        "h": 110,
+        "visibleAboveDock": true,
+        "shearedDock": false,
+        "fullyBelowDock": false
+      },
+      {
+        "text": "Synthetic book 178",
+        "y": 591,
+        "bottom": 635,
+        "h": 44,
+        "visibleAboveDock": true,
+        "shearedDock": false,
+        "fullyBelowDock": false
+      },
+      {
+        "text": "SSynthetic book 177 book Synthetic book 177 Completed",
+        "y": 676,
+        "bottom": 787,
+        "h": 110,
+        "visibleAboveDock": true,
+        "shearedDock": false,
+        "fullyBelowDock": false
+      },
+      {
+        "text": "Synthetic book 177",
+        "y": 706,
+        "bottom": 750,
+        "h": 44,
+        "visibleAboveDock": true,
+        "shearedDock": false,
+        "fullyBelowDock": false
+      },
+      {
+        "text": "SSynthetic book 176 book Synthetic book 176 Completed",
+        "y": 791,
+        "bottom": 901,
+        "h": 110,
+        "visibleAboveDock": false,
+        "shearedDock": false,
+        "fullyBelowDock": true
+      },
+      {
+        "text": "Synthetic book 176",
+        "y": 820,
+        "bottom": 864,
+        "h": 44,
+        "visibleAboveDock": false,
+        "shearedDock": false,
+        "fullyBelowDock": true
+      }
+    ]
+  },
+  "town390": {
+    "dockTop": 787,
+    "discoveries": {
+      "text": "Discoveries",
+      "tag": "summary",
+      "y": 803,
+      "bottom": 847,
+      "h": 44,
+      "w": 364,
+      "shearedDock": false,
+      "fullyAboveDock": false,
+      "fullyBelowDock": true
+    },
+    "buildings": {
+      "text": "Buildings",
+      "tag": "summary",
+      "y": 573,
+      "bottom": 617,
+      "h": 44,
+      "w": 364,
+      "shearedDock": false,
+      "fullyAboveDock": true,
+      "fullyBelowDock": false
+    },
+    "library": {
+      "text": "LibraryLv 2 · Media",
+      "tag": "span",
+      "y": 725,
+      "bottom": 745,
+      "h": 20,
+      "w": 49,
+      "shearedDock": false,
+      "fullyAboveDock": true,
+      "fullyBelowDock": false
+    },
+    "theater": {
+      "text": "TheaterMovies",
+      "tag": "span",
+      "y": 725,
+      "bottom": 745,
+      "h": 20,
+      "w": 53,
+      "shearedDock": false,
+      "fullyAboveDock": true,
+      "fullyBelowDock": false
+    },
+    "music": {
+      "text": "Music barArtists",
+      "tag": "span",
+      "y": 773,
+      "bottom": 793,
+      "h": 20,
+      "w": 66,
+      "shearedDock": true,
+      "fullyAboveDock": false,
+      "fullyBelowDock": false
+    },
+    "arcade": {
+      "text": "ArcadeGames",
+      "tag": "span",
+      "y": 773,
+      "bottom": 793,
+      "h": 20,
+      "w": 47,
+      "shearedDock": true,
+      "fullyAboveDock": false,
+      "fullyBelowDock": false
+    },
+    "clinic": {
+      "text": "ClinicOpen",
+      "tag": "span",
+      "y": 821,
+      "bottom": 841,
+      "h": 20,
+      "w": 38,
+      "shearedDock": false,
+      "fullyAboveDock": false,
+      "fullyBelowDock": true
+    },
+    "gym": {
+      "text": "GymOpen",
+      "tag": "span",
+      "y": 821,
+      "bottom": 841,
+      "h": 20,
+      "w": 31,
+      "shearedDock": false,
+      "fullyAboveDock": false,
+      "fullyBelowDock": true
+    },
+    "today": {
+      "text": "Today",
+      "tag": "span",
+      "y": 104,
+      "bottom": 128,
+      "h": 24,
+      "w": 126,
+      "shearedDock": false,
+      "fullyAboveDock": true,
+      "fullyBelowDock": false
+    },
+    "sheared": [
+      {
+        "text": "Music barArtists",
+        "y": 761,
+        "bottom": 805,
+        "h": 44,
+        "shearedDock": true
+      },
+      {
+        "text": "Music barArtists",
+        "y": 761,
+        "bottom": 805,
+        "h": 44,
+        "shearedDock": true
+      },
+      {
+        "text": "ArcadeGames",
+        "y": 761,
+        "bottom": 805,
+        "h": 44,
+        "shearedDock": true
+      },
+      {
+        "text": "ArcadeGames",
+        "y": 761,
+        "bottom": 805,
+        "h": 44,
+        "shearedDock": true
+      }
+    ],
+    "snippet": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "town390Scrolled": {
+    "dockTop": 787,
+    "scrollY": 774,
+    "discoveries": {
+      "text": "Discoveries",
+      "y": 29,
+      "bottom": 73,
+      "h": 44,
+      "shearedDock": false,
+      "fullyAboveDock": true
+    }
+  },
+  "town1280": {
+    "habit5": {
+      "text": "Synthetic habit 5Lv 5 · 3-day streak",
+      "y": 749,
+      "bottom": 794,
+      "shearedFrame": false
+    },
+    "music": {
+      "text": "Music bar",
+      "y": 566,
+      "bottom": 586,
+      "shearedFrame": false
+    },
+    "vh": 800
+  },
+  "clinicDialog390": {
+    "dialog": {
+      "text": "Add weightSaved values stay in canonical units. This choice only changes how the",
+      "x": 0,
+      "y": 244,
+      "w": 390,
+      "h": 544,
+      "bottom": 788,
+      "right": 390
+    },
+    "weightLabel": {
+      "text": "Weight (lb)",
+      "x": 17,
+      "y": 541,
+      "w": 65,
+      "h": 20,
+      "bottom": 561,
+      "right": 82
+    },
+    "weight": {
+      "text": "Weight (lb)",
+      "x": 17,
+      "y": 573,
+      "w": 356,
+      "h": 50,
+      "bottom": 623,
+      "right": 373
+    },
+    "save": {
+      "text": "Save",
+      "x": 17,
+      "y": 667,
+      "w": 356,
+      "h": 44,
+      "bottom": 711,
+      "right": 373
+    },
+    "cancel": {
+      "text": "Cancel",
+      "x": 17,
+      "y": 719,
+      "w": 356,
+      "h": 44,
+      "bottom": 763,
+      "right": 373
+    },
+    "overlapSave": false,
+    "clippedByDialog": false,
+    "fieldFullyVisible": true
+  },
+  "pixels1280": {
+    "vh": 800,
+    "legend": [
+      {
+        "text": "Less",
+        "x": 40,
+        "y": 798,
+        "w": 25,
+        "h": 21,
+        "bottom": 819,
+        "shearedFrame": true,
+        "fullyAbove": false
+      },
+      {
+        "text": "More",
+        "x": 183,
+        "y": 798,
+        "w": 29,
+        "h": 21,
+        "bottom": 819,
+        "shearedFrame": true,
+        "fullyAbove": false
+      },
+      {
+        "text": "Trip day",
+        "x": 229,
+        "y": 798,
+        "w": 69,
+        "h": 21,
+        "bottom": 819,
+        "shearedFrame": true,
+        "fullyAbove": false
+      }
+    ],
+    "year": {
+      "text": "2026",
+      "x": -444,
+      "y": 281,
+      "w": 1424,
+      "h": 550,
+      "bottom": 831,
+      "shearedFrame": true,
+      "fullyAbove": false
+    },
+    "october": {
+      "count": 0,
+      "top": null,
+      "bottom": null,
+      "sheared": false
+    },
+    "selectedOct29": {
+      "text": "Thursday, Oct 29, 2026, level 2",
+      "x": 844,
+      "y": 695,
+      "w": 44,
+      "h": 44,
+      "bottom": 739,
+      "shearedFrame": false,
+      "fullyAbove": true
+    },
+    "help": {
+      "text": "Days across, months down. Use arrow keys to move, then Enter or Space to select.",
+      "x": 40,
+      "y": 755,
+      "w": 852,
+      "h": 21,
+      "bottom": 776,
+      "shearedFrame": false,
+      "fullyAbove": true
+    }
+  },
+  "pixels390": {
+    "dockTop": 787,
+    "month": "October",
+    "dayCount": 31,
+    "selected": {
+      "text": "Thursday, Oct 29, 2026, level 2",
+      "y": 612,
+      "bottom": 664
+    }
+  }
+}

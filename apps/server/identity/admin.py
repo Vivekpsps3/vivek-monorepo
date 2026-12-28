@@ -28,7 +28,7 @@ def _audit_summary(event: AuditEvent, names: dict[int, str]) -> str:
         "user_created": f"{actor} created {target}",
         "user_updated": f"{actor} updated {target}",
         "user_deleted": f"{actor} deleted an account",
-        "user_contents_reset": f"{actor} erased finance data for {target}",
+        "user_contents_reset": f"{actor} erased vault data for {target}",
         "sessions_revoked": (
             f"{actor} signed out other devices"
             if event.actor_user_id and event.actor_user_id == event.target_user_id

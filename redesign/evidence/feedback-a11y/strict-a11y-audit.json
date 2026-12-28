@@ -1,0 +1,5442 @@
+{
+  "startedAt": "2026-12-25T21:30:12.883Z",
+  "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+  "login": {
+    "390": {
+      "url": "http://127.0.0.1:4210/auth/login",
+      "title": "Sign in",
+      "h1": "Sign in",
+      "theme": "light",
+      "motion": null,
+      "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "overflowX": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "skip": null,
+      "targetCount": 5,
+      "undersized": [],
+      "undersizedCount": 0,
+      "overlaps": [
+        {
+          "a": "ui-input-4",
+          "b": "Show password",
+          "overlapX": 45,
+          "overlapY": 44
+        }
+      ],
+      "overlapCount": 1,
+      "fields": [
+        {
+          "id": "ui-input-3",
+          "type": "text",
+          "labelled": true,
+          "ariaInvalid": null,
+          "describedBy": "ui-input-3-hint",
+          "name": null
+        },
+        {
+          "id": "ui-input-4",
+          "type": "password",
+          "labelled": true,
+          "ariaInvalid": null,
+          "describedBy": null,
+          "name": null
+        }
+      ],
+      "unlabeledFields": [],
+      "dock": null,
+      "lastInteractive": {
+        "tag": "button",
+        "name": "Sign in",
+        "id": null,
+        "x": 37,
+        "y": 572,
+        "w": 316,
+        "h": 44,
+        "inView": true
+      },
+      "lastMainText": [
+        "Vault passphrase",
+        "Show",
+        "Sign in"
+      ],
+      "bodySnippet": "Account Sign in Enter the username for this account. The vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase. Username Use your enrolled username, not your email. Vault passphrase Show Sign in"
+    },
+    "1280": {
+      "url": "http://127.0.0.1:4210/auth/login",
+      "title": "Sign in",
+      "h1": "Sign in",
+      "theme": "light",
+      "motion": null,
+      "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "overflowX": false,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "skip": null,
+      "targetCount": 5,
+      "undersized": [],
+      "undersizedCount": 0,
+      "overlaps": [
+        {
+          "a": "ui-input-4",
+          "b": "Show password",
+          "overlapX": 45,
+          "overlapY": 44
+        }
+      ],
+      "overlapCount": 1,
+      "fields": [
+        {
+          "id": "ui-input-3",
+          "type": "text",
+          "labelled": true,
+          "ariaInvalid": null,
+          "describedBy": "ui-input-3-hint",
+          "name": null
+        },
+        {
+          "id": "ui-input-4",
+          "type": "password",
+          "labelled": true,
+          "ariaInvalid": null,
+          "describedBy": null,
+          "name": null
+        }
+      ],
+      "unlabeledFields": [],
+      "dock": null,
+      "lastInteractive": {
+        "tag": "button",
+        "name": "Sign in",
+        "id": null,
+        "x": 705,
+        "y": 369,
+        "w": 350,
+        "h": 44,
+        "inView": true
+      },
+      "lastMainText": [
+        "Vault passphrase",
+        "Show",
+        "Sign in"
+      ],
+      "bodySnippet": "Account Sign in Enter the username for this account. The vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase. Account The username names this workspace account. Session Sign-in opens the session. The passphrase is also the vault key. Recovery A lost passphrase cannot be reset. Encrypted records stay unreadable. Username Use your enr"
+    },
+    "390-skip": {
+      "tag": "a",
+      "className": "brand-lockup",
+      "text": "Account",
+      "href": "/auth/login",
+      "visible": true,
+      "rect": {
+        "x": 16,
+        "y": 24,
+        "w": 48.4375,
+        "h": 44
+      },
+      "outline": "rgb(23, 75, 179) solid 2px",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(23, 75, 179)",
+      "outlineOffset": "2px"
+    },
+    "390-focus": [
+      {
+        "tag": "a",
+        "name": "Account",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 44
+        }
+      },
+      {
+        "tag": "input",
+        "name": "ui-input-3",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 37,
+          "y": 332,
+          "w": 316,
+          "h": 50
+        }
+      },
+      {
+        "tag": "input",
+        "name": "ui-input-4",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 37,
+          "y": 454,
+          "w": 316,
+          "h": 50
+        }
+      },
+      {
+        "tag": "button",
+        "name": "Show password",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 300,
+          "y": 457,
+          "w": 45,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "name": "Sign in",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 37,
+          "y": 572,
+          "w": 316,
+          "h": 44
+        }
+      },
+      {
+        "tag": "a",
+        "name": "Account",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 44
+        }
+      },
+      {
+        "tag": "input",
+        "name": "ui-input-3",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 37,
+          "y": 332,
+          "w": 316,
+          "h": 50
+        }
+      }
+    ],
+    "390-errors": {
+      "errorText": "Enter your username, not your email.",
+      "errorId": "login-error",
+      "fields": [
+        {
+          "id": "ui-input-3",
+          "labelled": true,
+          "invalid": "true",
+          "describedBy": "ui-input-3-hint login-error"
+        },
+        {
+          "id": "ui-input-4",
+          "labelled": true,
+          "invalid": null,
+          "describedBy": null
+        }
+      ],
+      "linked": true
+    },
+    "1280-skip": {
+      "tag": "a",
+      "className": "brand-lockup",
+      "text": "Account",
+      "href": "/auth/login",
+      "visible": true,
+      "rect": {
+        "x": 200,
+        "y": 72,
+        "w": 48.4375,
+        "h": 44
+      },
+      "outline": "rgb(23, 75, 179) solid 2px",
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(23, 75, 179)",
+      "outlineOffset": "2px"
+    },
+    "1280-focus": [
+      {
+        "tag": "a",
+        "name": "Account",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 200,
+          "y": 72,
+          "w": 48,
+          "h": 44
+        }
+      },
+      {
+        "tag": "input",
+        "name": "ui-input-3",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 705,
+          "y": 129,
+          "w": 350,
+          "h": 50
+        }
+      },
+      {
+        "tag": "input",
+        "name": "ui-input-4",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 705,
+          "y": 251,
+          "w": 350,
+          "h": 50
+        }
+      },
+      {
+        "tag": "button",
+        "name": "Show password",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 1002,
+          "y": 254,
+          "w": 45,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "name": "Sign in",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 705,
+          "y": 369,
+          "w": 350,
+          "h": 44
+        }
+      },
+      {
+        "tag": "a",
+        "name": "Account",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 200,
+          "y": 72,
+          "w": 48,
+          "h": 44
+        }
+      },
+      {
+        "tag": "input",
+        "name": "ui-input-3",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visibleOutline": true,
+        "inView": true,
+        "rect": {
+          "x": 705,
+          "y": 129,
+          "w": 350,
+          "h": 50
+        }
+      }
+    ],
+    "390-zoom": {
+      "url": "http://127.0.0.1:4210/auth/login",
+      "title": "Sign in",
+      "h1": "Sign in",
+      "theme": "light",
+      "motion": null,
+      "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+      "overflowX": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "skip": null,
+      "targetCount": 5,
+      "undersized": [],
+      "undersizedCount": 0,
+      "overlaps": [
+        {
+          "a": "ui-input-4",
+          "b": "Show password",
+          "overlapX": 76,
+          "overlapY": 44
+        }
+      ],
+      "overlapCount": 1,
+      "fields": [
+        {
+          "id": "ui-input-3",
+          "type": "text",
+          "labelled": true,
+          "ariaInvalid": null,
+          "describedBy": "ui-input-3-hint",
+          "name": null
+        },
+        {
+          "id": "ui-input-4",
+          "type": "password",
+          "labelled": true,
+          "ariaInvalid": null,
+          "describedBy": null,
+          "name": null
+        }
+      ],
+      "unlabeledFields": [],
+      "dock": null,
+      "lastInteractive": {
+        "tag": "button",
+        "name": "Sign in",
+        "id": null,
+        "x": 37,
+        "y": 820,
+        "w": 316,
+        "h": 44,
+        "inView": true
+      },
+      "lastMainText": [
+        "Vault passphrase",
+        "Show",
+        "Sign in"
+      ],
+      "bodySnippet": "Account Sign in Enter the username for this account. The vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase. Username Use your enrolled username, not your email. Vault passphrase Show Sign in"
+    }
+  },
+  "screens": {
+    "hub": {
+      "390": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/hub",
+          "title": "Workspace",
+          "h1": "Thursday, October 29",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/hub#workspace-content",
+            "rect": {
+              "x": 16,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 44,
+          "undersized": [
+            {
+              "tag": "a",
+              "name": "Trips",
+              "id": null,
+              "x": 89,
+              "y": 135,
+              "w": 34.1,
+              "h": 44,
+              "inView": true
+            }
+          ],
+          "undersizedCount": 1,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "Hub Apps Add Find Sections",
+            "y": 787,
+            "h": 57,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "summary",
+            "name": "Breakdown",
+            "id": null,
+            "x": 16,
+            "y": 1617,
+            "w": 95.1,
+            "h": 44,
+            "inView": false
+          },
+          "lastMainText": [
+            "$⁠8,400.00",
+            "No investment positions yet",
+            "Breakdown"
+          ],
+          "bodySnippet": "Skip to content V Hub synthetic GOOD AFTERNOON, SYNTHETIC USER Thursday, October 29 Holdings Trips Library Quick add ? 26 Mon 27 Tue 28 Wed 29 Thu 30 Fri 31 Sat 1 Sun Open in Pixels Up next Explore agenda Filter Travel Media No Travel or Media events in the next 14 days. Plan a trip Nothing scheduled through Thursday Today’s habits Open Town Synthetic habit 1 Check in Synthetic habit 4 Check in Sh"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/hub#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 4,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Switch apps and destinations. Current app Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 68,
+              "y": 4,
+              "w": 101,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "synthetic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 300,
+              "y": 4,
+              "w": 74,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Holdings",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 135,
+              "w": 61,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Trips",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 89,
+              "y": 135,
+              "w": 34,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Library",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 135,
+              "y": 135,
+              "w": 49,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Quick add",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 187,
+              "y": 135,
+              "w": 127,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Keyboard shortcuts",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 322,
+              "y": 135,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "26 Mon, Monday, October 26",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 267,
+              "w": 51,
+              "h": 44
+            }
+          }
+        ],
+        "last": {
+          "name": "No investment positions yet",
+          "bottom": 552,
+          "top": 528,
+          "dockTop": 787,
+          "covered": false,
+          "fullyAboveDock": true,
+          "visible": true
+        }
+      },
+      "1280": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/hub",
+          "title": "Workspace",
+          "h1": "Thursday, October 29",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/hub#workspace-content",
+            "rect": {
+              "x": 40,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 53,
+          "undersized": [
+            {
+              "tag": "a",
+              "name": "Trips",
+              "id": null,
+              "x": 938,
+              "y": 69,
+              "w": 34.1,
+              "h": 44,
+              "inView": true
+            }
+          ],
+          "undersizedCount": 1,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "HubAppsAddFindSections",
+            "y": 0,
+            "h": 0,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "summary",
+            "name": "Breakdown",
+            "id": null,
+            "x": 40,
+            "y": 1462,
+            "w": 95.1,
+            "h": 44,
+            "inView": false
+          },
+          "lastMainText": [
+            "$⁠8,400.00",
+            "No investment positions yet",
+            "Breakdown"
+          ],
+          "bodySnippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Add Lock synthetic GOOD AFTERNOON, SYNTHETIC USER Thursday, October 29 Holdings Trips Library Quick add ? 26 Mon 27 Tue 28 Wed 29 Thu 30 Fri 31 Sat 1 Sun Open in Pixels Up next Explore agenda Filter Travel Media No Travel or Media events in the next 14 days. Plan a trip Nothing scheduled through Thursday Today’s habits Open Town "
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/hub#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 40,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 6,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 96,
+              "y": 6,
+              "w": 52,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Health",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 148,
+              "y": 6,
+              "w": 68,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 216,
+              "y": 6,
+              "w": 76,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Travel",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 293,
+              "y": 6,
+              "w": 65,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Media",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 357,
+              "y": 6,
+              "w": 64,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Town",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 422,
+              "y": 6,
+              "w": 60,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Pixels",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 482,
+              "y": 6,
+              "w": 63,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Garage",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 545,
+              "y": 6,
+              "w": 71,
+              "h": 44
+            }
+          }
+        ],
+        "last": null
+      }
+    },
+    "finance": {
+      "390": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/finance",
+          "title": "Home · Finance",
+          "h1": "Home",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/finance#workspace-content",
+            "rect": {
+              "x": 16,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 52,
+          "undersized": [
+            {
+              "tag": "a",
+              "name": "Harbor Ferry",
+              "id": null,
+              "x": 42,
+              "y": 1766,
+              "w": 196,
+              "h": 24,
+              "inView": false
+            },
+            {
+              "tag": "a",
+              "name": "Food",
+              "id": null,
+              "x": 45,
+              "y": 3227,
+              "w": 29.7,
+              "h": 20,
+              "inView": false
+            }
+          ],
+          "undersizedCount": 2,
+          "overlaps": [
+            {
+              "a": "Close month",
+              "b": "Find",
+              "overlapX": 63,
+              "overlapY": 6
+            },
+            {
+              "a": "Close month",
+              "b": "Sections",
+              "overlapX": 22,
+              "overlapY": 6
+            }
+          ],
+          "overlapCount": 2,
+          "fields": [
+            {
+              "id": null,
+              "type": "date",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": "plotFrom"
+            },
+            {
+              "id": null,
+              "type": "date",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": "plotThrough"
+            }
+          ],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "Hub Apps Add Find Sections",
+            "y": 787,
+            "h": 57,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "button",
+            "name": "Holdings mixHide",
+            "id": null,
+            "x": 37,
+            "y": 3323,
+            "w": 316,
+            "h": 44,
+            "inView": false
+          },
+          "lastMainText": [
+            "Holdings mix",
+            "Hide",
+            "Add holdings to see allocation."
+          ],
+          "bodySnippet": "Skip to content V Finance synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home Prices checked automatically. No ticker symbols were sent. Turn off automatic checks OK TODAY’S BALANCE SHEET Net worth → $⁠8,400.00 Holdings $⁠0.00 Other assets $⁠8,400.00 Debts $⁠0.00 $⁠0.00 holdings + $⁠8,400.00 other assets − $⁠0.00 debts = $⁠8,400.00 net worth. Manual assets plus avail"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/finance#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 4,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Switch apps and destinations. Current app Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 68,
+              "y": 4,
+              "w": 126,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "synthetic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 300,
+              "y": 4,
+              "w": 74,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Home",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 60,
+              "w": 61,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Accounts",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 77,
+              "y": 60,
+              "w": 77,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Holdings",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 154,
+              "y": 60,
+              "w": 76,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Activity",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 230,
+              "y": 60,
+              "w": 67,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Calendar",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 297,
+              "y": 60,
+              "w": 77,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Bills",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 104,
+              "w": 76,
+              "h": 44
+            }
+          }
+        ],
+        "last": {
+          "name": "Add holdings to see allocation.",
+          "bottom": 3467,
+          "top": 3443,
+          "dockTop": 787,
+          "covered": false,
+          "fullyAboveDock": false,
+          "visible": false
+        }
+      },
+      "1280": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/finance",
+          "title": "Home · Finance",
+          "h1": "Home",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/finance#workspace-content",
+            "rect": {
+              "x": 40,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 80,
+          "undersized": [
+            {
+              "tag": "button",
+              "name": "Dec 1, in 0, spent 0",
+              "id": null,
+              "x": 70,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 2, in 0, spent 0",
+              "id": null,
+              "x": 94,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 3, in 0, spent 0",
+              "id": null,
+              "x": 118,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 4, in 0, spent 0",
+              "id": null,
+              "x": 142,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 5, in 0, spent 0",
+              "id": null,
+              "x": 166,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 6, in 0, spent 0",
+              "id": null,
+              "x": 189,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 7, in 0, spent 0",
+              "id": null,
+              "x": 213,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 8, in 0, spent 0",
+              "id": null,
+              "x": 237,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 9, in 0, spent 0",
+              "id": null,
+              "x": 261,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 10, in 0, spent 0",
+              "id": null,
+              "x": 285,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 11, in 0, spent 0",
+              "id": null,
+              "x": 309,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 12, in 0, spent 0",
+              "id": null,
+              "x": 333,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 13, in 0, spent 0",
+              "id": null,
+              "x": 357,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 14, in 0, spent 0",
+              "id": null,
+              "x": 381,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 15, in 0, spent 0",
+              "id": null,
+              "x": 404,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 16, in 0, spent 0",
+              "id": null,
+              "x": 428,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 17, in 0, spent 0",
+              "id": null,
+              "x": 452,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 18, in 0, spent 0",
+              "id": null,
+              "x": 476,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 19, in 0, spent 0",
+              "id": null,
+              "x": 500,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 20, in 0, spent 0",
+              "id": null,
+              "x": 524,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 21, in 0, spent 0",
+              "id": null,
+              "x": 548,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 22, in 0, spent 0",
+              "id": null,
+              "x": 572,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 23, in 0, spent 0",
+              "id": null,
+              "x": 596,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 24, in 0, spent 0",
+              "id": null,
+              "x": 620,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 25, in 0, spent 18.4",
+              "id": null,
+              "x": 643,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 26, in 0, spent 0",
+              "id": null,
+              "x": 667,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 27, in 0, spent 0",
+              "id": null,
+              "x": 691,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 28, in 0, spent 0",
+              "id": null,
+              "x": 715,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 29, in 0, spent 0",
+              "id": null,
+              "x": 739,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 30, in 0, spent 0",
+              "id": null,
+              "x": 763,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Dec 31, in 0, spent 0",
+              "id": null,
+              "x": 787,
+              "y": 726,
+              "w": 23.9,
+              "h": 173,
+              "inView": true
+            },
+            {
+              "tag": "a",
+              "name": "Harbor Ferry",
+              "id": null,
+              "x": 853,
+              "y": 754,
+              "w": 247.3,
+              "h": 24,
+              "inView": true
+            },
+            {
+              "tag": "a",
+              "name": "Harbor Ferry",
+              "id": null,
+              "x": 65,
+              "y": 1242,
+              "w": 90.8,
+              "h": 22,
+              "inView": false
+            },
+            {
+              "tag": "a",
+              "name": "Food",
+              "id": null,
+              "x": 73,
+              "y": 2619,
+              "w": 29.7,
+              "h": 20,
+              "inView": false
+            }
+          ],
+          "undersizedCount": 34,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [
+            {
+              "id": null,
+              "type": "date",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": "plotFrom"
+            },
+            {
+              "id": null,
+              "type": "date",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": "plotThrough"
+            }
+          ],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "HubAppsAddFindSections",
+            "y": 0,
+            "h": 0,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "a",
+            "name": "Food",
+            "id": null,
+            "x": 73,
+            "y": 2619,
+            "w": 29.7,
+            "h": 20,
+            "inView": false
+          },
+          "lastMainText": [
+            "Holdings mix",
+            "Hide",
+            "Add holdings to see allocation."
+          ],
+          "bodySnippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add Lock synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home Prices checked automatically. No ticker symbols were sent. Turn off automatic checks OK TODAY’S BALANCE SHEET Net worth → $⁠8,400.00 Holdings $⁠0.00 Other assets $⁠8,400.00 Debts $⁠0.00 $⁠0.00 holdings + $⁠8,400.00 other assets − $⁠0."
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/finance#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 40,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 6,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 96,
+              "y": 6,
+              "w": 52,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Health",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 148,
+              "y": 6,
+              "w": 68,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 216,
+              "y": 6,
+              "w": 76,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Travel",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 293,
+              "y": 6,
+              "w": 65,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Media",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 357,
+              "y": 6,
+              "w": 64,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Town",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 422,
+              "y": 6,
+              "w": 60,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Pixels",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 482,
+              "y": 6,
+              "w": 63,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Garage",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 545,
+              "y": 6,
+              "w": 71,
+              "h": 44
+            }
+          }
+        ],
+        "last": null
+      }
+    },
+    "garage": {
+      "390": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/garage",
+          "title": "Garage",
+          "h1": "Garage",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/garage#workspace-content",
+            "rect": {
+              "x": 16,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 17,
+          "undersized": [],
+          "undersizedCount": 0,
+          "overlaps": [
+            {
+              "a": "Edit",
+              "b": "Add",
+              "overlapX": 35,
+              "overlapY": 9
+            },
+            {
+              "a": "Edit",
+              "b": "Find",
+              "overlapX": 28,
+              "overlapY": 9
+            },
+            {
+              "a": "Remove",
+              "b": "Find",
+              "overlapX": 40,
+              "overlapY": 9
+            },
+            {
+              "a": "Remove",
+              "b": "Sections",
+              "overlapX": 50,
+              "overlapY": 9
+            },
+            {
+              "a": "Edit",
+              "b": "Add",
+              "overlapX": 35,
+              "overlapY": 14
+            },
+            {
+              "a": "Edit",
+              "b": "Find",
+              "overlapX": 28,
+              "overlapY": 14
+            },
+            {
+              "a": "Remove",
+              "b": "Find",
+              "overlapX": 40,
+              "overlapY": 14
+            },
+            {
+              "a": "Remove",
+              "b": "Sections",
+              "overlapX": 50,
+              "overlapY": 14
+            }
+          ],
+          "overlapCount": 8,
+          "fields": [],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "Hub Apps Add Find Sections",
+            "y": 787,
+            "h": 57,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "a",
+            "name": "Synthetic wagonMiles · USD · America/Los_Angeles",
+            "id": null,
+            "x": 16,
+            "y": 1013,
+            "w": 358,
+            "h": 65,
+            "inView": false
+          },
+          "lastMainText": [
+            "2026-12-25",
+            "Edit",
+            "Remove"
+          ],
+          "bodySnippet": "Skip to content V Garage synthetic Garage 1 vehicle Add vehicle Vehicles Synthetic wagon Miles · USD · America/Los_Angeles VEHICLE Synthetic wagon Odometer 2026-12-25 12,457 mi This is the last recorded measurement, not a new observation. Comparable distance 12,457 mi. Update reading Record meter replacement Distance Miles Currency USD Home time zone America/Los_Angeles Readings 12,450 mi 2026-12-"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/garage#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 4,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Switch apps and destinations. Current app Garage",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 68,
+              "y": 4,
+              "w": 121,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "synthetic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 300,
+              "y": 4,
+              "w": 74,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Add vehicle",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 261,
+              "y": 69,
+              "w": 113,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Synthetic wagonMiles · USD · America/Los_Angeles",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "rgb(23, 75, 179) 2px 0px 0px 0px inset",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 515,
+              "w": 358,
+              "h": 65
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Update reading",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 33,
+              "y": 0,
+              "w": 140,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Record meter replacement",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 33,
+              "y": 52,
+              "w": 216,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Edit",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 198,
+              "y": 296,
+              "w": 61,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Remove",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 267,
+              "y": 296,
+              "w": 90,
+              "h": 44
+            }
+          }
+        ],
+        "last": {
+          "name": "Synthetic wagonMiles · USD · America/Los_Angeles",
+          "bottom": 580,
+          "top": 515,
+          "dockTop": 787,
+          "covered": false,
+          "fullyAboveDock": true,
+          "visible": true
+        }
+      },
+      "1280": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/garage",
+          "title": "Garage",
+          "h1": "Garage",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/garage#workspace-content",
+            "rect": {
+              "x": 40,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 23,
+          "undersized": [],
+          "undersizedCount": 0,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "HubAppsAddFindSections",
+            "y": 0,
+            "h": 0,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "button",
+            "name": "Edit",
+            "id": null,
+            "x": 1060,
+            "y": 666,
+            "w": 61.5,
+            "h": 44,
+            "inView": true
+          },
+          "lastMainText": [
+            "2026-12-25",
+            "Edit",
+            "Remove"
+          ],
+          "bodySnippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Add Lock synthetic Garage 1 vehicle Add vehicle Vehicles Synthetic wagon Miles · USD · America/Los_Angeles VEHICLE Synthetic wagon Odometer 2026-12-25 12,457 mi This is the last recorded measurement, not a new observation. Comparable distance 12,457 mi. Update reading Record meter replacement Distance Miles Currency USD Home time"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/garage#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 40,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 6,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 96,
+              "y": 6,
+              "w": 52,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Health",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 148,
+              "y": 6,
+              "w": 68,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 216,
+              "y": 6,
+              "w": 76,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Travel",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 293,
+              "y": 6,
+              "w": 65,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Media",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 357,
+              "y": 6,
+              "w": 64,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Town",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 422,
+              "y": 6,
+              "w": 60,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Pixels",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 482,
+              "y": 6,
+              "w": 63,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Garage",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 545,
+              "y": 6,
+              "w": 71,
+              "h": 44
+            }
+          }
+        ],
+        "last": null
+      }
+    },
+    "town": {
+      "390": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/town",
+          "title": "Town",
+          "h1": "Terraria-on-Sea",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/town#workspace-content",
+            "rect": {
+              "x": 16,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 63,
+          "undersized": [],
+          "undersizedCount": 0,
+          "overlaps": [
+            {
+              "a": "Zoom in",
+              "b": "HomeResidential",
+              "overlapX": 70,
+              "overlapY": 38
+            },
+            {
+              "a": "Town season",
+              "b": "TreasuryNo spending plan",
+              "overlapX": 104,
+              "overlapY": 38
+            },
+            {
+              "a": "Play Town sound",
+              "b": "HallCivic hall",
+              "overlapX": 108,
+              "overlapY": 44
+            },
+            {
+              "a": "Play Town sound",
+              "b": "TerminalLv 1 · Travel",
+              "overlapX": 14,
+              "overlapY": 44
+            },
+            {
+              "a": "ClinicOpen",
+              "b": "Hub",
+              "overlapX": 62,
+              "overlapY": 52
+            },
+            {
+              "a": "ClinicOpen",
+              "b": "Apps",
+              "overlapX": 38,
+              "overlapY": 52
+            },
+            {
+              "a": "GymOpen",
+              "b": "Apps",
+              "overlapX": 29,
+              "overlapY": 52
+            },
+            {
+              "a": "GymOpen",
+              "b": "Add",
+              "overlapX": 65,
+              "overlapY": 52
+            }
+          ],
+          "overlapCount": 8,
+          "fields": [],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "Hub Apps Add Find Sections",
+            "y": 787,
+            "h": 57,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "button",
+            "name": "Stamps",
+            "id": null,
+            "x": 12,
+            "y": 1674,
+            "w": 74.1,
+            "h": 44,
+            "inView": false
+          },
+          "lastMainText": [
+            "Harbor Rhythm",
+            "Workshop",
+            "Stamps"
+          ],
+          "bodySnippet": "Skip to content V Town synthetic Terraria-on-Sea Lv 10 · Max Today 4 of 6 checked Next: Synthetic habit 0 + Check in Residential Civic Harbor Culture Wellness Garden Reset view View controls Buildings Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Travel Library Lv 2 · Media Theater Movies Music bar Artists Arcade Games Clinic Open Gym Open Synthetic habit 0 Lv 5 · 3-da"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/town#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 4,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Switch apps and destinations. Current app Town",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 68,
+              "y": 4,
+              "w": 110,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "synthetic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 300,
+              "y": 4,
+              "w": 74,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Today",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 12,
+              "y": 109,
+              "w": 266,
+              "h": 81
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Check in",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 286,
+              "y": 109,
+              "w": 92,
+              "h": 81
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Residential",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 12,
+              "y": 202,
+              "w": 87,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Civic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 105,
+              "y": 202,
+              "w": 87,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Harbor",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 198,
+              "y": 202,
+              "w": 87,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Culture",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 291,
+              "y": 202,
+              "w": 87,
+              "h": 44
+            }
+          }
+        ],
+        "last": {
+          "name": "Stamps",
+          "bottom": 592,
+          "top": 548,
+          "dockTop": 787,
+          "covered": false,
+          "fullyAboveDock": true,
+          "visible": true
+        }
+      },
+      "1280": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/town",
+          "title": "Town",
+          "h1": "Terraria-on-Sea",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/town#workspace-content",
+            "rect": {
+              "x": 40,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 75,
+          "undersized": [],
+          "undersizedCount": 0,
+          "overlaps": [
+            {
+              "a": "Zoom in",
+              "b": "Buildings",
+              "overlapX": 78,
+              "overlapY": 10
+            },
+            {
+              "a": "Zoom in",
+              "b": "HomeResidential",
+              "overlapX": 70,
+              "overlapY": 34
+            },
+            {
+              "a": "Town season",
+              "b": "Buildings",
+              "overlapX": 110,
+              "overlapY": 10
+            },
+            {
+              "a": "Play Town sound",
+              "b": "Buildings",
+              "overlapX": 138,
+              "overlapY": 10
+            },
+            {
+              "a": "Play Town sound",
+              "b": "TreasuryNo spending plan",
+              "overlapX": 7,
+              "overlapY": 34
+            }
+          ],
+          "overlapCount": 5,
+          "fields": [],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "HubAppsAddFindSections",
+            "y": 0,
+            "h": 0,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "a",
+            "name": "Rooftop telescoperesidential",
+            "id": null,
+            "x": 49,
+            "y": 1422,
+            "w": 145.8,
+            "h": 52,
+            "inView": false
+          },
+          "lastMainText": [
+            "Harbor Rhythm",
+            "Workshop",
+            "Stamps"
+          ],
+          "bodySnippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Add Lock synthetic Terraria-on-Sea Lv 10 · Max Today Synthetic habit 0 Forge 3-day streak Check in Synthetic habit 1 Garden 5-day streak Undo Synthetic habit 2 Cottage 3-day streak Undo Synthetic habit 3 Forge 4-day streak Undo Synthetic habit 4 Garden 4-day streak Check in Synthetic habit 5 Cottage 3-day streak Undo Media · +0/1"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/town#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 40,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 6,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 96,
+              "y": 6,
+              "w": 52,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Health",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 148,
+              "y": 6,
+              "w": 68,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 216,
+              "y": 6,
+              "w": 76,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Travel",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 293,
+              "y": 6,
+              "w": 65,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Media",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 357,
+              "y": 6,
+              "w": 64,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Town",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 422,
+              "y": 6,
+              "w": 60,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Pixels",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 482,
+              "y": 6,
+              "w": 63,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Garage",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 545,
+              "y": 6,
+              "w": 71,
+              "h": 44
+            }
+          }
+        ],
+        "last": null
+      }
+    },
+    "clinic": {
+      "390": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/town/clinic",
+          "title": "Town · Clinic",
+          "h1": "Clinic",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/town/clinic#workspace-content",
+            "rect": {
+              "x": 16,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 36,
+          "undersized": [],
+          "undersizedCount": 0,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [
+            {
+              "id": "health-clinic-date",
+              "type": "date",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": null
+            }
+          ],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "Hub Apps Add Find Sections",
+            "y": 787,
+            "h": 57,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "button",
+            "name": "Edit Weight · 162.4 lb · 2026-12-25",
+            "id": null,
+            "x": 20,
+            "y": 1827,
+            "w": 61.5,
+            "h": 44,
+            "inView": false
+          },
+          "lastMainText": [
+            "Add sleep",
+            "Add lab result",
+            "Add checkup"
+          ],
+          "bodySnippet": "Skip to content V Health synthetic Hub HEALTH Clinic Clinic Gym Add weight Measured on Friday, 25 December 2026 Pounds Kilograms Last observation · Weight · 168.4 lb · 2026-12-25 Measured on 2026-12-25 Shown in pounds. Stored in kilograms. Explore room Clinic records Drag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it. Zoom in Zoo"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/town/clinic#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 4,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Switch apps and destinations. Current app Health",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 68,
+              "y": 4,
+              "w": 119,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "synthetic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 300,
+              "y": 4,
+              "w": 74,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 12,
+              "y": 65,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Clinic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 12,
+              "y": 193,
+              "w": 72,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Gym",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 92,
+              "y": 193,
+              "w": 65,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Add weight",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 42,
+              "y": 291,
+              "w": 111,
+              "h": 44
+            }
+          },
+          {
+            "tag": "input",
+            "name": "health-clinic-date",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 42,
+              "y": 380,
+              "w": 332,
+              "h": 52
+            }
+          },
+          {
+            "tag": "input",
+            "name": "health-clinic-date",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 42,
+              "y": 380,
+              "w": 332,
+              "h": 52
+            }
+          }
+        ],
+        "last": {
+          "name": "Add checkup",
+          "bottom": 596,
+          "top": 552,
+          "dockTop": 787,
+          "covered": false,
+          "fullyAboveDock": true,
+          "visible": true
+        }
+      },
+      "1280": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/town/clinic",
+          "title": "Town · Clinic",
+          "h1": "Clinic",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/town/clinic#workspace-content",
+            "rect": {
+              "x": 40,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 42,
+          "undersized": [],
+          "undersizedCount": 0,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [
+            {
+              "id": "health-clinic-date",
+              "type": "date",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": null
+            }
+          ],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "HubAppsAddFindSections",
+            "y": 0,
+            "h": 0,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "button",
+            "name": "Add resting heart rate",
+            "id": null,
+            "x": 40,
+            "y": 1805,
+            "w": 182.4,
+            "h": 44,
+            "inView": false
+          },
+          "lastMainText": [
+            "Add sleep",
+            "Add lab result",
+            "Add checkup"
+          ],
+          "bodySnippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Clinic Add Lock synthetic Hub HEALTH Clinic Clinic Gym Add weight Measured on Friday, 25 December 2026 Pounds Kilograms Last observation · Weight · 168.4 lb · 2026-12-25 Measured on 2026-12-25 Shown in pounds. Stored in kilograms. Explore room Clinic records Drag to look around. Choose reception, a vital station, the lab folders,"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/town/clinic#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 40,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 6,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 96,
+              "y": 6,
+              "w": 52,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Health",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 148,
+              "y": 6,
+              "w": 68,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 216,
+              "y": 6,
+              "w": 76,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Travel",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 293,
+              "y": 6,
+              "w": 65,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Media",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 357,
+              "y": 6,
+              "w": 64,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Town",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 422,
+              "y": 6,
+              "w": 60,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Pixels",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 482,
+              "y": 6,
+              "w": 63,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Garage",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 545,
+              "y": 6,
+              "w": 71,
+              "h": 44
+            }
+          }
+        ],
+        "last": null
+      }
+    },
+    "pixels": {
+      "390": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/pixels",
+          "title": "Pixels",
+          "h1": "Pixels",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/pixels#workspace-content",
+            "rect": {
+              "x": 16,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 388,
+          "undersized": [
+            {
+              "tag": "button",
+              "name": "Thursday, Jan 1, 2026, level 2",
+              "id": "pixel-day-2026-01-01",
+              "x": 24,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Feb 1, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-02-01",
+              "x": 54,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Mar 1, 2026, level 2",
+              "id": "pixel-day-2026-03-01",
+              "x": 83,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Apr 1, 2026, level 2",
+              "id": "pixel-day-2026-04-01",
+              "x": 113,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, May 1, 2026, level 2",
+              "id": "pixel-day-2026-05-01",
+              "x": 142,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Jun 1, 2026, level 2",
+              "id": "pixel-day-2026-06-01",
+              "x": 172,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Jul 1, 2026, Synthetic journey 17, level 3",
+              "id": "pixel-day-2026-07-01",
+              "x": 202,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Aug 1, 2026, level 2",
+              "id": "pixel-day-2026-08-01",
+              "x": 231,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Sep 1, 2026, level 2",
+              "id": "pixel-day-2026-09-01",
+              "x": 261,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Oct 1, 2026, level 2",
+              "id": "pixel-day-2026-10-01",
+              "x": 290,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Nov 1, 2026",
+              "id": "pixel-day-2026-11-01",
+              "x": 320,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Dec 1, 2026",
+              "id": "pixel-day-2026-12-01",
+              "x": 349,
+              "y": 424,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Jan 2, 2026, level 2",
+              "id": "pixel-day-2026-01-02",
+              "x": 24,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Feb 2, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-02-02",
+              "x": 54,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Mar 2, 2026, level 2",
+              "id": "pixel-day-2026-03-02",
+              "x": 83,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Apr 2, 2026, level 2",
+              "id": "pixel-day-2026-04-02",
+              "x": 113,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, May 2, 2026, level 2",
+              "id": "pixel-day-2026-05-02",
+              "x": 142,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Jun 2, 2026, level 2",
+              "id": "pixel-day-2026-06-02",
+              "x": 172,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Jul 2, 2026, Synthetic journey 17, level 3",
+              "id": "pixel-day-2026-07-02",
+              "x": 202,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Aug 2, 2026, level 2",
+              "id": "pixel-day-2026-08-02",
+              "x": 231,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Sep 2, 2026, level 2",
+              "id": "pixel-day-2026-09-02",
+              "x": 261,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Oct 2, 2026, level 2",
+              "id": "pixel-day-2026-10-02",
+              "x": 290,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Nov 2, 2026",
+              "id": "pixel-day-2026-11-02",
+              "x": 320,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Dec 2, 2026",
+              "id": "pixel-day-2026-12-02",
+              "x": 349,
+              "y": 433,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Jan 3, 2026, level 2",
+              "id": "pixel-day-2026-01-03",
+              "x": 24,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Feb 3, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-02-03",
+              "x": 54,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Mar 3, 2026, level 2",
+              "id": "pixel-day-2026-03-03",
+              "x": 83,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Apr 3, 2026, level 2",
+              "id": "pixel-day-2026-04-03",
+              "x": 113,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, May 3, 2026, level 2",
+              "id": "pixel-day-2026-05-03",
+              "x": 142,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Jun 3, 2026, level 2",
+              "id": "pixel-day-2026-06-03",
+              "x": 172,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Jul 3, 2026, Synthetic journey 17, level 3",
+              "id": "pixel-day-2026-07-03",
+              "x": 202,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Aug 3, 2026, level 2",
+              "id": "pixel-day-2026-08-03",
+              "x": 231,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Sep 3, 2026, level 2",
+              "id": "pixel-day-2026-09-03",
+              "x": 261,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Oct 3, 2026, level 2",
+              "id": "pixel-day-2026-10-03",
+              "x": 290,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Nov 3, 2026",
+              "id": "pixel-day-2026-11-03",
+              "x": 320,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Dec 3, 2026",
+              "id": "pixel-day-2026-12-03",
+              "x": 349,
+              "y": 442,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Jan 4, 2026, level 2",
+              "id": "pixel-day-2026-01-04",
+              "x": 24,
+              "y": 451,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Feb 4, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-02-04",
+              "x": 54,
+              "y": 451,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Mar 4, 2026, level 2",
+              "id": "pixel-day-2026-03-04",
+              "x": 83,
+              "y": 451,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Apr 4, 2026, level 2",
+              "id": "pixel-day-2026-04-04",
+              "x": 113,
+              "y": 451,
+              "w": 28.6,
+              "h": 6.7,
+              "inView": true
+            }
+          ],
+          "undersizedCount": 365,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [
+            {
+              "id": "pixels-exact-date",
+              "type": "date",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": null
+            },
+            {
+              "id": null,
+              "type": "select",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": null
+            }
+          ],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "Hub Apps Add Find Sections",
+            "y": 787,
+            "h": 57,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "summary",
+            "name": "How activity colors work",
+            "id": null,
+            "x": 12,
+            "y": 1022,
+            "w": 366,
+            "h": 44,
+            "inView": false
+          },
+          "lastMainText": [
+            "Recorded since Jan 1, 2023. Earlier days are lived time with no suite data.",
+            "Days after today are ahead of the calendar. They are not a predicted end.",
+            "How activity colors work"
+          ],
+          "bodySnippet": "Skip to content V Pixels synthetic Pixels Day Year Life Photos Birthday 2026 View as table Find a date Show day Active days 308 Longest run 302 Trip days 33 Budget kept no plan Activity By app Month view January February March April May June July August September October November December Months across, days down. Use arrow keys to move, then Enter or Space to select. Less More Trip day Planned tr"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/pixels#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 4,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Switch apps and destinations. Current app Pixels",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 68,
+              "y": 4,
+              "w": 113,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "synthetic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 300,
+              "y": 4,
+              "w": 74,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Day",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 12,
+              "y": 109,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Year",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 60,
+              "y": 109,
+              "w": 45,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Life",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 109,
+              "y": 109,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Photos",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 157,
+              "y": 109,
+              "w": 61,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Birthday",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 307,
+              "y": 109,
+              "w": 71,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Previous year",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 12,
+              "y": 166,
+              "w": 44,
+              "h": 44
+            }
+          }
+        ],
+        "last": {
+          "name": "App colors show the recorded app with the most points. Learning annotations are ",
+          "bottom": 701,
+          "top": 638,
+          "dockTop": 787,
+          "covered": false,
+          "fullyAboveDock": true,
+          "visible": true
+        }
+      },
+      "1280": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/pixels",
+          "title": "Pixels",
+          "h1": "Pixels",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/pixels#workspace-content",
+            "rect": {
+              "x": 40,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 393,
+          "undersized": [
+            {
+              "tag": "button",
+              "name": "Thursday, Jan 1, 2026, level 2",
+              "id": "pixel-day-2026-01-01",
+              "x": 62,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Jan 2, 2026, level 2",
+              "id": "pixel-day-2026-01-02",
+              "x": 88,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Jan 3, 2026, level 2",
+              "id": "pixel-day-2026-01-03",
+              "x": 115,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Jan 4, 2026, level 2",
+              "id": "pixel-day-2026-01-04",
+              "x": 142,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Jan 5, 2026, level 2",
+              "id": "pixel-day-2026-01-05",
+              "x": 168,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Jan 6, 2026, level 2",
+              "id": "pixel-day-2026-01-06",
+              "x": 195,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Jan 7, 2026, level 2",
+              "id": "pixel-day-2026-01-07",
+              "x": 222,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Jan 8, 2026, level 2",
+              "id": "pixel-day-2026-01-08",
+              "x": 249,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Jan 9, 2026, level 2",
+              "id": "pixel-day-2026-01-09",
+              "x": 275,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Jan 10, 2026, level 2",
+              "id": "pixel-day-2026-01-10",
+              "x": 302,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Jan 11, 2026, level 2",
+              "id": "pixel-day-2026-01-11",
+              "x": 329,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Jan 12, 2026, level 2",
+              "id": "pixel-day-2026-01-12",
+              "x": 356,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Jan 13, 2026, level 2",
+              "id": "pixel-day-2026-01-13",
+              "x": 382,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Jan 14, 2026, level 2",
+              "id": "pixel-day-2026-01-14",
+              "x": 409,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Jan 15, 2026, level 2",
+              "id": "pixel-day-2026-01-15",
+              "x": 436,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Jan 16, 2026, level 2",
+              "id": "pixel-day-2026-01-16",
+              "x": 462,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Jan 17, 2026, level 2",
+              "id": "pixel-day-2026-01-17",
+              "x": 489,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Jan 18, 2026, level 2",
+              "id": "pixel-day-2026-01-18",
+              "x": 516,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Jan 19, 2026, level 2",
+              "id": "pixel-day-2026-01-19",
+              "x": 543,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Jan 20, 2026, level 2",
+              "id": "pixel-day-2026-01-20",
+              "x": 569,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Jan 21, 2026, level 2",
+              "id": "pixel-day-2026-01-21",
+              "x": 596,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Jan 22, 2026, level 2",
+              "id": "pixel-day-2026-01-22",
+              "x": 623,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Jan 23, 2026, level 2",
+              "id": "pixel-day-2026-01-23",
+              "x": 649,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Jan 24, 2026, level 2",
+              "id": "pixel-day-2026-01-24",
+              "x": 676,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Jan 25, 2026, level 2",
+              "id": "pixel-day-2026-01-25",
+              "x": 703,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Jan 26, 2026, level 2",
+              "id": "pixel-day-2026-01-26",
+              "x": 730,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Jan 27, 2026, level 2",
+              "id": "pixel-day-2026-01-27",
+              "x": 756,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Jan 28, 2026, level 2",
+              "id": "pixel-day-2026-01-28",
+              "x": 783,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Jan 29, 2026, level 2",
+              "id": "pixel-day-2026-01-29",
+              "x": 810,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Jan 30, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-01-30",
+              "x": 837,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Jan 31, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-01-31",
+              "x": 863,
+              "y": 301,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Feb 1, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-02-01",
+              "x": 62,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Feb 2, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-02-02",
+              "x": 88,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Tuesday, Feb 3, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-02-03",
+              "x": 115,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Wednesday, Feb 4, 2026, Synthetic journey 15, level 3",
+              "id": "pixel-day-2026-02-04",
+              "x": 142,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Thursday, Feb 5, 2026, level 2",
+              "id": "pixel-day-2026-02-05",
+              "x": 168,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Friday, Feb 6, 2026, level 2",
+              "id": "pixel-day-2026-02-06",
+              "x": 195,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Saturday, Feb 7, 2026, level 2",
+              "id": "pixel-day-2026-02-07",
+              "x": 222,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Sunday, Feb 8, 2026, level 2",
+              "id": "pixel-day-2026-02-08",
+              "x": 249,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            },
+            {
+              "tag": "button",
+              "name": "Monday, Feb 9, 2026, level 2",
+              "id": "pixel-day-2026-02-09",
+              "x": 275,
+              "y": 314,
+              "w": 24.7,
+              "h": 11.2,
+              "inView": true
+            }
+          ],
+          "undersizedCount": 365,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [
+            {
+              "id": "pixels-exact-date",
+              "type": "date",
+              "labelled": true,
+              "ariaInvalid": null,
+              "describedBy": null,
+              "name": null
+            }
+          ],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "HubAppsAddFindSections",
+            "y": 0,
+            "h": 0,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "summary",
+            "name": "How activity colors work",
+            "id": null,
+            "x": 40,
+            "y": 617,
+            "w": 1200,
+            "h": 44,
+            "inView": true
+          },
+          "lastMainText": [
+            "Recorded since Jan 1, 2023. Earlier days are lived time with no suite data.",
+            "Days after today are ahead of the calendar. They are not a predicted end.",
+            "How activity colors work"
+          ],
+          "bodySnippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Year Add Lock synthetic Pixels Day Year Life Photos Birthday 2026 View as table Find a date Show day Active days 308 Longest run 302 Trip days 33 Budget kept no plan Activity By app Days across, months down. Use arrow keys to move, then Enter or Space to select. Selected day Choose a day to see its records. Less More Trip day Pla"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/pixels#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 40,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 6,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 96,
+              "y": 6,
+              "w": 52,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Health",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 148,
+              "y": 6,
+              "w": 68,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 216,
+              "y": 6,
+              "w": 76,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Travel",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 293,
+              "y": 6,
+              "w": 65,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Media",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 357,
+              "y": 6,
+              "w": 64,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Town",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 422,
+              "y": 6,
+              "w": 60,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Pixels",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 482,
+              "y": 6,
+              "w": 63,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Garage",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 545,
+              "y": 6,
+              "w": 71,
+              "h": 44
+            }
+          }
+        ],
+        "last": null
+      }
+    },
+    "settings": {
+      "390": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/settings",
+          "title": "Settings",
+          "h1": "Settings",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/settings#workspace-content",
+            "rect": {
+              "x": 16,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 20,
+          "undersized": [],
+          "undersizedCount": 0,
+          "overlaps": [
+            {
+              "a": "Flight schedules",
+              "b": "Hub",
+              "overlapX": 67,
+              "overlapY": 56
+            },
+            {
+              "a": "Flight schedules",
+              "b": "Apps",
+              "overlapX": 75,
+              "overlapY": 56
+            },
+            {
+              "a": "Flight schedules",
+              "b": "Add",
+              "overlapX": 75,
+              "overlapY": 56
+            },
+            {
+              "a": "Flight schedules",
+              "b": "Find",
+              "overlapX": 75,
+              "overlapY": 56
+            },
+            {
+              "a": "Flight schedules",
+              "b": "Sections",
+              "overlapX": 67,
+              "overlapY": 56
+            }
+          ],
+          "overlapCount": 5,
+          "fields": [],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "Hub Apps Add Find Sections",
+            "y": 787,
+            "h": 57,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "a",
+            "name": "Notes",
+            "id": null,
+            "x": 16,
+            "y": 977,
+            "w": 358,
+            "h": 64,
+            "inView": false
+          },
+          "lastMainText": [
+            "Not connected",
+            "Notes",
+            "Not connected"
+          ],
+          "bodySnippet": "Skip to content V Apps synthetic Settings Back to Hub Account and security Account Synthetic User · synthetic Profile Not set Finance Unlocked · Auto-lock 15 min Preferences Appearance System · Automatic, Winter Game Muted · Follow this device Travel time off 8 hours in a workday Connections Flight schedules No key configured Calendar subscriptions None Photos Not connected Notes Not connected Hub"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/settings#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 4,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "Switch apps and destinations",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 68,
+              "y": 4,
+              "w": 106,
+              "h": 44
+            }
+          },
+          {
+            "tag": "button",
+            "name": "synthetic",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 300,
+              "y": 4,
+              "w": 74,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Back to Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 121,
+              "w": 81,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Account",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 246,
+              "w": 358,
+              "h": 64
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Profile",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 311,
+              "w": 358,
+              "h": 64
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 376,
+              "w": 358,
+              "h": 64
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Appearance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 514,
+              "w": 358,
+              "h": 64
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Game",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 16,
+              "y": 579,
+              "w": 358,
+              "h": 64
+            }
+          }
+        ],
+        "last": {
+          "name": "NotesNot connected",
+          "bottom": 620,
+          "top": 555,
+          "dockTop": 787,
+          "covered": false,
+          "fullyAboveDock": true,
+          "visible": true
+        }
+      },
+      "1280": {
+        "measure": {
+          "url": "http://127.0.0.1:4210/settings",
+          "title": "Settings",
+          "h1": "Settings",
+          "theme": "light",
+          "motion": null,
+          "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+          "overflowX": false,
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "skip": {
+            "text": "Skip to content",
+            "href": "/settings#workspace-content",
+            "rect": {
+              "x": 40,
+              "y": -82,
+              "w": 133.21875,
+              "h": 60
+            }
+          },
+          "targetCount": 26,
+          "undersized": [],
+          "undersizedCount": 0,
+          "overlaps": [],
+          "overlapCount": 0,
+          "fields": [],
+          "unlabeledFields": [],
+          "dock": {
+            "label": "Phone",
+            "text": "HubAppsAddFindSections",
+            "y": 0,
+            "h": 0,
+            "editing": false
+          },
+          "lastInteractive": {
+            "tag": "a",
+            "name": "Photos",
+            "id": null,
+            "x": 40,
+            "y": 519,
+            "w": 580,
+            "h": 48,
+            "inView": true
+          },
+          "lastMainText": [
+            "Not connected",
+            "Notes",
+            "Not connected"
+          ],
+          "bodySnippet": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Add Lock synthetic Settings Back to Hub Account and security Account Synthetic User · synthetic Profile Not set Finance Unlocked · Auto-lock 15 min Preferences Appearance System · Automatic, Winter Game Muted · Follow this device Travel time off 8 hours in a workday Connections Flight schedules No key configured Calendar subscrip"
+        },
+        "skip": {
+          "tag": "a",
+          "className": "skip-link",
+          "text": "Skip to content",
+          "href": "/settings#workspace-content",
+          "visible": true,
+          "rect": {
+            "x": 40,
+            "y": 8,
+            "w": 133.21875,
+            "h": 60
+          },
+          "outline": "rgb(23, 75, 179) solid 2px",
+          "outlineWidth": "2px",
+          "outlineStyle": "solid",
+          "outlineColor": "rgb(23, 75, 179)",
+          "outlineOffset": "2px"
+        },
+        "focus": [
+          {
+            "tag": "a",
+            "name": "Skip to content",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 8,
+              "w": 133,
+              "h": 60
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Open Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 40,
+              "y": 6,
+              "w": 44,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Hub",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 96,
+              "y": 6,
+              "w": 52,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Health",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 148,
+              "y": 6,
+              "w": 68,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Finance",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 216,
+              "y": 6,
+              "w": 76,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Travel",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 293,
+              "y": 6,
+              "w": 65,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Media",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 357,
+              "y": 6,
+              "w": 64,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Town",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 422,
+              "y": 6,
+              "w": 60,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Pixels",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 482,
+              "y": 6,
+              "w": 63,
+              "h": 44
+            }
+          },
+          {
+            "tag": "a",
+            "name": "Garage",
+            "outlineWidth": "2px",
+            "outlineStyle": "solid",
+            "outlineColor": "rgb(23, 75, 179)",
+            "outlineOffset": "2px",
+            "boxShadow": "none",
+            "visibleOutline": true,
+            "inView": true,
+            "rect": {
+              "x": 545,
+              "y": 6,
+              "w": 71,
+              "h": 44
+            }
+          }
+        ],
+        "last": null
+      }
+    }
+  },
+  "garageForm": {
+    "390": {
+      "url": "http://127.0.0.1:4210/hub",
+      "dockLabel": "Phone",
+      "dockText": "Hub Apps Add Find Sections",
+      "editing": false,
+      "field": null,
+      "cancel": null,
+      "save": null,
+      "dock": {
+        "y": 787,
+        "h": 57,
+        "top": 787
+      },
+      "fieldCoveredByDock": false,
+      "fieldCoveredByActions": false,
+      "labels": []
+    }
+  },
+  "clinicForm": {},
+  "zoom200": {},
+  "keyboard": {},
+  "reducedMotion": {},
+  "dark": {},
+  "lock": {},
+  "browserZoom": {
+    "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+    "userScalableNo": false,
+    "maximumScale1": false
+  },
+  "errors": [
+    "locator.focus: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('#garage-reading-value')\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-a11y/strict-a11y-audit.mjs:460:51"
+  ],
+  "finishedAt": "2026-12-25T21:31:17.682Z"
+}

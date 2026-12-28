@@ -1,0 +1,379 @@
+{
+  "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+  "title": "Pixels",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 2109,
+  "overflowX": false,
+  "h1": {
+    "text": "Pixels",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 787,
+    "bottom": 844,
+    "h": 57,
+    "label": "Phone"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Pixels",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Show day",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Back to year",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Thursday, Oct 1, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Friday, Oct 2, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Saturday, Oct 3, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sunday, Oct 4, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Monday, Oct 5, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Tuesday, Oct 6, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Wednesday, Oct 7, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Thursday, Oct 8, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Friday, Oct 9, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Saturday, Oct 10, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sunday, Oct 11, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Monday, Oct 12, 2026, Synthetic overlap or planned 0, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Tuesday, Oct 13, 2026, Synthetic overlap or planned 0, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Wednesday, Oct 14, 2026, Synthetic overlap or planned 0, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Thursday, Oct 15, 2026, Synthetic overlap or planned 1, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Friday, Oct 16, 2026, Synthetic overlap or planned 1, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Saturday, Oct 17, 2026, Synthetic overlap or planned 1, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sunday, Oct 18, 2026, Synthetic overlap or planned 1, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Monday, Oct 19, 2026, Synthetic overlap or planned 0, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Tuesday, Oct 20, 2026, Synthetic overlap or planned 0, level 3",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Wednesday, Oct 21, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Thursday, Oct 22, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Friday, Oct 23, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Saturday, Oct 24, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sunday, Oct 25, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Monday, Oct 26, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Tuesday, Oct 27, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Wednesday, Oct 28, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Thursday, Oct 29, 2026, level 2",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Friday, Oct 30, 2026",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Saturday, Oct 31, 2026",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "close",
+      "text": "Close",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 7,
+  "uiBtnCount": 7,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "",
+      "text": "Pixels",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "year-toolbar__year",
+      "text": "2026",
+      "font": "Source Sans 3",
+      "size": "22px",
+      "weight": "650",
+      "line": "33px"
+    },
+    {
+      "tag": "form",
+      "cls": "exact-date",
+      "text": "Find a dateShow day",
+      "font": "Source Sans 3",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px"
+    },
+    {
+      "tag": "div",
+      "cls": "exact-date__controls",
+      "text": "Show day",
+      "font": "Source Sans 3",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "is-today",
+      "text": "Thu, Oct 29, 2026",
+      "font": "Source Serif 4",
+      "size": "30px",
+      "weight": "550",
+      "line": "34px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "input",
+      "type": "date",
+      "label": "Find a date",
+      "value": "2026-10-29",
+      "empty": false,
+      "y": 55,
+      "bottom": 107,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "select",
+      "type": "select",
+      "label": "Month view",
+      "value": "10",
+      "empty": false,
+      "y": 115,
+      "bottom": 159,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [
+    {
+      "tag": "li",
+      "text": "Town check-in · Synthetic habit 3",
+      "y": 774,
+      "bottom": 818,
+      "h": 44,
+      "underDock": true,
+      "shearedDock": true,
+      "shearedFrame": false
+    },
+    {
+      "tag": "a",
+      "text": "Town check-in · Synthetic habit 3",
+      "y": 774,
+      "bottom": 818,
+      "h": 44,
+      "underDock": true,
+      "shearedDock": true,
+      "shearedFrame": false
+    },
+    {
+      "tag": "li",
+      "text": "Town check-in · Synthetic habit 5",
+      "y": 822,
+      "bottom": 866,
+      "h": 44,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    },
+    {
+      "tag": "a",
+      "text": "Town check-in · Synthetic habit 5",
+      "y": 822,
+      "bottom": 866,
+      "h": 44,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    }
+  ],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work\nHub\nApps\nAdd\nFind\nSections"
+}

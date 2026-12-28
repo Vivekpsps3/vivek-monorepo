@@ -1,0 +1,195 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "title": "Town · Clinic",
+  "h1": "Clinic",
+  "text": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nMeasured on\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nLast observation · Weight · 168.4 lb · 2026-12-25\n\nMeasured on 2026-12-25\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nMeasurements\nWeight\n\nLatest · Weight · 168.4 lb · 2026-12-25\n\nWeight · 168.4 lb · 2026-12-25\nWeight · 168.4 lb · 2026-12-25\nWeight · 168.4 lb · 2026-12-25\nEdit\nDelete\nWeight · 168.4 lb · 2026-12-25\nEdit\nDelete\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 4,
+      "h": 44
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 4,
+      "h": 44
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 10,
+  "uiButtons": 28,
+  "overflowX": false,
+  "dock": {
+    "y": 787,
+    "h": 57
+  },
+  "clippedPrimary": [
+    {
+      "text": "Reception",
+      "tag": "button",
+      "cls": "piece",
+      "x": 28,
+      "y": 822,
+      "w": 122,
+      "h": 64,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "block"
+    },
+    {
+      "text": "Weight station",
+      "tag": "button",
+      "cls": "piece",
+      "x": 134,
+      "y": 830,
+      "w": 85,
+      "h": 71,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "block"
+    },
+    {
+      "text": "Heart rate station",
+      "tag": "button",
+      "cls": "piece",
+      "x": 222,
+      "y": 819,
+      "w": 85,
+      "h": 66,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "block"
+    },
+    {
+      "text": "Hub",
+      "tag": "a",
+      "cls": "",
+      "x": 8,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Apps",
+      "tag": "button",
+      "cls": "",
+      "x": 83,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Add",
+      "tag": "button",
+      "cls": "",
+      "x": 158,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Find",
+      "tag": "button",
+      "cls": "",
+      "x": 232,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Sections",
+      "tag": "button",
+      "cls": "",
+      "x": 307,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    }
+  ],
+  "shortTargets": [],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Clinic",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Clinic",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Measurements",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "24px"
+    }
+  ],
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

@@ -15,7 +15,7 @@ for (const view of views) {
       await page.goto('/hub');
       await chooseColorTheme(page, view.theme);
       const menu = await openUserMenu(page);
-      await menu.getByRole('link', { name: 'Settings', exact: true }).click();
+      await menu.getByRole('button', { name: 'Settings', exact: true }).click();
       await expect(page).toHaveURL(/\/settings$/);
       await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeFocused();
       const nav = page.getByRole('navigation', { name: 'Settings', exact: true });
@@ -80,7 +80,7 @@ async function activate(link: Locator, touch: boolean): Promise<void> {
 async function settingsFromAccount(page: Page, touch: boolean): Promise<void> {
   await activate(page.locator('.user-menu-toggle'), touch);
   const menu = page.getByRole('navigation', { name: 'User options' });
-  await activate(menu.getByRole('link', { name: 'Settings', exact: true }), touch);
+  await activate(menu.getByRole('button', { name: 'Settings', exact: true }), touch);
   await expect(page).toHaveURL(/\/settings$/);
 }
 
@@ -136,7 +136,7 @@ for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const)
       await activate(back, touch);
       await expect(page).toHaveURL(new URL(source, page.url()).href);
       await expect(day).toBeInViewport();
-      await expect(page.locator('.user-menu-toggle')).toBeFocused();
+      await expect(page.locator('.user-menu-toggle button')).toBeFocused();
     });
 
     test('keeps collection filters, scroll and the selected Town room through Settings', async ({ page, request }) => {
@@ -168,7 +168,7 @@ for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const)
       await activate(back, touch);
       await expect(page).toHaveURL(new URL(collection, page.url()).href);
       await expect.poll(async () => Math.abs(await page.evaluate(() => window.scrollY) - top)).toBeLessThan(30);
-      await expect(page.locator('.user-menu-toggle')).toBeFocused();
+      await expect(page.locator('.user-menu-toggle button')).toBeFocused();
 
       const room = '/town/hall?object=progress&scale=1.5';
       await page.goto(room);
@@ -231,7 +231,7 @@ test('keeps a connector draft on cancel and returns to the task after confirming
   await back.click();
   await dialog.getByRole('button', { name: 'Leave settings' }).click();
   await expect(page).toHaveURL(/\/travel$/);
-  await expect(page.locator('.user-menu-toggle')).toBeFocused();
+  await expect(page.locator('.user-menu-toggle button')).toBeFocused();
   await page.goForward();
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.getByRole('link', { name: 'Back to Travel' })).toBeVisible();

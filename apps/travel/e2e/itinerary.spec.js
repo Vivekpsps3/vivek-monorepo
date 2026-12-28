@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '../../../tests/e2e/fixtures';
 import { chooseColorTheme } from '../../../tests/e2e/user-menu.mjs';
+import { pageAddButton } from './dates.mjs';
 
 async function createTrip(request, title, start, end) {
   const created = await request.post('/travel/api/trips', {
@@ -353,7 +354,7 @@ async function expectReadable(page) {
   await expect(page.getByRole('heading', { level: 2, name: 'Transport', exact: true })).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 2, name: 'Parking', exact: true })).toHaveCount(0);
   for (const locator of [
-    page.getByRole('button', { name: 'Add', exact: true }),
+    pageAddButton(page),
     page.locator('#trip-day-2026-12-13'),
     day.getByRole('button', { name: /Add on / }),
   ]) {

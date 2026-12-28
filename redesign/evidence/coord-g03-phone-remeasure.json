@@ -1,0 +1,38 @@
+{
+  "scrollY": 0,
+  "dockTop": 787,
+  "lastClears": true,
+  "rows": [
+    {
+      "value": "12,453 mi",
+      "top": 568,
+      "bottom": 637,
+      "editTop": 580,
+      "editBottom": 624,
+      "removeBottom": 624,
+      "editHit": "Edit",
+      "clearsDock": true
+    },
+    {
+      "value": "12,452 mi",
+      "top": 637,
+      "bottom": 706,
+      "editTop": 649,
+      "editBottom": 693,
+      "removeBottom": 693,
+      "editHit": "Edit",
+      "clearsDock": true
+    },
+    {
+      "value": "12,450 mi",
+      "top": 706,
+      "bottom": 775,
+      "editTop": 718,
+      "editBottom": 762,
+      "removeBottom": 762,
+      "editHit": "Edit",
+      "clearsDock": true
+    }
+  ],
+  "overlay": null
+}

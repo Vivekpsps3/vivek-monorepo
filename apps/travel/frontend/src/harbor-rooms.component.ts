@@ -15,7 +15,7 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink, type Params } from "@angular/router";
 import { Subscription, filter, merge, take } from "rxjs";
 import { formatMoney } from "@vivek/browser";
-import { FinanceTripSpendRegistry, SESSION_CONTEXT, silentErrorToast } from "@vivek/ui";
+import { FinanceTripSpendRegistry, SESSION_CONTEXT, UiButtonComponent, silentErrorToast } from "@vivek/ui";
 import {
   cardKind,
   clearRoomDraft,
@@ -55,7 +55,7 @@ import type { Home } from "./travel.models";
 @Component({
   selector: "travel-harbor-rooms",
   standalone: true,
-  imports: [MapComponent, RouterLink],
+  imports: [MapComponent, RouterLink, UiButtonComponent],
   styleUrl: "./harbor-rooms.component.css",
   templateUrl: "./harbor-rooms.component.html",
 })

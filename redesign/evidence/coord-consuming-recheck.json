@@ -1,0 +1,45 @@
+{
+  "finance390": {
+    "calendar": {
+      "x": 16,
+      "y": 104,
+      "width": 107.21875,
+      "height": 44
+    },
+    "sheared": false,
+    "net": 4
+  },
+  "garage390": {
+    "text": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,452 mi\n\nFriday, Dec 25\n\n",
+    "dockTop": 787,
+    "add": 1
+  },
+  "town1280": {
+    "map": {
+      "x": 40,
+      "y": 232,
+      "width": 856,
+      "height": 360
+    }
+  },
+  "settings390": {
+    "flight": {
+      "x": 16,
+      "y": 718,
+      "width": 358,
+      "height": 60
+    },
+    "dockTop": 787,
+    "clear": true,
+    "masthead": "Settings"
+  },
+  "travel390": {
+    "title": " Trips ",
+    "titleBox": {
+      "x": 16,
+      "y": 126,
+      "width": 53.671875,
+      "height": 32
+    }
+  }
+}

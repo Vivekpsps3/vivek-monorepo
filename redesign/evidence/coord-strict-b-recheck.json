@@ -1,0 +1,83 @@
+{
+  "hub390": {
+    "early": "Checking dates…",
+    "settled": "Checking dates…",
+    "lockMenu": 0
+  },
+  "finance390": {
+    "calendar": {
+      "x": 16,
+      "y": 104,
+      "width": 107.21875,
+      "height": 44
+    },
+    "sheared": false,
+    "h1": " Home "
+  },
+  "travel390": {
+    "title": "Trips",
+    "titleBox": {
+      "x": 16,
+      "y": 126,
+      "width": 53.671875,
+      "height": 32
+    },
+    "concealed": false,
+    "last": {
+      "x": 16,
+      "y": 471.515625,
+      "width": 358,
+      "height": 201.515625
+    },
+    "dockTop": 787,
+    "lastClear": true
+  },
+  "settings390": {
+    "flight": {
+      "x": 16,
+      "y": 742,
+      "width": 358,
+      "height": 64
+    },
+    "dockTop": 787,
+    "clear": false,
+    "app": "Settings"
+  },
+  "pixels390": {
+    "year": {
+      "x": 12,
+      "y": 314,
+      "width": 366,
+      "height": 144
+    },
+    "monthDays": 31
+  },
+  "town390": {
+    "map": {
+      "x": 12,
+      "y": 296,
+      "width": 366,
+      "height": 241.796875
+    }
+  },
+  "garage390": {
+    "date": "Friday, Dec 25",
+    "addVariant": "ui-btn ui-btn--md ui-btn--secondary",
+    "update": 1
+  },
+  "clinic390": {
+    "h1": {
+      "text": "Clinic",
+      "size": "26px",
+      "line": "32px"
+    }
+  },
+  "clinic1280": {
+    "room": {
+      "x": 512,
+      "y": 276.5,
+      "width": 728,
+      "height": 520.28125
+    }
+  }
+}

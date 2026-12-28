@@ -112,6 +112,57 @@ describe("TravelComponent time off", () => {
     expect(card.textContent).toContain("Upcoming");
     expect(card.textContent).toContain("Review the plan");
     expect(card.textContent).toContain("No destination saved.");
+    expect(fixture.nativeElement.textContent).toContain("Next journey");
+    expect(card.querySelector(".trip-plain")).not.toBeNull();
+    expect(card.querySelector(".route-print svg")).toBeNull();
+  });
+
+  it("prints a saved route and keeps a past-only list chronological", () => {
+    const fixture = setup(
+      home({
+        upcoming: [],
+        next_pto: null,
+        past: [
+          {
+            id: 3,
+            title: "Later paper trip",
+            start_date: "2026-11-05",
+            end_date: "2026-11-10",
+            phase: "past",
+            stays: [
+              { city: "Harbor", lat: 37.8, lng: -122.3 },
+              { city: "Ridge", lat: 37.9, lng: -122.2 },
+            ],
+            pto: { counts: false, days: "0", conflicts: [] },
+            budget: { currencies: [] },
+          },
+          {
+            id: 2,
+            title: "Earlier paper trip",
+            start_date: "2026-10-12",
+            end_date: "2026-10-20",
+            phase: "past",
+            stays: [{ city: "Paper City" }],
+            pto: { counts: false, days: "0", conflicts: [] },
+            budget: { currencies: [] },
+          },
+        ],
+      }),
+    );
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain("No upcoming trips.");
+    expect(text).not.toContain("Next journey");
+    expect(text).not.toContain("Current journey");
+    const cards = [...fixture.nativeElement.querySelectorAll(".trip-card")] as HTMLElement[];
+    expect(cards.map((card) => card.querySelector("h3")?.textContent?.trim())).toEqual([
+      "Earlier paper trip",
+      "Later paper trip",
+    ]);
+    expect(cards[0].querySelector(".trip-plain")?.textContent).toContain("Paper City");
+    expect(cards[0].textContent).not.toContain("Earlier paper trip →");
+    expect(cards[1].querySelector(".route-print svg")).not.toBeNull();
+    expect(cards[1].querySelector(".route-print__ends")?.textContent).toContain("Harbor");
+    expect(cards[1].querySelector(".route-label")?.textContent).toContain("Harbor");
   });
 
   it("paints the newest home response and drops a cancelled one", () => {

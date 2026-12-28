@@ -1,0 +1,986 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "theme": "light",
+  "h1": "Terraria-on-Sea",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "52px",
+    "weight": "650",
+    "line": "64px",
+    "text": "Terraria-on-Sea",
+    "box": {
+      "text": "Terraria-on-Sea",
+      "tag": "h1",
+      "cls": "",
+      "top": 126,
+      "bottom": 190,
+      "left": 40,
+      "right": 376,
+      "w": 336,
+      "h": 64,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "52px",
+      "weight": "650",
+      "line": "64px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 336,
+      "scrollH": 69,
+      "clientW": 336,
+      "clientH": 64
+    }
+  },
+  "headings": [
+    {
+      "text": "Terraria-on-Sea",
+      "tag": "h1",
+      "cls": "",
+      "top": 126,
+      "bottom": 190,
+      "left": 40,
+      "right": 376,
+      "w": 336,
+      "h": 64,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "52px",
+      "weight": "650",
+      "line": "64px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 336,
+      "scrollH": 69,
+      "clientW": 336,
+      "clientH": 64,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Today",
+      "tag": "h2",
+      "cls": "",
+      "top": 219,
+      "bottom": 291,
+      "left": 945,
+      "right": 1215,
+      "w": 270,
+      "h": 72,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "48px",
+      "weight": "700",
+      "line": "72px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "nowrap",
+      "scrollW": 270,
+      "scrollH": 72,
+      "clientW": 270,
+      "clientH": 72,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Town",
+      "tag": "h2",
+      "cls": "",
+      "top": 1098,
+      "bottom": 1155,
+      "left": 933,
+      "right": 1227,
+      "w": 294,
+      "h": 57,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "38px",
+      "weight": "700",
+      "line": "57px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 294,
+      "scrollH": 57,
+      "clientW": 294,
+      "clientH": 57,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": {
+    "text": "",
+    "tag": "div",
+    "cls": "town-shoreline",
+    "top": 194,
+    "bottom": 258,
+    "left": 40,
+    "right": 896,
+    "w": 856,
+    "h": 64,
+    "display": "block",
+    "visibility": "visible",
+    "overflow": "visible",
+    "overflowX": "visible",
+    "overflowY": "visible",
+    "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "32px",
+    "weight": "400",
+    "line": "48px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(24, 41, 53)",
+    "wrap": "normal",
+    "wordBreak": "normal",
+    "whiteSpace": "normal",
+    "scrollW": 856,
+    "scrollH": 64,
+    "clientW": 856,
+    "clientH": 64,
+    "src": null
+  },
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Check in Synthetic habit 1",
+      "bg": "rgb(23, 75, 179)",
+      "top": 639,
+      "bottom": 683,
+      "w": 151,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Town",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 7,
+      "bottom": 51,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 71,
+      "bottom": 115,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 71,
+      "bottom": 115,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 71,
+      "bottom": 115,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 71,
+      "bottom": 115,
+      "h": 44
+    },
+    {
+      "text": "Undo Synthetic habit 0",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 400,
+      "bottom": 444,
+      "h": 44
+    },
+    {
+      "text": "Check in Synthetic habit 1",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 639,
+      "bottom": 683,
+      "h": 44
+    },
+    {
+      "text": "Residential",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 266,
+      "bottom": 310,
+      "h": 44
+    },
+    {
+      "text": "Civic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 266,
+      "bottom": 310,
+      "h": 44
+    },
+    {
+      "text": "Harbor",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 266,
+      "bottom": 310,
+      "h": 44
+    },
+    {
+      "text": "Culture",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 266,
+      "bottom": 310,
+      "h": 44
+    },
+    {
+      "text": "Wellness",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 318,
+      "bottom": 362,
+      "h": 44
+    },
+    {
+      "text": "Garden",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 318,
+      "bottom": 362,
+      "h": 44
+    },
+    {
+      "text": "Reset view",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 318,
+      "bottom": 362,
+      "h": 44
+    },
+    {
+      "text": "Zoom in",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 655,
+      "bottom": 699,
+      "h": 44
+    },
+    {
+      "text": "Zoom out",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 655,
+      "bottom": 699,
+      "h": 44
+    },
+    {
+      "text": "Town season",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 655,
+      "bottom": 699,
+      "h": 44
+    },
+    {
+      "text": "Play Town sound",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 655,
+      "bottom": 699,
+      "h": 44
+    },
+    {
+      "text": "HomeResidential",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 613,
+      "bottom": 693,
+      "h": 80
+    },
+    {
+      "text": "TreasuryNo spending plan",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 613,
+      "bottom": 693,
+      "h": 80
+    },
+    {
+      "text": "HallCivic hall",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 695,
+      "bottom": 775,
+      "h": 80
+    },
+    {
+      "text": "TerminalLv 1 · Travel",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 695,
+      "bottom": 775,
+      "h": 80
+    },
+    {
+      "text": "LibraryLv 2 · Media",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 777,
+      "bottom": 857,
+      "h": 80
+    },
+    {
+      "text": "TheaterMovies",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 777,
+      "bottom": 857,
+      "h": 80
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [
+    {
+      "text": "Synthetic habit 2 Cottage 3-day streak Undo",
+      "tag": "li",
+      "x": 945,
+      "y": 780,
+      "w": 270,
+      "h": 239,
+      "top": 780,
+      "bottom": 1019,
+      "left": 945,
+      "right": 1215,
+      "painted": true,
+      "hit": "Synthetic habit 2",
+      "sample": {
+        "x": 1080,
+        "y": 792
+      }
+    },
+    {
+      "text": "Automatic, Winter. Night. Quiet snow. Snow under the lamps.Presentation only. It does not ",
+      "tag": "p",
+      "x": 41,
+      "y": 763,
+      "w": 854,
+      "h": 104,
+      "top": 763,
+      "bottom": 867,
+      "left": 41,
+      "right": 895,
+      "painted": false,
+      "hit": "Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Trave",
+      "sample": {
+        "x": 468,
+        "y": 775
+      }
+    },
+    {
+      "text": "Library Lv 2 · Media",
+      "tag": "li",
+      "x": 49,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Library Lv 2 · Media",
+      "sample": {
+        "x": 258,
+        "y": 789
+      }
+    },
+    {
+      "text": "Library Lv 2 · Media",
+      "tag": "a",
+      "x": 49,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Library Lv 2 · Media",
+      "sample": {
+        "x": 258,
+        "y": 789
+      }
+    },
+    {
+      "text": "Theater Movies",
+      "tag": "li",
+      "x": 469,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Theater Movies",
+      "sample": {
+        "x": 678,
+        "y": 789
+      }
+    },
+    {
+      "text": "Theater Movies",
+      "tag": "a",
+      "x": 469,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Theater Movies",
+      "sample": {
+        "x": 678,
+        "y": 789
+      }
+    }
+  ],
+  "lastUseful": [
+    {
+      "text": "Synthetic habit 2 Cottage 3-day streak Undo",
+      "tag": "li",
+      "x": 945,
+      "y": 780,
+      "w": 270,
+      "h": 239,
+      "top": 780,
+      "bottom": 1019,
+      "left": 945,
+      "right": 1215,
+      "painted": true,
+      "hit": "Synthetic habit 2",
+      "sample": {
+        "x": 1080,
+        "y": 792
+      }
+    },
+    {
+      "text": "Automatic, Winter. Night. Quiet snow. Snow under the lamps.Presentation only. It does not ",
+      "tag": "p",
+      "x": 41,
+      "y": 763,
+      "w": 854,
+      "h": 104,
+      "top": 763,
+      "bottom": 867,
+      "left": 41,
+      "right": 895,
+      "painted": false,
+      "hit": "Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Trave",
+      "sample": {
+        "x": 468,
+        "y": 775
+      }
+    },
+    {
+      "text": "Library Lv 2 · Media",
+      "tag": "li",
+      "x": 49,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Library Lv 2 · Media",
+      "sample": {
+        "x": 258,
+        "y": 789
+      }
+    },
+    {
+      "text": "Library Lv 2 · Media",
+      "tag": "a",
+      "x": 49,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Library Lv 2 · Media",
+      "sample": {
+        "x": 258,
+        "y": 789
+      }
+    },
+    {
+      "text": "Theater Movies",
+      "tag": "li",
+      "x": 469,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Theater Movies",
+      "sample": {
+        "x": 678,
+        "y": 789
+      }
+    },
+    {
+      "text": "Theater Movies",
+      "tag": "a",
+      "x": 469,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Theater Movies",
+      "sample": {
+        "x": 678,
+        "y": 789
+      }
+    },
+    {
+      "text": "Synthetic habit 1 Garden 4-day streak Check in",
+      "tag": "li",
+      "x": 945,
+      "y": 541,
+      "w": 270,
+      "h": 239,
+      "top": 541,
+      "bottom": 780,
+      "left": 945,
+      "right": 1215,
+      "painted": true,
+      "hit": "Synthetic habit 1 Garden 4-day streak Check in",
+      "sample": {
+        "x": 1080,
+        "y": 553
+      }
+    },
+    {
+      "text": "Hall Civic hall",
+      "tag": "li",
+      "x": 49,
+      "y": 695,
+      "w": 418,
+      "h": 80,
+      "top": 695,
+      "bottom": 775,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Hall Civic hall",
+      "sample": {
+        "x": 258,
+        "y": 707
+      }
+    },
+    {
+      "text": "Hall Civic hall",
+      "tag": "a",
+      "x": 49,
+      "y": 695,
+      "w": 418,
+      "h": 80,
+      "top": 695,
+      "bottom": 775,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Hall Civic hall",
+      "sample": {
+        "x": 258,
+        "y": 707
+      }
+    },
+    {
+      "text": "Terminal Lv 1 · Travel",
+      "tag": "li",
+      "x": 469,
+      "y": 695,
+      "w": 418,
+      "h": 80,
+      "top": 695,
+      "bottom": 775,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Terminal Lv 1 · Travel",
+      "sample": {
+        "x": 678,
+        "y": 707
+      }
+    },
+    {
+      "text": "Terminal Lv 1 · Travel",
+      "tag": "a",
+      "x": 469,
+      "y": 695,
+      "w": 418,
+      "h": 80,
+      "top": 695,
+      "bottom": 775,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Terminal Lv 1 · Travel",
+      "sample": {
+        "x": 678,
+        "y": 707
+      }
+    },
+    {
+      "text": "Town sound is off until you turn it on in Appearance.",
+      "tag": "p",
+      "x": 41,
+      "y": 707,
+      "w": 854,
+      "h": 48,
+      "top": 707,
+      "bottom": 755,
+      "left": 41,
+      "right": 895,
+      "painted": false,
+      "hit": "Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Trave",
+      "sample": {
+        "x": 468,
+        "y": 719
+      }
+    }
+  ],
+  "shearedUseful": [
+    {
+      "text": "Synthetic habit 2 Cottage 3-day streak Undo",
+      "tag": "li",
+      "x": 945,
+      "y": 780,
+      "w": 270,
+      "h": 239,
+      "top": 780,
+      "bottom": 1019,
+      "left": 945,
+      "right": 1215,
+      "painted": true,
+      "hit": "Synthetic habit 2",
+      "sample": {
+        "x": 1080,
+        "y": 792
+      }
+    },
+    {
+      "text": "Automatic, Winter. Night. Quiet snow. Snow under the lamps.Presentation only. It does not ",
+      "tag": "p",
+      "x": 41,
+      "y": 763,
+      "w": 854,
+      "h": 104,
+      "top": 763,
+      "bottom": 867,
+      "left": 41,
+      "right": 895,
+      "painted": false,
+      "hit": "Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Trave",
+      "sample": {
+        "x": 468,
+        "y": 775
+      }
+    },
+    {
+      "text": "Library Lv 2 · Media",
+      "tag": "li",
+      "x": 49,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Library Lv 2 · Media",
+      "sample": {
+        "x": 258,
+        "y": 789
+      }
+    },
+    {
+      "text": "Library Lv 2 · Media",
+      "tag": "a",
+      "x": 49,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Library Lv 2 · Media",
+      "sample": {
+        "x": 258,
+        "y": 789
+      }
+    },
+    {
+      "text": "Theater Movies",
+      "tag": "li",
+      "x": 469,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Theater Movies",
+      "sample": {
+        "x": 678,
+        "y": 789
+      }
+    },
+    {
+      "text": "Theater Movies",
+      "tag": "a",
+      "x": 469,
+      "y": 777,
+      "w": 418,
+      "h": 80,
+      "top": 777,
+      "bottom": 857,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Theater Movies",
+      "sample": {
+        "x": 678,
+        "y": 789
+      }
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1647
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "32px"
+  },
+  "artTitles": [],
+  "libraryCards": [],
+  "buildings": [
+    {
+      "text": "Discoveries",
+      "tag": "a",
+      "cls": "explore-world",
+      "top": 1507,
+      "bottom": 1555,
+      "left": 950,
+      "right": 1101,
+      "w": 151,
+      "h": 48,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "32px",
+      "weight": "400",
+      "line": "48px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 151,
+      "scrollH": 48,
+      "clientW": 151,
+      "clientH": 48,
+      "painted": false,
+      "hit": "Synthetic habit 2",
+      "sample": {
+        "x": 1025,
+        "y": 798
+      }
+    }
+  ],
+  "pixelSelected": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [],
+  "discoveries": [
+    {
+      "text": "Discoveries",
+      "tag": "summary",
+      "cls": "",
+      "top": 1277,
+      "bottom": 1345,
+      "left": 41,
+      "right": 895,
+      "w": 854,
+      "h": 68,
+      "display": "list-item",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "32px",
+      "weight": "700",
+      "line": "48px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 854,
+      "scrollH": 68,
+      "clientW": 854,
+      "clientH": 68,
+      "painted": false,
+      "hit": "Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Trave",
+      "sample": {
+        "x": 468,
+        "y": 798
+      }
+    },
+    {
+      "text": "Discoveries",
+      "tag": "a",
+      "cls": "explore-world",
+      "top": 1507,
+      "bottom": 1555,
+      "left": 950,
+      "right": 1101,
+      "w": 151,
+      "h": 48,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "32px",
+      "weight": "400",
+      "line": "48px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 151,
+      "scrollH": 48,
+      "clientW": 151,
+      "clientH": 48,
+      "painted": false,
+      "hit": "Synthetic habit 2",
+      "sample": {
+        "x": 1025,
+        "y": 798
+      }
+    }
+  ],
+  "theater": [
+    {
+      "text": "Theater",
+      "tag": "span",
+      "cls": "name",
+      "top": 782,
+      "bottom": 822,
+      "left": 526,
+      "right": 632,
+      "w": 106,
+      "h": 40,
+      "display": "flow-root",
+      "visibility": "visible",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "32px",
+      "weight": "600",
+      "line": "40px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 106,
+      "scrollH": 43,
+      "clientW": 106,
+      "clientH": 40,
+      "painted": true,
+      "hit": "Theater",
+      "sample": {
+        "x": 579,
+        "y": 794
+      }
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  },
+  "limit": 800
+}

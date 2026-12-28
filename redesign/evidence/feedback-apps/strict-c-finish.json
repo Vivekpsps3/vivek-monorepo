@@ -1,0 +1,727 @@
+{
+  "capturedAt": "2026-12-26T03:23:51.569Z",
+  "exercises": {
+    "hubCold390": [
+      {
+        "t": 78,
+        "h1": "",
+        "checking": false,
+        "bodyHead": ""
+      },
+      {
+        "t": 144,
+        "h1": "Checking dates…",
+        "checking": true,
+        "bodyHead": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nChecking dates…\nHoldings\nTrips\nLibrary\nQuick add\n?\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel events in the"
+      },
+      {
+        "t": 207,
+        "h1": "Checking dates…",
+        "checking": true,
+        "bodyHead": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nChecking dates…\nHoldings\nTrips\nLibrary\nQuick add\n?\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel events in the"
+      },
+      {
+        "t": 268,
+        "h1": "Checking dates…",
+        "checking": true,
+        "bodyHead": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nChecking dates…\nHoldings\nTrips\nLibrary\nQuick add\n?\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media even"
+      },
+      {
+        "t": 330,
+        "h1": "Thursday, October 29",
+        "checking": false,
+        "bodyHead": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixel"
+      }
+    ],
+    "hub390Chrome": {
+      "lock": {
+        "text": "Lock",
+        "display": "none",
+        "w": 0,
+        "h": 0,
+        "y": 0
+      },
+      "search": {
+        "text": "",
+        "display": "none",
+        "w": 0,
+        "h": 0,
+        "y": 0
+      },
+      "dock": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "account": [
+        "Settings",
+        "Lock",
+        "synthetic"
+      ]
+    },
+    "clinic390": {
+      "dockTop": 787,
+      "h1": "Clinic",
+      "h1Font": "26px / 32px 650",
+      "date": "2026-10-29",
+      "sheared": [],
+      "items": [
+        {
+          "text": "V",
+          "y": 4,
+          "bottom": 48,
+          "shearedDock": false
+        },
+        {
+          "text": "Hub",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Health",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Finance",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Travel",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Media",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Town",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Pixels",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Garage",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Settings",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Health",
+          "y": 4,
+          "bottom": 48,
+          "shearedDock": false
+        },
+        {
+          "text": "Add",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Add",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Search",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Lock",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "Lock",
+          "y": 0,
+          "bottom": 0,
+          "shearedDock": false
+        },
+        {
+          "text": "synthetic",
+          "y": 4,
+          "bottom": 48,
+          "shearedDock": false
+        },
+        {
+          "text": "synthetic",
+          "y": 4,
+          "bottom": 48,
+          "shearedDock": false
+        },
+        {
+          "text": "Hub",
+          "y": 57,
+          "bottom": 101,
+          "shearedDock": false
+        },
+        {
+          "text": "Clinic",
+          "y": 125,
+          "bottom": 157,
+          "shearedDock": false
+        },
+        {
+          "text": "Clinic",
+          "y": 169,
+          "bottom": 213,
+          "shearedDock": false
+        },
+        {
+          "text": "Clinic",
+          "y": 169,
+          "bottom": 213,
+          "shearedDock": false
+        },
+        {
+          "text": "Gym",
+          "y": 169,
+          "bottom": 213,
+          "shearedDock": false
+        },
+        {
+          "text": "Gym",
+          "y": 169,
+          "bottom": 213,
+          "shearedDock": false
+        },
+        {
+          "text": "Add weight",
+          "y": 267,
+          "bottom": 311,
+          "shearedDock": false
+        },
+        {
+          "text": "Add weight",
+          "y": 267,
+          "bottom": 311,
+          "shearedDock": false
+        },
+        {
+          "text": "Weight (lb)",
+          "y": 319,
+          "bottom": 339,
+          "shearedDock": false
+        },
+        {
+          "text": "Measured on",
+          "y": 409,
+          "bottom": 429,
+          "shearedDock": false
+        },
+        {
+          "text": "2026-10-29",
+          "y": 441,
+          "bottom": 493,
+          "shearedDock": false
+        },
+        {
+          "text": "Pounds",
+          "y": 541,
+          "bottom": 585,
+          "shearedDock": false
+        },
+        {
+          "text": "Kilograms",
+          "y": 541,
+          "bottom": 585,
+          "shearedDock": false
+        },
+        {
+          "text": "Save",
+          "y": 593,
+          "bottom": 637,
+          "shearedDock": false
+        },
+        {
+          "text": "Save",
+          "y": 593,
+          "bottom": 637,
+          "shearedDock": false
+        },
+        {
+          "text": "Cancel",
+          "y": 593,
+          "bottom": 637,
+          "shearedDock": false
+        },
+        {
+          "text": "Cancel",
+          "y": 593,
+          "bottom": 637,
+          "shearedDock": false
+        },
+        {
+          "text": "Explore room",
+          "y": 738,
+          "bottom": 782,
+          "shearedDock": false
+        },
+        {
+          "text": "Explore room",
+          "y": 738,
+          "bottom": 782,
+          "shearedDock": false
+        },
+        {
+          "text": "Clinic records",
+          "y": 738,
+          "bottom": 782,
+          "shearedDock": false
+        },
+        {
+          "text": "Clinic records",
+          "y": 738,
+          "bottom": 782,
+          "shearedDock": false
+        },
+        {
+          "text": "Reception",
+          "y": 859,
+          "bottom": 923,
+          "shearedDock": false
+        }
+      ],
+      "snippet": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections"
+    },
+    "clinicWeight390": {
+      "dialog": true,
+      "inputs": [
+        {
+          "id": "health-clinic-weight",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "id": "health-clinic-date",
+          "type": "date",
+          "value": "2026-10-29"
+        },
+        {
+          "id": "health-measured-on",
+          "type": "date",
+          "value": "2026-10-29"
+        },
+        {
+          "id": "health-weight",
+          "type": "text",
+          "value": "168.4"
+        }
+      ],
+      "save": [
+        {
+          "text": "Save",
+          "y": 593,
+          "bottom": 637,
+          "visible": true
+        },
+        {
+          "text": "Save",
+          "y": 593,
+          "bottom": 637,
+          "visible": true
+        },
+        {
+          "text": "Cancel",
+          "y": 593,
+          "bottom": 637,
+          "visible": true
+        },
+        {
+          "text": "Cancel",
+          "y": 593,
+          "bottom": 637,
+          "visible": true
+        },
+        {
+          "text": "Save",
+          "y": 715,
+          "bottom": 759,
+          "visible": true
+        },
+        {
+          "text": "Save",
+          "y": 715,
+          "bottom": 759,
+          "visible": true
+        },
+        {
+          "text": "Cancel",
+          "y": 767,
+          "bottom": 811,
+          "visible": true
+        },
+        {
+          "text": "Cancel",
+          "y": 767,
+          "bottom": 811,
+          "visible": true
+        },
+        {
+          "text": "Cancel",
+          "y": 780,
+          "bottom": 836,
+          "visible": true
+        },
+        {
+          "text": "Save",
+          "y": 780,
+          "bottom": 836,
+          "visible": true
+        }
+      ],
+      "snippet": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nAdd weight\n\nSaved values stay in canonical units. This choice only changes how they are shown.\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nLogged on 2026-10-29\n\nWeight (lb)\n("
+    },
+    "pixels1280": {
+      "cellCount": 365,
+      "sampleBg": "rgb(47, 128, 122)",
+      "sampleBox": {
+        "w": 25,
+        "h": 11
+      },
+      "sheared": [
+        {
+          "text": "Open Town check-in",
+          "y": 795,
+          "bottom": 839
+        },
+        {
+          "text": "Less\nMore",
+          "y": 793,
+          "bottom": 814
+        },
+        {
+          "text": "Trip day",
+          "y": 793,
+          "bottom": 814
+        },
+        {
+          "text": "Planned trip",
+          "y": 793,
+          "bottom": 814
+        },
+        {
+          "text": "Future",
+          "y": 793,
+          "bottom": 814
+        }
+      ],
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 1\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work",
+      "h1": "Pixels"
+    },
+    "pixels390": {
+      "dockTop": 787,
+      "boxes": [
+        {
+          "cls": "year-page",
+          "w": 366,
+          "h": 1359,
+          "y": 158,
+          "bottom": 1517
+        },
+        {
+          "cls": "year-find",
+          "w": 366,
+          "h": 104,
+          "y": 1409,
+          "bottom": 1513
+        },
+        {
+          "cls": "year-toolbar",
+          "w": 366,
+          "h": 44,
+          "y": 1409,
+          "bottom": 1453
+        },
+        {
+          "cls": "year-toolbar__nav",
+          "w": 155,
+          "h": 44,
+          "y": 1409,
+          "bottom": 1453
+        },
+        {
+          "cls": "year-toolbar__year",
+          "w": 51,
+          "h": 33,
+          "y": 1415,
+          "bottom": 1448
+        },
+        {
+          "cls": "year-picker",
+          "w": 366,
+          "h": 52,
+          "y": 1461,
+          "bottom": 1513
+        },
+        {
+          "cls": "year-body",
+          "w": 366,
+          "h": 1251,
+          "y": 158,
+          "bottom": 1409
+        },
+        {
+          "cls": "year-tools",
+          "w": 366,
+          "h": 124,
+          "y": 924,
+          "bottom": 1047
+        },
+        {
+          "cls": "year-stats",
+          "w": 335,
+          "h": 56,
+          "y": 932,
+          "bottom": 987
+        },
+        {
+          "cls": "year-stage",
+          "w": 366,
+          "h": 766,
+          "y": 158,
+          "bottom": 924
+        },
+        {
+          "cls": "year-frame",
+          "w": 366,
+          "h": 152,
+          "y": 158,
+          "bottom": 310
+        },
+        {
+          "cls": "year-months",
+          "w": 355,
+          "h": 11,
+          "y": 158,
+          "bottom": 169
+        },
+        {
+          "cls": "year-axis year-axis--month",
+          "w": 26,
+          "h": 7,
+          "y": 160,
+          "bottom": 167
+        },
+        {
+          "cls": "year-axis year-axis--month",
+          "w": 26,
+          "h": 7,
+          "y": 160,
+          "bottom": 167
+        },
+        {
+          "cls": "year-axis year-axis--month",
+          "w": 26,
+          "h": 7,
+          "y": 160,
+          "bottom": 167
+        },
+        {
+          "cls": "year-axis year-axis--month",
+          "w": 26,
+          "h": 7,
+          "y": 160,
+          "bottom": 167
+        },
+        {
+          "cls": "year-axis year-axis--month",
+          "w": 26,
+          "h": 7,
+          "y": 160,
+          "bottom": 167
+        },
+        {
+          "cls": "year-axis year-axis--month",
+          "w": 26,
+          "h": 7,
+          "y": 160,
+          "bottom": 167
+        },
+        {
+          "cls": "year-axis year-axis--month",
+          "w": 26,
+          "h": 7,
+          "y": 160,
+          "bottom": 167
+        },
+        {
+          "cls": "year-axis year-axis--month",
+          "w": 26,
+          "h": 7,
+          "y": 160,
+          "bottom": 167
+        }
+      ],
+      "sheared": [],
+      "snippet": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work\nHub\nApps\nAdd\nFind\nSections",
+      "h1": "Pixels"
+    },
+    "settings1280": {
+      "h1": "Settings",
+      "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+      "cut": null,
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected",
+      "nativeBtn": 0
+    },
+    "settings390": {
+      "dockTop": 787,
+      "rows": [
+        {
+          "text": "Back to Hub",
+          "y": 101,
+          "bottom": 145,
+          "shearedDock": false
+        },
+        {
+          "text": "Account Synthetic User · synthetic",
+          "y": 194,
+          "bottom": 242,
+          "shearedDock": false
+        },
+        {
+          "text": "Profile Not set",
+          "y": 243,
+          "bottom": 291,
+          "shearedDock": false
+        },
+        {
+          "text": "Finance Unlocked · Auto-lock 15 min",
+          "y": 292,
+          "bottom": 340,
+          "shearedDock": false
+        },
+        {
+          "text": "Appearance System · Automatic, Winter",
+          "y": 386,
+          "bottom": 434,
+          "shearedDock": false
+        },
+        {
+          "text": "Game Muted · Follow this device",
+          "y": 435,
+          "bottom": 483,
+          "shearedDock": false
+        },
+        {
+          "text": "Travel time off 8 hours in a workday",
+          "y": 484,
+          "bottom": 532,
+          "shearedDock": false
+        },
+        {
+          "text": "Flight schedules No key configured",
+          "y": 578,
+          "bottom": 626,
+          "shearedDock": false
+        },
+        {
+          "text": "Calendar subscriptions None",
+          "y": 627,
+          "bottom": 675,
+          "shearedDock": false
+        },
+        {
+          "text": "Photos Not connected",
+          "y": 676,
+          "bottom": 724,
+          "shearedDock": false
+        },
+        {
+          "text": "Notes Not connected",
+          "y": 725,
+          "bottom": 773,
+          "shearedDock": false
+        },
+        {
+          "text": "Hub",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false
+        },
+        {
+          "text": "Apps",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false
+        },
+        {
+          "text": "Add",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false
+        },
+        {
+          "text": "Find",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false
+        },
+        {
+          "text": "Sections",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false
+        }
+      ],
+      "snippet": "Skip to content\nV\nSettings\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections"
+    },
+    "loginLayout1280": {
+      "form": {
+        "cls": "login-panel",
+        "w": 400,
+        "h": 441,
+        "x": 680,
+        "y": 72
+      },
+      "intro": {
+        "cls": "auth-layout",
+        "w": 880,
+        "h": 447,
+        "x": 200,
+        "y": 72
+      },
+      "main": {
+        "cls": "login-shell",
+        "w": 1280,
+        "h": 800,
+        "x": 0,
+        "y": 0
+      },
+      "layout": {
+        "cls": "auth-layout",
+        "w": 880,
+        "h": 447,
+        "x": 200,
+        "y": 72
+      }
+    }
+  }
+}

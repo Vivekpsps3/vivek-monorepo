@@ -39,6 +39,7 @@
 
 .income-totals dd {
   margin: var(--space-1) 0 0;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 td small {
@@ -70,7 +71,16 @@ td small {
 
 .compensation-history {
   padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--work);
+}
+
+@media (max-width: 390px) {
+  .pay-page,
+  .income-month,
+  .income-totals {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
 }

@@ -142,6 +142,55 @@
         }
       }
     },
+    "gallery": {
+      "projectType": "application",
+      "root": "apps/gallery",
+      "sourceRoot": "apps/gallery/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/gallery",
+            "index": "apps/gallery/src/index.html",
+            "browser": "apps/gallery/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "apps/gallery/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "apps/web/public"
+              }
+            ],
+            "styles": [
+              "apps/gallery/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "development": {
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "gallery:build:development",
+            "port": 4300
+          },
+          "configurations": {
+            "development": {
+              "buildTarget": "gallery:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
     "personal-website": {
       "projectType": "application",
       "schematics": {},

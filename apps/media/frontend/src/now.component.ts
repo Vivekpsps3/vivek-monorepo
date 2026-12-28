@@ -14,7 +14,6 @@ import {
   ReturnContext,
   SESSION_CONTEXT,
   UiButtonComponent,
-  UiCardComponent,
   UiEmptyStateComponent,
   UiPageHeaderComponent,
 } from "@vivek/ui";
@@ -75,12 +74,11 @@ interface NextLine {
     MediaCardComponent,
     NextEpisodeButtonComponent,
     UiButtonComponent,
-    UiCardComponent,
     UiPageHeaderComponent,
     UiEmptyStateComponent,
   ],
   template: `<main class="page media-page" data-place="now">
-    <ui-page-header title="Now" [concealTitle]="true">
+    <ui-page-header title="Now">
       @if (data()?.counts?.library) {
         <ui-button
           variant="ghost"
@@ -108,33 +106,92 @@ interface NextLine {
           />
         </ui-empty-state>
       } @else {
-        <section>
+        <section class="now-selected">
           <h2 id="now-in-progress" tabindex="-1">In progress</h2>
           @if (summary.currently.length) {
-            <div class="media-grid now-progress">
-              @for (item of summary.currently; track item.id) {
-                <media-card
-                  [item]="item"
-                  [source]="nowState()"
-                  [layout]="item.kind === 'movie' || item.kind === 'tv' ? 'poster' : 'row'"
-                >
-                  @if (showNext(item)) {
-                    <div mediaCardActions class="media-card-actions">
-                      @if (nextLine(cardRow(item)); as line) {
-                        <p class="next-line">{{ line }}</p>
+            <div class="now-continue">
+              @if (leadWork(summary); as lead) {
+                <div class="now-lead">
+                  <span class="soundings-cut now-cut" aria-hidden="true"></span>
+                  <media-card
+                    [item]="lead"
+                    [source]="nowState()"
+                    layout="now-lead"
+                  >
+                    @if (showNext(lead)) {
+                      <div mediaCardActions class="media-card-actions">
+                        @if (nextLine(cardRow(lead)); as line) {
+                          <p class="next-line">{{ line }}</p>
+                        }
+                        <media-next-episode
+                          [entryId]="lead.id"
+                          [episodeId]="cardEpisodeId(lead)"
+                          [season]="cardRow(lead)?.season ?? 0"
+                          [episode]="cardRow(lead)?.episode ?? 0"
+                          [showTitle]="lead.title"
+                          (done)="onNextDone($event, lead.id)"
+                          (failed)="onNextFailed($event)"
+                        />
+                      </div>
+                    }
+                  </media-card>
+                </div>
+              }
+              @if (besideWorks(summary).length) {
+                <div class="now-beside">
+                  @for (item of besideWorks(summary); track item.id) {
+                    <media-card
+                      [item]="item"
+                      [source]="nowState()"
+                      layout="now-row"
+                    >
+                      @if (showNext(item)) {
+                        <div mediaCardActions class="media-card-actions">
+                          @if (nextLine(cardRow(item)); as line) {
+                            <p class="next-line">{{ line }}</p>
+                          }
+                          <media-next-episode
+                            [entryId]="item.id"
+                            [episodeId]="cardEpisodeId(item)"
+                            [season]="cardRow(item)?.season ?? 0"
+                            [episode]="cardRow(item)?.episode ?? 0"
+                            [showTitle]="item.title"
+                            (done)="onNextDone($event, item.id)"
+                            (failed)="onNextFailed($event)"
+                          />
+                        </div>
                       }
-                      <media-next-episode
-                        [entryId]="item.id"
-                        [episodeId]="cardEpisodeId(item)"
-                        [season]="cardRow(item)?.season ?? 0"
-                        [episode]="cardRow(item)?.episode ?? 0"
-                        [showTitle]="item.title"
-                        (done)="onNextDone($event, item.id)"
-                        (failed)="onNextFailed($event)"
-                      />
-                    </div>
+                    </media-card>
                   }
-                </media-card>
+                </div>
+              }
+              @if (laterWorks(summary).length) {
+                <div class="now-later">
+                  @for (item of laterWorks(summary); track item.id) {
+                    <media-card
+                      [item]="item"
+                      [source]="nowState()"
+                      layout="now-row"
+                    >
+                      @if (showNext(item)) {
+                        <div mediaCardActions class="media-card-actions">
+                          @if (nextLine(cardRow(item)); as line) {
+                            <p class="next-line">{{ line }}</p>
+                          }
+                          <media-next-episode
+                            [entryId]="item.id"
+                            [episodeId]="cardEpisodeId(item)"
+                            [season]="cardRow(item)?.season ?? 0"
+                            [episode]="cardRow(item)?.episode ?? 0"
+                            [showTitle]="item.title"
+                            (done)="onNextDone($event, item.id)"
+                            (failed)="onNextFailed($event)"
+                          />
+                        </div>
+                      }
+                    </media-card>
+                  }
+                </div>
               }
             </div>
           } @else {
@@ -147,7 +204,7 @@ interface NextLine {
         @if (leftoverEpisodes(summary).length) {
           <section>
             <h2 id="now-next-episodes" tabindex="-1">Next episodes</h2>
-            <ui-card>
+            <div class="now-ruled">
               @for (episode of leftoverEpisodes(summary); track episode.entry_id) {
                 <article class="episode-row">
                   <div>
@@ -172,7 +229,7 @@ interface NextLine {
                   </div>
                 </article>
               }
-            </ui-card>
+            </div>
           </section>
         }
         @if (favoritesError()) {
@@ -268,7 +325,7 @@ interface NextLine {
           }
         </section>
         @if (summary.recent_reviews.length) {
-          <ui-card>
+          <section class="now-ruled">
             <h2>Recent notes</h2>
             @for (review of summary.recent_reviews; track review.id) {
               <article>
@@ -280,15 +337,16 @@ interface NextLine {
                     >{{ review.title }}</a
                   >
                 </h3>
-                <p>{{ review.review_excerpt }}</p>
+                <p class="detail-note">{{ review.review_excerpt }}</p>
               </article>
             }
-          </ui-card>
+          </section>
         }
       }
     } @else {
       @if (!error()) {
         <p role="status">Loading your media…</p>
+        <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
       }
     }
   </main>`,
@@ -532,6 +590,18 @@ export class NowComponent {
   protected leftoverEpisodes(summary: Summary): NextEpisode[] {
     const inProgress = new Set(summary.currently.map((item) => item.id));
     return summary.next_episodes.filter((row) => !inProgress.has(row.entry_id));
+  }
+
+  protected leadWork(summary: Summary): MediaCard | undefined {
+    return summary.currently[0];
+  }
+
+  protected besideWorks(summary: Summary): MediaCard[] {
+    return summary.currently.slice(1, 4);
+  }
+
+  protected laterWorks(summary: Summary): MediaCard[] {
+    return summary.currently.slice(4);
   }
 
   protected onNextDone(result: NextResult & { entry?: Detail }, entryId: number): void {

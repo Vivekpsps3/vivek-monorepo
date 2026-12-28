@@ -26,8 +26,9 @@ import { SessionService } from '../platform/session.service';
     </ui-dialog>
   `,
   styles: [`
-    :host { display: flex; align-items: center; gap: var(--space-2); }
-    .help { min-width: 44px; min-height: 44px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card-bg); color: var(--text); font: inherit; cursor: pointer; }
+    :host { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+    :host ::ng-deep .ui-menu__trigger { white-space: nowrap; }
+    .help { min-width: 44px; min-height: 44px; border: 1px solid var(--edge); border-radius: var(--radius-sm); background: var(--work); color: var(--ink); font: inherit; cursor: pointer; }
     dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); }
     dd { margin: 0; }
   `],

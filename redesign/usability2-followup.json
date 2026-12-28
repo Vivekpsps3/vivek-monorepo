@@ -1,0 +1,393 @@
+{
+  "startedAt": "2026-12-25T19:13:41.014Z",
+  "workflows": [
+    {
+      "id": "keyboard-recheck",
+      "title": "Ctrl+K, skip link, lock in Finance menu",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "Ctrl+K on Hub",
+          "detail": ""
+        },
+        {
+          "action": "Escape",
+          "detail": ""
+        },
+        {
+          "action": "first Tab after reload",
+          "detail": ""
+        },
+        {
+          "action": "open account menu on Finance",
+          "detail": ""
+        },
+        {
+          "action": "account menu on Travel",
+          "detail": ""
+        },
+        {
+          "action": "N on Media",
+          "detail": ""
+        },
+        {
+          "action": "? on Media",
+          "detail": ""
+        },
+        {
+          "action": "Pixels ArrowRight",
+          "detail": ""
+        }
+      ],
+      "observations": [
+        {
+          "text": "after Ctrl+K dialogs=2 text=true"
+        },
+        {
+          "text": "skip link idle style {\"opacity\":\"1\",\"clip\":\"auto\",\"transform\":\"matrix(1, 0, 0, 1, 0, -90)\",\"top\":-82}"
+        },
+        {
+          "text": "first Tab {\"tag\":\"BUTTON\",\"text\":\"Quick add\"}"
+        },
+        {
+          "text": "Finance menu: Settings Account stats · Admin Guide Lock Finance Check prices when I unlock Price checks send ticker symbols only. About price checks DANGER ZONE Clear data… Sign out"
+        },
+        {
+          "text": "Lock Finance buttons=1"
+        },
+        {
+          "text": "Travel menu: Settings Account stats · Admin Sign out"
+        },
+        {
+          "text": "N on Media quick-add visible=false"
+        },
+        {
+          "text": "? on Media help=false"
+        },
+        {
+          "text": "pixels after arrow url=http://127.0.0.1:8874/pixels Skip to content Hub Health Finance Travel Media Town Pixels usability.two Pixels Year Life Photos Birthday 2026 View as table Find a date Show day Active days 1 Longest run 1 Trip "
+        }
+      ],
+      "startedAt": 1798226025092,
+      "stepCount": 8,
+      "elapsedMs": 5454
+    },
+    {
+      "id": "correction",
+      "title": "Edit transaction, choose trip location, Hub populated",
+      "status": "incomplete",
+      "steps": [
+        {
+          "action": "Edit transaction",
+          "detail": ""
+        },
+        {
+          "action": "correct amount 39",
+          "detail": ""
+        },
+        {
+          "action": "save correction",
+          "detail": ""
+        },
+        {
+          "action": "Choose location",
+          "detail": ""
+        }
+      ],
+      "observations": [
+        {
+          "text": "activity: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Activity Add transaction Import Import history DECEMBER 2026 Month All months Spent $⁠42.50 1 purchase Income $⁠0.00 No income Net −⁠$⁠42.50 History Filters Export CSV Category tools 1 shown of 1 Date ↓ Description Amount ↕ Actions Dec 20 Synthetic Market Gr"
+        },
+        {
+          "text": "edit dialog: Edit transaction Date Type Income Expense Category Amount Description (optional) Merchant (optional) Activity kind Use income / expense Credit type needed Purchase Refund Income Card payment Transfer Trip No trip Kyoto Save Cancel"
+        },
+        {
+          "text": "after correction: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Activity Add transaction Import Import history DECEMBER 2026 Month All months Spent $⁠39.00 1 purchase Income $⁠0.00 No income Net −⁠$⁠39.00 History Filters Export CSV Category tools 1 shown of 1 Date ↓ Description Amount ↕ Actions Dec 20 Synthetic Market Gr"
+        },
+        {
+          "text": "location ui: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO ← Trips Kyoto planning · upcoming Dec 28 – 31, 2026 · 3 nights · PTO · 4 days Edit trip Add Destinations City Kyoto Dec 28 – 31, 2026 Location has not been chosen. Choose location Edit destination Remove Show map Itinerary Choose a date to add a plan. Empty days stay open. Mon, Dec 28 Tue, Dec 29 Wed, Dec 30 Thu, Dec 31 PTO · 4 days Coun"
+        },
+        {
+          "text": "FAIL locator.fill: Error: Element is not an <input>, <textarea>, <select> or [contenteditable] and does not have a role allowing [aria-readonly]\nCall log:\n  - waiting for getByLabel(/Search|Place|Location|City/).first()\n    - locator resolved to <button type=\"button\" aria-label=\"Search\" _ngcontent-ng-c3101379802=\"\" class=\"btn btn-ghost search-toggle\" aria-keyshortcuts=\"Control+K Meta+K\">…</button>\n    - fill(\"Kyoto\")\n  - attempting fill action\n    - waiting for element to be visible, enabled and editable\n"
+        }
+      ],
+      "startedAt": 1798226030546,
+      "stepCount": 4,
+      "elapsedMs": 3178
+    },
+    {
+      "id": "media",
+      "title": "Media search, manual add, unsaved progress, save, Now",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "Media Now",
+          "detail": ""
+        },
+        {
+          "action": "type Dune",
+          "detail": ""
+        },
+        {
+          "action": "submit Media Search",
+          "detail": ""
+        },
+        {
+          "action": "Add manually",
+          "detail": ""
+        },
+        {
+          "action": "title",
+          "detail": ""
+        },
+        {
+          "action": "type Book",
+          "detail": ""
+        },
+        {
+          "action": "Add to library",
+          "detail": ""
+        },
+        {
+          "action": "change to Reading without save",
+          "detail": ""
+        },
+        {
+          "action": "Now without save",
+          "detail": ""
+        },
+        {
+          "action": "browser Back",
+          "detail": ""
+        },
+        {
+          "action": "open Synthetic Dune",
+          "detail": ""
+        },
+        {
+          "action": "set Reading again",
+          "detail": ""
+        },
+        {
+          "action": "Save changes",
+          "detail": ""
+        },
+        {
+          "action": "suite search",
+          "detail": ""
+        },
+        {
+          "action": "search Harbor after Finance visit",
+          "detail": ""
+        }
+      ],
+      "observations": [
+        {
+          "text": "now: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items Now Nothing saved yet Start your library"
+        },
+        {
+          "text": "search: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items Search Media Title or artist Type All types Movies Series Books Games Artists Albums Songs Search Search is incomplete. Retry unavailable sources book · 1965 Dune Frank Herbert · openlibrary #OL893414W Add to library DU artist DunE · musicbrainz #020e3bd2-1668-4153-8a96-689353802864 Follow artist DU track Dune Exchange · musicbrainz #14361bd4-60ba-4249-9bb7-d61a13fcf184 Add to library book · 1999 Dune Brian Herbert · openlibrary #OL27776707W Add to library DU artist Dune · musicbrainz #1209283b-ab5e-44e7-adf3-f1477b2d8259 Follow artist DU track Dune SCXR"
+        },
+        {
+          "text": "type options=Choose a type|Movies|Series|Books|Games|Artists|Albums|Songs"
+        },
+        {
+          "text": "item http://127.0.0.1:8874/media/item/1 Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items ← Library S Synthetic Dune Book Want to read Your book Progress Unit No unit Pages Percent Hours Rating 0 1 2 3 4 5 6 7 8 9 10 Clear rating Note (optional) Save changes State Want to read Anticipating Reading Read Paused Dropped Tags Press Enter to add a tag. Backspace removes the last one. Anticipation Favorite Remove from library"
+        },
+        {
+          "text": "state options=Want to read|Anticipating|Reading|Read|Paused|Dropped value=want"
+        },
+        {
+          "text": "unsaved=true"
+        },
+        {
+          "text": "Now unsaved: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items Now Refresh release metadata Find something new In progress Nothing in progress. Pick something from your library. Coming out Nothing coming out this month. See where these dates sit"
+        },
+        {
+          "text": "Hub unsaved media: FRIDAY, DECEMBER 25 Good morning, Usability Two Quick add ? Up next Explore agenda Filter Travel Media In 3 days Kyoto starts Travel In 6 days Kyoto ends Travel Shortcuts Edit pins Holdings Trips Library Health Pixels Town Weekly review Next trip IN 3 DAYS Kyoto Dec 28 – 31, 2026 Review the plan Net worth $⁠1,625.00 No investment positions yet Breakdown Terraria-on-Sea Lv 1 · 10 / 100 XP 1 of 1 ha"
+        },
+        {
+          "text": "library: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items Library Search your library Filters 1 saved item SY book Synthetic Dune Want to"
+        },
+        {
+          "text": "reopened state=in_progress unsaved=true"
+        },
+        {
+          "text": "after save: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items ← Library S Synthetic Dune Book Reading Changes saved. Your book Progress Unit No unit Pages Percent Hours Rating 0 1 2 3 4 5 6 7 8 9 10 Clear rating Note (optional) Save changes Undo State Want to read Anticipating Reading Read Paused Dropped Tags Press Enter"
+        },
+        {
+          "text": "Undo present=1"
+        },
+        {
+          "text": "Now after save: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items Now Refresh release metadata Find something new In progress SY book Synthetic Dune In progress Coming out Nothing coming out this month. See where these dates sit"
+        },
+        {
+          "text": "Hub after media save: FRIDAY, DECEMBER 25 Good morning, Usability Two Quick add ? Up next Explore agenda Filter Travel Media In 3 days Kyoto starts Travel In 6 days Kyoto ends Travel Shortcuts Edit pins Holdings Trips Library Health Pixels Town Weekly review Next trip IN 3 DAYS Kyoto Dec 28 – 31, 2026 Review the plan In progress Synthetic Dune Book In progress Net worth $⁠1,625.00 No investment positions yet Breakdown Terraria-on-Sea Lv 1 · 10 / 100 XP 1 of 1 habits done today Longest streak: 1-day streak"
+        },
+        {
+          "text": "Synthetic search: Search Search Some Finance names haven’t loaded. MEDIA Synthetic Dune"
+        },
+        {
+          "text": "Harbor after Finance: Search Search FINANCE Harbor Checking"
+        }
+      ],
+      "startedAt": 1798226033724,
+      "stepCount": 15,
+      "elapsedMs": 32431
+    },
+    {
+      "id": "settings-quickadd",
+      "title": "Calendar create, Quick add transaction, trip spend",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "Create subscription",
+          "detail": ""
+        },
+        {
+          "action": "Quick add",
+          "detail": ""
+        },
+        {
+          "action": "Add transaction from Hub",
+          "detail": ""
+        }
+      ],
+      "observations": [
+        {
+          "text": "calendar create: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Calendars Open this workspace through its configured HTTPS address to create or rotate a calendar URL. Reload subscriptions Subscribe to a calendar Calendar Travel Media Timezone Create subscription Keep the URL private. Anyone with it can read the selected feed. No calendar subscriptions. Calendar feed details Account and security Account Profile Finance API ke"
+        },
+        {
+          "text": "quick-add tx url=http://127.0.0.1:8874/finance/spending?t=activity&date=2026-12-25&add=1 dialogs=1 Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Activity Add transaction Import Import history FRIDAY, DEC 25 Month History Filters (1) Export CSV Day: Dec "
+        },
+        {
+          "text": "trip spend/finance: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO ← Trips Kyoto planning · upcoming Dec 28 – 31, 2026 · 3 nights · PTO · 4 days Edit trip Add Destinations City Kyoto Dec 28 – 31, 2026 Location has not been chosen. Choose location Edit destination Remove Show map Itinerary Choose a date to add a plan. Empty days stay open. Mon, Dec 28 Tue, Dec 29 Wed, Dec 30 Thu, Dec 31 PTO · 4 days Count selected dates as PTO Weekends default to None. Turning PTO off keeps these selections. Changing t"
+        },
+        {
+          "text": "accounts hall: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Accounts hall Accounts list Harbor Checking Checking As of Dec 25 Hidden Net worth Hidden until you unlock one drawer. Balances as of Dec 25"
+        }
+      ],
+      "startedAt": 1798226066155,
+      "stepCount": 3,
+      "elapsedMs": 3527
+    },
+    {
+      "id": "mobile",
+      "title": "Phone Media, Town Today, Finance, Settings, one-handed",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "open switcher",
+          "detail": ""
+        },
+        {
+          "action": "Sections in Media",
+          "detail": ""
+        },
+        {
+          "action": "Media home from switcher",
+          "detail": ""
+        },
+        {
+          "action": "open Today",
+          "detail": ""
+        },
+        {
+          "action": "switcher",
+          "detail": ""
+        },
+        {
+          "action": "Sections in Finance",
+          "detail": ""
+        },
+        {
+          "action": "Activity in Finance",
+          "detail": ""
+        },
+        {
+          "action": "phone Search",
+          "detail": ""
+        }
+      ],
+      "observations": [
+        {
+          "text": "Media section links=Movies|Series|Books|Music|Games|Calendar|Search|Add|All items"
+        },
+        {
+          "text": "mobile media: Skip to content Media usability.two Now Movies Series Books Music Games Calendar Search Add All items Now Refresh release metadata Find something new In progress SY book Synthetic Dune In progress Coming out Nothing coming out this month. See where these dates sit"
+        },
+        {
+          "text": "media nav geometry {\"linkCount\":10,\"rows\":[72,116],\"labels\":[\"Now\",\"Movies\",\"Series\",\"Books\",\"Music\",\"Games\",\"Calendar\",\"Search\",\"Add\",\"All items\"]}"
+        },
+        {
+          "text": "travel: Skip to content Travel usability.two Trips Terminal Memories Calendar PTO Trips Plan a trip PTO balance today: 10 days · 80 h Next trip Kyoto uses 4 days · 32 h. 10.03 days · 80.24 h before the trip, 6.1 days · 48.8 h after. Set up SickView forecast "
+        },
+        {
+          "text": "finance nav {\"rows\":[72,116,351,1887],\"labels\":[\"Home\",\"Accounts\",\"Holdings\",\"Activity\",\"Calendar\",\"Bills\",\"Pay\",\"Planning\",\"Imports\",\"Net worth →$⁠1,625.00Holdings$⁠0.00Other assets$⁠1,625.00Debts$⁠0.00Balances Dec 25\",\"Holdings mixHide\"]}"
+        },
+        {
+          "text": "town: Skip to content Town usability.two Terraria-on-Sea Lv 1 · 10 / 100 XP Today + Residential Civic Harbor Culture Wellness Garden View controls Buildings Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Travel Library Lv 1 · Media Theater Movies Music bar Artists Arcade Games Clinic Open Gym Open Read synthetic pages Lv 1 · 1"
+        },
+        {
+          "text": "Today control visible=true text=Today\n+"
+        },
+        {
+          "text": "today open: Skip to content Town usability.two Terraria-on-Sea Lv 1 · 10 / 100 XP Today − Today Read synthetic pages Forge 1-day streak ✓ Media · +0/10 XP today Media Travel · +0/15 XP today Travel Treasury No spending plan 1 rest day left this week + New habit History Residential Civic Harbor Culture Wellness Garden View controls Buildings Home Residential Tr"
+        },
+        {
+          "text": "check-in reachable in drawer=true"
+        },
+        {
+          "text": "settings switcher current=Apps body=Skip to content Apps usability.two Settings Back to Hub Account and security Account Profile Finance API keys Preferences Appearance Game Travel time off Connections Flight schedules Calendar subscriptions Photos Notes"
+        },
+        {
+          "text": "chrome boxes {\"vh\":844,\"switcher\":{\"y\":13,\"h\":44,\"w\":127},\"search\":{\"y\":12,\"h\":46,\"w\":44},\"account\":{\"y\":13,\"h\":44,\"w\":112},\"quickAdd\":null}"
+        },
+        {
+          "text": "phone activity url=http://127.0.0.1:8874/finance/spending Skip to content Finance usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Activity Add transaction Import Import history DECEMBER 2026 Month All months Spent $⁠39.00 1 purchase Income $⁠0.00 No income Net −⁠$⁠39.00 His"
+        }
+      ],
+      "startedAt": 1798226069730,
+      "stepCount": 8,
+      "elapsedMs": 11347
+    }
+  ],
+  "screenshots": [
+    "usability2-search-ctrlk.png",
+    "usability2-keyboard-first-tab.png",
+    "usability2-finance-account-menu.png",
+    "usability2-finance-tx-edit.png",
+    "usability2-finance-tx-corrected.png",
+    "usability2-travel-choose-location.png",
+    "usability2-correction-fail.png",
+    "usability2-media-now-empty.png",
+    "usability2-media-search-dune.png",
+    "usability2-media-add.png",
+    "usability2-media-item.png",
+    "usability2-media-unsaved.png",
+    "usability2-media-now-unsaved.png",
+    "usability2-media-library.png",
+    "usability2-media-progress-saved.png",
+    "usability2-media-now-progress.png",
+    "usability2-hub-with-media.png",
+    "usability2-search-synthetic-after-media.png",
+    "usability2-search-harbor-after-finance.png",
+    "usability2-settings-calendar-create.png",
+    "usability2-hub-quickadd-transaction.png",
+    "usability2-travel-trip-finance.png",
+    "usability2-finance-hall.png",
+    "usability2-mobile-hub.png",
+    "usability2-mobile-switcher-media.png",
+    "usability2-mobile-media.png",
+    "usability2-mobile-travel.png",
+    "usability2-mobile-finance.png",
+    "usability2-mobile-town.png",
+    "usability2-mobile-town-today.png",
+    "usability2-mobile-settings.png",
+    "usability2-mobile-pixels.png",
+    "usability2-mobile-media-search.png",
+    "usability2-mobile-finance-activity.png",
+    "usability2-mobile-search.png"
+  ],
+  "finishedAt": "2026-12-25T19:14:41.129Z"
+}

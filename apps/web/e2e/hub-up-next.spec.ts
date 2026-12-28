@@ -16,8 +16,8 @@ test('one set of source reads feeds the cards and filtered list across a year bo
   const next = page.getByRole('region', { name: 'Up next' });
   await expect(next.getByRole('link', { name: 'Check in' })).toBeVisible();
   await expect(next.getByRole('link', { name: 'Premiere' })).toBeVisible();
-  await expect(next.locator('.event-link')).toHaveCount(3);
-  await expect(next.getByRole('link', { name: 'Finale' })).toHaveCount(0);
+  await expect(next.locator('.event-link')).toHaveCount(4);
+  await expect(next.getByRole('link', { name: 'Finale' })).toBeVisible();
   await expect(next).toContainText('Overdue');
   await expect(next).toContainText('Bills hidden: Finance is locked');
   await expect(page.getByRole('region', { name: 'In progress' })).toContainText('Example series');
@@ -121,24 +121,35 @@ for (const width of [390, 1280]) {
       await expect(page.locator('.pixel-strip')).toHaveCount(0);
       await expect(page.getByRole('region', { name: 'Year in Pixels' })).toHaveCount(0);
       const shortcuts = page.getByRole('navigation', { name: 'Shortcuts' });
-      await expect(shortcuts.getByRole('listitem')).toHaveCount(7);
+      await expect(shortcuts.getByRole('listitem')).toHaveCount(9);
+      await expect(shortcuts.getByRole('link', { name: 'Garage' })).toHaveAttribute('href', '/garage');
       await expect(shortcuts).toContainText('Health');
       await expect(shortcuts.getByRole('link', { name: 'Holdings' })).toHaveAttribute('href', '/finance/have?t=holdings');
+      await expect(shortcuts.getByRole('link', { name: 'Activity' })).toHaveAttribute('href', '/finance/spending');
       await expect(shortcuts.getByRole('link', { name: 'Trips' })).toHaveAttribute('href', '/travel');
       await expect(shortcuts.getByRole('link', { name: 'Library' })).toHaveAttribute('href', '/media/library');
       await expect(shortcuts.getByRole('link', { name: 'Pixels' })).toHaveAttribute('href', '/pixels');
       await expect(shortcuts.getByRole('link', { name: 'Town' })).toHaveAttribute('href', '/town');
       await expect(shortcuts.getByRole('link', { name: 'Weekly review', exact: true })).toHaveCount(1);
       await expect(shortcuts.getByRole('link', { name: 'Weekly review', exact: true })).toHaveAttribute('href', '/town/review');
-      const firstScreen = [page.getByRole('button', { name: 'Quick add' }), next.locator('.event-link').last(), shortcuts.getByRole('link', { name: 'Town' })];
+      const firstScreen = width === 390
+        ? [page.getByRole('button', { name: 'Quick add' }), page.getByRole('heading', { level: 1 }), page.getByRole('region', { name: 'Next trip' }).getByRole('link', { name: 'Leaves tomorrow', exact: true })]
+        : [page.getByRole('button', { name: 'Quick add' }), page.getByRole('heading', { level: 1 }), next.getByRole('link', { name: 'Check in' })];
       for (const control of firstScreen) {
         const box = (await control.boundingBox())!;
-        expect(box.height).toBeGreaterThanOrEqual(44);
         expect(box.y + box.height).toBeLessThanOrEqual(height);
       }
+      for (const control of firstScreen.filter((_, index) => index !== 1)) {
+        const box = (await control.boundingBox())!;
+        expect(box.height).toBeGreaterThanOrEqual(44);
+      }
+      await expect(page.locator('.shoreline')).toBeVisible();
+      expect((await page.locator('.shoreline').boundingBox())!.height).toBe(64);
+      await expect(page.getByRole('navigation', { name: 'Pinned links' }).getByRole('link')).toHaveCount(3);
+      await expect(page.getByRole('navigation', { name: 'Seven-day ruler' })).toBeVisible();
       const town = page.locator('.town-bar');
       await expect(town.locator('details')).toHaveCount(0);
-      await expect(town.locator('img')).toHaveCount(2);
+      await expect(town.locator('img')).toHaveCount(1);
       await expect(town.getByRole('link', { name: 'Open Town', exact: true })).toHaveAttribute('href', '/town');
       expect(await town.locator('.town-preview').evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -164,6 +175,8 @@ for (const width of [390, 1280]) {
       await page.route('**/media/api/summary', route => route.fulfill({ json: { currently: [], upcoming: [], recent_reviews: [], next_episodes: [] } }));
       await page.route('**/media/api/calendar?*', route => route.fulfill({ json: { days: [] } }));
       await page.reload();
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(next).toBeVisible();
       await expect(page.getByRole('region', { name: 'Next trip' })).toHaveCount(0);
       await expect(page.getByRole('region', { name: 'In progress' })).toHaveCount(0);
       await expect(page.getByText('No trips yet')).toHaveCount(0);
@@ -177,7 +190,7 @@ for (const width of [390, 1280]) {
       const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
       info.annotations.push({ type: 'empty-hub', description: `${width}x${height} ${theme} page ${pageHeight}px net-worth ${netWorthHeight}px` });
       expect(netWorthHeight).toBeLessThan(215);
-      expect(pageHeight).toBeLessThan(1400);
+      expect(pageHeight).toBeLessThan(1500);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       await info.attach(`hub-empty-${width}-${theme}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
     });
@@ -248,7 +261,7 @@ test('pins reorder shortcuts, survive reload and reset from the keyboard', async
   const edit = shortcuts.getByRole('button', { name: 'Edit pins' });
   const links = shortcuts.getByRole('link');
   const dialog = page.getByRole('dialog', { name: 'Edit pins' });
-  const defaults = ['Holdings', 'Trips', 'Library', 'Health', 'Pixels', 'Town', 'Weekly review'];
+  const defaults = ['Holdings', 'Activity', 'Trips', 'Library', 'Health', 'Pixels', 'Town', 'Weekly review', 'Garage'];
   await expect(links).toHaveText(defaults);
   await edit.press('Enter');
   await expect(dialog.getByRole('button', { name: 'Holdings' })).toBeFocused();
@@ -261,9 +274,9 @@ test('pins reorder shortcuts, survive reload and reset from the keyboard', async
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.keyboard.press('Escape');
   await expect(edit).toBeFocused();
-  await expect(links).toHaveText(['Town', 'Pixels', 'Library', 'Holdings', 'Trips', 'Health', 'Weekly review']);
+  await expect(links).toHaveText(['Town', 'Pixels', 'Library', 'Holdings', 'Activity', 'Trips', 'Health', 'Weekly review', 'Garage']);
   await page.reload();
-  await expect(links).toHaveText(['Town', 'Pixels', 'Library', 'Holdings', 'Trips', 'Health', 'Weekly review']);
+  await expect(links).toHaveText(['Town', 'Pixels', 'Library', 'Holdings', 'Activity', 'Trips', 'Health', 'Weekly review', 'Garage']);
   await edit.press('Enter');
   await dialog.getByRole('button', { name: 'Reset pins' }).press('Enter');
   await dialog.getByRole('button', { name: 'Done' }).press('Enter');
@@ -316,7 +329,7 @@ test('shortcut and agenda links stay readable at 320px with enlarged text', asyn
   await sources(page);
   await page.goto('/hub');
   const shortcuts = page.getByRole('navigation', { name: 'Shortcuts' });
-  await expect(shortcuts.getByRole('listitem')).toHaveCount(7);
+  await expect(shortcuts.getByRole('listitem')).toHaveCount(9);
   await page.locator('html').evaluate(el => { el.style.fontSize = '200%'; });
   for (const area of [shortcuts, page.getByRole('region', { name: 'Up next' })]) {
     await expect(area).toBeVisible();

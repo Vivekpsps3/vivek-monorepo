@@ -1,4 +1,4 @@
-import { decodeMediaCalendar, decodeMediaSummary, decodeTownSummary, decodeTravelSummary } from './hub-decode';
+import { decodeHubHabits, decodeMediaCalendar, decodeMediaSummary, decodeTownSummary, decodeTravelSummary } from './hub-decode';
 
 const trip = {
   id: 7,
@@ -69,11 +69,11 @@ describe('hub summary decoders', () => {
       xp: 0,
       level_xp_start: 0,
       next_level_xp: null,
+      today: '2026-11-11',
       today_done: 0,
       today_total: 2,
       longest_streak: 0,
       longest_streak_unit: null,
-      today: '2026-11-11',
     });
     expect(decoded).toEqual({
       name: 'Terraria-on-Sea',
@@ -82,6 +82,7 @@ describe('hub summary decoders', () => {
       xp: 0,
       level_xp_start: 0,
       next_level_xp: null,
+      today: '2026-11-11',
       today_done: 0,
       today_total: 2,
       longest_streak: 0,
@@ -97,12 +98,14 @@ describe('hub summary decoders', () => {
       xp: 260,
       level_xp_start: 250,
       next_level_xp: 500,
+      today: '2026-10-29',
       today_done: 1,
       today_total: 2,
       longest_streak: 3,
       longest_streak_unit: 'days',
     };
     expect(decodeTownSummary({ ...town, longest_streak_unit: 'months' })).toBeNull();
+    expect(decodeTownSummary({ ...town, today: '2026-02-31' })).toBeNull();
     expect(decodeTownSummary({ ...town, xp: '260' })).toBeNull();
     expect(decodeTownSummary({ ...town, founded_on: '2026-02-31' })).toBeNull();
   });
@@ -124,6 +127,14 @@ describe('hub summary decoders', () => {
       .toEqual({ days: [{ date: '2026-12-25', events: [event] }] });
     expect(decodeMediaCalendar({ days: [{ date: '2026-12-25', events: [{ ...event, watched: 'false' }] }] })).toBeNull();
     expect(decodeMediaCalendar({ days: [{ date: '2026-02-31', events: [event] }] })).toBeNull();
+  });
+
+  it('keeps habit identity for Hub check-in and rejects a list without today marks', () => {
+    expect(decodeHubHabits({ items: [{ id: 4, name: 'Read', slot: 1, checked_today: false, xp: 10 }] }))
+      .toEqual([{ id: 4, name: 'Read', slot: 1, checked_today: false }]);
+    expect(decodeHubHabits({ items: [{ id: 4, name: 'Read', slot: null, checked_today: true }] })?.[0].slot).toBeNull();
+    expect(decodeHubHabits({ items: [{ id: 4, name: 'Read', slot: 1 }] })).toBeNull();
+    expect(decodeHubHabits({ habits: [] })).toBeNull();
   });
 
 });

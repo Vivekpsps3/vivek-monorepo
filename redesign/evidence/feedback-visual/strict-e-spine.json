@@ -1,0 +1,254 @@
+{
+  "390": {
+    "cardText": "S\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted",
+    "nodes": [
+      {
+        "tag": "a",
+        "cls": "media-art",
+        "text": "S Synthetic book 179",
+        "w": 56,
+        "h": 84,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden"
+      },
+      {
+        "tag": "media-art",
+        "cls": "",
+        "text": "S Synthetic book 179",
+        "w": 56,
+        "h": 84,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "span",
+        "cls": "media-art-frame",
+        "text": "S Synthetic book 179",
+        "w": 88,
+        "h": 84,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden"
+      },
+      {
+        "tag": "span",
+        "cls": "art-fallback",
+        "text": "S Synthetic book 179",
+        "w": 80,
+        "h": 84,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "span",
+        "cls": "art-title",
+        "text": "Synthetic book 179",
+        "w": 75,
+        "h": 21,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden"
+      },
+      {
+        "tag": "div",
+        "cls": "media-card-copy",
+        "text": "book Synthetic book 179 Completed",
+        "w": 290,
+        "h": 101,
+        "wrap": "break-word",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "ui-badge",
+        "cls": "",
+        "text": "book",
+        "w": 46,
+        "h": 22,
+        "wrap": "break-word",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "span",
+        "cls": "ui-badge ui-badge--default",
+        "text": "book",
+        "w": 46,
+        "h": 24,
+        "wrap": "break-word",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "h2",
+        "cls": "",
+        "text": "Synthetic book 179",
+        "w": 290,
+        "h": 44,
+        "wrap": "anywhere",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "a",
+        "cls": "",
+        "text": "Synthetic book 179",
+        "w": 290,
+        "h": 44,
+        "wrap": "anywhere",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "p",
+        "cls": "",
+        "text": "Completed",
+        "w": 290,
+        "h": 24,
+        "wrap": "break-word",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      }
+    ]
+  },
+  "1280": {
+    "cardText": "S\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted",
+    "nodes": [
+      {
+        "tag": "a",
+        "cls": "media-art",
+        "text": "S Synthetic book 179",
+        "w": 56,
+        "h": 84,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden"
+      },
+      {
+        "tag": "media-art",
+        "cls": "",
+        "text": "S Synthetic book 179",
+        "w": 56,
+        "h": 84,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "span",
+        "cls": "media-art-frame",
+        "text": "S Synthetic book 179",
+        "w": 64,
+        "h": 84,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden"
+      },
+      {
+        "tag": "span",
+        "cls": "art-fallback",
+        "text": "S Synthetic book 179",
+        "w": 56,
+        "h": 84,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "span",
+        "cls": "art-title",
+        "text": "Synthetic book 179",
+        "w": 51,
+        "h": 21,
+        "wrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "hidden"
+      },
+      {
+        "tag": "div",
+        "cls": "media-card-copy",
+        "text": "book Synthetic book 179 Completed",
+        "w": 1132,
+        "h": 101,
+        "wrap": "break-word",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "ui-badge",
+        "cls": "",
+        "text": "book",
+        "w": 46,
+        "h": 22,
+        "wrap": "break-word",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "span",
+        "cls": "ui-badge ui-badge--default",
+        "text": "book",
+        "w": 46,
+        "h": 24,
+        "wrap": "break-word",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "h2",
+        "cls": "",
+        "text": "Synthetic book 179",
+        "w": 1132,
+        "h": 44,
+        "wrap": "anywhere",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "a",
+        "cls": "",
+        "text": "Synthetic book 179",
+        "w": 1132,
+        "h": 44,
+        "wrap": "anywhere",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      },
+      {
+        "tag": "p",
+        "cls": "",
+        "text": "Completed",
+        "w": 1132,
+        "h": 24,
+        "wrap": "break-word",
+        "wordBreak": "normal",
+        "whiteSpace": "normal",
+        "overflow": "visible"
+      }
+    ]
+  }
+}

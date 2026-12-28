@@ -1,19 +1,22 @@
 import type { PortfolioAccount, PositionHighlight } from '../../../../finance/frontend/src/public-api';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, Injector, OnInit, ViewChild, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, Injector, NgZone, OnInit, ViewChild, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { UiStateComponent, returnPath } from '@vivek/ui';
-import { formatDateRange, todayIsoDate } from '@vivek/browser';
+import { formatDateRange, isoDateInZone, browserTimeZone, todayIsoDate } from '@vivek/browser';
 import { SessionService as AuthService } from '../platform/session.service';
 import { bindLockNotices, financeVaultPresent, lockFinance } from '../../../../finance/frontend/src/public-api';
 import { NetWorth } from '../../../../finance/frontend/src/public-api';
 import { MoneyPipe, UiPageHeaderComponent, UiButtonComponent } from '@vivek/ui';
 import {
+  decodeHubHabits,
   decodeTownSummary,
   decodeTravelSummary,
+  type HubHabit,
   type MediaItem,
   type MediaSummary,
   type MediaHubSummary,
+  type TravelEvent,
   type TravelSummary,
   type TravelTrip,
 } from './hub-decode';
@@ -22,18 +25,21 @@ import {
   travelSummaryUrl,
   fetchHubSummary,
   settleHubCard,
+  townHabitsUrl,
   townSummaryUrl,
   type HubCardState,
 } from './hub-load';
+import { shoreLight, type ShoreLight } from './hub-light';
 import { townIsEmpty, townStreakText, type TownSummary } from './town-hub-card';
 import {
   journalKindLabel,
   mediaReleaseLabel,
 } from './hub-summary';
 import { HubDestinationsComponent } from './hub-destinations.component';
+import { HubHabitsComponent } from './hub-habits.component';
 import { QuickAddComponent } from './quick-add.component';
 import { UpNextComponent } from './up-next/up-next.component';
-import { hubGreeting, shiftDay, upNextRows, type AgendaSource } from './up-next/up-next';
+import { hubGreeting, rowDateLabel, shiftDay, upNextRows, type AgendaSource } from './up-next/up-next';
 import { NextEpisodeButtonComponent, NextEpisodeUndoService, type NextResult } from '../../../../media/frontend/src/public-api';
 
 interface FinanceView {
@@ -58,6 +64,7 @@ interface FinanceView {
     UpNextComponent,
     QuickAddComponent,
     HubDestinationsComponent,
+    HubHabitsComponent,
     NextEpisodeButtonComponent,
     RouterLink,
     UiPageHeaderComponent,
@@ -75,18 +82,74 @@ export class HubComponent implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly injector = inject(Injector);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly zone = inject(NgZone);
+  protected readonly viewTick = signal(0);
   private readonly destroyRef = inject(DestroyRef);
   private readonly episodeUndo = inject(NextEpisodeUndoService);
 
   name = '';
   billsDueThisWeek: number | null = null;
   readonly today = new Date();
+  private readonly browserTodayIso = todayIsoDate();
+  /** Edition day follows Town’s civil day when the summary is present. */
+  get todayIso(): string {
+    return this.town?.today ?? this.browserTodayIso;
+  }
+  /** Hold the edition date until Town answers so the first paint cannot use the viewer clock. */
+  get editionReady(): boolean {
+    return this.townState !== 'loading' || !!this.town;
+  }
+  get yesterdayIso(): string {
+    return shiftDay(this.todayIso, -1);
+  }
+  /** Habit writes wait for Town’s civil day so a browser date cannot land outside the fixture window. */
+  get habitDay(): string | null {
+    return this.town?.today ?? null;
+  }
+  get dateLabel(): string {
+    if (!this.editionReady) return 'Checking dates…';
+    const date = new Date(this.todayIso + 'T12:00:00');
+    return date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  }
+  readonly shore: ShoreLight = shoreLight(this.today.getHours());
+  get weekDays(): string[] {
+    return Array.from({ length: 7 }, (_, index) => shiftDay(this.todayIso, index - 3));
+  }
   expanded = false;
   windowStart = todayIsoDate();
   windowEnd = shiftDay(this.windowStart, 13);
+  agendaDate = this.todayIso;
+  focusAgendaDate = false;
   agendaSources: readonly AgendaSource[] = ['travel', 'media'];
   unlockTarget = '/hub';
   private viewInitialized = false;
+
+  weekDayLabel(iso: string): string {
+    return `${this.weekDayNumber(iso)} ${this.weekDayShort(iso)}`;
+  }
+
+  weekDayNumber(iso: string): string {
+    return String(new Date(iso + 'T12:00:00').getDate());
+  }
+
+  weekDayShort(iso: string): string {
+    return new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' });
+  }
+
+  weekDayName(iso: string): string {
+    const date = new Date(iso + 'T12:00:00');
+    const label = date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    const visible = this.weekDayLabel(iso);
+    if (iso === this.todayIso) return `${visible}, ${label}, today`;
+    if (iso === this.yesterdayIso) return `${visible}, ${label}, yesterday`;
+    return `${visible}, ${label}`;
+  }
+
+  agendaQuery(date: string): Record<string, string> {
+    const query: Record<string, string> = { date };
+    if (this.agendaSources.length !== 2) query['sources'] = this.agendaSources.join(',');
+    return query;
+  }
 
   changeAgendaWindow(start: string): void {
     void this.router.navigate(['/hub/agenda'], { queryParams: { date: start, sources: this.agendaSources.join(',') } });
@@ -107,7 +170,8 @@ export class HubComponent implements OnInit {
     const date = params?.get('date');
     const valid = date && Number(date.slice(0, 4)) >= 1000 && Number(date.slice(0, 4)) <= 3000 && /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date))
       && new Date(date + 'T12:00:00Z').toISOString().slice(0, 10) === date;
-    const start = expanded ? `${(valid ? date : todayIsoDate()).slice(0, 7)}-01` : todayIsoDate();
+    const selectedDate = valid ? date : todayIsoDate();
+    const start = expanded ? `${selectedDate.slice(0, 7)}-01` : todayIsoDate();
     const nextMonth = new Date(start + 'T12:00:00');
     nextMonth.setMonth(nextMonth.getMonth() + 1);
     const end = expanded ? shiftDay(`${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, '0')}-01`, -1) : shiftDay(start, 13);
@@ -115,6 +179,8 @@ export class HubComponent implements OnInit {
     this.expanded = expanded;
     this.windowStart = start;
     this.windowEnd = end;
+    this.agendaDate = selectedDate;
+    this.focusAgendaDate = expanded && Boolean(valid);
     const selected = params?.get('sources');
     this.agendaSources = selected == null ? ['travel', 'media'] : (['travel', 'media'] as const).filter(source => selected.split(',').includes(source));
     if (changed && this.viewInitialized) {
@@ -148,6 +214,12 @@ export class HubComponent implements OnInit {
       || this.trip != null;
   }
 
+  /** Phone leads with the next departure or Up next once those sources have work. */
+  get leadAgenda(): boolean {
+    if (this.travelState === 'loading' || this.mediaState === 'loading') return true;
+    return this.trip != null || this.upNextCount > 0;
+  }
+
   /** Continuation only. Dated releases already appear in Up next. */
   get showContinuation(): boolean {
     if (this.mediaState === 'loading' || this.mediaState === 'unavailable' || this.mediaState === 'stale' || this.mediaState === 'expired') return true;
@@ -161,6 +233,44 @@ export class HubComponent implements OnInit {
     if (this.townState === 'loading' || this.townState === 'unavailable' || this.townState === 'stale' || this.townState === 'expired') return true;
     return this.town != null && !townIsEmpty(this.town);
   }
+
+  get sourcesAnswered(): boolean {
+    const settled = (state: HubCardState) => state === 'ready' || state === 'empty';
+    return settled(this.travelState) && settled(this.mediaState);
+  }
+
+  get freeDayCopy(): string | null {
+    if (!this.sourcesAnswered || this.travel?.next_trip || this.upNextCount > 0) return null;
+    const end = new Date(this.windowEnd + 'T12:00:00');
+    return `Nothing scheduled through ${end.toLocaleDateString(undefined, { weekday: 'long' })}`;
+  }
+
+  get upNextCount(): number {
+    return upNextRows(this.travel?.up_next ?? [], this.media?.calendars ?? [], isoDateInZone(this.today, browserTimeZone()))
+      .filter(row => this.agendaSources.includes(row.source)).length;
+  }
+
+  get newAccount(): boolean {
+    return this.sourcesAnswered && this.townState === 'empty' && this.habitsState === 'empty'
+      && !this.travel?.next_trip && this.upNextCount === 0 && !this.showContinuation;
+  }
+
+  /** Next saved transport for the current trip. Absent when Travel has no timed leg. */
+  get tripLeg(): TravelEvent | null {
+    const trip = this.trip;
+    if (!trip || !this.travel) return null;
+    return this.travel.up_next.find(row => row.kind === 'transport' && row.trip_id === trip.id) ?? null;
+  }
+
+  get tripOverdue(): number {
+    const trip = this.trip;
+    if (!trip || !this.travel) return 0;
+    return this.travel.up_next.filter(row => row.overdue && row.trip_id === trip.id).length;
+  }
+
+  tripLegWhen(leg: TravelEvent): string {
+    return rowDateLabel({ ...leg, key: `travel:${leg.kind}:${leg.id}`, source: 'travel' }, this.today);
+  }
   travelPending = false;
   travelUpdatedAt: number | null = null;
   mediaState: HubCardState = 'loading';
@@ -171,6 +281,10 @@ export class HubComponent implements OnInit {
   town: TownSummary | null = null;
   townPending = false;
   townUpdatedAt: number | null = null;
+  habitsState: HubCardState = 'loading';
+  habits: HubHabit[] | null = null;
+  habitsPending = false;
+  habitsUpdatedAt: number | null = null;
 
   private generation = 0;
   private financeGeneration = 0;
@@ -178,6 +292,7 @@ export class HubComponent implements OnInit {
   private travelCtrl: AbortController | null = null;
   private mediaCtrl: AbortController | null = null;
   private townCtrl: AbortController | null = null;
+  private habitsCtrl: AbortController | null = null;
   private financeCtrl: AbortController | null = null;
 
   private readonly route = inject(ActivatedRoute);
@@ -210,11 +325,13 @@ export class HubComponent implements OnInit {
           void this.loadTravel();
           void this.loadMedia();
           void this.loadTown();
+          void this.loadHabits();
           void this.loadFinance();
         } else {
           this.travelState = 'empty';
           this.mediaState = 'empty';
           this.townState = 'empty';
+          this.habitsState = 'empty';
           this.financeState = 'locked';
         }
       }
@@ -224,6 +341,7 @@ export class HubComponent implements OnInit {
     void this.loadTravel();
     void this.loadMedia();
     void this.loadTown();
+    void this.loadHabits();
     void this.loadFinance();
     this.viewInitialized = true;
   }
@@ -324,6 +442,19 @@ export class HubComponent implements OnInit {
     void this.loadTown();
   }
 
+  retryHabits(): void {
+    if (this.habitsPending) return;
+    this.habitsPending = true;
+    void this.loadHabits();
+  }
+
+  onHabitsChanged(): void {
+    this.townPending = true;
+    void this.loadTown();
+    this.habitsPending = true;
+    void this.loadHabits();
+  }
+
   townStreak(summary: TownSummary): string | null {
     return townStreakText(summary);
   }
@@ -338,11 +469,21 @@ export class HubComponent implements OnInit {
     return journalKindLabel(kind);
   }
 
+  private refreshView(): void {
+    const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.zone.run(() => {
+      this.viewTick.update(value => value + 1);
+      this.cdr.detectChanges();
+    });
+    if (active?.isConnected && document.activeElement !== active) active.focus();
+  }
+
   private cancelSummaries(): void {
     this.generation += 1;
     this.travelCtrl?.abort();
     this.mediaCtrl?.abort();
     this.townCtrl?.abort();
+    this.habitsCtrl?.abort();
     this.financeCtrl?.abort();
   }
 
@@ -350,18 +491,22 @@ export class HubComponent implements OnInit {
     this.travel = null;
     this.media = null;
     this.town = null;
+    this.habits = null;
     this.travelPending = false;
     this.mediaPending = false;
     this.townPending = false;
+    this.habitsPending = false;
     this.financePending = false;
     this.travelUpdatedAt = null;
     this.mediaUpdatedAt = null;
     this.financeUpdatedAt = null;
     this.townUpdatedAt = null;
+    this.habitsUpdatedAt = null;
     this.clearFinanceNumbers();
     this.travelState = 'loading';
     this.mediaState = 'loading';
     this.townState = 'loading';
+    this.habitsState = 'loading';
     this.financeState = 'loading';
   }
 
@@ -395,7 +540,7 @@ export class HubComponent implements OnInit {
       this.travel = settled.data;
     } finally {
       if (this.travelCtrl === ctrl) this.travelPending = false;
-      this.cdr.markForCheck();
+      this.refreshView();
     }
   }
 
@@ -418,7 +563,28 @@ export class HubComponent implements OnInit {
       this.media = settled.data;
     } finally {
       if (this.mediaCtrl === ctrl) this.mediaPending = false;
-      this.cdr.markForCheck();
+      this.refreshView();
+    }
+  }
+
+  private async loadHabits(): Promise<void> {
+    const generation = this.generation;
+    this.habitsCtrl?.abort();
+    const ctrl = new AbortController();
+    this.habitsCtrl = ctrl;
+    if (!this.habits) this.habitsState = 'loading';
+    this.cdr.markForCheck();
+    try {
+      const result = await fetchHubSummary(townHabitsUrl(), ctrl.signal, decodeHubHabits);
+      if (generation !== this.generation || ctrl.signal.aborted) return;
+      const settled = settleHubCard(this.habits, result, habits => habits.length === 0);
+      if (!settled) return;
+      if (settled.state === 'ready' || settled.state === 'empty') this.habitsUpdatedAt = Date.now();
+      this.habitsState = settled.state;
+      this.habits = settled.data?.slice().sort((a, b) => (a.slot ?? 0) - (b.slot ?? 0)) ?? null;
+    } finally {
+      if (this.habitsCtrl === ctrl) this.habitsPending = false;
+      this.refreshView();
     }
   }
 
@@ -439,7 +605,7 @@ export class HubComponent implements OnInit {
       this.town = settled.data;
     } finally {
       if (this.townCtrl === ctrl) this.townPending = false;
-      this.cdr.markForCheck();
+      this.refreshView();
     }
   }
 
@@ -481,7 +647,7 @@ export class HubComponent implements OnInit {
       this.applyFinance({ status: 'unavailable' });
     } finally {
       if (this.financeCtrl === ctrl) this.financePending = false;
-      this.cdr.markForCheck();
+      this.refreshView();
     }
   }
 

@@ -1,0 +1,103 @@
+{
+  "url": "http://127.0.0.1:4210/media/discover",
+  "title": "Media · Discover",
+  "h1": "Discover",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nDiscover\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nDiscover\n\nAdd manually\n\nFind something for tonight\n\nSaved works still unfinished. Runtime is unknown unless you recorded it.\n\nNo unfinished saved works match this mood.\n\nRediscover\n\nFinished works, with the note as written then when one was saved.\n\nS\nSynthetic book 179\nSynthetic book 179\nS\nSynthetic book 178\nSynthetic book 178\nS\nSynthetic book 177\nSynthetic book 177\nS\nSynthetic book 176\nSynthetic book 176\nS\nSynthetic book 175\nSynthetic book 175\nS\nSynthetic book 174\nSynthetic book 174\nS\nSynthetic book 173\nSynthetic book 173\nS\nSynthetic book 172\nSynthetic book 172\nTitle or artist\nType\nAll types\nMovies\nSeries\nBooks\nGames\nArtists\nAlbums\nSongs\nSearch\nPopular movies\nPopular\nProvider coverage",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 4,
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "shortTargets": [],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Discover",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Find something for tonight",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Popular movies",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

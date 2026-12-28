@@ -33,6 +33,7 @@ describe('Habit dialog', () => {
   let api: { createHabit: jasmine.Spy; patchHabit: jasmine.Spy };
 
   beforeEach(() => {
+    document.documentElement.setAttribute('data-motion', 'reduce');
     create = new Subject();
     patch = new Subject();
     api = { createHabit: jasmine.createSpy().and.callFake(() => create), patchHabit: jasmine.createSpy().and.callFake(() => patch) };
@@ -188,5 +189,9 @@ describe('Habit dialog', () => {
     expect(api.patchHabit).not.toHaveBeenCalled();
     archive().click();
     expect(confirm.ask).toHaveBeenCalledTimes(2);
+  });
+
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-motion');
   });
 });

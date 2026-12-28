@@ -1,0 +1,65 @@
+{
+  "review": "STRICT-G03-2026-12-26-c",
+  "verdict": "FAIL",
+  "testedSha": "303564d4d072f989b2221e316af03af4a895eb29",
+  "windowUtc": "2026-12-26T03:19:00Z/2026-12-26T03:26:00Z",
+  "display": "",
+  "vehiclesRestored": true,
+  "previousDefects": {
+    "fourReading390LastRowVsDock": "held",
+    "archiveDateConfirmation": "held",
+    "restoreLastArchivedVehicle": "held",
+    "duplicateViewArchived": "held",
+    "duplicateReminderNames": "confirmed-defect",
+    "isoVsCivilDates": "confirmed-defect"
+  },
+  "confirmedDefects": [
+    {
+      "id": "duplicate-reminder-restore",
+      "summary": "Add reminder rejects a second active Tire rotation, but Restore on an archived Tire rotation recreates a second identical active row and Coming up lists Tire rotation twice."
+    },
+    {
+      "id": "iso-vs-civil-dates",
+      "summary": "Odometer and Overview readings now use civil copy. History titles, schedule due/source lines, archive notices, latest visit, form context, decrease errors, and date fields still print ISO or native dates without a resolved civil day."
+    }
+  ],
+  "heldRows": [
+    "four-reading 390 last row vs dock after Show all 4 readings",
+    "archive date confirmation writes the chosen day",
+    "restore last archived vehicle from View archived",
+    "single View archived control when no active vehicles remain",
+    "decrease rejection and correction path",
+    "G04 hatch thresholds due 2027-02-28 at 42,000 mi",
+    "G05 visit preview Jun 12 2027 / 47,180 mi and Undo",
+    "archived history read-only"
+  ],
+  "unproven": [
+    "real software keyboard; DISPLAY empty; visualViewport.height stayed 844; --keyboard-inset stayed 0px"
+  ],
+  "keyMeasurements": {
+    "hatchShowAllFirstPaint": {
+      "readingCount": 4,
+      "lastRowBottom": 776,
+      "editBottom": 763,
+      "removeBottom": 763,
+      "dockTop": 787,
+      "lastRowClearsDock": true
+    },
+    "archiveDate": {
+      "default": "2026-12-25",
+      "confirmed": "2026-12-20",
+      "notice": "Archived on 2026-12-20. History is read-only."
+    },
+    "viewArchivedCountWhenNoActive": 1,
+    "restoreLastUnreadableClaim": false
+  },
+  "evidence": {
+    "markdown": "STRICT-G03-2026-12-26-c.md",
+    "json": [
+      "strict-c-g03-run.json",
+      "strict-c-g03-run2.json",
+      "strict-c-g03-run3.json",
+      "strict-c-g03-run4.json"
+    ]
+  }
+}

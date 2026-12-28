@@ -2,6 +2,9 @@
   (click)="skipToContent($event, workspace)">Skip to content</a>
 <header class="suite-header">
   <div class="suite-header__inner">
+    <a class="suite-monogram" routerLink="/hub" aria-label="Open Hub">
+      <span aria-hidden="true">V</span>
+    </a>
     <nav class="app-switcher__bar" aria-label="Apps" #switcher (keydown)="onSwitcherKey($event)">
       <div class="app-switcher__overview">
         @for (app of apps; track app.href) {
@@ -17,7 +20,17 @@
         <ui-icon name="chevron-down" />
       </button>
       @if (switcherApp(); as selected) {
-        <div id="app-switcher-menu" class="app-switcher__menu" role="group" aria-label="App destinations">
+        <div id="app-switcher-menu" class="app-switcher__menu"
+          [class.is-apps]="phoneSheet() === 'apps'"
+          [class.is-sections]="phoneSheet() === 'sections'"
+          role="group" aria-label="App destinations">
+          @if (phoneSheet() === 'apps' && pinnedLinks().length) {
+            <div class="app-switcher__pins" role="group" aria-label="Pinned">
+              @for (pin of pinnedLinks(); track pin.id) {
+                <a [routerLink]="pin.path" (click)="onSwitcherLink()">{{ pin.label }}</a>
+              }
+            </div>
+          }
           <div class="app-switcher__primary" role="group" aria-label="App home pages">
             @for (app of apps; track app.href) {
               <a [routerLink]="app.href" [attr.aria-current]="appName === app.label ? 'location' : null"
@@ -42,23 +55,37 @@
         </div>
       }
     </nav>
+    @if (currentSectionLabel && currentSectionLabel !== appName) {
+      @if (currentSectionLabel) {
+      <p class="suite-section">{{ currentSectionLabel }}</p>
+    }
+    }
     <div class="suite-header__end">
-      <button class="btn btn-ghost search-toggle" type="button" aria-label="Search"
-        aria-keyshortcuts="Control+K Meta+K" (click)="openSearch()">
+      <ui-button class="add-toggle" variant="ghost" ariaLabel="Add"
+        [ariaExpanded]="addOpen()" ariaControls="phone-add-menu" (clicked)="toggleAdd()">
+        Add
+      </ui-button>
+      <ui-button class="search-toggle" variant="ghost" ariaLabel="Search" (clicked)="openSearch()">
         <ui-icon name="search" />
-      </button>
+      </ui-button>
+      @if (vaultPresent()) {
+        <ui-button class="lock-toggle" variant="ghost" (clicked)="lockVault()">Lock</ui-button>
+      }
       <suite-health-chip />
       <div class="suite-account" #userMenu>
-        <button #userButton class="btn btn-ghost user-menu-toggle" type="button"
-          [attr.aria-expanded]="menuOpen()" aria-controls="user-dropdown" (click)="toggleMenu()">
+        <ui-button #userButton class="user-menu-toggle" variant="ghost"
+          [ariaExpanded]="menuOpen()" ariaControls="user-dropdown" (clicked)="toggleMenu()">
           {{ session.currentUser?.username || session.currentUser?.display_name || 'You' }}
-        </button>
+        </ui-button>
         @if (menuOpen()) {
           <nav id="user-dropdown" class="user-dropdown" aria-label="User options" (click)="onMenuAction($event)">
-            <a class="btn btn-ghost user-menu-item" href="/settings" (click)="openSettings($event)">Settings</a>
-            @if (session.isAdmin()) { <a class="btn btn-ghost user-menu-item" routerLink="/hub/admin">Account stats · Admin</a> }
+            <ui-button class="user-menu-item" variant="ghost" (clicked)="openSettings($event)">Settings</ui-button>
+            @if (vaultPresent()) {
+              <ui-button class="user-menu-item lock-menu" variant="ghost" (clicked)="lockVault()">Lock</ui-button>
+            }
+            @if (session.isAdmin()) { <ui-button class="user-menu-item" variant="ghost" href="/hub/admin" label="Account stats · Admin" /> }
             @if (featureMenu.template(); as actions) { <div class="user-menu-feature"><ng-container [ngTemplateOutlet]="actions" /></div> }
-            <button class="btn btn-ghost user-menu-item" type="button" (click)="session.logout()">Sign out</button>
+            <ui-button class="user-menu-item" variant="ghost" (clicked)="session.logout()">Sign out</ui-button>
           </nav>
         }
       </div>
@@ -83,4 +110,38 @@
     </main>
   }
 </div>
+@if (editing(); as edit) {
+  <nav class="phone-dock is-editing" aria-label="Editing" #phoneDock
+    [class.is-covered]="searchOpen()"
+    [class.has-extra]="edit.extras.length">
+    <button type="button" (click)="cancelEditing()">{{ edit.cancelLabel }}</button>
+    @for (extra of edit.extras; track extra.label) {
+      <button type="button" [disabled]="extra.disabled"
+        (click)="commitExtra(extra.control)">{{ extra.label }}</button>
+    }
+    <button class="phone-dock__commit" type="button" [disabled]="edit.commitDisabled"
+      (click)="commitEditing()">{{ edit.commitLabel }}</button>
+  </nav>
+} @else {
+  <nav class="phone-dock" aria-label="Phone" #phoneDock
+    [class.is-covered]="!!switcherApp() || addOpen() || searchOpen()">
+    <a routerLink="/hub" [attr.aria-current]="appName === 'Hub' ? 'page' : null">Hub</a>
+    <button #appsDock type="button" [attr.aria-expanded]="phoneSheet() === 'apps'"
+      aria-controls="app-switcher-menu" (click)="openApps()">Apps</button>
+    <button #addDock type="button" [attr.aria-expanded]="addOpen()"
+      aria-controls="phone-add-menu" (click)="toggleAdd()">Add</button>
+    <button type="button" (click)="openSearch()">Find</button>
+    <button #sectionsDock type="button" [attr.aria-expanded]="phoneSheet() === 'sections'"
+      aria-controls="app-switcher-menu" (click)="openSections()">Sections</button>
+  </nav>
+}
+@if (addOpen()) {
+  <nav id="phone-add-menu" class="phone-add" aria-label="Add" #addMenu>
+    <a routerLink="/travel/trips/new" (click)="closeAdd()">Plan a trip</a>
+    <a routerLink="/media/search" (click)="closeAdd()">Add media</a>
+    <a [routerLink]="transactionHref()" (click)="closeAdd()">Add transaction</a>
+    <a routerLink="/town/clinic" [state]="healthAddState()" (click)="closeAdd()">Record a measurement</a>
+    <a routerLink="/town/gym" [state]="healthAddState()" (click)="closeAdd()">Start or resume a workout</a>
+  </nav>
+}
 <suite-search-dialog [open]="searchOpen()" (closed)="closeSearch()" />

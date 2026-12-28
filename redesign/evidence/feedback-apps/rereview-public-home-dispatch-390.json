@@ -1,0 +1,159 @@
+{
+  "url": "http://127.0.0.1:4210/",
+  "title": "Vivek Panchagnula · Software, infrastructure, and AI",
+  "h1": "Vivek Panchagnula",
+  "text": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nSoftware Engineer · SpaceX · Aug 2025–Present\n\nVivek Panchagnula\n\nSoftware, infrastructure, and AI.\n\nEmail\nGitHub\n(opens in a new tab)\nLinkedIn\n(opens in a new tab)\nAbout\nThe Signal House\n\nFictional cutaway of two mechanical dispatch stations. Not an employer system, and not a live session.\n\nArrow keys step the demonstration. Home resets it.\n\nWest bank\n\n01\n·\n·\n·\n\nAnswering\n\nEast bank\n\nQueue\n\nReady\n\nDispatch 01 sent from West. The brass wheel indexes one tooth.\n\nSend dispatch\nInterrupt East\nSwitch banks\nPrevious\nNext\nReset\nDispatch\n01\nWheel\n01\nWest semaphore\nAnswering\nEast semaphore\nReady\nActive bank\nWest\nSurviving queue\n01 · · ·\n00\nBoth stations ready. This demonstration is fictional.\n01\nDispatch 01 sent from West. The brass wheel indexes one tooth.\nSelected work\nAll work\n→\n\n01\n\nSpaceX · Infrastructure\n\nMulti-region operations infrastructure\n\nLed a multi-region Kubernetes migration supporting production users and global operations.\n\nExplore\n→\n\n02\n\nSpaceX · AI tools\n\nCode review and operations support\n\nBuilt AI code review and operator-reviewed triage tools.\n\nExplore\n→\n\n03\n\nExxonMobil · Applied machine learning\n\nMay–Aug 2025\n\nIterative retrieval and analytics\n\nBuilt retrieval and analytics over 1M+ internal records; later adopted in production.\n\nExplore\n→",
+  "nativeBtn": [],
+  "nativeBtnVisible": [],
+  "nativeBareVisible": [
+    {
+      "tag": "a",
+      "cls": "vivek-nav__logo",
+      "text": "Vivek Panchagnula home",
+      "y": 9
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Home",
+      "y": 62
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Work",
+      "y": 62
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "About",
+      "y": 62
+    },
+    {
+      "tag": "a",
+      "cls": "vivek-nav__workspace",
+      "text": "Workspace",
+      "y": 62
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Encryption demo",
+      "y": 62
+    },
+    {
+      "tag": "button",
+      "cls": "on",
+      "text": "Use the system color theme",
+      "y": 9
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Use light theme",
+      "y": 9
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Use dark theme",
+      "y": 9
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Email",
+      "y": 276
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "GitHub (opens in a new tab)",
+      "y": 276
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "LinkedIn (opens in a new tab)",
+      "y": 276
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "About",
+      "y": 276
+    },
+    {
+      "tag": "button",
+      "cls": "signal-house__primary",
+      "text": "Send dispatch",
+      "y": 651
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Interrupt East",
+      "y": 703
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Switch banks",
+      "y": 703
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Previous",
+      "y": 755
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Next",
+      "y": 755
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Reset",
+      "y": 755
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 0,
+  "uiButtonHosts": [],
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "shortTargets": [],
+  "cut": true,
+  "leaflet": {
+    "container": false,
+    "tiles": 0,
+    "loaded": 0
+  },
+  "fonts": [
+    {
+      "t": "Vivek Panchagnula",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "38px"
+    },
+    {
+      "t": "The Signal House",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Selected work",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

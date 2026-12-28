@@ -1,0 +1,12 @@
+=== writes and production search auth 2026-12-28T01:34:12Z ===
+----- unauth POST vault upsert -----
+HTTP/1.1 401 Unauthorized
+{"detail":"Login required"}
+----- session POST vault upsert without CSRF -----
+HTTP/1.1 403 Forbidden
+{"detail":"Invalid CSRF token"}
+----- session GET records other collection names -----
+200
+----- unauth GET travel trip 1 -----
+200
+{"id":1,"title":"Synthetic journey 0","start_date":"2023-01-01","end_date":"2023-01-06","phase":"past","status":"done","origin_label":null,"notes":null,"counts_as_pto":false,"pto_mode":null,"pto_days"

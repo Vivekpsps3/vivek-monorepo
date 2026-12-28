@@ -1,0 +1,324 @@
+{
+  "url": "http://127.0.0.1:4210/auth/login",
+  "title": "Sign in",
+  "theme": "light",
+  "h1": "Sign in",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Sign in",
+    "box": {
+      "text": "Sign in",
+      "tag": "h1",
+      "cls": "",
+      "top": 64,
+      "bottom": 96,
+      "left": 440,
+      "right": 840,
+      "w": 400,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 400,
+      "scrollH": 34,
+      "clientW": 400,
+      "clientH": 32
+    }
+  },
+  "headings": [
+    {
+      "text": "Sign in",
+      "tag": "h1",
+      "cls": "",
+      "top": 64,
+      "bottom": 96,
+      "left": 440,
+      "right": 840,
+      "w": 400,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 400,
+      "scrollH": 34,
+      "clientW": 400,
+      "clientH": 32,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Sign in",
+      "bg": "rgb(23, 75, 179)",
+      "top": 497,
+      "bottom": 541,
+      "w": 350,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Show password",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 394,
+      "bottom": 438,
+      "h": 44
+    },
+    {
+      "text": "Sign in",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 497,
+      "bottom": 541,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "lastUseful": [
+    {
+      "text": "Create an account",
+      "tag": "a",
+      "x": 465,
+      "y": 553,
+      "w": 350,
+      "h": 44,
+      "top": 553,
+      "bottom": 597,
+      "left": 465,
+      "right": 815,
+      "painted": true,
+      "hit": "Create an account",
+      "sample": {
+        "x": 640,
+        "y": 565
+      }
+    },
+    {
+      "text": "Sign in",
+      "tag": "button",
+      "x": 465,
+      "y": 497,
+      "w": 350,
+      "h": 44,
+      "top": 497,
+      "bottom": 541,
+      "left": 465,
+      "right": 815,
+      "painted": true,
+      "hit": "Sign in",
+      "sample": {
+        "x": 640,
+        "y": 509
+      }
+    },
+    {
+      "text": "",
+      "tag": "p",
+      "x": 465,
+      "y": 453,
+      "w": 350,
+      "h": 20,
+      "top": 453,
+      "bottom": 473,
+      "left": 465,
+      "right": 815,
+      "painted": true,
+      "hit": "P",
+      "sample": {
+        "x": 640,
+        "y": 463
+      }
+    },
+    {
+      "text": "Show password",
+      "tag": "button",
+      "x": 762,
+      "y": 394,
+      "w": 45,
+      "h": 44,
+      "top": 394,
+      "bottom": 438,
+      "left": 762,
+      "right": 807,
+      "painted": true,
+      "hit": "Show",
+      "sample": {
+        "x": 784,
+        "y": 406
+      }
+    },
+    {
+      "text": "Vault passphrase",
+      "tag": "label",
+      "x": 465,
+      "y": 359,
+      "w": 350,
+      "h": 20,
+      "top": 359,
+      "bottom": 379,
+      "left": 465,
+      "right": 815,
+      "painted": true,
+      "hit": "Vault passphrase",
+      "sample": {
+        "x": 640,
+        "y": 369
+      }
+    },
+    {
+      "text": "Use your enrolled username, not your email.",
+      "tag": "p",
+      "x": 465,
+      "y": 327,
+      "w": 350,
+      "h": 20,
+      "top": 327,
+      "bottom": 347,
+      "left": 465,
+      "right": 815,
+      "painted": true,
+      "hit": "Use your enrolled username, not your email.",
+      "sample": {
+        "x": 640,
+        "y": 337
+      }
+    },
+    {
+      "text": "Username",
+      "tag": "label",
+      "x": 465,
+      "y": 241,
+      "w": 350,
+      "h": 20,
+      "top": 241,
+      "bottom": 261,
+      "left": 465,
+      "right": 815,
+      "painted": true,
+      "hit": "Username",
+      "sample": {
+        "x": 640,
+        "y": 251
+      }
+    },
+    {
+      "text": "The vault passphrase starts this session and decrypts Finance records in this browser. Nob",
+      "tag": "p",
+      "x": 440,
+      "y": 136,
+      "w": 400,
+      "h": 72,
+      "top": 136,
+      "bottom": 208,
+      "left": 440,
+      "right": 840,
+      "painted": true,
+      "hit": "The vault passphrase starts this session and decrypts Finance records in this br",
+      "sample": {
+        "x": 640,
+        "y": 148
+      }
+    },
+    {
+      "text": "Enter the username for this account.",
+      "tag": "p",
+      "x": 440,
+      "y": 104,
+      "w": 400,
+      "h": 24,
+      "top": 104,
+      "bottom": 128,
+      "left": 440,
+      "right": 840,
+      "painted": true,
+      "hit": "Enter the username for this account.",
+      "sample": {
+        "x": 640,
+        "y": 116
+      }
+    },
+    {
+      "text": "Account",
+      "tag": "a",
+      "x": 440,
+      "y": 12,
+      "w": 48,
+      "h": 44,
+      "top": 12,
+      "bottom": 56,
+      "left": 440,
+      "right": 488,
+      "painted": true,
+      "hit": "Account",
+      "sample": {
+        "x": 464,
+        "y": 24
+      }
+    }
+  ],
+  "shearedUseful": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 800
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "16px"
+  },
+  "artTitles": [],
+  "libraryCards": [],
+  "buildings": [],
+  "pixelSelected": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [],
+  "discoveries": [],
+  "theater": [],
+  "textHead": "Skip to content\nAccount\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  },
+  "limit": 800
+}

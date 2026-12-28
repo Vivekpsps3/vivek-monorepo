@@ -52,6 +52,7 @@ export class RecoveryRestorePlan {
   readonly total: number;
   readonly conflicts: number;
   readonly unfinished: RestoreStage[];
+  readonly incompatible: RestoreStage[];
   readonly previousCompletion: Partial<RestoreResult> | null;
   staged = false;
   stageId: string | null = null;
@@ -88,7 +89,13 @@ export class RecoveryRestorePlan {
     });
     this.total = chosen.length;
     this.conflicts = this.rows.reduce((sum, row) => sum + row.conflicts, 0);
-    this.unfinished = stages.filter(stage => stage.status === 'pending');
+    const pending = stages.filter(stage => stage.status === 'pending');
+    const current = new Set(snapshot.collections.map(row => row.collection));
+    this.incompatible = pending.filter(stage => {
+      const names = Object.keys(stage.expected_counts);
+      return names.length !== current.size || names.some(name => !current.has(name));
+    });
+    this.unfinished = pending.filter(stage => !this.incompatible.includes(stage));
     this.previousCompletion = stages.find(stage => stage.status === 'committed' && stage.source_hash === hash)?.result ?? null;
     let group: RecoveryRecord[] = [];
     let bytes = 0;
@@ -156,6 +163,8 @@ export class RecoveryRestorePlan {
     await this.run(async (work) => { await observe(this.port.discard(id), work.signal); });
     const index = this.unfinished.findIndex(stage => stage.id === id);
     if (index >= 0) this.unfinished.splice(index, 1);
+    const stale = this.incompatible.findIndex(stage => stage.id === id);
+    if (stale >= 0) this.incompatible.splice(stale, 1);
     if (this.stageId === id) { this.stageId = null; this.staged = false; }
   }
 

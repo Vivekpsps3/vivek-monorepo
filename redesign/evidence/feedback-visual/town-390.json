@@ -1,0 +1,180 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "h1": "Terraria-on-Sea",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Terraria-on-Sea"
+  },
+  "text": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "More in Town",
+    "box": {
+      "top": 1505,
+      "bottom": 1730,
+      "h": 225
+    }
+  },
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 13,
+        "y": 669,
+        "w": 364,
+        "h": 24,
+        "top": 669,
+        "bottom": 693,
+        "left": 13,
+        "right": 377
+      }
+    },
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Clinic\nOpen",
+      "box": {
+        "x": 21,
+        "y": 791,
+        "w": 100,
+        "h": 52,
+        "top": 791,
+        "bottom": 843,
+        "left": 21,
+        "right": 121
+      }
+    },
+    {
+      "text": "Gym\nOpen",
+      "box": {
+        "x": 129,
+        "y": 791,
+        "w": 93,
+        "h": 52,
+        "top": 791,
+        "bottom": 843,
+        "left": 129,
+        "right": 223
+      }
+    },
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "",
+      "action": "Library\nLv 2 · Media",
+      "actionBox": {
+        "x": 21,
+        "y": 671,
+        "w": 120,
+        "h": 52,
+        "top": 671,
+        "bottom": 723,
+        "left": 21,
+        "right": 141
+      }
+    },
+    {
+      "toast": "",
+      "action": "Theater\nMovies",
+      "actionBox": {
+        "x": 149,
+        "y": 671,
+        "w": 115,
+        "h": 52,
+        "top": 671,
+        "bottom": 723,
+        "left": 149,
+        "right": 265
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

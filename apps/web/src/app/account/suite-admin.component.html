@@ -1,7 +1,7 @@
 <div class="desk">
   <header class="desk-bar">
 
-    <p class="desk-title">Admin</p>
+    <h1 class="desk-title">Admin</h1>
   </header>
 
   <main id="admin-main">
@@ -109,7 +109,7 @@
                 @if (canReissue(user)) {
                   <button type="button" (click)="reissue(user)">New enrollment link</button>
                 }
-                <button type="button" (click)="resetUser(user)">Reset finance data</button>
+                <button type="button" (click)="resetUser(user)">Reset vault data</button>
                 <button
                   type="button"
                   class="is-danger"

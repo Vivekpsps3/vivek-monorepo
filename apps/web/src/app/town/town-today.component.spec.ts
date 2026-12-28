@@ -89,7 +89,8 @@ describe('Today panel', () => {
     expect(el.querySelector('ui-skeleton')).toBeNull();
     expect(el.textContent).toContain('Rest days: Forge ✓, Cottage used');
     const button = el.querySelector<HTMLButtonElement>('button')!;
-    expect(button.getAttribute('aria-label')).toBe('Mark Read 20 pages done for today');
+    expect(button.getAttribute('aria-label')).toBe('Check in Read 20 pages');
+    expect(button.textContent).toContain('Check in');
     expect(button.getAttribute('aria-pressed')).toBe('false');
     expect(button.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
     const history = jasmine.createSpy(); fixture.componentInstance.history.subscribe(history);

@@ -18,6 +18,11 @@ async function activate(page: Page, control: ReturnType<Page['locator']>, touch:
   }
 }
 
+function homeAction(page: Page, home: ReturnType<Page['locator']>, name: string) {
+  return page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name, exact: true })
+    .or(home.getByRole('button', { name, exact: true }));
+}
+
 test.describe('Furniture catalog bookmarks', () => {
   test.use({ hasTouch: true });
 
@@ -45,7 +50,7 @@ test.describe('Furniture catalog bookmarks', () => {
       const inventory = home.getByLabel('Add furniture');
       await expect(inventory).toBeFocused();
       await expect(inventory.locator('option[value]:not([value=""])')).toHaveCount(12);
-      await activate(page, home.getByRole('button', { name: 'Cancel editing' }), touch);
+      await activate(page, homeAction(page, home, 'Cancel editing'), touch);
       await expect(decorate).toBeFocused();
 
       await page.goto(`/town/cosmetics?item=oak-seat&part=${part}`);
@@ -72,7 +77,7 @@ test.describe('Furniture catalog bookmarks', () => {
 
       await activate(page, place, touch);
       expect(puts).toEqual([]);
-      const save = home.getByRole('button', { name: 'Save layout', exact: true });
+      const save = homeAction(page, home, 'Save layout');
       await activate(page, save, touch);
       await expect(home.locator('[data-layout-status]')).toHaveText('Layout saved · Revision 1');
       expect(puts).toHaveLength(1);
@@ -107,7 +112,7 @@ test.describe('Furniture catalog bookmarks', () => {
     const headers = { 'X-CSRF-Token': 'synthetic-csrf', Origin: new URL(page.url()).origin };
     const response = await page.request.put('/api/town/layouts/living', { headers, data: { expected_revision: 0, items: other } });
     expect(response.status()).toBe(201);
-    const save = home.getByRole('button', { name: 'Save layout', exact: true });
+    const save = homeAction(page, home, 'Save layout');
     await save.click();
     await home.getByRole('button', { name: 'Reapply my changes' }).click();
     await expect(home.locator('[data-layout-status]')).toHaveText('Review your reapplied changes before saving.');
@@ -164,7 +169,7 @@ test.describe('Furniture catalog bookmarks', () => {
     await activate(page, home.getByRole('button', { name: 'Place Shell stool' }), true);
     const workshop = home.getByRole('link', { name: 'Open Shell stool in Workshop' });
     await expect(workshop).toBeVisible();
-    await expect(home.getByRole('button', { name: 'Save layout' })).toBeDisabled();
+    await expect(homeAction(page, home, 'Save layout')).toBeDisabled();
     await expect(home.getByLabel('Add furniture').locator('option[value="shell-stool"]')).toHaveCount(0);
     await activate(page, workshop, true);
     await expect(page).toHaveURL(/\/town\/workshop\?item=shell-stool$/);

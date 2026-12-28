@@ -1,7 +1,7 @@
 :host {
   display: block;
   max-width: 100%;
-  color: var(--text);
+  color: var(--ink);
 }
 
 .scroll {
@@ -12,8 +12,8 @@
 table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--card-bg);
-  color: var(--text);
+  background: var(--work);
+  color: var(--ink);
 }
 
 caption {
@@ -21,14 +21,14 @@ caption {
   text-align: left;
   font-weight: 700;
   padding-bottom: var(--space-3);
-  color: var(--text);
+  color: var(--ink);
 }
 
 th,
 td {
   text-align: left;
   padding: var(--space-3);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule);
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -53,25 +53,25 @@ tbody button {
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   cursor: pointer;
 }
 
 tbody button:hover,
 tbody button[aria-current="true"] {
-  background: color-mix(in srgb, var(--accent) 8%, var(--card-bg));
-  border-color: var(--border);
+  background: color-mix(in srgb, var(--action) 8%, var(--work));
+  border-color: var(--rule);
 }
 
 tbody button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--action);
   outline-offset: -2px;
 }
 
 .day-state,
 .key-help {
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
   font-size: var(--text-sm);
 }
 
@@ -80,7 +80,7 @@ tbody button:focus-visible {
 }
 
 time {
-  color: var(--text);
+  color: var(--ink);
   font-weight: 600;
 }
 

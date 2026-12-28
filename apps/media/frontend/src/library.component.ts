@@ -105,8 +105,31 @@ function arcadeEntry(search: string): boolean {
       [title]="heading"
       titleId="library-heading"
       [titleTabIndex]="-1"
-      [concealTitle]="true"
     />
+    <nav class="library-kinds" aria-label="Library kinds">
+      <a
+        [routerLink]="['/media/library']"
+        [queryParams]="viewParams('')"
+        [attr.aria-current]="!kind ? 'page' : null"
+        >All items
+        @if (!kind && !selectedWorkVisible()) {
+          <span class="soundings-cut library-cut" aria-hidden="true"></span>
+        }</a
+      >
+      @for (choice of kinds; track choice.value) {
+        @if (choice.value !== "album" && choice.value !== "track") {
+          <a
+            [routerLink]="['/media/library']"
+            [queryParams]="viewParams(choice.value)"
+            [attr.aria-current]="kind === choice.value || (choice.value === 'artist' && (kind === 'album' || kind === 'track')) ? 'page' : null"
+            >{{ choice.value === "artist" ? "Music" : choice.label }}
+            @if ((kind === choice.value || (choice.value === "artist" && (kind === "album" || kind === "track"))) && !selectedWorkVisible()) {
+              <span class="soundings-cut library-cut" aria-hidden="true"></span>
+            }</a
+          >
+        }
+      }
+    </nav>
     @if (collection === "music") {
       <nav class="music-views" aria-label="Music views">
         @for (view of musicViews; track view.kind) {
@@ -121,28 +144,36 @@ function arcadeEntry(search: string): boolean {
     }
     <div class="library-toolbar">
       <form class="library-search" role="search" (ngSubmit)="searchNow()">
-        <label for="library-q" class="visually-hidden"
-          >Search your library</label
-        >
+        <label for="library-q">Search your library</label>
         <input
           id="library-q"
           type="search"
           name="q"
           [(ngModel)]="q"
           (ngModelChange)="searchSoon()"
-          placeholder="Search your library"
           autocomplete="off"
         />
       </form>
-      <button
-        type="button"
-        class="btn"
-        aria-haspopup="dialog"
-        aria-controls="library-filters"
-        (click)="openFilters()"
+      <ui-button
+        variant="secondary"
+        [ariaExpanded]="filtersOpen()"
+        ariaControls="library-filters"
+        (clicked)="openFilters()"
       >
         {{ label }}
-      </button>
+      </ui-button>
+      <a
+        class="library-capture"
+        routerLink="/media/search"
+        [queryParams]="kind ? { kind: kind } : {}"
+        >Search Media</a
+      >
+      <a
+        class="library-capture"
+        routerLink="/media/add"
+        [queryParams]="kind ? { kind: kind } : {}"
+        >Add manually</a
+      >
     </div>
     <ui-dialog
       id="library-filters"
@@ -205,21 +236,16 @@ function arcadeEntry(search: string): boolean {
         }
       </fieldset>
       <div class="button-row">
-        <button
-          type="button"
-          class="btn btn-ghost"
+        <ui-button
+          variant="ghost"
           [disabled]="!count"
-          (click)="clearFilters()"
+          (clicked)="clearFilters()"
         >
           Clear filters
-        </button>
-        <button
-          type="button"
-          class="btn btn-primary"
-          (click)="closeFilters()"
-        >
+        </ui-button>
+        <ui-button variant="primary" (clicked)="closeFilters()">
           Done
-        </button>
+        </ui-button>
       </div>
     </ui-dialog>
     @if (notice()) {
@@ -233,6 +259,7 @@ function arcadeEntry(search: string): boolean {
     }
     @if (loading()) {
       <p role="status">Loading your library…</p>
+      <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
     }
     @if (data(); as library) {
       @if (library.total) {
@@ -329,7 +356,10 @@ function arcadeEntry(search: string): boolean {
         [attr.aria-busy]="refreshing()"
       >
         @for (item of library.items; track item.id) {
-          <section>
+          <section [class.library-selected]="selectedWorkId() === item.id">
+            @if (selectedWorkId() === item.id) {
+              <span class="soundings-cut library-cut" aria-hidden="true"></span>
+            }
             <media-card [item]="item" [source]="source()" />
             @if (item.kind === "artist") {
               <ui-button
@@ -346,6 +376,7 @@ function arcadeEntry(search: string): boolean {
                 <div [id]="'saved-' + item.id" class="saved-children">
                   @if (childrenLoading()) {
                     <p role="status">Loading saved music…</p>
+                    <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
                   }
                   @if (childrenError()) {
                     <p role="alert">{{ childrenError() }}</p>
@@ -438,6 +469,7 @@ export class LibraryComponent {
     { status: "completed", label: "Played" },
   ];
   readonly notice = signal("");
+  readonly selectedWorkId = signal<number | null>(null);
   readonly arcadePlay = signal(arcadeEntry(window.location.search));
   private seen: LibraryView | null = null;
   q = "";
@@ -477,6 +509,11 @@ export class LibraryComponent {
   }
   get collection(): string {
     return collectionKey(this.kind);
+  }
+  selectedWorkVisible(): boolean {
+    if (this.collection !== "all") return false;
+    const id = this.selectedWorkId();
+    return id != null && !!this.data()?.items.some((item) => item.id === id);
   }
   get stateChoices() {
     return statusChoices(this.kind);
@@ -652,6 +689,8 @@ export class LibraryComponent {
     });
   }
   constructor() {
+    const restoredFocus = Number(this.restoredView?.focus);
+    if (Number.isFinite(restoredFocus)) this.selectedWorkId.set(restoredFocus);
     inject(NextEpisodeUndoService).restored$
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe((entryId) => {
@@ -739,6 +778,11 @@ export class LibraryComponent {
             this.notice.set("");
           }
           this.seen = { kind: transition.kind, status: transition.status };
+          if (transition.kindChange) {
+            requestAnimationFrame(() => {
+              if (this.active) document.getElementById("library-heading")?.focus();
+            });
+          }
           const play = p.get("entry") === "play" && transition.kind === "game";
           if (!play && this.arcadePlay()) this.data.set(null);
           this.arcadePlay.set(play);
@@ -1002,6 +1046,10 @@ export class LibraryComponent {
       this.restoredView = null;
       this.restoring = false;
       const heading = this.host.nativeElement.querySelector<HTMLElement>("#library-heading");
+      if (view.focus) {
+        const selected = Number(view.focus);
+        this.selectedWorkId.set(Number.isFinite(selected) ? selected : null);
+      }
       if (view.focus && (document.activeElement === document.body || document.activeElement === heading)) {
         const target = this.host.nativeElement.querySelector<HTMLElement>(`[data-media-item="${view.focus}"]`);
         (target ?? heading)?.focus({ preventScroll: true });

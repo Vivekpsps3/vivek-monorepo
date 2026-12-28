@@ -37,6 +37,7 @@ import {
 import { MediaDrafts } from "./drafts.service";
 import { collectionQuery, type LibraryFilters } from "./library-filters.mjs";
 import { errorCopy, Detail, MediaCard } from "./media.models";
+import { patternIndex, workKey } from "./artwork.mjs";
 
 interface Desk {
   entryId: number;
@@ -158,6 +159,7 @@ interface Desk {
       }
       @if (keepsakeLoading()) {
         <p role="status">Loading completion keepsakes…</p>
+        <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
       }
       @if (keepsakeView().status === "ok") {
         @if (keepsakeView().truncated) {
@@ -213,7 +215,12 @@ interface Desk {
       >
         <div class="book-lead">
           @if (face() === "spine") {
-            <span class="book-cover" aria-hidden="true">
+            <span
+              class="book-cover"
+              aria-hidden="true"
+              [attr.data-pattern]="pattern(item)"
+              data-kind="book"
+            >
               @if (covered(item)) {
                 <img [src]="item.artwork_url" alt="" (error)="markBroken(item.id)" />
               }
@@ -310,6 +317,7 @@ interface Desk {
               }
               @if (open.loading) {
                 <p role="status">Loading the note…</p>
+                <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
               }
               <div class="book-actions">
                 <ui-button variant="ghost" (click)="close()">Close</ui-button>
@@ -546,6 +554,10 @@ export class BookShelfComponent {
 
   covered(item: MediaCard): boolean {
     return Boolean(item.artwork_url) && !this.broken().has(item.id);
+  }
+
+  pattern(item: MediaCard): number {
+    return patternIndex(workKey(item));
   }
 
   busy(id: number): boolean {

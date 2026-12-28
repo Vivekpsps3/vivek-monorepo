@@ -225,7 +225,7 @@ test('a late library response cannot replace Search and a late old-type search c
   await page.route('**/media/api/library?**', async route => { libraryEntered.resolve(); await libraryRelease.promise; await route.fulfill({ json: { items: [], total: 0, offset: 0, limit: 24, has_more: false, continue: [] } }).catch(() => {}); });
   await page.goto('/media/library');
   await libraryEntered.promise;
-  await page.getByRole('navigation', { name: 'Media sections', exact: true }).getByRole('link', { name: 'Search', exact: true }).click();
+  await page.goto('/media/search');
   libraryRelease.resolve();
   await expectSectionHeading(page, 'Search Media');
   const oldEntered = deferred(), oldRelease = deferred();

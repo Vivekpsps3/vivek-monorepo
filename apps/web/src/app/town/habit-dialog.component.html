@@ -1,4 +1,4 @@
-<ui-dialog [open]="true" labelledBy="habit-dialog-title" (closed)="dismiss()">
+<ui-dialog [open]="true" labelledBy="habit-dialog-title" [cutOnLock]="false" (closed)="dismiss()">
   <h3 id="habit-dialog-title">{{ editing() ? 'Edit habit' : 'New habit' }}</h3>
   <form (submit)="save($event)">
     <label for="habit-name">Name</label>

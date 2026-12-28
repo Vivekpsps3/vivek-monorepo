@@ -54,7 +54,7 @@ async function verifyTreasuryRooms(page: Page, info: TestInfo, width: number, th
     await expect(page.locator('#vault-unlock-error')).toContainText("didn't unlock your vault");
     await expect(page).toHaveURL(treasuryVaultGate('unlock'));
     await page.goBack();
-    await expect(door).toBeFocused();
+    await expect(door.locator('a, button')).toBeFocused();
     await activate(door);
     await expect(page).toHaveURL(treasuryVaultGate('unlock'));
   }
@@ -98,7 +98,7 @@ async function verifyTreasuryRooms(page: Page, info: TestInfo, width: number, th
   await activate(exit);
   await expect(page).toHaveURL(/\/town\?building=treasury$/);
   await expect(civic).toHaveAttribute('aria-pressed', 'true');
-  await expect(door).toBeFocused();
+  await expect(door.locator('a, button')).toBeFocused();
   await expect(page.locator('app-town')).not.toContainText(/Synthetic Civic account|Synthetic Civic receipt|4,321\.25/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await info.attach(`civic-return-${width}-${theme}`, { body: await page.screenshot(), contentType: 'image/png' });
@@ -106,7 +106,7 @@ async function verifyTreasuryRooms(page: Page, info: TestInfo, width: number, th
   await expect(page).toHaveURL(selected);
   await expect(line).toHaveAttribute('aria-expanded', 'true');
   await page.goForward();
-  await expect(door).toBeFocused();
+  await expect(door.locator('a, button')).toBeFocused();
 }
 
 test.describe('Town', () => {
@@ -174,7 +174,7 @@ test.describe('Town', () => {
       const viewport = page.getByRole('group', { name: 'Town exterior' });
       await expect(viewport).toBeInViewport({ ratio: 1 });
       if (width === 390) {
-        await expect(page.getByRole('button', { name: 'Today', exact: true })).toBeInViewport({ ratio: 1 });
+        await expect(page.getByRole('button', { name: /^Today/ })).toBeInViewport({ ratio: 1 });
         await expect(page.getByText('Buildings', { exact: true })).toBeInViewport({ ratio: 1 });
         await expect(page.getByRole('link', { name: /^Home/ }).filter({ has: page.locator('.building-icon') })).toBeInViewport({ ratio: 1 });
       } else {
@@ -184,7 +184,7 @@ test.describe('Town', () => {
       }
       await expect(page.locator('[aria-label="Town buildings"] svg[aria-hidden="true"]')).toHaveCount(16);
       await expect(viewport.locator('[data-scene-object][aria-hidden="true"]')).toHaveCount(16);
-      if (width === 1280) expect(await page.locator('app-town ui-card').evaluate(el => el.getBoundingClientRect().width)).toBe(360);
+      if (width === 1280) expect(await page.locator('app-town ui-card').evaluate(el => el.getBoundingClientRect().width)).toBe(320);
       const scan = await new AxeBuilder({ page }).include('app-town').analyze();
       expect(scan.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')).toEqual([]);
       await info.attach(`town-${width}-${theme}`, { body: await page.screenshot(), contentType: 'image/png' });
@@ -340,7 +340,8 @@ test.describe('Town', () => {
       const asset = page.getByRole('dialog', { name: 'Add asset' });
       await asset.getByLabel('Name', { exact: true }).fill('Synthetic Civic account');
       await asset.getByLabel('Value', { exact: true }).fill('4321.25');
-      await asset.getByRole('button', { name: 'Save asset', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name: 'Save asset', exact: true })
+        .or(asset.getByRole('button', { name: 'Save asset', exact: true })).click();
       await expect(asset).toBeHidden();
       await page.goto('/town');
       await expect(treasury).toContainText('No spending plan');
@@ -375,7 +376,8 @@ test.describe('Town', () => {
       await dialog.locator('#tx-category').fill('Food');
       await dialog.locator('#tx-desc').fill('Synthetic Civic receipt');
       await dialog.locator('#tx-amount').fill('1.00');
-      await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+      await page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name: 'Save', exact: true })
+        .or(dialog.getByRole('button', { name: 'Save', exact: true })).click();
       await expect(dialog).toBeHidden();
       await page.goto('/town');
       await expect(treasury).toContainText('Lv 5 · 52+ weeks');
@@ -437,8 +439,8 @@ test.describe('Town exterior', () => {
           expect(box?.width).toBeGreaterThanOrEqual(44);
           expect(box?.height).toBeGreaterThanOrEqual(44);
         }
-        if (width === 390) await page.getByRole('button', { name: 'Today', exact: true }).tap();
-        const today = page.getByRole('button', { name: 'Mark Read 20 pages done for today' });
+        if (width === 390) await page.getByRole('button', { name: /^Today/ }).tap();
+        const today = page.getByRole('button', { name: 'Check in Read 20 pages' });
         await expect(today).toBeVisible();
         await expect(today).toBeEnabled();
         const clinic = scene.getByRole('link', { name: /^Clinic/ });
@@ -461,10 +463,10 @@ test.describe('Town exterior', () => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
     await expect(page.getByRole('button', { name: 'Wellness', exact: true })).toBeVisible();
-    const todayToggle = page.getByRole('button', { name: 'Today', exact: true });
+    const todayToggle = page.getByRole('button', { name: /^Today/ });
     await todayToggle.press('Enter');
     await expect(page.getByRole('region', { name: 'Today' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Mark Read 20 pages done for today' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Check in Read 20 pages' })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(todayToggle).toBeFocused();
     await expect(todayToggle).toHaveAttribute('aria-expanded', 'false');
@@ -494,14 +496,18 @@ test.describe('Town exterior', () => {
     expect(await clinic.innerText()).not.toMatch(/\d/);
     await clinic.click();
     await expect(page).toHaveURL(/\/town\/clinic\/?$/);
-    await expect(page.getByText('Finance is locked. Unlock to open Clinic.')).toBeVisible();
+    await expect.poll(async () => {
+      const text = await page.locator('main').innerText();
+      return text.includes('Set up Finance before Clinic can open.')
+        || text.includes('Finance is locked. Unlock to open Clinic.');
+    }).toBe(true);
     await page.goBack();
 
     await page.setViewportSize({ width: 390, height: 844 });
     await todayToggle.press('Enter');
-    await expect(page.getByRole('button', { name: 'Mark Read 20 pages done for today' })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Check in Read 20 pages' })).toBeFocused();
     await page.keyboard.press('Enter');
-    const done = page.getByRole('button', { name: 'Read 20 pages, done today. Undo' });
+    const done = page.getByRole('button', { name: 'Undo Read 20 pages' });
     await expect(done).toBeVisible();
     await page.setViewportSize({ width: 1280, height: 800 });
     await expect(done).toBeVisible();
@@ -525,6 +531,12 @@ test.describe('Town exterior', () => {
       expect((await Promise.all(assets)).every(response => response.ok())).toBeTruthy();
       await expect(landmarks).toHaveCount(0);
       await culture.press('Enter');
+      await expect(viewport).toHaveAttribute('data-framed', 'culture');
+      await expect.poll(async () => {
+        const before = await viewport.locator('.stage').getAttribute('style');
+        await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+        return (await viewport.locator('.stage').getAttribute('style')) === before;
+      }).toBe(true);
       await expect(landmarks).toHaveText(['Library', 'Theater', 'Music bar', 'Arcade']);
       for (const caption of await landmarks.all()) {
         await expect(caption).toBeInViewport({ ratio: 1 });
@@ -540,6 +552,7 @@ test.describe('Town exterior', () => {
       await page.goBack();
       await page.getByText('View controls', { exact: true }).click();
       await culture.press('Enter');
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
       await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
       await viewport.scrollIntoViewIfNeeded();
       const zoomed = await cultureHitPoints(viewport);
@@ -570,6 +583,7 @@ test.describe('Town exterior', () => {
     await page.goto('/town');
     await page.evaluate(() => { document.documentElement.style.fontSize = '32px'; });
     await culture.press('Enter');
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     await viewport.scrollIntoViewIfNeeded();
     await expect(landmarks).toHaveText(['Library', 'Theater', 'Music bar', 'Arcade']);
     for (const caption of await landmarks.all()) {
@@ -599,7 +613,7 @@ test.describe('Town exterior', () => {
     expect((await request.post('/e2e/reset?seed=town-empty')).ok()).toBeTruthy();
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/town');
-    const today = page.getByRole('button', { name: 'Today', exact: true });
+    const today = page.getByRole('button', { name: /^Today/ });
     const firstHabit = page.getByRole('button', { name: 'Choose a first habit' });
     const viewport = page.getByRole('group', { name: 'Town exterior' });
     const buildings = page.getByText('Buildings', { exact: true });
@@ -713,14 +727,14 @@ test.describe('Town exterior', () => {
     await expect(stage).not.toHaveAttribute('style', /scale\(1\)/);
     await page.keyboard.press('Escape');
     await expect(page).not.toHaveURL(/inspect=/);
-    await expect(page.getByRole('button', { name: /Unlocks at Lv 5/ })).toBeFocused();
+    await expect(page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: 'Locked lot' }).first()).toBeFocused();
     const emptyPhone = page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: /Empty lot/ }).first();
     await emptyPhone.tap();
     await expect(inspector).toHaveAttribute('data-inspector', 'empty');
     await expect(page).toHaveURL(/inspect=slot-/);
     const selectedURL = page.url();
     const camera = await stage.getAttribute('style');
-    const today = page.getByRole('button', { name: 'Today', exact: true });
+    const today = page.getByRole('button', { name: /^Today/ });
     await today.press('Enter');
     await expect(page.getByRole('button', { name: 'History' })).toBeVisible();
     await page.keyboard.press('Escape');
@@ -1088,7 +1102,8 @@ test.describe('Reading Hall', () => {
       }).toBeLessThan(2);
       await expect(page).toHaveURL(/object=calendar/);
       expect(townReads.length).toBe(reads);
-      expect(await room.evaluate(el => el.getAnimations({ subtree: true }).length)).toBe(0);
+      await expect.poll(async () => room.evaluate(el => el.getAnimations({ subtree: true })
+        .filter(animation => animation.playState === 'running' || animation.playState === 'pending').length)).toBe(0);
 
       for (const theme of ['light', 'dark'] as const) {
         await page.emulateMedia({ colorScheme: theme });

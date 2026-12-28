@@ -1,0 +1,41 @@
+{
+  "theme": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "h1": "Now",
+  "cutCount": 1,
+  "name": "media-now-390-dark",
+  "url": "http://127.0.0.1:4210/media",
+  "vw": 390,
+  "vh": 844,
+  "dockTop": 787,
+  "townMap": [],
+  "covers": [],
+  "monthDays": [],
+  "yearGrid": null,
+  "scheduled": [],
+  "notesRow": [],
+  "username": null,
+  "pass": null,
+  "lastLibrary": [],
+  "rating": [],
+  "legend": [],
+  "cuts": [
+    {
+      "text": "",
+      "tag": "span",
+      "cls": "soundings-cut now-cut",
+      "top": 334,
+      "bottom": 345,
+      "left": 16,
+      "right": 26,
+      "w": 10,
+      "h": 11,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "parent": "In progress Nothing in progress. Pick something from your library."
+    }
+  ],
+  "text": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit\n\nHub\nApps\nAdd\nFind\nSections"
+}

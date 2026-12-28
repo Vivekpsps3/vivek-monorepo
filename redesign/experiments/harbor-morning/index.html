@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Morning — disposable redesign experiment</title>
+  <style>
+    :root {
+      --bg: #f7f1e5;
+      --card: #fff9ed;
+      --ink: #182e40;
+      --muted: #5a6c7a;
+      --teal: #126963;
+      --teal-fill: #126963;
+      --on-teal: #f7f1e5;
+      --brass: #b08948;
+      --coral: #b5523a;
+      --line: #d6ccba;
+      --mint: #dce8e4;
+      --night: #101f2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.45 ui-sans-serif, system-ui, sans-serif;
+    }
+    header, main { max-width: 1080px; margin: 0 auto; padding: 20px 20px 0; }
+    .banner {
+      background: var(--mint);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    h1 { font-size: 28px; margin: 18px 0 4px; letter-spacing: -0.02em; }
+    .date { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 20px; }
+    button {
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 0 14px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button.primary { background: var(--teal-fill); color: var(--on-teal); border-color: var(--teal-fill); }
+    .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 18px; }
+    .habit, .row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 10px 0; border-top: 1px solid var(--line);
+    }
+    .habit:first-of-type, .row:first-of-type { border-top: 0; }
+    .check {
+      width: 44px; height: 44px; border-radius: 10px;
+      border: 1px solid var(--teal); background: var(--card); color: var(--teal);
+    }
+    .check[aria-pressed="true"] { background: var(--teal); color: var(--on-teal); }
+    .pixels { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+    .pixels span { aspect-ratio: 1; border-radius: 4px; background: #c5d5cf; }
+    .pixels span.on { background: var(--teal); }
+    .locked { color: var(--muted); }
+    .private { display: none; }
+    body.unlocked .private { display: block; }
+    body.unlocked .locked-note { display: none; }
+    .amount { font-variant-numeric: tabular-nums; font-size: 28px; margin: 0; }
+    footer { max-width: 1080px; margin: 24px auto 40px; padding: 0 20px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="banner">Disposable experiment under redesign/experiments/harbor-morning/. Not shipping UI. Synthetic labels only. Three.js is not used.</p>
+    <p class="date">Friday, December 25</p>
+    <h1>Good morning</h1>
+    <div class="toolbar">
+      <button class="primary" type="button" id="unlock">Unlock private chips</button>
+      <button type="button" id="lock">Lock</button>
+    </div>
+  </header>
+  <main class="grid">
+    <section class="card">
+      <h2>Today</h2>
+      <div class="habit"><div><strong>Read synthetic pages</strong><div class="locked">Forge · 4-day streak</div></div><button class="check" type="button" aria-pressed="true">✓</button></div>
+      <div class="habit"><div><strong>Walk the harbor</strong><div class="locked">Garden · 2-day streak</div></div><button class="check" type="button" aria-pressed="false"></button></div>
+      <div class="habit"><div><strong>Write one page</strong><div class="locked">Study · 1-day streak</div></div><button class="check" type="button" aria-pressed="false"></button></div>
+    </section>
+    <section class="card">
+      <h2>Away now</h2>
+      <p class="row"><span>Kyoto</span><span>Day 2 of 4</span></p>
+      <p class="row"><span>Next transport</span><span>Scheduled 09:40</span></p>
+      <p class="locked">Trip facts stay in Travel. No location tracking.</p>
+    </section>
+    <section class="card">
+      <h2>Yesterday</h2>
+      <p>24 December · Town check-in, one finished chapter, trip day.</p>
+      <div class="pixels" aria-hidden="true">
+        <span></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span></span><span class="on"></span>
+      </div>
+      <p class="locked">Empty days stay unrecorded. Photos and notes do not score.</p>
+    </section>
+    <section class="card">
+      <h2>Private chips</h2>
+      <p class="locked-note locked">Finance is locked. Unlock to see net worth, due bills, and Clinic.</p>
+      <div class="private">
+        <p class="amount">$25,536.00</p>
+        <p class="row"><span>Due soon</span><span>harbor streaming · $15.49</span></p>
+        <p class="row"><span>Clinic</span><span>Last weight logged</span></p>
+        <p class="locked">Lock clears these chips immediately. Town still sees stages and counts only.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Direction only: Harbor Morning composes existing owners. It does not add a store, paint merchants on a locked Hub, or autoplay Town.
+  </footer>
+  <script>
+    const unlock = document.getElementById('unlock');
+    const lock = document.getElementById('lock');
+    unlock.addEventListener('click', () => document.body.classList.add('unlocked'));
+    lock.addEventListener('click', () => document.body.classList.remove('unlocked'));
+    document.querySelectorAll('.check').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+        btn.textContent = on ? '' : '✓';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -19,6 +19,14 @@ export function townSummaryUrl(): string {
   return `${TOWN_SUMMARY_URL}?tz=${encodeURIComponent(tz)}`;
 }
 
+export const TOWN_HABITS_URL = '/api/town/habits';
+
+/** Active habits for Hub check-in. Archived rows stay on the Town history. */
+export function townHabitsUrl(): string {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return `${TOWN_HABITS_URL}?tz=${encodeURIComponent(tz)}&include_archived=0`;
+}
+
 export type HubFetch<T> =
   | { status: 'ok'; body: T }
   | { status: 'unavailable' | 'expired' | 'cancelled' };

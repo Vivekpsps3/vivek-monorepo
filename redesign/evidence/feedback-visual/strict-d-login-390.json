@@ -1,0 +1,240 @@
+{
+  "url": "http://127.0.0.1:4210/auth/login",
+  "title": "Sign in",
+  "theme": "light",
+  "h1": "Sign in",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Sign in",
+    "box": {
+      "text": "Sign in",
+      "tag": "h1",
+      "cls": "",
+      "top": 80,
+      "bottom": 112,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)"
+    }
+  },
+  "headings": [
+    {
+      "text": "Sign in",
+      "tag": "h1",
+      "cls": "",
+      "top": 80,
+      "bottom": 112,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut login-cut",
+      "text": "",
+      "box": {
+        "x": 37,
+        "y": 273,
+        "w": 10,
+        "h": 11,
+        "top": 273,
+        "bottom": 284,
+        "left": 37,
+        "right": 47
+      },
+      "parent": {
+        "tag": "form",
+        "cls": "login-form ng-untouched ng-pristine ng-valid",
+        "text": "Username Use your enrolled username, not your email. Vault passphrase Show Sign in"
+      },
+      "prev": null,
+      "next": {
+        "tag": "ui-input",
+        "cls": "",
+        "text": "Username Use your enrolled username, not your email."
+      },
+      "selectedAncestor": null
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Sign in",
+      "bg": "rgb(23, 75, 179)",
+      "top": 564,
+      "bottom": 608,
+      "w": 316,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Show password",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 449,
+      "bottom": 493,
+      "h": 44
+    },
+    {
+      "text": "Sign in",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 564,
+      "bottom": 608,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [],
+  "navLabels": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 844
+  },
+  "mastheadText": null,
+  "yearGridBox": null,
+  "townMapBox": null,
+  "tripCards": [],
+  "pixelCells": [],
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel1": "#8fddc4",
+    "pixel2": "#4ec9a4",
+    "pixel3": "#1f9a78",
+    "pixel4": "#0d6b54",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)"
+  },
+  "covers": [],
+  "formOrder": [],
+  "lastUseful": [
+    {
+      "text": "Create an account",
+      "tag": "a",
+      "cls": "mode-link",
+      "top": 620,
+      "bottom": 664,
+      "left": 37,
+      "right": 353,
+      "w": 316,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(23, 75, 179)"
+    },
+    {
+      "text": "Sign in",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--md ui-btn--primary",
+      "top": 564,
+      "bottom": 608,
+      "left": 37,
+      "right": 353,
+      "w": 316,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(23, 75, 179)",
+      "color": "rgb(246, 245, 238)"
+    },
+    {
+      "text": "Show",
+      "tag": "button",
+      "cls": "ui-field__password-toggle",
+      "top": 449,
+      "bottom": 493,
+      "left": 300,
+      "right": 345,
+      "w": 45,
+      "h": 44,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "13px",
+      "weight": "600",
+      "line": "19.5px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(80, 97, 106)"
+    },
+    {
+      "text": "Account",
+      "tag": "a",
+      "cls": "brand-lockup",
+      "top": 24,
+      "bottom": 68,
+      "left": 16,
+      "right": 64,
+      "w": 48,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px",
+      "weight": "600",
+      "line": "21px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(80, 97, 106)"
+    }
+  ],
+  "shearedUseful": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "musicBar": [],
+  "arcade": [],
+  "openTownCheckin": [],
+  "comingUp": [],
+  "readings": [],
+  "buildings": [],
+  "libraryRows": [],
+  "textHead": "Skip to content\nAccount\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

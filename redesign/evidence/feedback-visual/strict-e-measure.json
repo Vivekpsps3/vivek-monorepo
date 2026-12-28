@@ -1,0 +1,1133 @@
+{
+  "detail1280": {
+    "save": [
+      {
+        "text": "Save changes",
+        "top": 1125,
+        "bottom": 1169,
+        "h": 44
+      }
+    ],
+    "clear": [
+      {
+        "text": "Clear rating",
+        "top": 640,
+        "bottom": 684,
+        "h": 44
+      }
+    ],
+    "tags": [
+      {
+        "text": "Tags",
+        "top": 708,
+        "bottom": 728,
+        "h": 20
+      }
+    ],
+    "note": [
+      {
+        "text": "Note (optional)",
+        "top": 258,
+        "bottom": 278,
+        "h": 20
+      }
+    ],
+    "progress": [
+      {
+        "text": "Progress",
+        "top": 439,
+        "bottom": 459,
+        "h": 20
+      }
+    ],
+    "rating": [],
+    "scrollH": 1380,
+    "vh": 800
+  },
+  "library1280": {
+    "cards": [
+      {
+        "text": "S Synthetic book 179 book Synthetic book 179 Completed",
+        "top": 469,
+        "bottom": 579,
+        "cover": {
+          "top": 473,
+          "bottom": 557,
+          "w": 56,
+          "h": 84,
+          "text": "S Synthetic book 179"
+        },
+        "title": {
+          "text": "Synthetic book 179",
+          "html": "Synthetic book 179",
+          "wrap": "normal",
+          "wordBreak": "normal"
+        }
+      },
+      {
+        "text": "S Synthetic book 178 book Synthetic book 178 Completed",
+        "top": 579,
+        "bottom": 689,
+        "cover": {
+          "top": 583,
+          "bottom": 667,
+          "w": 56,
+          "h": 84,
+          "text": "S Synthetic book 178"
+        },
+        "title": {
+          "text": "Synthetic book 178",
+          "html": "Synthetic book 178",
+          "wrap": "normal",
+          "wordBreak": "normal"
+        }
+      },
+      {
+        "text": "S Synthetic book 177 book Synthetic book 177 Completed",
+        "top": 689,
+        "bottom": 800,
+        "cover": {
+          "top": 693,
+          "bottom": 777,
+          "w": 56,
+          "h": 84,
+          "text": "S Synthetic book 177"
+        },
+        "title": {
+          "text": "Synthetic book 177",
+          "html": "Synthetic book 177",
+          "wrap": "normal",
+          "wordBreak": "normal"
+        }
+      },
+      {
+        "text": "S Synthetic book 176 book Synthetic book 176 Completed",
+        "top": 800,
+        "bottom": 910,
+        "cover": {
+          "top": 804,
+          "bottom": 888,
+          "w": 56,
+          "h": 84,
+          "text": "S Synthetic book 176"
+        },
+        "title": {
+          "text": "Synthetic book 176",
+          "html": "Synthetic book 176",
+          "wrap": "normal",
+          "wordBreak": "normal"
+        }
+      }
+    ],
+    "last": {
+      "text": "S Synthetic book 176 book Synthetic book 176 Completed",
+      "top": 800,
+      "bottom": 910,
+      "cover": {
+        "top": 804,
+        "bottom": 888,
+        "w": 56,
+        "h": 84,
+        "text": "S Synthetic book 176"
+      },
+      "title": {
+        "text": "Synthetic book 176",
+        "html": "Synthetic book 176",
+        "wrap": "normal",
+        "wordBreak": "normal"
+      }
+    }
+  },
+  "garageSchedule1280": {
+    "url": "http://127.0.0.1:4210/garage",
+    "tireCount": 1,
+    "coming": [
+      {
+        "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+        "top": 232,
+        "bottom": 312,
+        "h": 80
+      }
+    ],
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · UTC\n\nChoose a vehicle."
+  },
+  "pixels1280": {
+    "facts": [
+      {
+        "text": "Town check-in · Synthetic habit 2 Checked in 2026-10-29 Open Town check-in",
+        "top": 686,
+        "bottom": 804,
+        "h": 118
+      },
+      {
+        "text": "Town check-in · Synthetic habit 3 Checked in 2026-10-29 Open Town check-in",
+        "top": 812,
+        "bottom": 930,
+        "h": 118
+      }
+    ],
+    "open": [
+      {
+        "text": "Open Town check-in",
+        "top": 751,
+        "bottom": 795
+      },
+      {
+        "text": "Open Town check-in",
+        "top": 877,
+        "bottom": 921
+      },
+      {
+        "text": "Open Town check-in",
+        "top": 1003,
+        "bottom": 1047
+      },
+      {
+        "text": "Open Town check-in",
+        "top": 1129,
+        "bottom": 1173
+      }
+    ],
+    "more": [
+      {
+        "text": "1 more named records",
+        "top": 632,
+        "bottom": 653
+      }
+    ],
+    "vh": 800
+  },
+  "finance1280": {
+    "nearBottom": [
+      {
+        "text": "Food",
+        "top": 732,
+        "bottom": 776,
+        "tag": "button"
+      },
+      {
+        "text": "Spending rose $⁠18.40 vs Nov 1–27.",
+        "top": 778,
+        "bottom": 796,
+        "tag": "p"
+      }
+    ],
+    "vh": 800
+  },
+  "town1280": {
+    "nearBottom": [
+      {
+        "text": "No spending plan",
+        "top": 720,
+        "bottom": 764,
+        "vis": "visible",
+        "display": "flex"
+      },
+      {
+        "text": "Rest day used this week",
+        "top": 768,
+        "bottom": 792,
+        "vis": "visible",
+        "display": "block"
+      },
+      {
+        "text": "+ New habit",
+        "top": 800,
+        "bottom": 844,
+        "vis": "visible",
+        "display": "flex"
+      },
+      {
+        "text": "History",
+        "top": 800,
+        "bottom": 844,
+        "vis": "visible",
+        "display": "flex"
+      },
+      {
+        "text": "Synthetic habit 2 Lv 5 · 3-day streak",
+        "top": 702,
+        "bottom": 747,
+        "vis": "visible",
+        "display": "list-item"
+      },
+      {
+        "text": "Synthetic habit 2 Lv 5 · 3-day streak",
+        "top": 702,
+        "bottom": 747,
+        "vis": "visible",
+        "display": "flex"
+      },
+      {
+        "text": "Synthetic habit 3 Lv 5 · 4-day streak",
+        "top": 702,
+        "bottom": 747,
+        "vis": "visible",
+        "display": "list-item"
+      },
+      {
+        "text": "Synthetic habit 3 Lv 5 · 4-day streak",
+        "top": 702,
+        "bottom": 747,
+        "vis": "visible",
+        "display": "flex"
+      },
+      {
+        "text": "Synthetic habit 4 Lv 5 · 4-day streak",
+        "top": 749,
+        "bottom": 794,
+        "vis": "visible",
+        "display": "list-item"
+      },
+      {
+        "text": "Synthetic habit 4 Lv 5 · 4-day streak",
+        "top": 749,
+        "bottom": 794,
+        "vis": "visible",
+        "display": "flex"
+      },
+      {
+        "text": "Synthetic habit 5 Lv 5 · 3-day streak",
+        "top": 749,
+        "bottom": 794,
+        "vis": "visible",
+        "display": "list-item"
+      },
+      {
+        "text": "Synthetic habit 5 Lv 5 · 3-day streak",
+        "top": 749,
+        "bottom": 794,
+        "vis": "visible",
+        "display": "flex"
+      }
+    ],
+    "shoreline": {
+      "w": 856,
+      "h": 64,
+      "top": 101
+    },
+    "cut": 0
+  },
+  "town390": {
+    "dockTop": 787,
+    "habits": [
+      {
+        "text": "Today 4 of 6 checked Next: Synthetic habit 1 +",
+        "top": 97,
+        "bottom": 178,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 0Forge4-day streakUndo",
+        "top": 0,
+        "bottom": 0,
+        "hidden": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 1Garden4-day streakCheck in",
+        "top": 0,
+        "bottom": 0,
+        "hidden": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 2Cottage3-day streakUndo",
+        "top": 0,
+        "bottom": 0,
+        "hidden": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 3Forge4-day streakUndo",
+        "top": 0,
+        "bottom": 0,
+        "hidden": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 4Garden4-day streakCheck in",
+        "top": 0,
+        "bottom": 0,
+        "hidden": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 5Cottage3-day streakUndo",
+        "top": 0,
+        "bottom": 0,
+        "hidden": true,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Library",
+        "top": 613,
+        "bottom": 657,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Library",
+        "top": 613,
+        "bottom": 657,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Theater",
+        "top": 613,
+        "bottom": 657,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Theater",
+        "top": 613,
+        "bottom": 657,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 0",
+        "top": 757,
+        "bottom": 803,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 0",
+        "top": 757,
+        "bottom": 803,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 1",
+        "top": 757,
+        "bottom": 803,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 1",
+        "top": 757,
+        "bottom": 803,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 2",
+        "top": 807,
+        "bottom": 853,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 2",
+        "top": 807,
+        "bottom": 853,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 3",
+        "top": 807,
+        "bottom": 853,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 3",
+        "top": 807,
+        "bottom": 853,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 4",
+        "top": 857,
+        "bottom": 903,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 4",
+        "top": 857,
+        "bottom": 903,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 5",
+        "top": 857,
+        "bottom": 903,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 5",
+        "top": 857,
+        "bottom": 903,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic archived habit",
+        "top": 712,
+        "bottom": 758,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic archived habit",
+        "top": 712,
+        "bottom": 758,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Discoveries",
+        "top": 1034,
+        "bottom": 1078,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      }
+    ],
+    "last": [
+      {
+        "text": "Music bar",
+        "top": 661,
+        "bottom": 705,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Music bar",
+        "top": 661,
+        "bottom": 705,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Arcade",
+        "top": 661,
+        "bottom": 705,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Arcade",
+        "top": 661,
+        "bottom": 705,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Clinic",
+        "top": 709,
+        "bottom": 753,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Clinic",
+        "top": 709,
+        "bottom": 753,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Gym",
+        "top": 709,
+        "bottom": 753,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Gym",
+        "top": 709,
+        "bottom": 753,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 0",
+        "top": 757,
+        "bottom": 803,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 0",
+        "top": 757,
+        "bottom": 803,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 1",
+        "top": 757,
+        "bottom": 803,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 1",
+        "top": 757,
+        "bottom": 803,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 2",
+        "top": 807,
+        "bottom": 853,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 2",
+        "top": 807,
+        "bottom": 853,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 3",
+        "top": 807,
+        "bottom": 853,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic habit 3",
+        "top": 807,
+        "bottom": 853,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Discoveries",
+        "top": 659,
+        "bottom": 703,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 703,
+        "bottom": 747,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 703,
+        "bottom": 747,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 703,
+        "bottom": 747,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 703,
+        "bottom": 747,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 751,
+        "bottom": 795,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 751,
+        "bottom": 795,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 751,
+        "bottom": 795,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 751,
+        "bottom": 795,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 799,
+        "bottom": 843,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 799,
+        "bottom": 843,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 799,
+        "bottom": 843,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "",
+        "top": 799,
+        "bottom": 843,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic archived habit",
+        "top": 712,
+        "bottom": 758,
+        "hidden": false,
+        "display": "list-item",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Synthetic archived habit",
+        "top": 712,
+        "bottom": 758,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Town",
+        "top": 839,
+        "bottom": 868,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Hub",
+        "top": 788,
+        "bottom": 844,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Apps",
+        "top": 788,
+        "bottom": 844,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Add",
+        "top": 788,
+        "bottom": 844,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Find",
+        "top": 788,
+        "bottom": 844,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "text": "Sections",
+        "top": 788,
+        "bottom": 844,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      }
+    ]
+  },
+  "detail390": {
+    "dockTop": 787,
+    "rating": [
+      {
+        "text": "0 out of 10",
+        "top": 816,
+        "bottom": 860,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "0.5 out of 10",
+        "top": 816,
+        "bottom": 860,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "1 out of 10",
+        "top": 816,
+        "bottom": 860,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "1.5 out of 10",
+        "top": 816,
+        "bottom": 860,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "2 out of 10",
+        "top": 816,
+        "bottom": 860,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "2.5 out of 10",
+        "top": 816,
+        "bottom": 860,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "3 out of 10",
+        "top": 864,
+        "bottom": 908,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "3.5 out of 10",
+        "top": 864,
+        "bottom": 908,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "4 out of 10",
+        "top": 864,
+        "bottom": 908,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "4.5 out of 10",
+        "top": 864,
+        "bottom": 908,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "5 out of 10",
+        "top": 864,
+        "bottom": 908,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "5.5 out of 10",
+        "top": 864,
+        "bottom": 908,
+        "display": "block",
+        "visibility": "visible"
+      }
+    ],
+    "unit": [
+      {
+        "text": "Your book",
+        "top": 469,
+        "bottom": 493,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "Progress",
+        "top": 505,
+        "bottom": 525,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "Unit",
+        "top": 627,
+        "bottom": 647,
+        "display": "block",
+        "visibility": "visible"
+      },
+      {
+        "text": "No unit Pages Percent Hours",
+        "top": 659,
+        "bottom": 709,
+        "display": "block",
+        "visibility": "visible"
+      }
+    ]
+  },
+  "plan390": {
+    "dock": {
+      "label": "Editing",
+      "top": 771,
+      "bottom": 844,
+      "text": ""
+    },
+    "nearBottom": [
+      {
+        "text": "Trip: Your next trip",
+        "top": 675,
+        "bottom": 699
+      },
+      {
+        "text": "",
+        "top": 756,
+        "bottom": 776
+      },
+      {
+        "text": "",
+        "top": 842,
+        "bottom": 862
+      },
+      {
+        "text": "Time off",
+        "top": 756,
+        "bottom": 780
+      },
+      {
+        "text": "Count selected dates as PTO",
+        "top": 786,
+        "bottom": 830
+      },
+      {
+        "text": "Weekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dat",
+        "top": 838,
+        "bottom": 901
+      },
+      {
+        "text": "Cancel",
+        "top": 780,
+        "bottom": 836
+      },
+      {
+        "text": "Save draft",
+        "top": 780,
+        "bottom": 836
+      },
+      {
+        "text": "Save trip",
+        "top": 780,
+        "bottom": 836
+      }
+    ]
+  },
+  "garage390": {
+    "dockTop": 787,
+    "archive": [],
+    "tireCount": 2
+  },
+  "library390": {
+    "cards": [
+      {
+        "text": "S Synthetic book 179 book Synthetic book 179 Completed",
+        "top": 456,
+        "bottom": 566
+      },
+      {
+        "text": "S Synthetic book 178 book Synthetic book 178 Completed",
+        "top": 566,
+        "bottom": 676
+      },
+      {
+        "text": "S Synthetic book 177 book Synthetic book 177 Completed",
+        "top": 676,
+        "bottom": 787
+      },
+      {
+        "text": "S Synthetic book 176 book Synthetic book 176 Completed",
+        "top": 787,
+        "bottom": 897
+      },
+      {
+        "text": "S Synthetic book 175 book Synthetic book 175 Completed",
+        "top": 897,
+        "bottom": 1007
+      }
+    ],
+    "cut": {
+      "w": 10,
+      "h": 11,
+      "top": 196
+    }
+  },
+  "settings390": {
+    "notes": [
+      {
+        "text": "Notes Not connected",
+        "top": 725,
+        "bottom": 774
+      },
+      {
+        "text": "Notes Not connected",
+        "top": 725,
+        "bottom": 773
+      }
+    ],
+    "cut": 0
+  },
+  "hub390": {
+    "h1": "Thursday, October 29",
+    "free": [
+      {
+        "text": "Nothing scheduled through Saturday",
+        "top": 753,
+        "bottom": 785
+      }
+    ],
+    "plan": [
+      {
+        "top": 0,
+        "bottom": 0
+      },
+      {
+        "top": 693,
+        "bottom": 737
+      }
+    ]
+  }
+}

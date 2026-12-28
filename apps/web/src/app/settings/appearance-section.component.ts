@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, effect, OnInit, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ThemeService, UiButtonComponent, UiCardComponent, type ThemeChoice } from '@vivek/ui';
+import { ThemeService, UiButtonComponent, UiCardComponent, UiDataTableComponent, UiInputComponent, type ThemeChoice } from '@vivek/ui';
 import { SceneAppearanceService } from '../platform/scene-appearance.service';
 import type { SeasonChoice } from '../platform/scene-appearance';
 
 @Component({
   selector: 'app-appearance-section',
   standalone: true,
-  imports: [UiButtonComponent, UiCardComponent],
+  imports: [UiButtonComponent, UiCardComponent, UiDataTableComponent, UiInputComponent],
   templateUrl: './appearance-section.component.html',
   styleUrl: './appearance-section.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,6 +22,7 @@ export class AppearanceSectionComponent implements OnInit {
   readonly theme = inject(ThemeService);
   readonly scene = inject(SceneAppearanceService);
   readonly notice = signal('');
+  readonly sampleField = 'Ruled row';
   readonly choices: { value: ThemeChoice; label: string; preview: ThemeChoice | null }[] = [
     { value: 'system', label: 'System', preview: null },
     { value: 'light', label: 'Light', preview: 'light' },

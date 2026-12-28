@@ -1,4 +1,4 @@
-import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { distinctUntilChanged, map } from 'rxjs';
 import { SessionService } from './session.service';
@@ -45,6 +45,7 @@ export class SceneAppearanceService {
       takeUntilDestroyed(),
     ).subscribe(ownerId => this.useOwner(ownerId));
     this.listenForReducedMotion();
+    this.publishDocumentMotion();
     if (typeof document !== 'undefined') {
       const onVisible = (): void => {
         if (document.visibilityState === 'visible') this.at.set(new Date());
@@ -120,6 +121,19 @@ export class SceneAppearanceService {
     const onChange = (): void => this.systemReduced.set(query.matches);
     query.addEventListener?.('change', onChange);
     this.destroyRef.onDestroy(() => query.removeEventListener?.('change', onChange));
+  }
+
+  /**
+   * Publishes the existing Town/game motion preference on the document.
+   * System prefers-reduced-motion still applies through CSS with or without this attribute.
+   */
+  private publishDocumentMotion(): void {
+    if (typeof document === 'undefined') return;
+    effect(() => {
+      if (this.reduced()) document.documentElement.setAttribute('data-motion', 'reduce');
+      else document.documentElement.removeAttribute('data-motion');
+    });
+    this.destroyRef.onDestroy(() => document.documentElement.removeAttribute('data-motion'));
   }
 
   private useOwner(ownerId: number | null): void {

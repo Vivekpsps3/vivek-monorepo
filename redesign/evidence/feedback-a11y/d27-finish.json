@@ -1,0 +1,124 @@
+{
+  "startedAt": "2026-12-27T04:07:28.132Z",
+  "display": "",
+  "garage": {
+    "390-addCount": 0,
+    "390-body": "Skip to content V Garage synthetic Garage 2 vehicles Add vehicle Vehicles past Strict G03 hatch Miles · USD · America/Los_Angeles · Tire rotation later Synthetic wagon Miles · USD · America/Los_Angeles · Tire rotation Choose a vehicle. Hub ",
+    "1280-addCount": 0,
+    "1280-body": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Settings Add Lock synthetic Garage 2 vehicles Add vehicle Vehicles past Strict G03 hatch Miles · USD · America/Los_Angeles · Tire rotation later Synthetic wagon Miles · US"
+  },
+  "travel": {
+    "manual390": {
+      "url": "http://127.0.0.1:4210/travel/trips/new",
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "label": "Phone",
+        "editing": false,
+        "display": "grid"
+      },
+      "buttons": [],
+      "fields": []
+    },
+    "manual1280": {
+      "buttons": []
+    }
+  },
+  "media": {
+    "library390": "Skip to content V Media synthetic Now Library Discover Calendar Library All items Movies Series Books Games Music Search your library Filters Search Media Add manually 180 saved items S Synthetic book 179 book Synthetic book 179 Completed S",
+    "addCount": 1,
+    "dialog": {
+      "open": false,
+      "url": "http://127.0.0.1:4210/media/library"
+    },
+    "return": {
+      "focus": "Skip to contentVHubHealthFinanceTravelMediaTownPix",
+      "dialogOpen": false,
+      "returned": true
+    }
+  },
+  "pixels": {
+    "month390": {
+      "count": 62,
+      "measured": [
+        {
+          "name": "Thursday, Oct 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Friday, Oct 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Saturday, Oct 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Sunday, Oct 4, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Monday, Oct 5, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Tuesday, Oct 6, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Wednesday, Oct 7, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Thursday, Oct 8, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Friday, Oct 9, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "name": "Saturday, Oct 10, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        }
+      ],
+      "snippet": "Skip to content V Pixels synthetic Pixels Day Year Life Photos Birthday 2026 View as table Find a date Show day Active days 308 Longest run 302 Trip days 33 Budget kept no plan Activity By app Month view January February"
+    }
+  },
+  "clinic": {
+    "dialog390Names": [
+      {
+        "id": "health-measured-on",
+        "required": true,
+        "accName": "Measured on",
+        "visible": "Measured on"
+      },
+      {
+        "id": "health-weight",
+        "required": true,
+        "accName": "Weight (lb)",
+        "visible": "Weight (lb)"
+      }
+    ]
+  },
+  "finance": {},
+  "zoom200": {},
+  "keyboard": {},
+  "reducedMotion": {},
+  "dark": {},
+  "ariaExpanded": {},
+  "contrast11": {},
+  "errors": [
+    "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Cancel', exact: true }).first()\n    - locator resolved to <button type=\"button\" _ngcontent-ng-c931136323=\"\" class=\"ui-btn ui-btn--md ui-btn--secondary\">Cancel</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <app-health-entry-dialog _nghost-ng-c3594157668=\"\" _ngcontent-ng-c3118853868=\"\">…</app-health-entry-dialog> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <app-health-entry-dialog _nghost-ng-c3594157668=\"\" _ngcontent-ng-c3118853868=\"\">…</app-health-entry-dialog> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <app-health-entry-dialog _nghost-ng-c3594157668=\"\" _ngcontent-ng-c3118853868=\"\">…</app-health-entry-dialog> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-a11y/d27-finish.mjs:263:75"
+  ],
+  "updatedAt": "2026-12-27T04:08:45.634Z"
+}

@@ -77,6 +77,17 @@ function town(kind: 'unfounded' | 'founded' | 'rich'): TownResponse {
   };
 }
 
+function buildingControl(el: HTMLElement, id: string): HTMLElement {
+  const host = el.querySelector(`[data-building="${id}"]`);
+  const found = host?.matches('a, button') ? host : host?.querySelector('a, button');
+  if (!(found instanceof HTMLElement)) throw new Error(`missing ${id}`);
+  return found;
+}
+function buildingHref(host: HTMLElement): string | null {
+  const link = host.matches('a') ? host : host.querySelector('a');
+  return link?.getAttribute('href') ?? null;
+}
+
 function faces(kind: 'unfounded' | 'founded' | 'rich', health: ExteriorHealth = { state: 'locked' }): readonly ExteriorBuilding[] {
   return exteriorBuildings({
     data: town(kind),
@@ -118,6 +129,7 @@ describe('Town exterior model', () => {
     expect(byId(faces('unfounded'), 'slot-0').name).toBe('Empty lot');
     expect(byId(faces('unfounded'), 'slot-3').control).toBe('locked');
     expect(byId(faces('rich'), 'slot-0').name).toBe('Read 20 pages');
+    expect(byId(faces('rich'), 'slot-0').awning).toBeFalse();
     const reversed = town('rich');
     const walk = { ...habit('Walk 30 minutes'), id: 8, slot: 2, building_style: 'garden' as const };
     const odd = { ...habit('Odd'), building_style: 'castle' as Habit['building_style'] };
@@ -270,9 +282,14 @@ describe('Town exterior scene', () => {
   }
 
   function control(el: HTMLElement, name: string): HTMLButtonElement {
-    const found = [...el.querySelectorAll('button')].find(item => item.textContent?.trim() === name);
+    const found = [...el.querySelectorAll('button')].find(item => item.textContent?.trim() === name)
+      ?? [...el.querySelectorAll('ui-button')].find(item => item.textContent?.trim() === name)?.querySelector('button');
     if (!(found instanceof HTMLButtonElement)) throw new Error(`missing ${name}`);
     return found;
+  }
+  function innerControl(host: HTMLElement): HTMLElement {
+    const found = host.matches('a, button') ? host : host.querySelector('a, button');
+    return found instanceof HTMLElement ? found : host;
   }
 
   function stage(el: HTMLElement): string {
@@ -300,21 +317,21 @@ describe('Town exterior scene', () => {
       expect(district.getAttribute('aria-pressed')).toBe('false');
       expect(district.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
     }
-    const clinic = el.querySelector('[data-building="clinic"]') as HTMLAnchorElement;
+    const clinic = buildingControl(el, 'clinic') as HTMLAnchorElement;
     expect(clinic.textContent).toContain('Health locked');
     expect(clinic.textContent).not.toMatch(/\d/);
     expect(clinic.querySelector('.building-icon')?.getAttribute('data-stage')).toBe('locked');
-    expect(clinic.getAttribute('href')).toBe('/town/clinic');
+    expect(buildingHref(clinic)).toBe('/town/clinic');
     fixture.componentRef.setInput('health', { state: 'ready', clinic: 2, gym: 1 });
     fixture.detectChanges();
     expect(clinic.textContent).toContain('Open');
     expect(clinic.querySelector('.building-icon')?.getAttribute('data-stage')).toBe('2');
-    expect((el.querySelector('[data-building="gym"]') as HTMLAnchorElement).getAttribute('href')).toBe('/town/gym');
+    expect(buildingHref(buildingControl(el, 'gym'))).toBe('/town/gym');
     fixture.componentRef.setInput('health', { state: 'unavailable' });
     fixture.detectChanges();
     expect(clinic.textContent).toContain('Unavailable');
     expect(clinic.querySelector('.building-icon')?.getAttribute('data-stage')).toBe('1');
-    expect(clinic.getAttribute('href')).toBe('/town/clinic');
+    expect(buildingHref(clinic)).toBe('/town/clinic');
     expect(clinic.textContent).not.toMatch(/\d/);
   });
 
@@ -327,16 +344,21 @@ describe('Town exterior scene', () => {
     fixture.componentInstance.openHabit.subscribe(event => opened.push(event));
     const items = faces('founded');
     const painted = spyOn(document, 'elementFromPoint');
-    painted.and.returnValue(el.querySelector('[data-scene-object="library"] .landmark use'));
+    const stack = spyOn(document, 'elementsFromPoint');
+    const libraryPaint = el.querySelector('[data-scene-object="library"] .landmark use');
+    painted.and.returnValue(libraryPaint);
+    stack.and.returnValue(libraryPaint ? [libraryPaint] : []);
     const library = at(viewport, byId(items, 'library'));
     viewport.dispatchEvent(pointer('pointerdown', library.x, library.y));
     const libraryUp = pointer('pointerup', library.x, library.y);
     viewport.dispatchEvent(libraryUp);
     expect(navigate).toHaveBeenCalledWith(['/town/library'], { queryParams: undefined, state: undefined });
-    expect(painted).toHaveBeenCalledWith(libraryUp.clientX, libraryUp.clientY);
+    expect(stack).toHaveBeenCalledWith(libraryUp.clientX, libraryUp.clientY);
     expect(opened).toEqual([]);
 
-    painted.and.returnValue(el.querySelector('[data-scene-object="slot-5"] .landmark use'));
+    const slotPaint = el.querySelector('[data-scene-object="slot-5"] .landmark use');
+    painted.and.returnValue(slotPaint);
+    stack.and.returnValue(slotPaint ? [slotPaint] : []);
     const locked = at(viewport, byId(items, 'slot-5'));
     viewport.dispatchEvent(pointer('pointerdown', locked.x, locked.y));
     viewport.dispatchEvent(pointer('pointerup', locked.x, locked.y));
@@ -348,7 +370,7 @@ describe('Town exterior scene', () => {
     expect(el.querySelector('[data-inspector]')?.getAttribute('data-inspector')).toBe('locked');
     expect(el.textContent).toContain('Nothing can be built here yet.');
     expect([...el.querySelectorAll('button')].some(button => button.textContent?.trim() === 'Build here')).toBeFalse();
-    (el.querySelector('[data-building="slot-0"]') as HTMLButtonElement).click();
+    buildingControl(el, 'slot-0').click();
     fixture.detectChanges();
     expect(opened).toEqual([]);
     expect(el.querySelector('[data-inspector]')?.getAttribute('data-inspector')).toBe('empty');
@@ -357,6 +379,7 @@ describe('Town exterior scene', () => {
 
     navigate.calls.reset();
     painted.calls.reset();
+    stack.calls.reset();
     const origin = stage(el);
     control(el, 'Zoom in').click();
     fixture.detectChanges();
@@ -378,8 +401,41 @@ describe('Town exterior scene', () => {
     viewport.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerId: 1 }));
     fixture.detectChanges();
     expect(stage(el)).toBe(dragged);
-    expect(painted).not.toHaveBeenCalled();
+    expect(stack).not.toHaveBeenCalled();
     expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('leaves the town when a tap misses every painted building', () => {
+    const router = TestBed.inject(Router);
+    const navigate = spyOn(router, 'navigate').and.resolveTo(true);
+    const { viewport } = render(town('founded'));
+    const items = faces('founded');
+    spyOn(document, 'elementFromPoint').and.returnValue(viewport);
+    spyOn(document, 'elementsFromPoint').and.returnValue([viewport]);
+    const library = at(viewport, byId(items, 'library'));
+    viewport.dispatchEvent(pointer('pointerdown', library.x, library.y));
+    viewport.dispatchEvent(pointer('pointerup', library.x, library.y));
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('falls back to building geometry when painted hit testing is unavailable', () => {
+    const router = TestBed.inject(Router);
+    const navigate = spyOn(router, 'navigate').and.resolveTo(true);
+    const { viewport } = render(town('founded'));
+    const items = faces('founded');
+    const fromPoint = document.elementFromPoint;
+    const fromStack = document.elementsFromPoint;
+    Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: undefined });
+    Object.defineProperty(document, 'elementsFromPoint', { configurable: true, value: undefined });
+    try {
+      const library = at(viewport, byId(items, 'library'));
+      viewport.dispatchEvent(pointer('pointerdown', library.x, library.y));
+      viewport.dispatchEvent(pointer('pointerup', library.x, library.y));
+      expect(navigate).toHaveBeenCalledWith(['/town/library'], { queryParams: undefined, state: undefined });
+    } finally {
+      Object.defineProperty(document, 'elementFromPoint', { configurable: true, writable: true, value: fromPoint });
+      Object.defineProperty(document, 'elementsFromPoint', { configurable: true, writable: true, value: fromStack });
+    }
   });
 
   it('opens a discovery from the scene and leaves the sixteen buildings alone', () => {
@@ -391,13 +447,18 @@ describe('Town exterior scene', () => {
     expect(viewport.querySelectorAll('[data-discovery]').length).toBe(12);
     expect(el.querySelectorAll('[aria-label="Town discoveries"] a').length).toBe(12);
     const painted = spyOn(document, 'elementFromPoint');
-    painted.and.returnValue(viewport.querySelector('[data-discovery="ferry-bell"] .spot'));
+    const stack = spyOn(document, 'elementsFromPoint');
+    const bell = viewport.querySelector('[data-discovery="ferry-bell"] .spot');
+    painted.and.returnValue(bell);
+    stack.and.returnValue(bell ? [bell] : []);
     const rect = viewport.getBoundingClientRect();
     viewport.dispatchEvent(pointer('pointerdown', rect.left + 24, rect.top + 24));
     viewport.dispatchEvent(pointer('pointerup', rect.left + 24, rect.top + 24));
     expect(navigate).toHaveBeenCalledWith(['/town/discoveries'], { queryParams: { object: 'ferry-bell' } });
     navigate.calls.reset();
-    painted.and.returnValue(el.querySelector('[data-scene-object="library"] .landmark use'));
+    const libraryPaint = el.querySelector('[data-scene-object="library"] .landmark use');
+    painted.and.returnValue(libraryPaint);
+    stack.and.returnValue(libraryPaint ? [libraryPaint] : []);
     viewport.dispatchEvent(pointer('pointerdown', rect.left + 40, rect.top + 40));
     viewport.dispatchEvent(pointer('pointerup', rect.left + 40, rect.top + 40));
     expect(navigate).toHaveBeenCalledWith(['/town/library'], { queryParams: undefined, state: undefined });
@@ -444,8 +505,8 @@ describe('Town exterior scene', () => {
       return Promise.resolve(true);
     });
     const { fixture, el } = render(town('founded'));
-    const slot = el.querySelector('[data-building="slot-3"]') as HTMLButtonElement;
-    expect(slot.getAttribute('aria-current')).toBe('true');
+    const slot = buildingControl(el, 'slot-3');
+    expect(innerControl(slot).getAttribute('aria-current')).toBe('true');
     expect(el.querySelector('[data-inspector]')?.getAttribute('data-inspector')).toBe('locked');
     expect(el.textContent).toContain('Unlocks at level 5');
     expect([...el.querySelectorAll('button')].some(button => button.textContent?.trim() === 'Build here')).toBeFalse();
@@ -454,7 +515,7 @@ describe('Town exterior scene', () => {
     expect(navigate).toHaveBeenCalledWith([], jasmine.objectContaining({
       queryParams: { inspect: null }, replaceUrl: true,
     }));
-    expect(el.querySelector('[data-building="slot-3"]')?.getAttribute('aria-current')).toBeNull();
+    expect(innerControl(buildingControl(el, 'slot-3')).getAttribute('aria-current')).toBeNull();
     expect(el.querySelector('[data-inspector]')?.getAttribute('data-inspector')).toBe('empty');
   });
 
@@ -471,7 +532,8 @@ describe('Town exterior scene', () => {
     }];
     fixture.componentRef.setInput('data', data);
     fixture.detectChanges();
-    const archived = el.querySelector('[data-archived="11"]') as HTMLButtonElement;
+    const archivedHost = el.querySelector('[data-archived="11"]');
+    const archived = (archivedHost?.matches('button') ? archivedHost : archivedHost?.querySelector('button')) as HTMLButtonElement;
     archived.focus();
     archived.click();
     fixture.detectChanges();
@@ -480,7 +542,7 @@ describe('Town exterior scene', () => {
     control(el, 'Open history').click();
     expect(history).toEqual([true]);
     expect(opened).toEqual([]);
-    (el.querySelector('[data-building="slot-5"]') as HTMLButtonElement).click();
+    buildingControl(el, 'slot-5').click();
     fixture.detectChanges();
     expect(el.querySelector('[data-inspector]')?.getAttribute('data-inspector')).toBe('locked');
     expect([...el.querySelectorAll('button')].some(button => button.textContent?.trim() === 'Build here')).toBeFalse();
@@ -509,6 +571,8 @@ describe('Town exterior scene', () => {
     const viewport = el.querySelector('.viewport') as HTMLElement;
     expect(viewport.getAttribute('data-season')).toBe('spring');
     expect(viewport.getAttribute('data-day')).toBe('day');
+    expect(viewport.getAttribute('data-light')).toBe('evening');
+    expect(el.querySelector('.exterior')?.getAttribute('data-light')).toBe('evening');
     expect(viewport.getAttribute('data-weather')).toBe('rain');
     expect(el.querySelector('[data-scene-presentation]')?.textContent).toContain('Blossoms along the garden path');
     expect(el.textContent).toContain('Presentation only');
@@ -516,6 +580,7 @@ describe('Town exterior scene', () => {
     fixture.detectChanges();
     expect(viewport.getAttribute('data-season')).toBe('summer');
     expect(viewport.getAttribute('data-day')).toBe('night');
+    expect(viewport.getAttribute('data-light')).toBe('night');
     expect(localStorage.getItem(scenePreferenceKey(7))).toBeNull();
     service.preview({ season: 'winter' });
     fixture.detectChanges();
@@ -679,6 +744,19 @@ describe('Town scene ambience work', () => {
     expect(el.querySelector('[data-building="home"]')).not.toBeNull();
   });
 
+  it('puts the cut on the inspected building and not on the Buildings heading', async () => {
+    const fixture = await shown(false);
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.building-picker summary')?.textContent?.trim()).toBe('Buildings');
+    expect(el.querySelector('.building-picker summary .soundings-cut')).toBeNull();
+    expect(el.querySelectorAll('.soundings-cut').length).toBe(0);
+    buildingControl(el, 'slot-0').click();
+    fixture.detectChanges();
+    expect(el.querySelector('[data-building="slot-0"]')?.closest('li')?.querySelector('.soundings-cut')).not.toBeNull();
+    expect(el.querySelectorAll('.soundings-cut').length).toBe(1);
+    expect(el.querySelector('.building-picker summary .soundings-cut')).toBeNull();
+  });
+
   it('hides decoration without removing a building or its action', async () => {
     localStorage.setItem(scenePreferenceKey(7), JSON.stringify({
       season: 'winter', sound: false, volume: 0.4, motion: 'system', decoration: false,
@@ -691,8 +769,8 @@ describe('Town scene ambience work', () => {
     expect(viewport.getAttribute('data-decoration')).toBe('off');
     expect(viewport.getAttribute('data-ambience')).toBe('still');
     expect(getComputedStyle(el.querySelector('.idle-mark')!).display).toBe('none');
-    const home = el.querySelector('[data-building="home"]') as HTMLAnchorElement;
+    const home = buildingControl(el, 'home') as HTMLAnchorElement;
     expect(home.textContent).toContain('Home');
-    expect(home.getAttribute('href') || home.getAttribute('ng-reflect-router-link')).toContain('/town/home/living');
+    expect(buildingHref(home) || home.getAttribute('ng-reflect-router-link')).toContain('/town/home/living');
   });
 });

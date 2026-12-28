@@ -1,0 +1,509 @@
+{
+  "capturedAt": "2026-12-26T01:46:48.822Z",
+  "unlock": {
+    "state": "unlock",
+    "url": "http://127.0.0.1:4210/finance/vault/unlock?next=%2Ffinance",
+    "heading": [
+      " Unlock your vault "
+    ],
+    "after": "http://127.0.0.1:4210/finance"
+  },
+  "financeWait": {
+    "ok": false,
+    "ms": 45268,
+    "snippet": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "screens": [
+    {
+      "name": "rereview-vault-unlock-1280",
+      "url": "http://127.0.0.1:4210/finance/vault/unlock?next=%2Ffinance",
+      "h1": "Unlock your vault",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": null,
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 1,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nsynthetic\nUnlock your vault\n\nSigned in as synthetic. This session is still open. Not you? Sign out\n\nFinance is locked in this browser. The vault passphrase decrypts your records here. It does not start a new session.\n\nVault passphrase\nShow\n\nYour passphrase decrypts your data in this browser. It's never sent to the server.\n\nUn"
+    },
+    {
+      "name": "rereview-finance-unlock-ready-1280",
+      "url": "http://127.0.0.1:4210/finance",
+      "h1": "Home",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": null,
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [
+        "Dec 1, in 0, spent 0",
+        "Dec 2, in 0, spent 0",
+        "Dec 3, in 0, spent 0",
+        "Dec 4, in 0, spent 0",
+        "Dec 5, in 0, spent 0",
+        "Dec 6, in 0, spent 0",
+        "Dec 7, in 0, spent 0",
+        "Dec 8, in 0, spent 0",
+        "Dec 9, in 0, spent 0",
+        "Dec 10, in 0, spent 0",
+        "Dec 11, in 0, spent 0",
+        "Dec 12, in 0, spent 0",
+        "Dec 13, in 0, spent 0",
+        "Dec 14, in 0, spent 0",
+        "Dec 15, in 0, spent 0",
+        "Dec 16, in 0, spent 0",
+        "Dec 17, in 0, spent 0",
+        "Dec 18, in 0, spent 0",
+        "Dec 19, in 0, spent 0",
+        "Dec 20, in 0, spent 0"
+      ],
+      "toastCovered": [],
+      "vermilion": 1,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth. Manual assets plus available portfolio value, less liabilities.\n\nQ"
+    },
+    {
+      "name": "rereview-hub-1280",
+      "url": "http://127.0.0.1:4210/hub",
+      "h1": "Friday, December 25",
+      "cutCount": 1,
+      "shoreline": {
+        "tag": "div",
+        "cls": "shoreline",
+        "src": null,
+        "box": {
+          "x": 40,
+          "y": 152.5,
+          "w": 1200,
+          "h": 64,
+          "top": 152.5,
+          "bottom": 216.5
+        },
+        "objectFit": "fill"
+      },
+      "dock": {
+        "label": "Shortcuts",
+        "box": {
+          "top": 861,
+          "bottom": 1178,
+          "h": 317
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nFriday, December 25\nHoldings\nTrips\nLibrary\nQuick add\n?\n22 Tue\n23 Wed\n24 Thu\n25 Fri\n26 Sat\n27 Sun\n28 Mon\nOpen in Pixels\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\n"
+    },
+    {
+      "name": "rereview-finance-1280",
+      "url": "http://127.0.0.1:4210/finance",
+      "h1": "Home",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": null,
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [
+        "Dec 1, in 0, spent 0",
+        "Dec 2, in 0, spent 0",
+        "Dec 3, in 0, spent 0",
+        "Dec 4, in 0, spent 0",
+        "Dec 5, in 0, spent 0",
+        "Dec 6, in 0, spent 0",
+        "Dec 7, in 0, spent 0",
+        "Dec 8, in 0, spent 0",
+        "Dec 9, in 0, spent 0",
+        "Dec 10, in 0, spent 0",
+        "Dec 11, in 0, spent 0",
+        "Dec 12, in 0, spent 0",
+        "Dec 13, in 0, spent 0",
+        "Dec 14, in 0, spent 0",
+        "Dec 15, in 0, spent 0",
+        "Dec 16, in 0, spent 0",
+        "Dec 17, in 0, spent 0",
+        "Dec 18, in 0, spent 0",
+        "Dec 19, in 0, spent 0",
+        "Dec 20, in 0, spent 0"
+      ],
+      "toastCovered": [],
+      "vermilion": 1,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth. Manual assets plus available portfolio value, less liabilities.\n\nQ"
+    },
+    {
+      "name": "rereview-garage-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "h1": "Garage",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": null,
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\n"
+    },
+    {
+      "name": "rereview-town-1280",
+      "url": "http://127.0.0.1:4210/town",
+      "h1": "Terraria-on-Sea",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "More in Town",
+        "box": {
+          "top": 1221.5,
+          "bottom": 1290.5,
+          "h": 69
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [
+        "ClinicOpen",
+        "GymOpen"
+      ],
+      "toastCovered": [
+        "Town sound is off until you turn it on in Appearance. -> HomeResidential",
+        "Town sound is off until you turn it on in Appearance. -> TreasuryNo spending plan",
+        "Town sound is off until you turn it on in Appearance. -> HallCivic hall",
+        "Town sound is off until you turn it on in Appearance. -> TerminalLv 1 · Travel"
+      ],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0"
+    },
+    {
+      "name": "rereview-clinic-1280",
+      "url": "http://127.0.0.1:4210/town/clinic",
+      "h1": "Clinic",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "On this page",
+        "box": {
+          "top": 813.5,
+          "bottom": 857.5,
+          "h": 44
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\n\nMeasured on (required)\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nSave\nCancel\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, "
+    },
+    {
+      "name": "rereview-pixels-1280",
+      "url": "http://127.0.0.1:4210/pixels",
+      "h1": "Pixels",
+      "cutCount": 1,
+      "shoreline": null,
+      "dock": null,
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nSelected day\n\nChoose a day to see its records.\n\nLess\nMore\nTrip d"
+    },
+    {
+      "name": "rereview-travel-1280",
+      "url": "http://127.0.0.1:4210/travel",
+      "h1": "Trips",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": null,
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [
+        "Oct 12 – 20, 2026No destination saved.Past74 days agoSynthetic overlap or planne"
+      ],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →\n\nJun 29"
+    },
+    {
+      "name": "rereview-media-1280",
+      "url": "http://127.0.0.1:4210/media",
+      "h1": "Now",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": null,
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nNow\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit"
+    },
+    {
+      "name": "rereview-settings-1280",
+      "url": "http://127.0.0.1:4210/settings",
+      "h1": "Settings",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": null,
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscrip"
+    },
+    {
+      "name": "rereview-hub-390",
+      "url": "http://127.0.0.1:4210/hub",
+      "h1": "Friday, December 25",
+      "cutCount": 1,
+      "shoreline": {
+        "tag": "div",
+        "cls": "shoreline",
+        "src": null,
+        "box": {
+          "x": 16,
+          "y": 194.5,
+          "w": 358,
+          "h": 64,
+          "top": 194.5,
+          "bottom": 258.5
+        },
+        "objectFit": "fill"
+      },
+      "dock": {
+        "label": "Shortcuts",
+        "box": {
+          "top": 1215.5,
+          "bottom": 1532.5,
+          "h": 317
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nFriday, December 25\nHoldings\nTrips\nLibrary\nQuick add\n?\n22 Tue\n23 Wed\n24 Thu\n25 Fri\n26 Sat\n27 Sun\n28 Mon\nOpen in Pixels\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\n"
+    },
+    {
+      "name": "rereview-finance-390",
+      "url": "http://127.0.0.1:4210/finance",
+      "h1": "Home",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "Phone",
+        "box": {
+          "top": 787,
+          "bottom": 844,
+          "h": 57
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\nHub\nApps\nAdd\nFind\nSections"
+    },
+    {
+      "name": "rereview-garage-390",
+      "url": "http://127.0.0.1:4210/garage",
+      "h1": "Garage",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "Vehicles",
+        "box": {
+          "top": 1121,
+          "bottom": 1219,
+          "h": 98
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,450 m"
+    },
+    {
+      "name": "rereview-town-390",
+      "url": "http://127.0.0.1:4210/town",
+      "h1": "Terraria-on-Sea",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "More in Town",
+        "box": {
+          "top": 1360.5,
+          "bottom": 1585.5,
+          "h": 225
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [
+        "Synthetic habit 0Lv 5 · 4-day streak",
+        "Synthetic habit 1Lv 5 · 4-day streak"
+      ],
+      "toastCovered": [
+        "Town sound is off until you turn it on in Appearance. -> LibraryLv 2 · Media",
+        "Town sound is off until you turn it on in Appearance. -> TheaterMovies"
+      ],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-"
+    },
+    {
+      "name": "rereview-clinic-390",
+      "url": "http://127.0.0.1:4210/town/clinic",
+      "h1": "Clinic",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "On this page",
+        "box": {
+          "top": 825.5,
+          "bottom": 869.5,
+          "h": 44
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [
+        "Explore room",
+        "Clinic records"
+      ],
+      "clipped": [
+        "Explore room",
+        "Clinic records"
+      ],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\n\nMeasured on (required)\n\nFriday, 25 December 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom "
+    },
+    {
+      "name": "rereview-pixels-390",
+      "url": "http://127.0.0.1:4210/pixels",
+      "h1": "Pixels",
+      "cutCount": 1,
+      "shoreline": null,
+      "dock": {
+        "label": "Phone",
+        "box": {
+          "top": 787,
+          "bottom": 844,
+          "h": 57
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [
+        "Sunday, Dec 6, 2026",
+        "Monday, Dec 7, 2026",
+        "Tuesday, Dec 8, 2026",
+        "Wednesday, Dec 9, 2026",
+        "Thursday, Dec 10, 2026",
+        "Friday, Dec 11, 2026",
+        "Saturday, Dec 12, 2026",
+        "Sunday, Dec 13, 2026",
+        "Monday, Dec 14, 2026",
+        "Tuesday, Dec 15, 2026",
+        "Wednesday, Dec 16, 2026",
+        "Thursday, Dec 17, 2026",
+        "Friday, Dec 18, 2026",
+        "Saturday, Dec 19, 2026"
+      ],
+      "clipped": [
+        "Sunday, Dec 13, 2026",
+        "Monday, Dec 14, 2026",
+        "Tuesday, Dec 15, 2026",
+        "Wednesday, Dec 16, 2026",
+        "Thursday, Dec 17, 2026",
+        "Friday, Dec 18, 2026",
+        "Saturday, Dec 19, 2026"
+      ],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n"
+    },
+    {
+      "name": "rereview-travel-390",
+      "url": "http://127.0.0.1:4210/travel",
+      "h1": "Trips",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "Phone",
+        "box": {
+          "top": 787,
+          "bottom": 844,
+          "h": 57
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [
+        "Apr 15 – 20, 2026No destination saved.Past254 days agoSynthetic journey 16Apr 15"
+      ],
+      "clipped": [
+        "Apr 15 – 20, 2026No destination saved.Past254 days agoSynthetic journey 16Apr 15"
+      ],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nJan 30 – Feb 4, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nApr 15 – 20, 2026\n\nNo destination saved.\n\nPTO off"
+    },
+    {
+      "name": "rereview-media-390",
+      "url": "http://127.0.0.1:4210/media",
+      "h1": "Now",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "Phone",
+        "box": {
+          "top": 787,
+          "bottom": 844,
+          "h": 57
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [],
+      "clipped": [],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit\n\nHub\nApps\nAdd\nFind\nSections"
+    },
+    {
+      "name": "rereview-settings-390",
+      "url": "http://127.0.0.1:4210/settings",
+      "h1": "Settings",
+      "cutCount": 0,
+      "shoreline": null,
+      "dock": {
+        "label": "Settings",
+        "box": {
+          "top": 205,
+          "bottom": 1042,
+          "h": 837
+        }
+      },
+      "overflowX": false,
+      "dockCovered": [
+        "Account",
+        "Profile",
+        "Finance",
+        "Appearance",
+        "Game",
+        "Travel time off",
+        "Flight schedules"
+      ],
+      "clipped": [
+        "Flight schedules"
+      ],
+      "toastCovered": [],
+      "vermilion": 0,
+      "textHead": "Skip to content\nV\nApps\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub"
+    }
+  ]
+}

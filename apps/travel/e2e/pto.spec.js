@@ -3,6 +3,7 @@ import { mkdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '../../../tests/e2e/fixtures';
 import { chooseColorTheme } from '../../../tests/e2e/user-menu.mjs';
+import { pageAddButton } from './dates.mjs';
 import {
   ACCRUAL_COPY,
   CAP_COPY,
@@ -170,7 +171,7 @@ for (const width of [390, 1280]) {
       await expect(counts.getByRole('radio', { name: 'PTO', exact: true })).toBeChecked();
       await counts.getByRole('radio', { name: 'Sick', exact: true }).check();
       await expect(page.getByText('Set up Sick to track this balance.', { exact: true })).toBeVisible();
-      await page.getByRole('button', { name: 'Add', exact: true }).click();
+      await pageAddButton(page).click();
       await expect(page.getByText(NAME_COPY)).toBeVisible();
       await page.getByLabel('Name', { exact: true }).fill('Clinic');
       await page.getByLabel('First day', { exact: true }).fill('2026-12-04');
@@ -186,7 +187,7 @@ for (const width of [390, 1280]) {
           ? route.fulfill({ status: 502, json: { message: 'down' } })
           : route.continue();
       });
-      await page.getByRole('button', { name: 'Add', exact: true }).click();
+      await pageAddButton(page).click();
       const alert = page.getByRole('alert');
       await expect(alert).toContainText("Couldn't add this time off.");
       await alert.getByRole('button', { name: 'Retry', exact: true }).click();
@@ -237,9 +238,16 @@ for (const width of [390, 1280]) {
         }));
         await page.keyboard.press('Tab');
       }
-      const at = token => seen.indexOf(token);
+      let from = 0;
+      const at = token => {
+        const index = seen.indexOf(token, from);
+        if (index >= 0) from = index + 1;
+        return index;
+      };
       const order = [
         'a:Skip to content',
+        'a:Open Hub',
+        'a:PTO',
         'button:Edit PTO',
         'radio:PTO',
         'text:Name',
@@ -267,7 +275,7 @@ for (const width of [390, 1280]) {
       for (const segment of await counts.locator('.segment').all()) {
         expect((await segment.boundingBox()).height).toBeGreaterThanOrEqual(44);
       }
-      expect((await page.getByRole('button', { name: 'Add', exact: true }).boundingBox()).height).toBeGreaterThanOrEqual(44);
+      expect((await pageAddButton(page).boundingBox()).height).toBeGreaterThanOrEqual(44);
       if (width === 390) {
         expect(Math.abs(tops[0] - tops[2])).toBeLessThan(2);
         expect(tops[3]).toBeGreaterThan(tops[0] + 20);

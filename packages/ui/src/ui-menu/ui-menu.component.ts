@@ -13,6 +13,19 @@ import {
   type OnDestroy,
 } from "@angular/core";
 import { UiIconComponent, type UiIconName } from "../ui-icon/ui-icon.component";
+import {
+  overlayEnterMs,
+  overlayExitMs,
+  overlayPrivacyCutActive,
+  overlayTravelPx,
+  playTranslateY,
+  readEasing,
+  readVaultOverlayMark,
+  registerOverlayCut,
+  vaultLockRequiresCut,
+  type VaultOverlayMark,
+} from "../overlay-motion";
+import { SESSION_CONTEXT } from "../session-context";
 import { UiMenuItemDirective } from "./ui-menu-item.directive";
 
 let uiMenuSeq = 0;
@@ -60,6 +73,7 @@ export class UiMenuComponent implements OnDestroy {
   private readonly items = contentChildren(UiMenuItemDirective);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly change = inject(ChangeDetectorRef);
+  private readonly session = inject(SESSION_CONTEXT, { optional: true });
   private readonly trigger =
     viewChild.required<ElementRef<HTMLButtonElement>>("trigger");
   private readonly panel =
@@ -71,6 +85,31 @@ export class UiMenuComponent implements OnDestroy {
 
   readonly open = signal(false);
   readonly openUp = signal(false);
+  readonly present = signal(false);
+  readonly exiting = signal(false);
+  private exitTimer: ReturnType<typeof setTimeout> | null = null;
+  private generation = 0;
+  private openedMark: VaultOverlayMark | null = null;
+  private ownerId: number | null | undefined;
+  private readonly releaseCut = registerOverlayCut(() => this.cutNow());
+  private readonly sessionSubs: Array<{ unsubscribe(): void }> = [];
+
+  constructor() {
+    if (!this.session) return;
+    this.ownerId = this.session.currentUser?.id ?? null;
+    if (this.session.cleared$) {
+      this.sessionSubs.push(this.session.cleared$.subscribe(() => this.cutNow()));
+    }
+    if (this.session.user$) {
+      this.sessionSubs.push(
+        this.session.user$.subscribe(user => {
+          const next = user?.id ?? null;
+          if (this.ownerId !== undefined && this.ownerId !== next) this.cutNow();
+          this.ownerId = next;
+        }),
+      );
+    }
+  }
 
   triggerClasses(): string {
     const base = `ui-btn ui-btn--${this.variant()} ui-btn--md`;
@@ -106,6 +145,7 @@ export class UiMenuComponent implements OnDestroy {
   }
 
   onPanelClick(event: MouseEvent): void {
+    if (!this.open()) return;
     const target = (event.target as HTMLElement).closest("[uiMenuItem]");
     if (!target) return;
     const item = this.items().find((candidate) => candidate.element === target);
@@ -114,6 +154,7 @@ export class UiMenuComponent implements OnDestroy {
   }
 
   onPanelKeydown(event: KeyboardEvent): void {
+    if (!this.open()) return;
     const enabled = this.enabledItems();
     const active = document.activeElement as HTMLElement | null;
     const currentIndex = enabled.findIndex((item) => item.element === active);
@@ -144,7 +185,6 @@ export class UiMenuComponent implements OnDestroy {
         this.trigger().nativeElement.focus();
         break;
       case "Tab":
-        // Close and refocus the trigger, but let the Tab proceed.
         this.close();
         this.trigger().nativeElement.focus();
         break;
@@ -164,7 +204,10 @@ export class UiMenuComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    if (this.open()) this.releasePanel();
+    this.clearExitTimer();
+    this.releaseCut();
+    for (const sub of this.sessionSubs) sub.unsubscribe();
+    if (this.open() || this.present()) this.releasePanel();
   }
 
   private releasePanel(): void {
@@ -176,19 +219,72 @@ export class UiMenuComponent implements OnDestroy {
     if (!this.open()) return;
     this.open.set(false);
     this.releasePanel();
-    // The next keyboard command can arrive before the coalesced render.
-    // Closed-menu guards must see the hidden panel before focus returns.
+    // Closed-menu guards must see aria-expanded false before focus returns.
     this.change.detectChanges();
     this.opened.emit(false);
+    if (overlayPrivacyCutActive() || vaultLockRequiresCut(this.openedMark) || overlayExitMs() <= 0) {
+      this.finishExit();
+      this.change.detectChanges();
+      return;
+    }
+    this.exiting.set(true);
+    this.present.set(true);
+    // Closed-menu guards must see aria-expanded false before focus returns.
+    this.change.detectChanges();
+    const panel = this.panel().nativeElement;
+    playTranslateY(
+      panel,
+      overlayTravelPx("menu", this.openUp()),
+      overlayExitMs(),
+      readEasing("--ease-exit", "cubic-bezier(.4,0,1,1)"),
+    );
+    const generation = ++this.generation;
+    this.exitTimer = setTimeout(() => {
+      if (generation !== this.generation || this.open()) return;
+      this.finishExit();
+      this.change.detectChanges();
+    }, overlayExitMs());
+  }
+
+  private cutNow(): void {
+    this.generation += 1;
+    this.clearExitTimer();
+    if (this.open()) {
+      this.open.set(false);
+      this.releasePanel();
+      this.opened.emit(false);
+    }
+    this.finishExit();
+    this.change.detectChanges();
+  }
+
+  private finishExit(): void {
+    this.clearExitTimer();
+    this.exiting.set(false);
+    this.present.set(false);
+    this.openedMark = null;
+    const panel = this.panel()?.nativeElement;
+    if (panel) panel.style.transform = "";
+  }
+
+  private clearExitTimer(): void {
+    if (this.exitTimer == null) return;
+    clearTimeout(this.exitTimer);
+    this.exitTimer = null;
   }
 
   private openMenu(focus: "first" | "last" | "none"): void {
+    const interrupting = this.exiting();
+    this.generation += 1;
+    this.clearExitTimer();
+    this.exiting.set(false);
+    this.present.set(true);
+    this.openedMark = readVaultOverlayMark();
     claimOpenMenu(this);
     this.open.set(true);
     this.opened.emit(true);
-    // Measure the visible panel and settle its position before focus can
-    // scroll the document or a second command can hit the wrong item.
     this.placePanel();
+    if (interrupting) this.playEnter();
     window.addEventListener("resize", this.placePanel);
     if (focus === "none") return;
     const enabled = this.enabledItems();
@@ -217,8 +313,6 @@ export class UiMenuComponent implements OnDestroy {
       this.openUp.set(true);
       this.change.detectChanges();
     } else if (rect.bottom > window.innerHeight) {
-      // Move the page just enough to show the trigger and all its actions.
-      // Only menus taller than the usable screen need their own scrollbar.
       const available = window.innerHeight - header - anchor.height - gap - 16;
       panel.style.maxHeight = `${Math.max(0, available)}px`;
       panel.scrollIntoView({ block: "nearest", behavior: "instant" });
@@ -226,6 +320,16 @@ export class UiMenuComponent implements OnDestroy {
     const active = document.activeElement;
     if (active && panel.contains(active)) active.scrollIntoView({ block: "nearest" });
   };
+
+  private playEnter(): void {
+    const panel = this.panel().nativeElement;
+    playTranslateY(
+      panel,
+      0,
+      overlayEnterMs("menu"),
+      readEasing("--ease-settle", "cubic-bezier(.2,.8,.2,1)"),
+    );
+  }
 
   private activate(item: UiMenuItemDirective): void {
     this.close();

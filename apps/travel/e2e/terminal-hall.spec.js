@@ -89,7 +89,7 @@ for (const view of views) {
       expect(await page.locator('.terminal-hall').evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await expect.poll(() => page.locator('body').evaluate((node) => getComputedStyle(node).color)).toBe(
-        view.theme === 'dark' ? 'rgb(255, 240, 212)' : 'rgb(24, 46, 64)',
+        view.theme === 'dark' ? 'rgb(238, 242, 233)' : 'rgb(24, 41, 53)',
       );
 
       await page.getByLabel('Flight number').fill('UA 837');
@@ -106,7 +106,9 @@ for (const view of views) {
       await expect(page.getByLabel('Return date')).toHaveValue('');
 
       const posted = page.waitForRequest((req) => req.method() === 'POST' && req.url().includes('/travel/api/trip-drafts'));
-      await press(page.getByRole('button', { name: 'Save draft', exact: true }), view.hasTouch);
+      const saveDraft = page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name: 'Save draft', exact: true })
+        .or(page.getByRole('button', { name: 'Save draft', exact: true }));
+      await press(saveDraft.first(), view.hasTouch);
       const body = (await posted).postDataJSON();
       expect(body.start_date).toBe('2026-11-02');
       expect(body.end_date).toBeNull();

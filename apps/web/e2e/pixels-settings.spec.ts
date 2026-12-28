@@ -108,10 +108,17 @@ test.describe('PF6 profile birthday settings', () => {
   test('navigate, refresh, fresh load, back-forward, and Birthday stay on Profile', async ({ page }) => {
     const unknown = await page.request.get('/no-such-page');
     expect(unknown.status()).toBe(404);
-    expect(await unknown.json()).toEqual({ detail: 'Not found' });
+    expect(unknown.headers()['content-type'] ?? '').toContain('text/html');
+    const unknownBody = await unknown.text();
+    expect(unknownBody).toContain('This page is not here');
+    expect(unknownBody).toContain('href="/home"');
+    expect(unknownBody).toContain('href="/hub"');
+    expect(unknownBody).not.toContain('<app-root');
     expect((await page.request.get('/settings/not-a-section')).status()).toBe(404);
     expect((await page.request.get('/not-a-real-asset.js')).status()).toBe(404);
+    expect(await (await page.request.get('/not-a-real-asset.js')).json()).toEqual({ detail: 'Not found' });
     expect((await page.request.get('/media/api/missing')).status()).toBe(404);
+    expect(await (await page.request.get('/media/api/missing')).json()).toEqual({ detail: 'Not found' });
 
     const account = await page.goto('/settings/account');
     expect(account?.status()).toBe(200);
@@ -156,7 +163,7 @@ test.describe('PF6 profile birthday settings', () => {
     await expect(page.locator('#birthday')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: 'Profile' })).toBeVisible();
     await page.goBack();
-    await expect(page).toHaveURL(/\/pixels$/);
+    await expect(page).toHaveURL(/\/pixels(?:\?year=\d{4}(?:&day=\d{4}-\d{2}-\d{2})?)?$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Pixels' })).toBeVisible();
     await page.goForward();
     await expect(page).toHaveURL(/\/settings\/profile#birthday$/);

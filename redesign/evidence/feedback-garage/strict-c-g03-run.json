@@ -1,0 +1,374 @@
+{
+  "startedAt": "2026-12-26T03:19:08.214Z",
+  "display": "",
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Discard this reminder draft?"
+    },
+    {
+      "type": "confirm",
+      "message": "Discard this reading draft?"
+    }
+  ],
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-c-register-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T03:19:09.189Z"
+    },
+    {
+      "step": "unlock",
+      "state": "ready",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,452 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,450 mi\n\nFriday, Dec 25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder\nArchive\nArchive vehicle",
+      "at": "2026-12-26T03:19:09.189Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-wagon-overview-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T03:19:39.657Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-wagon-schedule-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-26T03:20:09.985Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-wagon-history-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw&tab=history",
+      "title": "Garage",
+      "at": "2026-12-26T03:20:40.335Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-hatch-overview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T03:21:11.820Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-hatch-schedule-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-26T03:21:42.345Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-hatch-history-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A&tab=history",
+      "title": "Garage",
+      "at": "2026-12-26T03:22:12.713Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-duplicate-reminder-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw",
+      "title": "Garage",
+      "at": "2026-12-26T03:22:14.247Z"
+    },
+    {
+      "step": "duplicateReminderAttempt",
+      "existing": "Tire rotation",
+      "before": [
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "after": [
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "error": [
+        "Reminder name\n(required)\n\n⚠ A reminder with this name is already on this vehicle.",
+        "Repeat\n(required)\nOnce\nRepeat",
+        "Calendar months (optional)",
+        "Distance interval (optional)\n\nMiles",
+        "Last service date (optional)",
+        "Last service reading (optional)",
+        "First due date (optional)",
+        "First due reading (optional)",
+        "Date warning lead (optional)\n\nDays",
+        "Distance warning lead (optional)\n\nMiles",
+        ""
+      ],
+      "formOpen": 1,
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name\n(required)\n\n⚠ A reminder with this name is already on this vehicle.\n\nRepeat\n(required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nCancel\nSave reminder",
+      "at": "2026-12-26T03:22:14.247Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reminder draft?",
+      "at": "2026-12-26T03:22:14.282Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-decrease-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T03:22:15.278Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reading draft?",
+      "at": "2026-12-26T03:22:15.313Z"
+    },
+    {
+      "step": "crash",
+      "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Archive vehicle' })\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Archive vehicle' })\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-c.mjs:396:65",
+      "at": "2026-12-26T03:22:45.846Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-c-cleanup-register-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T03:22:47.476Z"
+    }
+  ],
+  "rows": {
+    "unlock": {
+      "state": "ready",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,452 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,450 mi\n\nFriday, Dec 25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "overview-Synthetic wagon": {
+      "url": "http://127.0.0.1:4210/garage",
+      "name": "Synthetic wagon",
+      "readings": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi"
+      ],
+      "reminderNames": [
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "upcoming": [
+        "Tire rotation"
+      ],
+      "uniqueReminders": [
+        "Tire rotation"
+      ],
+      "duplicateReminderCount": 3,
+      "overview": {
+        "iso": [
+          "2027-02-28",
+          "2026-12-25"
+        ],
+        "civil": [
+          "Friday, Dec 25"
+        ],
+        "odometerDate": "Friday, Dec 25",
+        "readingDates": [
+          "Friday, Dec 25",
+          "Friday, Dec 25",
+          "Friday, Dec 25"
+        ],
+        "sourceReadings": [
+          "Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.",
+          "Source reading 2026-12-25.",
+          "Archived. History is kept.",
+          "Archived. History is kept."
+        ],
+        "latestVisit": [],
+        "archivedNotice": [],
+        "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+        "history": "",
+        "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,452 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,450 mi\n\nFriday, Dec 25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder\nArchive\nArchive vehicle"
+      }
+    },
+    "schedule-Synthetic wagon": {
+      "iso": [
+        "2027-02-28",
+        "2026-12-25"
+      ],
+      "civil": [
+        "Friday, Dec 25"
+      ],
+      "odometerDate": "Friday, Dec 25",
+      "readingDates": [
+        "Friday, Dec 25",
+        "Friday, Dec 25",
+        "Friday, Dec 25"
+      ],
+      "sourceReadings": [
+        "Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.",
+        "Source reading 2026-12-25.",
+        "Archived. History is kept.",
+        "Archived. History is kept."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+      "history": "",
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,452 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,450 mi\n\nFriday, Dec 25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "history-Synthetic wagon": {
+      "iso": [
+        "2027-02-28",
+        "2026-12-25"
+      ],
+      "civil": [
+        "Friday, Dec 25"
+      ],
+      "odometerDate": "Friday, Dec 25",
+      "readingDates": [],
+      "sourceReadings": [
+        "Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.",
+        "Source reading 2026-12-25.",
+        "Archived. History is kept.",
+        "Archived. History is kept."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "",
+      "history": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\n2026-12-25\n\nReading · 12,453 mi\n\n2026-12-25\n\nReading · 12,452 mi\n\n2026-12-25\n\nReading · 12,450 mi",
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder"
+    },
+    "overview-Strict G03 hatch": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "name": "Strict G03 hatch",
+      "readings": [
+        "42,180 mi",
+        "37,000 mi",
+        "1.610 km",
+        "1 mi"
+      ],
+      "reminderNames": [],
+      "upcoming": [],
+      "uniqueReminders": [],
+      "duplicateReminderCount": 0,
+      "overview": {
+        "iso": [
+          "2026-12-25",
+          "2027-02-28"
+        ],
+        "civil": [
+          "Saturday, Dec 12",
+          "Tuesday, Sep 1",
+          "Monday, Aug 31"
+        ],
+        "odometerDate": "Saturday, Dec 12",
+        "readingDates": [
+          "Saturday, Dec 12",
+          "Saturday, Dec 12",
+          "Tuesday, Sep 1",
+          "Monday, Aug 31"
+        ],
+        "sourceReadings": [],
+        "latestVisit": [],
+        "archivedNotice": [
+          "Archived on 2026-12-25. History is read-only."
+        ],
+        "schedule": "Schedule\n\nArchived vehicles leave the active schedule. History stays in the book.",
+        "history": "",
+        "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nArchived vehicles\nAll vehicles\nView active\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Archived 2026-12-25\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on 2026-12-25. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\n37,000 mi\n\nSaturday, Dec 12\n\n1.610 km\n\nTuesday, Sep 1\n\n1 mi\n\nMonday, Aug 31\n\nSchedule\n\nArchived vehicles leave the active schedule. History stays in the book.\n\nArchived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it\n(required)\n\nPermanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently"
+      }
+    },
+    "schedule-Strict G03 hatch": {
+      "iso": [
+        "2026-12-25"
+      ],
+      "civil": [
+        "Saturday, Dec 12"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [],
+      "sourceReadings": [],
+      "latestVisit": [],
+      "archivedNotice": [
+        "Archived on 2026-12-25. History is read-only."
+      ],
+      "schedule": "Schedule\n\nArchived vehicles leave the active schedule. History stays in the book.",
+      "history": "",
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nArchived vehicles\nAll vehicles\nView active\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Archived 2026-12-25\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on 2026-12-25. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nSchedule\n\nArchived vehicles leave the active schedule. History stays in the book."
+    },
+    "history-Strict G03 hatch": {
+      "iso": [
+        "2026-12-25",
+        "2026-12-12",
+        "2026-09-01",
+        "2026-08-31"
+      ],
+      "civil": [
+        "Saturday, Dec 12"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [],
+      "sourceReadings": [],
+      "latestVisit": [],
+      "archivedNotice": [
+        "Archived on 2026-12-25. History is read-only."
+      ],
+      "schedule": "",
+      "history": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\n2026-12-12\n\nReading · 42,180 mi\n\n2026-12-12\n\nReading · 37,000 mi\n\n2026-09-01\n\nReading · 1.610 km\n\n2026-08-31\n\nReading · 1 mi",
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nArchived vehicles\nAll vehicles\nView active\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Archived 2026-12-25\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on 2026-12-25. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nHistory\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\n2026-12-12\n\nReading · 42,180 mi\n\n2026-12-12\n\nReading · 37,000 mi\n\n2026-09-01\n\nReading · 1.610 km\n\n2026-08-31\n\nReading · 1 mi"
+    },
+    "duplicateReminderAttempt": {
+      "existing": "Tire rotation",
+      "before": [
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "after": [
+        "Tire rotation",
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "error": [
+        "Reminder name\n(required)\n\n⚠ A reminder with this name is already on this vehicle.",
+        "Repeat\n(required)\nOnce\nRepeat",
+        "Calendar months (optional)",
+        "Distance interval (optional)\n\nMiles",
+        "Last service date (optional)",
+        "Last service reading (optional)",
+        "First due date (optional)",
+        "First due reading (optional)",
+        "Date warning lead (optional)\n\nDays",
+        "Distance warning lead (optional)\n\nMiles",
+        ""
+      ],
+      "formOpen": 1,
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name\n(required)\n\n⚠ A reminder with this name is already on this vehicle.\n\nRepeat\n(required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nCancel\nSave reminder"
+    },
+    "decrease": {
+      "lastContext": "Last reading 12,453 mi on 2026-12-25. Shown as context only.",
+      "error": [
+        ""
+      ],
+      "fieldError": "Odometer (required) Miles ⚠ This reading is lower than 12,453 mi on 2026-12-25.",
+      "corrections": "Change the date\nCorrect the prior reading\nRecord a meter replacement",
+      "focused": "garage-reading-value",
+      "formStillOpen": 1
+    },
+    "archiveBefore": "Archived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it\n(required)\n\nPermanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+    "restoreCleanup": {
+      "hatch": "already-active",
+      "wagon": "already-active"
+    },
+    "cleanupRegister": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,452 mi\n\nFriday, Dec 25\n\nEdit\nRemove\n\n12,450 mi\n\nFriday, Dec 25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder\nArchive\nArchive vehicle"
+  },
+  "defects": [],
+  "crash": {
+    "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Archive vehicle' })\n",
+    "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Archive vehicle' })\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-c.mjs:396:65"
+  },
+  "finishedAt": "2026-12-26T03:22:47.481Z"
+}

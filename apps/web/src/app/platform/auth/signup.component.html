@@ -1,15 +1,24 @@
-<main class="login-shell">
+<main class="login-shell" id="signup-main" tabindex="-1">
+  <a class="skip-link" [href]="skipHref()" (click)="skipToMain($event)">Skip to content</a>
   <section class="auth-layout" aria-labelledby="signup-title">
     <div class="auth-intro">
       <a class="brand-lockup" [href]="pageHref('login')">Account</a>
       <h1 id="signup-title">{{ inviteToken ? 'Finish your account' : (state === 'closed' ? 'Signup is closed' : 'Create account') }}</h1>
+      <span class="soundings-cut" aria-hidden="true"></span>
+      @if (state === 'enrollment') {
+        <p class="account-line">{{ inviteName || 'Your account' }} signs in as <strong>{{ username || '…' }}</strong></p>
+      } @else if (username.trim()) {
+        <p class="account-line">Creating the account <strong>{{ username.trim() }}</strong></p>
+      } @else {
+        <p class="account-line">{{ inviteToken ? 'This enrollment link finishes one invited account.' : 'Choose the username for this account.' }}</p>
+      }
       @if (ready && mediaNext) {
         <details class="privacy-note">
           <summary>About your passphrase</summary>
-          <p>A lost passphrase cannot be reset or used to recover your encrypted finance data.</p>
+          <p>The vault passphrase signs in and decrypts Finance records in this browser. Nobody can reset a lost passphrase or recover the encrypted data.</p>
         </details>
       } @else if (ready) {
-        <p class="privacy-note">A lost passphrase cannot be reset or used to recover your encrypted finance data.</p>
+        <p class="privacy-note">The vault passphrase signs in and decrypts Finance records in this browser. Nobody can reset a lost passphrase or recover the encrypted data.</p>
       }
     </div>
 

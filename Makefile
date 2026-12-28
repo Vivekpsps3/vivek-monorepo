@@ -122,6 +122,7 @@ typecheck-web:
 	npx tsc -p packages/tsconfig.json --noEmit --pretty false
 	npx tsc -p apps/site/tsconfig.app.json --noEmit --pretty false
 	npx tsc -p apps/site/tsconfig.spec.json --noEmit --pretty false
+	npx tsc -p apps/gallery/tsconfig.app.json --noEmit --pretty false
 
 e2e: build-frontends
 	npx playwright test --config apps/finance/frontend/playwright.config.ts

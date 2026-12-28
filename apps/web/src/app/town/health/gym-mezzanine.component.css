@@ -23,10 +23,10 @@
   overflow: clip;
   touch-action: none;
   cursor: grab;
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 0 1px var(--border);
+  border-radius: var(--radius-art);
+  box-shadow: inset 0 0 0 1px var(--rule);
   background:
-    radial-gradient(circle at 50% 28%, var(--surface-elevated), var(--surface-soft) 70%);
+    radial-gradient(circle at 50% 28%, var(--work), var(--selection) 70%);
 }
 
 .stage,
@@ -41,14 +41,14 @@
 
 .room-art {
   position: absolute;
-  inset: 8% 6% 16%;
-  background: color-mix(in srgb, var(--surface-elevated) 78%, var(--border));
-  border: 1px solid var(--border);
-  clip-path: polygon(8% 18%, 92% 18%, 84% 92%, 16% 92%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: color-mix(in srgb, var(--work) 78%, var(--rule));
 }
 
 .room-art.cutaway {
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 12%, #000 30%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 12%, var(--ink) 30%);
 }
 
 .piece {
@@ -57,11 +57,21 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 0;
+  min-height: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
+  pointer-events: none;
+}
+
+.piece .prop,
+.piece .prop svg {
+  pointer-events: none;
+}
+
+.piece .prop svg * {
+  pointer-events: visiblePainted;
 }
 
 .piece.faded {
@@ -72,33 +82,19 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: var(--radius-sm);
-  box-shadow: inset 0 0 0 2px var(--border);
-  background: var(--surface-elevated);
+  background: transparent;
 }
 
-.prop[data-gym-up-prop='wall'] {
-  background:
-    linear-gradient(var(--chart-1), var(--chart-1)) 12% 70% / 18% 3px no-repeat,
-    linear-gradient(var(--chart-1), var(--chart-1)) 34% 48% / 18% 3px no-repeat,
-    linear-gradient(var(--chart-1), var(--chart-1)) 56% 58% / 18% 3px no-repeat,
-    linear-gradient(var(--chart-1), var(--chart-1)) 76% 32% / 12% 3px no-repeat,
-    linear-gradient(var(--border), var(--border)) 10% 78% / 80% 2px no-repeat,
-    var(--surface-elevated);
-}
-
-.prop[data-gym-up-prop='cabinet'] {
-  background:
-    linear-gradient(var(--border), var(--border)) 8% 28% / 84% 2px no-repeat,
-    linear-gradient(var(--border), var(--border)) 8% 52% / 84% 2px no-repeat,
-    linear-gradient(var(--border), var(--border)) 8% 76% / 84% 2px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) 18% 16% / 22% 8px no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 8px, var(--border) 8px 10px) 62% 18% / 24% 70% no-repeat,
-    var(--surface-soft);
+.prop svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 .piece[aria-current='true'] .prop {
-  box-shadow: inset 0 0 0 3px var(--focus-ring);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .camera-controls,
@@ -124,13 +120,13 @@
   min-height: 44px;
   max-width: 100%;
   padding: 6px 12px;
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   font-weight: 600;
   overflow-wrap: anywhere;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  background: var(--work);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
   cursor: pointer;
 }
 
@@ -147,14 +143,14 @@
 .inspector {
   box-sizing: border-box;
   padding: var(--space-3);
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: var(--work);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-overlay);
 }
 
 .inspector h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--text-section);
 }
 
 .inspector p {
@@ -167,10 +163,20 @@
   outline-offset: var(--focus-ring-offset);
 }
 
+@media (max-width: 390px) {
+  .up-objects ui-button { flex: 1 1 calc(50% - var(--space-2)); }
+  .camera-controls ui-button { flex: 1 1 auto; }
+  .room-layout,
+  .composition,
+  .viewport,
+  .up-objects,
+  .camera-controls { max-width: 100%; overflow-x: clip; }
+}
+
 @media (max-width: 799px) {
   .inspector.sheet {
     position: sticky;
-    bottom: 0;
+    bottom: calc(var(--phone-nav-h, 56px) + env(safe-area-inset-bottom));
     z-index: 2;
     max-height: min(420px, 55vh);
     overflow: auto;

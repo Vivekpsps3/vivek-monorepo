@@ -1,0 +1,378 @@
+{
+  "startedAt": "2026-12-28T00:55:30.970Z",
+  "display": "",
+  "mediaAfterAdd": {
+    "url": "http://127.0.0.1:4210/media/search",
+    "body": "Skip to content V Media synthetic Now Library Discover Calendar Search Media Add manually Title or artist Type All types Movies Series Books Games Artists Albums Songs Search Popular movies Popular Provider coverage Hub Apps Add Find Sections"
+  },
+  "mediaManualCount": 1,
+  "mediaFieldCount": 1,
+  "mediaFormDock": {
+    "navs": [
+      {
+        "labels": [
+          "Hub",
+          "Health",
+          "Finance",
+          "Travel",
+          "Media",
+          "Town",
+          "Pixels",
+          "Garage",
+          "Settings",
+          "Media"
+        ],
+        "text": "HubHealthFinanceTravelMediaTownPixelsGarageSettingsMedia"
+      },
+      {
+        "labels": [
+          "Now",
+          "Library",
+          "Discover",
+          "Calendar"
+        ],
+        "text": "Now Library Discover Calendar"
+      },
+      {
+        "labels": [
+          "Cancel",
+          "Add to library"
+        ],
+        "text": "CancelAdd to library"
+      }
+    ],
+    "editing": [
+      "Cancel",
+      "Add to library"
+    ],
+    "phone": []
+  },
+  "clinicWeightCount": 1,
+  "clinicPageFormDock": {
+    "navs": [
+      {
+        "labels": [
+          "Hub",
+          "Health",
+          "Finance",
+          "Travel",
+          "Media",
+          "Town",
+          "Pixels",
+          "Garage",
+          "Settings",
+          "Health"
+        ],
+        "text": "HubHealthFinanceTravelMediaTownPixelsGarageSettingsHealth"
+      },
+      {
+        "labels": [
+          "Clinic",
+          "Gym"
+        ],
+        "text": "Clinic Gym"
+      },
+      {
+        "labels": [
+          "Explore room",
+          "Clinic records"
+        ],
+        "text": "Explore roomClinic records"
+      },
+      {
+        "labels": [
+          "Cancel",
+          "Save"
+        ],
+        "text": "CancelSave"
+      }
+    ],
+    "editing": [
+      "Cancel",
+      "Save"
+    ],
+    "phone": []
+  },
+  "dock200": [
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "right": 82.8,
+        "w": 74.8
+      },
+      "textBox": {
+        "x": 22.2,
+        "right": 68.6,
+        "w": 46.3
+      },
+      "textOverflowsBox": false,
+      "scrollW": 75,
+      "clientW": 75
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 82.8,
+        "right": 157.6,
+        "w": 74.8
+      },
+      "textBox": {
+        "x": 92.7,
+        "right": 147.7,
+        "w": 55
+      },
+      "textOverflowsBox": false,
+      "scrollW": 75,
+      "clientW": 75
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 157.6,
+        "right": 232.4,
+        "w": 74.8
+      },
+      "textBox": {
+        "x": 173.1,
+        "right": 216.9,
+        "w": 43.8
+      },
+      "textOverflowsBox": false,
+      "scrollW": 75,
+      "clientW": 75
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232.4,
+        "right": 307.2,
+        "w": 74.8
+      },
+      "textBox": {
+        "x": 245.1,
+        "right": 294.4,
+        "w": 49.3
+      },
+      "textOverflowsBox": false,
+      "scrollW": 75,
+      "clientW": 75
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307.2,
+        "right": 382,
+        "w": 74.8
+      },
+      "textBox": {
+        "x": 296.9,
+        "right": 392.3,
+        "w": 95.3
+      },
+      "textOverflowsBox": true,
+      "scrollW": 85,
+      "clientW": 75
+    }
+  ],
+  "dock200TextCollisions": [],
+  "townDistrictText200": [
+    {
+      "text": "Residential",
+      "box": {
+        "x": 12,
+        "right": 99,
+        "w": 87
+      },
+      "textBox": {
+        "x": -12,
+        "right": 123,
+        "w": 135
+      },
+      "textOverflows": true
+    },
+    {
+      "text": "Civic",
+      "box": {
+        "x": 105,
+        "right": 192,
+        "w": 87
+      },
+      "textBox": {
+        "x": 119.7,
+        "right": 177.3,
+        "w": 57.6
+      },
+      "textOverflows": false
+    },
+    {
+      "text": "Harbor",
+      "box": {
+        "x": 198,
+        "right": 285,
+        "w": 87
+      },
+      "textBox": {
+        "x": 199,
+        "right": 284,
+        "w": 85
+      },
+      "textOverflows": false
+    },
+    {
+      "text": "Culture",
+      "box": {
+        "x": 291,
+        "right": 378,
+        "w": 87
+      },
+      "textBox": {
+        "x": 290,
+        "right": 379,
+        "w": 89
+      },
+      "textOverflows": true
+    },
+    {
+      "text": "Wellness",
+      "box": {
+        "x": 12,
+        "right": 99,
+        "w": 87
+      },
+      "textBox": {
+        "x": 2.6,
+        "right": 108.4,
+        "w": 105.8
+      },
+      "textOverflows": true
+    },
+    {
+      "text": "Garden",
+      "box": {
+        "x": 105,
+        "right": 192,
+        "w": 87
+      },
+      "textBox": {
+        "x": 104.6,
+        "right": 192.4,
+        "w": 87.9
+      },
+      "textOverflows": false
+    },
+    {
+      "text": "Reset view",
+      "box": {
+        "x": 198,
+        "right": 285,
+        "w": 87
+      },
+      "textBox": {
+        "x": 208.2,
+        "right": 274.8,
+        "w": 66.6
+      },
+      "textOverflows": false
+    }
+  ],
+  "townDistrictTextCollisions": [
+    {
+      "a": "Residential",
+      "b": "Civic",
+      "ox": 3.3
+    },
+    {
+      "a": "Residential",
+      "b": "Wellness",
+      "ox": 105.8
+    },
+    {
+      "a": "Residential",
+      "b": "Garden",
+      "ox": 18.4
+    },
+    {
+      "a": "Civic",
+      "b": "Garden",
+      "ox": 57.6
+    },
+    {
+      "a": "Harbor",
+      "b": "Reset view",
+      "ox": 66.6
+    },
+    {
+      "a": "Wellness",
+      "b": "Garden",
+      "ox": 3.8
+    }
+  ],
+  "travelRequired": [
+    {
+      "labelText": "Destination city",
+      "markerOutsideLabel": true,
+      "markerAriaHidden": "true",
+      "nameHasRequired": false,
+      "ariaRequired": "true"
+    },
+    {
+      "labelText": "Destination city",
+      "markerOutsideLabel": true,
+      "markerAriaHidden": "true",
+      "nameHasRequired": false,
+      "ariaRequired": "true"
+    },
+    {
+      "labelText": "Departure date",
+      "markerOutsideLabel": true,
+      "markerAriaHidden": "true",
+      "nameHasRequired": false,
+      "ariaRequired": "true"
+    },
+    {
+      "labelText": "Departure date",
+      "markerOutsideLabel": true,
+      "markerAriaHidden": "true",
+      "nameHasRequired": false,
+      "ariaRequired": "true"
+    },
+    {
+      "labelText": "Return date",
+      "markerOutsideLabel": true,
+      "markerAriaHidden": "true",
+      "nameHasRequired": false,
+      "ariaRequired": "true"
+    },
+    {
+      "labelText": "Return date",
+      "markerOutsideLabel": true,
+      "markerAriaHidden": "true",
+      "nameHasRequired": false,
+      "ariaRequired": "true"
+    },
+    {
+      "labelText": "Trip name (optional)",
+      "markerOutsideLabel": null,
+      "markerAriaHidden": null,
+      "nameHasRequired": false,
+      "ariaRequired": null
+    },
+    {
+      "labelText": "Trip name (optional)",
+      "markerOutsideLabel": null,
+      "markerAriaHidden": null,
+      "nameHasRequired": false,
+      "ariaRequired": null
+    }
+  ],
+  "finance1280Day": {
+    "count": 31,
+    "w": 24.8,
+    "h": 103,
+    "minWidth": "0px",
+    "minHeight": "44px",
+    "padding": "2px 0px"
+  },
+  "finishedAt": "2026-12-28T00:55:43.586Z"
+}

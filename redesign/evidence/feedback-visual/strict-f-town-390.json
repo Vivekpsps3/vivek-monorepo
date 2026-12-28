@@ -1,0 +1,1165 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "theme": "light",
+  "h1": "Terraria-on-Sea",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Terraria-on-Sea",
+    "box": {
+      "text": "Terraria-on-Sea",
+      "tag": "h1",
+      "cls": "",
+      "top": 57,
+      "bottom": 89,
+      "left": 12,
+      "right": 180,
+      "w": 168,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 168,
+      "scrollH": 34,
+      "clientW": 168,
+      "clientH": 32
+    }
+  },
+  "headings": [
+    {
+      "text": "Terraria-on-Sea",
+      "tag": "h1",
+      "cls": "",
+      "top": 57,
+      "bottom": 89,
+      "left": 12,
+      "right": 180,
+      "w": 168,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 168,
+      "scrollH": 34,
+      "clientW": 168,
+      "clientH": 32,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Today",
+      "tag": "h2",
+      "cls": "",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "w": 0,
+      "h": 0,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "24px",
+      "weight": "700",
+      "line": "36px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "nowrap",
+      "scrollW": 0,
+      "scrollH": 0,
+      "clientW": 0,
+      "clientH": 0,
+      "visuallyHidden": true
+    },
+    {
+      "text": "Town",
+      "tag": "h2",
+      "cls": "",
+      "top": 983,
+      "bottom": 1012,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "h": 29,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 332,
+      "scrollH": 29,
+      "clientW": 332,
+      "clientH": 29,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": {
+    "text": "",
+    "tag": "div",
+    "cls": "town-shoreline",
+    "top": 384,
+    "bottom": 448,
+    "left": 12,
+    "right": 378,
+    "w": 366,
+    "h": 64,
+    "display": "block",
+    "visibility": "visible",
+    "overflow": "visible",
+    "overflowX": "visible",
+    "overflowY": "visible",
+    "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "line": "24px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(24, 41, 53)",
+    "wrap": "normal",
+    "wordBreak": "normal",
+    "whiteSpace": "normal",
+    "scrollW": 366,
+    "scrollH": 64,
+    "clientW": 366,
+    "clientH": 64,
+    "src": null
+  },
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    },
+    "text": "Hub Apps Add Find Sections",
+    "labels": [
+      "Hub",
+      "Apps",
+      "Add",
+      "Find",
+      "Sections"
+    ]
+  },
+  "filledInView": [
+    {
+      "text": "Check in",
+      "bg": "rgb(23, 75, 179)",
+      "top": 97,
+      "bottom": 178,
+      "w": 92,
+      "h": 81
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Town",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "Today4 of 6 checkedNext: Synthetic habit 1+",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 97,
+      "bottom": 178,
+      "h": 81
+    },
+    {
+      "text": "Check in",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 97,
+      "bottom": 178,
+      "h": 81
+    },
+    {
+      "text": "Residential",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 190,
+      "bottom": 234,
+      "h": 44
+    },
+    {
+      "text": "Civic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 190,
+      "bottom": 234,
+      "h": 44
+    },
+    {
+      "text": "Harbor",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 240,
+      "bottom": 284,
+      "h": 44
+    },
+    {
+      "text": "Culture",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 240,
+      "bottom": 284,
+      "h": 44
+    },
+    {
+      "text": "Wellness",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 290,
+      "bottom": 334,
+      "h": 44
+    },
+    {
+      "text": "Garden",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 290,
+      "bottom": 334,
+      "h": 44
+    },
+    {
+      "text": "Reset view",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 340,
+      "bottom": 384,
+      "h": 44
+    },
+    {
+      "text": "Zoom in",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 631,
+      "bottom": 675,
+      "h": 44
+    },
+    {
+      "text": "Zoom out",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 631,
+      "bottom": 675,
+      "h": 44
+    },
+    {
+      "text": "Town season",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 631,
+      "bottom": 675,
+      "h": 44
+    },
+    {
+      "text": "Play Town sound",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 683,
+      "bottom": 727,
+      "h": 44
+    },
+    {
+      "text": "HomeResidential",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 617,
+      "bottom": 661,
+      "h": 44
+    },
+    {
+      "text": "TreasuryNo spending plan",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 617,
+      "bottom": 661,
+      "h": 44
+    },
+    {
+      "text": "HallCivic hall",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 665,
+      "bottom": 709,
+      "h": 44
+    },
+    {
+      "text": "TerminalLv 1 · Travel",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 665,
+      "bottom": 709,
+      "h": 44
+    },
+    {
+      "text": "LibraryLv 2 · Media",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 713,
+      "bottom": 757,
+      "h": 44
+    },
+    {
+      "text": "TheaterMovies",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 713,
+      "bottom": 757,
+      "h": 44
+    },
+    {
+      "text": "Music barArtists",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 761,
+      "bottom": 805,
+      "h": 44
+    },
+    {
+      "text": "ArcadeGames",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 761,
+      "bottom": 805,
+      "h": 44
+    },
+    {
+      "text": "ClinicOpen",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 809,
+      "bottom": 853,
+      "h": 44
+    },
+    {
+      "text": "GymOpen",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 809,
+      "bottom": 853,
+      "h": 44
+    },
+    {
+      "text": "Apps",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Find",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Sections",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    }
+  ],
+  "dockCovered": [
+    {
+      "text": "Automatic, Winter. Night. Quiet snow. Snow under the lamps.Presentation only. It does not ",
+      "tag": "p",
+      "x": 13,
+      "y": 767,
+      "w": 364,
+      "h": 104,
+      "top": 767,
+      "bottom": 871,
+      "left": 13,
+      "right": 377,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 195,
+        "y": 779
+      }
+    },
+    {
+      "text": "Music bar",
+      "tag": "li",
+      "x": 21,
+      "y": 761,
+      "w": 172,
+      "h": 44,
+      "top": 761,
+      "bottom": 805,
+      "left": 21,
+      "right": 193,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 107,
+        "y": 773
+      }
+    },
+    {
+      "text": "Music bar",
+      "tag": "a",
+      "x": 21,
+      "y": 761,
+      "w": 172,
+      "h": 44,
+      "top": 761,
+      "bottom": 805,
+      "left": 21,
+      "right": 193,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 107,
+        "y": 773
+      }
+    },
+    {
+      "text": "Arcade",
+      "tag": "li",
+      "x": 197,
+      "y": 761,
+      "w": 172,
+      "h": 44,
+      "top": 761,
+      "bottom": 805,
+      "left": 197,
+      "right": 369,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 283,
+        "y": 773
+      }
+    },
+    {
+      "text": "Arcade",
+      "tag": "a",
+      "x": 197,
+      "y": 761,
+      "w": 172,
+      "h": 44,
+      "top": 761,
+      "bottom": 805,
+      "left": 197,
+      "right": 369,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 283,
+        "y": 773
+      }
+    }
+  ],
+  "clippedFrame": [
+    {
+      "text": "Automatic, Winter. Night. Quiet snow. Snow under the lamps.Presentation only. It does not ",
+      "tag": "p",
+      "x": 13,
+      "y": 767,
+      "w": 364,
+      "h": 104,
+      "top": 767,
+      "bottom": 871,
+      "left": 13,
+      "right": 377,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 195,
+        "y": 779
+      }
+    },
+    {
+      "text": "Clinic",
+      "tag": "li",
+      "x": 21,
+      "y": 809,
+      "w": 172,
+      "h": 44,
+      "top": 809,
+      "bottom": 853,
+      "left": 21,
+      "right": 193,
+      "painted": false,
+      "hit": "Apps",
+      "sample": {
+        "x": 107,
+        "y": 821
+      }
+    },
+    {
+      "text": "Clinic",
+      "tag": "a",
+      "x": 21,
+      "y": 809,
+      "w": 172,
+      "h": 44,
+      "top": 809,
+      "bottom": 853,
+      "left": 21,
+      "right": 193,
+      "painted": false,
+      "hit": "Apps",
+      "sample": {
+        "x": 107,
+        "y": 821
+      }
+    },
+    {
+      "text": "Gym",
+      "tag": "li",
+      "x": 197,
+      "y": 809,
+      "w": 172,
+      "h": 44,
+      "top": 809,
+      "bottom": 853,
+      "left": 197,
+      "right": 369,
+      "painted": false,
+      "hit": "Find",
+      "sample": {
+        "x": 283,
+        "y": 821
+      }
+    },
+    {
+      "text": "Gym",
+      "tag": "a",
+      "x": 197,
+      "y": 809,
+      "w": 172,
+      "h": 44,
+      "top": 809,
+      "bottom": 853,
+      "left": 197,
+      "right": 369,
+      "painted": false,
+      "hit": "Find",
+      "sample": {
+        "x": 283,
+        "y": 821
+      }
+    },
+    {
+      "text": "Discoveries",
+      "tag": "summary",
+      "x": 13,
+      "y": 803,
+      "w": 364,
+      "h": 44,
+      "top": 803,
+      "bottom": 847,
+      "left": 13,
+      "right": 377,
+      "painted": false,
+      "hit": "Add",
+      "sample": {
+        "x": 195,
+        "y": 815
+      }
+    }
+  ],
+  "lastUseful": [
+    {
+      "text": "Automatic, Winter. Night. Quiet snow. Snow under the lamps.Presentation only. It does not ",
+      "tag": "p",
+      "x": 13,
+      "y": 767,
+      "w": 364,
+      "h": 104,
+      "top": 767,
+      "bottom": 871,
+      "left": 13,
+      "right": 377,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 195,
+        "y": 779
+      }
+    },
+    {
+      "text": "Clinic",
+      "tag": "li",
+      "x": 21,
+      "y": 809,
+      "w": 172,
+      "h": 44,
+      "top": 809,
+      "bottom": 853,
+      "left": 21,
+      "right": 193,
+      "painted": false,
+      "hit": "Apps",
+      "sample": {
+        "x": 107,
+        "y": 821
+      }
+    },
+    {
+      "text": "Clinic",
+      "tag": "a",
+      "x": 21,
+      "y": 809,
+      "w": 172,
+      "h": 44,
+      "top": 809,
+      "bottom": 853,
+      "left": 21,
+      "right": 193,
+      "painted": false,
+      "hit": "Apps",
+      "sample": {
+        "x": 107,
+        "y": 821
+      }
+    },
+    {
+      "text": "Gym",
+      "tag": "li",
+      "x": 197,
+      "y": 809,
+      "w": 172,
+      "h": 44,
+      "top": 809,
+      "bottom": 853,
+      "left": 197,
+      "right": 369,
+      "painted": false,
+      "hit": "Find",
+      "sample": {
+        "x": 283,
+        "y": 821
+      }
+    },
+    {
+      "text": "Gym",
+      "tag": "a",
+      "x": 197,
+      "y": 809,
+      "w": 172,
+      "h": 44,
+      "top": 809,
+      "bottom": 853,
+      "left": 197,
+      "right": 369,
+      "painted": false,
+      "hit": "Find",
+      "sample": {
+        "x": 283,
+        "y": 821
+      }
+    },
+    {
+      "text": "Discoveries",
+      "tag": "summary",
+      "x": 13,
+      "y": 803,
+      "w": 364,
+      "h": 44,
+      "top": 803,
+      "bottom": 847,
+      "left": 13,
+      "right": 377,
+      "painted": false,
+      "hit": "Add",
+      "sample": {
+        "x": 195,
+        "y": 815
+      }
+    },
+    {
+      "text": "Hub",
+      "tag": "a",
+      "x": 8,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 8,
+      "right": 83,
+      "painted": true,
+      "hit": "Hub",
+      "sample": {
+        "x": 45,
+        "y": 800
+      }
+    },
+    {
+      "text": "Apps",
+      "tag": "button",
+      "x": 83,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 83,
+      "right": 158,
+      "painted": true,
+      "hit": "Apps",
+      "sample": {
+        "x": 120,
+        "y": 800
+      }
+    },
+    {
+      "text": "Add",
+      "tag": "button",
+      "x": 158,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 158,
+      "right": 232,
+      "painted": true,
+      "hit": "Add",
+      "sample": {
+        "x": 195,
+        "y": 800
+      }
+    },
+    {
+      "text": "Find",
+      "tag": "button",
+      "x": 232,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 232,
+      "right": 307,
+      "painted": true,
+      "hit": "Find",
+      "sample": {
+        "x": 270,
+        "y": 800
+      }
+    },
+    {
+      "text": "Sections",
+      "tag": "button",
+      "x": 307,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "top": 788,
+      "bottom": 844,
+      "left": 307,
+      "right": 382,
+      "painted": true,
+      "hit": "Sections",
+      "sample": {
+        "x": 345,
+        "y": 800
+      }
+    },
+    {
+      "text": "Music bar",
+      "tag": "li",
+      "x": 21,
+      "y": 761,
+      "w": 172,
+      "h": 44,
+      "top": 761,
+      "bottom": 805,
+      "left": 21,
+      "right": 193,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 107,
+        "y": 773
+      }
+    }
+  ],
+  "shearedUseful": [
+    {
+      "text": "Automatic, Winter. Night. Quiet snow. Snow under the lamps.Presentation only. It does not ",
+      "tag": "p",
+      "x": 13,
+      "y": 767,
+      "w": 364,
+      "h": 104,
+      "top": 767,
+      "bottom": 871,
+      "left": 13,
+      "right": 377,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 195,
+        "y": 779
+      }
+    },
+    {
+      "text": "Music bar",
+      "tag": "li",
+      "x": 21,
+      "y": 761,
+      "w": 172,
+      "h": 44,
+      "top": 761,
+      "bottom": 805,
+      "left": 21,
+      "right": 193,
+      "painted": true,
+      "hit": "View controls Buildings Home Treasury Hall Terminal Library Theater Music bar Ar",
+      "sample": {
+        "x": 107,
+        "y": 773
+      }
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1618
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "16px"
+  },
+  "artTitles": [],
+  "libraryCards": [],
+  "buildings": [
+    {
+      "text": "Discoveries",
+      "tag": "a",
+      "cls": "explore-world",
+      "top": 1178,
+      "bottom": 1222,
+      "left": 206,
+      "right": 282,
+      "w": 76,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 76,
+      "scrollH": 44,
+      "clientW": 76,
+      "clientH": 44,
+      "painted": false,
+      "hit": "Find",
+      "sample": {
+        "x": 244,
+        "y": 842
+      }
+    }
+  ],
+  "pixelSelected": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [],
+  "discoveries": [
+    {
+      "text": "Discoveries",
+      "tag": "summary",
+      "cls": "",
+      "top": 803,
+      "bottom": 847,
+      "left": 13,
+      "right": 377,
+      "w": 364,
+      "h": 44,
+      "display": "list-item",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "700",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 364,
+      "scrollH": 44,
+      "clientW": 364,
+      "clientH": 44,
+      "painted": false,
+      "hit": "Add",
+      "sample": {
+        "x": 195,
+        "y": 815
+      }
+    },
+    {
+      "text": "Discoveries",
+      "tag": "a",
+      "cls": "explore-world",
+      "top": 1178,
+      "bottom": 1222,
+      "left": 206,
+      "right": 282,
+      "w": 76,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 76,
+      "scrollH": 44,
+      "clientW": 76,
+      "clientH": 44,
+      "painted": false,
+      "hit": "Find",
+      "sample": {
+        "x": 244,
+        "y": 842
+      }
+    }
+  ],
+  "theater": [
+    {
+      "text": "Theater",
+      "tag": "li",
+      "cls": "",
+      "top": 713,
+      "bottom": 757,
+      "left": 197,
+      "right": 369,
+      "w": 172,
+      "h": 44,
+      "display": "list-item",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 172,
+      "scrollH": 44,
+      "clientW": 172,
+      "clientH": 44,
+      "painted": true,
+      "hit": "Theater",
+      "sample": {
+        "x": 283,
+        "y": 725
+      }
+    },
+    {
+      "text": "Theater",
+      "tag": "a",
+      "cls": "ui-btn ui-btn--md ui-btn--secondary",
+      "top": 713,
+      "bottom": 757,
+      "left": 197,
+      "right": 369,
+      "w": 172,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 170,
+      "scrollH": 42,
+      "clientW": 170,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Theater",
+      "sample": {
+        "x": 283,
+        "y": 725
+      }
+    },
+    {
+      "text": "Theater",
+      "tag": "span",
+      "cls": "copy",
+      "top": 725,
+      "bottom": 745,
+      "left": 250,
+      "right": 303,
+      "w": 53,
+      "h": 20,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 53,
+      "scrollH": 20,
+      "clientW": 53,
+      "clientH": 20,
+      "painted": true,
+      "hit": "Theater",
+      "sample": {
+        "x": 277,
+        "y": 735
+      }
+    },
+    {
+      "text": "Theater",
+      "tag": "span",
+      "cls": "name",
+      "top": 725,
+      "bottom": 745,
+      "left": 250,
+      "right": 303,
+      "w": 53,
+      "h": 20,
+      "display": "flow-root",
+      "visibility": "visible",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 53,
+      "scrollH": 21,
+      "clientW": 53,
+      "clientH": 20,
+      "painted": true,
+      "hit": "Theater",
+      "sample": {
+        "x": 277,
+        "y": 735
+      }
+    }
+  ],
+  "textHead": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  },
+  "limit": 787
+}

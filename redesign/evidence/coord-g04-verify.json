@@ -1,0 +1,37 @@
+{
+  "errors": [],
+  "scheduleTab": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw&tab=schedule",
+  "preview": [
+    "Tire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining."
+  ],
+  "scheduleText": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+  "visitPreview": [
+    "Tire rotation: due 2027-06-25, at 17,463 mi, 5,000 mi remaining, 182 days remaining."
+  ],
+  "visitError": [],
+  "afterVisit": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,537 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,537 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-06-25, at 17,463 mi, 5,000 mi remaining, 182 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+  "history": "History\nYear (optional)\nAll years\n2026\n\nFind in history (optional)\n\n2026-12-25\n\nTire rotation\n\nUndo last visit",
+  "afterUndo": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+  "phone": {
+    "scrollY": 0,
+    "dockTop": 787,
+    "rows": [
+      {
+        "top": 989.03125,
+        "bottom": 1058.03125,
+        "edit": "Edit"
+      },
+      {
+        "top": 1058.03125,
+        "bottom": 1127.03125,
+        "edit": "Edit"
+      },
+      {
+        "top": 1127.03125,
+        "bottom": 1196.03125,
+        "edit": "Edit"
+      }
+    ],
+    "overlay": null
+  }
+}

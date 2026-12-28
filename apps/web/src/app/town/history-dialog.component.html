@@ -1,4 +1,4 @@
-<ui-dialog [open]="true" labelledBy="history-dialog-title" (closed)="dismiss()">
+<ui-dialog [open]="true" labelledBy="history-dialog-title" [cutOnLock]="false" (closed)="dismiss()">
   <h3 id="history-dialog-title">History</h3>
   <ul class="legend" aria-label="History legend">
     @for (item of legend; track item.kind) {

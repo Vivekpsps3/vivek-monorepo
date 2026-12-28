@@ -1,0 +1,284 @@
+{
+  "desktopAccount": {
+    "shown": true,
+    "toast": {
+      "x": 856,
+      "y": 124,
+      "width": 400,
+      "height": 70
+    },
+    "overlapping": [],
+    "actions": [
+      {
+        "label": "Save name",
+        "box": {
+          "x": 409,
+          "y": 360,
+          "width": 108.9375,
+          "height": 44
+        }
+      },
+      {
+        "label": "Back to Hub",
+        "box": {
+          "x": 384,
+          "y": 77,
+          "width": 80.9375,
+          "height": 44
+        }
+      },
+      {
+        "label": "Save",
+        "box": {
+          "x": 409,
+          "y": 712,
+          "width": 66.921875,
+          "height": 44
+        }
+      }
+    ]
+  },
+  "desktopGarage": {
+    "shown": true,
+    "toast": {
+      "x": 856,
+      "y": 132,
+      "width": 400,
+      "height": 70
+    },
+    "overlapping": [],
+    "actions": [
+      {
+        "label": "Add vehicle",
+        "box": {
+          "x": 1126.921875,
+          "y": 77,
+          "width": 113.078125,
+          "height": 44
+        }
+      },
+      {
+        "label": "Update reading",
+        "box": {
+          "x": 293,
+          "y": 437,
+          "width": 139.84375,
+          "height": 44
+        }
+      }
+    ]
+  },
+  "desktopFinance": {
+    "shown": true,
+    "toast": {
+      "x": 856,
+      "y": 132,
+      "width": 400,
+      "height": 70
+    },
+    "overlapping": [],
+    "actions": [
+      {
+        "label": "Close month",
+        "box": {
+          "x": 272.25,
+          "y": 552.5,
+          "width": 84.5,
+          "height": 44
+        }
+      }
+    ]
+  },
+  "phoneAccount": {
+    "shown": true,
+    "toast": {
+      "x": 110,
+      "y": 120,
+      "width": 264,
+      "height": 70
+    },
+    "overlapping": [],
+    "actions": [
+      {
+        "label": "Save name",
+        "box": {
+          "x": 37,
+          "y": 352,
+          "width": 108.9375,
+          "height": 44
+        }
+      },
+      {
+        "label": "Back to Hub",
+        "box": {
+          "x": 16,
+          "y": 73,
+          "width": 80.9375,
+          "height": 44
+        }
+      },
+      {
+        "label": "← Settings",
+        "box": {
+          "x": 112.9375,
+          "y": 73,
+          "width": 70.890625,
+          "height": 44
+        }
+      },
+      {
+        "label": "Save",
+        "box": {
+          "x": 37,
+          "y": 704,
+          "width": 316,
+          "height": 44
+        }
+      }
+    ]
+  },
+  "phoneGarage": {
+    "shown": true,
+    "toast": {
+      "x": 110,
+      "y": 128,
+      "width": 264,
+      "height": 70
+    },
+    "overlapping": [],
+    "actions": [
+      {
+        "label": "Add vehicle",
+        "box": {
+          "x": 260.921875,
+          "y": 69,
+          "width": 113.078125,
+          "height": 44
+        }
+      },
+      {
+        "label": "Update reading",
+        "box": {
+          "x": 33,
+          "y": 457,
+          "width": 139.84375,
+          "height": 44
+        }
+      }
+    ]
+  },
+  "phoneFinance": {
+    "shown": true,
+    "toast": {
+      "x": 110,
+      "y": 128,
+      "width": 264,
+      "height": 70
+    },
+    "overlapping": [],
+    "actions": [
+      {
+        "label": "Close month",
+        "box": {
+          "x": 244.25,
+          "y": 556.8125,
+          "width": 84.5,
+          "height": 44
+        }
+      }
+    ]
+  },
+  "lastRows": {
+    "hub": {
+      "path": "/hub",
+      "pad": "160px",
+      "dockTop": 787,
+      "last": {
+        "text": "No investment positions yet",
+        "bottom": 552
+      },
+      "clear": true
+    },
+    "settings": {
+      "path": "/settings",
+      "pad": "160px",
+      "dockTop": 787,
+      "last": {
+        "text": "NotesNot connected",
+        "bottom": 620
+      },
+      "clear": true
+    },
+    "town": {
+      "path": "/town",
+      "pad": "160px",
+      "dockTop": 787,
+      "last": {
+        "text": "Stamps",
+        "bottom": 592
+      },
+      "clear": true
+    },
+    "pixels": {
+      "path": "/pixels",
+      "pad": "160px",
+      "dockTop": 787,
+      "last": {
+        "text": "App colors show the recorded app with the most p",
+        "bottom": 701
+      },
+      "clear": true
+    },
+    "finance": {
+      "path": "/finance",
+      "pad": "160px",
+      "dockTop": 787,
+      "last": {
+        "text": "22",
+        "bottom": 864
+      },
+      "clear": false
+    },
+    "garage": {
+      "path": "/garage",
+      "pad": "160px",
+      "dockTop": 787,
+      "last": {
+        "text": "Synthetic wagonMiles · USD · America/Los_Angeles",
+        "bottom": 580
+      },
+      "clear": true
+    }
+  },
+  "garageState": "ready",
+  "dock": {
+    "aria": "Editing",
+    "editing": 1,
+    "buttons": [
+      {
+        "text": "Cancel",
+        "w": 153,
+        "h": 56,
+        "y": 780
+      },
+      {
+        "text": "Save reading",
+        "w": 214,
+        "h": 56,
+        "y": 780
+      }
+    ],
+    "fieldMounted": true,
+    "fieldVisible": true,
+    "commitPos": "static",
+    "formButtonsVisible": true
+  },
+  "addVehicleDock": {
+    "aria": "Editing",
+    "labels": [
+      "Cancel",
+      "Save vehicle"
+    ],
+    "uiButtons": 3
+  }
+}

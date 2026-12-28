@@ -1,0 +1,241 @@
+{
+  "startedAt": "2026-12-25T21:34:56.015Z",
+  "errors": [
+    "page.evaluate: Execution context was destroyed, most likely because of a navigation\n    at go (/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-a11y/strict-a11y-finish.mjs:55:14)\n    at async file:///home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-a11y/strict-a11y-finish.mjs:192:3"
+  ],
+  "targets": {
+    "hub390": {
+      "week": [
+        {
+          "name": "26 Mon, Monday, October 26",
+          "w": 51.1,
+          "h": 44
+        },
+        {
+          "name": "27 Tue, Tuesday, October 27",
+          "w": 51.1,
+          "h": 44
+        },
+        {
+          "name": "28 Wed, Wednesday, October 28, yesterday",
+          "w": 51.1,
+          "h": 44
+        },
+        {
+          "name": "29 Thu, Thursday, October 29, today",
+          "w": 51.1,
+          "h": 44
+        },
+        {
+          "name": "30 Fri, Friday, October 30",
+          "w": 51.1,
+          "h": 44
+        },
+        {
+          "name": "31 Sat, Saturday, October 31",
+          "w": 51.1,
+          "h": 44
+        },
+        {
+          "name": "1 Sun, Sunday, November 1",
+          "w": 51.1,
+          "h": 44
+        }
+      ],
+      "pixels": [
+        {
+          "name": "Open in Pixels",
+          "w": 358,
+          "h": 44
+        }
+      ],
+      "help": [
+        {
+          "name": "Keyboard shortcuts",
+          "w": 44,
+          "h": 44
+        }
+      ]
+    },
+    "finance1280tabs": [
+      {
+        "name": "Home",
+        "w": 59.9,
+        "h": 44
+      },
+      {
+        "name": "Accounts",
+        "w": 78.3,
+        "h": 44
+      },
+      {
+        "name": "Holdings",
+        "w": 77.5,
+        "h": 44
+      },
+      {
+        "name": "Activity",
+        "w": 69.5,
+        "h": 44
+      },
+      {
+        "name": "Calendar",
+        "w": 78.4,
+        "h": 44
+      },
+      {
+        "name": "Bills",
+        "w": 49.7,
+        "h": 44
+      },
+      {
+        "name": "Pay",
+        "w": 45.8,
+        "h": 44
+      },
+      {
+        "name": "Planning",
+        "w": 77.6,
+        "h": 44
+      },
+      {
+        "name": "Imports",
+        "w": 71.5,
+        "h": 44
+      }
+    ],
+    "pixelsYear390": {
+      "count": 365,
+      "sample": {
+        "w": 28.5625,
+        "h": 6.078125
+      }
+    },
+    "pixelsMonth390": {
+      "count": 31,
+      "minW": 48.8,
+      "minH": 52,
+      "undersized": 0
+    }
+  },
+  "garage": {
+    "dock390": {
+      "dock": "Cancel Save reading",
+      "label": "Editing",
+      "inFormCancelVisible": {
+        "w": 44,
+        "h": 46,
+        "top": -2,
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1"
+      }
+    },
+    "keyboard390": {
+      "innerHeight": 420,
+      "field": {
+        "top": 282,
+        "bottom": 332,
+        "inView": true
+      },
+      "dockTop": 347,
+      "fieldAboveDock": true,
+      "saveVisible": true,
+      "dockText": "Cancel Save reading"
+    },
+    "errors390": {
+      "valueInvalid": "true",
+      "valueDescribedBy": "garage-reading-value-hint garage-reading-value-error",
+      "dateInvalid": null,
+      "dateDescribedBy": null,
+      "errors": [
+        {
+          "id": "garage-reading-date-error",
+          "text": ""
+        },
+        {
+          "id": "garage-reading-value-error",
+          "text": "⚠ Enter the odometer reading."
+        },
+        {
+          "id": "garage-reading-unit-error",
+          "text": ""
+        },
+        {
+          "id": "",
+          "text": ""
+        }
+      ],
+      "focused": "garage-reading-value"
+    },
+    "keyboard1280": [
+      {
+        "id": "garage-reading-date",
+        "tag": "INPUT",
+        "text": "",
+        "outline": "2px solid",
+        "h": 52
+      },
+      {
+        "id": "garage-reading-value",
+        "tag": "INPUT",
+        "text": "",
+        "outline": "2px solid",
+        "h": 50
+      },
+      {
+        "id": "garage-reading-unit",
+        "tag": "SELECT",
+        "text": "MilesKilometres",
+        "outline": "2px solid",
+        "h": 50
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "outline": "2px solid",
+        "h": 46
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "outline": "2px solid",
+        "h": 46
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Edit",
+        "outline": "2px solid",
+        "h": 44
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Remove",
+        "outline": "2px solid",
+        "h": 44
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Edit",
+        "outline": "2px solid",
+        "h": 44
+      }
+    ],
+    "errors1280": {
+      "valueInvalid": "true",
+      "valueDescribedBy": "garage-reading-value-hint garage-reading-value-error",
+      "errors": [
+        "",
+        "⚠ Enter the odometer reading.",
+        "",
+        ""
+      ]
+    }
+  },
+  "finishedAt": "2026-12-25T21:35:06.295Z"
+}

@@ -11,6 +11,7 @@ import {
   sceneFrame,
   sceneQuery,
   screenToRoom,
+  visibleSceneId,
   zoomToward,
 } from './library-room.scene';
 
@@ -88,5 +89,19 @@ describe('Reading Hall scene geometry', () => {
     expect(sceneQuery('desk', REST_CAMERA)).toEqual({ object: 'desk' });
     expect(cameraFromQuery({ get: () => null })).toEqual(REST_CAMERA);
     expect(cameraFromQuery({ get: name => name === 'scale' ? 'nope' : '1' })).toEqual(REST_CAMERA);
+  });
+
+  it('reads the painted object under the pointer and ignores empty room taps', () => {
+    const viewport = document.createElement('div');
+    const desk = document.createElement('button');
+    desk.setAttribute('data-scene-object', 'desk');
+    viewport.append(desk);
+    document.body.append(viewport);
+    const hit = spyOn(document, 'elementsFromPoint').and.returnValue([desk]);
+    spyOn(document, 'elementFromPoint').and.returnValue(desk);
+    expect(visibleSceneId(viewport, 12, 16, 'data-scene-object')).toBe('desk');
+    hit.and.returnValue([viewport]);
+    expect(visibleSceneId(viewport, 4, 4, 'data-scene-object')).toBeNull();
+    viewport.remove();
   });
 });

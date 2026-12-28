@@ -7,6 +7,14 @@ export type PlanningInputs = PlanningInputsPreview;
 /** Shown beside a calculated result so it cannot be read as a current balance. */
 export const PROJECTED_RESULT_NOTE = 'Projected. This does not change your current balances.';
 
+/** Format 7% as 7%, and keep one decimal only when the tenth is not zero. */
+export function formatPlanningPct(value: number | undefined | null, source: 'decimal' | 'percent' = 'decimal'): string {
+  if (value == null || Number.isNaN(value)) return '-';
+  const percent = source === 'decimal' ? value * 100 : value;
+  const rounded = Math.round(percent * 10) / 10;
+  return `${Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)}%`;
+}
+
 /** Plain-language source lines; never the internal source keys. */
 export function planningSourceLabel(kind: 'net_worth' | 'income' | 'spending'): string {
   switch (kind) {

@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterRenderEffect, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
+import { UiButtonComponent } from '@vivek/ui';
+import { focusControl } from '../town-clock.service';
 import {
   REST_CAMERA,
   SCENE_SCALES,
   movedPastSlop,
   panCamera,
   screenToRoom,
+  visibleSceneId,
   zoomToward,
   type SceneCamera,
 } from '../library-room.scene';
@@ -13,6 +16,7 @@ import {
   clinicFaded,
   clinicFrames,
   clinicHit,
+  clinicObjectId,
   clinicRoomDetail,
   clinicRoomHeading,
   type ClinicGate,
@@ -29,6 +33,7 @@ interface ClinicGesture {
 
 @Component({
   selector: 'app-clinic-room',
+  imports: [UiButtonComponent],
   templateUrl: './clinic-room.component.html',
   styleUrl: './clinic-room.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -130,7 +135,7 @@ export class ClinicRoomComponent {
       const link = id
         ? this.host.nativeElement.querySelector<HTMLElement>(`.clinic-objects [data-clinic-object="${id}"]`)
         : null;
-      link?.focus();
+      focusControl(link);
     });
   }
 
@@ -174,13 +179,14 @@ export class ClinicRoomComponent {
     if (!element) return;
     const rect = element.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
+    const painted = visibleSceneId(element, event.clientX, event.clientY, 'data-clinic-object');
     const point = screenToRoom(
       { x: event.clientX - rect.left, y: event.clientY - rect.top },
       this.camera(),
       { width: rect.width, height: rect.height },
       CLINIC_ROOM,
     );
-    const hit = clinicHit(point);
+    const hit = painted ? clinicObjectId(painted) : clinicHit(point);
     if (hit) this.choose(hit);
   }
 

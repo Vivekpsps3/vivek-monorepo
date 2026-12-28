@@ -13,9 +13,12 @@ import {
   cardPlaces,
   cardStatus,
   countdownText,
+  destinationText,
   isEmpty,
+  leadTrip,
   localToday,
-  pastSlice,
+  pastPreviewTrips,
+  routePrint,
   totals,
 } from "./trip-list.mjs";
 import { ptoText } from "./trip-header.mjs";
@@ -45,7 +48,7 @@ type HomeTrip = Trip & {
   ],
   styleUrl: "./travel.component.css",
   template: `<main class="page travel-page">
-    <ui-page-header title="Trips" [concealTitle]="true">
+    <ui-page-header title="Trips">
       @if (data(); as home) {
         @if (isEmpty(home)) {
           <p>No trips yet. Start with a flight, import a calendar booking or enter dates manually.</p>
@@ -119,11 +122,22 @@ type HomeTrip = Trip & {
           }
         </section>
       }
+      @if (leadTrip(home); as lead) {
+        <section class="journey-lead" [attr.aria-labelledby]="'journey-lead-heading'">
+          <h2 id="journey-lead-heading">
+            {{ lead.phase === "in_progress" ? "Current journey" : "Next journey" }}
+          </h2>
+          <ng-container
+            [ngTemplateOutlet]="postcard"
+            [ngTemplateOutletContext]="{ trip: lead, featured: true }"
+          />
+        </section>
+      }
       @for (group of groups(home); track group.title) {
         @if (group.trips.length) {
           <section [attr.aria-labelledby]="group.headingId">
             <h2 [id]="group.headingId">{{ group.title }}</h2>
-            <div class="trip-grid">
+            <div class="trip-index">
               @for (trip of group.trips; track trip.id) {
                 <ng-container
                   [ngTemplateOutlet]="postcard"
@@ -134,18 +148,21 @@ type HomeTrip = Trip & {
           </section>
         }
       }
-      @if (home.past.length) {
+      @if (indexPast(home).length) {
         <section aria-labelledby="past-heading">
           <h2 id="past-heading">Past</h2>
-          <div class="trip-grid" id="past-grid">
-            @for (trip of pastSlice(home.past, pastExpanded()); track trip.id) {
+          <div class="trip-index" id="past-grid">
+            @for (trip of pastPreviewTrips(indexPast(home), pastExpanded(), pastPreview()); track trip.id) {
               <ng-container
                 [ngTemplateOutlet]="postcard"
-                [ngTemplateOutletContext]="{ trip: trip }"
+                [ngTemplateOutletContext]="{
+                  trip: trip,
+                  selected: !leadTrip(home) && trip.id === pastLeadId(home)
+                }"
               />
             }
           </div>
-          @if (home.past.length > pastPreview) {
+          @if (indexPast(home).length > pastPreview()) {
             <ui-button
               variant="ghost"
               size="sm"
@@ -156,7 +173,7 @@ type HomeTrip = Trip & {
               {{
                 pastExpanded()
                   ? "Show fewer"
-                  : "Show all " + home.past.length + " past trips"
+                  : "Show all " + indexPast(home).length + " past trips"
               }}
             </ui-button>
           }
@@ -170,25 +187,74 @@ type HomeTrip = Trip & {
     } @else {
       @if (!error() && !listClosed()) {
         <p role="status">Loading trips…</p>
+        <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
       }
     }
-    <ng-template #postcard let-trip="trip">
+    <ng-template #postcard let-trip="trip" let-featured="featured" let-selected="selected">
       <a
         class="trip-card trip-postcard"
+        [class.trip-card--lead]="featured"
+        [class.trip-card--selected]="featured || selected"
         [id]="'trip-card-' + trip.id"
         [routerLink]="['/travel/trips', trip.id]"
         [state]="listReturn()"
       >
-        <span class="trip-postcard__scene" aria-hidden="true">
-          <svg viewBox="0 0 320 88" focusable="false">
-            <path d="M0 64h320" />
-            <path d="M16 64V42h26v22M24 42V30h8v12" />
-            <path d="M52 64V36h44v28" />
-            <path d="M62 64V48h8v16M78 64V48h8v16" />
-            <path d="M214 60h58l12 8H202z" />
-            <path d="M8 74c18 5 34-5 52 0s34 5 52 0 34-5 52 0 34 5 52 0 34-5 52 0 18 4 44 0" />
-          </svg>
-        </span>
+        @if (featured || selected) {
+          <span class="soundings-cut trip-cut" aria-hidden="true"></span>
+        }
+        @if (routePrint(trip); as print) {
+          <span class="route-print" [attr.data-kind]="print.kind" aria-hidden="true">
+            <svg viewBox="0 0 160 88" focusable="false">
+              <rect class="route-sheet" x="0.75" y="0.75" width="158.5" height="86.5" />
+              @if (print.kind === "crop") {
+                <rect class="route-crop" x="48" y="12" width="64" height="40" />
+                <circle
+                  class="route-point"
+                  [attr.cx]="print.start.x"
+                  [attr.cy]="print.start.y"
+                  r="3.5"
+                />
+                <text class="route-label" x="80" y="78" text-anchor="middle">{{
+                  print.start.label
+                }}</text>
+              } @else {
+                @if (print.path) {
+                  <path class="route-line" [attr.d]="print.path" />
+                }
+                @for (point of print.points; track point.label + point.lat + point.lng) {
+                  <circle
+                    class="route-point"
+                    [attr.cx]="point.x"
+                    [attr.cy]="point.y"
+                    r="3.5"
+                  />
+                }
+                <text class="route-label" x="8" y="80" text-anchor="start">{{
+                  print.start.label
+                }}</text>
+                <text class="route-label" x="152" y="14" text-anchor="end">{{
+                  print.end.label
+                }}</text>
+                @if (featured) {
+                  <path class="route-cut" [attr.d]="printCut(print.start)" />
+                  <rect
+                    class="route-mark"
+                    [attr.x]="printCutMark(print.start).x"
+                    [attr.y]="printCutMark(print.start).y"
+                    width="2"
+                    height="2"
+                  />
+                }
+              }
+            </svg>
+            <span class="route-print__ends">{{ print.label }}</span>
+          </span>
+        } @else {
+          <span class="trip-plain">
+            <span class="trip-plain__when">{{ formatDateRange(trip.start_date, trip.end_date) }}</span>
+            <span class="trip-plain__place">{{ destinationText(trip) }}</span>
+          </span>
+        }
         @if (cardStatus(trip); as status) {
           <span class="trip-postcard__stamp">{{ status }}</span>
         }
@@ -204,17 +270,21 @@ type HomeTrip = Trip & {
             }
           </span>
           <h3>{{ trip.title }}</h3>
-          <p class="trip-card-when">{{ formatDateRange(trip.start_date, trip.end_date) }}</p>
-          <ul class="trip-card-places">
-            @for (place of cardPlaces(trip); track place.kind + place.label) {
-              <li>
-                <span class="place-kind">{{ place.kindLabel }}</span>
-                {{ place.label }}
-              </li>
-            } @empty {
-              <li>No destination saved.</li>
-            }
-          </ul>
+          @if (routePrint(trip)) {
+            <p class="trip-card-when">{{ formatDateRange(trip.start_date, trip.end_date) }}</p>
+          }
+          @if (routePrint(trip) || cardPlaces(trip).length) {
+            <ul class="trip-card-places">
+              @for (place of cardPlaces(trip); track place.kind + place.label) {
+                <li>
+                  <span class="place-kind">{{ place.kindLabel }}</span>
+                  {{ place.label }}
+                </li>
+              } @empty {
+                <li>No destination saved.</li>
+              }
+            </ul>
+          }
           <p class="muted">{{ ptoText(trip.pto) }}</p>
           @if (totals(trip).length) {
             <p class="trip-card-cost num">{{ totalsText(trip) }}</p>
@@ -233,12 +303,16 @@ export class TravelComponent {
   readonly formatDateRange = formatDateRange;
   readonly isEmpty = isEmpty;
   readonly totals = totals;
-  readonly pastSlice = pastSlice;
+  readonly pastPreviewTrips = pastPreviewTrips;
   readonly ptoText = ptoText;
   readonly cardPlaces = cardPlaces;
   readonly cardStatus = cardStatus;
   readonly cardNextAction = cardNextAction;
-  readonly pastPreview = PAST_PREVIEW;
+  readonly destinationText = destinationText;
+  readonly routePrint = routePrint;
+  readonly leadTrip = leadTrip;
+  readonly phone = signal(typeof matchMedia === "function" && matchMedia("(max-width: 759px)").matches);
+  readonly pastPreview = () => (this.phone() ? 2 : PAST_PREVIEW);
   private readonly http = inject(HttpClient);
   private readonly destroy = inject(DestroyRef);
   private readonly injector = inject(Injector);
@@ -262,6 +336,12 @@ export class TravelComponent {
   /** Browser-local calendar day (LA-day ruling, #113): never the UTC/server date. */
   readonly today = localToday();
   constructor() {
+    if (typeof matchMedia === "function") {
+      const query = matchMedia("(max-width: 759px)");
+      const onChange = (event: MediaQueryListEvent) => this.phone.set(event.matches);
+      query.addEventListener("change", onChange);
+      this.destroy.onDestroy(() => query.removeEventListener("change", onChange));
+    }
     if (this.session) {
       merge(
         this.session.cleared$,
@@ -348,9 +428,10 @@ export class TravelComponent {
   private restoreCardFocus(home: Home): void {
     const focus = this.restoredView?.focus;
     if (!focus || !this.sessionActive) return;
-    const shown = pastSlice(home.past, this.pastExpanded());
+    const past = this.indexPast(home);
+    const shown = pastPreviewTrips(past, this.pastExpanded(), this.pastPreview());
     if (
-      home.past.some((trip) => String(trip.id) === focus) &&
+      past.some((trip) => String(trip.id) === focus) &&
       !shown.some((trip) => String(trip.id) === focus)
     ) {
       this.pastExpanded.set(true);
@@ -368,10 +449,36 @@ export class TravelComponent {
     headingId: string;
     trips: HomeTrip[];
   }[] {
+    const leadId = leadTrip(home)?.id;
     return [
-      { title: "Away now", headingId: "away-heading", trips: home.in_progress },
-      { title: "Upcoming", headingId: "upcoming-heading", trips: home.upcoming },
+      {
+        title: "Away now",
+        headingId: "away-heading",
+        trips: home.in_progress.filter((trip) => trip.id !== leadId),
+      },
+      {
+        title: "Upcoming",
+        headingId: "upcoming-heading",
+        trips: home.upcoming.filter((trip) => trip.id !== leadId),
+      },
     ];
+  }
+  indexPast(home: Home): HomeTrip[] {
+    const leadId = leadTrip(home)?.id;
+    return home.past.filter((trip) => trip.id !== leadId);
+  }
+  pastLeadId(home: Home): number | null {
+    return pastPreviewTrips(this.indexPast(home), this.pastExpanded(), this.pastPreview())[0]?.id ?? null;
+  }
+  printCut(point: { x: number; y: number }): string {
+    const x = Math.min(148, Math.max(12, point.x));
+    const y = Math.min(74, Math.max(8, point.y + 8));
+    return `M${x - 5} ${y} L${x} ${y + 5} L${x + 5} ${y}`;
+  }
+  printCutMark(point: { x: number; y: number }): { x: number; y: number } {
+    const x = Math.min(148, Math.max(12, point.x));
+    const y = Math.min(74, Math.max(8, point.y + 8));
+    return { x: x - 1, y: y + 6 };
   }
   chipText(trip: HomeTrip): string {
     return countdownText(trip, this.today) ?? formatRelativeDay(trip.start_date);
