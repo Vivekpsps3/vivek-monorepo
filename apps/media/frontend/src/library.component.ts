@@ -778,6 +778,11 @@ export class LibraryComponent {
             this.notice.set("");
           }
           this.seen = { kind: transition.kind, status: transition.status };
+          if (transition.kindChange) {
+            requestAnimationFrame(() => {
+              if (this.active) document.getElementById("library-heading")?.focus();
+            });
+          }
           const play = p.get("entry") === "play" && transition.kind === "game";
           if (!play && this.arcadePlay()) this.data.set(null);
           this.arcadePlay.set(play);

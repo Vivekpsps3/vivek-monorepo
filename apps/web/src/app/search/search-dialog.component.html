@@ -32,13 +32,14 @@
                 <div
                   role="option"
                   [id]="'search-opt-' + optionIndex(option)"
+                  [attr.aria-labelledby]="'search-opt-title-' + optionIndex(option)"
                   [attr.aria-selected]="optionIndex(option) === activeIndex()"
                   class="search-dialog__option"
                   [class.search-dialog__option--active]="optionIndex(option) === activeIndex()"
                   (click)="activate(option)"
                   (mouseenter)="highlight(option)">
                   <span class="search-dialog__copy">
-                    <span class="search-dialog__title">{{ option.title }}</span>
+                    <span class="search-dialog__title" [id]="'search-opt-title-' + optionIndex(option)">{{ option.title }}</span>
                     @if (option.detail) {
                       <span class="search-dialog__detail">{{ option.detail }}</span>
                     }

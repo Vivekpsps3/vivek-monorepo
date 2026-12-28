@@ -8,7 +8,7 @@ test('search debounces, keeps recent ids, and does not call a provider', async (
   const urls: string[] = [];
   page.on('request', request => urls.push(request.url()));
   await page.goto('/hub');
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await openSearch(page);
   const input = page.getByRole('combobox', { name: 'Search' });
   await input.fill('D');
   await page.waitForTimeout(250);
@@ -46,7 +46,7 @@ test('unlocked search shows a loaded finance name and lock removes it', async ({
   const duringSearch: string[] = [];
   const onRequest = (request: { url(): string }) => duringSearch.push(new URL(request.url()).pathname);
   page.on('request', onRequest);
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await openSearch(page);
   const input = page.getByRole('combobox', { name: 'Search' });
   await input.fill('Ha');
   const dialog = page.getByRole('dialog', { name: 'Search' });
@@ -57,12 +57,12 @@ test('unlocked search shows a loaded finance name and lock removes it', async ({
   page.off('request', onRequest);
   await page.keyboard.press('Escape');
   const menu = await openUserMenu(page);
-  await menu.getByRole('link', { name: 'Settings', exact: true }).click();
+  await menu.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('navigation', { name: 'Settings' }).getByRole('link', { name: 'Finance', exact: true }).click();
   await page.getByRole('button', { name: 'Lock Finance', exact: true }).click();
   await page.locator('.app-switcher__bar').getByRole('link', { name: 'Hub', exact: true }).click();
   await expect(page).toHaveURL(/\/hub$/);
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await openSearch(page);
   await page.getByRole('combobox', { name: 'Search' }).fill('Ha');
   await expect(page.getByRole('dialog', { name: 'Search' })).not.toContainText('Harbor');
 });
@@ -88,8 +88,16 @@ async function expectActive(input: Locator, option: Locator) {
   await expect(input).toBeFocused();
 }
 
+async function openSearch(page: Page) {
+  const header = page.getByRole('button', { name: 'Search', exact: true });
+  const find = page.getByRole('navigation', { name: 'Phone', exact: true }).getByRole('button', { name: 'Find', exact: true });
+  await expect(header.or(find)).toBeVisible();
+  if (await header.isVisible()) await header.click();
+  else await find.click();
+}
+
 async function searchInput(page: Page) {
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await openSearch(page);
   const input = page.getByRole('combobox', { name: 'Search' });
   await expect(input).toBeFocused();
   return input;
@@ -249,7 +257,7 @@ for (const { width, height, theme } of searchViews) {
       const peer = await page.context().newPage();
       await vault.open('/hub', peer);
       const peerMenu = await openUserMenu(peer);
-      await peerMenu.getByRole('link', { name: 'Settings', exact: true }).click();
+      await peerMenu.getByRole('button', { name: 'Settings', exact: true }).click();
       await peer.getByRole('navigation', { name: 'Settings' }).getByRole('link', { name: 'Finance', exact: true }).click();
       const lock = peer.getByRole('button', { name: 'Lock Finance', exact: true });
       await expect(lock).toBeVisible();

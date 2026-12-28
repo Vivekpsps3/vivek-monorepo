@@ -31,7 +31,7 @@ test('Skip to content keeps the current task, filters and unsaved PTO draft', as
   const skip = page.getByRole('link', { name: 'Skip to content', exact: true });
   async function skipHeader(next: Locator) {
     const url = page.url();
-    await apps.getByRole('link', { name: 'Hub', exact: true }).press('Shift+Tab');
+    await page.getByRole('link', { name: 'Open Hub', exact: true }).press('Shift+Tab');
     await expect(skip).toBeFocused();
     await expect(skip).toBeInViewport();
     await page.keyboard.press('Enter');

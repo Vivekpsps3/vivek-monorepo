@@ -26,9 +26,9 @@
                 ariaCurrentWhenActive="page"
                 [routerLinkActiveOptions]="activeLinkOptions">
                 <span class="settings-label">{{ section.label }}</span>
-                <span class="settings-value">{{ currentValue(section.path) }}</span>
                 <span class="settings-open" aria-hidden="true"></span>
               </a>
+              <span class="settings-value">{{ currentValue(section.path) }}</span>
               @if (cutPath() === section.path) {
                 <span class="soundings-cut settings-cut" aria-hidden="true"></span>
               }

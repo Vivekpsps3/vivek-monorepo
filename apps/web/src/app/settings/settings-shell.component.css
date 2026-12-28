@@ -61,6 +61,10 @@
 
 .settings-register-row {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.4fr) 1.25rem;
+  align-items: center;
+  column-gap: var(--space-3);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -74,6 +78,8 @@
 }
 
 .settings-register-row a {
+  grid-column: 1 / -1;
+  grid-row: 1;
   display: grid;
   grid-template-columns: minmax(8rem, 0.8fr) minmax(0, 1.4fr) 1.25rem;
   align-items: center;
@@ -87,6 +93,7 @@
 }
 
 .settings-label {
+  grid-column: 1;
   min-width: 0;
   font-size: var(--text-working);
   font-weight: 600;
@@ -94,18 +101,25 @@
 }
 
 .settings-value {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
   min-width: 0;
+  padding-inline: var(--space-2);
   color: var(--ink-secondary);
   font-size: var(--text-index);
   line-height: var(--leading-index);
   text-align: right;
   overflow-wrap: anywhere;
+  pointer-events: none;
 }
 
 .settings-open {
+  grid-column: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  justify-self: end;
   width: 1.25rem;
   height: 1.25rem;
 }
@@ -191,6 +205,14 @@
     padding-bottom: var(--space-1);
   }
 
+  .settings-register-row {
+    grid-template-columns: minmax(0, 1fr) 1.25rem;
+    grid-template-areas:
+      "label open"
+      "value open";
+    column-gap: var(--space-3);
+  }
+
   .settings-register-row a {
     min-height: 44px;
     grid-template-columns: minmax(0, 1fr) 1.25rem;
@@ -207,8 +229,9 @@
 
   .settings-value {
     grid-area: value;
+    padding-inline: var(--space-2);
+    padding-bottom: 2px;
     text-align: left;
-    padding-bottom: 0;
   }
 
   .settings-open {
@@ -258,8 +281,13 @@
     display: flex;
   }
 
+  .settings-shell.is-section .settings-register-row,
   .settings-shell.is-section .settings-register-row a {
     grid-template-columns: minmax(0, 1fr) 1.25rem;
+  }
+
+  .settings-shell.is-section .settings-open {
+    grid-column: 2;
   }
 
   .settings-shell.is-section .settings-value {

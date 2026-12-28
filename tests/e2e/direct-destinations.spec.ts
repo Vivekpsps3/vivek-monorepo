@@ -136,7 +136,12 @@ for (const [width, theme, reducedMotion] of [
       await expect(mediaToggle).toBeFocused();
 
       await page.goBack();
+      await expect(page).toHaveURL(/\/media\/library$/);
+      await expect(page.getByRole('heading', { level: 1, name: 'Library', exact: true })).toBeVisible();
+      await page.goBack();
       await expect(page.getByRole('navigation', { name: 'Travel sections' }).locator('[aria-current="page"]')).toHaveText('Trips');
+      await page.goForward();
+      await expect(page).toHaveURL(/\/media\/library$/);
       await page.goForward();
       await expect(current).toHaveText('Library');
     });
@@ -149,15 +154,18 @@ test('app switcher and Search have separate targets at the tablet transition', a
   const apps = page.getByRole('navigation', { name: 'Apps', exact: true });
   const toggle = apps.getByRole('button', { name: /Switch apps and destinations/ });
   const search = page.getByRole('button', { name: 'Search', exact: true });
+  const find = page.getByRole('navigation', { name: 'Phone', exact: true }).getByRole('button', { name: 'Find', exact: true });
   const appsOverview = apps.locator('.app-switcher__overview').getByRole('link');
   await page.locator('html').evaluate(element => { element.style.fontSize = '110%'; });
   for (const width of [641, 768, 840, 841, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     if (width <= 840) await expect(appsOverview).toHaveCount(0);
-    else await expect(appsOverview).toHaveText(['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage']);
+    else await expect(appsOverview).toHaveText(['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage', 'Settings']);
     const toggleBox = (await toggle.boundingBox())!;
-    const searchBox = (await search.boundingBox())!;
-    expect(toggleBox.x + toggleBox.width).toBeLessThanOrEqual(searchBox.x);
+    const searchControl = width <= 759 ? find : search;
+    await expect(searchControl).toBeVisible();
+    const searchBox = (await searchControl.boundingBox())!;
+    if (width > 759) expect(toggleBox.x + toggleBox.width).toBeLessThanOrEqual(searchBox.x);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   await page.setViewportSize({ width: 768, height: 844 });
@@ -187,6 +195,7 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
       const destinations = [
         ['Hub', '/hub'], ['Health', '/town/clinic'], ['Finance', '/finance'], ['Travel', '/travel'],
         ['Media', '/media'], ['Town', '/town'], ['Pixels', '/pixels'], ['Garage', '/garage'],
+        ['Settings', '/settings'],
       ] as const;
       let current = 'Travel';
       for (const [label, path] of destinations) {
@@ -196,7 +205,7 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
         await expect(home.getByRole('link')).toHaveText(destinations.map(([name]) => name));
         await expect(home.locator('[aria-current="location"]')).toHaveText(current);
         await expect(menu.getByRole('combobox', { name: 'Sections in' })).toHaveValue(current);
-        if (current !== 'Garage') {
+        if (current !== 'Garage' && current !== 'Settings') {
           await expect(menu.getByRole('link').nth(destinations.length)).toHaveAccessibleName(new RegExp(` in ${current}$`));
         }
         await expect(menu).toBeInViewport({ ratio: 1 });
@@ -227,13 +236,13 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
         current = label;
       }
       await toggle.tap();
-      await expect(home.locator('[aria-current="location"]')).toHaveText('Garage');
+      await expect(home.locator('[aria-current="location"]')).toHaveText('Settings');
       await page.keyboard.press('Escape');
       await expect(toggle).toBeFocused();
       await page.goBack();
-      await expect(toggle).toHaveAccessibleName(/Current app Pixels$/);
-      await page.goForward();
       await expect(toggle).toHaveAccessibleName(/Current app Garage$/);
+      await page.goForward();
+      await expect(toggle).toHaveAccessibleName(/Current app Settings$/);
     });
   });
 }

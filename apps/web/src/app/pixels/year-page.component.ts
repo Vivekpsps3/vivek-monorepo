@@ -64,8 +64,8 @@ export class YearPageComponent {
   readonly phone = signal(false);
   readonly phoneSheet = signal(false);
   private phoneOpened = false;
-  private phoneBoot = true;
   private clearedDay = false;
+  private heldYear = false;
   private readonly phase = signal<HubCardState>('loading');
   readonly snapshot = signal<PixelsSnapshot | null>(null);
   readonly facts = signal<PixelDayFacts | null>(null);
@@ -192,16 +192,18 @@ export class YearPageComponent {
 
   selectDay(date: string): void {
     this.clearedDay = false;
+    this.heldYear = true;
     this.phoneOpened = true;
     this.phoneSheet.set(true);
     this.pendingOpen = this.phone() ? null : date;
-    if (date === this.day()) {
+    const urlDay = this.route.snapshot.queryParamMap.get('day');
+    if (date === this.day() && urlDay === date) {
       this.restoreView();
       return;
     }
     if (this.pickerSelection !== date) this.pickerSelection = null;
     const year = yearOf(date);
-    const replacing = this.day() !== null && year === this.year();
+    const replacing = !!urlDay && year === this.year();
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { year: String(year), day: date },
@@ -212,6 +214,7 @@ export class YearPageComponent {
 
   clearDay(): void {
     this.clearedDay = true;
+    this.heldYear = true;
     this.phoneOpened = false;
     this.phoneSheet.set(false);
     if (this.context.back('/pixels')) return;
@@ -256,25 +259,18 @@ export class YearPageComponent {
     if (this.correcting) this.correcting = false;
     else this.notice.set(null);
     const explicitDay = !!(dayRaw ?? '').trim();
-    if (explicitDay) this.clearedDay = false;
+    if (explicitDay) {
+      this.clearedDay = false;
+      this.heldYear = true;
+    }
     const day = clamped.day ?? (
-      !this.clearedDay && !explicitDay && !this.notice() && clamped.year === yearOf(today) ? today : null
+      !this.clearedDay && !this.heldYear && !explicitDay && !this.notice() && clamped.year === yearOf(today) ? today : null
     );
     if (this.phone()) {
-      if (this.phoneBoot && explicitDay) this.phoneOpened = true;
-      this.phoneBoot = false;
+      this.phoneOpened = explicitDay;
       this.phoneSheet.set(this.phoneOpened);
     } else {
       this.phoneSheet.set(true);
-    }
-    if (day && day !== clamped.day) {
-      this.applyYear(clamped.year, day);
-      void this.router.navigate([], {
-        relativeTo: this.route,
-        queryParams: { year: String(clamped.year), day },
-        replaceUrl: true,
-      });
-      return;
     }
     this.applyYear(clamped.year, day);
   }

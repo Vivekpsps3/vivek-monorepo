@@ -361,7 +361,10 @@ dd {
   .arrival:not(.lead-agenda) app-up-next { order: 6; }
   .arrival:not(.lead-agenda) .continue { order: 7; }
   .pair, .split { order: 9; }
-  .pair, .split { grid-template-columns: minmax(0, 1fr); }
+  .pair, .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
   .continue li media-next-episode { flex: 1 1 100%; }
   .pair, .split {
     margin-top: var(--space-3);

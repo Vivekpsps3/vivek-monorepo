@@ -88,7 +88,7 @@ export class PrivateLayoutComponent implements AfterViewInit, AfterViewChecked {
     this.searchOpen.set(false);
   }
   @ViewChild('userMenu') private userMenu?: ElementRef<HTMLElement>;
-  @ViewChild('userButton') private userButton?: ElementRef<HTMLElement>;
+  @ViewChild('userButton', { read: ElementRef }) private userButton?: ElementRef<HTMLElement>;
   @ViewChild('switcher') private switcher?: ElementRef<HTMLElement>;
   @ViewChild('switcherButton') private switcherButton?: ElementRef<HTMLButtonElement>;
   @ViewChild('phoneDock') private phoneDock?: ElementRef<HTMLElement>;
@@ -407,7 +407,7 @@ export class PrivateLayoutComponent implements AfterViewInit, AfterViewChecked {
         : this.accountToggle();
       const target = settings ? opener : document.querySelector<HTMLElement>('#workspace-content main h1');
       // This heading was already placed. A queued tick must not call focus().
-      if (placed && placed.isConnected && target === placed) return;
+      if (placed && placed.isConnected && target === placed && document.activeElement === placed) return;
       if (settingsNavLink(active) && active !== carriedNav) return;
       if (placed && (!placed.isConnected || target !== placed)) placed = null;
       if (this.menuOpen() || this.switcherApp()) return;
@@ -521,7 +521,11 @@ export class PrivateLayoutComponent implements AfterViewInit, AfterViewChecked {
 
   closeMenu(restoreFocus = true): void {
     this.menuOpen.set(false);
-    if (restoreFocus) this.accountToggle()?.focus();
+    this.paintMenus();
+    if (!restoreFocus) return;
+    const restore = () => this.accountToggle()?.focus({ preventScroll: true });
+    restore();
+    requestAnimationFrame(restore);
   }
 
   /**
@@ -617,7 +621,6 @@ export class PrivateLayoutComponent implements AfterViewInit, AfterViewChecked {
     event.preventDefault();
     event.stopPropagation();
     this.closeMenu();
-    this.paintMenus();
   }
 
   private get currentApp() {

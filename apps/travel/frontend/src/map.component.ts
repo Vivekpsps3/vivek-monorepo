@@ -123,6 +123,7 @@ export interface TravelPlace {
         max-width: 100%;
         min-width: 0;
         overflow-x: clip;
+        padding-bottom: 6px;
       }
       .map-canvas {
         height: 22rem;

@@ -2,6 +2,7 @@
   display: inline-flex;
   vertical-align: middle;
   max-width: 100%;
+  overflow: visible;
 }
 
 :host([hidden]) {

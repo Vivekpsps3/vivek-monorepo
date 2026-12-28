@@ -189,6 +189,7 @@
   .library-kinds {
     flex-wrap: nowrap;
     overflow-x: auto;
+    padding: 4px;
     margin-bottom: var(--space-1);
   }
   .library-toolbar {
@@ -237,7 +238,7 @@
   .game-bays {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: var(--space-1);
+    padding: 4px;
   }
 
   .library-toolbar {

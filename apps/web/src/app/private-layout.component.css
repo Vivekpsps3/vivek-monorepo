@@ -106,10 +106,15 @@ suite-health-chip:empty {
   width: 100%;
   min-width: 44px;
   min-height: 44px;
+  overflow: visible;
+  color: var(--text);
+}
+
+:host ::ng-deep .user-menu-toggle .ui-btn {
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text);
 }
 
 .user-dropdown,
@@ -215,7 +220,7 @@ suite-health-chip:empty {
 
 .app-switcher__menu {
   left: 0;
-  width: min(48rem, calc(100% - var(--gutter) * 2));
+  width: min(22rem, calc(100vw - var(--gutter) * 2));
   max-height: calc(100dvh - var(--header-h) - var(--space-8));
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -349,7 +354,7 @@ suite-health-chip:empty {
     z-index: 45;
     min-height: calc(var(--phone-nav-h) + env(safe-area-inset-bottom));
     height: auto;
-    padding: 0 max(var(--space-2), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--space-2), env(safe-area-inset-left));
+    padding: 0 max(var(--space-2), env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(var(--space-2), env(safe-area-inset-left));
     border-top: 1px solid var(--rule);
     background: var(--work);
   }
@@ -517,6 +522,26 @@ suite-health-chip:empty {
   }
   to {
     transform: translateY(0);
+  }
+}
+
+@media (min-width: 841px) {
+  .suite-header__inner {
+    flex-wrap: nowrap;
+  }
+
+  .suite-header__end {
+    flex-wrap: nowrap;
+  }
+
+  .app-switcher__overview {
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  .app-switcher__overview a {
+    min-width: 0;
+    padding-inline: var(--space-2);
   }
 }
 

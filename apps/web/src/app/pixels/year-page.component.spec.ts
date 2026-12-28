@@ -85,7 +85,7 @@ describe('Year page', () => {
     expect(kept?.querySelector('[role="img"]')?.getAttribute('aria-label')).toBe('Finance locked');
     const link = el.querySelector('a');
     expect(link?.textContent?.trim()).toBe('Finance locked · Unlock');
-    expect(link?.getAttribute('href')).toBe(`/finance/vault/unlock?next=${encodeURIComponent(`/pixels?year=${year}&day=${todayIsoDate()}`)}`);
+    expect(link?.getAttribute('href')).toBe(`/finance/vault/unlock?next=${encodeURIComponent(`/pixels?year=${year}`)}`);
     const request = load.calls.mostRecent().args[0] as PixelsLoadRequest;
     expect(request.profile).toBeFalse();
     expect(request.includeTrips).toBeTrue();

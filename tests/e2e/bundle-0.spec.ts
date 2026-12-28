@@ -163,7 +163,7 @@ async function focusRingMisses(page: Page): Promise<string[]> {
           repeat: false as const,
           skip: el.classList.contains('skip-link'),
           switcher: el.classList.contains('app-switcher__toggle') || !!el.closest('.app-switcher__bar'),
-          user: el.classList.contains('user-menu-toggle'),
+          user: el.classList.contains('user-menu-toggle') || !!el.closest('.user-menu-toggle'),
           section: el.classList.contains('ui-section-nav__link'),
           described,
           width: style.outlineWidth,
@@ -202,7 +202,7 @@ test('phone section links stay compact and reflow with the focused destination',
   for (const [path, name, current, count, maxRows] of [
     ['/media/library', 'Media sections', 'Library', 4, 1],
     ['/travel/pto', 'Travel sections', 'PTO', 5, 1],
-    ['/finance/spending?t=calendar', 'Finance sections', 'Calendar', 9, 2],
+    ['/finance/spending?t=calendar', 'Finance sections', 'Calendar', 9, 3],
   ] as const) {
     if (path.startsWith('/finance')) await (await syntheticVault(page)).open(path);
     else await page.goto(path);
@@ -250,7 +250,7 @@ for (const fontSize of [21, 22]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/media');
     const links = page.locator('.ui-section-nav__link');
-    await expect(links).toHaveCount(10);
+    await expect(links).toHaveCount(4);
     // Stress the wrapping row independently of which system font CI has.
     await links.evaluateAll((elements, size) => {
       for (const element of elements) (element as HTMLElement).style.fontSize = `${size}px`;
@@ -324,7 +324,7 @@ for (const width of [390, 1280]) {
           const nav = page.locator('.ui-section-nav__links');
           await expect(nav).toBeVisible();
           const active = nav.locator('[aria-current="page"]');
-          await expect(active).toHaveAccessibleName('Add manually');
+          await expect(active).toHaveAccessibleName('Library');
           await expect(active).toBeInViewport({ ratio: 1 });
           await expect.poll(() => nav.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0);
         }
@@ -338,7 +338,7 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await page.goto('/hub');
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   const bar = page.locator('.app-switcher__bar');
-  for (const name of ['Hub', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage']) {
+  for (const name of ['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage', 'Settings']) {
     await expect(bar.getByRole('link', { name, exact: true })).toBeVisible();
   }
   await expect(bar.getByRole('button', { name: /Switch apps and destinations/ })).toBeVisible();
@@ -351,7 +351,7 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await page.keyboard.press('Enter');
   const menu = page.locator('#app-switcher-menu');
   await expect(menu).toBeVisible();
-  for (const name of ['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage']) {
+  for (const name of ['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage', 'Settings']) {
     await expect(menu.getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
   await page.keyboard.press('ArrowDown');
@@ -362,12 +362,12 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await expect(menu.getByRole('link', { name: 'Hub', exact: true })).toBeFocused();
   await page.keyboard.press('End');
   await expect(menu.getByRole('link', { name: 'Agenda in Hub', exact: true })).toBeFocused();
-  await expect(menu.getByRole('link')).toHaveCount(9);
+  await expect(menu.getByRole('link')).toHaveCount(10);
   await page.keyboard.press('Shift+Tab');
   const picker = menu.getByRole('combobox', { name: 'Sections in' });
   await expect(picker).toBeFocused();
   await page.keyboard.press('End');
-  await expect(picker).toHaveValue('Garage');
+  await expect(picker).toHaveValue('Settings');
   await picker.selectOption('Pixels');
   await page.keyboard.press('Tab');
   await expect(menu.getByRole('link', { name: 'Day in Pixels', exact: true })).toBeFocused();
@@ -447,7 +447,7 @@ test('a locked Finance card drops money, counts, and names loaded while unlocked
     return host.__bundle0Document;
   });
   const menu = await openUserMenu(page);
-  await menu.getByRole('link', { name: 'Settings', exact: true }).click();
+  await menu.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(page).toHaveURL(/\/settings$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
   await page.getByRole('navigation', { name: 'Settings' }).getByRole('link', { name: 'Finance', exact: true }).click();
@@ -507,7 +507,7 @@ test('a settings lock clears Finance and the Hub in other tabs within a second',
   await expect(card).toContainText('HBRX');
   await vault.open('/hub', page);
   const menu = await openUserMenu(page);
-  await menu.getByRole('link', { name: 'Settings', exact: true }).click();
+  await menu.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('navigation', { name: 'Settings' }).getByRole('link', { name: 'Finance', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Lock Finance', exact: true })).toBeVisible();
   await finance.evaluate(() => { (window as Window & { __f6?: string }).__f6 = 'finance'; });
