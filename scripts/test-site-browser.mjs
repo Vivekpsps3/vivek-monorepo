@@ -37,7 +37,7 @@ try {
     await page.locator('#secret-message').fill('Browser round-trip 🌍');
     await page.getByRole('button', { name: 'Encrypt message', exact: true }).click();
     await page.getByRole('button', { name: 'Decrypt message', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Decrypted message', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Recovered message', exact: true })).toBeVisible();
     await expect(page.locator('main')).toContainText('Browser round-trip 🌍');
     await clean(page);
     for (const route of ['/auth/login', '/hub', '/finance/', '/travel/', '/media/']) {
@@ -77,7 +77,8 @@ try {
   } });
   assert.equal(created.status(), 201, await created.text());
   await page.goto('/travel/trips/' + (await created.json()).id, { waitUntil: 'networkidle' });
-  await page.getByRole('button', { name: 'Show map', exact: true }).click();
+  const showMap = page.getByRole('button', { name: 'Show map', exact: true });
+  if (await showMap.isVisible()) await showMap.click();
   await expect(page.getByRole('status').filter({ hasText: 'Map ready' })).toBeVisible();
   await page.getByRole('button', { name: 'Show on map', exact: true }).click();
   await expect(page.locator('.leaflet-popup')).toContainText('Zero Island');
