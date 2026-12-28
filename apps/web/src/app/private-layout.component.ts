@@ -407,7 +407,7 @@ export class PrivateLayoutComponent implements AfterViewInit, AfterViewChecked {
         : this.accountToggle();
       const target = settings ? opener : document.querySelector<HTMLElement>('#workspace-content main h1');
       // This heading was already placed. A queued tick must not call focus().
-      if (placed && placed.isConnected && target === placed && document.activeElement === placed) return;
+      if (placed && placed.isConnected && target === placed) return;
       if (settingsNavLink(active) && active !== carriedNav) return;
       if (placed && (!placed.isConnected || target !== placed)) placed = null;
       if (this.menuOpen() || this.switcherApp()) return;

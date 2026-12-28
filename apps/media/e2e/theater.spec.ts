@@ -394,15 +394,17 @@ test('a newer ticket note survives the late save, and leaving drops a losing res
   const pending = page.getByRole('button', { name: 'Save ticket', exact: true }).click();
   await lost.promise;
   await page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name: 'Series', exact: true }).click();
+  await expect(page.locator('media-theater')).toHaveCount(0);
   drop.resolve();
   await pending.catch(() => undefined);
-  await expect(page.locator('media-theater')).toHaveCount(0);
+  await page.waitForLoadState('networkidle');
   await page.unroute('**/media/api/entries/*');
   expect((await savedItem(request, film.id)).review).toBe('First aisle note');
   await page.goto('/media/library?kind=movie&sort=title');
   await openDated.click();
   await expect(page.getByRole('textbox', { name: 'Note for Velvet Screening' })).toHaveValue('Leaving aisle note');
   await expect(page.getByRole('textbox', { name: 'Note for Velvet Screening' })).not.toHaveValue('Lost aisle note');
+  await page.waitForLoadState('networkidle');
   expect((await savedItem(request, film.id)).review).toBe('First aisle note');
 });
 
