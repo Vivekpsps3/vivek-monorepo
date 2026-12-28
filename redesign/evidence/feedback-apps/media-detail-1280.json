@@ -1,0 +1,98 @@
+{
+  "url": "http://127.0.0.1:4210/media/item/180",
+  "title": "Media · Item",
+  "h1": "Synthetic book 179",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\n← Library\nS\nSynthetic book 179\nSynthetic book 179\nBook\nRead\nYour book\nProgress\n\nUnit\nNo unit\nPages\nPercent\nHours\n\nRating\n\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\nClear rating\nNote (optional)\n\nSave changes\nState\nWant to read\nAnticipating\nReading\nRead\nPaused\nDropped\n\nTags\n\nPress Enter to add a tag. Backspace removes the last one.\n\nAnticipation\nFavorite\nRemove from library",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 6,
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "shortTargets": [],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Synthetic book 179",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "40px"
+    },
+    {
+      "t": "Your book",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

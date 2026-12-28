@@ -236,7 +236,7 @@ test.describe('Harbor Rhythm', () => {
     await expect.poll(() => page.evaluate(() => (window as Window & { __rhythmAudio?: number }).__rhythmAudio ?? 0)).toBe(1);
     await page.keyboard.press('p');
     await expect.poll(() => page.evaluate(() => (window as Window & { __rhythmClosed?: number }).__rhythmClosed ?? 0)).toBeGreaterThan(0);
-    expect(await game.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
+    await expect.poll(() => game.evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
     await expect(game.locator('audio, video, iframe')).toHaveCount(0);
 
     await page.evaluate(() => {

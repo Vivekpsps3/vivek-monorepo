@@ -2,12 +2,22 @@
   display: inline-flex;
   align-items: center;
   padding: 2px var(--space-2);
-  border-radius: 999px;
-  font-size: 0.75rem;
+  border-radius: var(--radius-control);
+  font-size: var(--text-caption);
   font-weight: 600;
   line-height: 1.4;
   border: 1px solid transparent;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--motion-hover) var(--ease-settle), color var(--motion-hover) var(--ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-badge {
+    transition: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .ui-badge {
+  transition: none;
 }
 
 .ui-badge--default {
@@ -22,11 +32,11 @@
 }
 
 .ui-badge--warning {
-  background: rgba(245, 158, 11, 0.15);
+  background: var(--warning-soft-bg);
   color: var(--warning);
 }
 
 .ui-badge--danger {
-  background: rgba(239, 68, 68, 0.15);
+  background: var(--danger-soft-bg);
   color: var(--danger);
 }

@@ -1,0 +1,53 @@
+{
+  "theme": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "h1": "Garage",
+  "cutCount": 0,
+  "url": "http://127.0.0.1:4210/garage",
+  "dock": {
+    "top": 787,
+    "bottom": 844
+  },
+  "cuts": [],
+  "readings": [],
+  "coming": [
+    {
+      "text": "Strict G03 hatch Miles · USD · America/Los_Angeles · Tire rotation",
+      "tag": "li",
+      "cls": "",
+      "top": 224,
+      "bottom": 289,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "h": 65
+    },
+    {
+      "text": "Synthetic wagon Miles · USD · America/Los_Angeles · Tire rotation",
+      "tag": "li",
+      "cls": "",
+      "top": 322,
+      "bottom": 387,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "h": 65
+    }
+  ],
+  "tireCount": 2,
+  "filled": [
+    {
+      "text": "Add vehicle",
+      "filled": true,
+      "top": 69,
+      "bottom": 113,
+      "h": 44,
+      "w": 113
+    }
+  ],
+  "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nChoose a vehicle.\n\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

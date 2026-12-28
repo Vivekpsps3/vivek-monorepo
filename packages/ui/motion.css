@@ -1,0 +1,163 @@
+/* Shared motion. Overlay labels stay opaque. Reduced motion places immediately. */
+
+:root {
+  --press-shift: 1px;
+}
+
+.ui-pressable {
+  transition:
+    background-color var(--motion-hover) var(--ease-settle),
+    border-color var(--motion-hover) var(--ease-settle),
+    color var(--motion-hover) var(--ease-settle),
+    transform var(--motion-fast) var(--ease-settle);
+}
+
+.ui-pressable:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(var(--press-shift));
+  transition-duration: var(--motion-hover), var(--motion-hover), var(--motion-hover), var(--motion-press);
+}
+
+.ui-overlay-enter {
+  animation: ui-reveal-in var(--motion-reveal) var(--ease-settle);
+}
+
+.ui-overlay-exit {
+  animation: ui-reveal-out var(--motion-exit) var(--ease-exit);
+}
+
+.ui-sheet-enter {
+  animation: ui-sheet-in var(--motion-sheet) var(--ease-settle);
+}
+
+.ui-sheet-exit {
+  animation: ui-sheet-out var(--motion-exit) var(--ease-exit);
+}
+
+.ui-overlay-label,
+.ui-overlay-enter,
+.ui-overlay-exit,
+.ui-sheet-enter,
+.ui-sheet-exit,
+.ui-overlay-motion,
+.ui-overlay-motion .ui-overlay-label {
+  opacity: 1;
+}
+
+/* Interruptible overlay travel. Reverse from the current transform. */
+.ui-overlay-motion {
+  --overlay-travel: 8px;
+  --overlay-enter: var(--motion-reveal);
+  transform: translateY(0);
+  transition: transform var(--overlay-enter) var(--ease-settle);
+}
+
+.ui-overlay-motion.ui-overlay-from {
+  transform: translateY(var(--overlay-travel));
+  transition: none;
+}
+
+.ui-overlay-motion.ui-overlay-exit {
+  transform: translateY(var(--overlay-travel));
+  transition-duration: var(--motion-exit);
+  transition-timing-function: var(--ease-exit);
+}
+
+.ui-sheet-motion {
+  --overlay-travel: 24px;
+  --overlay-enter: var(--motion-sheet);
+}
+
+@keyframes ui-reveal-in {
+  from {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-reveal-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ui-sheet-in {
+  from {
+    opacity: 1;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ui-sheet-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes ui-select-rule {
+  from {
+    transform: scaleX(0.4);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-pressable,
+  .ui-pressable:active:not(:disabled):not([aria-disabled="true"]) {
+    transition: none;
+    transform: none;
+  }
+
+  .ui-overlay-enter,
+  .ui-overlay-exit,
+  .ui-sheet-enter,
+  .ui-sheet-exit {
+    animation: none;
+  }
+
+  .ui-overlay-motion,
+  .ui-overlay-motion.ui-overlay-from,
+  .ui-overlay-motion.ui-overlay-exit {
+    transition: none;
+    transform: none;
+  }
+}
+
+html[data-motion="reduce"] .ui-pressable,
+html[data-motion="reduce"] .ui-pressable:active:not(:disabled):not([aria-disabled="true"]) {
+  transition: none;
+  transform: none;
+}
+
+html[data-motion="reduce"] .ui-overlay-enter,
+html[data-motion="reduce"] .ui-overlay-exit,
+html[data-motion="reduce"] .ui-sheet-enter,
+html[data-motion="reduce"] .ui-sheet-exit {
+  animation: none;
+}
+
+html[data-motion="reduce"] .ui-overlay-motion,
+html[data-motion="reduce"] .ui-overlay-motion.ui-overlay-from,
+html[data-motion="reduce"] .ui-overlay-motion.ui-overlay-exit {
+  transition: none;
+  transform: none;
+}

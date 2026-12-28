@@ -1,0 +1,91 @@
+{
+  "review": "STRICT-G03-2026-12-27-d",
+  "verdict": "FAIL",
+  "testedSha": "303564d4d072f989b2221e316af03af4a895eb29",
+  "windowUtc": "2026-12-27T04:02:00Z/2026-12-27T04:09:00Z",
+  "display": "",
+  "clock": "2026-12-26 America/Los_Angeles",
+  "vehiclesRestored": true,
+  "fixture": {
+    "vaultStarted": "absent",
+    "created": ["Synthetic wagon", "Strict G03 hatch"],
+    "wagonId": "gar_gV8QORxjg8Ys5a1tcFOSDA",
+    "hatchId": "gar_h204_DMY-leo58VEflkIog",
+    "probeDeleted": true,
+    "bothActiveAtEnd": true,
+    "wagonArchivedTireRotationKept": true
+  },
+  "previousDefects": {
+    "fourReading390LastRowVsDock": "held",
+    "archiveDateConfirmation": "held",
+    "restoreLastArchivedVehicle": "held",
+    "duplicateViewArchived": "held",
+    "duplicateReminderNames": "held",
+    "isoVsCivilDatesOnCSurfaces": "held",
+    "decreaseRejection": "held",
+    "g04Thresholds": "held",
+    "g05VisitUndo": "held",
+    "g07ArchiveRestore": "held"
+  },
+  "confirmedDefects": [
+    {
+      "id": "acquired-iso-date",
+      "summary": "Wagon facts still print Acquired as 2024-06-15. History, Schedule, archive copy, visit lines, form context, and date fields now use a resolved civil day."
+    },
+    {
+      "id": "permanent-delete-missing-counts",
+      "summary": "Permanent delete stays in archived details, suggests a backup, and requires the exact vehicle name, but it does not show affected reading, visit, or reminder counts."
+    }
+  ],
+  "heldRows": [
+    "restore of an archived Tire rotation is rejected while another active Tire rotation exists",
+    "History, Schedule, archive copy, visit lines, form context, and date fields print a resolved civil day",
+    "four-reading 390 last row vs dock after Show all 4 readings",
+    "archive date confirmation writes the chosen day",
+    "restore last archived vehicle from View archived",
+    "single View archived control when no active vehicles remain",
+    "decrease rejection and correction path",
+    "G04 hatch thresholds due Sunday, Feb 28, 2027 at 42,000 mi, 180 mi past target",
+    "G05 visit preview Saturday, Jun 12, 2027 / 47,180 mi and Undo",
+    "archived history read-only; exact-name permanent delete of the probe vehicle"
+  ],
+  "unproven": [
+    "real software keyboard; DISPLAY empty; visualViewport.height stayed 844; --keyboard-inset stayed 0px"
+  ],
+  "keyMeasurements": {
+    "hatchShowAllFirstPaint": {
+      "readingCount": 4,
+      "lastRowBottom": 712,
+      "editBottom": 703,
+      "removeBottom": 703,
+      "dockTop": 787,
+      "lastRowClearsDock": true
+    },
+    "archiveDate": {
+      "default": "2026-12-26",
+      "defaultCivil": "Saturday, Dec 26",
+      "confirmed": "2026-12-20",
+      "confirmedCivil": "Sunday, Dec 20",
+      "notice": "Archived on Sunday, Dec 20. History is read-only."
+    },
+    "viewArchivedCountWhenNoActive": 1,
+    "restoreLastUnreadableClaim": false,
+    "acquiredFact": "2024-06-15"
+  },
+  "softwareKeyboard": "unproven",
+  "fixtureCleanup": {
+    "wagonActive": true,
+    "hatchActive": true,
+    "probeGone": true
+  },
+  "evidence": {
+    "markdown": "STRICT-G03-2026-12-27-d.md",
+    "json": [
+      "strict-d-inventory.json",
+      "strict-d-g03-run.json",
+      "strict-d-g03-run2.json",
+      "strict-d-g03-run3.json",
+      "strict-d-g03-summary.json"
+    ]
+  }
+}

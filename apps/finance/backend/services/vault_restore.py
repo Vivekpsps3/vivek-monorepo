@@ -18,6 +18,18 @@ from apps.finance.backend.services import encrypted_storage as store
 
 MAX_STAGES = 2
 MAX_BATCH_CHARS = 2 * 1024 * 1024
+STALE_STAGE_DETAIL = (
+    "Restore stage uses an older collection set. Discard it and preview the file again."
+)
+
+
+def stage_matches_policy(stage: VaultRestoreStage) -> bool:
+    return set(json.loads(stage.expected_counts_json)) == store.COLLECTION_POLICY.recovery
+
+
+def require_current_stage(stage: VaultRestoreStage) -> None:
+    if not stage_matches_policy(stage):
+        raise HTTPException(409, STALE_STAGE_DETAIL)
 
 
 def _rows(db: Session, stage_id: str) -> list[VaultRestoreBatch]:
@@ -150,6 +162,7 @@ def put_batch(
     stage = get_stage(db, owner, stage_id)
     if cast(CursorResult[Any], changed).rowcount != 1 or stage.status != "pending":
         raise HTTPException(409, "Restore is already activated.")
+    require_current_stage(stage)
     if not 0 <= batch_index < stage.batch_count or not 1 <= len(items) <= store.MAX_BATCH:
         raise HTTPException(422, "Invalid restore batch")
     if sum(len(str(item.get("ciphertext_b64", ""))) for item in items) > MAX_BATCH_CHARS:
@@ -206,6 +219,7 @@ def activate(db: Session, owner: int, stage_id: str, confirmation: str) -> dict[
         raise HTTPException(409, "Restore activation is already in progress")
     if stage.mode == "replace" and confirmation != "REPLACE":
         raise HTTPException(422, "Type REPLACE to confirm replacement")
+    require_current_stage(stage)
     vault = store.get_vault(db, owner)
     if (
         not vault
@@ -250,6 +264,7 @@ def activate(db: Session, owner: int, stage_id: str, confirmation: str) -> dict[
         row["expected_revision"] = prior["revision"] if prior else None
     for start in range(0, len(records), store.MAX_BATCH):
         store.upsert_records(db, owner, records[start : start + store.MAX_BATCH])
+    store.enforce_garage_book_cap(db, owner)
     result = {"restored": len(records), "removed": removed, "mode": stage.mode}
     stage.status = "committed"
     stage.result_json = json.dumps(result)

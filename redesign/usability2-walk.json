@@ -1,0 +1,1368 @@
+{
+  "startedAt": "2026-12-25T19:10:45.390Z",
+  "base": "http://127.0.0.1:8874",
+  "workflows": [
+    {
+      "id": "public",
+      "title": "Public site navigation",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "open /",
+          "detail": "",
+          "at": 324
+        },
+        {
+          "action": "nav Work",
+          "detail": "",
+          "at": 413
+        },
+        {
+          "action": "nav About",
+          "detail": "",
+          "at": 680
+        },
+        {
+          "action": "goto /secrets",
+          "detail": "",
+          "at": 987
+        },
+        {
+          "action": "Workspace",
+          "detail": "",
+          "at": 1322
+        }
+      ],
+      "observations": [
+        {
+          "text": "title=Vivek Panchagnula · Software, infrastructure, and AI h1=Vivek Panchagnula"
+        },
+        {
+          "text": "/work h1=Work url=http://127.0.0.1:8874/work"
+        },
+        {
+          "text": "/about h1=About url=http://127.0.0.1:8874/about"
+        },
+        {
+          "text": "/secrets h1=Encryption demo url=http://127.0.0.1:8874/secrets"
+        },
+        {
+          "text": "after Workspace url=http://127.0.0.1:8874/auth/login?next=%2Fhub h1=Create the first account"
+        }
+      ],
+      "startedAt": 1798225845530,
+      "elapsedMs": 1637,
+      "stepCount": 5
+    },
+    {
+      "id": "first-account",
+      "title": "First account and Hub arrival",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "open /hub signed out",
+          "detail": "",
+          "at": 313
+        },
+        {
+          "action": "empty submit",
+          "detail": "",
+          "at": 391
+        },
+        {
+          "action": "fill username",
+          "detail": "",
+          "at": 702
+        },
+        {
+          "action": "fill display name",
+          "detail": "",
+          "at": 709
+        },
+        {
+          "action": "fill passphrase",
+          "detail": "",
+          "at": 712
+        },
+        {
+          "action": "submit create",
+          "detail": "",
+          "at": 791
+        }
+      ],
+      "observations": [
+        {
+          "text": "url=http://127.0.0.1:8874/auth/login?next=%2Fhub h1=Create the first account title=Sign in"
+        },
+        {
+          "text": "empty submit focus=ui-input-1 body=Account Create the first account Finance records are encrypted in this browser before they reach the server. A lost passphrase cannot be reset. Username 3–64 letters, numbers, dots, underscores, or hyphens. Display name Vault passphrase Show Use at least 12 characters. Your passp"
+        },
+        {
+          "text": "landed http://127.0.0.1:8874/hub h1=Good morning, Usability Two"
+        },
+        {
+          "text": "hub first paint: FRIDAY, DECEMBER 25 Good morning, Usability Two Quick add ? Up next Explore agenda Filter Travel Media No Travel events in the next 14 days. Plan a trip Shortcuts Edit pins Holdings Trips Library Health Pixels Town Weekly review In progress Net worth"
+        },
+        {
+          "text": "hub settled: FRIDAY, DECEMBER 25 Good morning, Usability Two Quick add ? Up next Explore agenda Filter Travel Media No Travel or Media events in the next 14 days. Plan a trip Shortcuts Edit pins Holdings Trips Library Health Pixels Town Weekly review Net worth No accounts yet. Add an account to see net worth here. Add an account"
+        }
+      ],
+      "startedAt": 1798225847167,
+      "elapsedMs": 3594,
+      "stepCount": 6
+    },
+    {
+      "id": "keyboard-hub",
+      "title": "Keyboard shortcuts and focus on Hub",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "Tab",
+          "detail": "",
+          "at": 1089
+        },
+        {
+          "action": "Tab again",
+          "detail": "",
+          "at": 1092
+        },
+        {
+          "action": "press N",
+          "detail": "",
+          "at": 1132
+        },
+        {
+          "action": "Escape quick add",
+          "detail": "",
+          "at": 1561
+        },
+        {
+          "action": "press ?",
+          "detail": "",
+          "at": 1561
+        },
+        {
+          "action": "Escape help",
+          "detail": "",
+          "at": 1946
+        },
+        {
+          "action": "Ctrl+K",
+          "detail": "",
+          "at": 1947
+        },
+        {
+          "action": "Escape search",
+          "detail": "",
+          "at": 2375
+        },
+        {
+          "action": "press N on Finance",
+          "detail": "",
+          "at": 3262
+        },
+        {
+          "action": "press ? on Finance",
+          "detail": "",
+          "at": 3576
+        }
+      ],
+      "observations": [
+        {
+          "text": "first Tab: {\"tag\":\"BUTTON\",\"text\":\"Quick add\",\"className\":\"ui-btn ui-btn--md ui-btn--secondary\"}"
+        },
+        {
+          "text": "second Tab: {\"tag\":\"BUTTON\",\"text\":\"?\"}"
+        },
+        {
+          "text": "after N contains Quick add items: true true"
+        },
+        {
+          "text": "help dialog: true"
+        },
+        {
+          "text": "search open: false"
+        },
+        {
+          "text": "N on Finance opened Quick add? false"
+        },
+        {
+          "text": "? on Finance opened help? false"
+        }
+      ],
+      "startedAt": 1798225850761,
+      "elapsedMs": 3878,
+      "stepCount": 10
+    },
+    {
+      "id": "finance-ledger",
+      "title": "Finance unlock, add balance, add and edit transaction",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "Add a balance",
+          "detail": "",
+          "at": 1570
+        },
+        {
+          "action": "Add asset",
+          "detail": "",
+          "at": 2334
+        },
+        {
+          "action": "name Harbor Checking",
+          "detail": "",
+          "at": 2361
+        },
+        {
+          "action": "value 1500",
+          "detail": "",
+          "at": 2363
+        },
+        {
+          "action": "Save asset",
+          "detail": "",
+          "at": 2703
+        },
+        {
+          "action": "Edit asset",
+          "detail": "",
+          "at": 3585
+        },
+        {
+          "action": "correct value to 1625",
+          "detail": "",
+          "at": 3614
+        },
+        {
+          "action": "Save corrected asset",
+          "detail": "",
+          "at": 3920
+        },
+        {
+          "action": "open Activity",
+          "detail": "",
+          "at": 4936
+        },
+        {
+          "action": "Add transaction",
+          "detail": "",
+          "at": 5486
+        },
+        {
+          "action": "date",
+          "detail": "",
+          "at": 5512
+        },
+        {
+          "action": "category",
+          "detail": "",
+          "at": 5516
+        },
+        {
+          "action": "amount",
+          "detail": "",
+          "at": 5520
+        },
+        {
+          "action": "description",
+          "detail": "",
+          "at": 5525
+        },
+        {
+          "action": "save transaction",
+          "detail": "",
+          "at": 5887
+        },
+        {
+          "action": "Edit transaction",
+          "detail": "",
+          "at": 6857
+        }
+      ],
+      "observations": [
+        {
+          "text": "finance url=http://127.0.0.1:8874/finance h1=Home text=Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home Prices checked automatically. No ticker symbols were sent. Turn off automatic checks OK First steps 0 of 4 done Add a balance → Add holdings → Import card activity → Add pay and bills →"
+        },
+        {
+          "text": "opened already unlocked=true"
+        },
+        {
+          "text": "accounts h1=Accounts"
+        },
+        {
+          "text": "after asset: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Accounts Accounts hall Treasury gallery Planning study Add asset Add debt NET WORTH $⁠1,500.00 Assets $⁠1,500.00 · Investments $⁠0.00 · Debts $⁠0.00 Balances as of Dec 25 Search accounts View card activity Assets Name Value Actions Harbor Checking Checking A"
+        },
+        {
+          "text": "after correction: true"
+        },
+        {
+          "text": "activity empty: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Activity No transactions yet Add transaction Import Import history"
+        },
+        {
+          "text": "activity after save: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Activity Add transaction Import Import history DECEMBER 2026 Month All months Spent $⁠42.50 1 purchase Income $⁠0.00 No income Net −⁠$⁠42.50 History Filters Export CSV Category tools 1 shown of 1 Date ↓ Description Amount ↕ Actions Dec 20 Synthetic Market Groceries −$⁠42.50 Edit Delete Transaction added ✕"
+        },
+        {
+          "text": "home after ledger: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home Prices checked automatically. No ticker symbols were sent. Turn off automatic checks OK Net worth → $⁠1,625.00 Holdings $⁠0.00 Other assets $⁠1,625.00 Debts $⁠0.00 Balances Dec 25 December → −⁠$⁠42.50 Income $⁠0.00 Spent $⁠42.50 Scheduled $⁠0.00 +$⁠42.50 vs Nov 1–25 First steps 2 of 4 done Hide Add a balance Done Add holdings → Activity Done Add pay a"
+        }
+      ],
+      "startedAt": 1798225854639,
+      "elapsedMs": 8005,
+      "stepCount": 16
+    },
+    {
+      "id": "travel-trip-pto",
+      "title": "Plan a trip and set up PTO",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "open Travel",
+          "detail": "",
+          "at": 285
+        },
+        {
+          "action": "Plan a trip",
+          "detail": "",
+          "at": 364
+        },
+        {
+          "action": "choose Manual",
+          "detail": "",
+          "at": 1061
+        },
+        {
+          "action": "departure",
+          "detail": "",
+          "at": 1367
+        },
+        {
+          "action": "return",
+          "detail": "",
+          "at": 1371
+        },
+        {
+          "action": "city Kyoto",
+          "detail": "",
+          "at": 1382
+        },
+        {
+          "action": "Save trip",
+          "detail": "",
+          "at": 1464
+        },
+        {
+          "action": "open PTO from trip or nav",
+          "detail": "",
+          "at": 2163
+        },
+        {
+          "action": "fill only Hours you earn",
+          "detail": "",
+          "at": 2952
+        },
+        {
+          "action": "save incomplete PTO",
+          "detail": "",
+          "at": 2980
+        },
+        {
+          "action": "starting balance 80",
+          "detail": "",
+          "at": 3418
+        },
+        {
+          "action": "balance as of",
+          "detail": "",
+          "at": 3420
+        },
+        {
+          "action": "pick first cadence radio",
+          "detail": "",
+          "at": 3425
+        },
+        {
+          "action": "pick credit timing radio",
+          "detail": "",
+          "at": 3431
+        },
+        {
+          "action": "save PTO policy",
+          "detail": "",
+          "at": 3513
+        }
+      ],
+      "observations": [
+        {
+          "text": "travel empty: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO Trips No trips yet. Start with a flight, import a calendar booking or enter dates manually. Plan a trip Set up PTO"
+        },
+        {
+          "text": "new trip before mode: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO ← Trips Plan a trip Flight/date Calendar booking Manual Choose a flight and date, a calendar booking, or dates you already know."
+        },
+        {
+          "text": "trip page http://127.0.0.1:8874/travel/trips/1 Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO ← Trips Kyoto planning · upcoming Dec 28 – 31, 2026 · 3 nights · PTO · 4 days Edit trip Add Destinations City Kyoto Dec 28 – 31, 2026 Location has not been chosen. Choose location Edit destination Remove Show map Itinerary Choose a date to add a plan. Empty days stay open. Mon, Dec 28 Tue, Dec 29 Wed, Dec 30 Thu, Dec 31 PTO · 4 days Count selected dates as PTO Weekends default to None. Turning PTO off keeps these selections. Changing t"
+        },
+        {
+          "text": "pto page: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO PTO Set up PTO See how much time off you’ll have after each trip. Starting balance (hours) (required) Balance as of (required) Hours you earn (required) How often is this amount earned? Every week Every two weeks Twice a month Every month Every year When are the hours credited? Each day On a schedule Cap, policy year and carryover Save Cancel Planned time away ● PTO · Trip Kyoto Dec 28 – 31, 2026 · 4.0000 days Track sick time too Add your sick balance to see it next to PTO. Set up Sic"
+        },
+        {
+          "text": "incomplete PTO errors: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO PTO Set up PTO See how much time off you’ll have after each trip. Starting balance (hours) (required) ⚠ Starting balance has to be between −8784 and 8784 hours. Balance as of (required) Hours you earn (required) = 0.5 days How often is this amount earned? Every week Every two weeks Twice a month Every month Every year When are the hours credited? Each day On a schedule Cap, policy year "
+        },
+        {
+          "text": "PTO radios=7"
+        },
+        {
+          "text": "after PTO save: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO PTO ● PTO Balance today 10 days · 80 h Edit Add time off PTO Sick Name (required) First day (required) Last day (required) Optional day total Notes (optional) Add What if I take time off? · PTO Preview balance Planned time away ● PTO · Trip Kyoto Dec 28 – 31, 2026 · 4.0000 days Balance forecast ● PTO 0 5 10 15 days Today PTO 12.1 d Dec 2026 Jan 2027 Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec Projected to Dec 31, 2027, the end of next "
+        },
+        {
+          "text": "trip after PTO: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO ← Trips Kyoto planning · upcoming Dec 28 – 31, 2026 · 3 nights · PTO · 4 days Edit trip Add Destinations City Kyoto Dec 28 – 31, 2026 Location has not been chosen. Choose location Edit destination Remove Show map Itinerary Choose a date to add a plan. Empty days stay open. Mon, Dec 28 Tue, Dec 29 Wed, Dec 30 Thu, Dec 31 PTO · 4 days Count selected dates as PTO Weekends default to None. "
+        },
+        {
+          "text": "choose location control visible=1"
+        }
+      ],
+      "startedAt": 1798225862644,
+      "elapsedMs": 4683,
+      "stepCount": 15
+    },
+    {
+      "id": "media-add-search-progress",
+      "title": "Media add, search, progress, unsaved state",
+      "status": "incomplete",
+      "steps": [
+        {
+          "action": "open Media Now",
+          "detail": "",
+          "at": 282
+        },
+        {
+          "action": "open Media Search",
+          "detail": "",
+          "at": 612
+        },
+        {
+          "action": "type Dune",
+          "detail": "",
+          "at": 627
+        }
+      ],
+      "observations": [
+        {
+          "text": "now empty: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items Now Nothing saved yet Start your library"
+        },
+        {
+          "text": "Start your library href=/media/search"
+        },
+        {
+          "text": "FAIL locator.click: Error: strict mode violation: getByRole('button', { name: 'Search', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" aria-label=\"Search\" _ngcontent-ng-c3101379802=\"\" class=\"btn btn-ghost search-toggle\" aria-keyshortcuts=\"Control+K Meta+K\">…</button> aka getByLabel('Search')\n    2) <button type=\"submit\" _ngcontent-ng-c2439366432=\"\" class=\"ui-btn ui-btn--md ui-btn--primary\"> Search </button> aka locator('#workspace-content').getByRole('button', { name: 'Search' })\n\nCall log:\n  - waiting for getByRole('button', { name: 'Search', exact: true })\n"
+        }
+      ],
+      "startedAt": 1798225867327,
+      "elapsedMs": 663,
+      "stepCount": 3
+    },
+    {
+      "id": "town-habits-rooms",
+      "title": "Town founding, habit check-in, rooms",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "open Town",
+          "detail": "",
+          "at": 1089
+        },
+        {
+          "action": "Choose a first habit",
+          "detail": "",
+          "at": 1201
+        },
+        {
+          "action": "habit name",
+          "detail": "",
+          "at": 1227
+        },
+        {
+          "action": "Save habit",
+          "detail": "",
+          "at": 1515
+        },
+        {
+          "action": "check in habit",
+          "detail": "",
+          "at": 2400
+        },
+        {
+          "action": "undo check-in by toggling",
+          "detail": "",
+          "at": 3184
+        },
+        {
+          "action": "re-check habit",
+          "detail": "",
+          "at": 3716
+        },
+        {
+          "action": "open /town/hall",
+          "detail": "",
+          "at": 4910
+        },
+        {
+          "action": "open /town/library",
+          "detail": "",
+          "at": 5640
+        },
+        {
+          "action": "open /town/home/living",
+          "detail": "",
+          "at": 6371
+        },
+        {
+          "action": "open /town/quests",
+          "detail": "",
+          "at": 7097
+        },
+        {
+          "action": "open /town/clinic",
+          "detail": "",
+          "at": 7820
+        },
+        {
+          "action": "open /town/gym",
+          "detail": "",
+          "at": 8551
+        },
+        {
+          "action": "open /town/review",
+          "detail": "",
+          "at": 9297
+        },
+        {
+          "action": "open /town/workshop",
+          "detail": "",
+          "at": 10023
+        },
+        {
+          "action": "open /town/memory",
+          "detail": "",
+          "at": 10756
+        },
+        {
+          "action": "open /town/rhythm",
+          "detail": "",
+          "at": 11490
+        }
+      ],
+      "observations": [
+        {
+          "text": "town: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Terraria-on-Sea Lv 1 · 0 / 100 XP Choose a first habit Habit ideas Today No active habits + New habit Media · +0/10 XP today Media Travel · +0/15 XP today Travel Treasury No spending plan History Residential Civic Harbor Culture Wellness Garden View controls Buildings Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Travel Library Lv 1 · Media Theater Movies Music bar Artists Arcade Games Clinic O"
+        },
+        {
+          "text": "after habit: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Terraria-on-Sea Lv 1 · 0 / 100 XP Today Read synthetic pages Forge 0-day streak ✓ Media · +0/10 XP today Media Travel · +0/15 XP today Travel Treasury No spending plan 1 rest day left this week + New habit History Residential Civic Harbor Culture Wellness Garden View controls Buildings Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Travel Library"
+        },
+        {
+          "text": "after check-in: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Terraria-on-Sea Lv 1 · 10 / 100 XP Today Read synthetic pages Forge 1-day streak Chimney smoke ✓ Media · +0/10 XP today Media Travel · +0/15 XP today Travel Treasury No spending plan 1 rest day left this week + New habit History Read synthetic pages checked. 1-day streak. Town 10 of 100 XP. Residential Civic Harbor Culture W"
+        },
+        {
+          "text": "after toggle undo: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Terraria-on-Sea Lv 1 · 0 / 100 XP Today Read synthetic pages Forge 0-day streak ✓ Media · +0/10 XP today Media Travel · +0/15 XP today Travel Treasury No spending plan 1 rest day left this week + New habit History Read synthetic pages undone. Residential Civic Harbor Culture "
+        },
+        {
+          "text": "hall h1=Hall Skip to content Hub Health Finance Travel Media Town Pixels usability.two Hall Back to Town Hall Weekly reviewOptional questsHall journal Zoom in Zoom out Reset view Reload Hall Rules board Progress dial Archive ledger H"
+        },
+        {
+          "text": "library h1=Reading Hall Skip to content Hub Health Finance Travel Media Town Pixels usability.two Reading Hall Back to Town Reading Hall Zoom in Zoom out Reset view Bookshelves Reading desk Wall calendar Library Choose an object to explore your"
+        },
+        {
+          "text": "home h1=Living room Skip to content Hub Health Finance Travel Media Town Pixels usability.two ← Back to Town Living room Decorate room Living room Study Bedroom Courtyard Room objects Plain frame Woven rug Low table Floor lantern Oak seat V"
+        },
+        {
+          "text": "quests h1=Optional quests Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Town Optional quests Quests have no deadline. Progress and rewards stay when you leave. Make a home 10 Stamps and the paper-house postcard"
+        },
+        {
+          "text": "clinic h1=Clinic Skip to content Hub Health Finance Travel Media Town Pixels usability.two Hub HEALTH Clinic Clinic Gym Add weight Explore room Clinic records Drag to look around. Choose reception, a vital station, the lab folders, or th"
+        },
+        {
+          "text": "gym h1=Gym Skip to content Hub Health Finance Travel Media Town Pixels usability.two Hub HEALTH Gym Clinic Gym Start workout Workouts Progress Records and trophies Explore room Pounds Kilograms Miles Kilometres Workouts No workouts"
+        },
+        {
+          "text": "review h1=Weekly review Skip to content Hub Health Finance Travel Media Town Pixels usability.two Hall Weekly review Week of 2026-12-21 Earlier Later Focus 1 Focus 2 Focus 3 Note Obsidian link Optional. Stored as a link. Save"
+        },
+        {
+          "text": "workshop h1=Workshop Skip to content Hub Health Finance Travel Media Town Pixels usability.two ← Back to Town Workshop 0 Stamps available Furniture Shell stool · 5 Stamps Brass sconce · 5 Stamps Paper screen · 5 Stamps Coral cushion · 5 Stam"
+        },
+        {
+          "text": "memory h1=Memory Shelves Skip to content Hub Health Finance Travel Media Town Pixels usability.two Town Memory Shelves Memory Shelves Match six pairs, two shelves per move. There is no timer. Play Memory Shelves Town sound is off. How to play an"
+        },
+        {
+          "text": "rhythm h1=Harbor Rhythm Skip to content Hub Health Finance Travel Media Town Pixels usability.two Town Harbor Rhythm Harbor Rhythm Play the highlighted lane. Play 30-second chart Play untimed sequence Original tones How to play and rewards"
+        }
+      ],
+      "startedAt": 1798225867990,
+      "elapsedMs": 11535,
+      "stepCount": 17
+    },
+    {
+      "id": "pixels",
+      "title": "Pixels Year, Day, Life, Photos, birthday return",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "open Pixels Year",
+          "detail": "",
+          "at": 1085
+        },
+        {
+          "action": "open Day directly",
+          "detail": "",
+          "at": 1426
+        },
+        {
+          "action": "open Life without birthday",
+          "detail": "",
+          "at": 1749
+        },
+        {
+          "action": "Add your birthday",
+          "detail": "",
+          "at": 1832
+        },
+        {
+          "action": "fill birthday",
+          "detail": "",
+          "at": 2120
+        },
+        {
+          "action": "Save birthday",
+          "detail": "",
+          "at": 2148
+        },
+        {
+          "action": "return to Life manually",
+          "detail": "",
+          "at": 3182
+        },
+        {
+          "action": "open Photos",
+          "detail": "",
+          "at": 4131
+        }
+      ],
+      "observations": [
+        {
+          "text": "year: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Pixels Year Life Photos Birthday 2026 View as table Find a date Show day Active days 1 Longest run 1 Trip days 0 Budget kept no plan Activity By app Days across, months down. Use arrow keys to move, then Enter or Space to select. Less More Trip day Planned trip Future Recorded since Dec 25, 2026. Earlier days are lived time "
+        },
+        {
+          "text": "day: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Pixels Year Life Photos Birthday Fri, Dec 25, 2026 Back to 2026 Photos Photos are not connected. Notes Notes are not connected. Town check-in · Read synthetic pages Checked in 2026-12-25 Open Town check-in Visit this day Finance has no budget plan. Open Finance Activity Sources and score Open the keepsake shelf"
+        },
+        {
+          "text": "life empty: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Pixels Year Life Photos Birthday Add your birthday Life in Pixels draws one square per week since you were born. Your birthday stays private. Add your birthday"
+        },
+        {
+          "text": "birthday settings url=http://127.0.0.1:8874/settings/profile Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Profile Birthday Birthday Used for Life in Pixels. Only you can see the date itself. Show my age on Life in Pixels Save Account and security Account Profile Finance API keys Preferences Appearance Game Travel time "
+        },
+        {
+          "text": "after birthday save url=http://127.0.0.1:8874/settings/profile Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Profile Birthday Birthday Used for Life in Pixels. Only you can see the date itself. Show my age on Life in Pixels Save Remove Account and security Account Profile Finance API keys Preferences Appearance Game Trave"
+        },
+        {
+          "text": "return links after birthday: Pixels,Back to Hub"
+        },
+        {
+          "text": "life after birthday: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Pixels Year Life Photos Birthday This week Dec 21 – 27, 2026 1 activity · level 1 of 4 This week View as table Decade 1990–1999 2000–2009 2010–2019 2020–2029 2030–2039 2040–2049 2050–2059 2060–2069 2070–2079 ← Year ← Week Week → Year → 2020 wk 1 wk 14 wk 27 wk 40 ◂ Now Open a day Open Mon, Dec 21, 2026 Open Tue, Dec 22, 2026"
+        },
+        {
+          "text": "photos: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Pixels Year Life Photos Birthday Photos Immich timeline Photo settings Connect Immich to see your photos. Connect Immich"
+        }
+      ],
+      "startedAt": 1798225879525,
+      "elapsedMs": 4183,
+      "stepCount": 8
+    },
+    {
+      "id": "settings-return",
+      "title": "Settings entry, sections, Back to origin",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "open account menu from Travel",
+          "detail": "",
+          "at": 331
+        },
+        {
+          "action": "Settings",
+          "detail": "",
+          "at": 617
+        },
+        {
+          "action": "open /settings/account",
+          "detail": "",
+          "at": 1545
+        },
+        {
+          "action": "open /settings/profile",
+          "detail": "",
+          "at": 2205
+        },
+        {
+          "action": "open /settings/finance",
+          "detail": "",
+          "at": 2867
+        },
+        {
+          "action": "open /settings/keys",
+          "detail": "",
+          "at": 3539
+        },
+        {
+          "action": "open /settings/appearance",
+          "detail": "",
+          "at": 4216
+        },
+        {
+          "action": "open /settings/game",
+          "detail": "",
+          "at": 4900
+        },
+        {
+          "action": "open /settings/travel",
+          "detail": "",
+          "at": 5573
+        },
+        {
+          "action": "open /settings/connections",
+          "detail": "",
+          "at": 6223
+        },
+        {
+          "action": "open /settings/calendars",
+          "detail": "",
+          "at": 6876
+        },
+        {
+          "action": "open /settings/photos",
+          "detail": "",
+          "at": 7534
+        },
+        {
+          "action": "open /settings/notes",
+          "detail": "",
+          "at": 8197
+        }
+      ],
+      "observations": [
+        {
+          "text": "menu: Settings Account stats · Admin Sign out"
+        },
+        {
+          "text": "settings index url=http://127.0.0.1:8874/settings Skip to content Hub Health Finance Travel Media Town Pixels usability.two Settings Back to Travel Account and security Account Profile Finance API keys Preferences Appearance Game Travel time off Connections Flight schedules Calendar subscriptions Photos Notes"
+        },
+        {
+          "text": "back links: Back to Travel"
+        },
+        {
+          "text": "/settings/account h1=Account Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Account Account settings Name Save name Change username New username 3–64 letters, numbers, dots, underscores, or hyphens. Current passphrase Show Save Yo"
+        },
+        {
+          "text": "/settings/profile h1=Profile Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Profile Birthday Birthday Used for Life in Pixels. Only you can see the date itself. Show my age on Life in Pixels Save Remove Account and security Accoun"
+        },
+        {
+          "text": "/settings/finance h1=Finance Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Finance Lock Finance Lock Finance automatically Off After 5 minutes After 15 minutes After 60 minutes Finance locks after this long without activity in an"
+        },
+        {
+          "text": "/settings/keys h1=API keys Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub API keys Hand a key to an automation. The secret is shown once. Lists keep only the prefix and last four characters. No API keys. Create a key Name Expire"
+        },
+        {
+          "text": "/settings/appearance h1=Appearance Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Appearance Town appearance Town season Automatic Default Spring Summer Autumn Winter Town sound Automatic, Winter. Day. Light snow. Light snow on the roof"
+        },
+        {
+          "text": "/settings/game h1=Game Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Game Sound, motion, and decoration Audio Mute Sound stays off until you unmute. Nothing plays by itself, and changing these controls does not start audio."
+        },
+        {
+          "text": "/settings/travel h1=Travel time off Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Travel time off Hours in a workday (required) h Save hours PTO policy Flight schedules Account and security Account Profile Finance API keys Preferences A"
+        },
+        {
+          "text": "/settings/connections h1=Flight schedules Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Flight schedules FlightAware can fill in local flight times near departure. You can always enter times manually. No key configured. New FlightAware API ke"
+        },
+        {
+          "text": "/settings/calendars h1=Calendars Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Calendars Subscribe to a calendar Calendar Travel Media Timezone Create subscription Keep the URL private. Anyone with it can read the selected feed. No c"
+        },
+        {
+          "text": "/settings/photos h1=Photos Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Photos Not connected. Connection Photo server API key A saved key is not shown again. Leave the key blank to test the saved one. Test connection Disconnec"
+        },
+        {
+          "text": "/settings/notes h1=Notes Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Notes Not connected. Connection Vault directory The directory is saved in Finance. Notes stay where they are. Daily folder YYYY-MM-DD.md files in this fol"
+        },
+        {
+          "text": "direct settings back: Back to Hub"
+        }
+      ],
+      "startedAt": 1798225883708,
+      "elapsedMs": 8622,
+      "stepCount": 13
+    },
+    {
+      "id": "search",
+      "title": "Suite search for Finance, Media, Travel names",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "open Search",
+          "detail": "",
+          "at": 1325
+        },
+        {
+          "action": "query Harbor",
+          "detail": "",
+          "at": 1353
+        },
+        {
+          "action": "query Synthetic",
+          "detail": "",
+          "at": 2267
+        },
+        {
+          "action": "query Kyoto",
+          "detail": "",
+          "at": 3162
+        },
+        {
+          "action": "query habit",
+          "detail": "",
+          "at": 4059
+        },
+        {
+          "action": "query Settings",
+          "detail": "",
+          "at": 4664
+        },
+        {
+          "action": "close search",
+          "detail": "",
+          "at": 5267
+        }
+      ],
+      "observations": [
+        {
+          "text": "Harbor: Search Search Some Finance names haven’t loaded. FINANCE Harbor Checking"
+        },
+        {
+          "text": "Synthetic: Search Search No matches in loaded data. Some Finance names haven’t loaded."
+        },
+        {
+          "text": "Kyoto: Search Search Some Finance names haven’t loaded. TRAVEL Kyoto Kyoto Mon, Dec 28 Kyoto Kyoto Mon, Dec 28"
+        },
+        {
+          "text": "habit: Search Search No matches in loaded data. Some Finance names haven’t loaded."
+        },
+        {
+          "text": "Settings query: Search Search No matches in loaded data. Some Finance names haven’t loaded."
+        }
+      ],
+      "startedAt": 1798225892330,
+      "elapsedMs": 5268,
+      "stepCount": 7
+    },
+    {
+      "id": "lock-unlock",
+      "title": "Lock Finance, Clinic gate, unlock return",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "account menu",
+          "detail": "",
+          "at": 341
+        },
+        {
+          "action": "Settings Finance for lock",
+          "detail": "",
+          "at": 401
+        },
+        {
+          "action": "Lock from settings",
+          "detail": "",
+          "at": 526
+        },
+        {
+          "action": "Unlock from Clinic",
+          "detail": "",
+          "at": 3474
+        },
+        {
+          "action": "wrong passphrase",
+          "detail": "",
+          "at": 3729
+        },
+        {
+          "action": "submit wrong unlock",
+          "detail": "",
+          "at": 3757
+        },
+        {
+          "action": "correct passphrase",
+          "detail": "",
+          "at": 5300
+        },
+        {
+          "action": "Unlock",
+          "detail": "",
+          "at": 5324
+        },
+        {
+          "action": "search after unlock",
+          "detail": "",
+          "at": 9373
+        }
+      ],
+      "observations": [
+        {
+          "text": "Lock Finance in menu=0"
+        },
+        {
+          "text": "hub locked: FRIDAY, DECEMBER 25 Good morning, Usability Two Quick add ? Up next Explore agenda Filter Travel Media In 3 days Kyoto starts Travel In 6 days Kyoto ends Travel Bills hidden: Finance is locked Unlock Shortcuts Edit pins Holdings Trips Library Health Pixels Town Weekly review Next trip IN 3 DAYS Kyoto Dec 28 – 31, 2026 Review the plan Net worth Finance is locked. Unlock to see net worth. Terraria-o"
+        },
+        {
+          "text": "finance locked url=http://127.0.0.1:8874/finance/vault/unlock?next=%2Ffinance Skip to content Hub Health Finance Travel Media Town Pixels usability.two Unlock your vault Signed in as usability.two. Not you? Sign out Vault passphrase Show Your passphrase decrypts your data in this browser. It's never sent to the server. Unlock Forgot it? A lost passphrase can't be reset. Your "
+        },
+        {
+          "text": "clinic locked: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Hub HEALTH Clinic Clinic Gym Finance is locked. Unlock to open Clinic. Unlock"
+        },
+        {
+          "text": "unlock url=http://127.0.0.1:8874/finance/vault/unlock?next=%2Ftown%2Fclinic"
+        },
+        {
+          "text": "wrong unlock: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Unlock your vault Signed in as usability.two. Not you? Sign out Vault passphrase Show That passphrase didn't unlock your vault. Check it and try again. Your passphrase decrypts your data in this browser. It's never sent to the"
+        },
+        {
+          "text": "after unlock url=http://127.0.0.1:8874/town/clinic Skip to content Hub Health Finance Travel Media Town Pixels usability.two Hub HEALTH Clinic Clinic Gym Add weight Explore room Clinic records Drag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it. Zoom in Zoom out Reset view Reception"
+        },
+        {
+          "text": "Harbor after unlock: Search Search No matches in Travel or Media. Open Finance to search account, holding and bill names."
+        }
+      ],
+      "startedAt": 1798225897598,
+      "elapsedMs": 10202,
+      "stepCount": 9
+    },
+    {
+      "id": "unknown-urls",
+      "title": "Unknown URLs, aliases, return paths",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "goto /this-is-not-a-page",
+          "detail": "",
+          "at": 53
+        },
+        {
+          "action": "goto /finance/not-a-page",
+          "detail": "",
+          "at": 5493
+        },
+        {
+          "action": "goto /hub/missing",
+          "detail": "",
+          "at": 10928
+        },
+        {
+          "action": "goto /media/new",
+          "detail": "",
+          "at": 16396
+        },
+        {
+          "action": "goto /have",
+          "detail": "",
+          "at": 16862
+        },
+        {
+          "action": "goto /login",
+          "detail": "",
+          "at": 17323
+        },
+        {
+          "action": "goto /account",
+          "detail": "",
+          "at": 17780
+        },
+        {
+          "action": "goto /town/world",
+          "detail": "",
+          "at": 18243
+        },
+        {
+          "action": "goto /blog",
+          "detail": "",
+          "at": 18705
+        },
+        {
+          "action": "goto /settings/about",
+          "detail": "",
+          "at": 19168
+        },
+        {
+          "action": "goto /pixels/day",
+          "detail": "",
+          "at": 19634
+        },
+        {
+          "action": "goto /finance/vault/setup",
+          "detail": "",
+          "at": 20100
+        }
+      ],
+      "observations": [
+        {
+          "text": "/this-is-not-a-page status=404 final=http://127.0.0.1:8874/this-is-not-a-page h1= body={\"detail\":\"Not found\"}"
+        },
+        {
+          "text": "/finance/not-a-page status=404 final=http://127.0.0.1:8874/finance/not-a-page h1= body={\"detail\":\"Not found\"}"
+        },
+        {
+          "text": "/hub/missing status=404 final=http://127.0.0.1:8874/hub/missing h1= body={\"detail\":\"Not found\"}"
+        },
+        {
+          "text": "/media/new status=200 final=http://127.0.0.1:8874/media/add h1=Add manually body=Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items ← Search Add manually Title (required) T"
+        },
+        {
+          "text": "/have status=200 final=http://127.0.0.1:8874/finance/have h1=Accounts body=Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Accounts Accounts hall Treasury galler"
+        },
+        {
+          "text": "/login status=200 final=http://127.0.0.1:8874/auth/login h1=Sign in body=Account Sign in Finance records are encrypted in this browser before they reach the server. A lost passphrase cannot be reset. Username Use your enrolled username, not your email. "
+        },
+        {
+          "text": "/account status=200 final=http://127.0.0.1:8874/settings/account h1=Account body=Skip to content Hub Health Finance Travel Media Town Pixels usability.two Back to Hub Account Account settings Name Save name Change username New username 3–64 letters, numbers, do"
+        },
+        {
+          "text": "/town/world status=200 final=http://127.0.0.1:8874/town h1=Terraria-on-Sea body=Skip to content Hub Health Finance Travel Media Town Pixels usability.two Terraria-on-Sea Lv 1 · 10 / 100 XP Today Read synthetic pages Forge 1-day streak ✓ Media · +0/10 XP today "
+        },
+        {
+          "text": "/blog status=200 final=http://127.0.0.1:8874/home h1=Vivek Panchagnula body=Skip to main content Vivek Home Work About Workspace Demo System Light Dark Software Engineer · SpaceX · Aug 2025–Present Vivek Panchagnula Software, infrastructure, and AI. Email "
+        },
+        {
+          "text": "/settings/about status=200 final=http://127.0.0.1:8874/settings h1=Settings body=Skip to content Hub Health Finance Travel Media Town Pixels usability.two Settings Back to Hub Account and security Account Profile Finance API keys Preferences Appearance Game Tra"
+        },
+        {
+          "text": "/pixels/day status=200 final=http://127.0.0.1:8874/pixels/day h1=Pixels body=Skip to content Hub Health Finance Travel Media Town Pixels usability.two Pixels Year Life Photos Birthday No day selected. Find a date Show day"
+        },
+        {
+          "text": "/finance/vault/setup status=200 final=http://127.0.0.1:8874/finance h1=Home body=Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home Prices checked automatically. No "
+        }
+      ],
+      "startedAt": 1798225907800,
+      "elapsedMs": 20565,
+      "stepCount": 12
+    },
+    {
+      "id": "sign-out-return",
+      "title": "Sign out, next return, signed-out private URL",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "account menu",
+          "detail": "",
+          "at": 340
+        },
+        {
+          "action": "Sign out",
+          "detail": "",
+          "at": 590
+        },
+        {
+          "action": "open /travel signed out",
+          "detail": "",
+          "at": 1731
+        },
+        {
+          "action": "username",
+          "detail": "",
+          "at": 1769
+        },
+        {
+          "action": "passphrase",
+          "detail": "",
+          "at": 1773
+        },
+        {
+          "action": "Sign in",
+          "detail": "",
+          "at": 1808
+        }
+      ],
+      "observations": [
+        {
+          "text": "after sign out url=http://127.0.0.1:8874/auth/login h1=Sign in"
+        },
+        {
+          "text": "travel signed out url=http://127.0.0.1:8874/auth/login?next=%2Ftravel"
+        },
+        {
+          "text": "after sign-in url=http://127.0.0.1:8874/travel h1=Trips"
+        }
+      ],
+      "startedAt": 1798225928365,
+      "elapsedMs": 5842,
+      "stepCount": 6
+    },
+    {
+      "id": "desktop-power",
+      "title": "Desktop switcher, section bars, agenda, pins",
+      "status": "completed",
+      "steps": [
+        {
+          "action": "switcher Hub",
+          "detail": "",
+          "at": 348
+        },
+        {
+          "action": "switcher Health",
+          "detail": "",
+          "at": 1015
+        },
+        {
+          "action": "switcher Finance",
+          "detail": "",
+          "at": 1682
+        },
+        {
+          "action": "switcher Travel",
+          "detail": "",
+          "at": 2371
+        },
+        {
+          "action": "switcher Media",
+          "detail": "",
+          "at": 3054
+        },
+        {
+          "action": "switcher Town",
+          "detail": "",
+          "at": 3736
+        },
+        {
+          "action": "switcher Pixels",
+          "detail": "",
+          "at": 4436
+        },
+        {
+          "action": "agenda",
+          "detail": "",
+          "at": 5425
+        },
+        {
+          "action": "Finance Planning",
+          "detail": "",
+          "at": 5837
+        },
+        {
+          "action": "Imports",
+          "detail": "",
+          "at": 6209
+        },
+        {
+          "action": "Terminal",
+          "detail": "",
+          "at": 7362
+        },
+        {
+          "action": "admin",
+          "detail": "",
+          "at": 8111
+        }
+      ],
+      "observations": [
+        {
+          "text": "Hub -> http://127.0.0.1:8874/hub h1=Good morning, Usability Two"
+        },
+        {
+          "text": "Health -> http://127.0.0.1:8874/town/clinic h1=Clinic"
+        },
+        {
+          "text": "Finance -> http://127.0.0.1:8874/finance h1=Home"
+        },
+        {
+          "text": "Travel -> http://127.0.0.1:8874/travel h1=Trips"
+        },
+        {
+          "text": "Media -> http://127.0.0.1:8874/media h1=Now"
+        },
+        {
+          "text": "Town -> http://127.0.0.1:8874/town h1=Terraria-on-Sea"
+        },
+        {
+          "text": "Pixels -> http://127.0.0.1:8874/pixels h1=Pixels"
+        },
+        {
+          "text": "agenda: Skip to content Hub Health Finance Travel Media Town Pixels usability.two FRIDAY, DECEMBER 25 Good morning, Usability Two Quick add ? Agenda Filter Travel Media Previous month December 2026 Next month This month Back to Hub Sun Mon Tue Wed Thu Fri Sat 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 2 Travel events in December 2026. Which dates count? Monday, Dec"
+        },
+        {
+          "text": "planning: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Planning Planning tools Retirement Estimate a target from spending you already record. Simulation Compare a what-if with your current plan. Savings See what a"
+        },
+        {
+          "text": "imports: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Imports Bank statements Activity CSV includes all transactions across all months, unencrypted. Import Export activity CSV Import history (0) No import receipt"
+        },
+        {
+          "text": "bills: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Bills and subscriptions Add bill Add subscription No bills or subscriptions yet Add rent, utilities, or a st"
+        },
+        {
+          "text": "pay: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Pay Monthly income Income month Recorded deposits $⁠0.00 Estimated and other job income $⁠0.00 Combined inco"
+        },
+        {
+          "text": "terminal: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Trips Terminal Memories Calendar PTO ← Trips Terminal Departure board Booking desk Itinerary table Map room Souvenir gallery Departure board No saved departures. Start with a f"
+        },
+        {
+          "text": "library: Skip to content Hub Health Finance Travel Media Town Pixels usability.two Now Movies Series Books Music Games Calendar Search Add All items Library Search your library Filters Nothing saved yet Search Media"
+        },
+        {
+          "text": "admin url=http://127.0.0.1:8874/hub/admin Skip to content Hub Health Finance Travel Media Town Pixels usability.two Admin Finance Up Travel Up Media Up NEEDS ATTENTION Nothing needs you. The apps are up, and every account can sign in. PEOPLE New account U Usability Two usability.two · You Admin Active Signed in today Vault ready 2 finance r"
+        }
+      ],
+      "startedAt": 1798225934207,
+      "elapsedMs": 8182,
+      "stepCount": 12
+    },
+    {
+      "id": "mobile-nav",
+      "title": "Phone switcher, sections, one-handed nav",
+      "status": "incomplete",
+      "steps": [
+        {
+          "action": "username",
+          "detail": "",
+          "at": 436
+        },
+        {
+          "action": "passphrase",
+          "detail": "",
+          "at": 443
+        },
+        {
+          "action": "Sign in",
+          "detail": "",
+          "at": 492
+        },
+        {
+          "action": "open mobile switcher",
+          "detail": "",
+          "at": 2362
+        },
+        {
+          "action": "Sections in Media",
+          "detail": "",
+          "at": 2699
+        }
+      ],
+      "observations": [
+        {
+          "text": "mobile hub: Skip to content Hub usability.two FRIDAY, DECEMBER 25 Good morning, Usability Two Quick add ? Up next Explore agenda Filter Travel Media In 3 days Kyoto starts Travel In 6 days Kyoto ends Travel Shortcuts Edit pins Holdings Trips Library Health Pixels Town Weekly review Next trip IN 3 DAYS Kyoto Dec 28 – 31, 2026 Review the plan Net worth $⁠1,625.00 No investment positions yet Breakdown Terraria-o"
+        },
+        {
+          "text": "switcher toggle visible=true label=Switch apps and destinations. Current app Hub"
+        },
+        {
+          "text": "switcher menu: Hub Health Finance Travel Media Town Pixels Sections in Hub Health Finance Travel Media Town Pixels Agenda"
+        },
+        {
+          "text": "media sections: Movies Series Books Music Games Calendar Search Add All items"
+        },
+        {
+          "text": "FAIL locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for getByRole('link', { name: /Now/ }).first()\n"
+        }
+      ],
+      "startedAt": 1798225942480,
+      "elapsedMs": 32950,
+      "stepCount": 5
+    }
+  ],
+  "notes": [],
+  "incomplete": [
+    {
+      "id": "media-add-search-progress",
+      "status": "incomplete",
+      "last": {
+        "action": "type Dune",
+        "detail": "",
+        "at": 627
+      }
+    },
+    {
+      "id": "mobile-nav",
+      "status": "incomplete",
+      "last": {
+        "action": "Sections in Media",
+        "detail": "",
+        "at": 2699
+      }
+    }
+  ],
+  "screenshots": [
+    "usability2-public-home.png",
+    "usability2-public-secrets.png",
+    "usability2-first-account.png",
+    "usability2-first-account-filled.png",
+    "usability2-hub-first-paint.png",
+    "usability2-hub-empty.png",
+    "usability2-hub-quick-add.png",
+    "usability2-keyboard-help.png",
+    "usability2-search-empty.png",
+    "usability2-finance-home-empty.png",
+    "usability2-finance-add-asset.png",
+    "usability2-finance-have.png",
+    "usability2-finance-asset-corrected.png",
+    "usability2-finance-add-tx.png",
+    "usability2-finance-activity.png",
+    "usability2-finance-home-populated.png",
+    "usability2-travel-empty.png",
+    "usability2-travel-new-no-mode.png",
+    "usability2-travel-manual-form.png",
+    "usability2-travel-trip.png",
+    "usability2-travel-pto.png",
+    "usability2-travel-pto-incomplete.png",
+    "usability2-travel-pto-filled.png",
+    "usability2-travel-pto-saved.png",
+    "usability2-travel-trip-after-pto.png",
+    "usability2-media-now-empty.png",
+    "usability2-media-fail.png",
+    "usability2-town-empty.png",
+    "usability2-town-habit-dialog.png",
+    "usability2-town-habit.png",
+    "usability2-town-checked-in.png",
+    "usability2-town-hall.png",
+    "usability2-town-library.png",
+    "usability2-town-home.png",
+    "usability2-town-quests.png",
+    "usability2-town-clinic.png",
+    "usability2-town-gym.png",
+    "usability2-town-review.png",
+    "usability2-town-workshop.png",
+    "usability2-town-memory.png",
+    "usability2-town-rhythm.png",
+    "usability2-pixels-year.png",
+    "usability2-pixels-day.png",
+    "usability2-pixels-life-empty.png",
+    "usability2-settings-birthday.png",
+    "usability2-settings-birthday-saved.png",
+    "usability2-pixels-life.png",
+    "usability2-pixels-photos.png",
+    "usability2-account-menu.png",
+    "usability2-settings-index.png",
+    "usability2-settings-calendars.png",
+    "usability2-settings-photos.png",
+    "usability2-search-harbor.png",
+    "usability2-search-synthetic.png",
+    "usability2-search-kyoto.png",
+    "usability2-hub-locked.png",
+    "usability2-vault-unlock.png",
+    "usability2-clinic-locked.png",
+    "usability2-vault-wrong.png",
+    "usability2-clinic-after-unlock.png",
+    "usability2-unknown-url.png",
+    "usability2-signed-out.png",
+    "usability2-signin-return-travel.png",
+    "usability2-after-signin-travel.png",
+    "usability2-hub-agenda.png",
+    "usability2-finance-imports.png",
+    "usability2-travel-terminal.png",
+    "usability2-hub-admin.png",
+    "usability2-mobile-hub.png",
+    "usability2-mobile-switcher.png",
+    "usability2-mobile-switcher-media.png",
+    "usability2-mobile-fail.png"
+  ],
+  "finishedAt": "2026-12-25T19:12:55.482Z"
+}

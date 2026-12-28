@@ -190,6 +190,8 @@ describe('workout rest timer dialog', () => {
     expect(started).toBe(2);
     host.open = false;
     fixture.detectChanges();
+    tick(160);
+    fixture.detectChanges();
     expect(el.querySelector('#health-rest-clock')).toBeNull();
     expect(el.querySelector('#health-workout-name')).toBeNull();
     expect(el.textContent).not.toContain('Synthetic press');

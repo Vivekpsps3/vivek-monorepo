@@ -128,13 +128,19 @@ def main():
             assert report.content == b""
             assert client.get("/auth/login").headers.get("cache-control") == "no-store"
             assert client.get("/api/health").headers.get("cache-control") == "no-store, private"
+            unknown = client.get("/unknown")
+            assert unknown.status_code == 404, unknown.status_code
+            assert "text/html" in unknown.headers.get("content-type", "")
+            assert "This page is not here" in unknown.text
+            validate_response_headers(unknown.headers, "/unknown", unknown.content)
             for url in (
-                "/unknown",
                 "/api/no-such-route",
                 "/finance/no-such.js",
                 "/travel/api/no-such-route",
             ):
-                assert client.get(url).status_code in (401, 404), url
+                missing = client.get(url)
+                assert missing.status_code in (401, 404), url
+                assert "text/html" not in missing.headers.get("content-type", "")
             for url in ("/api/auth/me", "/travel/api/home", "/media/api/library"):
                 assert client.get(url).status_code == 401, url
             client.cookies.set("finance_session", "token2")

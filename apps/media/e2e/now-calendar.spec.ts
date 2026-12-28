@@ -165,7 +165,7 @@ test('night touch uses the same saved calendar', async ({ page, request }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/media');
   await expectSectionHeading(page, 'Now');
-  await expect.poll(() => page.locator('body').evaluate((node) => getComputedStyle(node).color)).toBe('rgb(255, 240, 212)');
+  await expect.poll(() => page.locator('body').evaluate((node) => getComputedStyle(node).color)).toBe('rgb(238, 242, 233)');
   const refresh = page.getByRole('button', { name: 'Refresh release metadata' });
   await expect(refresh).toBeVisible();
   expect(counts.get).toBe(1);

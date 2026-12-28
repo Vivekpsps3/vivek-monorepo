@@ -1,0 +1,263 @@
+{
+  "url": "http://127.0.0.1:4210/media",
+  "title": "Media · Now",
+  "h1": "Now",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Now",
+    "clip": "auto",
+    "box": {
+      "w": 50,
+      "h": 32,
+      "top": 126
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Now",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 126,
+        "w": 50,
+        "h": 32,
+        "top": 126,
+        "bottom": 158
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "In progress",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 298,
+        "w": 358,
+        "h": 24,
+        "top": 298,
+        "bottom": 322
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Coming out",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 406,
+        "w": 358,
+        "h": 24,
+        "top": 406,
+        "bottom": 430
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Media",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "Refresh release metadata",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 162,
+      "bottom": 206,
+      "h": 44
+    },
+    {
+      "text": "Apps",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Find",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Sections",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Now",
+      "box": {
+        "top": 60,
+        "bottom": 104,
+        "left": 16,
+        "right": 86,
+        "w": 70,
+        "h": 44
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Now",
+      "top": 60,
+      "bottom": 104,
+      "left": 16,
+      "right": 86,
+      "w": 70,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Library",
+      "top": 60,
+      "bottom": 104,
+      "left": 86,
+      "right": 175,
+      "w": 88,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Discover",
+      "top": 60,
+      "bottom": 104,
+      "left": 175,
+      "right": 273,
+      "w": 98,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar",
+      "top": 60,
+      "bottom": 104,
+      "left": 273,
+      "right": 374,
+      "w": 101,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Hub",
+      "top": 788,
+      "bottom": 844,
+      "left": 8,
+      "right": 83,
+      "w": 75,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1005
+  },
+  "qty": [],
+  "mastheadText": "V Media synthetic",
+  "lockInfo": {
+    "display": "none",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 0,
+      "h": 0,
+      "top": 0
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 16,
+    "bottom": 36
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit\n\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

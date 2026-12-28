@@ -1,0 +1,1593 @@
+{
+  "startedAt": "2026-12-27T04:04:09.586Z",
+  "display": "",
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Discard this reminder draft?"
+    },
+    {
+      "type": "confirm",
+      "message": "Discard this reading draft?"
+    }
+  ],
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-d-empty-or-register-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-27T04:04:10.393Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-created-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:04:11.902Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-seeded-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:04:31.078Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-seeded-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "title": "Garage",
+      "at": "2026-12-27T04:04:52.485Z"
+    },
+    {
+      "step": "seeded",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "odometer": "Odometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "readings": [
+        "42,180 mi",
+        "37,000 mi"
+      ],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "at": "2026-12-27T04:04:52.485Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-register-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-27T04:04:53.226Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-overview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:05:08.725Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-schedule-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:05:24.043Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-history-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA&tab=history",
+      "title": "Garage",
+      "at": "2026-12-27T04:05:39.386Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-overview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "title": "Garage",
+      "at": "2026-12-27T04:05:54.852Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-schedule-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:10.154Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-history-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog&tab=history",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:10.499Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-duplicate-reminder-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:12.066Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reminder draft?",
+      "at": "2026-12-27T04:06:12.102Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-archived-reminder-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:13.253Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-replacement-reminder-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:14.438Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-restore-archived-reminder-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:15.537Z"
+    },
+    {
+      "step": "archivedReminderRestoreAfter",
+      "names": [
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\n\nA reminder with this name is already on this vehicle.\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+      "error": [
+        "A reminder with this name is already on this vehicle.",
+        ""
+      ],
+      "upcoming": [],
+      "activeTireCount": 2,
+      "archivedKept": true,
+      "at": "2026-12-27T04:06:15.537Z"
+    },
+    {
+      "step": "defect",
+      "id": "duplicate-reminder-restore",
+      "detail": "Restore recreated a second active Tire rotation",
+      "at": "2026-12-27T04:06:15.537Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-reading-form-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:16.081Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-decrease-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:16.703Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reading draft?",
+      "at": "2026-12-27T04:06:16.733Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-schedule-before-visit-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:32.572Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-visit-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:33.245Z"
+    },
+    {
+      "step": "visitPreview",
+      "date": "2026-12-12",
+      "dateFields": [
+        {
+          "id": "garage-visit-date",
+          "label": "Visit date",
+          "value": "2026-12-12",
+          "hint": "Saturday, Dec 12",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ],
+      "notices": [
+        "Tire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining."
+      ],
+      "formText": "Log service\n\nToday in this vehicle’s time zone is Saturday, Dec 26. Choose the work that was done.\n\nVisit date\n(required)\n\nSaturday, Dec 12\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCustom work (optional)\n\nShop or DIY\n(required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining.\n\nCancel\nSave visit",
+      "iso": [],
+      "at": "2026-12-27T04:06:33.245Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-after-visit-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:34.466Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-history-undo-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog&tab=history",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:34.798Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-after-undo-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:51.057Z"
+    },
+    {
+      "step": "scheduleAfterUndo",
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "at": "2026-12-27T04:06:51.057Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:52.126Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-showall-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:52.831Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-last-reading-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "title": "Garage",
+      "at": "2026-12-27T04:06:53.327Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "title": "Garage",
+      "at": "2026-12-27T04:07:09.059Z"
+    },
+    {
+      "step": "hatchFirstPaint",
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 2,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "showAllText": "Show all 4 readings",
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "37,000 mi Saturday, Dec 12 Edit Remove",
+        "top": 529,
+        "bottom": 590,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "37,000 mi Saturday, Dec 12 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 537,
+        "bottom": 581,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 537,
+        "bottom": 581,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": {
+        "text": "Show all 4 readings",
+        "top": 602,
+        "bottom": 646,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Show all 4 readings"
+      },
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "showAllClearsDock": true,
+      "at": "2026-12-27T04:07:09.059Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-showall-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "title": "Garage",
+      "at": "2026-12-27T04:07:09.816Z"
+    },
+    {
+      "step": "hatchShowAllFirstPaint",
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 4,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi",
+        "1.610 km",
+        "1 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "showAllText": null,
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "1 mi Monday, Aug 31 Edit Remove",
+        "top": 651,
+        "bottom": 712,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "1 mi Monday, Aug 31 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 659,
+        "bottom": 703,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 659,
+        "bottom": 703,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": null,
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "showAllClearsDock": null,
+      "at": "2026-12-27T04:07:09.816Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-last-reading-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "title": "Garage",
+      "at": "2026-12-27T04:07:10.310Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-hatch-edit-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "title": "Garage",
+      "at": "2026-12-27T04:07:10.920Z"
+    },
+    {
+      "step": "crash",
+      "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('form [data-edit-cancel]').first()\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" data-edit-cancel=\"\" _ngcontent-ng-c41203819=\"\" class=\"btn btn-secondary is-dock-owned\">Cancel</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  7 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n",
+      "stack": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('form [data-edit-cancel]').first()\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" data-edit-cancel=\"\" _ngcontent-ng-c41203819=\"\" class=\"btn btn-secondary is-dock-owned\">Cancel</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  7 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at visibleCancel (/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-27-d.mjs:202:19)\n    at async file:///home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-27-d.mjs:752:64",
+      "at": "2026-12-27T04:07:25.927Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-final-cleanup-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-27T04:07:27.581Z"
+    }
+  ],
+  "rows": {
+    "unlock": {
+      "state": "empty",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "body": "Garage\n\nNo vehicles yet\n\nAdd your first vehicle\n\nA name is enough to start. Mileage can wait.\n\nAdd vehicle"
+    },
+    "wagonCreated": {
+      "created": true,
+      "acquiredHint": "Saturday, Jun 15, 2024",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA"
+    },
+    "wagonAcquiredFacts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nAcquired\n2024-06-15",
+    "wagonReadingsSeed": [
+      {
+        "last": "",
+        "today": [
+          "Synthetic wagon",
+          "Today in this vehicle’s time zone is Saturday, Dec 26."
+        ],
+        "dateHint": "Saturday, Dec 26",
+        "dateValue": "2026-12-26",
+        "dateHintAfter": "Tuesday, Sep 1"
+      },
+      {
+        "last": "Last reading 12,450 mi on Tuesday, Sep 1. Shown as context only.",
+        "today": [
+          "Synthetic wagon",
+          "Last reading 12,450 mi on Tuesday, Sep 1. Shown as context only.",
+          "Today in this vehicle’s time zone is Saturday, Dec 26."
+        ],
+        "dateHint": "Saturday, Dec 26",
+        "dateValue": "2026-12-26",
+        "dateHintAfter": "Saturday, Dec 12"
+      },
+      {
+        "last": "Last reading 12,452 mi on Saturday, Dec 12. Shown as context only.",
+        "today": [
+          "Synthetic wagon",
+          "Last reading 12,452 mi on Saturday, Dec 12. Shown as context only.",
+          "Today in this vehicle’s time zone is Saturday, Dec 26."
+        ],
+        "dateHint": "Saturday, Dec 26",
+        "dateValue": "2026-12-26",
+        "dateHintAfter": "Saturday, Dec 26"
+      }
+    ],
+    "wagonReminderPreview": {
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name\n(required)\n\nRepeat\n(required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nMonday, Aug 31\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nCancel\nSave reminder",
+      "dateFields": [
+        {
+          "id": "garage-reminder-baseline-on",
+          "label": "Last service date (optional)",
+          "value": "2026-08-31",
+          "hint": "Monday, Aug 31",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        },
+        {
+          "id": "garage-reminder-first-on",
+          "label": "First due date (optional)",
+          "value": "",
+          "hint": "",
+          "hintIsCivil": false,
+          "hintIsIso": false
+        }
+      ],
+      "iso": []
+    },
+    "hatchCreated": {
+      "created": true,
+      "acquiredHint": null,
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog"
+    },
+    "hatchReadingsSeed": [
+      {
+        "last": "",
+        "today": [
+          "Strict G03 hatch",
+          "Today in this vehicle’s time zone is Saturday, Dec 26."
+        ],
+        "dateHint": "Saturday, Dec 26",
+        "dateValue": "2026-12-26",
+        "dateHintAfter": "Monday, Aug 31"
+      },
+      {
+        "last": "Last reading 1 mi on Monday, Aug 31. Shown as context only.",
+        "today": [
+          "Strict G03 hatch",
+          "Last reading 1 mi on Monday, Aug 31. Shown as context only.",
+          "Today in this vehicle’s time zone is Saturday, Dec 26."
+        ],
+        "dateHint": "Saturday, Dec 26",
+        "dateValue": "2026-12-26",
+        "dateHintAfter": "Tuesday, Sep 1"
+      },
+      {
+        "last": "Last reading 1.610 km on Tuesday, Sep 1. Shown as context only.",
+        "today": [
+          "Strict G03 hatch",
+          "Last reading 1.610 km on Tuesday, Sep 1. Shown as context only.",
+          "Today in this vehicle’s time zone is Saturday, Dec 26."
+        ],
+        "dateHint": "Saturday, Dec 26",
+        "dateValue": "2026-12-26",
+        "dateHintAfter": "Saturday, Dec 12"
+      },
+      {
+        "last": "Last reading 37,000 mi on Saturday, Dec 12. Shown as context only.",
+        "today": [
+          "Strict G03 hatch",
+          "Last reading 37,000 mi on Saturday, Dec 12. Shown as context only.",
+          "Today in this vehicle’s time zone is Saturday, Dec 26."
+        ],
+        "dateHint": "Saturday, Dec 26",
+        "dateValue": "2026-12-26",
+        "dateHintAfter": "Saturday, Dec 12"
+      }
+    ],
+    "hatchReminderPreview": {
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name\n(required)\n\nRepeat\n(required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nMonday, Aug 31\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nCancel\nSave reminder",
+      "dateFields": [
+        {
+          "id": "garage-reminder-baseline-on",
+          "label": "Last service date (optional)",
+          "value": "2026-08-31",
+          "hint": "Monday, Aug 31",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        },
+        {
+          "id": "garage-reminder-first-on",
+          "label": "First due date (optional)",
+          "value": "",
+          "hint": "",
+          "hintIsCivil": false,
+          "hintIsIso": false
+        }
+      ],
+      "iso": []
+    },
+    "hatchAfterSeed": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "odometer": "Odometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "readings": [
+        "42,180 mi",
+        "37,000 mi"
+      ],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder"
+    },
+    "register": {
+      "links": [
+        {
+          "href": "/garage?v=gar_h204_DMY-leo58VEflkIog",
+          "name": "Strict G03 hatch",
+          "meta": "Miles · USD · America/Los_Angeles · Tire rotation"
+        },
+        {
+          "href": "/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+          "name": "Synthetic wagon",
+          "meta": "Miles · USD · America/Los_Angeles · Tire rotation"
+        }
+      ],
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nChoose a vehicle.",
+      "iso": []
+    },
+    "overview-Synthetic wagon": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "name": "Synthetic wagon",
+      "readings": [
+        "12,453 mi",
+        "12,452 mi"
+      ],
+      "reminderNames": [
+        "Tire rotation"
+      ],
+      "upcoming": [
+        "Tire rotation"
+      ],
+      "overview": {
+        "iso": [
+          "2024-06-15"
+        ],
+        "civil": [
+          "Saturday, Dec 26",
+          "Saturday, Dec 12",
+          "Sunday, Feb 28, 2027"
+        ],
+        "odometerDate": "Saturday, Dec 26",
+        "readingDates": [
+          "Saturday, Dec 26",
+          "Saturday, Dec 12"
+        ],
+        "sourceReadings": [
+          "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.",
+          "Source reading Saturday, Dec 26."
+        ],
+        "latestVisit": [],
+        "archivedNotice": [],
+        "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+        "history": "",
+        "historyTitles": [],
+        "dateFields": [],
+        "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 26\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nAcquired\n2024-06-15\nReadings\n\n12,453 mi\n\nSaturday, Dec 26\n\nEdit\nRemove\n\n12,452 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 3 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle"
+      },
+      "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nAcquired\n2024-06-15"
+    },
+    "schedule-Synthetic wagon": {
+      "iso": [
+        "2024-06-15"
+      ],
+      "civil": [
+        "Saturday, Dec 26",
+        "Saturday, Dec 12",
+        "Sunday, Feb 28, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 26",
+      "readingDates": [
+        "Saturday, Dec 26",
+        "Saturday, Dec 12"
+      ],
+      "sourceReadings": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.",
+        "Source reading Saturday, Dec 26."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "",
+      "historyTitles": [],
+      "dateFields": [],
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 26\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nAcquired\n2024-06-15\nReadings\n\n12,453 mi\n\nSaturday, Dec 26\n\nEdit\nRemove\n\n12,452 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 3 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "history-Synthetic wagon": {
+      "iso": [
+        "2024-06-15"
+      ],
+      "civil": [
+        "Saturday, Dec 26",
+        "Sunday, Feb 28, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 26",
+      "readingDates": [],
+      "sourceReadings": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.",
+        "Source reading Saturday, Dec 26."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "",
+      "history": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\nSaturday, Dec 26\n\nReading · 12,453 mi\n\nSaturday, Dec 12\n\nReading · 12,452 mi\n\nTuesday, Sep 1\n\nReading · 12,450 mi",
+      "historyTitles": [
+        "Saturday, Dec 26",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1"
+      ],
+      "dateFields": [],
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 26\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nAcquired\n2024-06-15\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder"
+    },
+    "overview-Strict G03 hatch": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "name": "Strict G03 hatch",
+      "readings": [
+        "42,180 mi",
+        "37,000 mi"
+      ],
+      "reminderNames": [
+        "Tire rotation"
+      ],
+      "upcoming": [
+        "Tire rotation"
+      ],
+      "overview": {
+        "iso": [],
+        "civil": [
+          "Saturday, Dec 12",
+          "Sunday, Feb 28, 2027"
+        ],
+        "odometerDate": "Saturday, Dec 12",
+        "readingDates": [
+          "Saturday, Dec 12",
+          "Saturday, Dec 12"
+        ],
+        "sourceReadings": [
+          "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.",
+          "Source reading Saturday, Dec 12."
+        ],
+        "latestVisit": [],
+        "archivedNotice": [],
+        "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+        "history": "",
+        "historyTitles": [],
+        "dateFields": [],
+        "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle"
+      },
+      "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles"
+    },
+    "schedule-Strict G03 hatch": {
+      "iso": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Sunday, Feb 28, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12"
+      ],
+      "sourceReadings": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.",
+        "Source reading Saturday, Dec 12."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "",
+      "historyTitles": [],
+      "dateFields": [],
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "history-Strict G03 hatch": {
+      "iso": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Sunday, Feb 28, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [],
+      "sourceReadings": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.",
+        "Source reading Saturday, Dec 12."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 37,000 mi\n\nTuesday, Sep 1\n\nReading · 1.610 km\n\nMonday, Aug 31\n\nReading · 1 mi",
+      "historyTitles": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "dateFields": [],
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder"
+    },
+    "duplicateCreateDateFields": [
+      {
+        "id": "garage-reminder-baseline-on",
+        "label": "Last service date (optional)",
+        "value": "2026-08-31",
+        "hint": "Monday, Aug 31",
+        "hintIsCivil": true,
+        "hintIsIso": false
+      },
+      {
+        "id": "garage-reminder-first-on",
+        "label": "First due date (optional)",
+        "value": "",
+        "hint": "",
+        "hintIsCivil": false,
+        "hintIsIso": false
+      }
+    ],
+    "duplicateReminderAttempt": {
+      "before": [
+        "Tire rotation"
+      ],
+      "after": [
+        "Tire rotation"
+      ],
+      "error": [
+        "⚠ A reminder with this name is already on this vehicle.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "formOpen": 1,
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name\n(required)\n\n⚠ A reminder with this name is already on this vehicle.\n\nRepeat\n(required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nMonday, Aug 31\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nCancel\nSave reminder"
+    },
+    "afterArchiveReminder": {
+      "schedule": "Schedule\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+      "names": [
+        "Tire rotation"
+      ]
+    },
+    "afterReplacementReminder": {
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+      "names": [
+        "Tire rotation",
+        "Tire rotation"
+      ]
+    },
+    "archivedReminderRestoreAfter": {
+      "names": [
+        "Tire rotation",
+        "Tire rotation"
+      ],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\n\nA reminder with this name is already on this vehicle.\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+      "error": [
+        "A reminder with this name is already on this vehicle.",
+        ""
+      ],
+      "upcoming": [],
+      "activeTireCount": 2,
+      "archivedKept": true
+    },
+    "readingFormContext": {
+      "last": "Last reading 12,453 mi on Saturday, Dec 26. Shown as context only.",
+      "today": "Add reading\n\nSynthetic wagon\n\nLast reading 12,453 mi on Saturday, Dec 26. Shown as context only.\n\nToday in this vehicle’s time zone is Saturday, Dec 26.\n\nReading date\n(required)\n\nSaturday, Dec 26\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "dateFields": [
+        {
+          "id": "garage-reading-date",
+          "label": "Reading date",
+          "value": "2026-12-26",
+          "hint": "Saturday, Dec 26",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ],
+      "iso": []
+    },
+    "decrease": {
+      "lastContext": "Last reading 12,453 mi on Saturday, Dec 26. Shown as context only.",
+      "error": [
+        ""
+      ],
+      "fieldError": "Odometer (required) Miles ⚠ This reading is lower than 12,453 mi on Saturday, Dec 26.",
+      "corrections": "Change the date\nCorrect the prior reading\nRecord a meter replacement",
+      "focused": "garage-reading-value",
+      "formStillOpen": 1,
+      "iso": [
+        "2024-06-15"
+      ]
+    },
+    "hatchScheduleBeforeVisit": {
+      "iso": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Sunday, Feb 28, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12"
+      ],
+      "sourceReadings": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.",
+        "Source reading Saturday, Dec 12."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "",
+      "historyTitles": [],
+      "dateFields": [],
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "visitFormDefault": {
+      "date": "2026-12-26",
+      "formText": "Log service\n\nToday in this vehicle’s time zone is Saturday, Dec 26. Choose the work that was done.\n\nVisit date\n(required)\n\nSaturday, Dec 26\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCustom work (optional)\n\nShop or DIY\n(required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nCancel\nSave visit",
+      "dateFields": [
+        {
+          "id": "garage-visit-date",
+          "label": "Visit date",
+          "value": "2026-12-26",
+          "hint": "Saturday, Dec 26",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ],
+      "iso": []
+    },
+    "visitPreview": {
+      "date": "2026-12-12",
+      "dateFields": [
+        {
+          "id": "garage-visit-date",
+          "label": "Visit date",
+          "value": "2026-12-12",
+          "hint": "Saturday, Dec 12",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ],
+      "notices": [
+        "Tire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining."
+      ],
+      "formText": "Log service\n\nToday in this vehicle’s time zone is Saturday, Dec 26. Choose the work that was done.\n\nVisit date\n(required)\n\nSaturday, Dec 12\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCustom work (optional)\n\nShop or DIY\n(required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining.\n\nCancel\nSave visit",
+      "iso": []
+    },
+    "afterVisit": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nSchedule\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "latestVisit": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "iso": []
+    },
+    "historyAfterVisit": {
+      "iso": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Saturday, Jun 12, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [],
+      "sourceReadings": [
+        "Tire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining.",
+        "Source reading Saturday, Dec 12."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nTire rotation\nReading\n\nFind in history (optional)\n\nSaturday, Dec 12\n\nService · Tire rotation\n\nRemove Tire rotation\nRemove visit\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 37,000 mi\n\nTuesday, Sep 1\n\nReading · 1.610 km\n\nMonday, Aug 31\n\nReading · 1 mi\n\nUndo last visit",
+      "historyTitles": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "dateFields": [],
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nSchedule\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 47,180 mi, 5,000 mi remaining, 168 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder"
+    },
+    "undoPresent": 1,
+    "scheduleAfterUndo": {
+      "iso": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [],
+      "sourceReadings": [],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "",
+      "historyTitles": [],
+      "dateFields": [],
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nHistory\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 37,000 mi\n\nTuesday, Sep 1\n\nReading · 1.610 km\n\nMonday, Aug 31\n\nReading · 1 mi"
+    },
+    "wagonFirstPaint": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 2,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 26",
+        "Saturday, Dec 12"
+      ],
+      "odometerDate": "Saturday, Dec 26",
+      "showAllText": "Show all 3 readings",
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "12,452 mi Saturday, Dec 12 Edit Remove",
+        "top": 529,
+        "bottom": 590,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "12,452 mi Saturday, Dec 12 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 537,
+        "bottom": 581,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 537,
+        "bottom": 581,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": {
+        "text": "Show all 3 readings",
+        "top": 602,
+        "bottom": 646,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Show all 3 readings"
+      },
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "showAllClearsDock": true
+    },
+    "wagonShowAllFirstPaint": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 3,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 26",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1"
+      ],
+      "odometerDate": "Saturday, Dec 26",
+      "showAllText": null,
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "12,450 mi Tuesday, Sep 1 Edit Remove",
+        "top": 590,
+        "bottom": 651,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "12,450 mi Tuesday, Sep 1 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 598,
+        "bottom": 642,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 598,
+        "bottom": 642,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": null,
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "showAllClearsDock": null
+    },
+    "wagonAfterScroll": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 3,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 26",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1"
+      ],
+      "odometerDate": "Saturday, Dec 26",
+      "showAllText": null,
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "12,450 mi Tuesday, Sep 1 Edit Remove",
+        "top": 590,
+        "bottom": 651,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "12,450 mi Tuesday, Sep 1 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 598,
+        "bottom": 642,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 598,
+        "bottom": 642,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": null,
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "showAllClearsDock": null
+    },
+    "hatchFirstPaint": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 2,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "showAllText": "Show all 4 readings",
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "37,000 mi Saturday, Dec 12 Edit Remove",
+        "top": 529,
+        "bottom": 590,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "37,000 mi Saturday, Dec 12 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 537,
+        "bottom": 581,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 537,
+        "bottom": 581,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": {
+        "text": "Show all 4 readings",
+        "top": 602,
+        "bottom": 646,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Show all 4 readings"
+      },
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "showAllClearsDock": true
+    },
+    "hatchDates390": {
+      "iso": [],
+      "civil": [
+        "Saturday, Dec 12",
+        "Sunday, Feb 28, 2027"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12"
+      ],
+      "sourceReadings": [
+        "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.",
+        "Source reading Saturday, Dec 12."
+      ],
+      "latestVisit": [],
+      "archivedNotice": [],
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "history": "",
+      "historyTitles": [],
+      "dateFields": [],
+      "bodySample": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "hatchShowAllControl": {
+      "text": "Show all 4 readings",
+      "top": 602,
+      "bottom": 646,
+      "left": 29,
+      "right": 361,
+      "width": 332,
+      "height": 44,
+      "fullyInViewport": true,
+      "covered": false,
+      "hitTag": "BUTTON",
+      "hitText": "Show all 4 readings"
+    },
+    "hatchShowAllFirstPaint": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 4,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi",
+        "1.610 km",
+        "1 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "showAllText": null,
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "1 mi Monday, Aug 31 Edit Remove",
+        "top": 651,
+        "bottom": 712,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "1 mi Monday, Aug 31 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 659,
+        "bottom": 703,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 659,
+        "bottom": 703,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": null,
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "showAllClearsDock": null
+    },
+    "hatchAfterScroll": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 4,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi",
+        "1.610 km",
+        "1 mi"
+      ],
+      "readingDates": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "odometerDate": "Saturday, Dec 12",
+      "showAllText": null,
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "1 mi Monday, Aug 31 Edit Remove",
+        "top": 651,
+        "bottom": 712,
+        "left": 29,
+        "right": 361,
+        "width": 332,
+        "height": 61,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "1 mi Monday, Aug 31 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 659,
+        "bottom": 703,
+        "left": 202,
+        "right": 263.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 659,
+        "bottom": 703,
+        "left": 271.45,
+        "right": 361,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "showAll": null,
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "showAllClearsDock": null
+    },
+    "hatchEdit": {
+      "heading": [
+        "Odometer",
+        "Edit reading",
+        "Readings",
+        "Coming up",
+        "Schedule",
+        "Archive"
+      ],
+      "value": "1",
+      "date": "2026-08-31",
+      "dateFields": [
+        {
+          "id": "garage-reading-date",
+          "label": "Reading date",
+          "value": "2026-08-31",
+          "hint": "Monday, Aug 31",
+          "hintIsCivil": true,
+          "hintIsIso": false
+        }
+      ],
+      "formText": "Edit reading\n\nStrict G03 hatch\n\nLast reading 42,180 mi on Saturday, Dec 12. Shown as context only.\n\nToday in this vehicle’s time zone is Saturday, Dec 26.\n\nReading date\n(required)\n\nMonday, Aug 31\n\nOdometer\n(required)\n\nMiles\n\nSaved unit: Miles. A reading keeps its original unit.\n\nCancel\nSave reading",
+      "iso": []
+    },
+    "restoreCleanup": {
+      "hatch": "already-active",
+      "wagon": "already-active"
+    },
+    "cleanupRegister": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nChoose a vehicle.",
+      "links": [
+        {
+          "href": "/garage?v=gar_h204_DMY-leo58VEflkIog",
+          "name": "Strict G03 hatch",
+          "meta": "Miles · USD · America/Los_Angeles · Tire rotation"
+        },
+        {
+          "href": "/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+          "name": "Synthetic wagon",
+          "meta": "Miles · USD · America/Los_Angeles · Tire rotation"
+        }
+      ],
+      "wagonActive": true,
+      "hatchActive": true
+    },
+    "cleanup-Synthetic wagon": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "archived": false,
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 64 days remaining.\n\nSource reading Saturday, Dec 26.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+      "names": [
+        "Tire rotation",
+        "Tire rotation"
+      ]
+    },
+    "cleanup-Strict G03 hatch": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "archived": false,
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "names": [
+        "Tire rotation"
+      ]
+    }
+  },
+  "defects": [
+    {
+      "id": "duplicate-reminder-restore",
+      "detail": "Restore recreated a second active Tire rotation"
+    }
+  ],
+  "crash": {
+    "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('form [data-edit-cancel]').first()\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" data-edit-cancel=\"\" _ngcontent-ng-c41203819=\"\" class=\"btn btn-secondary is-dock-owned\">Cancel</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  7 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n",
+    "stack": "locator.click: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('form [data-edit-cancel]').first()\n    - locator resolved to <button type=\"button\" tabindex=\"-1\" aria-hidden=\"true\" data-edit-cancel=\"\" _ngcontent-ng-c41203819=\"\" class=\"btn btn-secondary is-dock-owned\">Cancel</button>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  - retrying click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n  - retrying click action\n    - waiting 20ms\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n  2 × retrying click action\n      - waiting 100ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  7 × retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" _ngcontent-ng-c2318532007=\"\">Cancel</button> from <nav aria-label=\"Editing\" _ngcontent-ng-c2318532007=\"\" class=\"phone-dock is-editing\">…</nav> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <form novalidate=\"\" aria-busy=\"false\" data-editing=\"reading\" _ngcontent-ng-c41203819=\"\" class=\"garage-form garage-form--reading soundings-form\">…</form> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n      - waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <a href=\"/hub\" routerlink=\"/hub\" aria-label=\"Open Hub\" class=\"suite-monogram\" _ngcontent-ng-c2318532007=\"\">…</a> from <header class=\"suite-header\" _ngcontent-ng-c2318532007=\"\">…</header> subtree intercepts pointer events\n  - retrying click action\n    - waiting 500ms\n\n    at visibleCancel (/home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-27-d.mjs:202:19)\n    at async file:///home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-27-d.mjs:752:64"
+  },
+  "finishedAt": "2026-12-27T04:07:27.584Z"
+}

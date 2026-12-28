@@ -1,0 +1,140 @@
+{
+  "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDeparture date (required)\n\nReturn date (required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nHub\nApps\nAdd\nFind\nSections",
+  "inputs": [
+    {
+      "id": "ui-field-1",
+      "type": "date",
+      "label": "Departure date (required)",
+      "y": 420,
+      "bottom": 472
+    },
+    {
+      "id": "ui-field-2",
+      "type": "date",
+      "label": "Return date (required)",
+      "y": 552,
+      "bottom": 604
+    },
+    {
+      "id": "ui-field-3",
+      "type": null,
+      "label": "Trip name (optional)",
+      "y": 801,
+      "bottom": 851
+    },
+    {
+      "id": "",
+      "type": "checkbox",
+      "label": "Count selected dates as PTO",
+      "y": 810,
+      "bottom": 828
+    }
+  ],
+  "buttons": [
+    {
+      "text": "Travel",
+      "y": 4,
+      "bottom": 48
+    },
+    {
+      "text": "Add",
+      "y": 0,
+      "bottom": 0
+    },
+    {
+      "text": "Lock",
+      "y": 0,
+      "bottom": 0
+    },
+    {
+      "text": "synthetic",
+      "y": 4,
+      "bottom": 48
+    },
+    {
+      "text": "Flight/date",
+      "y": 246,
+      "bottom": 290
+    },
+    {
+      "text": "Calendar booking",
+      "y": 246,
+      "bottom": 290
+    },
+    {
+      "text": "Manual",
+      "y": 246,
+      "bottom": 290
+    },
+    {
+      "text": "Select weekdays",
+      "y": 782,
+      "bottom": 826
+    },
+    {
+      "text": "Select weekdays",
+      "y": 782,
+      "bottom": 826
+    },
+    {
+      "text": "Clear PTO",
+      "y": 782,
+      "bottom": 826
+    },
+    {
+      "text": "Clear PTO",
+      "y": 782,
+      "bottom": 826
+    },
+    {
+      "text": "Add transport",
+      "y": 1061,
+      "bottom": 1105
+    },
+    {
+      "text": "Add transport",
+      "y": 1061,
+      "bottom": 1105
+    },
+    {
+      "text": "Save trip",
+      "y": 736,
+      "bottom": 780
+    },
+    {
+      "text": "Save trip",
+      "y": 736,
+      "bottom": 780
+    },
+    {
+      "text": "Save draft",
+      "y": 736,
+      "bottom": 780
+    },
+    {
+      "text": "Save draft",
+      "y": 736,
+      "bottom": 780
+    },
+    {
+      "text": "Apps",
+      "y": 788,
+      "bottom": 844
+    },
+    {
+      "text": "Add",
+      "y": 788,
+      "bottom": 844
+    },
+    {
+      "text": "Find",
+      "y": 788,
+      "bottom": 844
+    },
+    {
+      "text": "Sections",
+      "y": 788,
+      "bottom": 844
+    }
+  ]
+}

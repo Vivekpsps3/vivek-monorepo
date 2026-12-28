@@ -1,0 +1,61 @@
+{
+  "review": "STRICT-APPS-2026-12-28-e",
+  "capturedAt": "2026-12-28T01:10:57.029Z",
+  "worktree": "/home/vivek/Deployments/vivek-visual-redesign",
+  "ui": "http://127.0.0.1:4210",
+  "api": "http://127.0.0.1:8000",
+  "timezone": "UTC",
+  "browserDate": "2026-12-28",
+  "townToday": "2026-10-29",
+  "seedApplied": false,
+  "authMe": 200,
+  "vault": "unlocked with Synthetic finance test passphrase; live gate was /finance/vault/unlock",
+  "liveFigures": {
+    "financeNetWorth": "$4,200.00",
+    "holdings": "$0.00",
+    "otherAssets": "$4,200.00",
+    "debts": "$0.00",
+    "health": "No weight yet.",
+    "townHabits": "4 of 6",
+    "longestStreak": "4-day streak",
+    "travelUpcoming": 0,
+    "mediaSaved": 180,
+    "pixelsActiveDays": 308,
+    "pixelsLongestRun": 302,
+    "pixelsTripDays": 33
+  },
+  "verdict": "FAIL",
+  "previousDefects": [
+    { "id": 1, "status": "held", "note": "Finance Home publishes December / Dec 28 / 2026-12-01–2026-12-31. Browser civil day is 2026-12-28. Town today remains 2026-10-29. The split was not scored." },
+    { "id": 2, "status": "held", "note": "From shows Tuesday, 1 December 2026. Through shows Thursday, 31 December 2026." },
+    { "id": 3, "status": "held", "note": "Named Check in Synthetic habit 1 then Undo Synthetic habit 1 restored 4 of 6 and Longest streak: 4-day streak. Summary today 2026-10-29, today_done 4, longest_streak 4." },
+    { "id": 4, "status": "held", "note": "Lv 10 · Max y=718 bottom=742. Longest streak bottom=790 on the 800px frame." },
+    { "id": 5, "status": "held", "note": "Hub 390 Plan a trip y=528 bottom=572. Dock top 787." },
+    { "id": 6, "status": "held", "note": "Show all 21 past trips y=580 bottom=624 on the 800px frame." },
+    { "id": 7, "status": "held", "note": "Travel 1280 and 390 both open Past on Jan 1–6, 2023." },
+    { "id": 8, "status": "held", "note": "Cards print 1457, 1382, 1307, 1232 days ago. Browser civil day is 2026-12-28. The split was not scored." },
+    { "id": 9, "status": "held", "note": "Return date input y=484 bottom=536. Save trip / Save draft / Cancel sit at y=780." },
+    { "id": 10, "status": "held", "note": "Town 1280 Music bar and Arcade y=566 bottom=586. Synthetic habit 5 bottom=774." },
+    { "id": 11, "status": "changed", "note": "Clinic and Gym no longer sit in the Town 390 first view. Discoveries summary y=759 bottom=803. Dock top 787." },
+    { "id": 12, "status": "held", "note": "Open Town check-in · Synthetic habit 2 y=747 bottom=791. Less / More / Trip day y=681 bottom=702." },
+    { "id": 13, "status": "regressed", "note": "Cover .art-title is 1×1 with scrollHeight 72. Zoom shows clipped Sy / Co fragments on the cover." },
+    { "id": 14, "status": "held", "note": "Skip href /auth/login#login-main. Enter stays on /auth/login, h1 Sign in, focus #login-main." },
+    { "id": 15, "status": "held", "note": ".auth-layout 400px. .login-panel 400px. Single reading column." }
+  ],
+  "dNewDefects": [
+    { "id": "D1", "status": "fixed", "claim": "Plan opens with Manual selected and destination and dates ready at 1280 and 390." },
+    { "id": "D2", "status": "fixed", "claim": "Pixels Year 390 shows the year overview, then October with 31 day targets, min 48.84px, day 29 selected." },
+    { "id": "D3", "status": "held", "claim": "Media Library 390 Synthetic book 176 row y=779. Dock top 787. 8px of the next row remains visible under the dock." },
+    { "id": "D4", "status": "fixed", "claim": "Media detail 390 first view ends on Unit. Rating y=789 sits below dock top 787 and is not visible." },
+    { "id": "D5", "status": "not-scored", "claim": "Save changes sits below the first viewport. Field order holds: note, progress, rating, tags, history, Save." },
+    { "id": "D6", "status": "fixed", "claim": "Hub 390 Nothing scheduled through Sunday y=588 bottom=620. Dock top 787." },
+    { "id": "D7", "status": "fixed", "claim": "Pixels Year 1280 first selected-day card ends on 1 more named records. Legend bottom 702." }
+  ],
+  "confirmedDefects": [
+    { "id": "E1", "screen": "Town 390", "claim": "Discoveries summary y=759 bottom=803. Dock top 787." },
+    { "id": "E2", "screen": "Media Library 390", "claim": "Synthetic book 176 row y=779 bottom=889. Dock top 787. Crop shows the next cover sliver under the dock." },
+    { "id": "E3", "screen": "Media Library covers", "claim": "Cover titles clip to Sy / Co fragments. .art-title is 1×1 with scrollHeight 72." },
+    { "id": "E4", "screen": "Media detail 390", "claim": "Progress focused. Dock remains Hub / Apps / Add / Find / Sections. Save is not on the editing dock." },
+    { "id": "E5", "screen": "Clinic 390", "claim": "Add weight dialog Weight field y=569 bottom=619 overlaps Save y=603 bottom=647. Crop shows only the field top edge." }
+  ]
+}

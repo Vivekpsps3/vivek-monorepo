@@ -14,6 +14,33 @@
   @if (directory(); as directory) {
     @for (resident of directory.residents; track resident.id) {
       <article [attr.data-resident]="resident.id" [attr.data-name]="resident.name" [attr.data-present]="resident.present" [attr.data-rank]="resident.rank">
+        <svg class="portrait" aria-hidden="true" viewBox="0 0 72 88" [attr.data-resident-art]="resident.id">
+          <ellipse cx="36" cy="78" rx="22" ry="6" fill="color-mix(in srgb, var(--ink) 12%, transparent)" />
+          <circle cx="36" cy="28" r="14" fill="var(--work)" stroke="var(--ink)" stroke-width="1.6" />
+          <path d="M18 78c2-22 12-30 18-30s16 8 18 30" fill="var(--selection)" stroke="var(--ink)" stroke-width="1.6" />
+          @switch (resident.id) {
+            @case ('mara') {
+              <path d="M22 24h28" stroke="var(--ink)" stroke-width="1.4" />
+              <path d="M48 50h14v10H48z" fill="var(--work)" stroke="var(--ink)" />
+            }
+            @case ('ada') {
+              <path d="M28 50h16v18H28z" fill="var(--work)" stroke="var(--ink)" />
+              <path d="M32 56h8" stroke="var(--action)" stroke-width="1.6" />
+            }
+            @case ('imani') {
+              <path d="M50 46 64 38v16z" fill="var(--mark)" stroke="var(--ink)" />
+            }
+            @case ('jun') {
+              <path d="M20 58h10m22 0h10" stroke="var(--ink)" stroke-width="3" />
+            }
+            @case ('wren') {
+              <circle cx="52" cy="52" r="6" fill="var(--window-light)" stroke="var(--ink)" />
+            }
+            @default {
+              <path d="M30 50h12v8H30z" fill="var(--window-light)" stroke="var(--ink)" />
+            }
+          }
+        </svg>
         <h2>{{ resident.name }}</h2>
         <p>{{ resident.purpose }}</p>
         <p>Rank {{ resident.rank }} of 5</p>

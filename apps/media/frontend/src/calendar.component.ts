@@ -16,7 +16,6 @@ import {
   ReturnContext,
   SESSION_CONTEXT,
   UiButtonComponent,
-  UiCardComponent,
   UiFieldComponent,
   UiFieldControlDirective,
   UiPageHeaderComponent,
@@ -28,13 +27,12 @@ import {
     FormsModule,
     RouterLink,
     UiButtonComponent,
-    UiCardComponent,
     UiFieldComponent,
     UiFieldControlDirective,
     UiPageHeaderComponent,
   ],
   template: `<main class="page media-page" data-place="calendar">
-    <ui-page-header title="Media calendar" [concealTitle]="true">
+    <ui-page-header title="Media calendar">
       <ui-button
         variant="ghost"
         [ariaDisabled]="refreshing()"
@@ -59,6 +57,10 @@ import {
         <ui-button variant="ghost" (clicked)="retry()">Retry calendar</ui-button>
       }
     }
+    @if (!data() && !error()) {
+      <p role="status">Loading this month…</p>
+      <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
+    }
     @if (data(); as calendar) {
       <p class="muted">Today in your timezone: {{ calendar.today }}</p>
       @if (unconfigured(calendar); as missing) {
@@ -71,7 +73,8 @@ import {
         </p>
       }
       @for (day of calendar.days; track day.date) {
-        <ui-card
+        <section
+          class="calendar-day"
           [attr.aria-current]="day.date === calendar.today ? 'date' : null"
         >
           <h2>{{ showDay(day.date) }}</h2>
@@ -100,13 +103,13 @@ import {
               </div>
             </article>
           }
-        </ui-card>
+        </section>
       } @empty {
         <p class="muted">No dated releases this month.</p>
       }
       @for (band of bands(calendar); track band.title) {
         @if (band.events.length) {
-          <ui-card>
+          <section class="calendar-band">
             <h2>{{ band.title }}</h2>
             <p class="muted">These dates have not been announced precisely.</p>
             @for (event of band.events; track event.title + event.entry_id) {
@@ -125,7 +128,7 @@ import {
                 · {{ releaseBand(event) }}
               </p>
             }
-          </ui-card>
+          </section>
         }
       }
     }
@@ -194,6 +197,17 @@ export class CalendarComponent {
       .subscribe((month) => {
         if (!month) return;
         this.data.set(month);
+        const requested = this.route.snapshot.queryParamMap.get("month");
+        const todayMonth = month.today?.slice(0, 7);
+        if (!requested && todayMonth && todayMonth !== this.month) {
+          this.month = todayMonth;
+          void this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: { month: todayMonth },
+            replaceUrl: true,
+          });
+          return;
+        }
         this.restoreFocus();
       });
   }

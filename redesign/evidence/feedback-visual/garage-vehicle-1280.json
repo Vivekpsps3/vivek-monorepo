@@ -1,0 +1,54 @@
+{
+  "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+  "title": "Garage",
+  "h1": "Garage",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Garage"
+  },
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,450 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,450 mi.\n\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 856,
+        "y": 72,
+        "w": 400,
+        "h": 8,
+        "top": 72,
+        "bottom": 80,
+        "left": 856,
+        "right": 1256
+      }
+    }
+  ],
+  "clipped": [],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "",
+      "action": "Add vehicle",
+      "actionBox": {
+        "x": 1127,
+        "y": 77,
+        "w": 113,
+        "h": 44,
+        "top": 77,
+        "bottom": 121,
+        "left": 1127,
+        "right": 1240
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 1280,
+  "vh": 800
+}

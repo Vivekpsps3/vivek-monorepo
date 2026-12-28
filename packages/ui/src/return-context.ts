@@ -97,6 +97,7 @@ const destinations: Readonly<Record<string, Readonly<Record<string, Coordinate>>
   },
   '/pixels/life': { span: isReturnDate },
   '/pixels/photos': { month, year: value => /^(?!0000)\d{4}$/.test(value) },
+  '/garage': { v: isGarageVehicleId, tab: ['overview', 'schedule', 'history'] },
   '/hub': { sources: hubSources },
   '/hub/admin': {},
   '/hub/agenda': { date: isReturnDate, sources: hubSources },
@@ -218,6 +219,11 @@ export function vaultReturnQuery(next: string): { next?: string } {
 /** Health client ids are navigation coordinates, not measurement values. */
 export function isHealthEntryId(value: string): boolean {
   return /^hlt_[A-Za-z0-9_-]{22}$/.test(value);
+}
+
+/** Garage vehicle ids are navigation coordinates, not names or VINs. */
+export function isGarageVehicleId(value: string): boolean {
+  return /^gar_[A-Za-z0-9_-]{22}$/.test(value);
 }
 
 export function vaultUnlockHref(next: string): string {

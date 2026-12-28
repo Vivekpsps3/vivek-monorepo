@@ -1,4 +1,4 @@
-<ui-dialog [open]="true" labelledBy="stamp-wallet-title" (closed)="close()">
+<ui-dialog [open]="true" labelledBy="stamp-wallet-title" [cutOnLock]="false" (closed)="close()">
   <h2 id="stamp-wallet-title" tabindex="-1" data-dialog-initial-focus>Stamps</h2>
   <p class="balance" aria-live="polite">{{ balanceLabel() }}</p>
   @if (loadError()) {

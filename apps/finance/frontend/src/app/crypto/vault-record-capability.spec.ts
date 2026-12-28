@@ -204,6 +204,45 @@ describe('vault record capability', () => {
     expect(await removing).toEqual({ deleted: 1 });
   });
 
+  it('lets Garage list, encrypt, and decrypt garage_books through the public capability', async () => {
+    const clientId = 'gar_AAAAAAAAAAAAAAAAAAAAAA';
+    const plain = { format: 1, id: clientId, vehicle: { name: 'Hatch' } };
+    const ciphertext = await capability.encryptPayload(plain, 'garage_books', clientId, 2, 1);
+    const pending = readRecord<typeof plain>(capability, 'garage_books', clientId);
+    const listed = http.expectOne(apiUrl('/vault/records?collection=garage_books'));
+    listed.flush([{
+      collection: 'garage_books',
+      client_id: clientId,
+      ciphertext_b64: ciphertext,
+      schema_version: 2,
+      key_version: 1,
+      revision: 1,
+      updated_at: '2026-12-25T00:00:00Z',
+    }]);
+    expect(await pending).toEqual(plain);
+    const saving = firstValueFrom(capability.upsertRecords([{
+      collection: 'garage_books',
+      client_id: clientId,
+      ciphertext_b64: ciphertext,
+      schema_version: 2,
+      key_version: 1,
+      expected_revision: null,
+    }], { silent: true }));
+    const upsert = http.expectOne(apiUrl('/vault/records/upsert'));
+    expect(upsert.request.body.records[0].collection).toBe('garage_books');
+    expect(JSON.stringify(upsert.request.body)).not.toContain('Hatch');
+    upsert.flush([{
+      collection: 'garage_books',
+      client_id: clientId,
+      ciphertext_b64: ciphertext,
+      schema_version: 2,
+      key_version: 1,
+      revision: 1,
+      updated_at: '2026-12-25T00:00:00Z',
+    }]);
+    expect((await saving)[0].client_id).toBe(clientId);
+  });
+
   it('does not call crypto when the vault is locked', async () => {
     await service.lock();
     const encrypt = spyOn(service, 'encryptPayload').and.resolveTo('cipher');

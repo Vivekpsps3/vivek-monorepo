@@ -60,7 +60,12 @@ describe('Transactions multi-file import UI', () => {
     fixture.detectChanges();
   });
 
-  const button = (name: string): HTMLButtonElement => Array.from(fixture.nativeElement.querySelectorAll('button')).find((node: any) => node.textContent.trim() === name) as HTMLButtonElement;
+  const button = (name: string): HTMLButtonElement => {
+    const host = fixture.nativeElement as HTMLElement;
+    const match = [...host.querySelectorAll('button, ui-button')].find(node => node.textContent?.trim() === name);
+    if (!match) return undefined as unknown as HTMLButtonElement;
+    return (match.tagName === 'BUTTON' ? match : match.querySelector('button')) as HTMLButtonElement;
+  };
 
   // The import-context refresh is debounce-driven (two 60ms debounce stages
   // in TransactionsImportWorkflow), so a fixed sleep races it under load:
@@ -145,6 +150,9 @@ describe('Transactions multi-file import UI', () => {
     fixture.detectChanges();
     expect(component.importError).toContain('Choose the bank for chase.csv first.');
     expect(previewPromise).toBeUndefined();
+    const importError = fixture.nativeElement.querySelector('.import-error') as HTMLElement;
+    expect(importError.getAttribute('role')).toBe('alert');
+    expect(importError.textContent).toContain('Choose the bank for chase.csv first.');
     assignBank(0, 'chase');
     expect(button('Preview all files').disabled).toBeFalse();
     assignBank(1, 'amex');

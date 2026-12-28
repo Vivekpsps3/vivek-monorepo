@@ -15,9 +15,9 @@
   max-width: 100%;
   overflow-x: auto;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-control);
   background: var(--card-bg);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 6%, transparent);
+  box-shadow: none;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -61,11 +61,22 @@
 }
 
 .ui-data-table__table ::ng-deep tbody tr {
-  transition: background-color var(--motion-fast) var(--ease-standard);
+  transition: background-color var(--motion-hover) var(--ease-settle);
 }
 
 .ui-data-table__table ::ng-deep tbody tr:hover {
-  background: var(--surface-hover);
+  background: var(--selection);
+}
+
+.ui-data-table__table ::ng-deep tbody tr[aria-selected="true"],
+.ui-data-table__table ::ng-deep tbody tr.is-selected {
+  background: var(--selection);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.ui-data-table__table ::ng-deep tbody tr:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .ui-data-table--sticky ::ng-deep thead th {
@@ -76,7 +87,7 @@
 
 .ui-data-table--compact {
   border-inline-start: 3px solid var(--data-edge);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-control);
 }
 
 .ui-data-table--compact ::ng-deep :is(thead th, tbody td, tbody th[scope="row"]) {
@@ -151,7 +162,7 @@
     margin: 0 0 var(--space-3);
     padding: var(--space-4);
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-control);
     background: var(--card-bg);
   }
 
@@ -162,8 +173,10 @@
     border-inline-start: 3px solid var(--data-edge);
   }
 
-  .ui-data-table__table ::ng-deep tbody tr:hover {
-    background: var(--card-bg);
+  .ui-data-table__table ::ng-deep tbody tr:hover,
+  .ui-data-table__table ::ng-deep tbody tr[aria-selected="true"],
+  .ui-data-table__table ::ng-deep tbody tr.is-selected {
+    background: var(--selection);
   }
 
   .ui-data-table__table ::ng-deep tbody :is(td, th[scope="row"]) {
@@ -245,4 +258,14 @@
     min-width: 1.25rem;
     min-height: 1.25rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-data-table__table ::ng-deep tbody tr {
+    transition: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .ui-data-table__table ::ng-deep tbody tr {
+  transition: none;
 }

@@ -1,4 +1,4 @@
-<ui-dialog [open]="open()" labelledBy="health-workout-title" (closed)="onClosed()">
+<ui-dialog [open]="open()" labelledBy="health-workout-title" [cut]="cut()" (closed)="onClosed()">
   <form class="workout-sheet" [class.workout-sheet--logging]="local().kind !== 'exercise'"
     [attr.data-session-state]="local().kind === 'session' ? local().state : null"
     (submit)="onSubmit($event)" novalidate>
@@ -64,10 +64,25 @@
 
     <div class="set-dock" id="health-set-dock">
       @if (local().kind !== 'exercise') {
+        @if (previousSet(); as previous) {
+          <p class="previous-set" data-previous-set>Previous · {{ previous }}</p>
+        }
         <div class="set-entry">
           <ng-container *ngTemplateOutlet="openSet" />
         </div>
         <ui-button id="health-workout-add-set" variant="secondary" (clicked)="onAddSet()">Add set</ui-button>
+      }
+      @if (local().kind === 'session') {
+        <section class="rest" aria-labelledby="health-rest-title" [attr.data-rest-phase]="restPhase()" [attr.data-rest-audio]="restAudioLive() ? 'live' : 'off'">
+          <h3 id="health-rest-title">Rest</h3>
+          <p id="health-rest-clock" class="rest-clock" role="timer" aria-live="off" [attr.aria-label]="restLabel()">{{ restClock() }}</p>
+          <p id="health-rest-status" class="rest-status">{{ restStatus() }}</p>
+          <div class="rest-actions">
+            <ui-button id="health-rest-start" variant="secondary" [disabled]="restPhase() === 'running'" (clicked)="onRestStart()">Start rest</ui-button>
+            <ui-button id="health-rest-pause" variant="secondary" [disabled]="restPhase() !== 'running'" (clicked)="onRestPause()">Pause rest</ui-button>
+            <ui-button id="health-rest-reset" variant="secondary" [disabled]="restPhase() === 'idle'" (clicked)="onRestReset()">Reset rest</ui-button>
+          </div>
+        </section>
       }
       @if (formError() || errors()['definitions'] || errors()['exercises'] || errors()['sets']) {
         <p class="form-error" id="health-workout-error" role="alert" tabindex="-1">
@@ -87,18 +102,6 @@
 
     @if (local().kind !== 'exercise') {
       <div class="workout-scroll">
-        @if (local().kind === 'session') {
-          <section class="rest" aria-labelledby="health-rest-title" [attr.data-rest-phase]="restPhase()" [attr.data-rest-audio]="restAudioLive() ? 'live' : 'off'">
-            <h3 id="health-rest-title">Rest</h3>
-            <p id="health-rest-clock" class="rest-clock" role="timer" aria-live="off" [attr.aria-label]="restLabel()">{{ restClock() }}</p>
-            <p id="health-rest-status" class="rest-status">{{ restStatus() }}</p>
-            <div class="rest-actions">
-              <ui-button id="health-rest-start" variant="secondary" [disabled]="restPhase() === 'running'" (clicked)="onRestStart()">Start rest</ui-button>
-              <ui-button id="health-rest-pause" variant="secondary" [disabled]="restPhase() !== 'running'" (clicked)="onRestPause()">Pause rest</ui-button>
-              <ui-button id="health-rest-reset" variant="secondary" [disabled]="restPhase() === 'idle'" (clicked)="onRestReset()">Reset rest</ui-button>
-            </div>
-          </section>
-        }
         @for (line of floorLines(); track line.id; let lineIndex = $index) {
           <article class="floor-line" [attr.data-floor-line]="line.id" [attr.data-exercise-type]="line.exerciseType" [attr.data-active-line]="line.active ? '' : null">
             @if (!line.active) {

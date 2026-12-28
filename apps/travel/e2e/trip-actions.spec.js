@@ -1,5 +1,5 @@
 import { expect, test } from '../../../tests/e2e/fixtures';
-import { expectSectionHeading, openTripAdd } from './dates.mjs';
+import { expectSectionHeading, openTripAdd, pageAddButton } from './dates.mjs';
 
 const ADD_ITEMS = [
   ['Transport', 'combobox', 'Mode'],
@@ -50,7 +50,7 @@ test('ACT1 keyboard opens every Add command on an empty trip', async ({ page, re
   await page.setViewportSize({ width: 1280, height: 720 });
   const trip = await createTrip(request, 'Empty actions');
   await page.goto('/travel/trips/' + trip.id);
-  const trigger = page.getByRole('button', { name: 'Add', exact: true });
+  const trigger = pageAddButton(page);
   await trigger.focus();
   await page.keyboard.press('ArrowDown');
   const menu = page.getByRole('menu', { name: 'Add' });
@@ -93,7 +93,7 @@ test.describe('ACT1 touch', () => {
     const trip = await createTrip(request);
     await seedRows(request, trip);
     await page.goto('/travel/trips/' + trip.id);
-    await page.getByRole('button', { name: 'Add', exact: true }).tap();
+    await pageAddButton(page).tap();
     const menu = page.getByRole('menu', { name: 'Add' });
     await expect(menu.getByRole('menuitem')).toHaveCount(7);
     await menu.getByRole('menuitem', { name: 'Note', exact: true }).tap();
@@ -220,7 +220,7 @@ test('DELETE1 cancel, wrong text, failed delete, and retry focus Trips', async (
 test('ACT1 menu item opens the matching editor from the keyboard', async ({ page, request }) => {
   const trip = await createTrip(request);
   await page.goto('/travel/trips/' + trip.id);
-  await page.getByRole('button', { name: 'Add', exact: true }).focus();
+  await pageAddButton(page).focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('menuitem', { name: 'Transport', exact: true })).toBeFocused();
   for (let step = 0; step < 6; step += 1) await page.keyboard.press('ArrowDown');

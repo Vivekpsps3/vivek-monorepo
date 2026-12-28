@@ -1,0 +1,25 @@
+{
+  "clinicRequiredNames": [
+    { "id": "health-clinic-weight", "required": true, "ariaRequired": "true", "accName": "Weight (lb)" },
+    { "id": "health-clinic-date", "required": false, "ariaRequired": "true", "accName": "Measured on" }
+  ],
+  "garageRequiredNames": [
+    { "id": "garage-reading-date", "ariaRequired": "true", "accName": "Reading date" },
+    { "id": "garage-reading-value", "ariaRequired": "true", "accName": "Odometer" },
+    { "id": "garage-reading-unit", "ariaRequired": "true", "accName": "Unit" }
+  ],
+  "travelRequiredNames": [
+    { "id": "city-0", "accName": "Destination city" },
+    { "id": "ui-field-2", "accName": "Departure date" },
+    { "id": "ui-field-3", "accName": "Return date" }
+  ],
+  "town200Lock": { "selector": "button/a Lock", "x": 1255.7, "w": 44, "h": 44, "right": 1299.7, "viewport": 1280, "clipped": true },
+  "finance200Lock": { "x": 1279, "w": 44, "h": 44, "right": 1323, "viewport": 1280, "clipped": true },
+  "town200Districts": [
+    { "text": "Residential", "w": 115, "h": 82 },
+    { "text": "Harbor", "w": 115, "h": 82 },
+    { "text": "Culture", "w": 115, "h": 82 },
+    { "text": "Wellness", "w": 115, "h": 82 },
+    { "text": "Garden", "w": 115, "h": 82 }
+  ]
+}

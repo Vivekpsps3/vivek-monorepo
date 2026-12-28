@@ -1,0 +1,47 @@
+@import '../../../packages/ui/kit.css';
+@import '../../../packages/ui/controls.css';
+
+html {
+  min-height: 100%;
+  background: var(--bg);
+  color-scheme: inherit;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--space-2);
+  transform: translateY(-150%);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  z-index: 3000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: none;
+}

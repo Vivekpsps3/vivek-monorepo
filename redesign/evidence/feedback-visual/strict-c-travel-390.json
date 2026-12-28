@@ -1,0 +1,308 @@
+{
+  "url": "http://127.0.0.1:4210/travel",
+  "title": "Travel · Trips",
+  "h1": "Trips",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Trips",
+    "clip": "auto",
+    "box": {
+      "w": 54,
+      "h": 32,
+      "top": 126
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Trips",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 126,
+        "w": 54,
+        "h": 32,
+        "top": 126,
+        "bottom": 158
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Past",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 234,
+        "w": 358,
+        "h": 24,
+        "top": 234,
+        "bottom": 258
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Synthetic overlap or planned 0",
+      "cls": "",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px",
+      "weight": "550",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 405,
+        "w": 358,
+        "h": 24,
+        "top": 405,
+        "bottom": 429
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Synthetic overlap or planned 2",
+      "cls": "",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px",
+      "weight": "550",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 597,
+        "w": 358,
+        "h": 24,
+        "top": 597,
+        "bottom": 621
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Travel",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "Show all 21 past trips",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 648,
+      "bottom": 692,
+      "h": 44
+    },
+    {
+      "text": "Apps",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Find",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Sections",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Trips",
+      "box": {
+        "top": 60,
+        "bottom": 104,
+        "left": 16,
+        "right": 71,
+        "w": 55,
+        "h": 44
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Trips",
+      "top": 60,
+      "bottom": 104,
+      "left": 16,
+      "right": 71,
+      "w": 55,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Terminal",
+      "top": 60,
+      "bottom": 104,
+      "left": 71,
+      "right": 153,
+      "w": 82,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Memories",
+      "top": 60,
+      "bottom": 104,
+      "left": 153,
+      "right": 242,
+      "w": 89,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar",
+      "top": 60,
+      "bottom": 104,
+      "left": 242,
+      "right": 325,
+      "w": 83,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "PTO",
+      "top": 60,
+      "bottom": 104,
+      "left": 325,
+      "right": 374,
+      "w": 49,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Hub",
+      "top": 788,
+      "bottom": 844,
+      "left": 8,
+      "right": 83,
+      "w": 75,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1160
+  },
+  "qty": [],
+  "mastheadText": "V Travel synthetic",
+  "lockInfo": {
+    "display": "none",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 0,
+      "h": 0,
+      "top": 0
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 16,
+    "bottom": 36
+  },
+  "routePrints": 0,
+  "tripCards": [
+    {
+      "text": "Oct 12 – 20, 2026No destination saved.Past74 days agoSynthetic overlap or planned 0PTO off Open this trip →",
+      "top": 264,
+      "bottom": 456,
+      "h": 192
+    },
+    {
+      "text": "Nov 5 – 10, 2026No destination saved.Past50 days agoSynthetic overlap or planned 2PTO off Open this trip →",
+      "top": 456,
+      "bottom": 648,
+      "h": 192
+    }
+  ],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

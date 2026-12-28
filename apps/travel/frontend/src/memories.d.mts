@@ -84,4 +84,49 @@ export function memoryCredit(memory: Partial<TripMemory> | null | undefined): st
 
 export function memoryLoggedDay(memory: Partial<TripMemory> | null | undefined): string;
 
+export function memoryYears(
+  memories: readonly Partial<TripMemory>[] | null | undefined,
+): number[];
+export function memoriesInYear(
+  memories: readonly Partial<TripMemory>[] | null | undefined,
+  year: number,
+): Partial<TripMemory>[];
+export function repeatPlaces(
+  memories: readonly Partial<TripMemory>[] | null | undefined,
+): { label: string; count: number }[];
+
 export function memoryOverlapNames(memory: Partial<TripMemory> | null | undefined): string;
+
+export interface MemoryVisitDay {
+  iso: string;
+  label: string;
+  href: string;
+}
+
+export interface ReturnPostcard {
+  title: string;
+  dates: string;
+  place: string;
+  credit: string;
+  days: MemoryVisitDay[];
+}
+
+export function pixelsDayHref(iso?: string | null): string;
+
+export function memoryVisitDays(
+  memory: Partial<TripMemory> | null | undefined,
+): MemoryVisitDay[];
+
+export function toggleCompareIds(
+  selected: readonly number[] | null | undefined,
+  tripId: number,
+): number[];
+
+export function compareVisits(
+  memories: readonly Partial<TripMemory>[] | null | undefined,
+  selected: readonly number[] | null | undefined,
+): { left: Partial<TripMemory>; right: Partial<TripMemory> } | null;
+
+export function returnPostcard(
+  memory: Partial<TripMemory> | null | undefined,
+): ReturnPostcard | null;

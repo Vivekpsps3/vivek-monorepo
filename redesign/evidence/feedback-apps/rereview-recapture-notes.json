@@ -1,0 +1,76 @@
+{
+  "financeHome": "Net worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n",
+  "lastOverlay": false,
+  "planOpenInputs": 0,
+  "manualCount": 0,
+  "planManualText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nChoose a flight and date, a calendar booking, or dates you already know.",
+  "planManualInputs": [],
+  "gameTheme": [
+    {
+      "tag": "A",
+      "cls": "btn",
+      "text": "Color theme"
+    }
+  ],
+  "hub390": {
+    "h1": "Friday, December 25",
+    "checkIn": 0,
+    "text": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nFriday, December 25\nHoldings\nTrips\nLibrary\nQuick add\n?\n22 Tue\n23 Wed\n24 Thu\n25 Fri\n26 Sat\n27 Sun\n28 Mon\nOpen in Pixels\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "planManual390": [
+    {
+      "text": "Switch apps and destinations. Current app Travel",
+      "y": 4,
+      "h": 44,
+      "inView": true
+    },
+    {
+      "text": "synthetic",
+      "y": 4,
+      "h": 44,
+      "inView": true
+    },
+    {
+      "text": "Flight/date",
+      "y": 246,
+      "h": 44,
+      "inView": true
+    },
+    {
+      "text": "Calendar booking",
+      "y": 246,
+      "h": 44,
+      "inView": true
+    },
+    {
+      "text": "Manual",
+      "y": 246,
+      "h": 44,
+      "inView": true
+    },
+    {
+      "text": "Apps",
+      "y": 788,
+      "h": 56,
+      "inView": true
+    },
+    {
+      "text": "Add",
+      "y": 788,
+      "h": 56,
+      "inView": true
+    },
+    {
+      "text": "Find",
+      "y": 788,
+      "h": 56,
+      "inView": true
+    },
+    {
+      "text": "Sections",
+      "y": 788,
+      "h": 56,
+      "inView": true
+    }
+  ]
+}

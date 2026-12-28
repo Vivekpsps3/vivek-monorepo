@@ -172,7 +172,7 @@ export class TownTodayComponent {
   }
 
   checkLabel(habit: Habit): string {
-    return this.pressed(habit) ? `${habit.name}, done today. Undo` : `Mark ${habit.name} done for today`;
+    return this.pressed(habit) ? `Undo ${habit.name}` : `Check in ${habit.name}`;
   }
 
   styleName(habit: Habit): string {

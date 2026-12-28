@@ -1,0 +1,261 @@
+{
+  "url": "http://127.0.0.1:4210/finance?close=1",
+  "title": "Home · Finance",
+  "h1": "Home",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth. Manual assets plus available portfolio value, less liabilities.\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nClose month\nBack to Home\n\nReview 2026-12-01 through 2026-12-25. Each item opens the existing record. Nothing here writes a second ledger.\n\nA dated balance snapshot waits until recovery can store one. This walk does not invent a net-worth series or rewrite the ledger.\n\nNothing left to review for this window. Posted rows, commitments, and dated balances are current.\n\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation.",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBareVisible": [
+    {
+      "tag": "a",
+      "cls": "suite-monogram",
+      "text": "Open Hub",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Hub",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Health",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "is-current",
+      "text": "Finance",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Travel",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Media",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Town",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Pixels",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Garage",
+      "y": 6
+    },
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Finance",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Home",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Accounts",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Holdings",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Activity",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Calendar",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Bills",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Pay",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Planning",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Imports",
+      "y": 64
+    },
+    {
+      "tag": "a",
+      "cls": "home-tile__link",
+      "text": "Net worth →$⁠0.00",
+      "y": 311
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Add a transaction",
+      "y": 472
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Back to Home",
+      "y": 566
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 4,
+  "uiButtonHosts": [
+    {
+      "text": "Turn off automatic checks",
+      "y": 199,
+      "h": 44,
+      "visible": true
+    },
+    {
+      "text": "OK",
+      "y": 199,
+      "h": 44,
+      "visible": true
+    }
+  ],
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "shortTargets": [],
+  "cut": false,
+  "leaflet": {
+    "container": false,
+    "tiles": 0,
+    "loaded": 0
+  },
+  "fonts": [
+    {
+      "t": "Home",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Close month",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "First steps",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Spending and holdings",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

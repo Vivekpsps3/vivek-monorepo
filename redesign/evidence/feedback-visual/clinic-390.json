@@ -1,0 +1,271 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "title": "Town · Clinic",
+  "h1": "Clinic",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Clinic"
+  },
+  "text": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nMeasured on\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nLast observation · Weight · 168.4 lb · 2026-12-25\n\nMeasured on 2026-12-25\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nMeasurements\nWeight\n\nLatest · Weight · 168.4 lb · 2026-12-25\n\nWeight · 168.4 lb · 2026-12-25\nWeight · 168.4 lb · 2026-12-25\nEdit\nDelete\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Reception",
+      "box": {
+        "x": 28,
+        "y": 822,
+        "w": 122,
+        "h": 64,
+        "top": 822,
+        "bottom": 886,
+        "left": 28,
+        "right": 150
+      }
+    },
+    {
+      "text": "Weight station",
+      "box": {
+        "x": 134,
+        "y": 830,
+        "w": 85,
+        "h": 71,
+        "top": 830,
+        "bottom": 901,
+        "left": 134,
+        "right": 219
+      }
+    },
+    {
+      "text": "Heart rate station",
+      "box": {
+        "x": 222,
+        "y": 819,
+        "w": 85,
+        "h": 66,
+        "top": 819,
+        "bottom": 885,
+        "left": 222,
+        "right": 307
+      }
+    },
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "dockCovered": [
+    {
+      "text": "Reception",
+      "box": {
+        "x": 28,
+        "y": 822,
+        "w": 122,
+        "h": 64,
+        "top": 822,
+        "bottom": 886,
+        "left": 28,
+        "right": 150
+      }
+    },
+    {
+      "text": "Weight station",
+      "box": {
+        "x": 134,
+        "y": 830,
+        "w": 85,
+        "h": 71,
+        "top": 830,
+        "bottom": 901,
+        "left": 134,
+        "right": 219
+      }
+    },
+    {
+      "text": "Heart rate station",
+      "box": {
+        "x": 222,
+        "y": 819,
+        "w": 85,
+        "h": 66,
+        "top": 819,
+        "bottom": 885,
+        "left": 222,
+        "right": 307
+      }
+    },
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "toastCovered": [
+    {
+      "toast": "",
+      "action": "Hub",
+      "actionBox": {
+        "x": 12,
+        "y": 65,
+        "w": 44,
+        "h": 44,
+        "top": 65,
+        "bottom": 109,
+        "left": 12,
+        "right": 56
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

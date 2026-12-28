@@ -1,0 +1,93 @@
+{
+  "url": "http://127.0.0.1:4210/media",
+  "title": "Media · Now",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 1005,
+  "overflowX": false,
+  "h1": {
+    "text": "Now",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 787,
+    "bottom": 844,
+    "h": 57,
+    "label": "Phone"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Media",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 6,
+  "uiBtnCount": 6,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title ui-page-header__title--conce",
+      "text": "Now",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "In progress",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Coming out",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "emptyFields": [],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit\n\nHub\nApps\nAdd\nFind\nSections"
+}

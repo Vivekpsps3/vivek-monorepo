@@ -1,0 +1,670 @@
+{
+  "url": "http://127.0.0.1:4210/hub",
+  "title": "Workspace",
+  "h1": "Thursday, October 29",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "40px",
+    "weight": "550",
+    "line": "44px",
+    "text": "Thursday, October 29",
+    "clip": "auto",
+    "box": {
+      "w": 392,
+      "h": 44,
+      "top": 93
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Thursday, October 29",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "40px",
+      "weight": "550",
+      "line": "44px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 93,
+        "w": 392,
+        "h": 44,
+        "top": 93,
+        "bottom": 137
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Up next",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 319,
+        "w": 63,
+        "h": 29,
+        "top": 319,
+        "bottom": 348
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Today’s habits",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 848,
+        "y": 320,
+        "w": 117,
+        "h": 29,
+        "top": 320,
+        "bottom": 348
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Terraria-on-Sea",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 745,
+        "w": 126,
+        "h": 29,
+        "top": 745,
+        "bottom": 774
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Shortcuts",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 996,
+        "w": 79,
+        "h": 29,
+        "top": 996,
+        "bottom": 1025
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Net worth",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 1330,
+        "w": 82,
+        "h": 29,
+        "top": 1330,
+        "bottom": 1358
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut",
+      "text": "",
+      "box": {
+        "x": 583,
+        "y": 270,
+        "w": 10,
+        "h": 11,
+        "top": 270,
+        "bottom": 281
+      },
+      "parent": {
+        "tag": "a",
+        "cls": "week-day today",
+        "text": "29 Thu"
+      },
+      "prev": null,
+      "next": {
+        "tag": "span",
+        "cls": "",
+        "text": "29 Thu"
+      }
+    }
+  ],
+  "shoreline": {
+    "tag": "div",
+    "cls": "shoreline",
+    "src": null,
+    "box": {
+      "x": 40,
+      "y": 153,
+      "w": 1200,
+      "h": 64,
+      "top": 153,
+      "bottom": 217
+    },
+    "objectFit": "fill"
+  },
+  "dock": {
+    "label": "Shortcuts",
+    "box": {
+      "top": 976,
+      "bottom": 1293,
+      "h": 317
+    }
+  },
+  "filledInView": [
+    {
+      "text": "Check in",
+      "bg": "rgb(23, 75, 179)",
+      "top": 420,
+      "bottom": 464,
+      "w": 77,
+      "h": 44
+    },
+    {
+      "text": "Check in",
+      "bg": "rgb(23, 75, 179)",
+      "top": 567,
+      "bottom": 611,
+      "w": 77,
+      "h": 44
+    }
+  ],
+  "filledCount": 2,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Hub",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Quick add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 69,
+      "bottom": 113,
+      "h": 44
+    },
+    {
+      "text": "Keyboard shortcuts",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 69,
+      "bottom": 113,
+      "h": 44
+    },
+    {
+      "text": "Travel",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 312,
+      "bottom": 356,
+      "h": 44
+    },
+    {
+      "text": "Media",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 312,
+      "bottom": 356,
+      "h": 44
+    },
+    {
+      "text": "Undo",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 371,
+      "bottom": 415,
+      "h": 44
+    },
+    {
+      "text": "Check in",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 420,
+      "bottom": 464,
+      "h": 44
+    },
+    {
+      "text": "Undo",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 469,
+      "bottom": 513,
+      "h": 44
+    },
+    {
+      "text": "Undo",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 518,
+      "bottom": 562,
+      "h": 44
+    },
+    {
+      "text": "Check in",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 567,
+      "bottom": 611,
+      "h": 44
+    },
+    {
+      "text": "Undo",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 616,
+      "bottom": 660,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "week-day today",
+      "text": "29 Thu",
+      "box": {
+        "top": 229,
+        "bottom": 281,
+        "left": 513,
+        "right": 663,
+        "w": 150,
+        "h": 52
+      }
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Hub",
+      "box": {
+        "top": 0,
+        "bottom": 0,
+        "left": 0,
+        "right": 0,
+        "w": 0,
+        "h": 0
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Hub",
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "w": 52,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Health",
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Finance",
+      "top": 6,
+      "bottom": 50,
+      "left": 216,
+      "right": 293,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel",
+      "top": 6,
+      "bottom": 50,
+      "left": 293,
+      "right": 357,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Media",
+      "top": 6,
+      "bottom": 50,
+      "left": 357,
+      "right": 422,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Town",
+      "top": 6,
+      "bottom": 50,
+      "left": 422,
+      "right": 482,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pixels",
+      "top": 6,
+      "bottom": 50,
+      "left": 482,
+      "right": 545,
+      "w": 63,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Garage",
+      "top": 6,
+      "bottom": 50,
+      "left": 545,
+      "right": 616,
+      "w": 71,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Settings",
+      "top": 6,
+      "bottom": 50,
+      "left": 616,
+      "right": 694,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Holdings",
+      "top": 69,
+      "bottom": 113,
+      "left": 813,
+      "right": 890,
+      "w": 77,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Trips",
+      "top": 69,
+      "bottom": 113,
+      "left": 906,
+      "right": 956,
+      "w": 50,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Library",
+      "top": 69,
+      "bottom": 113,
+      "left": 972,
+      "right": 1037,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "26 Mon",
+      "top": 229,
+      "bottom": 281,
+      "left": 40,
+      "right": 190,
+      "w": 150,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "27 Tue",
+      "top": 229,
+      "bottom": 281,
+      "left": 198,
+      "right": 347,
+      "w": 150,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "28 Wed",
+      "top": 229,
+      "bottom": 281,
+      "left": 355,
+      "right": 505,
+      "w": 150,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "29 Thu",
+      "top": 229,
+      "bottom": 281,
+      "left": 513,
+      "right": 663,
+      "w": 150,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "30 Fri",
+      "top": 229,
+      "bottom": 281,
+      "left": 671,
+      "right": 820,
+      "w": 150,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "31 Sat",
+      "top": 229,
+      "bottom": 281,
+      "left": 828,
+      "right": 978,
+      "w": 150,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "1 Sun",
+      "top": 229,
+      "bottom": 281,
+      "left": 986,
+      "right": 1135,
+      "w": 150,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Open in Pixels",
+      "top": 237,
+      "bottom": 281,
+      "left": 1143,
+      "right": 1240,
+      "w": 97,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Holdings",
+      "top": 1041,
+      "bottom": 1085,
+      "left": 40,
+      "right": 636,
+      "w": 596,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Activity",
+      "top": 1041,
+      "bottom": 1085,
+      "left": 644,
+      "right": 1240,
+      "w": 596,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Trips",
+      "top": 1093,
+      "bottom": 1137,
+      "left": 40,
+      "right": 636,
+      "w": 596,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Library",
+      "top": 1093,
+      "bottom": 1137,
+      "left": 644,
+      "right": 1240,
+      "w": 596,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1474
+  },
+  "qty": [],
+  "mastheadText": "V Hub Health Finance Travel Media Town Pixels Garage Settings Add Lock synthetic",
+  "lockInfo": {
+    "display": "flex",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 66,
+      "h": 44,
+      "top": 6
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 18,
+    "bottom": 38
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [
+    {
+      "bg": "rgba(0, 0, 0, 0)",
+      "cls": "pixels-link"
+    }
+  ],
+  "covers": [
+    {
+      "tag": "img",
+      "cls": "",
+      "w": 1200,
+      "h": 64,
+      "src": "/hub/shoreline-night.svg"
+    },
+    {
+      "tag": "img",
+      "cls": "",
+      "w": 160,
+      "h": 56,
+      "src": "/hub/shoreline-night-phone.svg"
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Thursday\n\nToday’s habits\nOpen Town\nSynthetic habit 0\nUndo\nSynthetic habit 1\nCheck in\nSynthetic habit 2\nUndo\nSynthetic habit 3\nUndo\nSynthetic habit 4\nCheck in\nSynthetic habit 5\nUndo\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "vw": 1280,
+  "vh": 800,
+  "scrollH": 1315,
+  "overflowX": false,
+  "h1": {
+    "text": "Terraria-on-Sea",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 1222,
+    "bottom": 1291,
+    "h": 69,
+    "label": "More in Town"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Town",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 53,
+  "uiBtnCount": 53,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "",
+      "text": "Terraria-on-Sea",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Today",
+      "font": "Source Sans 3",
+      "size": "24px",
+      "weight": "700",
+      "line": "36px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Town",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px"
+    }
+  ],
+  "emptyFields": [],
+  "lastRows": [
+    {
+      "tag": "div",
+      "text": "Travel · +0/15 XP todayTravel",
+      "y": 774,
+      "bottom": 834,
+      "h": 60,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    }
+  ],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps"
+}

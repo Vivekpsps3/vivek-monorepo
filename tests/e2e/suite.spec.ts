@@ -51,7 +51,7 @@ test('Skip to content keeps the current task, filters and unsaved PTO draft', as
 
   await toggle.click();
   await apps.getByRole('combobox', { name: 'Sections in' }).selectOption('Media');
-  await apps.getByRole('link', { name: 'All items in Media', exact: true }).click();
+  await apps.getByRole('link', { name: 'Library in Media', exact: true }).click();
   const query = page.getByRole('searchbox', { name: 'Search your library' });
   await query.fill('Dune');
   await query.press('Enter');

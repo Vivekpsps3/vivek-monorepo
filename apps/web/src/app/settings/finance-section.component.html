@@ -39,7 +39,7 @@
   @if (!task || task.id === 'backup' || preRestoreBackup) {
     <ui-card>
       @if (task?.id !== 'backup') { <h2>Encrypted recovery backup</h2> }
-      <p class="settings-help" id="backup-help">Save every vault collection, including Finance and Health, in one encrypted file. Keep the file and its separate backup password: both are needed to restore. Your current passphrase verifies this action locally. CSV downloads remain separate conveniences.</p>
+      <p class="settings-help" id="backup-help">Save every vault collection, including Finance, Health and Garage, in one encrypted file. Keep the file and its separate backup password: both are needed to restore. Your current passphrase verifies this action locally. CSV downloads remain separate conveniences.</p>
       <form class="backup-form" (submit)="$event.preventDefault(); createBackup()" aria-describedby="backup-help" [attr.aria-busy]="backupBusy">
         <ui-input #backupCurrent label="Current vault passphrase" type="password" autocomplete="current-password" [disabled]="backupBusy || changeBusy" [describedBy]="backupError ? 'backup-error' : undefined" [(value)]="currentPassphrase" />
         <ui-input label="Backup password" type="password" autocomplete="new-password" [disabled]="backupBusy || changeBusy" [describedBy]="backupError ? 'backup-error' : undefined" [(value)]="backupPassword" />
@@ -64,7 +64,8 @@
       <p class="settings-help" id="restore-help">Open a recovery file with its backup password. Validation happens in this browser before any writes. Merge keeps existing record IDs; replace applies the complete backup to this signed-in vault.</p>
       @if (!restorePlan) {
         <form class="backup-form" (submit)="$event.preventDefault(); previewRestore()" aria-describedby="restore-help">
-          <label class="settings-help">Encrypted backup file <input #restoreFileControl type="file" accept=".vvr,application/json" [disabled]="restoreBusy || changeBusy" (change)="selectRestoreFile($event)" /></label>
+          <label for="finance-restore-file">Encrypted backup file</label>
+          <input #restoreFileControl id="finance-restore-file" type="file" accept=".vvr,application/json" [disabled]="restoreBusy || changeBusy" (change)="selectRestoreFile($event)" />
           <ui-input label="Restore backup password" type="password" autocomplete="off" [disabled]="restoreBusy || changeBusy" [(value)]="restorePassword" />
           <fieldset class="settings-row">
             <legend>Restore mode</legend>
@@ -86,6 +87,10 @@
             }</tbody>
           </table>
         </div>
+        @for (stage of restorePlan.incompatible; track stage.id) {
+          <p class="settings-help">An older unfinished restore cannot be resumed after the vault collection set changed. Discard it and preview the file again. Active data stays unchanged.</p>
+          <ui-button type="button" variant="secondary" [disabled]="restoreBusy || changeBusy" (clicked)="discardRestore(stage.id)">Discard staged restore</ui-button>
+        }
         @for (stage of restorePlan.unfinished; track stage.id) {
           <p class="settings-help">An unfinished {{ stage.mode }} restore is available. Choosing the same file and mode resumes completed batches; discarding affects only staged records.</p>
           <ui-button type="button" variant="secondary" [disabled]="restoreBusy || changeBusy" (clicked)="discardRestore(stage.id)">Discard staged restore</ui-button>

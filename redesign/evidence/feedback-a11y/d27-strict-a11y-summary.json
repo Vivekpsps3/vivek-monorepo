@@ -1,0 +1,73 @@
+{
+  "review": "STRICT-A11Y-2026-12-27-d",
+  "verdict": "FAIL",
+  "display": "",
+  "softwareKeyboard": "unproven",
+  "session": 200,
+  "vault": "unlocked with #vault-passphrase",
+  "confirmedDefects": [
+    {
+      "id": 1,
+      "screen": "Pixels Year",
+      "selector": "#pixel-day-2026-01-01",
+      "measure390": { "w": 28.6, "h": 2.9 },
+      "measure1280": { "w": 24.8, "h": 11.2 },
+      "need": "44x44"
+    },
+    {
+      "id": 2,
+      "screen": "Finance Home",
+      "selector": "a.month-plot__activity",
+      "measure390": { "w": 173.7, "h": 36 },
+      "measure1280": { "w": 173.7, "h": 36 },
+      "need": "44px touch height; 44x44 target"
+    },
+    {
+      "id": 3,
+      "screen": "Finance Home",
+      "selector": "a.month-plot__close",
+      "measure1280": { "w": 84.5, "h": 36 }
+    },
+    {
+      "id": 4,
+      "screen": "Finance Home",
+      "selector": "button.month-plot__day",
+      "measure1280": { "w": 24.8, "h": 61 }
+    },
+    {
+      "id": 5,
+      "screen": "Hub",
+      "viewport": "390x844 at 200% text",
+      "defect": "seven-day labels collide"
+    },
+    {
+      "id": 6,
+      "screen": "private masthead",
+      "viewport": "1280x800 at 200% text",
+      "selector": "Lock",
+      "measureTown": { "x": 1255.7, "right": 1299.7, "viewport": 1280 },
+      "measureFinance": { "x": 1279, "right": 1323, "viewport": 1280 }
+    },
+    {
+      "id": 7,
+      "screen": "Town",
+      "viewport": "1280x800 at 200% text",
+      "defect": "district labels fracture",
+      "examples": ["Residential", "Harbor", "Culture", "Wellness", "Garden"]
+    },
+    {
+      "id": 8,
+      "screen": "Clinic",
+      "viewport": "1280x800",
+      "selector": "button.piece",
+      "overlaps": [
+        { "a": "Reception", "b": "Weight station", "overlapX": 19.9, "overlapY": 69.7 },
+        { "a": "Heart rate station", "b": "Lab folders", "overlapX": 11.4, "overlapY": 22.9 },
+        { "a": "Blood pressure station", "b": "Sleep station", "overlapX": 7.1, "overlapY": 84 }
+      ]
+    }
+  ],
+  "incomplete": [
+    "DISPLAY empty; real software keyboard unproven"
+  ]
+}

@@ -134,6 +134,12 @@ def classify(path: str) -> str:
         or normalized.startswith("/settings/")
         or normalized == "/auth"
         or normalized.startswith("/auth/")
+        or normalized == "/garage"
+        or normalized.startswith("/garage/")
+        or normalized == "/town"
+        or normalized.startswith("/town/")
+        or normalized == "/pixels"
+        or normalized.startswith("/pixels/")
     ):
         return "finance"
     return "portfolio"
@@ -164,11 +170,26 @@ def expects_shell(path: str) -> bool:
         "/travel/",
         "/media",
         "/media/",
+        "/garage",
+        "/garage/",
+        "/town",
+        "/town/",
+        "/pixels",
+        "/pixels/",
     }:
         return True
     return any(
         normalized.startswith(prefix)
-        for prefix in ("/finance/", "/travel/", "/media/", "/settings/")
+        for prefix in (
+            "/finance/",
+            "/travel/",
+            "/media/",
+            "/settings/",
+            "/garage/",
+            "/town/",
+            "/pixels/",
+            "/hub/",
+        )
     ) and not re.search(r"\.[a-z0-9]+$", normalized)
 
 
@@ -331,11 +352,14 @@ def validate_response_headers(headers, path: str, body: bytes | str = b"") -> No
             text = body.decode("utf-8") if isinstance(body, bytes) else body
             assert "onload=" not in text.lower(), path
             opens = re.findall(r"<script\b[^>]*>", text, flags=re.IGNORECASE)
-            if expects_shell(path):
+            not_found_shell = 'data-document="not-found"' in text
+            if expects_shell(path) or not_found_shell:
                 assert opens and all("nonce=" in tag for tag in opens), path
                 assert f'nonce="{nonce}"' in text, path
                 assert "no-store" in _header(headers, "cache-control").lower(), path
-                if kind in {"finance", "portfolio", "travel", "media"}:
+                if not_found_shell:
+                    assert "<app-root" not in text.lower(), path
+                elif kind in {"finance", "portfolio", "travel", "media"}:
                     assert f'ngCspNonce="{nonce}"' in text, path
             else:
                 assert f'nonce="{nonce}"' not in text, path

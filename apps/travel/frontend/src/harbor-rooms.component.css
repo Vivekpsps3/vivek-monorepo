@@ -1,5 +1,5 @@
 .harbor-room {
-  color: var(--text);
+  color: var(--ink);
   max-width: 100%;
   overflow-wrap: anywhere;
 }
@@ -19,6 +19,19 @@
   gap: 0.75rem;
 }
 
+.harbor-room .load-skel {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+.harbor-room .load-skel span {
+  display: block;
+  height: 4.5rem;
+  border: 1px solid var(--rule);
+  background: var(--work);
+}
+
 .harbor-room button,
 .harbor-room .harbor-action {
   display: inline-flex;
@@ -28,12 +41,17 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0.5rem 0.75rem;
-  color: var(--text);
-  background: var(--card-bg, var(--surface));
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: var(--work);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
   text-align: left;
   text-decoration: none;
+}
+
+.harbor-room ui-button {
+  min-height: 44px;
+  min-width: 44px;
 }
 
 .harbor-room .harbor-grid button,
@@ -45,7 +63,8 @@
 
 .harbor-room button[aria-pressed="true"],
 .harbor-postcard[aria-pressed="true"] {
-  border-color: var(--brass, var(--accent));
+  border-color: var(--action);
+  background: var(--selection);
 }
 
 .harbor-postcard {
@@ -59,10 +78,10 @@
   min-height: 44px;
   margin-top: 0.35rem;
   padding: 0.5rem 0.75rem;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  color: var(--ink);
+  background: var(--work);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
 }
 
 .harbor-costs {
@@ -84,7 +103,7 @@
 .harbor-room a:focus-visible,
 .harbor-room input:focus-visible,
 .harbor-room h2:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--action);
   outline-offset: 2px;
 }
 
@@ -100,4 +119,10 @@
     animation: none;
     transition: none;
   }
+}
+
+html[data-motion="reduce"] .harbor-room,
+html[data-motion="reduce"] .harbor-room * {
+  animation: none;
+  transition: none;
 }

@@ -82,8 +82,8 @@ test('tags multi-select uses AND', async ({ page, request }) => {
   await dialog.getByRole('checkbox', { name: 'y', exact: true }).check();
   await closeFilters(page);
   await expect(page.locator('media-card')).toHaveCount(1);
-  await expect(page.getByText('Alpha tale')).toBeVisible();
-  await expect(page.getByText('Beta tale')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Alpha tale', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Beta tale', exact: true })).toHaveCount(0);
   expect(page.url()).toContain('tag=x');
   expect(page.url()).toContain('tag=y');
   await expectCleanPage(page, violations);
@@ -126,7 +126,7 @@ for (const size of [
           await tagItem(request, second.id, tags.slice(10));
         }
         await openLibrary(page, size.theme, violations);
-        await expect(page.getByText('First tag fixture', { exact: true })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'First tag fixture', exact: true })).toBeVisible();
         const trigger = page.locator('button[aria-controls="library-filters"]');
         const dialog = page.getByRole('dialog', { name: 'Filters' });
         const heading = dialog.getByRole('heading', { name: 'Filters' });
@@ -212,8 +212,8 @@ test('old fav=1 link still works', async ({ page, request }) => {
   await addItem(request, { title: 'Plain tale' });
   await openLibrary(page, theme, violations, '/media/library?fav=1');
   await expect(page.locator('media-card')).toHaveCount(1);
-  await expect(page.getByText('Favorite tale')).toBeVisible();
-  await expect(page.getByText('Plain tale')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Favorite tale', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Plain tale', exact: true })).toHaveCount(0);
   await expect(page.locator('button[aria-controls="library-filters"]')).toHaveText('Filters (1)');
   await openFilters(page);
   await expect(page.getByRole('dialog').getByRole('checkbox', { name: 'Favorites only' })).toBeChecked();
@@ -248,7 +248,7 @@ test('back and forward restore collection URL and results', async ({ page, reque
   await addItem(request, { kind: 'movie', title: 'Filter movie' });
   await addItem(request, { kind: 'book', title: 'Filter book' });
   await openLibrary(page, theme, violations);
-  const sections = page.getByRole('navigation', { name: 'Media sections' });
+  const sections = page.getByRole('navigation', { name: 'Library kinds' });
   await sections.getByRole('link', { name: 'Movies', exact: true }).click();
   await expect(page).toHaveURL(/kind=movie/);
   await expect(page.getByRole('link', { name: 'Filter movie', exact: true })).toBeVisible();
@@ -298,7 +298,7 @@ test('Back drops a pending filter instead of applying it later', async ({ page, 
   expect(requests).toBe(afterBack);
   await expect(page).not.toHaveURL(/status=completed/);
   await expect(state).toHaveValue('');
-  await expect(page.getByText('Pending movie')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Pending movie', exact: true })).toBeVisible();
   await expectCleanPage(page, violations);
 });
 
@@ -329,7 +329,7 @@ test('Escape flushes a pending filter and returns focus', async ({ page, request
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('button[aria-controls="library-filters"]')).toBeFocused();
   await expect(page).toHaveURL(/status=want/);
-  await expect(page.getByText('Escape movie')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Escape movie', exact: true })).toBeVisible();
   expect(reads).toBe(before + 1);
   await page.clock.runFor(1000);
   expect(reads).toBe(before + 1);
@@ -342,9 +342,9 @@ test('empty filtered result shows clear button', async ({ page, request }) => {
   await openLibrary(page, theme, violations, '/media/library?kind=movie');
   await expect(page.getByText('No movies saved yet', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Clear filters' })).toHaveCount(0);
-  await page.locator('main').getByRole('link', { name: 'All items', exact: true }).click();
+  await page.locator('ui-empty-state').getByRole('link', { name: 'All items', exact: true }).click();
   await expect(page).not.toHaveURL(/kind=/);
   await expect(page.locator('media-card')).toHaveCount(4);
-  await expect(page.getByText('Only a book')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Only a book', exact: true })).toBeVisible();
   await expectCleanPage(page, violations);
 });

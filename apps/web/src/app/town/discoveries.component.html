@@ -19,6 +19,64 @@
     <ul>
       @for (item of journal.discoveries; track item.id) {
         <li [attr.data-discovery]="item.id" [attr.data-found]="item.found ? 'true' : 'false'">
+          <svg class="object-study" aria-hidden="true" viewBox="0 0 72 56" [attr.data-discovery-art]="item.id">
+            <rect x="1" y="1" width="70" height="54" fill="var(--work)" stroke="var(--rule)" />
+            @switch (item.id) {
+              @case ('tidepool-shells') {
+                <ellipse cx="36" cy="36" rx="18" ry="8" fill="var(--selection)" />
+                <path d="M22 34q8-16 14-4 6-14 16 0" fill="var(--work)" stroke="var(--ink)" />
+              }
+              @case ('ferry-bell') {
+                <path d="M36 12v6" stroke="var(--ink)" stroke-width="1.6" />
+                <path d="M24 36q0-16 12-16t12 16H24z" fill="var(--window-light)" stroke="var(--ink)" />
+                <path d="M22 36h28" stroke="var(--ink)" stroke-width="2" />
+              }
+              @case ('library-globe') {
+                <circle cx="36" cy="26" r="12" fill="var(--selection)" stroke="var(--ink)" />
+                <path d="M36 38v8m-8 0h16" stroke="var(--ink)" stroke-width="1.6" />
+              }
+              @case ('clinic-garden') {
+                <path d="M16 42h40" stroke="var(--ink)" stroke-width="2" />
+                <path d="M24 42c0-14 8-16 12-6 4-12 14-10 14 6" fill="var(--confirmed)" />
+              }
+              @case ('theater-light-booth') {
+                <path d="M18 42V16h36v26z" fill="var(--selection)" stroke="var(--ink)" />
+                <circle cx="36" cy="28" r="6" fill="var(--window-light)" stroke="var(--ink)" />
+              }
+              @case ('music-mural') {
+                <path d="M16 14h40v28H16z" fill="var(--work)" stroke="var(--ink)" />
+                <path d="M28 36V22l16-4v14" fill="none" stroke="var(--mark)" stroke-width="1.8" />
+              }
+              @case ('gym-chalkboard') {
+                <path d="M16 12h40v28H16z" fill="var(--ink)" />
+                <path d="M22 22h28M22 30h18" stroke="var(--window-light)" stroke-width="1.6" />
+              }
+              @case ('hall-sundial') {
+                <ellipse cx="36" cy="38" rx="16" ry="6" fill="var(--selection)" stroke="var(--ink)" />
+                <path d="M36 38 46 20" stroke="var(--mark)" stroke-width="1.8" />
+              }
+              @case ('courtyard-birdbath') {
+                <path d="M22 22h28l-4 10H26z" fill="var(--selection)" stroke="var(--ink)" />
+                <path d="M36 32v10m-8 0h16" stroke="var(--ink)" stroke-width="1.6" />
+              }
+              @case ('lantern-alley') {
+                <path d="M36 10v28" stroke="var(--ink)" stroke-width="1.8" />
+                <path d="m26 18 10-8 10 8-3 12H29z" fill="var(--window-light)" stroke="var(--ink)" />
+              }
+              @case ('rooftop-telescope') {
+                <path d="M18 42 50 16l6 6-32 26z" fill="var(--selection)" stroke="var(--ink)" />
+                <path d="M28 42h16" stroke="var(--ink)" stroke-width="1.8" />
+              }
+              @case ('arcade-sign') {
+                <path d="M16 16h40v18H16z" fill="var(--mark)" stroke="var(--ink)" />
+                <path d="M24 34v10m24-10v10" stroke="var(--ink)" stroke-width="1.6" />
+              }
+              @default {
+                <path d="M18 18h36v16H18z" fill="var(--selection)" stroke="var(--ink)" />
+                <path d="M24 34v10m24-10v10" stroke="var(--ink)" stroke-width="1.6" />
+              }
+            }
+          </svg>
           <h2>{{ item.name }}</h2>
           <p>{{ item.district }}</p>
           @if (item.found) {

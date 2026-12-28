@@ -1,4 +1,4 @@
-/** Matches Travel's recent-past preview (`PAST_PREVIEW` in trip-list.mjs). */
+/** Recent past trips offered when tagging a transaction. */
 export const RECENT_PAST_TRIP_LIMIT = 6;
 
 export const TRIP_LIST_UNAVAILABLE = "Couldn't load trips. You can save without a trip tag.";

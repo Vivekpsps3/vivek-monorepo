@@ -1,0 +1,136 @@
+{
+  "url": "http://127.0.0.1:4210/media/library",
+  "title": "Media · Library",
+  "h1": "Library",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSynthetic book 170\n\nCompleted\n\nS\nSynthetic book 169\nbook\nSynthetic book 169\n\nCompleted\n\nS\nSynthetic book 168\nbook\nSynthetic book 168\n\nCompleted\n\nS\nSynthetic book 167\nbook\nSynthetic book 167\n\nCompleted\n\nS\nSynthetic book 166\nbook\nSynthetic book 166\n\nCompleted\n\nS\nSynthetic book 165\nbook\nSynthetic book 165\n\nCompleted\n\nS\nSynthetic book 164\nbook\nSynthetic book 164\n\nCompleted\n\nS\nSynthetic book 163\nbook\nSynthetic book 163\n\nCompleted\n\nS\nSynthetic book 162\nbook\nSynthetic book 162\n\nCompleted\n\nS\nSynthetic book 161\nbook\nSynthetic book 161\n\nCompleted\n\nS\nSynthetic book 160\nbook\nSynthetic book 160\n\nCompleted\n\nS\nSynthetic book 159\nbook\nSynthetic book 159\n\nCompleted\n\nS\nSynthetic book 158\nbook\nSynthetic book 158\n\nCompleted\n\nS\nSynthetic book 157\nbook\nSynthetic book 157\n\nCompleted\n\nS\nSynthetic book 156\nbook\nSynthetic book 156\n\nCompleted\n\nPrevious items\n1–24 of 180\nNext items",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 6,
+  "overflowX": false,
+  "dock": {
+    "y": 3594,
+    "h": 44
+  },
+  "clippedPrimary": [
+    {
+      "text": "SSynthetic book 176",
+      "tag": "a",
+      "cls": "media-art",
+      "x": 40,
+      "y": 785,
+      "w": 72,
+      "h": 108,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": false,
+      "shortTarget": false,
+      "display": "flex"
+    }
+  ],
+  "shortTargets": [],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Library",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Synthetic book 179",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px"
+    },
+    {
+      "t": "Synthetic book 178",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px"
+    },
+    {
+      "t": "Synthetic book 177",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px"
+    },
+    {
+      "t": "Synthetic book 176",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px"
+    },
+    {
+      "t": "Synthetic book 175",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

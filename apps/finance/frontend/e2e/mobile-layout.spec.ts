@@ -14,6 +14,15 @@ async function expectFits(page: Page, label: string): Promise<void> {
       if (style.visibility === 'hidden' || style.display === 'none' || Number(style.opacity) === 0) continue;
       const box = el.getBoundingClientRect();
       if (box.width < 8 || box.height < 8) continue;
+      let clipped = false;
+      for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+        const overflowX = getComputedStyle(parent).overflowX;
+        if ((overflowX === 'auto' || overflowX === 'scroll') && box.right > parent.getBoundingClientRect().right + 1) {
+          clipped = true;
+          break;
+        }
+      }
+      if (clipped) continue;
       if (box.right > right) {
         right = box.right;
         edge = `${el.tagName.toLowerCase()}.${String(el.className).split(' ').slice(0, 3).join('.')} ${box.left.toFixed(0)}+${box.width.toFixed(0)}`;

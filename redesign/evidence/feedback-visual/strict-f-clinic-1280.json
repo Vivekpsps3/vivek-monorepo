@@ -1,0 +1,814 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "title": "Town · Clinic",
+  "theme": "light",
+  "h1": "Clinic",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Clinic",
+    "box": {
+      "text": "Clinic",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 149,
+      "bottom": 181,
+      "left": 40,
+      "right": 100,
+      "w": 60,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 60,
+      "scrollH": 34,
+      "clientW": 60,
+      "clientH": 32
+    }
+  },
+  "headings": [
+    {
+      "text": "Clinic",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 149,
+      "bottom": 181,
+      "left": 40,
+      "right": 100,
+      "w": 60,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 60,
+      "scrollH": 34,
+      "clientW": 60,
+      "clientH": 32,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Clinic",
+      "tag": "h2",
+      "cls": "",
+      "top": 290,
+      "bottom": 318,
+      "left": 993,
+      "right": 1227,
+      "w": 234,
+      "h": 29,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 234,
+      "scrollH": 29,
+      "clientW": 234,
+      "clientH": 29,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut",
+      "box": {
+        "x": 255,
+        "y": 595,
+        "w": 10,
+        "h": 11,
+        "top": 595,
+        "bottom": 606,
+        "left": 255,
+        "right": 265
+      },
+      "parent": {
+        "tag": "p",
+        "cls": "station-fact clinic-cut-anchor",
+        "text": "Thursday, 29 October 2026"
+      },
+      "prev": null,
+      "next": null,
+      "selectedAncestor": null
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Clinic",
+      "bg": "rgb(23, 75, 179)",
+      "top": 209,
+      "bottom": 253,
+      "w": 72,
+      "h": 44
+    },
+    {
+      "text": "Save",
+      "bg": "rgb(23, 75, 179)",
+      "top": 681,
+      "bottom": 725,
+      "w": 67,
+      "h": 44
+    }
+  ],
+  "filledCount": 2,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Health",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Clinic",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 209,
+      "bottom": 253,
+      "h": 44
+    },
+    {
+      "text": "Gym",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 209,
+      "bottom": 253,
+      "h": 44
+    },
+    {
+      "text": "Add weight",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 307,
+      "bottom": 351,
+      "h": 44
+    },
+    {
+      "text": "Pounds",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 629,
+      "bottom": 673,
+      "h": 44
+    },
+    {
+      "text": "Kilograms",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 629,
+      "bottom": 673,
+      "h": 44
+    },
+    {
+      "text": "Save",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 681,
+      "bottom": 725,
+      "h": 44
+    },
+    {
+      "text": "Cancel",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 681,
+      "bottom": 725,
+      "h": 44
+    },
+    {
+      "text": "Reception",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 332,
+      "bottom": 412,
+      "h": 80
+    },
+    {
+      "text": "Weight station",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 332,
+      "bottom": 412,
+      "h": 80
+    },
+    {
+      "text": "Heart rate station",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 332,
+      "bottom": 412,
+      "h": 80
+    },
+    {
+      "text": "Blood pressure station",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 423,
+      "bottom": 509,
+      "h": 85
+    },
+    {
+      "text": "Sleep station",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 423,
+      "bottom": 509,
+      "h": 85
+    },
+    {
+      "text": "Lab folders",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 332,
+      "bottom": 412,
+      "h": 80
+    },
+    {
+      "text": "Checkup book",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 423,
+      "bottom": 509,
+      "h": 85
+    },
+    {
+      "text": "Zoom in",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 597,
+      "bottom": 641,
+      "h": 44
+    },
+    {
+      "text": "Zoom out",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 597,
+      "bottom": 641,
+      "h": 44
+    },
+    {
+      "text": "Reset view",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 597,
+      "bottom": 641,
+      "h": 44
+    },
+    {
+      "text": "Reception",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 649,
+      "bottom": 693,
+      "h": 44
+    },
+    {
+      "text": "Weight station",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 649,
+      "bottom": 693,
+      "h": 44
+    },
+    {
+      "text": "Heart rate station",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 649,
+      "bottom": 693,
+      "h": 44
+    },
+    {
+      "text": "Blood pressure station",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 701,
+      "bottom": 745,
+      "h": 44
+    },
+    {
+      "text": "Sleep station",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 701,
+      "bottom": 745,
+      "h": 44
+    },
+    {
+      "text": "Lab folders",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 701,
+      "bottom": 745,
+      "h": 44
+    },
+    {
+      "text": "Checkup book",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 753,
+      "bottom": 797,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "lastUseful": [
+    {
+      "text": "Shown in pounds. Stored in kilograms.",
+      "tag": "p",
+      "x": 70,
+      "y": 773,
+      "w": 414,
+      "h": 24,
+      "top": 773,
+      "bottom": 797,
+      "left": 70,
+      "right": 484,
+      "painted": true,
+      "hit": "Shown in pounds. Stored in kilograms.",
+      "sample": {
+        "x": 277,
+        "y": 785
+      }
+    },
+    {
+      "text": "Checkup book",
+      "tag": "li",
+      "x": 512,
+      "y": 753,
+      "w": 132,
+      "h": 44,
+      "top": 753,
+      "bottom": 797,
+      "left": 512,
+      "right": 644,
+      "painted": true,
+      "hit": "Checkup book",
+      "sample": {
+        "x": 578,
+        "y": 765
+      }
+    },
+    {
+      "text": "Checkup book",
+      "tag": "button",
+      "x": 512,
+      "y": 753,
+      "w": 132,
+      "h": 44,
+      "top": 753,
+      "bottom": 797,
+      "left": 512,
+      "right": 644,
+      "painted": true,
+      "hit": "Checkup book",
+      "sample": {
+        "x": 578,
+        "y": 765
+      }
+    },
+    {
+      "text": "No weight yet.",
+      "tag": "p",
+      "x": 70,
+      "y": 733,
+      "w": 414,
+      "h": 24,
+      "top": 733,
+      "bottom": 757,
+      "left": 70,
+      "right": 484,
+      "painted": true,
+      "hit": "No weight yet.",
+      "sample": {
+        "x": 277,
+        "y": 745
+      }
+    },
+    {
+      "text": "Blood pressure station",
+      "tag": "li",
+      "x": 512,
+      "y": 701,
+      "w": 188,
+      "h": 44,
+      "top": 701,
+      "bottom": 745,
+      "left": 512,
+      "right": 700,
+      "painted": true,
+      "hit": "Blood pressure station",
+      "sample": {
+        "x": 606,
+        "y": 713
+      }
+    },
+    {
+      "text": "Blood pressure station",
+      "tag": "button",
+      "x": 512,
+      "y": 701,
+      "w": 188,
+      "h": 44,
+      "top": 701,
+      "bottom": 745,
+      "left": 512,
+      "right": 700,
+      "painted": true,
+      "hit": "Blood pressure station",
+      "sample": {
+        "x": 606,
+        "y": 713
+      }
+    },
+    {
+      "text": "Sleep station",
+      "tag": "li",
+      "x": 708,
+      "y": 701,
+      "w": 123,
+      "h": 44,
+      "top": 701,
+      "bottom": 745,
+      "left": 708,
+      "right": 831,
+      "painted": true,
+      "hit": "Sleep station",
+      "sample": {
+        "x": 770,
+        "y": 713
+      }
+    },
+    {
+      "text": "Sleep station",
+      "tag": "button",
+      "x": 708,
+      "y": 701,
+      "w": 123,
+      "h": 44,
+      "top": 701,
+      "bottom": 745,
+      "left": 708,
+      "right": 831,
+      "painted": true,
+      "hit": "Sleep station",
+      "sample": {
+        "x": 770,
+        "y": 713
+      }
+    },
+    {
+      "text": "Lab folders",
+      "tag": "li",
+      "x": 839,
+      "y": 701,
+      "w": 110,
+      "h": 44,
+      "top": 701,
+      "bottom": 745,
+      "left": 839,
+      "right": 950,
+      "painted": true,
+      "hit": "Lab folders",
+      "sample": {
+        "x": 895,
+        "y": 713
+      }
+    },
+    {
+      "text": "Lab folders",
+      "tag": "button",
+      "x": 839,
+      "y": 701,
+      "w": 110,
+      "h": 44,
+      "top": 701,
+      "bottom": 745,
+      "left": 839,
+      "right": 950,
+      "painted": true,
+      "hit": "Lab folders",
+      "sample": {
+        "x": 895,
+        "y": 713
+      }
+    },
+    {
+      "text": "Save",
+      "tag": "button",
+      "x": 70,
+      "y": 681,
+      "w": 67,
+      "h": 44,
+      "top": 681,
+      "bottom": 725,
+      "left": 70,
+      "right": 137,
+      "painted": true,
+      "hit": "Save",
+      "sample": {
+        "x": 103,
+        "y": 693
+      }
+    },
+    {
+      "text": "Cancel",
+      "tag": "button",
+      "x": 145,
+      "y": 681,
+      "w": 80,
+      "h": 44,
+      "top": 681,
+      "bottom": 725,
+      "left": 145,
+      "right": 225,
+      "painted": true,
+      "hit": "Cancel",
+      "sample": {
+        "x": 185,
+        "y": 693
+      }
+    }
+  ],
+  "shearedUseful": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1105
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "16px"
+  },
+  "artTitles": [],
+  "libraryCards": [],
+  "buildings": [
+    {
+      "text": "Clinic",
+      "tag": "a",
+      "cls": "ui-btn ui-btn--md ui-btn--primary",
+      "top": 209,
+      "bottom": 253,
+      "left": 40,
+      "right": 112,
+      "w": 72,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(23, 75, 179)",
+      "color": "rgb(246, 245, 238)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 70,
+      "scrollH": 42,
+      "clientW": 70,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Clinic",
+      "sample": {
+        "x": 76,
+        "y": 221
+      }
+    },
+    {
+      "text": "Gym",
+      "tag": "a",
+      "cls": "ui-btn ui-btn--md ui-btn--secondary",
+      "top": 209,
+      "bottom": 253,
+      "left": 120,
+      "right": 186,
+      "w": 65,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 63,
+      "scrollH": 42,
+      "clientW": 63,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Gym",
+      "sample": {
+        "x": 153,
+        "y": 221
+      }
+    }
+  ],
+  "pixelSelected": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [
+    {
+      "text": "Save",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--md ui-btn--primary",
+      "top": 681,
+      "bottom": 725,
+      "left": 70,
+      "right": 137,
+      "w": 67,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(23, 75, 179)",
+      "color": "rgb(246, 245, 238)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 65,
+      "scrollH": 42,
+      "clientW": 65,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Save",
+      "sample": {
+        "x": 103,
+        "y": 693
+      }
+    }
+  ],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [
+    {
+      "text": "Add weight",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--md ui-btn--secondary",
+      "top": 307,
+      "bottom": 351,
+      "left": 70,
+      "right": 181,
+      "w": 111,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 109,
+      "scrollH": 42,
+      "clientW": 109,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Add weight",
+      "sample": {
+        "x": 126,
+        "y": 319
+      }
+    },
+    {
+      "text": "Save",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--md ui-btn--primary",
+      "top": 681,
+      "bottom": 725,
+      "left": 70,
+      "right": 137,
+      "w": 67,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(23, 75, 179)",
+      "color": "rgb(246, 245, 238)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 65,
+      "scrollH": 42,
+      "clientW": 65,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Save",
+      "sample": {
+        "x": 103,
+        "y": 693
+      }
+    }
+  ],
+  "discoveries": [],
+  "theater": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  },
+  "limit": 800
+}

@@ -46,6 +46,8 @@ describe('validated disposable vault restore', () => {
 
   it('roundtrips all owner collections under a different destination DEK before one explicit activation', async () => {
     const source = bundle(); source.records[0].schema_version = 1; source.collections[0].schema_versions = [1, 2]; snapshot.collections[0].schema_versions = [1, 2];
+    expect(snapshot.collections.map(row => row.collection)).toContain('garage_books');
+    expect(snapshot.collections.find(row => row.collection === 'garage_books')?.schema_versions).toEqual([2]);
     const plan = await prepare(source);
     expect(plan.total).toBe(source.records.length); expect(plan.conflicts).toBe(0);
     expect(port.create).not.toHaveBeenCalled();
@@ -87,6 +89,33 @@ describe('validated disposable vault restore', () => {
     expect(replace.rows[0].remove).toBe(1); await replace.stage();
     await expectAsync(replace.activate('replace')).toBeRejected(); expect(port.activate).not.toHaveBeenCalled();
     await replace.activate('REPLACE'); expect(port.activate).toHaveBeenCalledWith(stage.id, 'REPLACE');
+  });
+
+  it('merges a pre-Garage backup and names Garage removals on replace', async () => {
+    const current = bundle();
+    const garage = current.records.find(row => row.collection === 'garage_books')!;
+    snapshot.records = [{ collection: 'garage_books', client_id: garage.client_id, schema_version: 2, key_version: 1, ciphertext_b64: 'existing-garage', revision: 3, updated_at: '' }];
+    snapshot.collections = snapshot.collections.map(row => row.collection === 'garage_books' ? { ...row, count: 1 } : row);
+    const older = bundle();
+    older.collections = older.collections.filter(row => row.collection !== 'garage_books');
+    older.records = older.records.filter(row => row.collection !== 'garage_books');
+    const merge = await prepare(older, 'merge');
+    expect(merge.rows.find(row => row.collection === 'garage_books')).toEqual(jasmine.objectContaining({ incoming: 0, existing: 1, restore: 0, remove: 0 }));
+    merge.dispose();
+    const replace = await prepare(older, 'replace');
+    expect(replace.rows.find(row => row.collection === 'garage_books')).toEqual(jasmine.objectContaining({ incoming: 0, existing: 1, restore: 0, remove: 1 }));
+    replace.dispose();
+  });
+
+  it('keeps an older pending stage inert and offers discard with a fresh preview', async () => {
+    port.stages.and.returnValue(of([{ ...stage, expected_counts: { transactions: 1 } }]));
+    const plan = await prepare();
+    expect(plan.incompatible.map(row => row.id)).toEqual(['stage_1234']);
+    expect(plan.unfinished).toEqual([]);
+    await plan.discard('stage_1234');
+    expect(port.discard).toHaveBeenCalledWith('stage_1234');
+    expect(plan.incompatible).toEqual([]);
+    plan.dispose();
   });
 
   it('refuses wrong password, tamper, schema, owner metadata and oversized file before any stage writes', async () => {

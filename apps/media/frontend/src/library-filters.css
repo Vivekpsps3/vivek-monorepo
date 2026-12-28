@@ -3,7 +3,7 @@
 }
 
 .library-count {
-  margin: 0 0 var(--space-2);
+  margin: 0 0 var(--space-8);
 }
 
 .library-pages {
@@ -15,7 +15,7 @@
 }
 
 .media-page[data-collection="movie"] {
-  --data-edge: var(--coral);
+  --data-edge: var(--action);
 }
 
 .media-page[data-collection="tv"] {
@@ -41,11 +41,12 @@
 
 .poster-air {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  font-size: var(--text-index);
   line-height: 1.3;
 }
 
+.library-kinds,
 .music-views,
 .game-bays {
   display: flex;
@@ -54,29 +55,33 @@
   margin: 0 0 var(--space-2);
 }
 
+.library-kinds a,
 .music-views a,
 .game-bays a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-1);
   box-sizing: border-box;
   min-height: 44px;
   min-width: 44px;
   padding: 0 var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--card-bg);
-  box-shadow: var(--control-shadow);
-  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--work);
+  box-shadow: none;
+  color: var(--ink);
   text-decoration: none;
 }
 
+.library-kinds a[aria-current="page"],
 .music-views a[aria-current="page"],
 .game-bays a[aria-current="page"] {
-  border-color: var(--data-edge);
-  box-shadow: inset 0 -3px 0 var(--data-edge);
+  border-color: var(--action);
+  box-shadow: inset 0 -2px 0 var(--action);
 }
 
+.library-kinds a:focus-visible,
 .music-views a:focus-visible,
 .game-bays a:focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -105,7 +110,7 @@
 
 .group-link,
 .discography-link {
-  color: var(--text);
+  color: var(--ink);
 }
 
 .saved-album,
@@ -120,26 +125,36 @@
 
 .loose-songs {
   margin: var(--space-2) 0 0;
-  font-size: var(--text-sm);
+  font-size: var(--text-index);
 }
 
 .collection-notice {
   margin: 0 0 var(--space-4);
   padding: var(--space-3);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: var(--warning-soft-bg);
-  color: var(--text);
+  color: var(--ink);
 }
 
 .library-toolbar {
   display: flex;
-  align-items: center;
+  align-items: end;
+  flex-wrap: wrap;
   gap: var(--space-3);
   margin-bottom: var(--space-2);
 }
 
 .library-search {
+  display: grid;
+  gap: var(--space-1);
   flex: 0 1 420px;
+  min-width: 0;
+}
+
+.library-search label {
+  font-size: var(--text-index);
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .library-search input {
@@ -147,10 +162,10 @@
   box-sizing: border-box;
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--work);
+  color: var(--ink);
   font: inherit;
 }
 
@@ -159,7 +174,53 @@
   outline-offset: 2px;
 }
 
+.library-capture {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--action);
+}
+
+@media (max-width: 759px) {
+  .page.media-page {
+    padding-bottom: calc(var(--phone-nav-h, 56px) + var(--space-16) + env(safe-area-inset-bottom));
+  }
+  .library-kinds {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-bottom: var(--space-1);
+  }
+  .library-toolbar {
+    margin-bottom: var(--space-1);
+  }
+  .media-card--poster,
+  .media-card--now-row {
+    padding-block: var(--space-2);
+  }
+}
+
 @media (max-width: 640px) {
+  .page.media-page {
+    padding-top: var(--space-2);
+  }
+
+  .page.media-page > ui-page-header:has(.ui-page-header__title--concealed) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .page.media-page > ui-dialog:empty {
+    display: none;
+  }
+
   .library-pages {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -171,12 +232,33 @@
     grid-row: 1;
   }
 
-  .library-search {
-    flex: 1;
+  .library-kinds,
+  .music-views,
+  .game-bays {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
   }
 
-  .library-toolbar .btn {
+  .library-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-2);
+    margin-bottom: 0;
+  }
+
+  .library-search {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .library-toolbar ui-button {
     flex: 0 0 auto;
+  }
+
+  p.library-count {
+    margin: 0 0 var(--space-1);
   }
 }
 

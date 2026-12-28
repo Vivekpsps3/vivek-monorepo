@@ -1,3 +1,4 @@
+import { ApplicationRef } from "@angular/core";
 import { provideHttpClient } from "@angular/common/http";
 import {
 HttpTestingController,
@@ -113,6 +114,7 @@ describe("PtoComponent (TPTO2A/2B)", () => {
     httpMock.expectOne("/travel/api/pto").flush(board);
     httpMock.expectOne("/travel/api/pto/series").flush(seriesBody());
     fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
     const component = fixture.componentInstance as PtoComponent;
     return { fixture, component };
   }
@@ -135,6 +137,7 @@ describe("PtoComponent (TPTO2A/2B)", () => {
     httpMock.expectOne("/travel/api/pto").flush(payload());
     httpMock.expectOne("/travel/api/pto/series").flush("down", { status: 500, statusText: "down" });
     fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
     const root = fixture.nativeElement as HTMLElement;
     const component = fixture.componentInstance;
     expect(root.textContent).toContain("Couldn't load the balance chart.");
@@ -147,6 +150,7 @@ describe("PtoComponent (TPTO2A/2B)", () => {
     fixture.detectChanges();
     httpMock.expectOne("/travel/api/pto/series").flush(seriesBody());
     fixture.detectChanges();
+    TestBed.inject(ApplicationRef).tick();
     expect(root.querySelectorAll("travel-pto-chart").length).toBe(1);
     component.drafts.pto.start_balance_hours = "40";
     component.savePolicy("pto");

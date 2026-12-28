@@ -1,0 +1,59 @@
+{
+  "url": "http://127.0.0.1:4210/town/library",
+  "h1": "Reading Hall",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nReading Hall\n\nAdd\nLock\nsynthetic\nReading Hall\nBack to Town\nReading Hall\nZoom in\nZoom out\nReset view\nBookshelves\nReading desk\nWall calendar\nLibrary\n\nChoose an object to explore your Media library.\n\nOpen Media Now\nLibrary progress\n\nLevel 2 · 0 / 10 Media XP today\n\nOpen study\n\nKeepsake shelf",
+  "nativeBtnVisible": [
+    {
+      "text": "Add",
+      "cls": "btn btn-ghost add-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Search",
+      "cls": "btn btn-ghost search-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Lock",
+      "cls": "btn btn-ghost lock-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "synthetic",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "visible": true,
+      "y": 5
+    }
+  ],
+  "localActionCount": 8,
+  "overlay": false,
+  "dock": null,
+  "clippedPrimary": [
+    {
+      "text": "Zoom in",
+      "y": 761,
+      "h": 44,
+      "underDock": false,
+      "clippedY": true
+    },
+    {
+      "text": "Zoom out",
+      "y": 761,
+      "h": 44,
+      "underDock": false,
+      "clippedY": true
+    },
+    {
+      "text": "Reset view",
+      "y": 761,
+      "h": 44,
+      "underDock": false,
+      "clippedY": true
+    }
+  ],
+  "leafletTiles": 0,
+  "uiButtons": 2
+}

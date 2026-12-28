@@ -1,0 +1,125 @@
+{
+  "hub": [
+    {
+      "text": "GOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick ",
+      "y": 57,
+      "bottom": 1474,
+      "sheared": true
+    },
+    {
+      "text": "GOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick ",
+      "y": 57,
+      "bottom": 1474,
+      "sheared": true
+    },
+    {
+      "text": "Terraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day st",
+      "y": 694,
+      "bottom": 1442,
+      "sheared": true
+    },
+    {
+      "text": "Terraria-on-Sea",
+      "y": 732,
+      "bottom": 788,
+      "sheared": false
+    },
+    {
+      "text": "Terraria-on-Sea",
+      "y": 745,
+      "bottom": 774,
+      "sheared": false
+    },
+    {
+      "text": "Lv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak",
+      "y": 796,
+      "bottom": 884,
+      "sheared": true
+    },
+    {
+      "text": "Lv 10 · Max",
+      "y": 796,
+      "bottom": 820,
+      "sheared": true
+    },
+    {
+      "text": "4 of 6 habits done today",
+      "y": 828,
+      "bottom": 852,
+      "sheared": false
+    },
+    {
+      "text": "Longest streak: 4-day streak",
+      "y": 860,
+      "bottom": 884,
+      "sheared": false
+    }
+  ],
+  "town": {
+    "dockTop": 787,
+    "rows": [
+      {
+        "text": "Music bar",
+        "y": 735,
+        "bottom": 779,
+        "covered": false
+      },
+      {
+        "text": "Arcade",
+        "y": 735,
+        "bottom": 779,
+        "covered": false
+      },
+      {
+        "text": "Clinic",
+        "y": 787,
+        "bottom": 831,
+        "covered": true
+      },
+      {
+        "text": "Gym",
+        "y": 787,
+        "bottom": 831,
+        "covered": true
+      }
+    ]
+  },
+  "covers": [
+    {
+      "text": "Synthetic book 179",
+      "w": 43,
+      "h": 44,
+      "wrap": true
+    },
+    {
+      "text": "Synthetic book 179",
+      "w": 1132,
+      "h": 44,
+      "wrap": false
+    },
+    {
+      "text": "Synthetic book 178",
+      "w": 43,
+      "h": 44,
+      "wrap": true
+    },
+    {
+      "text": "Synthetic book 178",
+      "w": 1132,
+      "h": 44,
+      "wrap": false
+    },
+    {
+      "text": "Synthetic book 177",
+      "w": 43,
+      "h": 44,
+      "wrap": true
+    },
+    {
+      "text": "Synthetic book 177",
+      "w": 1132,
+      "h": 44,
+      "wrap": false
+    }
+  ]
+}

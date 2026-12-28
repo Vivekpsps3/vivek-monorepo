@@ -79,12 +79,18 @@ async function revealManage(page, title, activate) {
   await expect(redate).toBeVisible();
 }
 
+async function setMemoryYear(page, year) {
+  const slider = page.locator('#memory-year');
+  if (!(await slider.count())) return;
+  await slider.fill(String(year));
+  await slider.dispatchEvent('input');
+  await expect(page.locator('label[for="memory-year"]')).toHaveText('Year ' + year);
+}
+
 async function expectHonestOverlaps(page) {
+  await setMemoryYear(page, 2020);
   const north = card(page, 'Late north');
   const south = card(page, 'Late south');
-  const harbor = card(page, 'Planned harbor');
-  const coast = card(page, 'Completed coast');
-  const fjord = card(page, 'Booked fjord');
   await expect(north).toContainText('March 1, 2020 through March 10, 2020');
   await expect(north).toContainText('10 days');
   await expect(north).toContainText('Oslo');
@@ -92,8 +98,6 @@ async function expectHonestOverlaps(page) {
   await expect(north.locator('dt').filter({ hasText: /^Logged$/ }).locator('xpath=following-sibling::dd[1]')).toHaveText(
     /^[A-Z][a-z]+ \d{1,2}, \d{4}$/,
   );
-  await expect(harbor.locator('dt', { hasText: 'Logged' })).toHaveCount(0);
-  await expect(coast.locator('dt', { hasText: 'Logged' })).toHaveCount(0);
   await expect(north).toContainText('Late south');
   await expect(north).not.toContainText('March 8, 2020 through March 15, 2020');
   await expect(north).not.toContainText('Both spans stay');
@@ -104,6 +108,12 @@ async function expectHonestOverlaps(page) {
   await expect(south).toContainText('Late north');
   await expect(south).not.toContainText('Oslo');
   await expect(south).not.toContainText('does not invent a place');
+  await setMemoryYear(page, 2090);
+  const harbor = card(page, 'Planned harbor');
+  const coast = card(page, 'Completed coast');
+  const fjord = card(page, 'Booked fjord');
+  await expect(harbor.locator('dt', { hasText: 'Logged' })).toHaveCount(0);
+  await expect(coast.locator('dt', { hasText: 'Logged' })).toHaveCount(0);
   await expect(harbor).toContainText('No credit · planned');
   await expect(harbor).toContainText('Lisbon');
   await expect(harbor).not.toContainText('Town does not credit a planned trip');
@@ -115,6 +125,7 @@ async function expectHonestOverlaps(page) {
   await expect(fjord).toContainText('June 4, 2090');
   await expect(fjord).toContainText('Bergen');
   await expect(page.locator('[data-difference]')).toHaveCount(3);
+  await setMemoryYear(page, 2020);
   await expect(north).not.toContainText('Pixels counts each civil day');
   const rules = page.locator('.memory-rules');
   await rules.locator('summary').click();
@@ -130,6 +141,7 @@ async function expectHonestOverlaps(page) {
 }
 
 async function expectReadable(page) {
+  await setMemoryYear(page, 2020);
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations.filter((item) => ['serious', 'critical'].includes(item.impact) || item.id === 'color-contrast')).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -155,6 +167,7 @@ async function expectReadable(page) {
 }
 
 async function redateSouth(page, { activate }) {
+  await setMemoryYear(page, 2020);
   await revealManage(page, 'Late south', activate);
   const opener = page.getByRole('button', { name: 'Redate Late south', exact: true });
   await activate(opener);
@@ -170,13 +183,15 @@ async function redateSouth(page, { activate }) {
   const body = (await patch).postDataJSON();
   expect(body).toEqual({ start_date: '2090-09-01', end_date: '2090-09-04' });
   await expect(dialog).toBeHidden();
+  await expect(page.locator('label[for="memory-year"]')).toHaveText('Year 2090');
   const south = card(page, 'Late south');
   await expect(south).toContainText('September 1, 2090 through September 4, 2090');
   await expect(south).toContainText('September 5, 2090');
   await expect(south).not.toContainText('That credit date is separate');
   await expect(south.locator('dt', { hasText: 'Overlaps' })).toHaveCount(0);
-  await expect(card(page, 'Late north').locator('dt', { hasText: 'Overlaps' })).toHaveCount(0);
   await expect(south).toBeFocused();
+  await setMemoryYear(page, 2020);
+  await expect(card(page, 'Late north').locator('dt', { hasText: 'Overlaps' })).toHaveCount(0);
   await expect(page.getByLabel('Private note')).toHaveCount(0);
 }
 
@@ -227,6 +242,7 @@ test.describe('VIEW keyboard day', () => {
     await expectHonestOverlaps(page);
     await expectReadable(page);
 
+    await setMemoryYear(page, 2020);
     await revealManage(page, 'Late north', async (control) => {
       await control.focus();
       await page.keyboard.press('Enter');
@@ -247,6 +263,7 @@ test.describe('VIEW keyboard day', () => {
       },
     });
 
+    await setMemoryYear(page, 2090);
     await revealManage(page, 'Completed coast', async (control) => {
       await control.focus();
       await page.keyboard.press('Enter');
@@ -265,6 +282,7 @@ test.describe('VIEW keyboard day', () => {
     await expect(coast).toBeFocused();
     await expect(coast.getByRole('button', { name: 'Cancel Completed coast', exact: true })).toHaveCount(0);
 
+    await setMemoryYear(page, 2090);
     await revealManage(page, 'Planned harbor', async (control) => {
       await control.focus();
       await page.keyboard.press('Enter');
@@ -301,6 +319,7 @@ test.describe('VIEW touch night', () => {
     await expectHonestOverlaps(page);
     await expectReadable(page);
     await redateSouth(page, { activate: async (control) => control.tap() });
+    await setMemoryYear(page, 2020);
     await revealManage(page, 'Late north', async (control) => control.tap());
     const saveBox = await page.getByRole('button', { name: 'Redate Late north', exact: true }).boundingBox();
     expect(saveBox?.height ?? 0).toBeGreaterThanOrEqual(44);

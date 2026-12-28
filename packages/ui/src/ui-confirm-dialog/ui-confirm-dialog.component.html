@@ -1,12 +1,13 @@
-@if (state$ | async; as s) {
+@if (shown(); as s) {
   <ui-dialog
-    [open]="true"
+    [open]="dialogOpen()"
     [scrollTarget]="scrollTarget()"
     labelledBy="confirm-title"
     describedBy="confirm-message"
     panelClass="ui-confirm-dialog__panel"
     [closeOnBackdrop]="false"
-    (closed)="close(false)">
+    (closed)="close(false)"
+    (exited)="onExited()">
     <h2 id="confirm-title" class="confirm-title">{{ s.title }}</h2>
     <p id="confirm-message" class="confirm-message">{{ s.message }}</p>
     @if (s.phrase) {

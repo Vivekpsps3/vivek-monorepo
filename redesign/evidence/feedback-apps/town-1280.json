@@ -1,0 +1,262 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "h1": "Terraria-on-Sea",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "localActionVisible": [
+    {
+      "text": "Residential",
+      "visible": true,
+      "y": 117,
+      "h": 44
+    },
+    {
+      "text": "Civic",
+      "visible": true,
+      "y": 117,
+      "h": 44
+    },
+    {
+      "text": "Harbor",
+      "visible": true,
+      "y": 117,
+      "h": 44
+    },
+    {
+      "text": "Culture",
+      "visible": true,
+      "y": 117,
+      "h": 44
+    },
+    {
+      "text": "Wellness",
+      "visible": true,
+      "y": 117,
+      "h": 44
+    },
+    {
+      "text": "Garden",
+      "visible": true,
+      "y": 117,
+      "h": 44
+    },
+    {
+      "text": "Reset view",
+      "visible": true,
+      "y": 117,
+      "h": 44
+    },
+    {
+      "text": "Zoom in",
+      "visible": true,
+      "y": 526,
+      "h": 44
+    },
+    {
+      "text": "Zoom out",
+      "visible": true,
+      "y": 526,
+      "h": 44
+    },
+    {
+      "text": "Town season",
+      "visible": true,
+      "y": 526,
+      "h": 44
+    },
+    {
+      "text": "Play Town sound",
+      "visible": true,
+      "y": 526,
+      "h": 44
+    },
+    {
+      "text": "HomeResidential",
+      "visible": true,
+      "y": 536,
+      "h": 52
+    },
+    {
+      "text": "TreasuryNo spending plan",
+      "visible": true,
+      "y": 536,
+      "h": 52
+    },
+    {
+      "text": "HallCivic hall",
+      "visible": true,
+      "y": 596,
+      "h": 52
+    },
+    {
+      "text": "TerminalLv 1 · Travel",
+      "visible": true,
+      "y": 596,
+      "h": 52
+    },
+    {
+      "text": "LibraryLv 2 · Media",
+      "visible": true,
+      "y": 656,
+      "h": 52
+    },
+    {
+      "text": "TheaterMovies",
+      "visible": true,
+      "y": 656,
+      "h": 52
+    },
+    {
+      "text": "Music barArtists",
+      "visible": true,
+      "y": 716,
+      "h": 52
+    },
+    {
+      "text": "ArcadeGames",
+      "visible": true,
+      "y": 716,
+      "h": 52
+    },
+    {
+      "text": "ClinicOpen",
+      "visible": true,
+      "y": 776,
+      "h": 52
+    },
+    {
+      "text": "GymOpen",
+      "visible": true,
+      "y": 776,
+      "h": 52
+    }
+  ],
+  "localActionCount": 40,
+  "uiButtons": 18,
+  "overflowX": false,
+  "dock": {
+    "y": 1222,
+    "h": 69
+  },
+  "clippedPrimary": [
+    {
+      "text": "ClinicOpen",
+      "tag": "a",
+      "cls": "action",
+      "x": 49,
+      "y": 776,
+      "w": 100,
+      "h": 52,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": false,
+      "shortTarget": false,
+      "display": "inline-flex"
+    },
+    {
+      "text": "GymOpen",
+      "tag": "a",
+      "cls": "action",
+      "x": 472,
+      "y": 776,
+      "w": 93,
+      "h": 52,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": false,
+      "shortTarget": false,
+      "display": "inline-flex"
+    }
+  ],
+  "shortTargets": [],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Terraria-on-Sea",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Today",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "24px"
+    },
+    {
+      "t": "Town",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

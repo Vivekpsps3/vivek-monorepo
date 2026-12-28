@@ -1,0 +1,176 @@
+{
+  "url": "http://127.0.0.1:4210/settings/appearance",
+  "title": "Appearance · Settings",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 2055,
+  "overflowX": false,
+  "h1": {
+    "text": "Appearance",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 787,
+    "bottom": 844,
+    "h": 57,
+    "label": "Phone"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 7,
+  "uiBtnCount": 7,
+  "cuts": 0,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "",
+      "text": "Appearance",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "ui-card__title",
+      "text": "Town appearance",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "650",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "ui-card__title",
+      "text": "Interface preview",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "650",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Account and security",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Preferences",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Connections",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "select",
+      "type": "select",
+      "label": "Town season",
+      "value": "automatic",
+      "empty": false,
+      "y": 292,
+      "bottom": 336,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "label": "Town sound",
+      "value": "on",
+      "empty": false,
+      "y": 297,
+      "bottom": 315,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "radio",
+      "label": "AaSystem",
+      "value": "system",
+      "empty": false,
+      "y": 688,
+      "bottom": 706,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "radio",
+      "label": "AaLight",
+      "value": "light",
+      "empty": false,
+      "y": 688,
+      "bottom": 706,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "radio",
+      "label": "AaDark",
+      "value": "dark",
+      "empty": false,
+      "y": 748,
+      "bottom": 766,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nApps\nsynthetic\nBack to Hub\n← Settings\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\n12 Mar\n12.40\nReading lamp\n18 Mar\n8.00\nZero balance\n21 Mar\n0.00\nHub\nApps\nAdd\nFind\nSections"
+}

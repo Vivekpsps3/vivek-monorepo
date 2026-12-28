@@ -108,10 +108,10 @@ async function pageClockNow(request: { frame: () => { page: () => Page } }): Pro
 /** Read the authoritative server owner subsets; recovery has no separate test name list. */
 export function syntheticRecoveryCollections(): Array<{ collection: string; schema_versions: number[] }> {
   const source = readFileSync(`${repositoryRoot()}/apps/finance/backend/services/encrypted_storage.py`, 'utf8');
-  return ['FINANCE', 'HEALTH'].flatMap(owner => {
+  return ['FINANCE', 'HEALTH', 'GARAGE'].flatMap(owner => {
     const block = source.match(new RegExp(`${owner}_OWNER_COLLECTIONS = frozenset\\(\\s*\\{([\\s\\S]*?)\\}\\s*\\)`));
     if (!block) throw new Error(`Missing ${owner} collection policy`);
-    return [...block[1].matchAll(/"([a-z_]+)"/g)].map(match => ({ collection: match[1], schema_versions: owner === 'HEALTH' ? [2] : [1, 2] }));
+    return [...block[1].matchAll(/"([a-z_]+)"/g)].map(match => ({ collection: match[1], schema_versions: owner === 'FINANCE' ? [1, 2] : [2] }));
   }).sort((a, b) => a.collection.localeCompare(b.collection));
 }
 
@@ -433,7 +433,9 @@ export async function syntheticVault(
     seedRecoveryMarkers(copies = 1, prefix = 'PRIVATE_RECOVERY_') {
       for (const { collection } of syntheticRecoveryCollections()) {
         for (let index = 0; index < copies; index++) {
-          const clientId = `recovery_${collection}${index ? `_${index + 1}` : ''}`;
+          const clientId = collection === 'garage_books'
+            ? `gar_${'A'.repeat(20)}${String(index).padStart(2, '0')}`
+            : `recovery_${collection}${index ? `_${index + 1}` : ''}`;
           const row: RecordRow = { collection, client_id: clientId, ciphertext_b64: '', schema_version: index && collection === 'transactions' ? 1 : 2, key_version: 1, revision: 1, updated_at: new Date().toISOString() };
           const dedupe = collection === 'transactions' ? { dedupe_key: `PRIVATE_DEDUPE_${clientId}` } : {};
           row.ciphertext_b64 = encrypt({ marker: `${prefix}${collection}`, id: index + 1, nested: { synthetic: true, value: index + 0.25 }, ...dedupe }, row);

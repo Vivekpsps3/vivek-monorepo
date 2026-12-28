@@ -1,0 +1,144 @@
+{
+  "review": "STRICT-APPS-2026-12-26-c",
+  "capturedAt": "2026-12-26T03:26:00Z",
+  "worktree": "/home/vivek/Deployments/vivek-visual-redesign",
+  "ui": "http://127.0.0.1:4210",
+  "api": "http://127.0.0.1:8000",
+  "timezone": "UTC",
+  "hostDate": "2026-12-26",
+  "townToday": "2026-10-29",
+  "seedApplied": true,
+  "seedReason": "/api/auth/me returned 401 Session expired during the review; POST /e2e/reset?seed=town-rich restored the disposable fixture.",
+  "vault": "unlocked with Synthetic finance test passphrase for judged Finance frames",
+  "liveFigures": {
+    "financeNetWorth": "$0.00",
+    "holdings": "$0.00",
+    "otherAssets": "$0.00",
+    "debts": "$0.00",
+    "health": "No weight yet.",
+    "townHabits": "4 of 6",
+    "travelUpcoming": 0,
+    "mediaSaved": 180,
+    "mediaInProgress": 0
+  },
+  "verdict": "FAIL",
+  "hubSettle": {
+    "desktopMs": 346,
+    "phoneColdSamples": [
+      { "t": 144, "h1": "Checking dates…" },
+      { "t": 330, "h1": "Thursday, October 29" }
+    ]
+  },
+  "financePublished": true,
+  "confirmedDefects": [
+    {
+      "id": "C1",
+      "screen": "Finance Home",
+      "claim": "Home publishes December / Dec 26 / 2026-12-01–2026-12-31 while Town today is 2026-10-29.",
+      "evidence": ["strict-c-finance-1280.png", "strict-c-finance-390.png", "strict-c-probe.json"]
+    },
+    {
+      "id": "C2",
+      "screen": "Finance Home",
+      "claim": "From and Through show native dates only; no resolved civil day.",
+      "evidence": ["strict-c-finance-1280.png", "strict-c-probe.json"]
+    },
+    {
+      "id": "C3",
+      "screen": "Hub",
+      "claim": "Check in then Undo restores 4 of 6, but longest streak stays 5 days.",
+      "evidence": ["strict-c-hub-checkin-1280.png", "strict-c-hub-after-undo-1280.png"]
+    },
+    {
+      "id": "C4",
+      "screen": "Hub 1280",
+      "claim": "Town teaser line Lv 10 · Max is sheared at the 800px frame (y=796, bottom=820).",
+      "evidence": ["strict-c-hub-1280.png", "strict-c-hubtown.json"]
+    },
+    {
+      "id": "C5",
+      "screen": "Hub 390",
+      "claim": "Plan a trip sits on the dock (y=783, bottom=827, dockTop=787).",
+      "evidence": ["strict-c-hub-390.png", "strict-c-recapture.json"]
+    },
+    {
+      "id": "C6",
+      "screen": "Travel 1280",
+      "claim": "Show all 21 past trips is sheared at the frame (y=772, bottom=816).",
+      "evidence": ["strict-c-travel-1280.png", "strict-c-live.json"]
+    },
+    {
+      "id": "C7",
+      "screen": "Travel 390",
+      "claim": "First view opens on Oct 12 and Nov 5; desktop opens on Apr 15.",
+      "evidence": ["strict-c-travel-390.png", "strict-c-travel-1280.png"]
+    },
+    {
+      "id": "C8",
+      "screen": "Travel",
+      "claim": "Relative ages follow 26 December (Apr 15 = 255 days ago), not Town today.",
+      "evidence": ["strict-c-travel-1280.png", "strict-c-travel-390.png"]
+    },
+    {
+      "id": "C9",
+      "screen": "Travel Plan 390",
+      "claim": "On open, Return date is covered by Save trip / Save draft / Cancel.",
+      "evidence": ["strict-c-plan-open-390.png", "strict-c-recapture.json"]
+    },
+    {
+      "id": "C10",
+      "screen": "Town 1280",
+      "claim": "Music bar and Arcade rows shear at the frame (y=787, bottom=832).",
+      "evidence": ["strict-c-town-1280.png", "strict-c-recapture.json"]
+    },
+    {
+      "id": "C11",
+      "screen": "Town 390",
+      "claim": "Clinic and Gym sit on the dock (y=787, bottom=831, dockTop=787).",
+      "evidence": ["strict-c-town-390.png", "strict-c-hubtown.json"]
+    },
+    {
+      "id": "C12",
+      "screen": "Pixels Year 1280",
+      "claim": "Open Town check-in and the colour legend shear at the frame (y=795 / 793).",
+      "evidence": ["strict-c-pixels-1280.png", "strict-c-finish.json"]
+    },
+    {
+      "id": "C13",
+      "screen": "Media Library",
+      "claim": "Cover spines fracture titles as Synthe / tic book.",
+      "evidence": ["strict-c-media-library-1280.png", "strict-c-media-library-390.png"]
+    },
+    {
+      "id": "C14",
+      "screen": "Login",
+      "claim": "Skip to content appears on first Tab, but Enter leaves /auth/login for /#login-main public home.",
+      "evidence": ["strict-c-login-skip-1280.png", "strict-c-login-skip-enter-1280.png", "strict-c-recapture.json"]
+    },
+    {
+      "id": "C15",
+      "screen": "Login 1280",
+      "claim": "Sign-in is a two-column 880px layout. The form panel is 400px; the view is not a 400px reading column.",
+      "evidence": ["strict-c-login-1280.png", "strict-c-finish.json"]
+    }
+  ],
+  "held": [
+    "Hub settles on Thursday, October 29 with shoreline 64px, cut 10×11 under 29 Thu, and Open in Pixels to 2026-10-28.",
+    "Hub Check in posts and shows Undo.",
+    "Finance Home publishes $0.00 and the holdings + assets − debts equation, quote date none, Refresh prices.",
+    "Finance 390 inspector Previous day / Next day / No posted rows sit above dockTop 787.",
+    "Finance 390 section tabs occupy two rows; Calendar is fully on canvas.",
+    "Travel Plan opens with Destination city and dates ready to type.",
+    "Travel Plan shows Thu, Oct 29 and Mon, Nov 2 beside the native dates, and one range line Oct 29 – Nov 2 · 4 nights.",
+    "Media Now shows a visible Now heading. Empty in-progress copy is honest.",
+    "Media Library heading is visible. 1280 last fully visible row Synthetic book 177 clears the frame.",
+    "Media detail offers half-point ratings 0–10 step 0.5. Selecting 0.5 sets aria-checked true. Save changes stays in the 1280 and 390 first viewports.",
+    "Town map is a readable district crop (1280 856×300, 390 366×176). Phone shows 4 of 6 checked and the next habit.",
+    "Clinic leads with Add weight, Weight, Measured on 2026-10-29, Thursday 29 October 2026, Pounds/Kilograms, No weight yet. Phone Save and Cancel stay visible. Explore room and Clinic records clear the dock.",
+    "Pixels Year 1280 places the year field beside Thu, Oct 29, 2026. Phone shows year orientation, then October with 49×52 day targets and day 29 selected.",
+    "Settings index shows current values. 390 Notes bottom 773 clears dockTop 787.",
+    "Login first Tab focuses Skip to content and reveals it at y=8 with a 2px action outline.",
+    "Phone account menu includes Lock.",
+    "Native .btn count on measured private screens and login was 0."
+  ]
+}

@@ -59,4 +59,25 @@ describe('SecretsComponent', () => {
     expect(component.decryptError).toContain('Decryption failed');
     expect(component.isDecrypting).toBeFalse();
   });
+
+  it('clears the message, ciphertext, and recovered text', async () => {
+    component.message = 'Clear this message';
+    await component.encryptMessage();
+    await component.decryptMessage();
+    component.clearDemo();
+    expect(component.message).toBe('');
+    expect(component.encryptedData).toBeNull();
+    expect(component.decryptedMessage).toBe('');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Ciphertext and the recovered message appear here');
+  });
+
+  it('keeps browser-only copy, two columns, and Clear', () => {
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain('Browser-only key exchange');
+    expect(root.querySelector('.demo-board')).toBeTruthy();
+    expect(root.textContent).toContain('Clear');
+    expect(root.querySelector('.demo-waiting')?.textContent).toContain('Waiting for a message');
+    expect(root.querySelector('.soundings-cut svg')).toBeTruthy();
+  });
 });

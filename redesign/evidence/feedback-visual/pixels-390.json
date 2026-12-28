@@ -1,0 +1,178 @@
+{
+  "url": "http://127.0.0.1:4210/pixels",
+  "title": "Pixels",
+  "h1": "Pixels",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Pixels"
+  },
+  "text": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work\nHub\nApps\nAdd\nFind\nSections",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "dockCovered": [
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "toastCovered": [],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

@@ -9,13 +9,12 @@
 .ui-card {
   background: var(--card-bg);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-control);
   padding: var(--space-6);
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color var(--motion-hover) var(--ease-settle),
+    background-color var(--motion-hover) var(--ease-settle);
   position: relative;
 }
 
@@ -73,4 +72,14 @@
     width: auto;
     max-width: 100%;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-card {
+    transition: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .ui-card {
+  transition: none;
 }

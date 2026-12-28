@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 64" width="390" height="64">
+  <title>Town shoreline, morning light, phone</title>
+  <rect width="390" height="64" fill="#d7e4ea"/>
+  <path d="M0 32h390v32H0z" fill="#8fb4be"/>
+  <path d="M0 38c28-2 52 2 80 0s52-3 80 0 52 2 80 0 52-2 80 0 42 1 70 0v26H0z" fill="#7aa3ae"/>
+  <path d="M0 50h390v14H0z" fill="#c4b49a"/>
+  <path d="M0 50h390" stroke="#b7a48a" stroke-width="1"/>
+  <path d="M8 46h10v6H8zm10-5h10v11H18zm10-5h12v16H28zm12-5h12v21H40z" fill="#b7a48a"/>
+  <path d="M58 30h82v22H58z" fill="#efe6d2"/>
+  <path d="M58 30h82" stroke="#8d7d66" stroke-width="1"/>
+  <path d="M82 2h32v50H82z" fill="#f7f1e4" stroke="#5c6b70" stroke-width="1.4"/>
+  <path d="M87 6h22v42H87z" fill="#f3c48a"/>
+  <path d="M98 6v42M87 18h22M87 30h22M87 42h22" stroke="#fff6e4" stroke-width="1.2"/>
+  <path d="M82 2h32" stroke="#5c6b70" stroke-width="1.6"/>
+  <path d="M146 36h12l6-14 6 14h10l7-16 7 16h12l6-13 6 13h12l7-15 7 15h16v16H146z" fill="#d9cbb3"/>
+  <path d="M154 40h22v10h-22zm40 0h28v10h-28z" fill="#cfc0a6"/>
+  <path d="M248 10h3.6v42h-3.6zm28 0h3.6v42h-3.6z" fill="#4d5c62"/>
+  <path d="M240 12h20l-10-10zm28 0h20l-10-10z" fill="#182935"/>
+  <path d="M251.6 20h28" stroke="#4d5c62" stroke-width="1.6"/>
+  <path d="M251.6 27h28" stroke="#4d5c62" stroke-width="1.2"/>
+  <path d="M312 51h30l-6 8h-18z" fill="#a34221"/>
+  <path d="M321 44h12v7h-12z" fill="#efe6d2"/>
+  <path d="M327 40v4" stroke="#5c6b70" stroke-width="1.2"/>
+  <path d="M306 56c8 1 20 1 30 0" stroke="#7aa3ae" stroke-width="1.2"/>
+  <path d="M358 46h12v8h-12zm12-6h14v14h-14z" fill="#b7a48a"/>
+</svg>

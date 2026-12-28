@@ -1,0 +1,429 @@
+{
+  "startedAt": "2026-12-28T00:56:50.506Z",
+  "display": "",
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-e-wagon-schedule-rows-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:51.874Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-wagon-history-rows-scrolled-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g&tab=history",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:52.179Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-hatch-schedule-rows-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:52.671Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-hatch-history-rows-scrolled-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg&tab=history",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:52.979Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-hatch-acquired-facts-scrolled-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:53.414Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-hatch-history-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg&tab=history",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:54.439Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-hatch-history-last-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg&tab=history",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:54.886Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-keyboard-probe-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:55.205Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-archive-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:56.365Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-archive-date-civil-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:56.749Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-archived-hatch-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:57.913Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-archived-hatch-delete-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:58.192Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-delete-wrong-phrase-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:58.882Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-restore-preview-hatch-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:56:59.447Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-restored-hatch-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:00.612Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-probe-meter-gap-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_ols9AuFjT7SgnHhQ1QGPPA",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:06.665Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-probe-archived-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_ols9AuFjT7SgnHhQ1QGPPA",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:08.131Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-after-permanent-delete-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:09.552Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-no-active-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:12.719Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-archived-list-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:13.225Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-restore-first-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:13.813Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-restore-first-from-archived-view-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:14.978Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-restore-last-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:15.945Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-restore-last-from-archived-view-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:17.110Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-final-cleanup-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:17.434Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-end-hatch-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:17.712Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-e-end-register-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-28T00:57:18.058Z"
+    }
+  ],
+  "rows": {
+    "scheduleScroll-wagon": {
+      "text": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.\n\nSource reading Monday, Dec 28.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+      "iso": []
+    },
+    "historyScroll-wagon": {
+      "text": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\nMonday, Dec 28\n\nReading · 12,450 mi\n\nSaturday, Dec 12\n\nReading · 12,449 mi\n\nTuesday, Sep 1\n\nReading · 12,448 mi",
+      "titles": [
+        "Monday, Dec 28",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1"
+      ],
+      "iso": []
+    },
+    "scheduleScroll-hatch": {
+      "text": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "iso": []
+    },
+    "historyScroll-hatch": {
+      "text": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 37,000 mi\n\nTuesday, Sep 1\n\nReading · 1.610 km\n\nMonday, Aug 31\n\nReading · 1 mi",
+      "titles": [
+        "Saturday, Dec 12",
+        "Saturday, Dec 12",
+        "Tuesday, Sep 1",
+        "Monday, Aug 31"
+      ],
+      "iso": []
+    },
+    "hatchFacts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN",
+    "hatchHistory390": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\nSaturday, Dec 12\n\nReading · 42,180 mi\n\nSaturday, Dec 12\n\nReading · 37,000 mi\n\nTuesday, Sep 1\n\nReading · 1.610 km\n\nMonday, Aug 31\n\nReading · 1 mi",
+    "hatchHistoryLast390": {
+      "lastText": "Monday, Aug 31 Reading · 1 mi",
+      "lastBottom": 408.52,
+      "dockTop": 787,
+      "clears": true
+    },
+    "keyboardProbe": {
+      "visualViewportHeight": 844,
+      "innerHeight": 844,
+      "keyboardInset": "0px",
+      "active": "garage-reading-value",
+      "display": ""
+    },
+    "keyboardFormDates": [
+      {
+        "id": "garage-reading-date",
+        "value": "2026-12-28",
+        "hint": "Monday, Dec 28"
+      }
+    ],
+    "archivePreview": {
+      "text": "Archive\n\nThese reminders will leave the active schedule. History stays in the book.\n\nTire rotation\nArchive date\n(required)\n\nMonday, Dec 28\n\nConfirm archive\nKeep active",
+      "dateInputs": 1,
+      "archiveOnValue": "2026-12-28",
+      "dateFields": [
+        {
+          "id": "garage-archive-on",
+          "value": "2026-12-28",
+          "hint": "Monday, Dec 28"
+        }
+      ],
+      "pending": [
+        "Tire rotation"
+      ]
+    },
+    "archiveDateChanged": {
+      "value": "2026-12-20",
+      "dateFields": [
+        {
+          "id": "garage-archive-on",
+          "value": "2026-12-20",
+          "hint": "Sunday, Dec 20"
+        }
+      ],
+      "text": "Archive\n\nThese reminders will leave the active schedule. History stays in the book.\n\nTire rotation\nArchive date\n(required)\n\nSunday, Dec 20\n\nConfirm archive\nKeep active"
+    },
+    "afterArchiveHatch": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on Sunday, Dec 20. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\n37,000 mi\n\nSaturday, Dec 12\n\nShow all 4 readings\nArchived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it\n(required)\n\n4 readings, 0 visits, and 1 reminder will be removed. Permanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+      "archivedNotice": [
+        "Archived on Sunday, Dec 20. History is read-only."
+      ],
+      "editCount": 0,
+      "logService": 0,
+      "updateReading": 0
+    },
+    "deleteUi": {
+      "archiveText": "Archived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it\n(required)\n\n4 readings, 0 visits, and 1 reminder will be removed. Permanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+      "phrase": 1,
+      "remove": 1,
+      "hasReadingCount": true,
+      "hasVisitCount": true,
+      "hasReminderCount": true,
+      "suggestsBackup": true,
+      "iso": []
+    },
+    "deleteWrongPhrase": {
+      "error": [
+        "Type the vehicle name to remove it permanently.",
+        "Type the vehicle name to remove it permanently.",
+        ""
+      ],
+      "stillThere": "Strict G03 hatch"
+    },
+    "restorePreviewHatch": {
+      "text": "Archived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nConfirm restore\nKeep archived\nType the vehicle name to remove it\n(required)\n\n4 readings, 0 visits, and 1 reminder will be removed. Permanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently\n\nType the vehicle name to remove it permanently."
+    },
+    "afterRestoreHatch": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle",
+      "logService": 1
+    },
+    "probeReplacementForm": {
+      "dateFields": [
+        {
+          "id": "garage-replace-date",
+          "value": "2026-12-20",
+          "hint": "Sunday, Dec 20"
+        }
+      ],
+      "formText": "Record meter replacement\n\nStrict G03 delete probe\n\nLast reading 100 mi on Saturday, Dec 12. Shown as context only.\n\nReplacement date\n(required)\n\nSunday, Dec 20\n\nPrevious closing reading (optional)\n\nLeave blank if the old meter’s last gauge is unknown\n\nClosing unit (optional)\nMiles\nKilometres\n\nNew opening reading\n(required)\n\nOpening unit\n(required)\nMiles\nKilometres\n\nCancel\nSave replacement"
+    },
+    "probeReplacementGap": {
+      "body": "Garage\n\n3 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nStrict G03 delete probe\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict G03 delete probe\nOverview\nSchedule\nHistory\nOdometer\n\nSunday, Dec 20\n\n10 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance stays unknown across the meter gap.\n\nMeter replaced on Sunday, Dec 20. Continuity stays unknown until a closing reading is supplied.\n\nAdd closing reading\nReverse replacement\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nReadings\n\n10 mi\n\nSunday, Dec 20\n\nEdit\nRemove\n\n100 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 5,100 mi, 5,090 mi remaining, 166 days remaining.\n\nLatest visit Saturday, Dec 12 · Tire rotation\n\nAdd reminder\nArchive\nArchive vehicle",
+      "gap": [
+        "Meter replaced on Sunday, Dec 20. Continuity stays unknown until a closing reading is supplied."
+      ],
+      "iso": []
+    },
+    "probeBeforeArchive": {
+      "readings": [
+        "10 mi",
+        "100 mi"
+      ],
+      "body": "Garage\n\n3 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nStrict G03 delete probe\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict G03 delete probe\nOverview\nSchedule\nHistory\nOdometer\n\nSunday, Dec 20\n\n10 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance stays unknown across the meter gap.\n\nMeter replaced on Sunday, Dec 20. Continuity stays unknown until a closing reading is supplied.\n\nAdd closing reading\nReverse replacement\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nReadings\n\n10 mi\n\nSunday, Dec 20\n\nEdit\nRemove\n\n100 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Saturday, Jun 12, 2027, at 5,100 mi, 5,090 mi remaining, 166 days remaining.\n\nLatest visit Saturday, Dec 12 · Tire rotation\n\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "probeArchived": {
+      "notice": [
+        "Meter replaced on Sunday, Dec 20. Continuity stays unknown until a closing reading is supplied.",
+        "Archived on Sunday, Dec 20. History is read-only."
+      ],
+      "archiveText": "Archived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due Saturday, Jun 12, 2027, at 5,100 mi, 5,090 mi remaining, 166 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it\n(required)\n\n4 readings, 1 visit, and 1 reminder will be removed. Permanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+      "hasReadingCount": true,
+      "hasVisitCount": true,
+      "hasReminderCount": true,
+      "suggestsBackup": true
+    },
+    "afterPermanentDelete": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nChoose a vehicle.",
+      "probeGone": true,
+      "links": [
+        {
+          "href": "/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+          "name": "Strict G03 hatch",
+          "meta": "Miles · USD · UTC · Tire rotation"
+        },
+        {
+          "href": "/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+          "name": "Synthetic wagon",
+          "meta": "Miles · USD · UTC · Tire rotation"
+        }
+      ]
+    },
+    "lastActiveEmpty": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\n\nNo active vehicles remain.\n\nView archived",
+      "viewArchivedCount": 1,
+      "viewArchivedButtons": [
+        {
+          "text": "View archived",
+          "className": "ui-btn ui-btn--md ui-btn--secondary"
+        }
+      ],
+      "addVehicle": 1
+    },
+    "afterViewArchived": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nArchived vehicles\nView active\nSynthetic wagon\nMiles · USD · UTC · Archived Monday, Dec 28\nStrict G03 hatch\nMiles · USD · UTC · Archived Monday, Dec 28\n\nChoose a vehicle.",
+      "links": [
+        {
+          "href": "/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+          "name": "Synthetic wagon",
+          "meta": "Miles · USD · UTC · Archived Monday, Dec 28"
+        },
+        {
+          "href": "/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+          "name": "Strict G03 hatch",
+          "meta": "Miles · USD · UTC · Archived Monday, Dec 28"
+        }
+      ],
+      "iso": []
+    },
+    "restoreFirstPreview": "Archived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.\n\nConfirm restore\nKeep archived\nType the vehicle name to remove it\n(required)\n\n3 readings, 0 visits, and 2 reminders will be removed. Permanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+    "restoreFirstFromArchivedView": {
+      "name": "Synthetic wagon",
+      "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+      "unreadable": false
+    },
+    "beforeLastRestore": {
+      "remaining": [
+        "Strict G03 hatch"
+      ],
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nArchived vehicles\nAll vehicles\nView active\nStrict G03 hatch\nMiles · USD · UTC · Archived Monday, Dec 28\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nMonday, Dec 28\n\n12,450 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,450 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nReadings\n\n12,450 mi\n\nMonday, Dec 28\n\nEdit\nRemove\n\n12,449 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 3 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "restoreLastPreview": {
+      "text": "Archived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nConfirm restore\nKeep archived\nType the vehicle name to remove it\n(required)\n\n4 readings, 0 visits, and 1 reminder will be removed. Permanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently"
+    },
+    "restoreLastFromArchivedView": {
+      "name": "Strict G03 hatch",
+      "url": "http://127.0.0.1:4210/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nPlate\nHidden\nReveal plate\nVIN\nHidden\nReveal VIN\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle",
+      "unreadable": false,
+      "logService": 1
+    },
+    "finalRegister": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nChoose a vehicle.",
+      "links": [
+        {
+          "href": "/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+          "name": "Strict G03 hatch",
+          "meta": "Miles · USD · UTC · Tire rotation"
+        },
+        {
+          "href": "/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+          "name": "Synthetic wagon",
+          "meta": "Miles · USD · UTC · Tire rotation"
+        }
+      ],
+      "wagonActive": true,
+      "hatchActive": true,
+      "probeGone": true,
+      "title": "Garage",
+      "url": "http://127.0.0.1:4210/garage"
+    }
+  },
+  "defects": [],
+  "finishedAt": "2026-12-28T00:57:18.062Z"
+}

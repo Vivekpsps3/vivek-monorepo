@@ -1,0 +1,124 @@
+{
+  "url": "http://127.0.0.1:4210/auth/login",
+  "title": "Sign in",
+  "h1": "Sign in",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Sign in",
+    "clip": "auto",
+    "box": {
+      "w": 358,
+      "h": 32,
+      "top": 80
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Sign in",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 80,
+        "w": 358,
+        "h": 32,
+        "top": 80,
+        "bottom": 112
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut login-cut",
+      "text": "",
+      "box": {
+        "x": 37,
+        "y": 273,
+        "w": 10,
+        "h": 11,
+        "top": 273,
+        "bottom": 284
+      },
+      "parent": {
+        "tag": "form",
+        "cls": "login-form ng-untouched ng-pristine ng-valid",
+        "text": "UsernameUse your enrolled username, not your email.Vault passphrase Show Sign in"
+      },
+      "prev": null,
+      "next": {
+        "tag": "ui-input",
+        "cls": "",
+        "text": "UsernameUse your enrolled username, not your email."
+      }
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Sign in",
+      "bg": "rgb(23, 75, 179)",
+      "top": 564,
+      "bottom": 608,
+      "w": 316,
+      "h": 44
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Show password",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 449,
+      "bottom": 493,
+      "h": 44
+    },
+    {
+      "text": "Sign in",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 564,
+      "bottom": 608,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [],
+  "navLabels": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 844
+  },
+  "qty": [],
+  "mastheadText": null,
+  "lockInfo": null,
+  "yearGridBox": null,
+  "townMapBox": null,
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nAccount\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

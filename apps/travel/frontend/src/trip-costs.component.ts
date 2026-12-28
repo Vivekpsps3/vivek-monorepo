@@ -103,6 +103,7 @@ interface LinkDraft {
               }}</span>
             </li>
           </ul>
+          <div class="cost-table-wrap">
           <table class="cost-table">
             <caption class="visually-hidden">
               {{
@@ -135,6 +136,7 @@ interface LinkDraft {
               }
             </tbody>
           </table>
+          </div>
           @if (stageFor(item); as stage) {
             <dl class="cost-stages">
               <div>

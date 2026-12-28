@@ -6,14 +6,14 @@
       <a routerLink="/home" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Home</a>
       <a routerLink="/work" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Work</a>
       <a routerLink="/about" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">About</a>
-      <a href="/hub">Workspace</a>
+      <a class="vivek-nav__workspace" href="/hub">Workspace</a>
       <a routerLink="/secrets" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" aria-label="Encryption demo">Demo</a>
     </div>
     <div class="vivek-nav__end">
       <div class="vivek-nav__theme" role="group" aria-label="Color mode">
-        <button type="button" [class.on]="choice() === 'system'" [attr.aria-pressed]="choice() === 'system'" aria-label="Use the system color theme" (click)="setTheme('system')">System</button>
-        <button type="button" [class.on]="choice() === 'light'" [attr.aria-pressed]="choice() === 'light'" aria-label="Use light theme" (click)="setTheme('light')">Light</button>
-        <button type="button" [class.on]="choice() === 'dark'" [attr.aria-pressed]="choice() === 'dark'" aria-label="Use dark theme" (click)="setTheme('dark')">Dark</button>
+        <ui-button variant="ghost" size="sm" type="button" [pressed]="choice() === 'system'" ariaLabel="Use the system color theme" (clicked)="setTheme('system')">System</ui-button>
+        <ui-button variant="ghost" size="sm" type="button" [pressed]="choice() === 'light'" ariaLabel="Use light theme" (clicked)="setTheme('light')">Light</ui-button>
+        <ui-button variant="ghost" size="sm" type="button" [pressed]="choice() === 'dark'" ariaLabel="Use dark theme" (clicked)="setTheme('dark')">Dark</ui-button>
       </div>
     </div>
   </div>

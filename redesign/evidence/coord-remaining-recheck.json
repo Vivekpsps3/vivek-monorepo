@@ -1,0 +1,338 @@
+{
+  "at": "2026-12-26T03:11:06.911Z",
+  "travel1280": {
+    "cards": [
+      {
+        "text": "Jan 30 – Feb 4, 2026No destination saved.Past329 days agoSynthetic journey 15PTO",
+        "y": 264.390625,
+        "bottom": 370.640625,
+        "h": 106.25
+      },
+      {
+        "text": "Apr 15 – 20, 2026No destination saved.Past254 days agoSynthetic journey 16PTO of",
+        "y": 370.640625,
+        "bottom": 476.890625,
+        "h": 106.25
+      },
+      {
+        "text": "Jun 29 – Jul 4, 2026No destination saved.Past179 days agoSynthetic journey 17PTO",
+        "y": 476.890625,
+        "bottom": 583.140625,
+        "h": 106.25
+      },
+      {
+        "text": "Oct 12 – 20, 2026No destination saved.Past74 days agoSynthetic overlap or planne",
+        "y": 583.140625,
+        "bottom": 689.390625,
+        "h": 106.25
+      },
+      {
+        "text": "Oct 15 – 18, 2026No destination saved.Past71 days agoSynthetic overlap or planne",
+        "y": 689.390625,
+        "bottom": 795.640625,
+        "h": 106.25
+      },
+      {
+        "text": "Nov 5 – 10, 2026No destination saved.Past50 days agoSynthetic overlap or planned",
+        "y": 795.640625,
+        "bottom": 901.890625,
+        "h": 106.25
+      }
+    ],
+    "toggle": {
+      "text": "Show all 21 past trips",
+      "y": 901.890625,
+      "bottom": 945.890625
+    },
+    "sheared": [
+      {
+        "text": "Nov 5 – 10, 2026No destination saved.Past50 days agoSynthetic overlap or planned",
+        "y": 795.640625,
+        "bottom": 901.890625,
+        "h": 106.25
+      }
+    ],
+    "toggleSheared": false
+  },
+  "travel390": {
+    "dock": 787,
+    "cards": [
+      {
+        "text": "Oct 12 – 20, 2026No destination saved.Past74 days agoSynthetic overlap or planne",
+        "y": 264.390625,
+        "bottom": 456.3125,
+        "h": 191.921875
+      },
+      {
+        "text": "Nov 5 – 10, 2026No destination saved.Past50 days agoSynthetic overlap or planned",
+        "y": 456.3125,
+        "bottom": 648.234375,
+        "h": 191.921875
+      }
+    ],
+    "sheared": []
+  },
+  "hub1280": {
+    "h1": " Checking dates… ",
+    "titleRole": 0,
+    "checkIn": 0
+  },
+  "garage390": {
+    "dock": 787,
+    "rows": [
+      {
+        "text": "12,453 miFriday, Dec 25EditRemove",
+        "y": 500,
+        "bottom": 569,
+        "h": 69
+      },
+      {
+        "text": "12,452 miFriday, Dec 25EditRemove",
+        "y": 569,
+        "bottom": 638,
+        "h": 69
+      },
+      {
+        "text": "Tire rotationTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 6",
+        "y": 775.515625,
+        "bottom": 848.515625,
+        "h": 73
+      },
+      {
+        "text": "Tire rotationTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 6",
+        "y": 900.515625,
+        "bottom": 1125.515625,
+        "h": 225
+      },
+      {
+        "text": "Tire rotationArchived. History is kept.Restore",
+        "y": 1137.515625,
+        "bottom": 1206.515625,
+        "h": 69
+      },
+      {
+        "text": "Tire rotationArchived. History is kept.Restore",
+        "y": 1206.515625,
+        "bottom": 1275.515625,
+        "h": 69
+      }
+    ],
+    "showAll": 1,
+    "comingUp": 7,
+    "lastClear": false
+  },
+  "finance1280": {
+    "net": null,
+    "h1": " Home "
+  },
+  "finance390": {
+    "dock": 787,
+    "calBox": {
+      "y": 104,
+      "bottom": 148,
+      "left": 16,
+      "right": 123.21875,
+      "text": "Calendar"
+    },
+    "calendarFullyVisible": true
+  },
+  "town1280": {
+    "today": [
+      {
+        "text": "Synthetic habit 0Forge4-day streakUndo",
+        "y": 190,
+        "bottom": 275,
+        "h": 85
+      },
+      {
+        "text": "Synthetic habit 1Garden4-day streakCheck in",
+        "y": 275,
+        "bottom": 361,
+        "h": 86
+      },
+      {
+        "text": "Synthetic habit 2Cottage3-day streakUndo",
+        "y": 361,
+        "bottom": 447,
+        "h": 86
+      },
+      {
+        "text": "Synthetic habit 3Forge4-day streakUndo",
+        "y": 447,
+        "bottom": 533,
+        "h": 86
+      },
+      {
+        "text": "Synthetic habit 4Garden4-day streakCheck in",
+        "y": 533,
+        "bottom": 619,
+        "h": 86
+      },
+      {
+        "text": "Synthetic habit 5Cottage3-day streakUndo",
+        "y": 619,
+        "bottom": 705,
+        "h": 86
+      }
+    ],
+    "sheared": []
+  },
+  "town390": {
+    "dock": 787,
+    "map": {
+      "w": 20,
+      "h": 20,
+      "y": 16,
+      "bottom": 36
+    },
+    "buildings": [
+      {
+        "text": "HallCivic hall",
+        "y": 631,
+        "bottom": 675,
+        "h": 44
+      },
+      {
+        "text": "TerminalLv 1 · Travel",
+        "y": 631,
+        "bottom": 675,
+        "h": 44
+      },
+      {
+        "text": "LibraryLv 2 · Media",
+        "y": 683,
+        "bottom": 727,
+        "h": 44
+      },
+      {
+        "text": "TheaterMovies",
+        "y": 683,
+        "bottom": 727,
+        "h": 44
+      },
+      {
+        "text": "Music barArtists",
+        "y": 735,
+        "bottom": 779,
+        "h": 44
+      },
+      {
+        "text": "ArcadeGames",
+        "y": 735,
+        "bottom": 779,
+        "h": 44
+      },
+      {
+        "text": "ClinicHealth locked",
+        "y": 787,
+        "bottom": 831,
+        "h": 44
+      },
+      {
+        "text": "GymHealth locked",
+        "y": 787,
+        "bottom": 831,
+        "h": 44
+      },
+      {
+        "text": "Library globeculture",
+        "y": 1099,
+        "bottom": 1143,
+        "h": 44
+      },
+      {
+        "text": "Theater light boothculture",
+        "y": 1099,
+        "bottom": 1143,
+        "h": 44
+      },
+      {
+        "text": "Music muralculture",
+        "y": 1151,
+        "bottom": 1195,
+        "h": 44
+      },
+      {
+        "text": "Gym chalkboardwellness",
+        "y": 1151,
+        "bottom": 1195,
+        "h": 44
+      },
+      {
+        "text": "Clinic gardenwellness",
+        "y": 1203,
+        "bottom": 1247,
+        "h": 44
+      },
+      {
+        "text": "Hall sundialcivic",
+        "y": 1203,
+        "bottom": 1247,
+        "h": 44
+      },
+      {
+        "text": "Arcade signculture",
+        "y": 1307,
+        "bottom": 1351,
+        "h": 44
+      },
+      {
+        "text": "Visit the Hall",
+        "y": 1273.5,
+        "bottom": 1317.5,
+        "h": 44
+      }
+    ],
+    "sheared": []
+  },
+  "pixels390": {
+    "dock": 787,
+    "year": {
+      "w": 366,
+      "h": 1408.1875,
+      "y": 158
+    },
+    "h1": "Pixels"
+  },
+  "pixels1280": {
+    "sheared": []
+  },
+  "clinic390": {
+    "url": "http://127.0.0.1:4210/town/health",
+    "dock": null,
+    "h1": null,
+    "sheared": []
+  },
+  "settings390": {
+    "dock": 787,
+    "masthead": "V\nSettings\nsynthetic",
+    "sheared": []
+  },
+  "mediaNow1280": {
+    "h1": " Now ",
+    "cut": 0
+  },
+  "mediaLibrary1280": {
+    "h1": " Library ",
+    "sheared": [
+      {
+        "text": "SSynthetic book 177 book Synthetic book 177 Completed",
+        "y": 688,
+        "bottom": 821,
+        "h": 133
+      },
+      {
+        "text": "SSynthetic book 177",
+        "y": 700,
+        "bottom": 808,
+        "h": 108
+      }
+    ]
+  },
+  "mediaDetail390": {
+    "dock": 787,
+    "radios": 21,
+    "sheared": [],
+    "save": 1
+  }
+}

@@ -1,6 +1,6 @@
 import { Component,Input } from '@angular/core';
 import { ComponentFixture,TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { ChartsComponent } from '../charts/charts.component';
 import {
@@ -71,6 +71,76 @@ describe('Dashboard', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Income and spending, counted once');
     expect(fixture.nativeElement.textContent).not.toContain('Current net worth');
     expect(fixture.nativeElement.textContent).not.toContain('Source dates');
+    expect(fixture.nativeElement.textContent).toContain('Where did the month go?');
+    expect(fixture.nativeElement.textContent).toContain('Balances are not derived from these flows.');
+    fixture.destroy();
+  });
+
+  it('states the net worth equation beside today’s balance sheet', async () => {
+    const host = await renderHome({
+      netWorth: { total: 4200, portfolio: 0, other_assets: 4200, liabilities: 0 },
+      assets: [{ id: 1, name: 'Checking', category: 'cash', current_value: 4200, as_of_date: '2026-10-22' }],
+      transactions: [],
+    });
+    expect(host.textContent).toContain('Today’s balance sheet');
+    expect(host.textContent).toContain('Manual assets plus available portfolio value, less liabilities.');
+    expect(host.textContent).toContain('holdings');
+    expect(host.querySelector('.home-asof')?.textContent).toContain('Quote date');
+    expect(host.textContent).toContain('Refresh prices');
+    expect(host.querySelector('.first-steps')).toBeNull();
+    expect(host.querySelector('.first-steps__reveal')?.textContent).toContain('First steps');
+    expect(host.querySelector('h1, .ui-page-header__title')?.textContent).toContain('Home');
+    expect(host.textContent).toContain('Where did the month go?');
+    expect(host.textContent).toContain('Close month');
+    const overview = host.querySelector('.home-overview');
+    const notice = host.querySelector('.price-notice');
+    if (notice) {
+      expect(overview!.compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+
+  it('opens the close-month walk from Home without writing a second ledger', async () => {
+    const finance = {
+      netWorth$: of({ total: 4200, portfolio: 0, other_assets: 4200, liabilities: 0 }),
+      cashflowSummary$: of({ total_income: 0, total_expenses: 0, net_cashflow: 0, income_occurrences: [] }),
+      holdings$: of([]),
+      dashboardTransactions$: of([]),
+      assets$: of([{ id: 1, name: 'Checking', category: 'cash', current_value: 4200, as_of_date: '2026-01-01' }]),
+      liabilities$: of([]),
+      fixedExpenses$: of([]),
+      jobIncomes$: of([]),
+      subscriptions$: of([]),
+      loadDashboard: jasmine.createSpy('loadDashboard').and.returnValue(of([])),
+      getLiabilities: jasmine.createSpy('getLiabilities').and.returnValue(of([])),
+    } as unknown as FinanceService;
+    await TestBed.configureTestingModule({
+      imports: [DashboardComponent],
+      providers: [
+        { provide: FinanceService, useValue: finance },
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { queryParamMap: of(convertToParamMap({ close: '1' })) } },
+      ],
+    }).overrideComponent(DashboardComponent, {
+      remove: { imports: [ChartsComponent] },
+      add: { imports: [DashboardChartsStubComponent] },
+    }).compileComponents();
+    const fixture: ComponentFixture<DashboardComponent> = TestBed.createComponent(DashboardComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const host = fixture.nativeElement as HTMLElement;
+    expect(host.textContent).toContain('Close month');
+    expect(host.querySelector('.dashboard')?.classList.contains('is-closing')).toBeTrue();
+    const walk = host.querySelector('app-close-month');
+    const overview = host.querySelector('.home-overview');
+    expect(walk).not.toBeNull();
+    expect(overview).not.toBeNull();
+    expect(walk!.compareDocumentPosition(overview!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(host.textContent).toContain('Nothing here writes a second ledger.');
+    expect(host.textContent).toContain('dated balance snapshot waits until recovery can store one');
+    expect(host.textContent).toContain('Stale balances');
+    expect(host.textContent).toContain('Checking');
+    expect(host.textContent).not.toContain('Where did the month go?');
     fixture.destroy();
   });
 
@@ -86,6 +156,11 @@ describe('Dashboard', () => {
     ]);
     expect(links[2].textContent).toContain('Import card activity');
     expect(host.querySelector('.first-steps__progress')?.textContent).toContain('0 of 4 done');
+    expect(host.querySelector('.home-tile--balance')).not.toBeNull();
+    expect(host.textContent).toContain('Today’s balance sheet');
+    expect(host.textContent).toContain('Net worth');
+    expect(host.querySelector('.home-asof')?.textContent).toContain('Quote date: none');
+    expect(host.textContent).toContain('Refresh prices');
   });
 
   it('keeps a dated manual add distinct from import on a vault with records', async () => {
@@ -94,14 +169,19 @@ describe('Dashboard', () => {
       assets: [{ id: 1, name: 'Checking', category: 'cash', current_value: 4200, as_of_date: '2026-10-22' }],
       transactions: [],
     });
+    expect(host.querySelector('.first-steps')).toBeNull();
+    expect(host.querySelector('.first-steps__reveal')).not.toBeNull();
+    const balance = host.querySelector('.home-tile--balance');
+    const reveal = host.querySelector('.first-steps__reveal');
+    expect(balance).not.toBeNull();
+    expect(reveal).not.toBeNull();
+    expect(balance!.compareDocumentPosition(reveal!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    (reveal as HTMLButtonElement).click();
+    await Promise.resolve();
+    renderedHome?.detectChanges();
     expect(host.querySelector('.first-steps__progress')?.textContent).toContain('1 of 4 done');
     expect(host.querySelectorAll('.first-steps li')).toHaveSize(4);
     expect(host.querySelectorAll('.first-steps li.done')).toHaveSize(1);
-    const balance = host.querySelector('.home-tile--balance');
-    const steps = host.querySelector('.first-steps');
-    expect(balance).not.toBeNull();
-    expect(steps).not.toBeNull();
-    expect(balance!.compareDocumentPosition(steps!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const activity = [...host.querySelectorAll('.first-steps a')].find(link => link.textContent?.includes('Import card activity')) as HTMLAnchorElement;
     expect(activity.getAttribute('href')).toBe('/finance/imports?start=bank');
     const manual = host.querySelector('.home-tile--activity a') as HTMLAnchorElement;
@@ -111,7 +191,38 @@ describe('Dashboard', () => {
     expect(manual.getAttribute('href')).not.toContain('imports');
   });
 
+  it('draws a date-aligned month plot from posted rows and keeps balances independent', async () => {
+    const host = await renderHome({
+      netWorth: { total: 4200, portfolio: 0, other_assets: 4200, liabilities: 0 },
+      assets: [{ id: 1, name: 'Checking', category: 'cash', current_value: 4200, as_of_date: '2026-10-22' }],
+      transactions: [
+        { id: 1, date: new Date().toISOString().slice(0, 8) + '02', type: 'expense', category: 'Food', amount: 9.5, description: 'Harbor Ferry', kind: 'purchase' },
+      ],
+    });
+    expect(host.textContent).toContain('Where did the month go?');
+    expect(host.textContent).toContain('Balances are not derived from these flows.');
+    const plotDays = host.querySelectorAll('button.month-plot__day');
+    expect(plotDays.length).toBeGreaterThan(6);
+    expect(host.querySelectorAll('button.month-plot__day.is-empty').length).toBeGreaterThan(plotDays.length / 2);
+    expect(host.querySelectorAll('button.month-plot__day.in-range').length).toBe(0);
+    expect(host.querySelectorAll('.month-plot__table--days tbody tr').length).toBeLessThan(plotDays.length);
+    expect(host.textContent).toContain('Today’s balance sheet');
+    const plot = host.querySelector('.month-plot');
+    const reveal = host.querySelector('.first-steps__reveal');
+    expect(plot).not.toBeNull();
+    expect(host.querySelector('.first-steps')).toBeNull();
+    expect(reveal).not.toBeNull();
+    expect(plot!.compareDocumentPosition(reveal!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(host.querySelector('aside.month-plot__day')).not.toBeNull();
+    const dayButton = [...host.querySelectorAll('.month-plot__table-day')]
+      .find(button => button.textContent?.includes('2')) as HTMLButtonElement | undefined;
+    dayButton?.click();
+    expect(host.textContent).toContain('Daily posted and scheduled amounts');
+  });
+
 });
+
+let renderedHome: ComponentFixture<DashboardComponent> | undefined;
 
 async function renderHome(seed: {
   netWorth: { total: number; portfolio: number; other_assets: number; liabilities: number };
@@ -139,6 +250,7 @@ async function renderHome(seed: {
     add: { imports: [DashboardChartsStubComponent] },
   }).compileComponents();
   const fixture: ComponentFixture<DashboardComponent> = TestBed.createComponent(DashboardComponent);
+  renderedHome = fixture;
   fixture.detectChanges();
   await fixture.whenStable();
   fixture.detectChanges();

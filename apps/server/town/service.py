@@ -481,6 +481,7 @@ def read_town_summary(db: Session, user_id: int, today: date, tz: str) -> dict:
         xp=town["xp"],
         level_xp_start=town["level_xp_start"],
         next_level_xp=town["next_level_xp"],
+        today=town["today"],
         today_done=full["today"]["done"],
         today_total=full["today"]["total"],
         longest_streak=longest,

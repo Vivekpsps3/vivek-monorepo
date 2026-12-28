@@ -1,0 +1,73 @@
+{
+  "url": "http://127.0.0.1:4210/auth/login",
+  "title": "Sign in",
+  "vw": 1280,
+  "vh": 800,
+  "scrollH": 1052,
+  "overflowX": false,
+  "h1": {
+    "text": "Sign in",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": null,
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 1,
+  "uiBtnCount": 1,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "",
+      "text": "Sign in",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "input",
+      "type": "text",
+      "label": "Username",
+      "value": "",
+      "empty": true,
+      "y": 663,
+      "bottom": 713,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "password",
+      "label": "Vault passphrase",
+      "value": "",
+      "empty": true,
+      "y": 785,
+      "bottom": 835,
+      "underDock": true,
+      "clipped": true
+    }
+  ],
+  "lastRows": [
+    {
+      "tag": "button",
+      "text": "Show password",
+      "y": 788,
+      "bottom": 832,
+      "h": 44,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    }
+  ],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nAccount\nThe username names this workspace account.\nSession\nSign-in opens the session. The passphrase is also the vault key.\nRecovery\nA lost passphrase cannot be reset. Encrypted records stay unreadable.\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+}

@@ -1,0 +1,2885 @@
+{
+  "capturedAt": "2026-12-26T02:45:23.512Z",
+  "seed": null,
+  "unlock-1280": {
+    "ok": true,
+    "ms": 216,
+    "url": "http://127.0.0.1:4210/finance"
+  },
+  "finance-1280": {
+    "url": "/finance",
+    "h1": "Home",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Home",
+        "y": 18,
+        "bottom": 38,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Home",
+        "y": 64,
+        "bottom": 108,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nPosted inflows sit above zero and spending below. Schedule"
+  },
+  "hub1280wait": {
+    "ms": 45246,
+    "h1": "Checking dates…",
+    "checkin": false,
+    "checking": true,
+    "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nChecking dates…\nHoldings\nTrips\nLibrary\nQuick add\n?\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth"
+  },
+  "hub-1280": {
+    "url": "/hub",
+    "h1": "Checking dates…",
+    "h1Font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif 40px 550",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Good evening, Synthetic User",
+        "y": 69,
+        "bottom": 89,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Holdings",
+        "y": 69,
+        "bottom": 113,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nChecking dates…\nHoldings\nTrips\nLibrary\nQuick add\n?\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth"
+  },
+  "town-1280": {
+    "url": "/town",
+    "h1": "Terraria-on-Sea",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lv 10 · Max",
+        "y": 83,
+        "bottom": 104,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Today",
+        "y": 142,
+        "bottom": 178,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2"
+  },
+  "clinic-1280": {
+    "url": "/town/clinic",
+    "h1": "Clinic",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Clinic",
+        "y": 18,
+        "bottom": 38,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 73,
+        "bottom": 117,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [
+      {
+        "name": "weight",
+        "placeholder": "",
+        "type": "text"
+      }
+    ],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup"
+  },
+  "pixels-1280": {
+    "url": "/pixels?year=2026&day=2026-10-29",
+    "h1": "Pixels",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Year",
+        "y": 18,
+        "bottom": 38,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Day",
+        "y": 113,
+        "bottom": 159,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this"
+  },
+  "travel-1280": {
+    "url": "/travel",
+    "h1": "Trips",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Trips",
+        "y": 18,
+        "bottom": 38,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Trips",
+        "y": 64,
+        "bottom": 108,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nPTO off\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nPTO off\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nPTO off\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nPTO off\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO"
+  },
+  "media-now-1280": {
+    "url": "/media",
+    "h1": "Now",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Now",
+        "y": 18,
+        "bottom": 38,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Now",
+        "y": 64,
+        "bottom": 108,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nNow\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit"
+  },
+  "media-library-1280": {
+    "url": "/media/library",
+    "h1": "Library",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Library",
+        "y": 18,
+        "bottom": 38,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Now",
+        "y": 64,
+        "bottom": 108,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [
+      {
+        "name": "q",
+        "placeholder": "",
+        "type": "search"
+      }
+    ],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSynthetic book 170\n\nCompleted\n\nS\nSynthetic book 169\nbook\nSynthetic book 169\n\nCompleted\n\nS\nSynthetic bo"
+  },
+  "settings-1280": {
+    "url": "/settings",
+    "h1": "Settings",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Back to Hub",
+        "y": 125,
+        "bottom": 169,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Account and security",
+        "y": 209,
+        "bottom": 242,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected"
+  },
+  "settings-appearance-1280": {
+    "url": "/settings/appearance",
+    "h1": "Appearance",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Back to Hub",
+        "y": 77,
+        "bottom": 121,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town appearance",
+        "y": 234,
+        "bottom": 263,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nBack to Hub\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\t12 Mar\t12.40\nReading lamp\t18 Mar\t8.00\nZero balance\t21 Mar\t0.00\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes"
+  },
+  "settings-notes-1280": {
+    "url": "/settings/notes",
+    "h1": "Notes",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 0,
+    "hits": [
+      {
+        "text": "Open Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Health",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Finance",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Travel",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Media",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Pixels",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Garage",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Switch apps and destinations. Current app Settings",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Search",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Lock",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "synthetic",
+        "y": 6,
+        "bottom": 50,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Back to Hub",
+        "y": 77,
+        "bottom": 121,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Not connected.",
+        "y": 205,
+        "bottom": 229,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [
+      {
+        "name": "note-path",
+        "placeholder": "",
+        "type": "text"
+      },
+      {
+        "name": "note-daily",
+        "placeholder": "",
+        "type": "text"
+      },
+      {
+        "name": "note-day",
+        "placeholder": "",
+        "type": "text"
+      }
+    ],
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nBack to Hub\nNotes\n\nNot connected.\n\nConnection\nVault directory\n\nThe directory is saved in Finance. Notes stay where they are.\n\nDaily folder\n\nYYYY-MM-DD.md files in this folder. Connect again after changing it. Empty means a filename is not a date.\n\nConnect\nDisconnect\nDate\nDate\n\nShows notes already dated on this day. A missing date does not create a note.\n\nOpen date\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes"
+  },
+  "plan-1280": {
+    "url": "/travel/plan",
+    "h1": null,
+    "h1Font": null,
+    "nativeBtn": [],
+    "dockTop": null,
+    "hits": [],
+    "emptyFields": [],
+    "body": ""
+  },
+  "unlock-390": {
+    "ok": true,
+    "ms": 223,
+    "url": "http://127.0.0.1:4210/finance"
+  },
+  "finance-390": {
+    "url": "/finance",
+    "h1": "Home",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Previous day",
+        "y": 796,
+        "bottom": 840,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Previous day",
+        "y": 796,
+        "bottom": 840,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Next day",
+        "y": 796,
+        "bottom": 840,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Next day",
+        "y": 796,
+        "bottom": 840,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "No posted rows on this day.",
+        "y": 840,
+        "bottom": 858,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nFrom\nThrough\nOpen this range in Activity\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action nam"
+  },
+  "hub-390": {
+    "url": "/hub",
+    "h1": "Thursday, October 29",
+    "h1Font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif 30px 550",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Nothing scheduled through Thursday",
+        "y": 799,
+        "bottom": 823,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Thursday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "town-390": {
+    "url": "/town",
+    "h1": "Terraria-on-Sea",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Automatic, Winter. Night. Quiet snow. Snow under the lamps.Presentation only. It",
+        "y": 795,
+        "bottom": 899,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "LibraryLv 2 · Media",
+        "y": 749,
+        "bottom": 793,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "LibraryLv 2 · Media",
+        "y": 749,
+        "bottom": 793,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "LibraryLv 2 · Media",
+        "y": 749,
+        "bottom": 793,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "TheaterMovies",
+        "y": 749,
+        "bottom": 793,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "TheaterMovies",
+        "y": 749,
+        "bottom": 793,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "TheaterMovies",
+        "y": 749,
+        "bottom": 793,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Music barArtists",
+        "y": 801,
+        "bottom": 845,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Music barArtists",
+        "y": 801,
+        "bottom": 845,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Music barArtists",
+        "y": 801,
+        "bottom": 845,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "ArcadeGames",
+        "y": 801,
+        "bottom": 845,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "ArcadeGames",
+        "y": 801,
+        "bottom": 845,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "ArcadeGames",
+        "y": 801,
+        "bottom": 845,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "clinic-390": {
+    "url": "/town/clinic",
+    "h1": "Clinic",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Explore room",
+        "y": 778,
+        "bottom": 822,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Explore room",
+        "y": 778,
+        "bottom": 822,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Clinic records",
+        "y": 778,
+        "bottom": 822,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Clinic records",
+        "y": 778,
+        "bottom": 822,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [
+      {
+        "name": "weight",
+        "placeholder": "",
+        "type": "text"
+      }
+    ],
+    "body": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "pixels-390": {
+    "url": "/pixels?year=2026&day=2026-10-29",
+    "h1": "Pixels",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Months across, days down. Use arrow keys to move, then Enter or Space to select.",
+        "y": 804,
+        "bottom": 846,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Town check-in · Synthetic habit 3",
+        "y": 774,
+        "bottom": 818,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town check-in · Synthetic habit 3",
+        "y": 774,
+        "bottom": 818,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Town check-in · Synthetic habit 5",
+        "y": 822,
+        "bottom": 866,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Town check-in · Synthetic habit 5",
+        "y": 822,
+        "bottom": 866,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nBack to year\nSun\nMon\nTue\nWed\nThu\nFri\nSat\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town ch"
+  },
+  "travel-390": {
+    "url": "/travel",
+    "h1": "Trips",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "media-now-390": {
+    "url": "/media",
+    "h1": "Now",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit\n\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "media-library-390": {
+    "url": "/media/library",
+    "h1": "Library",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "SSynthetic book 176 book Synthetic book 176 Completed",
+        "y": 779,
+        "bottom": 912,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": true
+      },
+      {
+        "text": "SSynthetic book 176",
+        "y": 791,
+        "bottom": 899,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Synthetic book 176",
+        "y": 816,
+        "bottom": 860,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Synthetic book 176",
+        "y": 816,
+        "bottom": 860,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [
+      {
+        "name": "q",
+        "placeholder": "",
+        "type": "search"
+      }
+    ],
+    "body": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSynthetic book 170\n\nCompleted\n\nS\nSynthetic book 169\nbook\nSynthetic book 169\n\nCompleted\n\nS\nSynthetic book 168\nbook\nSynthetic book 168\n\nCompleted\n\nS\nSynthetic book 167\nbook\nSynt"
+  },
+  "settings-390": {
+    "url": "/settings",
+    "h1": "Settings",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Calendar subscriptionsNone",
+        "y": 779,
+        "bottom": 840,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Calendar subscriptions",
+        "y": 779,
+        "bottom": 839,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "PhotosNot connected",
+        "y": 840,
+        "bottom": 901,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Photos",
+        "y": 840,
+        "bottom": 900,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": true
+      },
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nSettings\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "settings-appearance-390": {
+    "url": "/settings/appearance",
+    "h1": "Appearance",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [],
+    "body": "Skip to content\nV\nSettings\nsynthetic\nBack to Hub\n← Settings\nAppearance\nTown appearance\nTown season\nAutomatic\nDefault\nSpring\nSummer\nAutumn\nWinter\nTown sound\n\nAutomatic, Winter. Night. Quiet snow. Snow under the lamps.\n\nApply appearance\nDiscard preview\nSee on Town\nHow season and sound work\nColor theme\nAa\nSystem\nAa\nLight\nAa\nDark\nTown crop. Authored coast, no personal records.\nInterface preview\n\nA sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.\n\nSample field\n\nPermanent label, 44px target, work-surface fill.\n\nSample ledger\nItem\tDay\tAmount\nHarbor fare\n12 Mar\n12.40\nReading lamp\n18 Mar\n8.00\nZero balance\n21 Mar\n0.00\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "settings-notes-390": {
+    "url": "/settings/notes",
+    "h1": "Notes",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": 787,
+    "hits": [
+      {
+        "text": "Open date",
+        "y": 773,
+        "bottom": 817,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Open date",
+        "y": 773,
+        "bottom": 817,
+        "shearedDock": true,
+        "underDock": false,
+        "shearedFrame": false
+      },
+      {
+        "text": "Hub",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Apps",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Add",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Find",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      },
+      {
+        "text": "Sections",
+        "y": 788,
+        "bottom": 844,
+        "shearedDock": false,
+        "underDock": true,
+        "shearedFrame": false
+      }
+    ],
+    "emptyFields": [
+      {
+        "name": "note-path",
+        "placeholder": "",
+        "type": "text"
+      },
+      {
+        "name": "note-daily",
+        "placeholder": "",
+        "type": "text"
+      },
+      {
+        "name": "note-day",
+        "placeholder": "",
+        "type": "text"
+      }
+    ],
+    "body": "Skip to content\nV\nSettings\nsynthetic\nBack to Hub\n← Settings\nNotes\n\nNot connected.\n\nConnection\nVault directory\n\nThe directory is saved in Finance. Notes stay where they are.\n\nDaily folder\n\nYYYY-MM-DD.md files in this folder. Connect again after changing it. Empty means a filename is not a date.\n\nConnect\nDisconnect\nDate\nDate\n\nShows notes already dated on this day. A missing date does not create a note.\n\nOpen date\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "plan-390": {
+    "url": "/travel/plan",
+    "h1": null,
+    "h1Font": null,
+    "nativeBtn": [],
+    "dockTop": null,
+    "hits": [],
+    "emptyFields": [],
+    "body": ""
+  },
+  "login-1280": {
+    "url": "/auth/login",
+    "h1": "Sign in",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": null,
+    "hits": [],
+    "emptyFields": [
+      {
+        "name": "ui-input-1",
+        "placeholder": "",
+        "type": "text"
+      },
+      {
+        "name": "ui-input-2",
+        "placeholder": "",
+        "type": "password"
+      }
+    ],
+    "body": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nAccount\nThe username names this workspace account.\nSession\nSign-in opens the session. The passphrase is also the vault key.\nRecovery\nA lost passphrase cannot be reset. Encrypted records stay unreadable.\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+  },
+  "login-390": {
+    "url": "/auth/login",
+    "h1": "Sign in",
+    "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650",
+    "nativeBtn": [],
+    "dockTop": null,
+    "hits": [],
+    "emptyFields": [
+      {
+        "name": "ui-input-1",
+        "placeholder": "",
+        "type": "text"
+      },
+      {
+        "name": "ui-input-2",
+        "placeholder": "",
+        "type": "password"
+      }
+    ],
+    "body": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+  }
+}

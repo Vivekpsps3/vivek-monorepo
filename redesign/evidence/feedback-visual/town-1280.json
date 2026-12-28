@@ -1,0 +1,143 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "h1": "Terraria-on-Sea",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Terraria-on-Sea"
+  },
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "More in Town",
+    "box": {
+      "top": 1227,
+      "bottom": 1296,
+      "h": 69
+    }
+  },
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 41,
+        "y": 638,
+        "w": 854,
+        "h": 24,
+        "top": 638,
+        "bottom": 662,
+        "left": 41,
+        "right": 895
+      }
+    },
+    {
+      "text": "",
+      "box": {
+        "x": 856,
+        "y": 72,
+        "w": 400,
+        "h": 8,
+        "top": 72,
+        "bottom": 80,
+        "left": 856,
+        "right": 1256
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Music bar\nArtists",
+      "box": {
+        "x": 49,
+        "y": 776,
+        "w": 128,
+        "h": 52,
+        "top": 776,
+        "bottom": 828,
+        "left": 49,
+        "right": 177
+      }
+    },
+    {
+      "text": "Arcade\nGames",
+      "box": {
+        "x": 472,
+        "y": 776,
+        "w": 109,
+        "h": 52,
+        "top": 776,
+        "bottom": 828,
+        "left": 472,
+        "right": 581
+      }
+    }
+  ],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "",
+      "action": "Home\nResidential",
+      "actionBox": {
+        "x": 49,
+        "y": 596,
+        "w": 119,
+        "h": 52,
+        "top": 596,
+        "bottom": 648,
+        "left": 49,
+        "right": 168
+      }
+    },
+    {
+      "toast": "",
+      "action": "Treasury\nNo spending plan",
+      "actionBox": {
+        "x": 472,
+        "y": 596,
+        "w": 151,
+        "h": 52,
+        "top": 596,
+        "bottom": 648,
+        "left": 472,
+        "right": 623
+      }
+    },
+    {
+      "toast": "",
+      "action": "Hall\nCivic hall",
+      "actionBox": {
+        "x": 49,
+        "y": 656,
+        "w": 108,
+        "h": 52,
+        "top": 656,
+        "bottom": 708,
+        "left": 49,
+        "right": 157
+      }
+    },
+    {
+      "toast": "",
+      "action": "Terminal\nLv 1 · Travel",
+      "actionBox": {
+        "x": 472,
+        "y": 656,
+        "w": 123,
+        "h": 52,
+        "top": 656,
+        "bottom": 708,
+        "left": 472,
+        "right": 595
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 1280,
+  "vh": 800
+}

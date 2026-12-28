@@ -1,0 +1,57 @@
+{
+  "url": "http://127.0.0.1:4210/finance/vault/unlock?next=%2Ffinance",
+  "title": "Unlock your vault · Finance",
+  "h1": "Unlock your vault",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Unlock your vault"
+  },
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 505,
+        "y": 532,
+        "w": 270,
+        "h": 40.59375,
+        "top": 532,
+        "bottom": 572.59375
+      }
+    }
+  ],
+  "dockCovered": [],
+  "toastCovered": [],
+  "clipped": [],
+  "overflowX": false,
+  "vermilion": 1,
+  "vermilionHits": [
+    {
+      "tag": "rect",
+      "cls": "[object SVGAnimatedString]",
+      "text": ""
+    }
+  ],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Unlock your vault",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nsynthetic\nUnlock your vault\n\nSigned in as synthetic. This session is still open. Not you? Sign out\n\nFinance is locked in this browser. The vault passphrase decrypts your records here. It does not start a new session.\n\nVault passphrase\nShow\n\nYour passphrase decrypts your data in this browser. It's never sent to the server.\n\nUnlock\n\nForgot it? Nobody can reset a lost passphrase. Your encrypted data can't be recovered.",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

@@ -26,7 +26,10 @@ describe('SceneAppearanceService', () => {
     });
   });
 
-  afterEach(() => clear());
+  afterEach(() => {
+    clear();
+    document.documentElement.removeAttribute('data-motion');
+  });
 
   function setup(): SceneAppearanceService {
     return TestBed.inject(SceneAppearanceService);
@@ -135,5 +138,30 @@ describe('SceneAppearanceService', () => {
     expect(service.dirty()).toBeFalse();
     expect(service.save()).toBeFalse();
     expect(localStorage.length === 0 || Object.keys(localStorage).every(key => !key.startsWith('town.scene.v1.'))).toBeTrue();
+  });
+
+  it('publishes data-motion from the existing preference and clears it when the owner resets', () => {
+    const html = document.documentElement;
+    html.removeAttribute('data-motion');
+    const service = setup();
+    TestBed.flushEffects();
+    expect(html.getAttribute('data-motion')).toBe(service.reduced() ? 'reduce' : null);
+
+    expect(service.persist({ motion: 'reduce' })).toBeTrue();
+    TestBed.flushEffects();
+    expect(service.reduced()).toBeTrue();
+    expect(html.getAttribute('data-motion')).toBe('reduce');
+
+    user.next({ id: 8 });
+    TestBed.flushEffects();
+    expect(service.effective().motion).toBe('system');
+    expect(html.getAttribute('data-motion')).toBe(service.systemReduced() ? 'reduce' : null);
+
+    expect(service.persist({ motion: 'reduce' })).toBeTrue();
+    TestBed.flushEffects();
+    user.next(null);
+    TestBed.flushEffects();
+    expect(service.effective().motion).toBe('system');
+    expect(html.getAttribute('data-motion')).toBe(service.systemReduced() ? 'reduce' : null);
   });
 });

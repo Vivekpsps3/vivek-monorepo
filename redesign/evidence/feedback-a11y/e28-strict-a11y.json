@@ -1,0 +1,2100 @@
+{
+  "startedAt": "2026-12-28T00:51:40.643Z",
+  "display": "",
+  "textZoomMethod": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+  "errors": [],
+  "session": {
+    "status": 200,
+    "body": "{\"user\":{\"email\":\"synthetic@example.test\",\"id\":1,\"username\":\"synthetic\",\"display_name\":\"Synthetic User\",\"role\":\"user\",\"is_active\":true,\"must_change_password\":false,\"created_at\":\"2026-12-28T00:36:22.52"
+  },
+  "login390Skip": {
+    "tag": "A",
+    "className": "skip-link",
+    "text": "Skip to content",
+    "href": "/auth/login#login-main",
+    "outline": "solid 2px rgb(23, 75, 179)",
+    "outlineOffset": "2px",
+    "visible": true,
+    "box": {
+      "w": 133.21875,
+      "h": 60,
+      "x": 16,
+      "y": 8
+    }
+  },
+  "loginRequired": [
+    {
+      "id": "ui-input-1",
+      "name": "Username",
+      "required": true,
+      "nameHasRequired": false,
+      "labelText": "Username",
+      "requiredMarkOutside": null,
+      "requiredMarkHtml": null
+    },
+    {
+      "id": "ui-input-2",
+      "name": "Vault passphrase",
+      "required": true,
+      "nameHasRequired": false,
+      "labelText": "Vault passphrase",
+      "requiredMarkOutside": null,
+      "requiredMarkHtml": null
+    }
+  ],
+  "login1280Skip": {
+    "tag": "A",
+    "className": "skip-link",
+    "text": "Skip to content",
+    "href": "/auth/login#login-main",
+    "outline": "solid 2px rgb(23, 75, 179)",
+    "outlineOffset": "2px",
+    "visible": true,
+    "box": {
+      "w": 133.21875,
+      "h": 60,
+      "x": 40,
+      "y": 8
+    }
+  },
+  "unlockedUrl": "http://127.0.0.1:4210/finance",
+  "viewportMeta": "width=device-width, initial-scale=1, viewport-fit=cover",
+  "hub390Skip": {
+    "tag": "A",
+    "className": "",
+    "text": "Holdings",
+    "href": "/finance/have?t=holdings",
+    "outline": "solid 2px rgb(23, 75, 179)",
+    "outlineOffset": "2px",
+    "visible": true,
+    "box": {
+      "w": 77.125,
+      "h": 44,
+      "x": 16,
+      "y": 126.5
+    }
+  },
+  "hub390Dock": {
+    "labels": [
+      "Hub",
+      "Apps",
+      "Add",
+      "Find",
+      "Sections"
+    ],
+    "editingLabels": [],
+    "dockVisible": true,
+    "editingVisible": false,
+    "dockTop": 787,
+    "dockH": 57,
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "hub390Overflow": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowX": false,
+    "bodyScroll": 390
+  },
+  "hub390Pins": [
+    {
+      "text": "Holdings",
+      "w": 77.1,
+      "h": 44
+    },
+    {
+      "text": "Trips",
+      "w": 50.1,
+      "h": 44
+    },
+    {
+      "text": "Library",
+      "w": 65.2,
+      "h": 44
+    },
+    {
+      "text": "Holdings",
+      "w": 114,
+      "h": 44
+    },
+    {
+      "text": "Trips",
+      "w": 114,
+      "h": 44
+    },
+    {
+      "text": "Library",
+      "w": 114,
+      "h": 44
+    }
+  ],
+  "hub390Last": {
+    "name": "No investment positions yet",
+    "bottom": 543.5,
+    "top": 519.5,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Net worth",
+      "$⁠4,200.00",
+      "No investment positions yet",
+      "Breakdown"
+    ]
+  },
+  "hub390Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": "",
+      "transform": "none"
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "transform": "none",
+      "devicePixelRatio": 1
+    }
+  },
+  "hub390Week200": {
+    "count": 7,
+    "boxes": [
+      {
+        "text": "26 Mon",
+        "aria": "26 Mon, Monday, October 26",
+        "x": 16,
+        "y": 520,
+        "w": 49.4,
+        "h": 104.6,
+        "right": 65.4,
+        "span": {
+          "x": 16,
+          "right": 65.4,
+          "w": 49.4,
+          "h": 96.6,
+          "text": "26 Mon"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "27 Tue",
+        "aria": "27 Tue, Tuesday, October 27",
+        "x": 67.4,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 116.8,
+        "span": {
+          "x": 67.4,
+          "right": 116.8,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "27 Tue"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "28 Wed",
+        "aria": "28 Wed, Wednesday, October 28, yesterday",
+        "x": 118.8,
+        "y": 520,
+        "w": 49.4,
+        "h": 104.6,
+        "right": 168.3,
+        "span": {
+          "x": 118.8,
+          "right": 168.3,
+          "w": 49.4,
+          "h": 96.6,
+          "text": "28 Wed"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "29 Thu",
+        "aria": "29 Thu, Thursday, October 29, today",
+        "x": 170.3,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 219.7,
+        "span": {
+          "x": 170.3,
+          "right": 219.7,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "29 Thu"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "30 Fri",
+        "aria": "30 Fri, Friday, October 30",
+        "x": 221.7,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 271.1,
+        "span": {
+          "x": 221.7,
+          "right": 271.1,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "30 Fri"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "31 Sat",
+        "aria": "31 Sat, Saturday, October 31",
+        "x": 273.1,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 322.6,
+        "span": {
+          "x": 273.1,
+          "right": 322.6,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "31 Sat"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "1 Sun",
+        "aria": "1 Sun, Sunday, November 1",
+        "x": 324.6,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 374,
+        "span": {
+          "x": 324.6,
+          "right": 374,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "1 Sun"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      }
+    ],
+    "collisions": [],
+    "fractured": [
+      {
+        "text": "26 Mon",
+        "aria": "26 Mon, Monday, October 26",
+        "x": 16,
+        "y": 520,
+        "w": 49.4,
+        "h": 104.6,
+        "right": 65.4,
+        "span": {
+          "x": 16,
+          "right": 65.4,
+          "w": 49.4,
+          "h": 96.6,
+          "text": "26 Mon"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "27 Tue",
+        "aria": "27 Tue, Tuesday, October 27",
+        "x": 67.4,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 116.8,
+        "span": {
+          "x": 67.4,
+          "right": 116.8,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "27 Tue"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "28 Wed",
+        "aria": "28 Wed, Wednesday, October 28, yesterday",
+        "x": 118.8,
+        "y": 520,
+        "w": 49.4,
+        "h": 104.6,
+        "right": 168.3,
+        "span": {
+          "x": 118.8,
+          "right": 168.3,
+          "w": 49.4,
+          "h": 96.6,
+          "text": "28 Wed"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "29 Thu",
+        "aria": "29 Thu, Thursday, October 29, today",
+        "x": 170.3,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 219.7,
+        "span": {
+          "x": 170.3,
+          "right": 219.7,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "29 Thu"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "30 Fri",
+        "aria": "30 Fri, Friday, October 30",
+        "x": 221.7,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 271.1,
+        "span": {
+          "x": 221.7,
+          "right": 271.1,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "30 Fri"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "31 Sat",
+        "aria": "31 Sat, Saturday, October 31",
+        "x": 273.1,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 322.6,
+        "span": {
+          "x": 273.1,
+          "right": 322.6,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "31 Sat"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      },
+      {
+        "text": "1 Sun",
+        "aria": "1 Sun, Sunday, November 1",
+        "x": 324.6,
+        "y": 552.2,
+        "w": 49.4,
+        "h": 72.4,
+        "right": 374,
+        "span": {
+          "x": 324.6,
+          "right": 374,
+          "w": 49.4,
+          "h": 64.4,
+          "text": "1 Sun"
+        },
+        "overflow": "visible",
+        "whiteSpace": "normal"
+      }
+    ],
+    "htmlFont": "32px"
+  },
+  "finance390": {
+    "activity": {
+      "w": 173.7,
+      "h": 44,
+      "x": 25,
+      "y": 1124.2,
+      "text": "Open this range in Activity"
+    },
+    "close": {
+      "w": 84.5,
+      "h": 44,
+      "x": 240.3,
+      "y": 401.8,
+      "text": "Close month"
+    },
+    "dayCount": 7,
+    "daysMin": {
+      "w": 46.8,
+      "h": 77
+    },
+    "undersizedDays": [],
+    "days": [
+      {
+        "w": 46.8,
+        "h": 77,
+        "text": "Dec 22, in 0, spent 0"
+      },
+      {
+        "w": 46.9,
+        "h": 77,
+        "text": "Dec 23, in 0, spent 0"
+      },
+      {
+        "w": 46.9,
+        "h": 77,
+        "text": "Dec 24, in 0, spent 0"
+      },
+      {
+        "w": 46.9,
+        "h": 77,
+        "text": "Dec 25, in 0, spent 18.4"
+      },
+      {
+        "w": 46.9,
+        "h": 77,
+        "text": "Dec 26, in 0, spent 0"
+      },
+      {
+        "w": 46.9,
+        "h": 77,
+        "text": "Dec 27, in 0, spent 0"
+      },
+      {
+        "w": 46.9,
+        "h": 77,
+        "text": "Dec 28, in 0, spent 0"
+      }
+    ]
+  },
+  "finance390Last": {
+    "name": "Add holdings to see allocation.",
+    "bottom": 2000.6,
+    "top": 1976.6,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": false,
+    "lastMainText": [
+      "Food\t$⁠18.40\t100%",
+      "Holdings mix",
+      "Hide",
+      "Add holdings to see allocation."
+    ]
+  },
+  "finance390Overflow": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "overflowX": false,
+    "bodyScroll": 390
+  },
+  "finance1280": {
+    "activity": {
+      "w": 173.7,
+      "h": 44,
+      "x": 391,
+      "y": 685.5,
+      "text": "Open this range in Activity"
+    },
+    "close": {
+      "w": 84.5,
+      "h": 44,
+      "x": 260.3,
+      "y": 339,
+      "text": "Close month"
+    },
+    "dayCount": 31,
+    "daysMin": {
+      "w": 24.8,
+      "h": 103
+    },
+    "undersizedDays": [
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 1, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 2, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 3, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 4, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 5, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 6, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 7, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 8, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 9, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 10, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 11, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 12, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 13, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 14, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 15, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 16, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 17, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 18, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 19, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 20, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 21, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 22, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 23, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 24, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 25, in 0, spent 18.4"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 26, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 27, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 28, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 29, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 30, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 31, in 0, spent 0"
+      }
+    ],
+    "sampleDays": [
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 1, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 2, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 3, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 4, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 5, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 6, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 7, in 0, spent 0"
+      },
+      {
+        "w": 24.8,
+        "h": 103,
+        "text": "Dec 8, in 0, spent 0"
+      }
+    ]
+  },
+  "finance1280Skip": {
+    "tag": "A",
+    "className": "home-tile__link",
+    "text": "Net worth →$⁠4,200.00",
+    "href": "/finance/have",
+    "outline": "solid 2px rgb(23, 75, 179)",
+    "outlineOffset": "2px",
+    "visible": true,
+    "box": {
+      "w": 136,
+      "h": 49,
+      "x": 53,
+      "y": 169
+    }
+  },
+  "pixelsYear390": {
+    "count": 365,
+    "sample": {
+      "id": "pixel-day-2026-01-01",
+      "w": 28.6,
+      "h": 2.9,
+      "x": 23.4,
+      "y": 159.2
+    },
+    "min": {
+      "w": 28.6,
+      "h": 2.9
+    },
+    "max": {
+      "w": 28.6,
+      "h": 2.9
+    },
+    "under24": 365,
+    "under44": 365,
+    "monthPicker": true,
+    "monthDaysVisible": 31
+  },
+  "pixelsMonth390": {
+    "count": 31,
+    "min": {
+      "w": 48.8,
+      "h": 52
+    },
+    "under44": [],
+    "sample": {
+      "date": "2026-10-01",
+      "w": 48.9,
+      "h": 52,
+      "text": "1"
+    }
+  },
+  "pixels390Last": {
+    "name": "INPUT",
+    "bottom": 560.2,
+    "top": 516.2,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Future",
+      "Recorded since Jan 1, 2023. Earlier days are lived time with no suite data.",
+      "Days after today are ahead of the calendar. They are not a predicted end.",
+      "How activity colors work"
+    ]
+  },
+  "pixelsYear1280": {
+    "count": 365,
+    "sample": {
+      "id": "pixel-day-2026-01-01",
+      "w": 24.8,
+      "h": 11.2
+    },
+    "min": {
+      "w": 24.8,
+      "h": 11.2
+    },
+    "max": {
+      "w": 24.9,
+      "h": 11.2
+    },
+    "under24": 365,
+    "under44": 365
+  },
+  "town390Last": {
+    "name": "Stamps",
+    "bottom": 551.5,
+    "top": 507.5,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Memory Shelves",
+      "Harbor Rhythm",
+      "Workshop",
+      "Stamps"
+    ]
+  },
+  "town390Dock": {
+    "labels": [
+      "Hub",
+      "Apps",
+      "Add",
+      "Find",
+      "Sections"
+    ],
+    "editingLabels": [],
+    "dockVisible": true,
+    "editingVisible": false,
+    "dockTop": 787,
+    "dockH": 57,
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "town1280Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": "",
+      "transform": "none"
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "transform": "none",
+      "devicePixelRatio": 1
+    }
+  },
+  "town200Districts": {
+    "htmlFont": "32px",
+    "items": [
+      {
+        "text": "Residential",
+        "w": 208,
+        "h": 44,
+        "lineCount": 1,
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "nowrap",
+        "scrollW": 206,
+        "clientW": 206,
+        "clipped": false,
+        "fracturedGuess": false
+      },
+      {
+        "text": "Civic",
+        "w": 208,
+        "h": 44,
+        "lineCount": 1,
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "nowrap",
+        "scrollW": 206,
+        "clientW": 206,
+        "clipped": false,
+        "fracturedGuess": false
+      },
+      {
+        "text": "Harbor",
+        "w": 208,
+        "h": 44,
+        "lineCount": 1,
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "nowrap",
+        "scrollW": 206,
+        "clientW": 206,
+        "clipped": false,
+        "fracturedGuess": false
+      },
+      {
+        "text": "Culture",
+        "w": 208,
+        "h": 44,
+        "lineCount": 1,
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "nowrap",
+        "scrollW": 206,
+        "clientW": 206,
+        "clipped": false,
+        "fracturedGuess": false
+      },
+      {
+        "text": "Wellness",
+        "w": 280,
+        "h": 44,
+        "lineCount": 1,
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "nowrap",
+        "scrollW": 278,
+        "clientW": 278,
+        "clipped": false,
+        "fracturedGuess": false
+      },
+      {
+        "text": "Garden",
+        "w": 280,
+        "h": 44,
+        "lineCount": 1,
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "nowrap",
+        "scrollW": 278,
+        "clientW": 278,
+        "clipped": false,
+        "fracturedGuess": false
+      },
+      {
+        "text": "Reset view",
+        "w": 280,
+        "h": 44,
+        "lineCount": 1,
+        "overflowWrap": "normal",
+        "wordBreak": "normal",
+        "whiteSpace": "nowrap",
+        "scrollW": 278,
+        "clientW": 278,
+        "clipped": false,
+        "fracturedGuess": false
+      }
+    ]
+  },
+  "town1280Lock200": {
+    "found": true,
+    "text": "Lock",
+    "visibleText": "Lock",
+    "x": 971.7,
+    "y": 71,
+    "w": 98.7,
+    "h": 44,
+    "right": 1070.4,
+    "viewport": 1280,
+    "clipped": false,
+    "labelClipped": false,
+    "overflow": "visible",
+    "fontSize": "32px",
+    "display": "flex",
+    "inMasthead": true
+  },
+  "hub1280Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": "",
+      "transform": "none"
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "transform": "none",
+      "devicePixelRatio": 1
+    }
+  },
+  "hub1280Lock200": {
+    "found": true,
+    "text": "Lock",
+    "visibleText": "Lock",
+    "x": 971.7,
+    "y": 71,
+    "w": 98.7,
+    "h": 44,
+    "right": 1070.4,
+    "viewport": 1280,
+    "clipped": false,
+    "labelClipped": false,
+    "overflow": "visible",
+    "fontSize": "32px",
+    "display": "flex",
+    "inMasthead": true
+  },
+  "hub1280Overflow200": {
+    "scrollWidth": 1280,
+    "clientWidth": 1280,
+    "overflowX": false,
+    "bodyScroll": 1280
+  },
+  "finance1280Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": "",
+      "transform": "none"
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "transform": "none",
+      "devicePixelRatio": 1
+    }
+  },
+  "finance1280Lock200": {
+    "found": true,
+    "text": "Lock",
+    "visibleText": "Lock",
+    "x": 971.7,
+    "y": 71,
+    "w": 98.7,
+    "h": 44,
+    "right": 1070.4,
+    "viewport": 1280,
+    "clipped": false,
+    "labelClipped": false,
+    "overflow": "visible",
+    "fontSize": "32px",
+    "display": "flex",
+    "inMasthead": true
+  },
+  "town390Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": "",
+      "transform": "none"
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "transform": "none",
+      "devicePixelRatio": 1
+    }
+  },
+  "town390Districts200": [
+    {
+      "text": "Residential",
+      "w": 87,
+      "h": 44,
+      "scrollW": 110,
+      "clientW": 85,
+      "clipped": true
+    },
+    {
+      "text": "Civic",
+      "w": 87,
+      "h": 44,
+      "scrollW": 85,
+      "clientW": 85,
+      "clipped": false
+    },
+    {
+      "text": "Harbor",
+      "w": 87,
+      "h": 44,
+      "scrollW": 85,
+      "clientW": 85,
+      "clipped": false
+    },
+    {
+      "text": "Culture",
+      "w": 87,
+      "h": 44,
+      "scrollW": 87,
+      "clientW": 85,
+      "clipped": true
+    },
+    {
+      "text": "Wellness",
+      "w": 87,
+      "h": 72,
+      "scrollW": 95,
+      "clientW": 85,
+      "clipped": true
+    },
+    {
+      "text": "Garden",
+      "w": 87,
+      "h": 72,
+      "scrollW": 86,
+      "clientW": 85,
+      "clipped": false
+    },
+    {
+      "text": "Reset view",
+      "w": 87,
+      "h": 72,
+      "scrollW": 85,
+      "clientW": 85,
+      "clipped": false
+    }
+  ],
+  "clinicPieces1280": {
+    "count": 7,
+    "pieces": [
+      {
+        "name": "Reception",
+        "w": 125.3,
+        "h": 79.7,
+        "x": 531.9,
+        "y": 332
+      },
+      {
+        "name": "Weight station",
+        "w": 99.7,
+        "h": 79.7,
+        "x": 665.8,
+        "y": 332
+      },
+      {
+        "name": "Heart rate station",
+        "w": 99.7,
+        "h": 79.7,
+        "x": 774,
+        "y": 332
+      },
+      {
+        "name": "Blood pressure station",
+        "w": 125.3,
+        "h": 85.4,
+        "x": 531.9,
+        "y": 423.1
+      },
+      {
+        "name": "Sleep station",
+        "w": 142.4,
+        "h": 85.4,
+        "x": 665.8,
+        "y": 423.1
+      },
+      {
+        "name": "Lab folders",
+        "w": 71.2,
+        "h": 79.7,
+        "x": 882.2,
+        "y": 332
+      },
+      {
+        "name": "Checkup book",
+        "w": 136.7,
+        "h": 85.4,
+        "x": 816.7,
+        "y": 423.1
+      }
+    ],
+    "undersized": [],
+    "overlaps": []
+  },
+  "clinic390Last": {
+    "name": "Add checkup",
+    "bottom": 587.9,
+    "top": 543.9,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Add blood pressure",
+      "Add sleep",
+      "Add lab result",
+      "Add checkup"
+    ]
+  },
+  "clinicRequired": [
+    {
+      "id": "health-clinic-weight",
+      "name": "Weight (lb)",
+      "required": true,
+      "nameHasRequired": false,
+      "labelHtml": "Weight (lb)<!--container-->"
+    },
+    {
+      "id": "health-clinic-date",
+      "name": "Measured on",
+      "required": true,
+      "nameHasRequired": false,
+      "labelHtml": "Measured on<!--container-->"
+    }
+  ],
+  "clinicAddWeight": 1,
+  "clinic390Dialog": {
+    "open": true,
+    "buttons": [
+      "Save",
+      "Cancel"
+    ],
+    "cancelAdjacent": false,
+    "cancel": {
+      "x": 17,
+      "y": 655,
+      "w": 79.890625,
+      "h": 44
+    },
+    "save": {
+      "x": 17,
+      "y": 603,
+      "w": 66.921875,
+      "h": 44
+    }
+  },
+  "clinic390FormFocused": {
+    "labels": [
+      "Hub",
+      "Apps",
+      "Add",
+      "Find",
+      "Sections"
+    ],
+    "editingLabels": [],
+    "dockVisible": true,
+    "editingVisible": false,
+    "dockTop": 787,
+    "dockH": 57,
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "clinic390FocusReturn": {
+    "text": "",
+    "tag": "INPUT",
+    "aria": null
+  },
+  "clinic1280Dialog": {
+    "open": true,
+    "buttons": [
+      {
+        "text": "Save",
+        "x": 385,
+        "y": 471,
+        "w": 67,
+        "h": 44
+      },
+      {
+        "text": "Cancel",
+        "x": 460,
+        "y": 471,
+        "w": 80,
+        "h": 44
+      }
+    ],
+    "cancelAdjacent": true
+  },
+  "clinic1280FocusReturn": "Add weight",
+  "appsOpen": {
+    "expanded": {
+      "text": "Hub",
+      "tag": "BUTTON"
+    },
+    "dialog": false
+  },
+  "appsFocusReturn": {
+    "text": "Apps",
+    "expanded": "false",
+    "tag": "BUTTON"
+  },
+  "travel390Last": {
+    "name": "Set up PTO",
+    "bottom": 436.5,
+    "top": 392.5,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Synthetic journey 1",
+      "Open this trip →",
+      "Show all 21 past trips",
+      "Set up PTO"
+    ]
+  },
+  "travel390Form": {
+    "labels": [
+      "Hub",
+      "Health",
+      "Finance",
+      "Travel",
+      "Media",
+      "Town",
+      "Pixels",
+      "Garage",
+      "Settings",
+      "Travel",
+      "Hub",
+      "Health",
+      "Finance",
+      "Travel",
+      "Media",
+      "Town",
+      "Pixels",
+      "Garage",
+      "Settings",
+      "Terminal",
+      "Memories",
+      "Calendar",
+      "PTO"
+    ],
+    "editingLabels": [
+      "Cancel",
+      "Save draft",
+      "Save trip"
+    ],
+    "dockVisible": true,
+    "editingVisible": true,
+    "dockTop": 4,
+    "dockH": 44,
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "travelRequired": {
+    "labels": [
+      "Sections in HubHealthFinanceTravelMediaTownPixelsGarageSettings",
+      "Destination city",
+      "Departure date",
+      "Return date",
+      "Trip name (optional)",
+      "Count selected dates as PTO"
+    ],
+    "namesHaveRequired": false
+  },
+  "media390Last": {
+    "name": "See where these dates sit",
+    "bottom": 358,
+    "top": 314,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Nothing in progress. Pick something from your library.",
+      "Coming out",
+      "Nothing coming out this month.",
+      "See where these dates sit"
+    ]
+  },
+  "garage390Form": {
+    "labels": [
+      "Cancel",
+      "Save reading"
+    ],
+    "editingLabels": [
+      "Cancel",
+      "Save reading"
+    ],
+    "dockVisible": true,
+    "editingVisible": true,
+    "dockTop": 771,
+    "dockH": 73,
+    "viewport": {
+      "w": 390,
+      "h": 844
+    }
+  },
+  "garageRequired": [
+    {
+      "id": "garage-reading-date",
+      "name": "Reading date",
+      "nameHasRequired": false
+    },
+    {
+      "id": "garage-reading-value",
+      "name": "Odometer",
+      "nameHasRequired": false
+    },
+    {
+      "id": "garage-reading-unit",
+      "name": "Unit",
+      "nameHasRequired": false
+    }
+  ],
+  "garage390Last": {
+    "name": "Synthetic wagonMiles · USD · UTC · Tire rotation",
+    "bottom": 651.6,
+    "top": 586.6,
+    "dockTop": 771,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Tire rotation",
+      "Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+      "Archive",
+      "Archive vehicle"
+    ]
+  },
+  "settings390Last": {
+    "name": "NotesNot connected",
+    "bottom": 468,
+    "top": 419,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Photos",
+      "Not connected",
+      "Notes",
+      "Not connected"
+    ]
+  },
+  "travel390LastRecheck": {
+    "name": "Set up PTO",
+    "bottom": 436.5,
+    "top": 392.5,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Synthetic journey 1",
+      "Open this trip →",
+      "Show all 21 past trips",
+      "Set up PTO"
+    ]
+  },
+  "media390LastRecheck": {
+    "name": "See where these dates sit",
+    "bottom": 358,
+    "top": 314,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Nothing in progress. Pick something from your library.",
+      "Coming out",
+      "Nothing coming out this month.",
+      "See where these dates sit"
+    ]
+  },
+  "garage390LastRecheck": {
+    "name": "Choose a vehicle.",
+    "bottom": 433,
+    "top": 409,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Miles · USD · UTC",
+      "Synthetic wagon",
+      "Miles · USD · UTC · Tire rotation",
+      "Choose a vehicle."
+    ]
+  },
+  "settings390LastRecheck": {
+    "name": "NotesNot connected",
+    "bottom": 468,
+    "top": 419,
+    "dockTop": 787,
+    "covered": false,
+    "fullyAboveDock": true,
+    "lastMainText": [
+      "Photos",
+      "Not connected",
+      "Notes",
+      "Not connected"
+    ]
+  },
+  "reducedMotionDialogMs": 56,
+  "reducedMotion": {
+    "matchMedia": true,
+    "dataMotion": "reduce",
+    "dialogTransition": "0s",
+    "dialogAnimation": "1e-05s",
+    "open": true
+  },
+  "dark390_hub": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "A",
+      "className": "",
+      "text": "Holdings",
+      "href": "/finance/have?t=holdings",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 77.125,
+        "h": 44,
+        "x": 16,
+        "y": 126.5
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_hub": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "dark390_finance": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "A",
+      "className": "home-tile__link",
+      "text": "Net worth →$⁠4,200.00",
+      "href": "/finance/have",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 332,
+        "h": 53,
+        "x": 29,
+        "y": 210.59375
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_finance": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "dark390_travel": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "A",
+      "className": "ui-btn ui-btn--md ui-btn--primary",
+      "text": "Plan a trip",
+      "href": "/travel/trips/new",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 104.484375,
+        "h": 44,
+        "x": 269.515625,
+        "y": 114
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_travel": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "dark390_media": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "BUTTON",
+      "className": "ui-btn ui-btn--ghost ui-btn--md",
+      "text": "Refresh release metadata",
+      "href": "",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 207.890625,
+        "h": 44,
+        "x": 16,
+        "y": 162
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_media": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "dark390_town": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "BUTTON",
+      "className": "today-toggle",
+      "text": "Today4 of 6 checkedNext: Synthetic habit 1+",
+      "href": "",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 265.640625,
+        "h": 81,
+        "x": 12,
+        "y": 97
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_town": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "dark390_clinic": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "A",
+      "className": "ui-btn ui-btn--md ui-btn--primary",
+      "text": "Clinic",
+      "href": "/town/clinic",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 72.296875,
+        "h": 44,
+        "x": 12,
+        "y": 168.5
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_clinic": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "dark390_pixels": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "A",
+      "className": "",
+      "text": "Day",
+      "href": "/pixels/day?date=2026-12-27",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "x": 12,
+        "y": 93
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_pixels": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "dark390_garage": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "BUTTON",
+      "className": "ui-btn ui-btn--md ui-btn--primary",
+      "text": "Add vehicle",
+      "href": "",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 113.078125,
+        "h": 44,
+        "x": 260.921875,
+        "y": 69
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_garage": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "dark390_settings": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowX": false,
+      "bodyScroll": 390
+    },
+    "skip": {
+      "tag": "A",
+      "className": "",
+      "text": "Back to Hub",
+      "href": "/hub",
+      "outline": "solid 2px rgb(155, 193, 255)",
+      "outlineOffset": "2px",
+      "visible": true,
+      "box": {
+        "w": 80.9375,
+        "h": 44,
+        "x": 16,
+        "y": 101
+      }
+    },
+    "dock": {
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "editingLabels": [],
+      "dockVisible": true,
+      "editingVisible": false,
+      "dockTop": 787,
+      "dockH": 57,
+      "viewport": {
+        "w": 390,
+        "h": 844
+      }
+    }
+  },
+  "dark1280_settings": {
+    "theme": "dark",
+    "overflow": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "overflowX": false,
+      "bodyScroll": 1280
+    },
+    "lock": {
+      "found": true,
+      "text": "Lock",
+      "visibleText": "Lock",
+      "x": 1067.8,
+      "y": 6,
+      "w": 66.4,
+      "h": 44,
+      "right": 1134.2,
+      "viewport": 1280,
+      "clipped": false,
+      "labelClipped": false,
+      "overflow": "visible",
+      "fontSize": "16px",
+      "display": "flex",
+      "inMasthead": true
+    }
+  },
+  "finishedAt": "2026-12-28T00:53:09.862Z"
+}

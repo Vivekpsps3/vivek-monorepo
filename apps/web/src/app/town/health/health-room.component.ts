@@ -1,12 +1,14 @@
 import { Location, NgTemplateOutlet } from '@angular/common';
 import { AfterViewChecked, ChangeDetectionStrategy, Component, DestroyRef, Directive, ElementRef, InjectionToken, Injector, OnInit, afterNextRender, afterRenderEffect, computed, effect, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { localTodayIso } from '@vivek/browser';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TownClockService } from '../town-clock.service';
 import {
   ConfirmService,
   ReturnContext,
   UiButtonComponent,
+  UiFieldComponent,
+  UiFieldControlDirective,
   UiInputComponent,
   UiPageHeaderComponent,
   UiSegmentedComponent,
@@ -53,6 +55,7 @@ import {
   formatHealthPr,
   healthDeletePhrase,
   healthPrDeletePhrase,
+  healthFieldMessage,
   isClinicKind,
   isPrKind,
   isVitalKind,
@@ -61,6 +64,7 @@ import {
   reformatWeightDraft,
   sameStoredPr,
   sameStoredStat,
+  vitalStatFromDraft,
   writeHealthUnits,
   type HealthClinicKind,
   type HealthDraft,
@@ -77,6 +81,7 @@ import {
   type HealthEntry,
 } from './health-store.service';
 import type { HealthPr, HealthStat } from './health.types';
+import type { FieldErrors } from './health-validate';
 import {
   draftFromExercise,
   draftFromPlan,
@@ -99,6 +104,14 @@ export const HEALTH_VAULT_EXISTS = new InjectionToken<() => Promise<boolean | nu
     return () => financeVaultExists(injector);
   },
 });
+
+function civilDayLabel(iso: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-GB', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+}
 
 type HealthRoom = 'clinic' | 'gym';
 const GYM_VIEWS = [
@@ -123,6 +136,18 @@ export class HealthLinkedFocusDirective implements AfterViewChecked {
     if (this.placed || !this.appHealthLinkedFocus()) return;
     const row = this.host.nativeElement;
     if (!row.isConnected) return;
+    const active = document.activeElement;
+    // A delete or save can restore Add weight / Add checkup after this row remounts.
+    // Keep that return instead of pulling focus back onto the URL entry.
+    if (
+      active instanceof HTMLElement
+      && active !== document.body
+      && active !== document.documentElement
+      && active !== row
+    ) {
+      this.placed = true;
+      return;
+    }
     row.focus();
     this.placed = row === document.activeElement;
   }
@@ -223,7 +248,6 @@ function isStat(value: HealthStat | HealthPr): value is HealthStat {
 @Component({
   selector: 'app-health-room',
   imports: [
-    RouterLink,
     ClinicRoomComponent,
     GymFloorComponent,
     GymMezzanineComponent,
@@ -233,6 +257,8 @@ function isStat(value: HealthStat | HealthPr): value is HealthStat {
     HealthSparklineComponent,
     NgTemplateOutlet,
     UiButtonComponent,
+    UiFieldComponent,
+    UiFieldControlDirective,
     UiInputComponent,
     UiPageHeaderComponent,
     UiSegmentedComponent,
@@ -263,6 +289,8 @@ export class HealthRoomComponent implements OnInit {
   private readonly confirm = inject(ConfirmService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly vaultExists = inject(HEALTH_VAULT_EXISTS);
+  private readonly townClock = inject(TownClockService);
+  private clinicDateDirty = false;
   private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
   private readonly data = toSignal(this.route.data, { requireSync: true });
   private generation = 0;
@@ -472,6 +500,17 @@ export class HealthRoomComponent implements OnInit {
       ? entry.value.exercises.reduce((sum, line) => sum + line.sets.length, 0)
       : 0,
   })));
+  protected readonly openRoutines = computed(() =>
+    this.workoutRows().filter(row => row.kind === 'routine' && !row.archived));
+  protected readonly latestWeight = computed(() => this.vitalPage('weight'));
+  protected readonly clinicDate = signal(this.townClock.today());
+  protected readonly clinicWeight = signal('');
+  private readonly clinicSourceKg = signal<number | null>(null);
+  protected readonly clinicFieldErrors = signal<FieldErrors>({});
+  private readonly clinicErrorTick = signal(0);
+  protected readonly clinicWeightLabel = computed(() => `Weight (${this.units().weight})`);
+  protected readonly clinicWeightError = computed(() => healthFieldMessage(this.clinicFieldErrors()['kg']));
+  protected readonly clinicDateError = computed(() => healthFieldMessage(this.clinicFieldErrors()['measured_on']));
 
   constructor() {
     const releaseLock = bindLockSnapshots(() => this.invalidate());
@@ -487,6 +526,10 @@ export class HealthRoomComponent implements OnInit {
     this.session.user$.pipe(takeUntilDestroyed()).subscribe(user => this.noteOwner(user?.id));
     this.session.cleared$.pipe(takeUntilDestroyed()).subscribe(() => this.invalidate());
     effect(() => {
+      const day = this.townClock.today();
+      if (!this.clinicDateDirty) this.clinicDate.set(day);
+    });
+    effect(() => {
       const room = this.room();
       if (this.seenRoom === room) return;
       const previous = this.seenRoom;
@@ -495,6 +538,7 @@ export class HealthRoomComponent implements OnInit {
       this.draft.set(null);
       this.dialogOpen.set(false);
       this.formError.set('');
+      this.clearClinicCapture();
       this.workoutDraft.set(null);
       this.workoutDialogOpen.set(false);
       this.workoutFormError.set('');
@@ -551,6 +595,25 @@ export class HealthRoomComponent implements OnInit {
       );
     });
     afterRenderEffect(() => {
+      const tick = this.clinicErrorTick();
+      const errors = this.clinicFieldErrors();
+      if (!tick || this.dialogOpen() || this.phase() !== 'ready' || this.room() !== 'clinic') return;
+      const field = errors['measured_on'] ? 'health-clinic-date' : errors['kg'] ? 'health-clinic-weight' : '';
+      if (!field) return;
+      queueMicrotask(() => {
+        if (this.dead || this.clinicErrorTick() !== tick || this.dialogOpen()) return;
+        document.getElementById(field)?.focus();
+      });
+    });
+    afterRenderEffect(() => {
+      const message = this.formError();
+      if (!message || this.dialogOpen() || this.phase() !== 'ready' || this.room() !== 'clinic') return;
+      queueMicrotask(() => {
+        if (this.dead || this.formError() !== message || this.dialogOpen()) return;
+        document.getElementById('health-clinic-form-error')?.focus();
+      });
+    });
+    afterRenderEffect(() => {
       const kind = this.returnFocusKind();
       if (!kind || this.phase() !== 'ready' || this.dialogOpen()) return;
       this.scheduleReturnFocus(
@@ -578,7 +641,7 @@ export class HealthRoomComponent implements OnInit {
   }
 
   protected today(): string {
-    return localTodayIso();
+    return this.townClock.today();
   }
 
   private roomPath(): string {
@@ -621,11 +684,82 @@ export class HealthRoomComponent implements OnInit {
     void this.resolveGate();
   }
 
+  protected clinicDateLabel(): string {
+    return civilDayLabel(this.clinicDate());
+  }
+
+  protected setClinicDate(event: Event): void {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    this.clinicDateDirty = true;
+    this.clinicDate.set(target.value);
+    if (this.clinicFieldErrors()['measured_on']) {
+      const next = { ...this.clinicFieldErrors() };
+      delete next['measured_on'];
+      this.clinicFieldErrors.set(next);
+    }
+  }
+
+  protected setClinicWeight(event: Event): void {
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement)) return;
+    this.clinicWeight.set(target.value);
+    this.clinicSourceKg.set(null);
+    if (this.clinicFieldErrors()['kg']) {
+      const next = { ...this.clinicFieldErrors() };
+      delete next['kg'];
+      this.clinicFieldErrors.set(next);
+    }
+    if (this.formError() && !this.dialogOpen()) this.formError.set('');
+  }
+
+  protected cancelClinicWeight(): void {
+    this.clearClinicCapture();
+    this.formError.set('');
+  }
+
+  protected async saveClinicWeight(event: Event): Promise<void> {
+    event.preventDefault();
+    if (this.dead || this.phase() !== 'ready' || this.room() !== 'clinic' || this.busy() || this.dialogOpen()) return;
+    const submittedWeight = this.clinicWeight();
+    const submittedDate = this.clinicDate();
+    const draft: HealthDraft = {
+      ...EMPTY_HEALTH_DRAFT,
+      kind: 'weight',
+      measuredOn: submittedDate,
+      weight: submittedWeight,
+      sourceKg: this.clinicSourceKg(),
+    };
+    const result = vitalStatFromDraft(draft, this.today(), this.units().weight);
+    this.clinicFieldErrors.set(result.fieldErrors);
+    if (Object.keys(result.fieldErrors).length > 0) {
+      this.clinicErrorTick.update(tick => tick + 1);
+      return;
+    }
+    this.draft.set(draft);
+    await this.save(result.value);
+    if (this.dead || this.phase() !== 'ready') return;
+    if (this.formError()) return;
+    if (this.clinicWeight() === submittedWeight && this.clinicDate() === submittedDate) {
+      this.clearClinicCapture();
+    }
+  }
+
+  private clearClinicCapture(): void {
+    this.clinicWeight.set('');
+    this.clinicSourceKg.set(null);
+    this.clinicFieldErrors.set({});
+    this.clinicErrorTick.set(0);
+    const field = document.getElementById('health-clinic-weight');
+    if (field instanceof HTMLInputElement) field.value = '';
+  }
+
   protected openCreate(kind: HealthClinicKind): void {
     this.formError.set('');
     const draft = this.draft();
     if (!draft || draft.kind !== kind || draft.clientId) {
-      this.draft.set({ ...EMPTY_HEALTH_DRAFT, kind });
+      const measuredOn = kind === 'weight' && this.clinicDate() ? this.clinicDate() : this.today();
+      this.draft.set({ ...EMPTY_HEALTH_DRAFT, kind, measuredOn });
     }
     this.rememberFocusAnchor();
     this.dialogOpen.set(true);
@@ -979,6 +1113,16 @@ export class HealthRoomComponent implements OnInit {
     if (draft && (draft.kind === 'weight' || draft.kind === 'lift') && draft.weight !== '') {
       this.draft.set(reformatWeightDraft(draft, previous, value));
     }
+    if (this.clinicWeight() !== '') {
+      const inline = reformatWeightDraft({
+        ...EMPTY_HEALTH_DRAFT,
+        kind: 'weight',
+        weight: this.clinicWeight(),
+        sourceKg: this.clinicSourceKg(),
+      }, previous, value);
+      this.clinicWeight.set(inline.weight);
+      this.clinicSourceKg.set(inline.sourceKg);
+    }
     const workout = this.workoutDraft();
     if (workout) this.workoutDraft.set(reformatWorkoutDraft(workout, { ...next, weight: previous }, next));
   }
@@ -1015,6 +1159,7 @@ export class HealthRoomComponent implements OnInit {
   }
 
   protected removeWorkout(clientId: string): void {
+    this.rememberFocusAnchor();
     const generation = this.generation;
     const entry = this.workouts().find(item => item.clientId === clientId);
     if (!entry || entry.value.kind !== 'session') return;
@@ -1092,6 +1237,7 @@ export class HealthRoomComponent implements OnInit {
   }
 
   protected removeEntry(clientId: string): void {
+    this.rememberFocusAnchor();
     const generation = this.generation;
     const entry = this.entries().find(item => item.clientId === clientId);
     if (!entry || !isStat(entry.value) || !isClinicKind(entry.value.kind)) return;
@@ -1351,6 +1497,9 @@ export class HealthRoomComponent implements OnInit {
     this.appliedTo.set('');
     this.wallDateError.set('');
     this.wallErrorTick.set(0);
+    this.clinicDateDirty = false;
+    this.clinicDate.set(this.townClock.today());
+    this.clearClinicCapture();
     this.confirm.close(false);
   }
 
@@ -1376,33 +1525,52 @@ export class HealthRoomComponent implements OnInit {
     this.focusAnchor = document.activeElement;
   }
 
-  /** A dialog's background stays inert until the dialog is gone, so focus waits one turn. */
+  /** Overlay exit keeps the background inert until unmount, so return focus retries through that wait. */
   private scheduleReturnFocus(
     still: () => boolean,
     locate: () => HTMLElement | null,
     clear: () => void,
   ): void {
     const anchor = this.focusAnchor;
-    setTimeout(() => {
+    const deadline = Date.now() + 480;
+    const attempt = (): void => {
       if (this.dead || !still()) return;
       const button = locate();
-      if (!button) return;
-      let node: HTMLElement | null = button;
-      while (node) {
-        if (node.inert) return;
-        node = node.parentElement;
+      const overlayOpen = document.querySelector('.ui-dialog-panel') != null;
+      if (!button || overlayOpen || this.inertWithin(button)) {
+        if (Date.now() < deadline) setTimeout(attempt, 16);
+        return;
       }
       const active = document.activeElement;
-      clear();
+      const openerGone = anchor instanceof Node && !anchor.isConnected;
       if (
-        active instanceof HTMLElement
+        !openerGone
+        && active instanceof HTMLElement
         && active.isConnected
         && active !== document.body
         && active !== document.documentElement
         && active !== anchor
-      ) return;
+      ) {
+        clear();
+        return;
+      }
       button.focus();
-    });
+      if (document.activeElement !== button && Date.now() < deadline) {
+        setTimeout(attempt, 16);
+        return;
+      }
+      clear();
+    };
+    setTimeout(attempt);
+  }
+
+  private inertWithin(element: HTMLElement): boolean {
+    let node: HTMLElement | null = element;
+    while (node) {
+      if (node.inert) return true;
+      node = node.parentElement;
+    }
+    return false;
   }
 
   /** A newer read or leaving the room aborts the previous vault read. */

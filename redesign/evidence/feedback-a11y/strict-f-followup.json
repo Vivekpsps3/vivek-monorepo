@@ -1,0 +1,608 @@
+{
+  "startedAt": "2026-12-28T01:34:53.970Z",
+  "display": "",
+  "hub1280Skip": {
+    "tag": "A",
+    "className": "skip-link",
+    "text": "Skip to content",
+    "outline": "solid 2px rgb(23, 75, 179)",
+    "outlineOffset": "2px",
+    "box": {
+      "w": 133.21875,
+      "h": 60,
+      "x": 40,
+      "y": 8
+    }
+  },
+  "finance1280Links": {
+    "matches": [
+      {
+        "tag": "button",
+        "className": "month-plot__pin",
+        "name": "Food",
+        "href": "",
+        "w": 59.9,
+        "h": 44,
+        "x": 45,
+        "y": 731.5,
+        "minH": "44px",
+        "minW": "auto",
+        "display": "block",
+        "parent": "div.month-plot__pins"
+      },
+      {
+        "tag": "a",
+        "className": "",
+        "name": "Harbor Ferry",
+        "href": "/finance/spending?month=all&from=2026-12-01&through=2026-12-27&merchant=Harbor%20Ferry",
+        "w": 90.8,
+        "h": 22,
+        "x": 53,
+        "y": 871.5,
+        "minH": "0px",
+        "minW": "0px",
+        "display": "inline",
+        "parent": "th."
+      },
+      {
+        "tag": "a",
+        "className": "",
+        "name": "Food",
+        "href": "/finance/spending?v=spending&month=all&category=Food",
+        "w": 29.7,
+        "h": 20,
+        "x": 73,
+        "y": 1970.2,
+        "minH": "0px",
+        "minW": "0px",
+        "display": "inline",
+        "parent": "td."
+      }
+    ],
+    "pins": [
+      {
+        "tag": "button",
+        "className": "month-plot__pin",
+        "name": "Food",
+        "href": "",
+        "w": 59.9,
+        "h": 44,
+        "x": 45,
+        "y": 731.5,
+        "minH": "44px",
+        "minW": "auto",
+        "display": "block",
+        "parent": "div.month-plot__pins"
+      }
+    ],
+    "rows": [],
+    "tracksScroll": {
+      "scrollLeft": 594,
+      "scrollW": 1364,
+      "clientW": 770
+    }
+  },
+  "finance1280Day1": {
+    "scrollLeft": 0,
+    "first": {
+      "name": "Dec 1, in 0, spent 0",
+      "w": 44,
+      "h": 103,
+      "x": 54,
+      "fullyInTracks": true
+    },
+    "last": {
+      "name": "Dec 31, in 0, spent 0",
+      "w": 44,
+      "x": 1374,
+      "fullyInTracks": false
+    }
+  },
+  "finance1280Day31": {
+    "scrollLeft": 594,
+    "first": {
+      "name": "Dec 1, in 0, spent 0",
+      "x": -540,
+      "fullyInTracks": false
+    },
+    "last": {
+      "name": "Dec 31, in 0, spent 0",
+      "w": 44,
+      "h": 103,
+      "x": 780,
+      "fullyInTracks": true
+    }
+  },
+  "finance1280AfterDay15": {
+    "rows": [
+      {
+        "tag": "li",
+        "text": "Harbor FerryPurchase$⁠18.40",
+        "w": 376,
+        "h": 45
+      },
+      {
+        "tag": "a",
+        "text": "Harbor Ferry",
+        "w": 266,
+        "h": 24
+      }
+    ],
+    "pins": [
+      {
+        "text": "Food",
+        "w": 59.9,
+        "h": 44
+      }
+    ],
+    "readout": "Dec 15In $⁠0.00Spent $⁠18.40"
+  },
+  "pixels1280Hit": {
+    "close": {
+      "name": "Close",
+      "box": {
+        "w": 63.3,
+        "h": 44,
+        "x": 917,
+        "y": 320
+      },
+      "topTag": "BUTTON",
+      "topName": "Close",
+      "same": true
+    },
+    "open": {
+      "name": "Open this day",
+      "box": {
+        "w": 120.3,
+        "h": 46,
+        "x": 917,
+        "y": 372
+      },
+      "topTag": "A",
+      "topName": "Open this day",
+      "same": true
+    },
+    "cell": {
+      "name": "Thursday, Jan 1, 2026, level 2",
+      "box": {
+        "w": 44,
+        "h": 44,
+        "x": -444.4,
+        "y": 281
+      },
+      "topTag": "",
+      "topName": "",
+      "same": false
+    },
+    "overlappingCells": [
+      {
+        "id": "pixel-day-2026-01-30",
+        "x": 889.6,
+        "y": 281,
+        "w": 44,
+        "h": 44,
+        "visibility": "visible"
+      },
+      {
+        "id": "pixel-day-2026-01-31",
+        "x": 935.6,
+        "y": 281,
+        "w": 44,
+        "h": 44,
+        "visibility": "visible"
+      }
+    ]
+  },
+  "pixels1280Arrow": {
+    "id": "pixel-day-2026-10-30",
+    "name": "Friday, Oct 30, 2026",
+    "outline": "solid 2px"
+  },
+  "town1280Skip": {
+    "tag": "A",
+    "className": "skip-link",
+    "text": "Skip to content",
+    "outline": "solid 2px rgb(23, 75, 179)",
+    "outlineOffset": "2px",
+    "box": {
+      "w": 133.21875,
+      "h": 60,
+      "x": 40,
+      "y": 8
+    }
+  },
+  "town1280Text200": {
+    "htmlFont": "32px",
+    "bodyFont": "32px"
+  },
+  "town1280Habits200": [
+    {
+      "tag": "span",
+      "className": "today-next",
+      "text": "Next: Synthetic habit 1",
+      "w": 0,
+      "h": 0,
+      "lineCount": 1,
+      "lines": [
+        "Next: Synthetic habit 1"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "habit-name",
+      "text": "Synthetic habit 0",
+      "w": 152.9,
+      "h": 96,
+      "lineCount": 2,
+      "lines": [
+        "Synthetic ",
+        "habit 0"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "habit-name",
+      "text": "Synthetic habit 1",
+      "w": 111.3,
+      "h": 96,
+      "lineCount": 2,
+      "lines": [
+        "Synthetic ",
+        "habit 1"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "habit-name",
+      "text": "Synthetic habit 2",
+      "w": 152.9,
+      "h": 96,
+      "lineCount": 2,
+      "lines": [
+        "Synthetic ",
+        "habit 2"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "habit-name",
+      "text": "Synthetic habit 3",
+      "w": 152.9,
+      "h": 96,
+      "lineCount": 2,
+      "lines": [
+        "Synthetic ",
+        "habit 3"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "habit-name",
+      "text": "Synthetic habit 4",
+      "w": 111.3,
+      "h": 96,
+      "lineCount": 2,
+      "lines": [
+        "Synthetic ",
+        "habit 4"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "habit-name",
+      "text": "Synthetic habit 5",
+      "w": 152.9,
+      "h": 96,
+      "lineCount": 2,
+      "lines": [
+        "Synthetic ",
+        "habit 5"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "name",
+      "text": "Synthetic habit 0",
+      "w": 232.8,
+      "h": 40,
+      "lineCount": 1,
+      "lines": [
+        "Synthetic habit 0"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "name",
+      "text": "Synthetic habit 1",
+      "w": 232.8,
+      "h": 40,
+      "lineCount": 1,
+      "lines": [
+        "Synthetic habit 1"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "name",
+      "text": "Synthetic habit 2",
+      "w": 232.8,
+      "h": 40,
+      "lineCount": 1,
+      "lines": [
+        "Synthetic habit 2"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "name",
+      "text": "Synthetic habit 3",
+      "w": 232.8,
+      "h": 40,
+      "lineCount": 1,
+      "lines": [
+        "Synthetic habit 3"
+      ]
+    },
+    {
+      "tag": "span",
+      "className": "name",
+      "text": "Synthetic habit 4",
+      "w": 232.8,
+      "h": 40,
+      "lineCount": 1,
+      "lines": [
+        "Synthetic habit 4"
+      ]
+    }
+  ],
+  "clinic1280Names": {
+    "weightLabel": 1,
+    "weightRequiredName": {
+      "id": "health-clinic-weight",
+      "labels": [
+        "Weight (lb)"
+      ],
+      "aria": null
+    },
+    "progressLike": {
+      "labelHtml": "Weight (lb)<!--container-->",
+      "labelText": "Weight (lb)",
+      "requiredMark": []
+    }
+  },
+  "media1280Names": {
+    "progressCount": 1,
+    "unitCount": 1,
+    "progress": {
+      "id": "ui-field-6",
+      "labels": [
+        "Progress"
+      ],
+      "box": {
+        "w": 583,
+        "h": 50
+      }
+    },
+    "unit": {
+      "id": "ui-field-7",
+      "labels": [
+        "Unit"
+      ],
+      "w": 583,
+      "h": 50
+    },
+    "clearRating": {
+      "tag": "BUTTON",
+      "w": 113.7,
+      "h": 44,
+      "name": "Clear rating"
+    }
+  },
+  "hub390Skip": {
+    "tag": "A",
+    "className": "skip-link",
+    "text": "Skip to content",
+    "outline": "solid 2px rgb(23, 75, 179)",
+    "outlineOffset": "2px",
+    "box": {
+      "w": 133.21875,
+      "h": 60,
+      "x": 16,
+      "y": 8
+    }
+  },
+  "hub390Pins": [
+    {
+      "text": "Holdings",
+      "w": 77.1,
+      "h": 44
+    },
+    {
+      "text": "Trips",
+      "w": 50.1,
+      "h": 44
+    },
+    {
+      "text": "Library",
+      "w": 65.2,
+      "h": 44
+    },
+    {
+      "text": "Open in Pixels",
+      "w": 358,
+      "h": 44
+    },
+    {
+      "text": "Open Town",
+      "w": 75.8,
+      "h": 44
+    },
+    {
+      "text": "Show all 6 habits",
+      "w": 115.9,
+      "h": 44
+    },
+    {
+      "text": "Holdings",
+      "w": 114,
+      "h": 44
+    },
+    {
+      "text": "Trips",
+      "w": 114,
+      "h": 44
+    },
+    {
+      "text": "Library",
+      "w": 114,
+      "h": 44
+    }
+  ],
+  "finance390Pins": [
+    {
+      "tag": "button",
+      "text": "Food",
+      "w": 59.9,
+      "h": 44,
+      "y": 1107.2
+    }
+  ],
+  "finance390DayCount": 7,
+  "media390LibraryNames": [
+    {
+      "href": "/media/item/180",
+      "text": "SSynthetic book 179",
+      "aria": null,
+      "w": 56,
+      "h": 84
+    },
+    {
+      "href": "/media/item/180",
+      "text": "Synthetic book 179",
+      "aria": null,
+      "w": 290,
+      "h": 44
+    },
+    {
+      "href": "/media/item/179",
+      "text": "SSynthetic book 178",
+      "aria": null,
+      "w": 56,
+      "h": 84
+    },
+    {
+      "href": "/media/item/179",
+      "text": "Synthetic book 178",
+      "aria": null,
+      "w": 290,
+      "h": 44
+    },
+    {
+      "href": "/media/item/178",
+      "text": "SSynthetic book 177",
+      "aria": null,
+      "w": 56,
+      "h": 84
+    },
+    {
+      "href": "/media/item/178",
+      "text": "Synthetic book 177",
+      "aria": null,
+      "w": 290,
+      "h": 44
+    },
+    {
+      "href": "/media/item/177",
+      "text": "SSynthetic book 176",
+      "aria": null,
+      "w": 56,
+      "h": 84
+    },
+    {
+      "href": "/media/item/177",
+      "text": "Synthetic book 176",
+      "aria": null,
+      "w": 290,
+      "h": 44
+    }
+  ],
+  "media390FieldNames": {
+    "progress": 1,
+    "unit": 1
+  },
+  "media390ProgressDock": {
+    "active": "progress",
+    "editing": [
+      "Cancel",
+      "Save changes"
+    ],
+    "phoneVisible": false
+  },
+  "clinic390Names": {
+    "weight": 1,
+    "measured": 1
+  },
+  "town390Habits200": [
+    {
+      "text": "Next: Synthetic habit 1",
+      "lines": [
+        "Next: ",
+        "Synthetic ",
+        "habit 1"
+      ],
+      "w": 152.4
+    },
+    {
+      "text": "Synthetic habit 0",
+      "lines": [
+        "Synthetic habit 0"
+      ],
+      "w": 0
+    },
+    {
+      "text": "Synthetic habit 1",
+      "lines": [
+        "Synthetic habit 1"
+      ],
+      "w": 0
+    },
+    {
+      "text": "Synthetic habit 2",
+      "lines": [
+        "Synthetic habit 2"
+      ],
+      "w": 0
+    },
+    {
+      "text": "Synthetic habit 3",
+      "lines": [
+        "Synthetic habit 3"
+      ],
+      "w": 0
+    },
+    {
+      "text": "Synthetic habit 4",
+      "lines": [
+        "Synthetic habit 4"
+      ],
+      "w": 0
+    },
+    {
+      "text": "Synthetic habit 5",
+      "lines": [
+        "Synthetic habit 5"
+      ],
+      "w": 0
+    },
+    {
+      "text": "Synthetic habit 0",
+      "lines": [
+        "Synthe",
+        "tic ",
+        "habit 0"
+      ],
+      "w": 102
+    }
+  ],
+  "finishedAt": "2026-12-28T01:35:18.938Z"
+}

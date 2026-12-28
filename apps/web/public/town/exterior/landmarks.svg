@@ -51,6 +51,12 @@
       <path d="m0 0 10-9 12 1-6 9-6 5z" fill="var(--leaf,#8ea48a)"/>
       <path d="m7 0 4 1m7-4 4 1" stroke="#dfa68c" stroke-width="2" stroke-linecap="round"/>
     </g>
+    <g id="lot-awning">
+      <path d="m28 78 52-24 50 22-50 24z" fill="var(--coral,#b46e5d)"/>
+      <path d="m34 80 46-21 8 4-46 21z" fill="var(--window,#f0d89b)" opacity=".55"/>
+      <path d="m30 80 50 22m-42-28 50 22m-42-28 50 22" fill="none" stroke="var(--coral-shadow,#8a4d4b)" stroke-width="1.2"/>
+      <path d="M36 86v10m86-28v10" stroke="var(--stone-line,#625b53)" stroke-width="1.6"/>
+    </g>
     <g id="planter">
       <path d="m0 0 24-12 21 9-23 13z" fill="#7f6550" stroke="var(--foundation,#a88866)" stroke-width="2"/>
       <path d="m5 0 22-10m-17 12 22-10m-17 12 22-10" stroke="var(--leaf,#8ea48a)" stroke-width="2.6" stroke-linecap="round"/>
@@ -77,8 +83,10 @@
     <path d="m80 27 21-10v31L80 58z" fill="var(--shade,#bba180)"/>
     <path d="m55 19 25-13 25 12-25 12z" fill="var(--roof-shadow,#466b65)"/>
     <path d="m55 19 25-18 25 17-25 12z" fill="var(--roof,#698e83)"/>
-    <ellipse cx="71" cy="35" rx="5" ry="7" fill="var(--window,#f0d89b)"/>
-    <path d="M71 30v5l3 2" fill="none" stroke="#344544" stroke-width="1.3"/>
+    <path d="m64 24 16-8 0 22-16 8z" fill="var(--glass,#527e7d)" stroke="var(--stone-line,#625b53)" stroke-width="1.4"/>
+    <ellipse cx="72" cy="35" rx="5.4" ry="7.2" fill="var(--window,#f0d89b)" opacity=".92"/>
+    <path d="M72 30v5l3.2 2.2" fill="none" stroke="var(--stone-line,#625b53)" stroke-width="1.3"/>
+    <path d="m66 27 12-6" stroke="var(--masonry,#e6d4b0)" stroke-width="1" opacity=".55"/>
     <path d="m88 85 25-12 4 4-24 12z" fill="var(--coral,#b46e5d)"/>
     <path d="M96 87v13m15-20v13" stroke="var(--stone-line,#625b53)" stroke-width="1.5"/>
   </symbol>
@@ -100,7 +108,10 @@
     <use href="#body"/>
     <use href="#tile-roof" style="--roof:var(--indigo,#6d7a94);--roof-shadow:var(--indigo-shadow,#4b5870)"/>
     <path d="m74 83 66-32-4 12-59 30z" fill="var(--water-reflection,#dce7c8)"/>
+    <path d="m78 86 18-9 3 8-18 9z" fill="var(--coral,#b46e5d)" opacity=".9"/>
+    <path d="m104 74 14-7 3 8-14 7z" fill="var(--indigo,#6d7a94)"/>
     <path d="m87 78-3 10m16-16-4 10m17-16-4 10m16-16-4 10" stroke="var(--indigo,#6d7a94)" stroke-width="5"/>
+    <path d="m92 80 8 4m18-12 7 3" fill="none" stroke="var(--masonry,#e6d4b0)" stroke-width="1.1" stroke-dasharray="1.4 1.6"/>
     <path d="M133 54v32m-12-15 10-5v8l-10 5z" fill="var(--window,#f0d89b)" stroke="var(--stone-line,#625b53)" stroke-width="2"/>
     <use href="#dormer" style="display:var(--upgrade,none)"/>
     <use href="#pennant" style="display:var(--landmark,none)"/>
@@ -112,6 +123,9 @@
     <path d="m86 78 17-8 17 4-17 8z" fill="var(--masonry,#e6d4b0)"/>
     <path d="M88 88q0-8 9-12 9-4 9 4v15l-18 9z" fill="var(--stone-line,#625b53)" stroke="var(--rim,#d4bd90)" stroke-width="1.8"/>
     <path d="M96 86v13m-5-13 11-5" stroke="var(--glass,#527e7d)" stroke-width="1.7"/>
+    <path d="m106 28 22-11 0 62-22 11z" fill="var(--glass,#527e7d)" stroke="var(--stone-line,#625b53)" stroke-width="1.6"/>
+    <path d="m111 34 12-6v46l-12 6z" fill="var(--window,#f0d89b)" opacity=".88"/>
+    <path d="m117 32v50m-7-38 14-7m-14 14 14-7m-14 14 14-7m-14 14 14-7" stroke="var(--masonry,#e6d4b0)" stroke-width="1.1"/>
     <path d="m30 71 15 7v13l-15-7zm21 10 14 7v13l-14-7z" fill="var(--glass,#527e7d)" stroke="var(--stone-line,#625b53)" stroke-width="1.3"/>
     <path d="M34 78v6m4-4v7m4-5v7m14-3v7m4-5v7" stroke="var(--window,#f0d89b)" stroke-width="1.6"/>
     <path d="m91 109 25-12 6 2-26 13z" fill="var(--stone,#c8bea2)"/>
@@ -166,7 +180,11 @@
     <path d="m74 46 7-3 6 3-7 3 8 4-6 3-8-4-7 3-6-3 7-3-7-3 6-3z" fill="var(--coral,#b46e5d)"/>
     <path d="m28 69 44 21v8L28 77z" fill="var(--roof-shadow,#466b65)"/>
     <path d="m83 90 42-20v6L83 97z" fill="var(--window,#f0d89b)"/>
+    <path d="m108 42 16-8 0 28-16 8z" fill="var(--glass,#527e7d)" stroke="var(--stone-line,#625b53)" stroke-width="1.4"/>
+    <path d="m112 46 8-4v18l-8 4z" fill="var(--window,#f0d89b)" opacity=".9"/>
     <use href="#bush" transform="translate(38 100) scale(.9)"/>
+    <path d="m92 108 28-12 18 8-28 13z" fill="var(--lawn,#a7bc92)" stroke="var(--grove,#648478)" stroke-width="1.2"/>
+    <path d="m102 104 4-8 5 6 5-9 6 8" fill="var(--leaf,#8ea48a)"/>
     <use href="#planter" transform="translate(95 106) scale(.8)" style="display:var(--upgrade,none)"/>
     <use href="#pennant" transform="translate(-9 15)" style="display:var(--landmark,none)"/>
     <use href="#lock" style="display:var(--lock,none)"/>
@@ -179,6 +197,8 @@
     <path d="m43 34 55 28m-44-33 55 28m-44-34 55 29m-43-33 55 28" stroke="#d5d3a2" opacity=".5"/>
     <path d="m104 67 19-9m-21 6v8m4-10v8m15-15v8m4-10v8" stroke="var(--window,#f0d89b)" stroke-width="2.6" stroke-linecap="round"/>
     <path d="m41 94 25 12m-28-12 0 6m28 4v6" stroke="var(--indigo-shadow,#4b5870)" stroke-width="2.3"/>
+    <path d="m96 96 28-12" stroke="var(--indigo,#6d7a94)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="m94 92 6 8m26-20 6 8" stroke="var(--ink,#182935)" stroke-width="2.4"/>
     <use href="#dormer" transform="translate(-10 0)" style="display:var(--upgrade,none)"/>
     <use href="#pennant" transform="translate(-2 1)" style="display:var(--landmark,none)"/>
     <use href="#lock" style="display:var(--lock,none)"/>
@@ -187,6 +207,7 @@
     <use href="#foundation"/>
     <use href="#body" transform="translate(3 11) scale(.91)"/>
     <use href="#tile-roof" transform="translate(3 11) scale(.91)" style="--roof:var(--indigo,#6d7a94);--roof-shadow:var(--indigo-shadow,#4b5870)"/>
+    <use href="#lot-awning" style="display:var(--awning,none)"/>
     <path d="m104 53 0-25 9-4 11 4v25l-10 5z" fill="var(--coral-shadow,#8a4d4b)"/>
     <path d="m102 29 12-6 12 6-12 6z" fill="var(--cliff,#9d8465)" stroke="var(--stone-line,#625b53)" stroke-width="1.5"/>
     <path d="m32 89 23 11m-13-19 15 7-3 3-13-6z" fill="var(--foundation,#a88866)" stroke="var(--stone-line,#625b53)" stroke-width="2"/>
@@ -197,6 +218,7 @@
     <use href="#foundation"/>
     <use href="#body" transform="translate(8 13) scale(.86)"/>
     <use href="#tile-roof" transform="translate(8 13) scale(.86)" style="--roof:var(--coral,#b46e5d);--roof-shadow:var(--coral-shadow,#8a4d4b)"/>
+    <use href="#lot-awning" style="display:var(--awning,none)"/>
     <use href="#bush" transform="translate(44 94) scale(.7)"/>
     <use href="#dormer" style="display:var(--upgrade,none)"/>
     <g style="display:var(--landmark,none)"><use href="#planter" transform="translate(106 99) scale(.65)"/><path d="m109 49 0-16 7-4 8 4v15l-7 4z" fill="var(--foundation,#a88866)"/></g>
@@ -205,6 +227,7 @@
     <use href="#foundation"/>
     <path d="M27 86V64m17 13V56m17 13V48m17 13V39m-51 27 51-25m-51 34 51-26" stroke="var(--foundation,#a88866)" stroke-width="2.5"/>
     <path d="m21 87 58-29 55 26-56 29z" fill="var(--lawn,#a7bc92)" stroke="var(--grove,#648478)" stroke-width="2"/>
+    <use href="#lot-awning" style="display:var(--awning,none)"/>
     <use href="#planter" transform="translate(49 84)"/>
     <use href="#planter" transform="translate(79 100)"/>
     <use href="#bush" transform="translate(80 72) scale(.8)"/>

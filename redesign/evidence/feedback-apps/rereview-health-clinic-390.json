@@ -1,0 +1,86 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "h1": "Clinic",
+  "text": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\n\nMeasured on (required)\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nSave\nCancel\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections",
+  "nativeBtnVisible": [
+    {
+      "text": "synthetic",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "visible": true,
+      "y": 4
+    }
+  ],
+  "localActionCount": 10,
+  "overlay": false,
+  "dock": {
+    "y": 826,
+    "h": 44
+  },
+  "clippedPrimary": [
+    {
+      "text": "Explore room",
+      "y": 826,
+      "h": 44,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Explore room",
+      "y": 826,
+      "h": 44,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Clinic records",
+      "y": 826,
+      "h": 44,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Clinic records",
+      "y": 826,
+      "h": 44,
+      "underDock": true,
+      "clippedY": true
+    },
+    {
+      "text": "Hub",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Apps",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Add",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Find",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    },
+    {
+      "text": "Sections",
+      "y": 788,
+      "h": 56,
+      "underDock": true,
+      "clippedY": false
+    }
+  ],
+  "leafletTiles": 0,
+  "uiButtons": 12
+}

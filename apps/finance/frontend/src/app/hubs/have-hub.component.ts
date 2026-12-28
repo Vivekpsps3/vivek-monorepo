@@ -1,31 +1,31 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { AccountsHallComponent } from '../accounts-hall/accounts-hall.component';
 import { AssetsLiabilitiesComponent } from '../assets-liabilities/assets-liabilities.component';
 import { PortfolioComponent } from '../portfolio/portfolio.component';
 import { PlanningStudyComponent } from '../planning-study/planning-study.component';
 import { TreasuryGalleryComponent } from '../treasury-gallery/treasury-gallery.component';
-import { UiPageHeaderComponent } from '@vivek/ui';
+import { UiButtonComponent, UiPageHeaderComponent } from '@vivek/ui';
 import { townTreasuryEntry } from '../core/layout/finance-navigation';
 
 @Component({
   selector: 'app-have-hub',
   standalone: true,
-  imports: [RouterLink, AssetsLiabilitiesComponent, AccountsHallComponent, PortfolioComponent, TreasuryGalleryComponent, PlanningStudyComponent, UiPageHeaderComponent],
+  imports: [AssetsLiabilitiesComponent, AccountsHallComponent, PortfolioComponent, TreasuryGalleryComponent, PlanningStudyComponent, UiPageHeaderComponent, UiButtonComponent],
   template: `
     <div class="page">
       @if (fromTown) {
         <nav class="treasury-rooms" aria-label="Treasury rooms">
-          <a class="btn btn-ghost" routerLink="/town" [queryParams]="{ building: 'treasury' }">Return to Town</a>
+          <ui-button variant="secondary" href="/town" [queryParams]="{ building: 'treasury' }" label="Return to Town" />
           @for (room of rooms; track room.tab) {
-            <a class="btn btn-ghost" [routerLink]="treasuryEntry.path" [queryParams]="{ ...treasuryEntry.query, t: room.tab }"
-              [attr.aria-current]="room.tab === tab ? 'page' : null">{{ room.label }}</a>
+            <ui-button variant="secondary" [href]="treasuryEntry.path" [queryParams]="{ ...treasuryEntry.query, t: room.tab }"
+              [label]="room.label" [pressed]="room.tab === tab" [ariaCurrent]="room.tab === tab ? 'page' : null" />
           }
         </nav>
       }
       @if (tab === 'holdings') {
-        <ui-page-header title="Holdings" [concealTitle]="true" />
+        <ui-page-header title="Holdings" />
         <app-portfolio [embedded]="true" />
       } @else if (tab === 'hall') {
         <app-accounts-hall />
@@ -52,12 +52,14 @@ import { townTreasuryEntry } from '../core/layout/finance-navigation';
     .treasury-rooms {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-1);
-      margin-block-end: var(--space-2);
+      gap: var(--space-2);
+      margin-block-end: var(--space-4);
+      padding-block-end: var(--space-3);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .treasury-rooms [aria-current="page"] {
-      background: var(--surface-2);
+    .treasury-rooms ui-button {
+      min-height: 44px;
     }
 
     app-assets-liabilities,

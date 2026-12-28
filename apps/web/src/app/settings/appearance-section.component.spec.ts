@@ -121,4 +121,12 @@ describe('AppearanceSectionComponent seasons', () => {
     expect(control(signedIn, 'Apply appearance').getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
     expect(signedIn.querySelector('a')?.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
   });
+
+  it('previews a Town crop, sample field, and sample table', () => {
+    const { el } = render();
+    expect(el.querySelector('[data-town-crop] svg')).toBeTruthy();
+    expect(el.querySelector('#appearance-sample-field')).toBeTruthy();
+    expect(el.textContent).toContain('Sample ledger');
+    expect(el.textContent).toContain('Harbor fare');
+  });
 });

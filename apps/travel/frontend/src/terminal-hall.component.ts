@@ -18,6 +18,7 @@ import {
   ConfirmService,
   ReturnContext,
   SESSION_CONTEXT,
+  UiButtonComponent,
   UiPageHeaderComponent,
 } from "@vivek/ui";
 import { FlightStartComponent } from "./flight-start.component";
@@ -44,7 +45,7 @@ import { Home, Trip, travelError } from "./travel.models";
 @Component({
   selector: "travel-terminal-hall",
   standalone: true,
-  imports: [FlightStartComponent, HarborRoomsComponent, UiPageHeaderComponent],
+  imports: [FlightStartComponent, HarborRoomsComponent, UiButtonComponent, UiPageHeaderComponent],
   styleUrl: "./terminal-hall.component.css",
   templateUrl: "./terminal-hall.component.html",
 })
@@ -308,7 +309,7 @@ export class TerminalHallComponent {
   private focusAfterRender(id: string, room: string): void {
     afterNextRender(() => {
       if (this.destroy.destroyed || !this.ownsSession || this.room() !== room) return;
-      this.host.nativeElement.querySelector<HTMLElement>("#" + id)?.focus();
+      this.focusId(id);
     }, { injector: this.injector });
   }
 
@@ -319,12 +320,26 @@ export class TerminalHallComponent {
     } else if (query.object === "board") {
       const row = this.chosenLeg();
       const target = row ? "terminal-leg-" + row.transportId : "terminal-board";
-      this.host.nativeElement.querySelector<HTMLElement>("#" + target)?.focus();
+      this.focusId(target);
     } else if (query.object === "table") {
       const row = this.chosenDay();
       const target = row ? "terminal-day-" + row.tripId + "-" + row.day : "terminal-table";
-      this.host.nativeElement.querySelector<HTMLElement>("#" + target)?.focus();
+      this.focusId(target);
     }
+  }
+
+  private focusId(id: string): void {
+    const node = this.host.nativeElement.querySelector<HTMLElement>("#" + id);
+    if (!node) return;
+    if (node.matches("button, a, input, textarea, select")) {
+      node.focus();
+      return;
+    }
+    if (node.tagName === "UI-BUTTON") {
+      (node.querySelector<HTMLElement>("button, a, [href]") ?? node).focus();
+      return;
+    }
+    node.focus();
   }
 
   private focusAfterLoad(): void {

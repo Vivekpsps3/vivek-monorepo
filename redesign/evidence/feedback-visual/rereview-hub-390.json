@@ -1,0 +1,47 @@
+{
+  "url": "http://127.0.0.1:4210/hub",
+  "title": "Workspace",
+  "h1": "Friday, December 25",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "30px",
+    "weight": "550",
+    "line": "34px"
+  },
+  "cutCount": 1,
+  "cuts": [
+    {
+      "box": {
+        "x": 189.984375,
+        "y": 312.5,
+        "w": 10,
+        "h": 11
+      }
+    }
+  ],
+  "shoreline": {
+    "box": {
+      "x": 16,
+      "y": 194.5,
+      "width": 358,
+      "height": 64,
+      "top": 194.5,
+      "right": 374,
+      "bottom": 258.5,
+      "left": 16
+    },
+    "imgSrc": "http://127.0.0.1:4210/hub/shoreline-evening-phone.svg",
+    "objectFit": "contain"
+  },
+  "dock": {
+    "top": 1215.5,
+    "bottom": 1532.5
+  },
+  "dockCovered": [],
+  "clipped": [],
+  "textHead": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nFriday, December 25\nHoldings\nTrips\nLibrary\nQuick add\n?\n22 Tue\n23 Wed\n24 Thu\n25 Fri\n26 Sat\n27 Sun\n28 Mon\nOpen in Pixels\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

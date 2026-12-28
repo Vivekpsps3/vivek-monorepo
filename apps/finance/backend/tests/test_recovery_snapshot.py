@@ -42,7 +42,7 @@ def test_all_collection_manifest_and_current_owner_only():
     owner_id = owner.get("/api/auth/me").json()["user"]["id"]
     other_id = other.get("/api/auth/me").json()["user"]["id"]
     for name in store.COLLECTION_POLICY.recovery:
-        seed(owner_id, name, schema=2 if name in store.COLLECTION_POLICY.health else 1)
+        seed(owner_id, name, schema=2 if name in store.COLLECTION_POLICY.v2_only else 1)
     seed(other_id, "transactions", ciphertext="FOREIGN_CIPHERTEXT")
     response = owner.get("/api/vault/recovery-snapshot")
     assert response.status_code == 200, response.text
@@ -55,7 +55,7 @@ def test_all_collection_manifest_and_current_owner_only():
     assert not ({"user_id", "wrapped_dek_b64", "cookies"} & body.keys())
     for row in body["collections"]:
         assert row["schema_versions"] == (
-            [2] if row["collection"] in store.COLLECTION_POLICY.health else [1, 2]
+            [2] if row["collection"] in store.COLLECTION_POLICY.v2_only else [1, 2]
         )
 
 
@@ -65,6 +65,7 @@ def test_new_owner_registered_collection_needs_no_recovery_list(monkeypatch):
     policy = store.CollectionPolicy(
         finance=store.COLLECTION_POLICY.finance,
         health=store.COLLECTION_POLICY.health | {"future_review"},
+        garage=store.COLLECTION_POLICY.garage,
     )
     monkeypatch.setattr(store, "COLLECTION_POLICY", policy)
     monkeypatch.setattr(store, "ALLOWED_COLLECTIONS", policy.recovery)
@@ -105,7 +106,7 @@ def test_qa03_old_and_new_records_recover_for_the_current_owner_only():
     other_id = other.get("/api/auth/me").json()["user"]["id"]
     with SessionLocal() as db:
         for name in sorted(store.COLLECTION_POLICY.recovery):
-            health = name in store.COLLECTION_POLICY.health
+            health = name in store.COLLECTION_POLICY.v2_only
             db.add(
                 EncryptedRecord(
                     user_id=owner_id,
@@ -157,11 +158,11 @@ def test_qa03_old_and_new_records_recover_for_the_current_owner_only():
         assert old["ciphertext_b64"] == f"CURRENT_{name}_OLD"
         assert new["ciphertext_b64"] == f"CURRENT_{name}_NEW"
         assert new["schema_version"] == 2
-        assert old["schema_version"] == (2 if name in store.COLLECTION_POLICY.health else 1)
+        assert old["schema_version"] == (2 if name in store.COLLECTION_POLICY.v2_only else 1)
         manifest = next(row for row in body["collections"] if row["collection"] == name)
         assert manifest["count"] == 2
         assert manifest["schema_versions"] == (
-            [2] if name in store.COLLECTION_POLICY.health else [1, 2]
+            [2] if name in store.COLLECTION_POLICY.v2_only else [1, 2]
         )
     foreign = other.get("/api/vault/recovery-snapshot")
     assert foreign.status_code == 200, foreign.text

@@ -1,13 +1,36 @@
-<main class="login-shell">
+<main class="login-shell" id="login-main" tabindex="-1">
+  <a class="skip-link" [href]="skipHref()" (click)="skipToMain($event)">Skip to content</a>
   <section class="auth-layout" aria-labelledby="login-title">
     <div class="auth-intro">
       <a class="brand-lockup" [href]="pageHref('login')">Account</a>
       <h1 id="login-title">{{ setupMode ? 'Create the first account' : 'Sign in' }}</h1>
-      <p class="privacy-note">Finance records are encrypted in this browser before they reach the server. A lost passphrase cannot be reset.</p>
+      @if (username.trim()) {
+        <p class="account-line">{{ setupMode ? 'Creating the account' : 'Signing in as' }} <strong>{{ username.trim() }}</strong></p>
+      } @else {
+        <p class="account-line">{{ setupMode ? 'This creates the first account on this workspace.' : 'Enter the username for this account.' }}</p>
+      }
+      <p class="privacy-note">The vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.</p>
+      <dl class="auth-facts">
+        <div>
+          <dt>Account</dt>
+          <dd>The username names this workspace account.</dd>
+        </div>
+        <div>
+          <dt>Session</dt>
+          <dd>Sign-in opens the session. The passphrase is also the vault key.</dd>
+        </div>
+        <div>
+          <dt>Recovery</dt>
+          <dd>A lost passphrase cannot be reset. Encrypted records stay unreadable.</dd>
+        </div>
+      </dl>
     </div>
     <div class="login-panel">
       <ui-card>
-        <form class="login-form" novalidate (ngSubmit)="submit()" [attr.aria-busy]="loading">
+        <form class="login-form" novalidate (ngSubmit)="submit()" [attr.aria-busy]="loading" (focusin)="markActive($event)">
+          @if (activeField === 'username') {
+            <span class="soundings-cut login-cut" aria-hidden="true"></span>
+          }
           <ui-input
             #usernameField
             label="Username"
@@ -20,6 +43,9 @@
             (valueChange)="clearFieldError('username')"
             />
           @if (needsDisplayName) {
+            @if (activeField === 'name') {
+              <span class="soundings-cut login-cut" aria-hidden="true"></span>
+            }
             <ui-input
               #nameField
               label="Display name"
@@ -30,6 +56,9 @@
               [(value)]="displayName"
               (valueChange)="clearFieldError('name')"
               />
+          }
+          @if (activeField === 'password') {
+            <span class="soundings-cut login-cut" aria-hidden="true"></span>
           }
           <ui-input
             #passwordField

@@ -1,0 +1,1069 @@
+{
+  "startedAt": "2026-12-27T04:05:56.775Z",
+  "display": "",
+  "remasure": {
+    "login390Skip": {
+      "tag": "a",
+      "className": "skip-link",
+      "text": "Skip to content",
+      "href": "/auth/login#login-main",
+      "visible": true,
+      "rect": {
+        "x": 16,
+        "y": 8,
+        "w": 133.21875,
+        "h": 60
+      },
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(23, 75, 179)",
+      "isSkip": true
+    },
+    "login1280Skip": {
+      "tag": "a",
+      "className": "skip-link",
+      "text": "Skip to content",
+      "href": "/auth/login#login-main",
+      "visible": true,
+      "rect": {
+        "x": 40,
+        "y": 8,
+        "w": 133.21875,
+        "h": 60
+      },
+      "outlineWidth": "2px",
+      "outlineStyle": "solid",
+      "outlineColor": "rgb(23, 75, 179)",
+      "isSkip": true
+    },
+    "hubPins390": [
+      {
+        "name": "Holdings",
+        "w": 77.1,
+        "h": 44,
+        "x": 16,
+        "y": 127
+      },
+      {
+        "name": "Trips",
+        "w": 50.1,
+        "h": 44,
+        "x": 105,
+        "y": 127
+      },
+      {
+        "name": "Library",
+        "w": 65.2,
+        "h": 44,
+        "x": 167,
+        "y": 127
+      },
+      {
+        "name": "Holdings",
+        "w": 114,
+        "h": 44,
+        "x": 16,
+        "y": 1156
+      },
+      {
+        "name": "Trips",
+        "w": 114,
+        "h": 44,
+        "x": 260,
+        "y": 1156
+      },
+      {
+        "name": "Library",
+        "w": 114,
+        "h": 44,
+        "x": 16,
+        "y": 1208
+      }
+    ],
+    "hubPins1280": [
+      {
+        "name": "Holdings",
+        "w": 77.1,
+        "h": 44,
+        "x": 813,
+        "y": 65
+      },
+      {
+        "name": "Trips",
+        "w": 50.1,
+        "h": 44,
+        "x": 906,
+        "y": 65
+      },
+      {
+        "name": "Library",
+        "w": 65.2,
+        "h": 44,
+        "x": 972,
+        "y": 65
+      },
+      {
+        "name": "Holdings",
+        "w": 596,
+        "h": 44,
+        "x": 40,
+        "y": 935
+      },
+      {
+        "name": "Trips",
+        "w": 596,
+        "h": 44,
+        "x": 40,
+        "y": 987
+      },
+      {
+        "name": "Library",
+        "w": 596,
+        "h": 44,
+        "x": 644,
+        "y": 987
+      }
+    ],
+    "finance390": {
+      "close": {
+        "name": "Close month",
+        "w": 84.5,
+        "h": 44,
+        "x": 240.3,
+        "y": 424.9
+      },
+      "activity": {
+        "name": "Open this range in Activity",
+        "w": 173.7,
+        "h": 36,
+        "x": 25,
+        "y": 1072.3
+      },
+      "days": [
+        {
+          "name": "Dec 22, in 0, spent 0",
+          "w": 46.8,
+          "h": 53,
+          "x": 25,
+          "y": 556.9
+        },
+        {
+          "name": "Dec 23, in 0, spent 0",
+          "w": 46.9,
+          "h": 53,
+          "x": 73.8,
+          "y": 556.9
+        },
+        {
+          "name": "Dec 24, in 0, spent 0",
+          "w": 46.9,
+          "h": 53,
+          "x": 122.7,
+          "y": 556.9
+        },
+        {
+          "name": "Dec 25, in 0, spent 0",
+          "w": 46.9,
+          "h": 53,
+          "x": 171.6,
+          "y": 556.9
+        },
+        {
+          "name": "Dec 26, in 0, spent 0",
+          "w": 46.9,
+          "h": 53,
+          "x": 220.4,
+          "y": 556.9
+        },
+        {
+          "name": "Dec 27, in 0, spent 0",
+          "w": 46.9,
+          "h": 53,
+          "x": 269.3,
+          "y": 556.9
+        },
+        {
+          "name": "Dec 28, in 0, spent 0",
+          "w": 46.9,
+          "h": 53,
+          "x": 318.1,
+          "y": 556.9
+        }
+      ],
+      "tableDays": [
+        {
+          "name": "Dec 26",
+          "w": 55,
+          "h": 50,
+          "x": 33,
+          "y": 894.9
+        }
+      ],
+      "ticks": [
+        {
+          "text": "22",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "23",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "24",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "25",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "26",
+          "fontSize": "11px",
+          "color": "rgb(24, 41, 53)"
+        },
+        {
+          "text": "27",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        }
+      ],
+      "dayCount": 7
+    },
+    "finance1280": {
+      "close": {
+        "name": "Close month",
+        "w": 84.5,
+        "h": 36,
+        "x": 260.3,
+        "y": 353
+      },
+      "activity": {
+        "name": "Open this range in Activity",
+        "w": 173.7,
+        "h": 36,
+        "x": 391,
+        "y": 693.5
+      },
+      "days": [
+        {
+          "name": "Dec 1, in 0, spent 0",
+          "w": 24.8,
+          "h": 61,
+          "x": 54,
+          "y": 452
+        },
+        {
+          "name": "Dec 2, in 0, spent 0",
+          "w": 24.8,
+          "h": 61,
+          "x": 78.8,
+          "y": 452
+        },
+        {
+          "name": "Dec 3, in 0, spent 0",
+          "w": 24.8,
+          "h": 61,
+          "x": 103.7,
+          "y": 452
+        },
+        {
+          "name": "Dec 4, in 0, spent 0",
+          "w": 24.8,
+          "h": 61,
+          "x": 128.5,
+          "y": 452
+        },
+        {
+          "name": "Dec 5, in 0, spent 0",
+          "w": 24.8,
+          "h": 61,
+          "x": 153.3,
+          "y": 452
+        },
+        {
+          "name": "Dec 6, in 0, spent 0",
+          "w": 24.8,
+          "h": 61,
+          "x": 178.2,
+          "y": 452
+        },
+        {
+          "name": "Dec 7, in 0, spent 0",
+          "w": 24.8,
+          "h": 61,
+          "x": 203,
+          "y": 452
+        },
+        {
+          "name": "Dec 8, in 0, spent 0",
+          "w": 24.8,
+          "h": 61,
+          "x": 227.9,
+          "y": 452
+        }
+      ],
+      "tableDays": [
+        {
+          "name": "Dec 26",
+          "w": 58,
+          "h": 36,
+          "x": 53,
+          "y": 828.5
+        }
+      ],
+      "ticks": [
+        {
+          "text": "1",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "2",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "3",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "4",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "5",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        },
+        {
+          "text": "6",
+          "fontSize": "11px",
+          "color": "rgb(80, 97, 106)"
+        }
+      ],
+      "dayCount": 31
+    },
+    "pixelsYear390": {
+      "count": 365,
+      "sample": [
+        {
+          "id": "pixel-day-2026-01-01",
+          "name": "Thursday, Jan 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-02-01",
+          "name": "Sunday, Feb 1, 2026, Synthetic journey 15, level 3",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-03-01",
+          "name": "Sunday, Mar 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-04-01",
+          "name": "Wednesday, Apr 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-05-01",
+          "name": "Friday, May 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-06-01",
+          "name": "Monday, Jun 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9
+        }
+      ],
+      "minH": 2.875,
+      "minW": 28.625
+    },
+    "pixelsMonthOptions": [
+      "Month view",
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "pixelsMonth390": [
+      {
+        "name": "Activity",
+        "w": 79.1,
+        "h": 44,
+        "cls": "ui-segmented__option ui-segmented__optio"
+      },
+      {
+        "name": "By app",
+        "w": 71.7,
+        "h": 44,
+        "cls": "ui-segmented__option"
+      }
+    ],
+    "pixelsLast390": {
+      "scrolled": [
+        {
+          "id": "workspace-content",
+          "before": 0,
+          "after": 0,
+          "scrollHeight": 1397,
+          "clientHeight": 1397
+        },
+        {
+          "id": "HTML",
+          "before": 0,
+          "after": 606,
+          "scrollHeight": 1450,
+          "clientHeight": 844
+        },
+        {
+          "id": "HTML",
+          "before": 606,
+          "after": 606,
+          "scrollHeight": 1450,
+          "clientHeight": 844
+        },
+        {
+          "id": "BODY",
+          "before": 0,
+          "after": 0,
+          "scrollHeight": 1450,
+          "clientHeight": 1450
+        }
+      ],
+      "texts": [
+        "Planned trip",
+        "Future",
+        "Recorded since Jan 1, 2023. Earlier days are lived time with no suite data.",
+        "Days after today are ahead of the calendar. They are not a predicted end.",
+        "How activity colors work"
+      ],
+      "last": {
+        "name": "Show day",
+        "top": 515.6875,
+        "bottom": 559.6875,
+        "dockTop": 787,
+        "visible": true
+      }
+    },
+    "pixelsYear1280": {
+      "count": 365,
+      "sample": [
+        {
+          "id": "pixel-day-2026-01-01",
+          "name": "Thursday, Jan 1, 2026, level 2",
+          "w": 24.8,
+          "h": 11.2
+        },
+        {
+          "id": "pixel-day-2026-01-02",
+          "name": "Friday, Jan 2, 2026, level 2",
+          "w": 24.9,
+          "h": 11.2
+        },
+        {
+          "id": "pixel-day-2026-01-03",
+          "name": "Saturday, Jan 3, 2026, level 2",
+          "w": 24.8,
+          "h": 11.2
+        },
+        {
+          "id": "pixel-day-2026-01-04",
+          "name": "Sunday, Jan 4, 2026, level 2",
+          "w": 24.9,
+          "h": 11.2
+        },
+        {
+          "id": "pixel-day-2026-01-05",
+          "name": "Monday, Jan 5, 2026, level 2",
+          "w": 24.8,
+          "h": 11.2
+        },
+        {
+          "id": "pixel-day-2026-01-06",
+          "name": "Tuesday, Jan 6, 2026, level 2",
+          "w": 24.9,
+          "h": 11.2
+        }
+      ],
+      "minH": 11.1875,
+      "minW": 24.84375
+    },
+    "pixelsLast1280": {
+      "scrolled": [
+        {
+          "id": "workspace-content",
+          "before": 0,
+          "after": 0,
+          "scrollHeight": 843,
+          "clientHeight": 843
+        },
+        {
+          "id": "HTML",
+          "before": 0,
+          "after": 100,
+          "scrollHeight": 900,
+          "clientHeight": 800
+        },
+        {
+          "id": "HTML",
+          "before": 100,
+          "after": 100,
+          "scrollHeight": 900,
+          "clientHeight": 800
+        },
+        {
+          "id": "BODY",
+          "before": 0,
+          "after": 0,
+          "scrollHeight": 900,
+          "clientHeight": 900
+        }
+      ],
+      "texts": [
+        "Planned trip",
+        "Future",
+        "Recorded since Jan 1, 2023. Earlier days are lived time with no suite data.",
+        "Days after today are ahead of the calendar. They are not a predicted end.",
+        "How activity colors work"
+      ],
+      "last": {
+        "name": "A Finance budget-kept day and a Town habit streak are different records. This re",
+        "top": 2108.078125,
+        "bottom": 2180.078125,
+        "dockTop": 800,
+        "visible": false
+      }
+    },
+    "town390Closed": {
+      "label": "closed",
+      "viewOpen": false,
+      "buildingsOpen": true,
+      "overlapCount": 6,
+      "overlaps": [
+        {
+          "a": "Synthetic habit 4Lv 5 · 4-day streak",
+          "b": "Hub",
+          "ox": 61.8,
+          "oy": 46
+        },
+        {
+          "a": "Synthetic habit 4Lv 5 · 4-day streak",
+          "b": "Apps",
+          "ox": 74.8,
+          "oy": 46
+        },
+        {
+          "a": "Synthetic habit 4Lv 5 · 4-day streak",
+          "b": "Add",
+          "ox": 35.4,
+          "oy": 46
+        },
+        {
+          "a": "Synthetic habit 5Lv 5 · 3-day streak",
+          "b": "Add",
+          "ox": 35.4,
+          "oy": 46
+        },
+        {
+          "a": "Synthetic habit 5Lv 5 · 3-day streak",
+          "b": "Find",
+          "ox": 74.8,
+          "oy": 46
+        },
+        {
+          "a": "Synthetic habit 5Lv 5 · 3-day streak",
+          "b": "Sections",
+          "ox": 61.8,
+          "oy": 46
+        }
+      ],
+      "zoom": null,
+      "play": null
+    },
+    "town390Open": {
+      "label": "open",
+      "viewOpen": true,
+      "buildingsOpen": true,
+      "overlapCount": 11,
+      "overlaps": [
+        {
+          "a": "Buildings",
+          "b": "Hub",
+          "ox": 69.8,
+          "oy": 7
+        },
+        {
+          "a": "Buildings",
+          "b": "Apps",
+          "ox": 74.8,
+          "oy": 7
+        },
+        {
+          "a": "Buildings",
+          "b": "Add",
+          "ox": 74.8,
+          "oy": 7
+        },
+        {
+          "a": "Buildings",
+          "b": "Find",
+          "ox": 74.8,
+          "oy": 7
+        },
+        {
+          "a": "Buildings",
+          "b": "Sections",
+          "ox": 69.8,
+          "oy": 7
+        },
+        {
+          "a": "HomeResidential",
+          "b": "Hub",
+          "ox": 61.8,
+          "oy": 44
+        },
+        {
+          "a": "HomeResidential",
+          "b": "Apps",
+          "ox": 74.8,
+          "oy": 44
+        },
+        {
+          "a": "HomeResidential",
+          "b": "Add",
+          "ox": 35.4,
+          "oy": 44
+        },
+        {
+          "a": "TreasuryNo spending plan",
+          "b": "Add",
+          "ox": 35.4,
+          "oy": 44
+        },
+        {
+          "a": "TreasuryNo spending plan",
+          "b": "Find",
+          "ox": 74.8,
+          "oy": 44
+        },
+        {
+          "a": "TreasuryNo spending plan",
+          "b": "Sections",
+          "ox": 61.8,
+          "oy": 44
+        }
+      ],
+      "zoom": {
+        "name": "Zoom in",
+        "selector": "button.ui-btn",
+        "x": 25,
+        "y": 465,
+        "w": 89.78125,
+        "h": 44,
+        "inView": true
+      },
+      "play": {
+        "name": "Play Town sound",
+        "selector": "button.ui-btn",
+        "x": 25,
+        "y": 517,
+        "w": 150,
+        "h": 44,
+        "inView": true
+      }
+    },
+    "town1280Closed": {
+      "label": "closed",
+      "viewOpen": false,
+      "buildingsOpen": true,
+      "overlapCount": 0,
+      "overlaps": [],
+      "zoom": null,
+      "play": null
+    },
+    "town1280Open": {
+      "label": "open",
+      "viewOpen": true,
+      "buildingsOpen": true,
+      "overlapCount": 0,
+      "overlaps": [],
+      "zoom": {
+        "name": "Zoom in",
+        "selector": "button.ui-btn",
+        "x": 53,
+        "y": 390,
+        "w": 89.78125,
+        "h": 44,
+        "inView": true
+      },
+      "play": {
+        "name": "Play Town sound",
+        "selector": "button.ui-btn",
+        "x": 388.984375,
+        "y": 390,
+        "w": 150,
+        "h": 44,
+        "inView": true
+      }
+    },
+    "clinicPieces390": [
+      {
+        "name": "Reception",
+        "w": 122.4,
+        "h": 64,
+        "x": 28,
+        "y": 746
+      },
+      {
+        "name": "Weight station",
+        "w": 84.6,
+        "h": 70.9,
+        "x": 134,
+        "y": 754
+      },
+      {
+        "name": "Heart rate station",
+        "w": 84.6,
+        "h": 66.3,
+        "x": 222,
+        "y": 743
+      },
+      {
+        "name": "Blood pressure station",
+        "w": 104.1,
+        "h": 72,
+        "x": 28,
+        "y": 819
+      },
+      {
+        "name": "Sleep station",
+        "w": 131.5,
+        "h": 67.5,
+        "x": 126,
+        "y": 824
+      },
+      {
+        "name": "Lab folders",
+        "w": 70.9,
+        "h": 61.8,
+        "x": 298,
+        "y": 791
+      },
+      {
+        "name": "Checkup book",
+        "w": 70.9,
+        "h": 43.5,
+        "x": 298,
+        "y": 857
+      }
+    ],
+    "clinicPieces1280": [
+      {
+        "name": "Reception",
+        "w": 152.3,
+        "h": 79.7,
+        "x": 532,
+        "y": 332
+      },
+      {
+        "name": "Weight station",
+        "w": 105.4,
+        "h": 88.3,
+        "x": 664,
+        "y": 342
+      },
+      {
+        "name": "Heart rate station",
+        "w": 105.4,
+        "h": 82.6,
+        "x": 774,
+        "y": 328
+      },
+      {
+        "name": "Blood pressure station",
+        "w": 129.6,
+        "h": 89.7,
+        "x": 532,
+        "y": 423
+      },
+      {
+        "name": "Sleep station",
+        "w": 163.7,
+        "h": 84,
+        "x": 654,
+        "y": 429
+      },
+      {
+        "name": "Lab folders",
+        "w": 88.3,
+        "h": 76.9,
+        "x": 868,
+        "y": 388
+      },
+      {
+        "name": "Checkup book",
+        "w": 88.3,
+        "h": 54.1,
+        "x": 868,
+        "y": 470
+      }
+    ]
+  },
+  "dialogs": {
+    "clinicAdd390": {
+      "open": true,
+      "title": "Add weight",
+      "buttons": [
+        {
+          "name": "Save",
+          "x": 17,
+          "y": 659,
+          "w": 66.921875,
+          "h": 44
+        },
+        {
+          "name": "Cancel",
+          "x": 17,
+          "y": 711,
+          "w": 79.890625,
+          "h": 44
+        }
+      ]
+    },
+    "clinicAdd390Return": {
+      "name": "Add weight",
+      "dialogOpen": false,
+      "returned": true
+    },
+    "clinicAdd1280": {
+      "open": true,
+      "title": "Add weight",
+      "buttons": [
+        {
+          "name": "Save",
+          "x": 385,
+          "y": 471,
+          "w": 66.921875,
+          "h": 44
+        },
+        {
+          "name": "Cancel",
+          "x": 459.921875,
+          "y": 471,
+          "w": 79.890625,
+          "h": 44
+        }
+      ]
+    },
+    "clinicAdd1280Return": {
+      "name": "Add weight",
+      "dialogOpen": false,
+      "returned": true
+    },
+    "media390": {
+      "addCount": 1,
+      "name": "Add"
+    },
+    "media390Open": {
+      "open": false,
+      "url": "http://127.0.0.1:4210/media",
+      "body": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing"
+    },
+    "media390Return": {
+      "name": "Skip to contentVHubHealthFinanceTravelMediaTownPixelsGarageS",
+      "dialogOpen": false
+    }
+  },
+  "forms": {
+    "clinic390FocusDock": {
+      "dock": {
+        "text": "Cancel Save",
+        "label": "Editing",
+        "editing": true
+      },
+      "save": {
+        "x": 41,
+        "y": 591.5,
+        "w": 44,
+        "h": 44
+      },
+      "cancel": {
+        "x": 49,
+        "y": 591.5,
+        "w": 44,
+        "h": 44
+      },
+      "adjacent": true
+    },
+    "clinic390KeyboardProxy": {
+      "vh": 420,
+      "field": {
+        "top": 282,
+        "bottom": 332,
+        "visible": true,
+        "fully": true
+      },
+      "cancel": {
+        "top": 523,
+        "bottom": 567,
+        "visible": false,
+        "fully": false
+      },
+      "save": {
+        "top": 523,
+        "bottom": 567,
+        "visible": false,
+        "fully": false
+      },
+      "dock": {
+        "text": "Cancel Save",
+        "top": 347,
+        "bottom": 420,
+        "visible": true,
+        "fully": true
+      },
+      "note": "viewport shrink proxy; DISPLAY empty"
+    },
+    "clinic1280FocusDock": {
+      "dock": {
+        "text": "CancelSave",
+        "label": "Editing",
+        "editing": true
+      },
+      "save": {
+        "x": 70,
+        "y": 680.5,
+        "w": 66.921875,
+        "h": 44
+      },
+      "cancel": {
+        "x": 144.921875,
+        "y": 680.5,
+        "w": 79.890625,
+        "h": 44
+      },
+      "adjacent": true
+    },
+    "garage390": {
+      "addReading": 0
+    },
+    "garage1280": {
+      "addReading": 0
+    },
+    "travel390Plan": {
+      "url": "http://127.0.0.1:4210/travel/trips/new",
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "label": "Phone",
+        "editing": false
+      },
+      "h1": "Plan a trip"
+    }
+  },
+  "zoom200": {},
+  "keyboard": {},
+  "reducedMotion": {},
+  "dark": {},
+  "contrast11": {},
+  "ariaExpanded": {
+    "dock390": [
+      {
+        "name": "Apps",
+        "expanded": "false",
+        "controls": "app-switcher-menu"
+      },
+      {
+        "name": "Add",
+        "expanded": "false",
+        "controls": "phone-add-menu"
+      },
+      {
+        "name": "Find",
+        "expanded": null,
+        "controls": null
+      },
+      {
+        "name": "Sections",
+        "expanded": "false",
+        "controls": "app-switcher-menu"
+      }
+    ]
+  },
+  "requiredNames": {
+    "login": [
+      {
+        "id": "ui-input-1",
+        "required": true,
+        "accName": "Username",
+        "visibleLabel": "Username"
+      },
+      {
+        "id": "ui-input-2",
+        "required": true,
+        "accName": "Vault passphrase",
+        "visibleLabel": "Vault passphrase"
+      }
+    ],
+    "clinicPage390": [
+      {
+        "id": "health-clinic-weight",
+        "required": true,
+        "accName": "Weight (lb)",
+        "visibleLabel": "Weight (lb)\n(required)",
+        "requiredSpan": "<span _ngcontent-ng-c2535767006=\"\" aria-hidden=\"true\" class=\"ui-field__required\"> (required)</span>"
+      },
+      {
+        "id": "health-clinic-date",
+        "required": false,
+        "accName": "Measured on",
+        "visibleLabel": "Measured on\n(required)",
+        "requiredSpan": "<span _ngcontent-ng-c2535767006=\"\" aria-hidden=\"true\" class=\"ui-field__required\"> (required)</span>"
+      }
+    ],
+    "clinicPage1280": [
+      {
+        "id": "health-clinic-weight",
+        "required": true,
+        "accName": "Weight (lb)",
+        "visibleLabel": "Weight (lb)\n(required)",
+        "requiredSpan": "<span _ngcontent-ng-c2535767006=\"\" aria-hidden=\"true\" class=\"ui-field__required\"> (required)</span>"
+      },
+      {
+        "id": "health-clinic-date",
+        "required": false,
+        "accName": "Measured on",
+        "visibleLabel": "Measured on\n(required)",
+        "requiredSpan": "<span _ngcontent-ng-c2535767006=\"\" aria-hidden=\"true\" class=\"ui-field__required\"> (required)</span>"
+      }
+    ]
+  },
+  "incomplete": [
+    "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Apps' }) resolved to 2 elements:\n    1) <button type=\"button\" aria-expanded=\"false\" _ngcontent-ng-c2318532007=\"\" class=\"app-switcher__toggle\" aria-controls=\"app-switcher-menu\" aria-label=\"Switch apps and destinations. Current app Hub\">…</button> aka getByRole('button', { name: 'Switch apps and destinations' })\n    2) <button type=\"button\" aria-expanded=\"false\" _ngcontent-ng-c2318532007=\"\" aria-controls=\"app-switcher-menu\">Apps</button> aka getByRole('button', { name: 'Apps', exact: true })\n\nCall log:\n  - waiting for getByRole('button', { name: 'Apps' })\n"
+  ],
+  "errors": [
+    "locator.click: Error: strict mode violation: getByRole('button', { name: 'Apps' }) resolved to 2 elements:\n    1) <button type=\"button\" aria-expanded=\"false\" _ngcontent-ng-c2318532007=\"\" class=\"app-switcher__toggle\" aria-controls=\"app-switcher-menu\" aria-label=\"Switch apps and destinations. Current app Hub\">…</button> aka getByRole('button', { name: 'Switch apps and destinations' })\n    2) <button type=\"button\" aria-expanded=\"false\" _ngcontent-ng-c2318532007=\"\" aria-controls=\"app-switcher-menu\">Apps</button> aka getByRole('button', { name: 'Apps', exact: true })\n\nCall log:\n  - waiting for getByRole('button', { name: 'Apps' })\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-a11y/d27-remainder.mjs:541:52"
+  ],
+  "updatedAt": "2026-12-27T04:06:32.795Z"
+}

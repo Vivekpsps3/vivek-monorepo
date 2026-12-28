@@ -1,0 +1,888 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "theme": "light",
+  "h1": "Terraria-on-Sea",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Terraria-on-Sea",
+    "box": {
+      "text": "Terraria-on-Sea",
+      "tag": "h1",
+      "cls": "",
+      "top": 65,
+      "bottom": 97,
+      "left": 40,
+      "right": 208,
+      "w": 168,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 168,
+      "scrollH": 34,
+      "clientW": 168,
+      "clientH": 32
+    }
+  },
+  "headings": [
+    {
+      "text": "Terraria-on-Sea",
+      "tag": "h1",
+      "cls": "",
+      "top": 65,
+      "bottom": 97,
+      "left": 40,
+      "right": 208,
+      "w": 168,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 168,
+      "scrollH": 34,
+      "clientW": 168,
+      "clientH": 32,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Today",
+      "tag": "h2",
+      "cls": "",
+      "top": 126,
+      "bottom": 162,
+      "left": 945,
+      "right": 1215,
+      "w": 270,
+      "h": 36,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "24px",
+      "weight": "700",
+      "line": "36px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "nowrap",
+      "scrollW": 270,
+      "scrollH": 36,
+      "clientW": 270,
+      "clientH": 36,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Town",
+      "tag": "h2",
+      "cls": "",
+      "top": 884,
+      "bottom": 913,
+      "left": 933,
+      "right": 1227,
+      "w": 294,
+      "h": 29,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 294,
+      "scrollH": 29,
+      "clientW": 294,
+      "clientH": 29,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": {
+    "text": "",
+    "tag": "div",
+    "cls": "town-shoreline",
+    "top": 101,
+    "bottom": 165,
+    "left": 40,
+    "right": 896,
+    "w": 856,
+    "h": 64,
+    "display": "block",
+    "visibility": "visible",
+    "overflow": "visible",
+    "overflowX": "visible",
+    "overflowY": "visible",
+    "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "16px",
+    "weight": "400",
+    "line": "24px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(24, 41, 53)",
+    "wrap": "normal",
+    "wordBreak": "normal",
+    "whiteSpace": "normal",
+    "scrollW": 856,
+    "scrollH": 64,
+    "clientW": 856,
+    "clientH": 64,
+    "src": null
+  },
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Check in Synthetic habit 1",
+      "bg": "rgb(23, 75, 179)",
+      "top": 263,
+      "bottom": 307,
+      "w": 92,
+      "h": 44
+    },
+    {
+      "text": "Check in Synthetic habit 4",
+      "bg": "rgb(23, 75, 179)",
+      "top": 485,
+      "bottom": 529,
+      "w": 92,
+      "h": 44
+    }
+  ],
+  "filledCount": 2,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Town",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Undo Synthetic habit 0",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 189,
+      "bottom": 233,
+      "h": 44
+    },
+    {
+      "text": "Check in Synthetic habit 1",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 263,
+      "bottom": 307,
+      "h": 44
+    },
+    {
+      "text": "Undo Synthetic habit 2",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 337,
+      "bottom": 381,
+      "h": 44
+    },
+    {
+      "text": "Undo Synthetic habit 3",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 411,
+      "bottom": 455,
+      "h": 44
+    },
+    {
+      "text": "Check in Synthetic habit 4",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 485,
+      "bottom": 529,
+      "h": 44
+    },
+    {
+      "text": "Undo Synthetic habit 5",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 559,
+      "bottom": 603,
+      "h": 44
+    },
+    {
+      "text": "Residential",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 173,
+      "bottom": 217,
+      "h": 44
+    },
+    {
+      "text": "Civic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 173,
+      "bottom": 217,
+      "h": 44
+    },
+    {
+      "text": "Harbor",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 173,
+      "bottom": 217,
+      "h": 44
+    },
+    {
+      "text": "Culture",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 173,
+      "bottom": 217,
+      "h": 44
+    },
+    {
+      "text": "Wellness",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 173,
+      "bottom": 217,
+      "h": 44
+    },
+    {
+      "text": "Garden",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 173,
+      "bottom": 217,
+      "h": 44
+    },
+    {
+      "text": "Reset view",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 173,
+      "bottom": 217,
+      "h": 44
+    },
+    {
+      "text": "Zoom in",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 414,
+      "bottom": 458,
+      "h": 44
+    },
+    {
+      "text": "Zoom out",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 414,
+      "bottom": 458,
+      "h": 44
+    },
+    {
+      "text": "Town season",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 414,
+      "bottom": 458,
+      "h": 44
+    },
+    {
+      "text": "Play Town sound",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 414,
+      "bottom": 458,
+      "h": 44
+    },
+    {
+      "text": "HomeResidential",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 420,
+      "bottom": 465,
+      "h": 45
+    },
+    {
+      "text": "TreasuryNo spending plan",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 420,
+      "bottom": 465,
+      "h": 45
+    },
+    {
+      "text": "HallCivic hall",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 467,
+      "bottom": 512,
+      "h": 45
+    },
+    {
+      "text": "TerminalLv 1 · Travel",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 467,
+      "bottom": 512,
+      "h": 45
+    },
+    {
+      "text": "LibraryLv 2 · Media",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 514,
+      "bottom": 559,
+      "h": 45
+    },
+    {
+      "text": "TheaterMovies",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 514,
+      "bottom": 559,
+      "h": 45
+    },
+    {
+      "text": "Music barArtists",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 561,
+      "bottom": 606,
+      "h": 45
+    },
+    {
+      "text": "ArcadeGames",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 561,
+      "bottom": 606,
+      "h": 45
+    },
+    {
+      "text": "ClinicOpen",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 608,
+      "bottom": 653,
+      "h": 45
+    },
+    {
+      "text": "GymOpen",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 608,
+      "bottom": 653,
+      "h": 45
+    },
+    {
+      "text": "Synthetic habit 0Lv 5 · 4-day streak",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 655,
+      "bottom": 700,
+      "h": 45
+    },
+    {
+      "text": "Synthetic habit 1Lv 5 · 4-day streak",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 655,
+      "bottom": 700,
+      "h": 45
+    },
+    {
+      "text": "Synthetic habit 2Lv 5 · 3-day streak",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 702,
+      "bottom": 747,
+      "h": 45
+    },
+    {
+      "text": "Synthetic habit 3Lv 5 · 4-day streak",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 702,
+      "bottom": 747,
+      "h": 45
+    },
+    {
+      "text": "Synthetic habit 4Lv 5 · 4-day streak",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 749,
+      "bottom": 794,
+      "h": 45
+    },
+    {
+      "text": "Synthetic habit 5Lv 5 · 3-day streak",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 749,
+      "bottom": 794,
+      "h": 45
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "lastUseful": [
+    {
+      "text": "Synthetic habit 4 Lv 5 · 4-day streak",
+      "tag": "li",
+      "x": 49,
+      "y": 749,
+      "w": 418,
+      "h": 45,
+      "top": 749,
+      "bottom": 794,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Synthetic habit 4 Lv 5 · 4-day streak",
+      "sample": {
+        "x": 258,
+        "y": 761
+      }
+    },
+    {
+      "text": "Synthetic habit 4 Lv 5 · 4-day streak",
+      "tag": "button",
+      "x": 49,
+      "y": 749,
+      "w": 418,
+      "h": 45,
+      "top": 749,
+      "bottom": 794,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Synthetic habit 4 Lv 5 · 4-day streak",
+      "sample": {
+        "x": 258,
+        "y": 761
+      }
+    },
+    {
+      "text": "Synthetic habit 5 Lv 5 · 3-day streak",
+      "tag": "li",
+      "x": 469,
+      "y": 749,
+      "w": 418,
+      "h": 45,
+      "top": 749,
+      "bottom": 794,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Synthetic habit 5 Lv 5 · 3-day streak",
+      "sample": {
+        "x": 678,
+        "y": 761
+      }
+    },
+    {
+      "text": "Synthetic habit 5 Lv 5 · 3-day streak",
+      "tag": "button",
+      "x": 469,
+      "y": 749,
+      "w": 418,
+      "h": 45,
+      "top": 749,
+      "bottom": 794,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Synthetic habit 5 Lv 5 · 3-day streak",
+      "sample": {
+        "x": 678,
+        "y": 761
+      }
+    },
+    {
+      "text": "Rest day used this week",
+      "tag": "p",
+      "x": 945,
+      "y": 768,
+      "w": 270,
+      "h": 24,
+      "top": 768,
+      "bottom": 792,
+      "left": 945,
+      "right": 1215,
+      "painted": true,
+      "hit": "Rest day used this week",
+      "sample": {
+        "x": 1080,
+        "y": 780
+      }
+    },
+    {
+      "text": "Treasury · No spending plan",
+      "tag": "a",
+      "x": 1098,
+      "y": 720,
+      "w": 117,
+      "h": 44,
+      "top": 720,
+      "bottom": 764,
+      "left": 1098,
+      "right": 1215,
+      "painted": true,
+      "hit": "No spending plan",
+      "sample": {
+        "x": 1156,
+        "y": 732
+      }
+    },
+    {
+      "text": "Synthetic habit 2 Lv 5 · 3-day streak",
+      "tag": "li",
+      "x": 49,
+      "y": 702,
+      "w": 418,
+      "h": 45,
+      "top": 702,
+      "bottom": 747,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Synthetic habit 2 Lv 5 · 3-day streak",
+      "sample": {
+        "x": 258,
+        "y": 714
+      }
+    },
+    {
+      "text": "Synthetic habit 2 Lv 5 · 3-day streak",
+      "tag": "button",
+      "x": 49,
+      "y": 702,
+      "w": 418,
+      "h": 45,
+      "top": 702,
+      "bottom": 747,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Synthetic habit 2 Lv 5 · 3-day streak",
+      "sample": {
+        "x": 258,
+        "y": 714
+      }
+    },
+    {
+      "text": "Synthetic habit 3 Lv 5 · 4-day streak",
+      "tag": "li",
+      "x": 469,
+      "y": 702,
+      "w": 418,
+      "h": 45,
+      "top": 702,
+      "bottom": 747,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Synthetic habit 3 Lv 5 · 4-day streak",
+      "sample": {
+        "x": 678,
+        "y": 714
+      }
+    },
+    {
+      "text": "Synthetic habit 3 Lv 5 · 4-day streak",
+      "tag": "button",
+      "x": 469,
+      "y": 702,
+      "w": 418,
+      "h": 45,
+      "top": 702,
+      "bottom": 747,
+      "left": 469,
+      "right": 887,
+      "painted": true,
+      "hit": "Synthetic habit 3 Lv 5 · 4-day streak",
+      "sample": {
+        "x": 678,
+        "y": 714
+      }
+    },
+    {
+      "text": "Synthetic habit 0 Lv 5 · 4-day streak",
+      "tag": "li",
+      "x": 49,
+      "y": 655,
+      "w": 418,
+      "h": 45,
+      "top": 655,
+      "bottom": 700,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Synthetic habit 0 Lv 5 · 4-day streak",
+      "sample": {
+        "x": 258,
+        "y": 667
+      }
+    },
+    {
+      "text": "Synthetic habit 0 Lv 5 · 4-day streak",
+      "tag": "button",
+      "x": 49,
+      "y": 655,
+      "w": 418,
+      "h": 45,
+      "top": 655,
+      "bottom": 700,
+      "left": 49,
+      "right": 467,
+      "painted": true,
+      "hit": "Synthetic habit 0 Lv 5 · 4-day streak",
+      "sample": {
+        "x": 258,
+        "y": 667
+      }
+    }
+  ],
+  "shearedUseful": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1093
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "16px"
+  },
+  "artTitles": [],
+  "libraryCards": [],
+  "buildings": [
+    {
+      "text": "Discoveries",
+      "tag": "a",
+      "cls": "explore-world",
+      "top": 1013,
+      "bottom": 1057,
+      "left": 525,
+      "right": 600,
+      "w": 76,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 76,
+      "scrollH": 44,
+      "clientW": 76,
+      "clientH": 44,
+      "painted": false,
+      "hit": "Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Trave",
+      "sample": {
+        "x": 563,
+        "y": 798
+      }
+    }
+  ],
+  "pixelSelected": [],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [],
+  "discoveries": [
+    {
+      "text": "Discoveries",
+      "tag": "summary",
+      "cls": "",
+      "top": 804,
+      "bottom": 848,
+      "left": 41,
+      "right": 895,
+      "w": 854,
+      "h": 44,
+      "display": "list-item",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "700",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 854,
+      "scrollH": 44,
+      "clientW": 854,
+      "clientH": 44,
+      "painted": false,
+      "hit": "Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Trave",
+      "sample": {
+        "x": 468,
+        "y": 798
+      }
+    },
+    {
+      "text": "Discoveries",
+      "tag": "a",
+      "cls": "explore-world",
+      "top": 1013,
+      "bottom": 1057,
+      "left": 525,
+      "right": 600,
+      "w": 76,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 76,
+      "scrollH": 44,
+      "clientW": 76,
+      "clientH": 44,
+      "painted": false,
+      "hit": "Home Residential Treasury No spending plan Hall Civic hall Terminal Lv 1 · Trave",
+      "sample": {
+        "x": 563,
+        "y": 798
+      }
+    }
+  ],
+  "theater": [
+    {
+      "text": "Theater",
+      "tag": "span",
+      "cls": "name",
+      "top": 519,
+      "bottom": 539,
+      "left": 526,
+      "right": 579,
+      "w": 53,
+      "h": 20,
+      "display": "flow-root",
+      "visibility": "visible",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 53,
+      "scrollH": 21,
+      "clientW": 53,
+      "clientH": 20,
+      "painted": true,
+      "hit": "Theater",
+      "sample": {
+        "x": 553,
+        "y": 529
+      }
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  },
+  "limit": 800
+}

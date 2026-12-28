@@ -1,0 +1,40 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "h1": "Clinic",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\n\nMeasured on (required)\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nSave\nCancel\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup",
+  "nativeBtnVisible": [
+    {
+      "text": "Add",
+      "cls": "btn btn-ghost add-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Search",
+      "cls": "btn btn-ghost search-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Lock",
+      "cls": "btn btn-ghost lock-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "synthetic",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "visible": true,
+      "y": 5
+    }
+  ],
+  "localActionCount": 10,
+  "overlay": false,
+  "dock": {
+    "y": 814,
+    "h": 44
+  },
+  "clippedPrimary": [],
+  "leafletTiles": 0,
+  "uiButtons": 12
+}

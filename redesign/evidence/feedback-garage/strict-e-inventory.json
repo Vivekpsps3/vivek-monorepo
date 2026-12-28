@@ -1,0 +1,24 @@
+{
+  "startedAt": "2026-12-28T00:50:51.212Z",
+  "display": "",
+  "note": "Start inventory captured before seeding. A later leftover check overwrote this file; this reconstruction is from the original inventory console output.",
+  "inventory": {
+    "state": "ready",
+    "url": "http://127.0.0.1:4210/garage",
+    "title": "Garage",
+    "heading": "Synthetic wagon",
+    "links": [
+      {
+        "href": "/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+        "name": "Synthetic wagon",
+        "meta": "Miles · USD · UTC"
+      }
+    ],
+    "viewArchived": 0,
+    "addVehicle": 1,
+    "body": "Garage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · UTC\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nMonday, Dec 28\n\n12,450 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,450 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nReadings\n\n12,450 mi\n\nMonday, Dec 28\n\nEdit\nRemove\nAdd reminder\nArchive\nArchive vehicle",
+    "iso": [],
+    "facts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nUTC"
+  },
+  "finishedAt": "2026-12-28T00:50:51.900Z"
+}

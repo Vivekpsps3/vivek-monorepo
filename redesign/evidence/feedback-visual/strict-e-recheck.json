@@ -1,0 +1,728 @@
+{
+  "garageIndex1280": {
+    "url": "http://127.0.0.1:4210/garage",
+    "h1": "Garage",
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nChoose a vehicle.",
+    "cuts": [
+      {
+        "w": 10,
+        "h": 11,
+        "top": 232,
+        "parent": "Strict G03 hatch Miles · USD · UTC · Tire rotation"
+      }
+    ],
+    "rows": [
+      {
+        "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+        "top": 232,
+        "bottom": 312,
+        "w": 256,
+        "wrap": "normal",
+        "wordBreak": "normal"
+      },
+      {
+        "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+        "top": 247,
+        "bottom": 312,
+        "w": 256,
+        "wrap": "normal",
+        "wordBreak": "normal"
+      },
+      {
+        "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+        "top": 345,
+        "bottom": 410,
+        "w": 256,
+        "wrap": "normal",
+        "wordBreak": "normal"
+      },
+      {
+        "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+        "top": 345,
+        "bottom": 410,
+        "w": 256,
+        "wrap": "normal",
+        "wordBreak": "normal"
+      }
+    ],
+    "filled": [
+      "Skip to content",
+      "Add vehicle"
+    ]
+  },
+  "garageShop1280": {
+    "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nMonday, Dec 28\n\n12,450 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,450 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nReadings\n\n12,450 mi\n\nMonday, Dec 28\n\nEdit\nRemove\n\n12,449 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 3 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle",
+    "tireCount": 4,
+    "cuts": [
+      {
+        "w": 10,
+        "top": 229,
+        "parent": "VEHICLE Synthetic wagon Overview Schedule History Odometer Monday, Dec 28 12,450",
+        "prev": "Synthetic wagon"
+      }
+    ],
+    "readings": [
+      {
+        "text": "12,450 mi Monday, Dec 28 Edit Remove",
+        "top": 646,
+        "bottom": 699
+      },
+      {
+        "text": "12,449 mi Saturday, Dec 12 Edit Remove",
+        "top": 699,
+        "bottom": 752
+      },
+      {
+        "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+        "top": 874,
+        "bottom": 927
+      }
+    ],
+    "archive": [
+      {
+        "text": "Archive",
+        "top": 997,
+        "bottom": 1025
+      },
+      {
+        "text": "Archive vehicle",
+        "top": 1044,
+        "bottom": 1088
+      }
+    ],
+    "coming": [
+      {
+        "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+        "top": 243,
+        "bottom": 308
+      },
+      {
+        "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+        "top": 308,
+        "bottom": 373
+      },
+      {
+        "text": "Coming up",
+        "top": 827,
+        "bottom": 855
+      },
+      {
+        "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+        "top": 874,
+        "bottom": 927
+      },
+      {
+        "text": "Tire rotation",
+        "top": 878,
+        "bottom": 902
+      },
+      {
+        "text": "Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+        "top": 902,
+        "bottom": 922
+      }
+    ]
+  },
+  "garageScheduleShop1280": {
+    "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g&tab=schedule",
+    "tireCount": 5,
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nMonday, Dec 28\n\n12,450 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,450 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nSchedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.\n\nSource reading Monday, Dec 28.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nArchived. History is kept.\n\nRestore\nAdd reminder",
+    "coming": [
+      {
+        "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+        "top": 243,
+        "bottom": 308
+      },
+      {
+        "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+        "top": 308,
+        "bottom": 373
+      },
+      {
+        "text": "Schedule",
+        "top": 602,
+        "bottom": 626
+      },
+      {
+        "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining. Source reading Monday, Dec 28. E",
+        "top": 638,
+        "bottom": 711
+      },
+      {
+        "text": "Tire rotation",
+        "top": 642,
+        "bottom": 666
+      },
+      {
+        "text": "Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+        "top": 666,
+        "bottom": 686
+      },
+      {
+        "text": "Tire rotation Archived. History is kept. Restore",
+        "top": 723,
+        "bottom": 776
+      },
+      {
+        "text": "Tire rotation",
+        "top": 727,
+        "bottom": 751
+      }
+    ]
+  },
+  "pixels1280": {
+    "footer": [
+      {
+        "text": "Recorded since Jan 1, 2023. Earlier days are lived time with no suite data.",
+        "tag": "p",
+        "cls": "",
+        "top": 722,
+        "bottom": 743,
+        "overflow": "visible",
+        "h": 21
+      },
+      {
+        "text": "Days after today are ahead of the calendar. They are not a predicted end.",
+        "tag": "p",
+        "cls": "",
+        "top": 751,
+        "bottom": 772,
+        "overflow": "visible",
+        "h": 21
+      }
+    ],
+    "facts": [
+      {
+        "text": "Town check-in · Synthetic habit 2 Checked in 2026-10-29 Open Town check-in",
+        "tag": "article",
+        "cls": "fact",
+        "top": 686,
+        "bottom": 804,
+        "overflow": "visible",
+        "h": 118
+      },
+      {
+        "text": "Town check-in · Synthetic habit 3 Checked in 2026-10-29 Open Town check-in",
+        "tag": "article",
+        "cls": "fact",
+        "top": 812,
+        "bottom": 930,
+        "overflow": "visible",
+        "h": 118
+      },
+      {
+        "text": "Town check-in · Synthetic habit 5 Checked in 2026-10-29 Open Town check-in",
+        "tag": "article",
+        "cls": "fact",
+        "top": 938,
+        "bottom": 1056,
+        "overflow": "visible",
+        "h": 118
+      },
+      {
+        "text": "Town check-in · Synthetic habit 0 Checked in 2026-10-29 Open Town check-in",
+        "tag": "article",
+        "cls": "fact",
+        "top": 1064,
+        "bottom": 1182,
+        "overflow": "visible",
+        "h": 118
+      }
+    ],
+    "links": [
+      {
+        "text": "Town check-in · Synthetic habit 2",
+        "tag": "a",
+        "cls": "",
+        "top": 484,
+        "bottom": 528,
+        "overflow": "visible",
+        "h": 44
+      },
+      {
+        "text": "Town check-in · Synthetic habit 3",
+        "tag": "a",
+        "cls": "",
+        "top": 532,
+        "bottom": 576,
+        "overflow": "visible",
+        "h": 44
+      },
+      {
+        "text": "Town check-in · Synthetic habit 5",
+        "tag": "a",
+        "cls": "",
+        "top": 580,
+        "bottom": 624,
+        "overflow": "visible",
+        "h": 44
+      },
+      {
+        "text": "Open Town check-in",
+        "tag": "a",
+        "cls": "",
+        "top": 751,
+        "bottom": 795,
+        "overflow": "visible",
+        "h": 44
+      },
+      {
+        "text": "Open Town check-in",
+        "tag": "a",
+        "cls": "",
+        "top": 877,
+        "bottom": 921,
+        "overflow": "visible",
+        "h": 44
+      },
+      {
+        "text": "Open Town check-in",
+        "tag": "a",
+        "cls": "",
+        "top": 1003,
+        "bottom": 1047,
+        "overflow": "visible",
+        "h": 44
+      },
+      {
+        "text": "Open Town check-in",
+        "tag": "a",
+        "cls": "",
+        "top": 1129,
+        "bottom": 1173,
+        "overflow": "visible",
+        "h": 44
+      }
+    ],
+    "col": null,
+    "vh": 800
+  },
+  "town1280": {
+    "src": "/hub/shoreline-night.svg",
+    "w": 856,
+    "h": 64,
+    "cut": 0,
+    "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nM"
+  },
+  "garageIndex390": {
+    "url": "http://127.0.0.1:4210/garage",
+    "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nChoose a vehicle.\n\nHub\nApps\nAdd\nFind\nSections",
+    "dockTop": 787,
+    "cuts": 1,
+    "rows": [
+      {
+        "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+        "top": 224,
+        "bottom": 304,
+        "wrap": "normal"
+      },
+      {
+        "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+        "top": 239,
+        "bottom": 304,
+        "wrap": "normal"
+      },
+      {
+        "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+        "top": 337,
+        "bottom": 402,
+        "wrap": "normal"
+      },
+      {
+        "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+        "top": 337,
+        "bottom": 402,
+        "wrap": "normal"
+      }
+    ]
+  },
+  "garageShop390": {
+    "url": "http://127.0.0.1:4210/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+    "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nMonday, Dec 28\n\n12,450 mi\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nReadings\n\n12,450 mi\n\nMonday, Dec 28\n\nEdit\nRemove\n\n12,449 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 3 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle\nHub\nApps\nAdd\nFind\nSections",
+    "dockTop": 787,
+    "tireCount": 4,
+    "archive": [
+      {
+        "text": "Archive",
+        "top": 958,
+        "bottom": 986
+      },
+      {
+        "text": "Archive vehicle",
+        "top": 1005,
+        "bottom": 1049
+      }
+    ],
+    "coming": [
+      {
+        "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+        "top": 1255,
+        "bottom": 1320
+      },
+      {
+        "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+        "top": 1320,
+        "bottom": 1385
+      },
+      {
+        "text": "Coming up",
+        "top": 706,
+        "bottom": 734
+      },
+      {
+        "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+        "top": 734,
+        "bottom": 799
+      },
+      {
+        "text": "Tire rotation",
+        "top": 734,
+        "bottom": 758
+      },
+      {
+        "text": "Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+        "top": 758,
+        "bottom": 798
+      }
+    ],
+    "cuts": [
+      {
+        "w": 10,
+        "top": 195,
+        "prev": "Synthetic wagon"
+      }
+    ]
+  },
+  "town390": {
+    "dockTop": 787,
+    "vis": [
+      {
+        "text": "Music bar",
+        "top": 661,
+        "bottom": 705,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Music bar",
+        "top": 661,
+        "bottom": 705,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Arcade",
+        "top": 661,
+        "bottom": 705,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Arcade",
+        "top": 661,
+        "bottom": 705,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Clinic",
+        "top": 709,
+        "bottom": 753,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Clinic",
+        "top": 709,
+        "bottom": 753,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Gym",
+        "top": 709,
+        "bottom": 753,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Gym",
+        "top": 709,
+        "bottom": 753,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic habit 0",
+        "top": 757,
+        "bottom": 803,
+        "w": 172,
+        "h": 46,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic habit 0",
+        "top": 757,
+        "bottom": 803,
+        "w": 172,
+        "h": 46,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic habit 1",
+        "top": 757,
+        "bottom": 803,
+        "w": 172,
+        "h": 46,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic habit 1",
+        "top": 757,
+        "bottom": 803,
+        "w": 172,
+        "h": 46,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic habit 2",
+        "top": 807,
+        "bottom": 853,
+        "w": 172,
+        "h": 46,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic habit 2",
+        "top": 807,
+        "bottom": 853,
+        "w": 172,
+        "h": 46,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic habit 3",
+        "top": 807,
+        "bottom": 853,
+        "w": 172,
+        "h": 46,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic habit 3",
+        "top": 807,
+        "bottom": 853,
+        "w": 172,
+        "h": 46,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Discoveries",
+        "top": 659,
+        "bottom": 703,
+        "w": 364,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 703,
+        "bottom": 747,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 703,
+        "bottom": 747,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 703,
+        "bottom": 747,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 703,
+        "bottom": 747,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 751,
+        "bottom": 795,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 751,
+        "bottom": 795,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 751,
+        "bottom": 795,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 751,
+        "bottom": 795,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 799,
+        "bottom": 843,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 799,
+        "bottom": 843,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 799,
+        "bottom": 843,
+        "w": 172,
+        "h": 44,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "",
+        "top": 799,
+        "bottom": 843,
+        "w": 172,
+        "h": 44,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic archived habit",
+        "top": 712,
+        "bottom": 758,
+        "w": 181,
+        "h": 46,
+        "display": "list-item",
+        "vis": "visible"
+      },
+      {
+        "text": "Synthetic archived habit",
+        "top": 712,
+        "bottom": 758,
+        "w": 181,
+        "h": 46,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Hub",
+        "top": 788,
+        "bottom": 844,
+        "w": 75,
+        "h": 56,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Apps",
+        "top": 788,
+        "bottom": 844,
+        "w": 75,
+        "h": 56,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Add",
+        "top": 788,
+        "bottom": 844,
+        "w": 75,
+        "h": 56,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Find",
+        "top": 788,
+        "bottom": 844,
+        "w": 75,
+        "h": 56,
+        "display": "flex",
+        "vis": "visible"
+      },
+      {
+        "text": "Sections",
+        "top": 788,
+        "bottom": 844,
+        "w": 75,
+        "h": 56,
+        "display": "flex",
+        "vis": "visible"
+      }
+    ],
+    "cut": 0,
+    "text": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections"
+  }
+}

@@ -28,4 +28,9 @@ export class UiPageHeaderComponent {
    * and clip that title out of view. The nav already names the section.
    */
   concealTitle = input(false);
+  /**
+   * Working pages use the sans page role. Hub dates and public titles use the
+   * serif title role.
+   */
+  titleRole = input<"page" | "title">("page");
 }

@@ -1,0 +1,144 @@
+{
+  "url": "http://127.0.0.1:4210/garage?v=gar_RU0WdWgaCBDZ49VT1JPaIw",
+  "h1": "Garage",
+  "cutCount": 1,
+  "cuts": [
+    {
+      "w": 10,
+      "h": 11,
+      "top": 195,
+      "left": 29,
+      "parent": "Strict F wagon Overview Schedule History Odometer Saturday, Dec 12 42,180 mi Update reading Log service Record meter replacement Distance Miles Currency USD Hom",
+      "prev": "Strict F wagon"
+    }
+  ],
+  "dockTop": 787,
+  "filled": [
+    "Skip to content",
+    "Update reading"
+  ],
+  "coming": [
+    {
+      "text": "Strict F hatch Kilometres · CAD · UTC · Inspection",
+      "top": 1353,
+      "bottom": 1418,
+      "painted": false,
+      "hit": "Hub"
+    },
+    {
+      "text": "Strict F wagon Miles · USD · UTC · Tire rotation",
+      "top": 1418,
+      "bottom": 1483,
+      "painted": false,
+      "hit": "Hub"
+    },
+    {
+      "text": "Coming up",
+      "top": 694,
+      "bottom": 722,
+      "painted": true,
+      "hit": "Coming up"
+    },
+    {
+      "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+      "top": 722,
+      "bottom": 787,
+      "painted": true,
+      "hit": "Tire rotation"
+    },
+    {
+      "text": "Tire rotation",
+      "top": 722,
+      "bottom": 746,
+      "painted": true,
+      "hit": "Tire rotation"
+    },
+    {
+      "text": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.",
+      "top": 746,
+      "bottom": 786,
+      "painted": true,
+      "hit": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, "
+    },
+    {
+      "text": "Cabin filter Cabin filter: due Wednesday, Dec 30, 2 days remaining.",
+      "top": 787,
+      "bottom": 832,
+      "painted": false,
+      "hit": "Hub"
+    },
+    {
+      "text": "Cabin filter",
+      "top": 787,
+      "bottom": 811,
+      "painted": false,
+      "hit": "Hub"
+    },
+    {
+      "text": "Cabin filter: due Wednesday, Dec 30, 2 days remaining.",
+      "top": 811,
+      "bottom": 831,
+      "painted": false,
+      "hit": "Hub"
+    },
+    {
+      "text": "Wiper blades Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining.",
+      "top": 832,
+      "bottom": 897,
+      "painted": false,
+      "hit": "Hub"
+    },
+    {
+      "text": "Wiper blades",
+      "top": 832,
+      "bottom": 856,
+      "painted": false,
+      "hit": "Hub"
+    },
+    {
+      "text": "Wiper blades: due Saturday, Jan 2, 2027, 5 days remaining.",
+      "top": 856,
+      "bottom": 896,
+      "painted": false,
+      "hit": "Hub"
+    }
+  ],
+  "readings": [
+    {
+      "text": "42,180 mi",
+      "top": 362,
+      "bottom": 386
+    },
+    {
+      "text": "42,180 mi Saturday, Dec 12 Edit Remove",
+      "top": 508,
+      "bottom": 569
+    },
+    {
+      "text": "42,180 mi",
+      "top": 516,
+      "bottom": 540
+    },
+    {
+      "text": "37,000 mi Saturday, Dec 12 Edit Remove",
+      "top": 569,
+      "bottom": 630
+    },
+    {
+      "text": "37,000 mi",
+      "top": 577,
+      "bottom": 601
+    },
+    {
+      "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past",
+      "top": 722,
+      "bottom": 787
+    },
+    {
+      "text": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, ",
+      "top": 746,
+      "bottom": 786
+    }
+  ],
+  "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nStrict F hatch\nKilometres · CAD · UTC · Inspection\nStrict F wagon\nMiles · USD · UTC · Tire rotation\nStrict F wagon\nOverview\nSchedule\nHistory\nOdometer\n\nSaturday, Dec 12\n\n42,180 mi\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nUTC\nAcquired\nSaturday, Jun 15, 2024\nReadings\n\n42,180 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\n\n37,000 mi\n\nSaturday, Dec 12\n\nEdit\nRemove\nShow all 4 readings\nComing up\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 62 days remaining.\n\nCabin filter\n\nCabin filter: due Wednesday, Dec 30, 2 days remaining.\n\nWiper blades\n\nWiper blades: due Saturday, Jan 2, 2027, 5 days remaining.\n\nAdd reminder\nArchive\nArchive vehicle\nHub\nApps\nAdd\nFind\nSections"
+}

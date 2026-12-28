@@ -1,0 +1,196 @@
+{
+  "url": "http://127.0.0.1:4210/travel/memories",
+  "title": "Travel · Trip memories",
+  "h1": "Trip memories",
+  "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrip memories\nReload memories\nSaved trips\nYear 2026\n\nBooked\n\nSynthetic overlap or planned 2\nOpen Synthetic overlap or planned 2\n\nReturn postcard\n\nSynthetic overlap or planned 2\n\nNovember 5, 2026 through November 10, 2026 · 6 days\n\nNo saved city\n\nNovember 11, 2026\n\nDATES\nNovember 5, 2026 through November 10, 2026 · 6 days\nPLACE\nNo saved city\nTOWN CREDIT\nNovember 11, 2026\nCompare Synthetic overlap or planned 2\nView private photo for Synthetic overlap or planned 2\nManage Synthetic overlap or planned 2\n\nCompleted\n\nSynthetic overlap or planned 0\nOpen Synthetic overlap or planned 0\n\nReturn postcard\n\nSynthetic overlap or planned 0\n\nOctober 12, 2026 through October 20, 2026 · 9 days\n\nNo saved city\n\nNo credit · logged late\n\nDATES\nOctober 12, 2026 through October 20, 2026 · 9 days\nPLACE\nNo saved city\nTOWN CREDIT\nNo credit · logged late\nLOGGED\nOctober 29, 2026\nOVERLAPS\nSynthetic overlap or planned 1\nCompare Synthetic overlap or planned 0\nView private photo for Synthetic overlap or planned 0\nManage Synthetic overlap or planned 0\n\nCompleted\n\nSynthetic overlap or planned 1\nOpen Synthetic overlap or planned 1\n\nReturn postcard\n\nSynthetic overlap or planned 1\n\nOctober 15, 2026 through October 18, 2026 · 4 days\n\nNo saved city\n\nNo credit · logged late\n\nDATES\nOctober 15, 2026 through October 18, 2026 · 4 days\nPLACE\nNo saved city\nTOWN CREDIT\nNo credit · logged late\nLOGGED\nOctober 29, 2026\nOVERLAPS\nSynthetic overlap or planned 0\nCompare Synthetic overlap or planned 1\nView private photo for Synthetic overlap or planned 1\nManage Synthetic overlap or planned 1\n\nCompleted\n\nSynthetic journey 17\nOpen Synthetic journey 17\n\nReturn postcard\n\nSynthetic journey 17\n\nJune 29, 2026 through July 4, 2026 · 6 days\n\nNo saved city\n\nNo credit · logged late\n\nDATES\nJune 29, 2026 through July 4, 2026 · 6 days\nPLACE\nNo saved city\nTOWN CREDIT\nNo credit · logged late\nLOGGED\nOctober 29, 2026\nCompare Synthetic journey 17\nView private photo for Synthetic journey 17\nManage Synthetic journey 17\n\nCompleted\n\nSynthetic journey 16\nOpen Synthetic journey 16\n\nReturn postcard\n\nSynthetic journey 16\n\nApril 15, 2026 through April 20, 2026 · 6 days\n\nNo s",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 4,
+      "h": 44
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 4,
+      "h": 44
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 62,
+  "overflowX": false,
+  "dock": {
+    "y": 787,
+    "h": 57
+  },
+  "clippedPrimary": [
+    {
+      "text": "View private photo for Synthetic overlap or planned 2",
+      "tag": "ui-button",
+      "cls": "",
+      "x": 16,
+      "y": 811,
+      "w": 358,
+      "h": 44,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "inline-flex"
+    },
+    {
+      "text": "View private photo for Synthetic overlap or planned 2",
+      "tag": "button",
+      "cls": "ui-btn ui-btn--ghost ui-btn--md",
+      "x": 16,
+      "y": 811,
+      "w": 358,
+      "h": 44,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Hub",
+      "tag": "a",
+      "cls": "",
+      "x": 8,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Apps",
+      "tag": "button",
+      "cls": "",
+      "x": 83,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Add",
+      "tag": "button",
+      "cls": "",
+      "x": 158,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Find",
+      "tag": "button",
+      "cls": "",
+      "x": 232,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    },
+    {
+      "text": "Sections",
+      "tag": "button",
+      "cls": "",
+      "x": 307,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false,
+      "display": "flex"
+    }
+  ],
+  "shortTargets": [],
+  "cut": false,
+  "serif": [
+    {
+      "t": "Trip memories",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Saved trips",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Synthetic overlap or planned 2",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px"
+    },
+    {
+      "t": "Synthetic overlap or planned 0",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px"
+    },
+    {
+      "t": "Synthetic overlap or planned 1",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px"
+    },
+    {
+      "t": "Synthetic journey 17",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

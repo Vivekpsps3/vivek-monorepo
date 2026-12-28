@@ -1,0 +1,121 @@
+{
+  "garage390": {
+    "dock": 787,
+    "rows": [
+      {
+        "text": "12,453 miFriday, Dec 25EditRemove",
+        "y": 500,
+        "bottom": 569
+      },
+      {
+        "text": "12,452 miFriday, Dec 25EditRemove",
+        "y": 569,
+        "bottom": 638
+      }
+    ],
+    "showAll": 1,
+    "lastClear": true
+  },
+  "media390": {
+    "id": 180,
+    "radios": 21,
+    "last": {
+      "name": "10 out of 10",
+      "y": 590.59375,
+      "bottom": 634.59375
+    },
+    "sheared": [],
+    "dock": 787,
+    "heading": " Synthetic book 179 "
+  },
+  "library390": {
+    "heading": {
+      "text": "Library",
+      "clip": "auto",
+      "width": 77.84375
+    }
+  },
+  "now390": {
+    "heading": {
+      "text": "Now",
+      "clip": "auto",
+      "width": 49.609375
+    }
+  },
+  "plan390": {
+    "startHint": "Departure date\n(required)\n\nThu, Oct 29",
+    "endHint": "Return date\n(required)\n\nMon, Nov 2",
+    "summary": "Oct 29 – Nov 2 · 4 nights",
+    "rangeDup": 0,
+    "endBox": {
+      "x": 37,
+      "y": 704,
+      "width": 316,
+      "height": 52
+    },
+    "dock": 771,
+    "endClear": true
+  },
+  "town390": {
+    "sheared": [
+      {
+        "text": "Music barArtists",
+        "y": 754,
+        "bottom": 798,
+        "h": 44
+      },
+      {
+        "text": "Music barArtists",
+        "y": 754,
+        "bottom": 798,
+        "h": 44
+      },
+      {
+        "text": "ArcadeGames",
+        "y": 754,
+        "bottom": 798,
+        "h": 44
+      },
+      {
+        "text": "ArcadeGames",
+        "y": 754,
+        "bottom": 798,
+        "h": 44
+      }
+    ],
+    "dockTop": 787
+  },
+  "clinic390": {
+    "sheared": [],
+    "dockTop": 787
+  },
+  "settings390": {
+    "sheared": [
+      {
+        "text": "NotesNot connected",
+        "y": 781,
+        "bottom": 834,
+        "h": 53
+      },
+      {
+        "text": "NotesNot connected",
+        "y": 781,
+        "bottom": 833,
+        "h": 52
+      }
+    ],
+    "dockTop": 787
+  },
+  "finance390": {
+    "sheared": [],
+    "dockTop": 787
+  },
+  "pixels390": {
+    "sheared": [],
+    "dockTop": 787
+  },
+  "travel390": {
+    "sheared": [],
+    "dockTop": 787
+  }
+}

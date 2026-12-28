@@ -5,7 +5,7 @@ section > p, section > ui-state { display: block; margin-top: 8px; }
 .archived { margin: 0 0 4px; }
 .archived-name, .archived-meta { margin: 0; }
 .archived-name { font-weight: 600; }
-.archived-meta { color: var(--text-muted); }
+.archived-meta { color: var(--ink-secondary); }
 .weeks { max-width: 100%; overflow-x: auto; }
 .weeks:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; padding: 0; list-style: none; }

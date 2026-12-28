@@ -5,9 +5,11 @@ const FOREIGN_HABIT = "Other's habit";
 
 function contrastRatio(foreground: string, background: string): number {
   const channel = (color: string) => {
-    const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-    if (!match) throw new Error(color);
-    return [1, 2, 3].map(index => Number(match[index]) / 255);
+    const rgb = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (rgb) return [1, 2, 3].map(index => Number(rgb[index]) / 255);
+    const srgb = color.match(/color\(\s*srgb\s+([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)/i);
+    if (srgb) return [1, 2, 3].map(index => Number(srgb[index]));
+    throw new Error(color);
   };
   const linear = (value: number) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
   const luminance = (rgb: number[]) => 0.2126 * linear(rgb[0]) + 0.7152 * linear(rgb[1]) + 0.0722 * linear(rgb[2]);
@@ -36,20 +38,20 @@ test.describe('Town habit actions', () => {
     await page.goto('/town');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     const check = page.locator('app-town-today').getByRole('button', { name: /Read 20 pages/ });
-    await expect(check).toHaveAccessibleName('Mark Read 20 pages done for today');
+    await expect(check).toHaveAccessibleName('Check in Read 20 pages');
     await expectCheckContrast(check);
     await check.hover();
     await expectCheckContrast(check);
     await check.focus();
     await page.keyboard.press('Enter');
-    await expect(check).toHaveAccessibleName('Read 20 pages, done today. Undo');
+    await expect(check).toHaveAccessibleName('Undo Read 20 pages');
     await expectCheckContrast(check);
     await check.hover();
     await expectCheckContrast(check);
     await expect(check).toBeFocused();
     await expect(page.locator('app-town-today [aria-live="polite"]')).toContainText(/Read 20 pages checked\. \d+-day streak\./);
     await page.keyboard.press('Enter');
-    await expect(check).toHaveAccessibleName('Mark Read 20 pages done for today');
+    await expect(check).toHaveAccessibleName('Check in Read 20 pages');
     await expect(page.locator('app-town-today [aria-live="polite"]')).toContainText('Read 20 pages undone.');
 
     const history = page.getByRole('button', { name: 'History' });
@@ -104,7 +106,7 @@ test.describe('Town habit actions', () => {
     const button = page.locator('app-town-today').getByRole('button', { name: /Read 20 pages/ });
     await button.click();
     await expect(button).toHaveAttribute('aria-disabled', 'true');
-    await expect(button).toHaveAccessibleName('Read 20 pages, done today. Undo');
+    await expect(button).toHaveAccessibleName('Undo Read 20 pages');
     await button.click({ force: true });
     await expect.poll(() => posts).toBe(1);
     release();
@@ -128,7 +130,7 @@ test.describe('Town habit actions', () => {
       await page.setViewportSize({ width, height });
       await page.goto('/town');
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      if (width === 390) await page.getByRole('button', { name: 'Today', exact: true }).click();
+      if (width === 390) await page.getByRole('button', { name: /^Today/ }).click();
       await page.getByRole('button', { name: 'History' }).click();
       const dialog = page.getByRole('dialog');
       const yesterday = dialog.getByRole('button', { name: 'Mark yesterday' });
@@ -159,12 +161,13 @@ test.describe('Town habit actions by touch', () => {
     await page.goto('/town');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
-    await page.getByRole('button', { name: 'Today', exact: true }).tap();
+    await page.getByRole('button', { name: /^Today/ }).tap();
     await page.getByRole('button', { name: '+ New habit' }).tap();
     await page.locator('#habit-name').fill('Stretch 10 minutes');
-    await page.getByRole('button', { name: 'Save' }).tap();
+    await page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name: 'Save', exact: true })
+      .or(page.getByRole('button', { name: 'Save', exact: true })).tap();
     const created = page.locator('app-town-today').getByRole('button', { name: /Stretch 10 minutes/ });
-    await expect(created).toHaveAccessibleName('Mark Stretch 10 minutes done for today');
+    await expect(created).toHaveAccessibleName('Check in Stretch 10 minutes');
     const box = await created.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
@@ -176,7 +179,8 @@ test.describe('Town habit actions by touch', () => {
     await page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: /Stretch 10 minutes/ }).tap();
     await page.locator('app-town-exterior').getByRole('button', { name: 'Edit habit' }).tap();
     await page.getByLabel('Cadence').selectOption('4');
-    await page.getByRole('button', { name: 'Save' }).tap();
+    await page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name: 'Save', exact: true })
+      .or(page.getByRole('button', { name: 'Save', exact: true })).tap();
     await expect(page.getByRole('dialog')).toBeHidden();
     await page.getByRole('list', { name: 'Town buildings' }).getByRole('button', { name: /Stretch 10 minutes/ }).tap();
     await page.locator('app-town-exterior').getByRole('button', { name: 'Edit habit' }).tap();

@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, InjectionToken, Injector, afterNextRender, inject, signal, viewChild } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, InjectionToken, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { EMPTY, Subject, fromEvent, interval } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
@@ -88,7 +88,9 @@ function vaultOpenFor(userId: number | null): boolean {
 })
 export class TownComponent {
   private readonly api = inject(TownApiService);
+  private readonly route = inject(ActivatedRoute);
   private readonly destroy = inject(DestroyRef);
+  protected readonly inspecting = toSignal(this.route.queryParamMap.pipe(map(params => params.get('inspect'))), { initialValue: null });
   private readonly session = inject(SessionService);
   private readonly toast = inject(ToastService);
   private readonly injector = inject(Injector);
@@ -118,8 +120,18 @@ export class TownComponent {
   readonly stampsOpen = signal(false);
   readonly suggestions = ['Read 20 pages', 'Walk 30 minutes', 'Sleep by 12'];
   protected readonly todayOpen = signal(false);
+  protected readonly todayCount = computed(() => {
+    const today = this.data()?.today;
+    return today ? `${today.done} of ${today.total}` : '';
+  });
+  protected readonly nextUnchecked = computed(() => {
+    const habits = this.data()?.habits;
+    if (!habits?.length) return null;
+    return [...habits].sort((a, b) => (a.slot ?? 0) - (b.slot ?? 0)).find(habit => !habit.checked_today) ?? null;
+  });
   private readonly todayToggle = viewChild<ElementRef<HTMLButtonElement>>('todayToggle');
   private readonly todayPanel = viewChild<ElementRef<HTMLElement>>('todayPanel');
+  private readonly todayHabits = viewChild(TownTodayComponent);
   private readonly document = inject(DOCUMENT);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private returnHref = (() => {
@@ -172,6 +184,11 @@ export class TownComponent {
   reload(): void {
     this.loads.next();
   }
+  protected checkNextHabit(): void {
+    const habit = this.nextUnchecked();
+    if (habit) this.todayHabits()?.toggle(habit);
+  }
+
   protected openToday(): void {
     this.todayOpen.set(true);
     afterNextRender(() => {

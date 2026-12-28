@@ -1,0 +1,360 @@
+{
+  "url": "http://127.0.0.1:4210/settings",
+  "title": "Settings",
+  "h1": "Settings",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Settings"
+  },
+  "text": "Skip to content\nV\nApps\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Settings",
+    "box": {
+      "top": 205,
+      "bottom": 1042,
+      "h": 837
+    }
+  },
+  "toasts": [
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Account\nSynthetic User · synthetic",
+      "box": {
+        "x": 16,
+        "y": 246,
+        "w": 358,
+        "h": 64,
+        "top": 246,
+        "bottom": 310,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Profile\nNot set",
+      "box": {
+        "x": 16,
+        "y": 311,
+        "w": 358,
+        "h": 64,
+        "top": 311,
+        "bottom": 375,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Finance\nUnlocked · Auto-lock 15 min",
+      "box": {
+        "x": 16,
+        "y": 376,
+        "w": 358,
+        "h": 64,
+        "top": 376,
+        "bottom": 440,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Appearance\nSystem · Automatic, Winter",
+      "box": {
+        "x": 16,
+        "y": 514,
+        "w": 358,
+        "h": 64,
+        "top": 514,
+        "bottom": 578,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Game\nMuted · Follow this device",
+      "box": {
+        "x": 16,
+        "y": 579,
+        "w": 358,
+        "h": 64,
+        "top": 579,
+        "bottom": 643,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Travel time off\n8 hours in a workday",
+      "box": {
+        "x": 16,
+        "y": 644,
+        "w": 358,
+        "h": 64,
+        "top": 644,
+        "bottom": 708,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Flight schedules\nNo key configured",
+      "box": {
+        "x": 16,
+        "y": 782,
+        "w": 358,
+        "h": 64,
+        "top": 782,
+        "bottom": 846,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "dockCovered": [
+    {
+      "text": "Account\nSynthetic User · synthetic",
+      "box": {
+        "x": 16,
+        "y": 246,
+        "w": 358,
+        "h": 64,
+        "top": 246,
+        "bottom": 310,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Profile\nNot set",
+      "box": {
+        "x": 16,
+        "y": 311,
+        "w": 358,
+        "h": 64,
+        "top": 311,
+        "bottom": 375,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Finance\nUnlocked · Auto-lock 15 min",
+      "box": {
+        "x": 16,
+        "y": 376,
+        "w": 358,
+        "h": 64,
+        "top": 376,
+        "bottom": 440,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Appearance\nSystem · Automatic, Winter",
+      "box": {
+        "x": 16,
+        "y": 514,
+        "w": 358,
+        "h": 64,
+        "top": 514,
+        "bottom": 578,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Game\nMuted · Follow this device",
+      "box": {
+        "x": 16,
+        "y": 579,
+        "w": 358,
+        "h": 64,
+        "top": 579,
+        "bottom": 643,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Travel time off\n8 hours in a workday",
+      "box": {
+        "x": 16,
+        "y": 644,
+        "w": 358,
+        "h": 64,
+        "top": 644,
+        "bottom": 708,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Flight schedules\nNo key configured",
+      "box": {
+        "x": 16,
+        "y": 782,
+        "w": 358,
+        "h": 64,
+        "top": 782,
+        "bottom": 846,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "toastCovered": [],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

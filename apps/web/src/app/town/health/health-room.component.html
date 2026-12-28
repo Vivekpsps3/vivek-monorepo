@@ -6,26 +6,79 @@
   </nav>
 
   @if (phase() === 'locked') {
-    <div class="gate" role="status">
+    <div class="gate" data-health-gate="locked" role="status">
+      <h2>Vault locked</h2>
       <p>Finance is locked. Unlock to open {{ title() }}.</p>
-      <a class="btn btn-primary" routerLink="/finance/vault/unlock" [queryParams]="returnQuery()" [state]="unlockReturn()">Unlock</a>
+      <ui-button href="/finance/vault/unlock" [queryParams]="returnQuery()" [state]="unlockReturn()" label="Unlock" />
     </div>
   } @else if (phase() === 'setup') {
-    <div class="gate" role="status">
+    <div class="gate" data-health-gate="setup" role="status">
+      <h2>Vault setup</h2>
       <p>Set up Finance before {{ title() }} can open.</p>
-      <a class="btn btn-primary" routerLink="/finance/vault/setup" [queryParams]="returnQuery()" [state]="unlockReturn()">Set up Finance</a>
+      <ui-button href="/finance/vault/setup" [queryParams]="returnQuery()" [state]="unlockReturn()" label="Set up Finance" />
     </div>
   } @else if (phase() === 'unavailable') {
-    <div class="gate" role="status">
+    <div class="gate" data-health-gate="unavailable" role="status">
+      <h2>{{ title() }} unavailable</h2>
       <p>{{ title() }} is unavailable right now.</p>
       <ui-button variant="secondary" (clicked)="retry()">Retry</ui-button>
     </div>
   } @else if (phase() === 'ready') {
     <div class="room-actions">
       @if (room() === 'clinic') {
-        <ui-button id="health-add-weight" (clicked)="openCreate('weight')">Add weight</ui-button>
+        <form class="clinic-lead" data-editing="weight" (submit)="saveClinicWeight($event)" novalidate
+          [attr.aria-busy]="busy() && !dialogOpen() ? 'true' : null">
+          <ui-button id="health-add-weight" variant="secondary" type="button" (clicked)="openCreate('weight')">Add weight</ui-button>
+          <ui-field [label]="clinicWeightLabel()" [required]="true" [error]="clinicWeightError()">
+            <input uiFieldControl id="health-clinic-weight" name="weight" type="text" inputmode="decimal"
+              required autocomplete="off" [value]="clinicWeight()" (input)="setClinicWeight($event)" />
+          </ui-field>
+          <ui-field label="Measured on" [required]="true" [error]="clinicDateError()">
+            <input uiFieldControl id="health-clinic-date" name="measured_on" type="date" min="1900-01-01"
+              [attr.max]="today()" [value]="clinicDate()" (input)="setClinicDate($event)" />
+          </ui-field>
+          <p class="station-fact clinic-cut-anchor" data-clinic-resolved-date>
+            {{ clinicDateLabel() }}
+            @if (!clinicObject()) {
+              <span class="soundings-cut" aria-hidden="true"></span>
+            }
+          </p>
+          <ui-segmented label="Weight unit" [options]="weightOptions" [value]="units().weight" (valueChange)="setWeight($event)" />
+          @if (formError() && !dialogOpen()) {
+            <p class="form-error" id="health-clinic-form-error" role="alert" tabindex="-1">{{ formError() }}</p>
+          }
+          <div class="clinic-lead-actions">
+            <ui-button id="health-clinic-save" type="submit" data-edit-commit
+              [busy]="busy() && !dialogOpen()" [disabled]="busy() && !dialogOpen()">Save</ui-button>
+            <ui-button id="health-clinic-cancel" variant="secondary" type="button" data-edit-cancel
+              (clicked)="cancelClinicWeight()">Cancel</ui-button>
+          </div>
+          @if (latestWeight(); as page) {
+            <p class="station-fact" data-clinic-lead="weight">Last observation · {{ page.latestLabel }}</p>
+            <p class="station-fact" data-clinic-lead-date="weight">Measured on {{ page.latestMeasuredOn }}</p>
+            <p class="station-fact" data-clinic-unit="weight">{{ stationUnit('weight') }}</p>
+          } @else {
+            <p class="station-fact" data-clinic-empty="weight">No weight yet.</p>
+            <p class="station-fact" data-clinic-unit="weight">{{ stationUnit('weight') }}</p>
+          }
+        </form>
       } @else {
         <ui-button id="health-add-session" [disabled]="workoutBusy()" (clicked)="openCurrentWorkout()">{{ canResumeWorkout() ? 'Resume workout' : 'Start workout' }}</ui-button>
+        <section class="gym-routines" aria-labelledby="health-gym-routines">
+          <h2 id="health-gym-routines">Routines</h2>
+          @if (openRoutines().length === 0) {
+            <p class="empty-state" data-health-empty="routines">No routines yet.</p>
+          } @else {
+            <ul class="entries" aria-label="Routines">
+              @for (row of openRoutines(); track row.clientId) {
+                <li>
+                  <span class="entry-label">{{ row.label }}</span>
+                  <ui-button variant="secondary" [attr.id]="'health-lead-start-' + row.clientId" [ariaLabel]="'Start ' + row.label" (clicked)="startFromRoutine(row.clientId)">Start</ui-button>
+                </li>
+              }
+            </ul>
+          }
+        </section>
       }
       @if (workoutFormError() && !workoutDialogOpen()) {
         <p class="form-error" id="health-floor-error" role="alert" tabindex="-1">{{ workoutFormError() }}</p>
@@ -163,8 +216,8 @@
       [attr.role]="room() === 'clinic' ? 'region' : null" [attr.aria-label]="room() === 'clinic' ? 'Clinic records' : null"
       [attr.tabindex]="room() === 'clinic' ? -1 : null">
       <div class="units">
-        <ui-segmented label="Weight unit" [options]="weightOptions" [value]="units().weight" (valueChange)="setWeight($event)" />
         @if (room() === 'gym') {
+          <ui-segmented label="Weight unit" [options]="weightOptions" [value]="units().weight" (valueChange)="setWeight($event)" />
           <ui-segmented label="Distance unit" [options]="distanceOptions" [value]="units().distance" (valueChange)="setDistance($event)" />
         }
       </div>
@@ -179,7 +232,7 @@
           <section class="progress" aria-labelledby="health-progress-title" data-progress-wall>
             <h2 class="room-section" id="health-progress-title" tabindex="-1">Progress wall</h2>
             @if (progress().empty) {
-              <p>No progress yet.</p>
+              <p class="empty-state" data-health-empty="progress">No progress yet.</p>
             } @else {
               <div class="wall-controls">
                 <ui-select selectId="health-wall-exercise" label="Exercise" [options]="wallChoices()" [value]="wallKey()" (valueChange)="chooseWallExercise($event)" />
@@ -271,7 +324,7 @@
             <section class="records" aria-labelledby="health-records-title">
               <h3 id="health-records-title">Personal records</h3>
               @if (rows().length === 0) {
-                <p>No personal records yet.</p>
+                <p class="empty-state" data-health-empty="records">No personal records yet.</p>
               } @else {
                 <ul class="entries" aria-label="Personal records">
                   @for (row of rows(); track row.clientId) {
@@ -322,7 +375,7 @@
           </section>
         }
       } @else if (rows().length === 0) {
-        <p>No entries yet.</p>
+        <p class="empty-state" data-health-empty="clinic">No entries yet.</p>
       } @else {
         @if (listedMeasurements().length > 0) {
           <section class="result-group" aria-labelledby="health-group-measurements" data-health-group="health-group-measurements">
@@ -368,7 +421,7 @@
         <section class="workouts" aria-labelledby="health-workouts-title">
           <h2 class="room-section" id="health-workouts-title" tabindex="-1">Workouts</h2>
           @if (workoutRows().length === 0) {
-            <p>No workouts yet.</p>
+            <p class="empty-state" data-health-empty="workouts">No workouts yet.</p>
           } @else {
             <ul class="entries" aria-label="Workouts">
               @for (row of workoutRows(); track row.clientId) {
@@ -518,6 +571,7 @@
 </ng-template>
 <app-health-entry-dialog
   [open]="dialogOpen()"
+  [cut]="phase() !== 'ready'"
   [room]="room()"
   [kind]="editorKind()"
   [today]="today()"
@@ -531,6 +585,7 @@
   (closed)="onDialogClosed()" />
 <app-health-workout-dialog
   [open]="workoutDialogOpen()"
+  [cut]="phase() !== 'ready'"
   [today]="today()"
   [units]="units()"
   [draft]="workoutDraft() ?? idleWorkoutDraft"

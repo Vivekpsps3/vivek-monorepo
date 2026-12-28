@@ -1,0 +1,90 @@
+{
+  "review": "STRICT-G03-2026-12-28-e",
+  "verdict": "PASS",
+  "testedSha": "303564d4d072f989b2221e316af03af4a895eb29",
+  "windowUtc": "2026-12-28T00:50:00Z/2026-12-28T00:58:00Z",
+  "display": "",
+  "clock": "2026-12-28 UTC",
+  "vehiclesRestored": true,
+  "fixture": {
+    "startedWith": ["Synthetic wagon"],
+    "created": ["Strict G03 hatch", "Strict G03 delete probe"],
+    "wagonId": "gar_94Vje5YRI7dwCxzOVPRC5g",
+    "hatchId": "gar_R10gcPI5f20GnQ3n7gUweg",
+    "probeDeleted": true,
+    "bothActiveAtEnd": true,
+    "wagonArchivedTireRotationKept": true
+  },
+  "previousDefects": {
+    "fourReading390LastRowVsDock": "held",
+    "archiveDateConfirmation": "held",
+    "restoreLastArchivedVehicle": "held",
+    "duplicateViewArchived": "held",
+    "duplicateReminderNames": "held",
+    "isoVsCivilDatesIncludingAcquired": "held",
+    "decreaseRejection": "held",
+    "g04Thresholds": "held",
+    "g05VisitUndo": "held",
+    "g07ArchiveRestore": "held",
+    "acquiredIsoDate": "held",
+    "permanentDeleteMissingCounts": "held"
+  },
+  "confirmedDefects": [],
+  "heldRows": [
+    "Acquired facts print Saturday, Jun 15, 2024",
+    "permanent delete shows reading, visit, and reminder counts, a backup suggestion, and the exact vehicle name",
+    "restore of an archived Tire rotation is rejected while another active Tire rotation exists",
+    "History, Schedule, archive copy, visit lines, form context, date fields, and Acquired facts print a resolved civil day",
+    "four-reading 390 last row vs dock after Show all 4 readings",
+    "archive date confirmation writes the chosen day",
+    "restore last archived vehicle from View archived",
+    "single View archived control when no active vehicles remain",
+    "decrease rejection and correction path",
+    "G04 hatch thresholds due Sunday, Feb 28, 2027 at 42,000 mi, 180 mi past target",
+    "G05 visit preview Saturday, Jun 12, 2027 / 47,180 mi and Undo",
+    "archived history read-only; exact-name permanent delete of the probe vehicle"
+  ],
+  "unproven": [
+    "real software keyboard; DISPLAY empty; visualViewport.height stayed 844; --keyboard-inset stayed 0px"
+  ],
+  "keyMeasurements": {
+    "hatchShowAllFirstPaint": {
+      "readingCount": 4,
+      "lastRowBottom": 760,
+      "editBottom": 751,
+      "removeBottom": 751,
+      "dockTop": 787,
+      "lastRowClearsDock": true
+    },
+    "archiveDate": {
+      "default": "2026-12-28",
+      "defaultCivil": "Monday, Dec 28",
+      "confirmed": "2026-12-20",
+      "confirmedCivil": "Sunday, Dec 20",
+      "notice": "Archived on Sunday, Dec 20. History is read-only."
+    },
+    "viewArchivedCountWhenNoActive": 1,
+    "restoreLastUnreadableClaim": false,
+    "acquiredFact": "Saturday, Jun 15, 2024",
+    "hatchDeleteCounts": "4 readings, 0 visits, and 1 reminder will be removed.",
+    "probeDeleteCounts": "4 readings, 1 visit, and 1 reminder will be removed."
+  },
+  "softwareKeyboard": "unproven",
+  "fixtureCleanup": {
+    "wagonActive": true,
+    "hatchActive": true,
+    "probeGone": true
+  },
+  "evidence": {
+    "markdown": "STRICT-G03-2026-12-28-e.md",
+    "json": [
+      "strict-e-inventory.json",
+      "strict-e-end-inventory.json",
+      "strict-e-g03-run.json",
+      "strict-e-g03-run2.json",
+      "strict-e-g03-run3.json",
+      "strict-e-g03-run4.json",
+      "strict-e-g03-summary.json"
+    ]
+  }
+}

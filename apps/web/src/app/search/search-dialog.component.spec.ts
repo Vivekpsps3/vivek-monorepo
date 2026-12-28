@@ -1,6 +1,6 @@
 import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute,Router } from '@angular/router';
-import { SESSION_CONTEXT } from '@vivek/ui';
+import { SESSION_CONTEXT, beginOverlayPrivacyCut, endOverlayPrivacyCut, overlayPrivacyCutActive } from '@vivek/ui';
 import { Subject } from 'rxjs';
 import {
 SEARCH_FINANCE,
@@ -134,6 +134,7 @@ describe('SearchDialogComponent', () => {
 
   afterEach(() => {
     localStorage.removeItem(SEARCH_RECENT_KEY);
+    while (overlayPrivacyCutActive()) endOverlayPrivacyCut();
   });
 
   function openDialog(): void {
@@ -301,7 +302,8 @@ describe('SearchDialogComponent', () => {
     expect(announcement()).toContain(loadNames);
     expect(component.options()).toEqual([]);
     users.next({ id: 2 });
-    expect(announcement()).not.toContain(loadNames);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.ui-dialog-panel')).toBeNull();
     expect(component.query()).toBe('');
   }));
 
@@ -319,7 +321,9 @@ describe('SearchDialogComponent', () => {
     lockHandlers.forEach(handler => handler());
     expect(announcement()).not.toContain(partial);
     expect(fixture.nativeElement.textContent).not.toContain('Savings');
+    expect(fixture.nativeElement.querySelector('.ui-dialog-panel')).not.toBeNull();
     expect(component.activeOption()?.key).toBe('finance-locked');
+    expect(component.query()).toBe('');
     expect(fetchSpy.calls.count()).toBe(1);
     typeQuery('next');
     tick(150);
@@ -475,6 +479,31 @@ describe('SearchDialogComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).not.toContain('Savings');
     expect(fixture.nativeElement.textContent).toContain('Finance results hidden: locked · Unlock');
+    expect(fixture.nativeElement.querySelector('.ui-dialog-panel')).not.toBeNull();
+    expect((fixture.nativeElement.querySelector('input[role=combobox]') as HTMLInputElement).value).toBe('');
+  });
+
+  it('keeps search mounted through a vault privacy cut and still drops Finance names', async () => {
+    users.next({ id: 1 });
+    answerServer([TRIP]);
+    financeAnswer = { status: 'ready', names: [{ kind: 'account', id: 4, title: 'Savings', href: '/finance/have' }] };
+    openDialog();
+    typeQuery('ky');
+    await settle(200);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Savings');
+    beginOverlayPrivacyCut();
+    try {
+      lockHandlers.forEach(handler => handler());
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.ui-dialog-panel')).not.toBeNull();
+      expect(fixture.nativeElement.textContent).not.toContain('Savings');
+      expect(fixture.nativeElement.textContent).not.toContain('Kyoto');
+      expect((fixture.nativeElement.querySelector('input[role=combobox]') as HTMLInputElement).value).toBe('');
+      expect(fixture.nativeElement.textContent).toContain('Finance results hidden: locked · Unlock');
+    } finally {
+      endOverlayPrivacyCut();
+    }
   });
 
   it('clears every row on logout, aborts Travel and Media, and ignores both late sources', async () => {
@@ -528,5 +557,30 @@ describe('SearchDialogComponent', () => {
     } finally {
       jasmine.clock().uninstall();
     }
+  });
+
+  it('focuses the search field when the dialog opens', async () => {
+    openDialog();
+    await settle();
+    fixture.detectChanges();
+    await settle();
+    const input = fixture.nativeElement.querySelector('ui-input input') as HTMLInputElement;
+    expect(input.getAttribute('data-dialog-initial-focus')).toBe('');
+    expect(document.activeElement).toBe(input);
+  });
+
+  it('keeps Close and Open reachable without hover', async () => {
+    openDialog();
+    typeQuery('kyoto');
+    await settle(200);
+    fixture.detectChanges();
+    const close = fixture.nativeElement.querySelector('.search-dialog__close') as HTMLButtonElement;
+    const open = fixture.nativeElement.querySelector('.search-dialog__open') as HTMLButtonElement;
+    expect(close?.textContent?.trim()).toBe('Close');
+    expect(open?.getAttribute('aria-label')).toBe('Open Kyoto');
+    expect(getComputedStyle(open).minHeight).toBe('44px');
+    open.click();
+    expect(navigated).toEqual([TRIP.href]);
+    expect(closedCount).toBe(1);
   });
 });

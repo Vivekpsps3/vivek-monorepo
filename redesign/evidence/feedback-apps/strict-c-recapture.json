@@ -1,0 +1,4750 @@
+{
+  "capturedAt": "2026-12-26T03:22:11.624Z",
+  "screens": {
+    "hub-geom-1280": {
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": null,
+      "url": "/hub",
+      "h1": "Thursday, October 29",
+      "items": [
+        {
+          "sel": "h1",
+          "i": 0,
+          "text": "Thursday, October 29",
+          "x": 40,
+          "y": 93,
+          "w": 392,
+          "h": 44,
+          "bottom": 137,
+          "right": 432,
+          "font": "Source Serif 4 40px 550 44px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": ".soundings-cut",
+          "i": 0,
+          "text": "",
+          "x": 583,
+          "y": 270,
+          "w": 10,
+          "h": 11,
+          "bottom": 281,
+          "right": 593,
+          "font": "Source Sans 3 14px 700 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "[class*=\"shore\"]",
+          "i": 0,
+          "text": "Town shoreline, night light",
+          "x": 40,
+          "y": 153,
+          "w": 1200,
+          "h": 64,
+          "bottom": 217,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 0,
+          "text": "",
+          "x": 702,
+          "y": 18,
+          "w": 20,
+          "h": 20,
+          "bottom": 38,
+          "right": 722,
+          "font": "Source Sans 3 16px 650 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 1,
+          "text": "",
+          "x": 730,
+          "y": 18,
+          "w": 20,
+          "h": 20,
+          "bottom": 38,
+          "right": 750,
+          "font": "Source Sans 3 16px 650 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 2,
+          "text": "",
+          "x": 1023,
+          "y": 18,
+          "w": 20,
+          "h": 20,
+          "bottom": 38,
+          "right": 1043,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 3,
+          "text": "",
+          "x": 1070,
+          "y": 83,
+          "w": 16,
+          "h": 16,
+          "bottom": 99,
+          "right": 1086,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 4,
+          "text": "",
+          "x": 40,
+          "y": 1052,
+          "w": 20,
+          "h": 20,
+          "bottom": 1072,
+          "right": 60,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 5,
+          "text": "",
+          "x": 644,
+          "y": 1052,
+          "w": 20,
+          "h": 20,
+          "bottom": 1072,
+          "right": 664,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 6,
+          "text": "",
+          "x": 40,
+          "y": 1104,
+          "w": 20,
+          "h": 20,
+          "bottom": 1124,
+          "right": 60,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 7,
+          "text": "",
+          "x": 644,
+          "y": 1104,
+          "w": 20,
+          "h": 20,
+          "bottom": 1124,
+          "right": 664,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 8,
+          "text": "",
+          "x": 40,
+          "y": 1156,
+          "w": 20,
+          "h": 20,
+          "bottom": 1176,
+          "right": 60,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 9,
+          "text": "",
+          "x": 644,
+          "y": 1156,
+          "w": 20,
+          "h": 20,
+          "bottom": 1176,
+          "right": 664,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 10,
+          "text": "",
+          "x": 40,
+          "y": 1208,
+          "w": 20,
+          "h": 20,
+          "bottom": 1228,
+          "right": 60,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 11,
+          "text": "",
+          "x": 644,
+          "y": 1208,
+          "w": 20,
+          "h": 20,
+          "bottom": 1228,
+          "right": 664,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "svg",
+          "i": 12,
+          "text": "",
+          "x": 40,
+          "y": 1260,
+          "w": 20,
+          "h": 20,
+          "bottom": 1280,
+          "right": 60,
+          "font": "Source Sans 3 16px 600 0px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 0,
+          "text": "Skip to content",
+          "x": 40,
+          "y": -82,
+          "w": 133,
+          "h": 60,
+          "bottom": -22,
+          "right": 173,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 1,
+          "text": "V",
+          "x": 40,
+          "y": 6,
+          "w": 44,
+          "h": 44,
+          "bottom": 50,
+          "right": 84,
+          "font": "Source Serif 4 19px 600 28.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 2,
+          "text": "Hub",
+          "x": 96,
+          "y": 6,
+          "w": 52,
+          "h": 44,
+          "bottom": 50,
+          "right": 148,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 3,
+          "text": "Health",
+          "x": 148,
+          "y": 6,
+          "w": 68,
+          "h": 44,
+          "bottom": 50,
+          "right": 216,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 4,
+          "text": "Finance",
+          "x": 216,
+          "y": 6,
+          "w": 76,
+          "h": 44,
+          "bottom": 50,
+          "right": 293,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 5,
+          "text": "Travel",
+          "x": 293,
+          "y": 6,
+          "w": 65,
+          "h": 44,
+          "bottom": 50,
+          "right": 357,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 6,
+          "text": "Media",
+          "x": 357,
+          "y": 6,
+          "w": 64,
+          "h": 44,
+          "bottom": 50,
+          "right": 422,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 7,
+          "text": "Town",
+          "x": 422,
+          "y": 6,
+          "w": 60,
+          "h": 44,
+          "bottom": 50,
+          "right": 482,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 8,
+          "text": "Pixels",
+          "x": 482,
+          "y": 6,
+          "w": 63,
+          "h": 44,
+          "bottom": 50,
+          "right": 545,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 9,
+          "text": "Garage",
+          "x": 545,
+          "y": 6,
+          "w": 71,
+          "h": 44,
+          "bottom": 50,
+          "right": 616,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 10,
+          "text": "Settings",
+          "x": 616,
+          "y": 6,
+          "w": 78,
+          "h": 44,
+          "bottom": 50,
+          "right": 694,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 11,
+          "text": "Holdings",
+          "x": 813,
+          "y": 69,
+          "w": 77,
+          "h": 44,
+          "bottom": 113,
+          "right": 890,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 12,
+          "text": "Trips",
+          "x": 906,
+          "y": 69,
+          "w": 50,
+          "h": 44,
+          "bottom": 113,
+          "right": 956,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 13,
+          "text": "Library",
+          "x": 972,
+          "y": 69,
+          "w": 65,
+          "h": 44,
+          "bottom": 113,
+          "right": 1037,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 14,
+          "hidden": true,
+          "text": "Plan a trip"
+        },
+        {
+          "sel": "a",
+          "i": 15,
+          "hidden": true,
+          "text": "Add media"
+        },
+        {
+          "sel": "a",
+          "i": 16,
+          "hidden": true,
+          "text": "Add transaction"
+        },
+        {
+          "sel": "a",
+          "i": 17,
+          "hidden": true,
+          "text": "Record a measurement"
+        },
+        {
+          "sel": "a",
+          "i": 18,
+          "hidden": true,
+          "text": "Start or resume a workout"
+        },
+        {
+          "sel": "a",
+          "i": 19,
+          "text": "26 Mon",
+          "x": 40,
+          "y": 229,
+          "w": 150,
+          "h": 52,
+          "bottom": 281,
+          "right": 190,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 20,
+          "text": "27 Tue",
+          "x": 198,
+          "y": 229,
+          "w": 150,
+          "h": 52,
+          "bottom": 281,
+          "right": 347,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 21,
+          "text": "28 Wed",
+          "x": 355,
+          "y": 229,
+          "w": 150,
+          "h": 52,
+          "bottom": 281,
+          "right": 505,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 22,
+          "text": "29 Thu",
+          "x": 513,
+          "y": 229,
+          "w": 150,
+          "h": 52,
+          "bottom": 281,
+          "right": 663,
+          "font": "Source Sans 3 14px 700 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 23,
+          "text": "30 Fri",
+          "x": 671,
+          "y": 229,
+          "w": 150,
+          "h": 52,
+          "bottom": 281,
+          "right": 820,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 24,
+          "text": "31 Sat",
+          "x": 828,
+          "y": 229,
+          "w": 150,
+          "h": 52,
+          "bottom": 281,
+          "right": 978,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 25,
+          "text": "1 Sun",
+          "x": 986,
+          "y": 229,
+          "w": 150,
+          "h": 52,
+          "bottom": 281,
+          "right": 1135,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 26,
+          "text": "Open in Pixels",
+          "x": 1143,
+          "y": 237,
+          "w": 97,
+          "h": 44,
+          "bottom": 281,
+          "right": 1240,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 27,
+          "text": "Explore agenda",
+          "x": 510,
+          "y": 312,
+          "w": 103,
+          "h": 44,
+          "bottom": 356,
+          "right": 613,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 28,
+          "text": "Plan a trip",
+          "x": 312,
+          "y": 368,
+          "w": 88,
+          "h": 44,
+          "bottom": 412,
+          "right": 400,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 29,
+          "text": "Open Town",
+          "x": 1164,
+          "y": 312,
+          "w": 76,
+          "h": 44,
+          "bottom": 356,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 30,
+          "text": "Open Town",
+          "x": 289,
+          "y": 732,
+          "w": 341,
+          "h": 56,
+          "bottom": 788,
+          "right": 630,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 31,
+          "text": "Weekly review",
+          "x": 40,
+          "y": 912,
+          "w": 95,
+          "h": 44,
+          "bottom": 956,
+          "right": 135,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 32,
+          "text": "Holdings",
+          "x": 40,
+          "y": 1041,
+          "w": 596,
+          "h": 44,
+          "bottom": 1085,
+          "right": 636,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 33,
+          "text": "Activity",
+          "x": 644,
+          "y": 1041,
+          "w": 596,
+          "h": 44,
+          "bottom": 1085,
+          "right": 1240,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 34,
+          "text": "Trips",
+          "x": 40,
+          "y": 1093,
+          "w": 596,
+          "h": 44,
+          "bottom": 1137,
+          "right": 636,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 35,
+          "text": "Library",
+          "x": 644,
+          "y": 1093,
+          "w": 596,
+          "h": 44,
+          "bottom": 1137,
+          "right": 1240,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 36,
+          "text": "Health",
+          "x": 40,
+          "y": 1145,
+          "w": 596,
+          "h": 44,
+          "bottom": 1189,
+          "right": 636,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 37,
+          "text": "Pixels",
+          "x": 644,
+          "y": 1145,
+          "w": 596,
+          "h": 44,
+          "bottom": 1189,
+          "right": 1240,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 38,
+          "text": "Town",
+          "x": 40,
+          "y": 1197,
+          "w": 596,
+          "h": 44,
+          "bottom": 1241,
+          "right": 636,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 39,
+          "text": "Weekly review",
+          "x": 644,
+          "y": 1197,
+          "w": 596,
+          "h": 44,
+          "bottom": 1241,
+          "right": 1240,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 40,
+          "text": "Garage",
+          "x": 40,
+          "y": 1249,
+          "w": 596,
+          "h": 44,
+          "bottom": 1293,
+          "right": 636,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 41,
+          "text": "Add an account",
+          "x": 40,
+          "y": 1398,
+          "w": 139,
+          "h": 44,
+          "bottom": 1442,
+          "right": 179,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 42,
+          "hidden": true,
+          "text": "Hub"
+        },
+        {
+          "sel": "button",
+          "i": 0,
+          "text": "Switch apps and destinations. Current app Hub",
+          "x": 694,
+          "y": 6,
+          "w": 64,
+          "h": 44,
+          "bottom": 50,
+          "right": 758,
+          "font": "Source Sans 3 16px 650 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 1,
+          "text": "Add",
+          "x": 937,
+          "y": 6,
+          "w": 61,
+          "h": 44,
+          "bottom": 50,
+          "right": 998,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 2,
+          "text": "Search",
+          "x": 1006,
+          "y": 6,
+          "w": 54,
+          "h": 44,
+          "bottom": 50,
+          "right": 1060,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 3,
+          "text": "Lock",
+          "x": 1068,
+          "y": 6,
+          "w": 66,
+          "h": 44,
+          "bottom": 50,
+          "right": 1134,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 4,
+          "text": "synthetic",
+          "x": 1142,
+          "y": 6,
+          "w": 98,
+          "h": 44,
+          "bottom": 50,
+          "right": 1240,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 5,
+          "text": "Quick add",
+          "x": 1053,
+          "y": 69,
+          "w": 127,
+          "h": 44,
+          "bottom": 113,
+          "right": 1180,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 6,
+          "text": "?",
+          "x": 1188,
+          "y": 69,
+          "w": 44,
+          "h": 44,
+          "bottom": 113,
+          "right": 1232,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 7,
+          "text": "Travel",
+          "x": 663,
+          "y": 312,
+          "w": 77,
+          "h": 44,
+          "bottom": 356,
+          "right": 740,
+          "font": "Source Sans 3 16px 650 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 8,
+          "text": "Media",
+          "x": 748,
+          "y": 312,
+          "w": 76,
+          "h": 44,
+          "bottom": 356,
+          "right": 824,
+          "font": "Source Sans 3 16px 650 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 9,
+          "text": "Check in",
+          "x": 1163,
+          "y": 371,
+          "w": 77,
+          "h": 44,
+          "bottom": 415,
+          "right": 1240,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 10,
+          "text": "Undo",
+          "x": 1181,
+          "y": 420,
+          "w": 59,
+          "h": 44,
+          "bottom": 464,
+          "right": 1240,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 11,
+          "text": "Undo",
+          "x": 1181,
+          "y": 469,
+          "w": 59,
+          "h": 44,
+          "bottom": 513,
+          "right": 1240,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 12,
+          "text": "Undo",
+          "x": 1181,
+          "y": 518,
+          "w": 59,
+          "h": 44,
+          "bottom": 562,
+          "right": 1240,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 13,
+          "text": "Check in",
+          "x": 1163,
+          "y": 567,
+          "w": 77,
+          "h": 44,
+          "bottom": 611,
+          "right": 1240,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 14,
+          "text": "Undo",
+          "x": 1181,
+          "y": 616,
+          "w": 59,
+          "h": 44,
+          "bottom": 660,
+          "right": 1240,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 15,
+          "text": "Edit pins",
+          "x": 1146,
+          "y": 989,
+          "w": 94,
+          "h": 44,
+          "bottom": 1033,
+          "right": 1240,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 16,
+          "hidden": true,
+          "text": "Apps"
+        },
+        {
+          "sel": "button",
+          "i": 17,
+          "hidden": true,
+          "text": "Add"
+        },
+        {
+          "sel": "button",
+          "i": 18,
+          "hidden": true,
+          "text": "Find"
+        },
+        {
+          "sel": "button",
+          "i": 19,
+          "hidden": true,
+          "text": "Sections"
+        },
+        {
+          "sel": "ui-button",
+          "i": 0,
+          "text": "Add",
+          "x": 937,
+          "y": 6,
+          "w": 61,
+          "h": 44,
+          "bottom": 50,
+          "right": 998,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 1,
+          "text": "",
+          "x": 1006,
+          "y": 6,
+          "w": 54,
+          "h": 44,
+          "bottom": 50,
+          "right": 1060,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 2,
+          "text": "Lock",
+          "x": 1068,
+          "y": 6,
+          "w": 66,
+          "h": 44,
+          "bottom": 50,
+          "right": 1134,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 3,
+          "text": "synthetic",
+          "x": 1142,
+          "y": 6,
+          "w": 98,
+          "h": 44,
+          "bottom": 50,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 4,
+          "text": "Travel",
+          "x": 663,
+          "y": 312,
+          "w": 77,
+          "h": 44,
+          "bottom": 356,
+          "right": 740,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 5,
+          "text": "Media",
+          "x": 748,
+          "y": 312,
+          "w": 76,
+          "h": 44,
+          "bottom": 356,
+          "right": 824,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 6,
+          "text": "Plan a trip",
+          "x": 312,
+          "y": 368,
+          "w": 88,
+          "h": 44,
+          "bottom": 412,
+          "right": 400,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 7,
+          "text": "Check in",
+          "x": 1163,
+          "y": 371,
+          "w": 77,
+          "h": 44,
+          "bottom": 415,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 8,
+          "text": "Undo",
+          "x": 1181,
+          "y": 420,
+          "w": 59,
+          "h": 44,
+          "bottom": 464,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 9,
+          "text": "Undo",
+          "x": 1181,
+          "y": 469,
+          "w": 59,
+          "h": 44,
+          "bottom": 513,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 10,
+          "text": "Undo",
+          "x": 1181,
+          "y": 518,
+          "w": 59,
+          "h": 44,
+          "bottom": 562,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 11,
+          "text": "Check in",
+          "x": 1163,
+          "y": 567,
+          "w": 77,
+          "h": 44,
+          "bottom": 611,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 12,
+          "text": "Undo",
+          "x": 1181,
+          "y": 616,
+          "w": 59,
+          "h": 44,
+          "bottom": 660,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 13,
+          "text": "Edit pins",
+          "x": 1146,
+          "y": 989,
+          "w": 94,
+          "h": 44,
+          "bottom": 1033,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 14,
+          "text": "Add an account",
+          "x": 40,
+          "y": 1398,
+          "w": 139,
+          "h": 44,
+          "bottom": 1442,
+          "right": 179,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        }
+      ]
+    },
+    "hub-geom-390": {
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 787,
+      "url": "/hub",
+      "h1": "Thursday, October 29",
+      "items": [
+        {
+          "sel": "h1",
+          "i": 0,
+          "text": "Thursday, October 29",
+          "x": 16,
+          "y": 85,
+          "w": 294,
+          "h": 34,
+          "bottom": 119,
+          "right": 310,
+          "font": "Source Serif 4 30px 550 34px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": ".phone-dock",
+          "i": 0,
+          "text": "Hub\nApps\nAdd\nFind\nSections",
+          "x": 0,
+          "y": 787,
+          "w": 390,
+          "h": 57,
+          "bottom": 844,
+          "right": 390,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 0,
+          "hidden": true,
+          "text": "Add"
+        },
+        {
+          "sel": "ui-button",
+          "i": 1,
+          "hidden": true,
+          "text": ""
+        },
+        {
+          "sel": "ui-button",
+          "i": 2,
+          "hidden": true,
+          "text": "Lock"
+        },
+        {
+          "sel": "ui-button",
+          "i": 3,
+          "text": "synthetic",
+          "x": 260,
+          "y": 4,
+          "w": 130,
+          "h": 44,
+          "bottom": 48,
+          "right": 390,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 4,
+          "text": "Travel",
+          "x": 54,
+          "y": 698,
+          "w": 77,
+          "h": 44,
+          "bottom": 742,
+          "right": 131,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 5,
+          "text": "Media",
+          "x": 139,
+          "y": 698,
+          "w": 76,
+          "h": 44,
+          "bottom": 742,
+          "right": 215,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 6,
+          "text": "Plan a trip",
+          "x": 16,
+          "y": 783,
+          "w": 88,
+          "h": 44,
+          "bottom": 827,
+          "right": 104,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": true,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 7,
+          "text": "Check in",
+          "x": 144,
+          "y": 495,
+          "w": 77,
+          "h": 44,
+          "bottom": 539,
+          "right": 221,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 8,
+          "text": "Check in",
+          "x": 144,
+          "y": 544,
+          "w": 77,
+          "h": 44,
+          "bottom": 588,
+          "right": 221,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 9,
+          "text": "Edit pins",
+          "x": 280,
+          "y": 1246,
+          "w": 94,
+          "h": 44,
+          "bottom": 1290,
+          "right": 374,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 10,
+          "text": "Add an account",
+          "x": 16,
+          "y": 1680,
+          "w": 139,
+          "h": 44,
+          "bottom": 1724,
+          "right": 155,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 0,
+          "text": "Skip to content",
+          "x": 16,
+          "y": -82,
+          "w": 133,
+          "h": 60,
+          "bottom": -22,
+          "right": 149,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 1,
+          "text": "V",
+          "x": 16,
+          "y": 4,
+          "w": 44,
+          "h": 44,
+          "bottom": 48,
+          "right": 60,
+          "font": "Source Serif 4 19px 600 28.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 2,
+          "hidden": true,
+          "text": "Hub"
+        },
+        {
+          "sel": "a",
+          "i": 3,
+          "hidden": true,
+          "text": "Health"
+        },
+        {
+          "sel": "a",
+          "i": 4,
+          "hidden": true,
+          "text": "Finance"
+        },
+        {
+          "sel": "a",
+          "i": 5,
+          "hidden": true,
+          "text": "Travel"
+        },
+        {
+          "sel": "a",
+          "i": 6,
+          "hidden": true,
+          "text": "Media"
+        },
+        {
+          "sel": "a",
+          "i": 7,
+          "hidden": true,
+          "text": "Town"
+        },
+        {
+          "sel": "a",
+          "i": 8,
+          "hidden": true,
+          "text": "Pixels"
+        },
+        {
+          "sel": "a",
+          "i": 9,
+          "hidden": true,
+          "text": "Garage"
+        },
+        {
+          "sel": "a",
+          "i": 10,
+          "hidden": true,
+          "text": "Settings"
+        },
+        {
+          "sel": "a",
+          "i": 11,
+          "text": "Holdings",
+          "x": 16,
+          "y": 135,
+          "w": 77,
+          "h": 44,
+          "bottom": 179,
+          "right": 93,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 12,
+          "text": "Trips",
+          "x": 105,
+          "y": 135,
+          "w": 50,
+          "h": 44,
+          "bottom": 179,
+          "right": 155,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 13,
+          "text": "Library",
+          "x": 167,
+          "y": 135,
+          "w": 65,
+          "h": 44,
+          "bottom": 179,
+          "right": 232,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 14,
+          "hidden": true,
+          "text": "Plan a trip"
+        },
+        {
+          "sel": "a",
+          "i": 15,
+          "hidden": true,
+          "text": "Add media"
+        },
+        {
+          "sel": "a",
+          "i": 16,
+          "hidden": true,
+          "text": "Add transaction"
+        },
+        {
+          "sel": "a",
+          "i": 17,
+          "hidden": true,
+          "text": "Record a measurement"
+        },
+        {
+          "sel": "a",
+          "i": 18,
+          "hidden": true,
+          "text": "Start or resume a workout"
+        },
+        {
+          "sel": "a",
+          "i": 19,
+          "text": "26 Mon",
+          "x": 16,
+          "y": 319,
+          "w": 51,
+          "h": 44,
+          "bottom": 363,
+          "right": 67,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 20,
+          "text": "27 Tue",
+          "x": 67,
+          "y": 319,
+          "w": 51,
+          "h": 44,
+          "bottom": 363,
+          "right": 118,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 21,
+          "text": "28 Wed",
+          "x": 118,
+          "y": 319,
+          "w": 51,
+          "h": 44,
+          "bottom": 363,
+          "right": 169,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 22,
+          "text": "29 Thu",
+          "x": 169,
+          "y": 319,
+          "w": 51,
+          "h": 44,
+          "bottom": 363,
+          "right": 221,
+          "font": "Source Sans 3 14px 700 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 23,
+          "text": "30 Fri",
+          "x": 221,
+          "y": 319,
+          "w": 51,
+          "h": 44,
+          "bottom": 363,
+          "right": 272,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 24,
+          "text": "31 Sat",
+          "x": 272,
+          "y": 319,
+          "w": 51,
+          "h": 44,
+          "bottom": 363,
+          "right": 323,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 25,
+          "text": "1 Sun",
+          "x": 323,
+          "y": 319,
+          "w": 51,
+          "h": 44,
+          "bottom": 363,
+          "right": 374,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 26,
+          "text": "Open in Pixels",
+          "x": 16,
+          "y": 363,
+          "w": 358,
+          "h": 44,
+          "bottom": 407,
+          "right": 374,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 27,
+          "text": "Explore agenda",
+          "x": 271,
+          "y": 654,
+          "w": 103,
+          "h": 44,
+          "bottom": 698,
+          "right": 374,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 28,
+          "text": "Plan a trip",
+          "x": 16,
+          "y": 783,
+          "w": 88,
+          "h": 44,
+          "bottom": 827,
+          "right": 104,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": true,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 29,
+          "text": "Open Town",
+          "x": 145,
+          "y": 436,
+          "w": 76,
+          "h": 44,
+          "bottom": 480,
+          "right": 221,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 30,
+          "text": "Open Town",
+          "x": 16,
+          "y": 989,
+          "w": 341,
+          "h": 56,
+          "bottom": 1045,
+          "right": 357,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 31,
+          "text": "Weekly review",
+          "x": 16,
+          "y": 1169,
+          "w": 95,
+          "h": 44,
+          "bottom": 1213,
+          "right": 111,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 32,
+          "text": "Holdings",
+          "x": 16,
+          "y": 1298,
+          "w": 175,
+          "h": 44,
+          "bottom": 1342,
+          "right": 191,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 33,
+          "text": "Activity",
+          "x": 199,
+          "y": 1298,
+          "w": 175,
+          "h": 44,
+          "bottom": 1342,
+          "right": 374,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 34,
+          "text": "Trips",
+          "x": 16,
+          "y": 1350,
+          "w": 175,
+          "h": 44,
+          "bottom": 1394,
+          "right": 191,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 35,
+          "text": "Library",
+          "x": 199,
+          "y": 1350,
+          "w": 175,
+          "h": 44,
+          "bottom": 1394,
+          "right": 374,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 36,
+          "text": "Health",
+          "x": 16,
+          "y": 1402,
+          "w": 175,
+          "h": 44,
+          "bottom": 1446,
+          "right": 191,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 37,
+          "text": "Pixels",
+          "x": 199,
+          "y": 1402,
+          "w": 175,
+          "h": 44,
+          "bottom": 1446,
+          "right": 374,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 38,
+          "text": "Town",
+          "x": 16,
+          "y": 1454,
+          "w": 175,
+          "h": 44,
+          "bottom": 1498,
+          "right": 191,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 39,
+          "text": "Weekly review",
+          "x": 199,
+          "y": 1454,
+          "w": 175,
+          "h": 44,
+          "bottom": 1498,
+          "right": 374,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 40,
+          "text": "Garage",
+          "x": 16,
+          "y": 1506,
+          "w": 175,
+          "h": 44,
+          "bottom": 1550,
+          "right": 191,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 41,
+          "text": "Add an account",
+          "x": 16,
+          "y": 1680,
+          "w": 139,
+          "h": 44,
+          "bottom": 1724,
+          "right": 155,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 42,
+          "text": "Hub",
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 83,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 0,
+          "text": "Hub",
+          "x": 68,
+          "y": 4,
+          "w": 101,
+          "h": 44,
+          "bottom": 48,
+          "right": 169,
+          "font": "Source Sans 3 16px 650 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 1,
+          "hidden": true,
+          "text": "Add"
+        },
+        {
+          "sel": "button",
+          "i": 2,
+          "hidden": true,
+          "text": ""
+        },
+        {
+          "sel": "button",
+          "i": 3,
+          "hidden": true,
+          "text": "Lock"
+        },
+        {
+          "sel": "button",
+          "i": 4,
+          "text": "synthetic",
+          "x": 268,
+          "y": 4,
+          "w": 98,
+          "h": 44,
+          "bottom": 48,
+          "right": 366,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 5,
+          "text": "Quick add",
+          "x": 16,
+          "y": 187,
+          "w": 127,
+          "h": 44,
+          "bottom": 231,
+          "right": 143,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 6,
+          "text": "?",
+          "x": 151,
+          "y": 187,
+          "w": 44,
+          "h": 44,
+          "bottom": 231,
+          "right": 195,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 7,
+          "text": "Travel",
+          "x": 54,
+          "y": 698,
+          "w": 77,
+          "h": 44,
+          "bottom": 742,
+          "right": 131,
+          "font": "Source Sans 3 16px 650 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 8,
+          "text": "Media",
+          "x": 139,
+          "y": 698,
+          "w": 76,
+          "h": 44,
+          "bottom": 742,
+          "right": 215,
+          "font": "Source Sans 3 16px 650 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 9,
+          "text": "Check in",
+          "x": 144,
+          "y": 495,
+          "w": 77,
+          "h": 44,
+          "bottom": 539,
+          "right": 221,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 10,
+          "text": "Check in",
+          "x": 144,
+          "y": 544,
+          "w": 77,
+          "h": 44,
+          "bottom": 588,
+          "right": 221,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 11,
+          "text": "Show all 6 habits",
+          "x": 16,
+          "y": 598,
+          "w": 116,
+          "h": 44,
+          "bottom": 642,
+          "right": 132,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 12,
+          "text": "Edit pins",
+          "x": 280,
+          "y": 1246,
+          "w": 94,
+          "h": 44,
+          "bottom": 1290,
+          "right": 374,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 13,
+          "text": "Apps",
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 158,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 14,
+          "text": "Add",
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 232,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 15,
+          "text": "Find",
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 307,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 16,
+          "text": "Sections",
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 382,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        }
+      ]
+    },
+    "finance-geom-390": {
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 787,
+      "url": "/finance",
+      "h1": "Home",
+      "items": [
+        {
+          "sel": "h1",
+          "i": 0,
+          "text": "Home",
+          "x": 16,
+          "y": 158,
+          "w": 65,
+          "h": 32,
+          "bottom": 190,
+          "right": 81,
+          "font": "Source Sans 3 26px 650 32px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": ".phone-dock",
+          "i": 0,
+          "text": "Hub\nApps\nAdd\nFind\nSections",
+          "x": 0,
+          "y": 787,
+          "w": 390,
+          "h": 57,
+          "bottom": 844,
+          "right": 390,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 0,
+          "text": "Finance",
+          "x": 68,
+          "y": 4,
+          "w": 126,
+          "h": 44,
+          "bottom": 48,
+          "right": 194,
+          "font": "Source Sans 3 16px 650 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 1,
+          "hidden": true,
+          "text": "Add"
+        },
+        {
+          "sel": "button",
+          "i": 2,
+          "hidden": true,
+          "text": ""
+        },
+        {
+          "sel": "button",
+          "i": 3,
+          "hidden": true,
+          "text": "Lock"
+        },
+        {
+          "sel": "button",
+          "i": 4,
+          "text": "synthetic",
+          "x": 268,
+          "y": 4,
+          "w": 98,
+          "h": 44,
+          "bottom": 48,
+          "right": 366,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 5,
+          "text": "Refresh prices",
+          "x": 250,
+          "y": 359,
+          "w": 111,
+          "h": 44,
+          "bottom": 403,
+          "right": 361,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 6,
+          "text": "Previous week",
+          "x": 25,
+          "y": 501,
+          "w": 113,
+          "h": 44,
+          "bottom": 545,
+          "right": 138,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 7,
+          "text": "Next week",
+          "x": 237,
+          "y": 501,
+          "w": 88,
+          "h": 44,
+          "bottom": 545,
+          "right": 326,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 8,
+          "text": "22",
+          "x": 25,
+          "y": 557,
+          "w": 47,
+          "h": 53,
+          "bottom": 610,
+          "right": 72,
+          "font": "Arial 13.3333px 400 normal",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 9,
+          "text": "23",
+          "x": 74,
+          "y": 557,
+          "w": 47,
+          "h": 53,
+          "bottom": 610,
+          "right": 121,
+          "font": "Arial 13.3333px 400 normal",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 10,
+          "text": "24",
+          "x": 123,
+          "y": 557,
+          "w": 47,
+          "h": 53,
+          "bottom": 610,
+          "right": 170,
+          "font": "Arial 13.3333px 400 normal",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 11,
+          "text": "25",
+          "x": 172,
+          "y": 557,
+          "w": 47,
+          "h": 53,
+          "bottom": 610,
+          "right": 218,
+          "font": "Arial 13.3333px 400 normal",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 12,
+          "text": "26",
+          "x": 220,
+          "y": 557,
+          "w": 47,
+          "h": 53,
+          "bottom": 610,
+          "right": 267,
+          "font": "Arial 13.3333px 400 normal",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 13,
+          "text": "27",
+          "x": 269,
+          "y": 557,
+          "w": 47,
+          "h": 53,
+          "bottom": 610,
+          "right": 316,
+          "font": "Arial 13.3333px 400 normal",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 14,
+          "text": "28",
+          "x": 318,
+          "y": 557,
+          "w": 47,
+          "h": 53,
+          "bottom": 610,
+          "right": 365,
+          "font": "Arial 13.3333px 400 normal",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 15,
+          "text": "Previous day",
+          "x": 34,
+          "y": 683,
+          "w": 103,
+          "h": 44,
+          "bottom": 727,
+          "right": 137,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 16,
+          "text": "Next day",
+          "x": 145,
+          "y": 683,
+          "w": 78,
+          "h": 44,
+          "bottom": 727,
+          "right": 224,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 17,
+          "text": "Dec 26",
+          "x": 33,
+          "y": 895,
+          "w": 55,
+          "h": 50,
+          "bottom": 945,
+          "right": 88,
+          "font": "Source Sans 3 16px 700 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 18,
+          "text": "Turn off automatic checks",
+          "x": 29,
+          "y": 1242,
+          "w": 181,
+          "h": 44,
+          "bottom": 1286,
+          "right": 210,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 19,
+          "text": "OK",
+          "x": 218,
+          "y": 1242,
+          "w": 44,
+          "h": 44,
+          "bottom": 1286,
+          "right": 262,
+          "font": "Source Sans 3 14px 600 17.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 20,
+          "text": "Monthly cashflow\nHide",
+          "x": 37,
+          "y": 1817,
+          "w": 316,
+          "h": 44,
+          "bottom": 1861,
+          "right": 353,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 21,
+          "text": "Spending by category\nHide",
+          "x": 37,
+          "y": 2099,
+          "w": 316,
+          "h": 44,
+          "bottom": 2143,
+          "right": 353,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 22,
+          "text": "Holdings mix\nHide",
+          "x": 37,
+          "y": 2381,
+          "w": 316,
+          "h": 44,
+          "bottom": 2425,
+          "right": 353,
+          "font": "Source Sans 3 16px 600 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 23,
+          "text": "Apps",
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 158,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 24,
+          "text": "Add",
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 232,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 25,
+          "text": "Find",
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 307,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "button",
+          "i": 26,
+          "text": "Sections",
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 382,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 0,
+          "hidden": true,
+          "text": "Add"
+        },
+        {
+          "sel": "ui-button",
+          "i": 1,
+          "hidden": true,
+          "text": ""
+        },
+        {
+          "sel": "ui-button",
+          "i": 2,
+          "hidden": true,
+          "text": "Lock"
+        },
+        {
+          "sel": "ui-button",
+          "i": 3,
+          "text": "synthetic",
+          "x": 260,
+          "y": 4,
+          "w": 130,
+          "h": 44,
+          "bottom": 48,
+          "right": 390,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 4,
+          "text": "Refresh prices",
+          "x": 250,
+          "y": 359,
+          "w": 111,
+          "h": 44,
+          "bottom": 403,
+          "right": 361,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 5,
+          "text": "Previous week",
+          "x": 25,
+          "y": 501,
+          "w": 113,
+          "h": 44,
+          "bottom": 545,
+          "right": 138,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 6,
+          "text": "Next week",
+          "x": 237,
+          "y": 501,
+          "w": 88,
+          "h": 44,
+          "bottom": 545,
+          "right": 326,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 7,
+          "text": "Previous day",
+          "x": 34,
+          "y": 683,
+          "w": 103,
+          "h": 44,
+          "bottom": 727,
+          "right": 137,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 8,
+          "text": "Next day",
+          "x": 145,
+          "y": 683,
+          "w": 78,
+          "h": 44,
+          "bottom": 727,
+          "right": 224,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 9,
+          "text": "Turn off automatic checks",
+          "x": 29,
+          "y": 1242,
+          "w": 181,
+          "h": 44,
+          "bottom": 1286,
+          "right": 210,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "ui-button",
+          "i": 10,
+          "text": "OK",
+          "x": 218,
+          "y": 1242,
+          "w": 44,
+          "h": 44,
+          "bottom": 1286,
+          "right": 262,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 0,
+          "text": "Skip to content",
+          "x": 16,
+          "y": -82,
+          "w": 133,
+          "h": 60,
+          "bottom": -22,
+          "right": 149,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 1,
+          "text": "V",
+          "x": 16,
+          "y": 4,
+          "w": 44,
+          "h": 44,
+          "bottom": 48,
+          "right": 60,
+          "font": "Source Serif 4 19px 600 28.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 2,
+          "hidden": true,
+          "text": "Hub"
+        },
+        {
+          "sel": "a",
+          "i": 3,
+          "hidden": true,
+          "text": "Health"
+        },
+        {
+          "sel": "a",
+          "i": 4,
+          "hidden": true,
+          "text": "Finance"
+        },
+        {
+          "sel": "a",
+          "i": 5,
+          "hidden": true,
+          "text": "Travel"
+        },
+        {
+          "sel": "a",
+          "i": 6,
+          "hidden": true,
+          "text": "Media"
+        },
+        {
+          "sel": "a",
+          "i": 7,
+          "hidden": true,
+          "text": "Town"
+        },
+        {
+          "sel": "a",
+          "i": 8,
+          "hidden": true,
+          "text": "Pixels"
+        },
+        {
+          "sel": "a",
+          "i": 9,
+          "hidden": true,
+          "text": "Garage"
+        },
+        {
+          "sel": "a",
+          "i": 10,
+          "hidden": true,
+          "text": "Settings"
+        },
+        {
+          "sel": "a",
+          "i": 11,
+          "text": "Home",
+          "x": 16,
+          "y": 60,
+          "w": 76,
+          "h": 44,
+          "bottom": 104,
+          "right": 92,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 12,
+          "text": "Accounts",
+          "x": 92,
+          "y": 60,
+          "w": 98,
+          "h": 44,
+          "bottom": 104,
+          "right": 190,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 13,
+          "text": "Holdings",
+          "x": 190,
+          "y": 60,
+          "w": 97,
+          "h": 44,
+          "bottom": 104,
+          "right": 287,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 14,
+          "text": "Activity",
+          "x": 287,
+          "y": 60,
+          "w": 87,
+          "h": 44,
+          "bottom": 104,
+          "right": 374,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 15,
+          "text": "Calendar",
+          "x": 16,
+          "y": 104,
+          "w": 82,
+          "h": 44,
+          "bottom": 148,
+          "right": 98,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 16,
+          "text": "Bills",
+          "x": 98,
+          "y": 104,
+          "w": 61,
+          "h": 44,
+          "bottom": 148,
+          "right": 159,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 17,
+          "text": "Pay",
+          "x": 159,
+          "y": 104,
+          "w": 61,
+          "h": 44,
+          "bottom": 148,
+          "right": 219,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 18,
+          "text": "Planning",
+          "x": 219,
+          "y": 104,
+          "w": 81,
+          "h": 44,
+          "bottom": 148,
+          "right": 300,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 19,
+          "text": "Imports",
+          "x": 300,
+          "y": 104,
+          "w": 74,
+          "h": 44,
+          "bottom": 148,
+          "right": 374,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 20,
+          "text": "Net worth\n→\n$⁠0.00",
+          "x": 29,
+          "y": 221,
+          "w": 332,
+          "h": 53,
+          "bottom": 274,
+          "right": 361,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 21,
+          "hidden": true,
+          "text": "Add a transaction"
+        },
+        {
+          "sel": "a",
+          "i": 22,
+          "text": "Close month",
+          "x": 240,
+          "y": 425,
+          "w": 85,
+          "h": 44,
+          "bottom": 469,
+          "right": 325,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 23,
+          "text": "Open this range in Activity",
+          "x": 25,
+          "y": 1053,
+          "w": 174,
+          "h": 36,
+          "bottom": 1089,
+          "right": 199,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 24,
+          "text": "Add a balance\n→",
+          "x": 16,
+          "y": 1410,
+          "w": 358,
+          "h": 44,
+          "bottom": 1454,
+          "right": 374,
+          "font": "Source Sans 3 14px 600 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 25,
+          "text": "Add holdings\n→",
+          "x": 16,
+          "y": 1490,
+          "w": 358,
+          "h": 44,
+          "bottom": 1534,
+          "right": 374,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 26,
+          "text": "Import card activity\n→",
+          "x": 16,
+          "y": 1571,
+          "w": 358,
+          "h": 44,
+          "bottom": 1615,
+          "right": 374,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 27,
+          "text": "Add pay and bills\n→",
+          "x": 16,
+          "y": 1651,
+          "w": 358,
+          "h": 44,
+          "bottom": 1695,
+          "right": 374,
+          "font": "Source Sans 3 14px 400 21px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 28,
+          "text": "Hub",
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "bottom": 844,
+          "right": 83,
+          "font": "Source Sans 3 13px 600 19.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        }
+      ]
+    },
+    "travel-geom-1280": {
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": null,
+      "url": "/travel",
+      "h1": "Trips",
+      "items": [
+        {
+          "sel": "h1",
+          "i": 0,
+          "text": "Trips",
+          "x": 40,
+          "y": 126,
+          "w": 54,
+          "h": 32,
+          "bottom": 158,
+          "right": 94,
+          "font": "Source Sans 3 26px 650 32px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 0,
+          "text": "Skip to content",
+          "x": 40,
+          "y": -82,
+          "w": 133,
+          "h": 60,
+          "bottom": -22,
+          "right": 173,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 1,
+          "text": "V",
+          "x": 40,
+          "y": 6,
+          "w": 44,
+          "h": 44,
+          "bottom": 50,
+          "right": 84,
+          "font": "Source Serif 4 19px 600 28.5px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 2,
+          "text": "Hub",
+          "x": 96,
+          "y": 6,
+          "w": 52,
+          "h": 44,
+          "bottom": 50,
+          "right": 148,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 3,
+          "text": "Health",
+          "x": 148,
+          "y": 6,
+          "w": 68,
+          "h": 44,
+          "bottom": 50,
+          "right": 216,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 4,
+          "text": "Finance",
+          "x": 216,
+          "y": 6,
+          "w": 76,
+          "h": 44,
+          "bottom": 50,
+          "right": 293,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 5,
+          "text": "Travel",
+          "x": 293,
+          "y": 6,
+          "w": 65,
+          "h": 44,
+          "bottom": 50,
+          "right": 357,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 6,
+          "text": "Media",
+          "x": 357,
+          "y": 6,
+          "w": 64,
+          "h": 44,
+          "bottom": 50,
+          "right": 422,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 7,
+          "text": "Town",
+          "x": 422,
+          "y": 6,
+          "w": 60,
+          "h": 44,
+          "bottom": 50,
+          "right": 482,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 8,
+          "text": "Pixels",
+          "x": 482,
+          "y": 6,
+          "w": 63,
+          "h": 44,
+          "bottom": 50,
+          "right": 545,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 9,
+          "text": "Garage",
+          "x": 545,
+          "y": 6,
+          "w": 71,
+          "h": 44,
+          "bottom": 50,
+          "right": 616,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 10,
+          "text": "Settings",
+          "x": 616,
+          "y": 6,
+          "w": 78,
+          "h": 44,
+          "bottom": 50,
+          "right": 694,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 11,
+          "text": "Trips",
+          "x": 40,
+          "y": 64,
+          "w": 54,
+          "h": 44,
+          "bottom": 108,
+          "right": 94,
+          "font": "Source Sans 3 14px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 12,
+          "text": "Terminal",
+          "x": 94,
+          "y": 64,
+          "w": 77,
+          "h": 44,
+          "bottom": 108,
+          "right": 171,
+          "font": "Source Sans 3 14px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 13,
+          "text": "Memories",
+          "x": 171,
+          "y": 64,
+          "w": 83,
+          "h": 44,
+          "bottom": 108,
+          "right": 254,
+          "font": "Source Sans 3 14px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 14,
+          "text": "Calendar",
+          "x": 254,
+          "y": 64,
+          "w": 78,
+          "h": 44,
+          "bottom": 108,
+          "right": 333,
+          "font": "Source Sans 3 14px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 15,
+          "text": "PTO",
+          "x": 333,
+          "y": 64,
+          "w": 49,
+          "h": 44,
+          "bottom": 108,
+          "right": 381,
+          "font": "Source Sans 3 14px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 16,
+          "text": "Plan a trip",
+          "x": 1136,
+          "y": 126,
+          "w": 104,
+          "h": 44,
+          "bottom": 170,
+          "right": 1240,
+          "font": "Source Sans 3 16px 600 20px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 17,
+          "text": "Apr 15 – 20, 2026\nNo destination saved.\nPast\n255 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →",
+          "x": 40,
+          "y": 264,
+          "w": 1200,
+          "h": 101,
+          "bottom": 366,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 18,
+          "text": "Jun 29 – Jul 4, 2026\nNo destination saved.\nPast\n180 days ago\nSynthetic journey 17\n\nPTO off\n\nOpen this trip →",
+          "x": 40,
+          "y": 366,
+          "w": 1200,
+          "h": 101,
+          "bottom": 467,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 19,
+          "text": "Oct 12 – 20, 2026\nNo destination saved.\nPast\n75 days ago\nSynthetic overlap or planned 0\n\nPTO off\n\nOpen this trip →",
+          "x": 40,
+          "y": 467,
+          "w": 1200,
+          "h": 101,
+          "bottom": 569,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 20,
+          "text": "Oct 15 – 18, 2026\nNo destination saved.\nPast\n72 days ago\nSynthetic overlap or planned 1\n\nPTO off\n\nOpen this trip →",
+          "x": 40,
+          "y": 569,
+          "w": 1200,
+          "h": 101,
+          "bottom": 670,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 21,
+          "text": "Nov 5 – 10, 2026\nNo destination saved.\nPast\n51 days ago\nSynthetic overlap or planned 2\n\nPTO off\n\nOpen this trip →",
+          "x": 40,
+          "y": 670,
+          "w": 1200,
+          "h": 101,
+          "bottom": 772,
+          "right": 1240,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 22,
+          "text": "Set up PTO",
+          "x": 40,
+          "y": 832,
+          "w": 73,
+          "h": 44,
+          "bottom": 876,
+          "right": 113,
+          "font": "Source Sans 3 16px 400 24px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        },
+        {
+          "sel": "a",
+          "i": 23,
+          "hidden": true,
+          "text": "Hub"
+        }
+      ]
+    },
+    "media-now-1280": {
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": null,
+      "url": "/media",
+      "h1": "Now",
+      "items": [
+        {
+          "sel": "h1",
+          "i": 0,
+          "text": "Now",
+          "x": 40,
+          "y": 142,
+          "w": 50,
+          "h": 32,
+          "bottom": 174,
+          "right": 90,
+          "font": "Source Sans 3 26px 650 32px",
+          "shearedFrame": false,
+          "shearedDock": false,
+          "offRight": false
+        }
+      ]
+    }
+  },
+  "exercises": {
+    "financeReady": true,
+    "hubOpenPixels": {
+      "href": "/pixels/day?date=2026-10-28",
+      "text": "Open in Pixels"
+    },
+    "hubCut": {
+      "cut": {
+        "x": 583,
+        "y": 270,
+        "w": 10,
+        "h": 11
+      },
+      "today": {
+        "text": "29 Thu",
+        "x": 513,
+        "y": 229,
+        "w": 150
+      },
+      "shore": {
+        "w": 20,
+        "h": 20,
+        "y": 18
+      }
+    },
+    "hubFirstPaint390": [
+      {
+        "t": 2,
+        "h1": "Thursday, October 29",
+        "checking": false
+      }
+    ],
+    "finance390Inspector": {
+      "dockTop": 787,
+      "hits": [
+        {
+          "label": "Previous day",
+          "y": 683,
+          "bottom": 727,
+          "shearedDock": false
+        },
+        {
+          "label": "Next day",
+          "y": 683,
+          "bottom": 727,
+          "shearedDock": false
+        },
+        {
+          "label": "No posted rows on this day.",
+          "y": 727,
+          "bottom": 745,
+          "shearedDock": false
+        },
+        {
+          "label": "Previous week",
+          "y": 501,
+          "bottom": 545,
+          "shearedDock": false
+        },
+        {
+          "label": "Next week",
+          "y": 501,
+          "bottom": 545,
+          "shearedDock": false
+        },
+        {
+          "label": "Dec 26",
+          "y": 658,
+          "bottom": 679,
+          "shearedDock": false
+        }
+      ]
+    },
+    "financeFromThrough": {
+      "inputs": [
+        {
+          "type": "date",
+          "value": "2026-12-01",
+          "id": "",
+          "aria": null
+        },
+        {
+          "type": "date",
+          "value": "2026-12-31",
+          "id": "",
+          "aria": null
+        }
+      ],
+      "labels": [
+        "From",
+        "Through"
+      ],
+      "snippet": "From\nThrough\nOpen this range in Activity\n\nSpending rose $⁠0.00 vs Nov 1–26.\n\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 26\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatica"
+    },
+    "travelCards1280": [
+      {
+        "text": "Apr 15 – 20, 2026\nNo destination saved.\nPast\n255 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →",
+        "y": 264,
+        "bottom": 366,
+        "sheared": false
+      },
+      {
+        "text": "Jun 29 – Jul 4, 2026\nNo destination saved.\nPast\n180 days ago\nSynthetic journey 17\n\nPTO off\n\nOpen this trip →",
+        "y": 366,
+        "bottom": 467,
+        "sheared": false
+      },
+      {
+        "text": "Oct 12 – 20, 2026\nNo destination saved.\nPast\n75 days ago\nSynthetic overlap or planned 0\n\nPTO off\n\nOpen this trip →",
+        "y": 467,
+        "bottom": 569,
+        "sheared": false
+      },
+      {
+        "text": "Oct 15 – 18, 2026\nNo destination saved.\nPast\n72 days ago\nSynthetic overlap or planned 1\n\nPTO off\n\nOpen this trip →",
+        "y": 569,
+        "bottom": 670,
+        "sheared": false
+      },
+      {
+        "text": "Nov 5 – 10, 2026\nNo destination saved.\nPast\n51 days ago\nSynthetic overlap or planned 2\n\nPTO off\n\nOpen this trip →",
+        "y": 670,
+        "bottom": 772,
+        "sheared": false
+      }
+    ],
+    "travelCards390": {
+      "dockTop": 787,
+      "cards": [
+        {
+          "text": "Oct 12 – 20, 2026\nNo destination saved.\nPast\n75 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination s",
+          "y": 264,
+          "bottom": 648,
+          "shearedDock": false
+        },
+        {
+          "text": "Oct 12 – 20, 2026\nNo destination saved.\nPast\n75 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →",
+          "y": 264,
+          "bottom": 456,
+          "shearedDock": false
+        },
+        {
+          "text": "Nov 5 – 10, 2026\nNo destination saved.\nPast\n51 days ago\nSynthetic overlap or planned 2\n\nOpen this trip →",
+          "y": 456,
+          "bottom": 648,
+          "shearedDock": false
+        }
+      ]
+    },
+    "planOpen1280": {
+      "fields": [
+        {
+          "type": "text",
+          "id": "city-0",
+          "name": "city-0",
+          "value": "",
+          "aria": null,
+          "y": 436,
+          "bottom": 486
+        },
+        {
+          "type": "date",
+          "id": "ui-field-2",
+          "name": "start",
+          "value": "",
+          "aria": null,
+          "y": 567,
+          "bottom": 619
+        },
+        {
+          "type": "date",
+          "id": "ui-field-3",
+          "name": "end",
+          "value": "",
+          "aria": null,
+          "y": 567,
+          "bottom": 619
+        },
+        {
+          "type": "text",
+          "id": "ui-field-4",
+          "name": "title",
+          "value": "",
+          "aria": null,
+          "y": 816,
+          "bottom": 866
+        },
+        {
+          "type": "checkbox",
+          "id": "",
+          "name": "pto",
+          "value": "on",
+          "aria": null,
+          "y": 819,
+          "bottom": 837
+        }
+      ],
+      "resolved": false,
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel"
+    },
+    "planFilled1280": {
+      "snippets": [
+        "Oct 29",
+        "Nov 2",
+        "Oct 29 – Nov 2 · 4 nights",
+        "Lisbon",
+        "Oct 29",
+        "Nov 2"
+      ],
+      "dates": [
+        {
+          "type": "text",
+          "value": "Lisbon",
+          "aria": null
+        },
+        {
+          "type": "date",
+          "value": "2026-10-29",
+          "aria": null
+        },
+        {
+          "type": "date",
+          "value": "2026-11-02",
+          "aria": null
+        },
+        {
+          "type": "date",
+          "value": "",
+          "aria": null
+        },
+        {
+          "type": "text",
+          "value": "",
+          "aria": null
+        },
+        {
+          "type": "checkbox",
+          "value": "on",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "1",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0.5",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "1",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0.5",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "1",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0.5",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "1",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0.5",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "1",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0.5",
+          "aria": null
+        },
+        {
+          "type": "radio",
+          "value": "0",
+          "aria": null
+        }
+      ],
+      "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nThu, Oct 29\n\nReturn date\n(required)\n\nMon, Nov 2\n\nOct 29 – Nov 2 · 4 nights\n\nAdd destination\n\nTrip: Lisbon\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\nThu, Oct 29\nFull\nHalf\nNone\nFri, Oct 30\nFull\nHalf\nNone\nSat, Oct 31\nWEEKEND\nFull\nHalf\nNone\nSun, Nov 1\nWEEKEND\nFull\nHalf\nNone\nMon, Nov 2\nFull\nHalf\nNone\n\n3 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel"
+    },
+    "planOpen390": {
+      "dockTop": 787,
+      "fields": [
+        {
+          "text": "Travel",
+          "y": 4,
+          "bottom": 48,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "synthetic",
+          "y": 4,
+          "bottom": 48,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "synthetic",
+          "y": 4,
+          "bottom": 48,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Flight/date",
+          "y": 246,
+          "bottom": 290,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Calendar booking",
+          "y": 246,
+          "bottom": 290,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Manual",
+          "y": 246,
+          "bottom": 290,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Destination city",
+          "y": 396,
+          "bottom": 416,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "city-0",
+          "y": 436,
+          "bottom": 486,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Departure date",
+          "y": 527,
+          "bottom": 547,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "ui-field-2",
+          "y": 567,
+          "bottom": 619,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Return date",
+          "y": 659,
+          "bottom": 679,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "ui-field-3",
+          "y": 699,
+          "bottom": 751,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Save trip",
+          "y": 736,
+          "bottom": 780,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Save trip",
+          "y": 736,
+          "bottom": 780,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Save draft",
+          "y": 736,
+          "bottom": 780,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Save draft",
+          "y": 736,
+          "bottom": 780,
+          "shearedDock": false,
+          "underDock": false
+        },
+        {
+          "text": "Apps",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false,
+          "underDock": true
+        },
+        {
+          "text": "Add",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false,
+          "underDock": true
+        },
+        {
+          "text": "Find",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false,
+          "underDock": true
+        },
+        {
+          "text": "Sections",
+          "y": 788,
+          "bottom": 844,
+          "shearedDock": false,
+          "underDock": true
+        }
+      ],
+      "snippet": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nHub\nApps\nAdd\nFind\nSections"
+    },
+    "planFilled390": {
+      "snippets": [
+        "Oct 29",
+        "Nov 2",
+        "Oct 29 – Nov 2 · 4 nights",
+        "Oct 29",
+        "Nov 2"
+      ],
+      "body": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nThu, Oct 29\n\nReturn date\n(required)\n\nMon, Nov 2\n\nOct 29 – Nov 2 · 4 nights\n\nAdd destination\n\nTrip: Lisbon\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\nThu, Oct 29\nFull\nHalf\nNone\nFri, Oct 30\nFull\nHalf\nNone\nSat, Oct 31\nWEEKEND\nFull\nHalf\nNone\nSun, Nov 1\nWEEKEND\nFull\nHalf\nNone\nMon, Nov 2\nFull\nHalf\nNone\n\n3 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nCancel\nSave trip"
+    },
+    "mediaNow1280": {
+      "h1": {
+        "text": "Now",
+        "cls": "ui-page-header__title",
+        "box": {
+          "w": 50,
+          "h": 32,
+          "y": 142
+        },
+        "clip": "auto"
+      },
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nNow\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit",
+      "covers": 0
+    },
+    "mediaLibrary1280": {
+      "h1": {
+        "text": "Library",
+        "cls": "ui-page-header__title",
+        "clip": "auto",
+        "h": 32
+      },
+      "rows": [
+        {
+          "text": "S\nSynthetic book 179",
+          "href": "/media/item/180",
+          "y": 454,
+          "bottom": 538,
+          "sheared": false
+        },
+        {
+          "text": "Synthetic book 179",
+          "href": "/media/item/180",
+          "y": 479,
+          "bottom": 523,
+          "sheared": false
+        },
+        {
+          "text": "S\nSynthetic book 178",
+          "href": "/media/item/179",
+          "y": 572,
+          "bottom": 656,
+          "sheared": false
+        },
+        {
+          "text": "Synthetic book 178",
+          "href": "/media/item/179",
+          "y": 597,
+          "bottom": 641,
+          "sheared": false
+        },
+        {
+          "text": "S\nSynthetic book 177",
+          "href": "/media/item/178",
+          "y": 690,
+          "bottom": 774,
+          "sheared": false
+        },
+        {
+          "text": "Synthetic book 177",
+          "href": "/media/item/178",
+          "y": 716,
+          "bottom": 760,
+          "sheared": false
+        },
+        {
+          "text": "S\nSynthetic book 176",
+          "href": "/media/item/177",
+          "y": 809,
+          "bottom": 893,
+          "sheared": false
+        },
+        {
+          "text": "Synthetic book 176",
+          "href": "/media/item/177",
+          "y": 834,
+          "bottom": 878,
+          "sheared": false
+        },
+        {
+          "text": "S\nSynthetic book 175",
+          "href": "/media/item/176",
+          "y": 927,
+          "bottom": 1011,
+          "sheared": false
+        },
+        {
+          "text": "Synthetic book 175",
+          "href": "/media/item/176",
+          "y": 952,
+          "bottom": 996,
+          "sheared": false
+        },
+        {
+          "text": "S\nSynthetic book 174",
+          "href": "/media/item/175",
+          "y": 1045,
+          "bottom": 1129,
+          "sheared": false
+        },
+        {
+          "text": "Synthetic book 174",
+          "href": "/media/item/175",
+          "y": 1070,
+          "bottom": 1114,
+          "sheared": false
+        }
+      ],
+      "lastVisible": {
+        "text": "Synthetic book 177",
+        "href": "/media/item/178",
+        "y": 716,
+        "bottom": 760,
+        "sheared": false
+      },
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSy"
+    },
+    "mediaRating1280": {
+      "href": "/media/item/180",
+      "radios": [
+        {
+          "text": "0",
+          "aria": "0 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "0.5",
+          "aria": "0.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "1",
+          "aria": "1 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "1.5",
+          "aria": "1.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "2",
+          "aria": "2 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "2.5",
+          "aria": "2.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "3",
+          "aria": "3 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "3.5",
+          "aria": "3.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "4",
+          "aria": "4 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "4.5",
+          "aria": "4.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "5",
+          "aria": "5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "5.5",
+          "aria": "5.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "6",
+          "aria": "6 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "6.5",
+          "aria": "6.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "7",
+          "aria": "7 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "7.5",
+          "aria": "7.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "8",
+          "aria": "8 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "8.5",
+          "aria": "8.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "9",
+          "aria": "9 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "9.5",
+          "aria": "9.5 out of 10",
+          "value": "",
+          "checked": "false"
+        },
+        {
+          "text": "10",
+          "aria": "10 out of 10",
+          "value": "",
+          "checked": "false"
+        }
+      ],
+      "nums": [
+        {
+          "step": "any",
+          "min": "0",
+          "max": "",
+          "value": ""
+        }
+      ],
+      "save": [
+        {
+          "text": "Save changes",
+          "y": 341,
+          "bottom": 385
+        },
+        {
+          "text": "Save changes",
+          "y": 341,
+          "bottom": 385
+        }
+      ],
+      "ratingBlock": "Rating\n\n0\n0.5\n1\n1.5\n2\n2.5\n3\n3.5\n4\n4.5\n5\n5.5\n6\n6.5\n7\n7.5\n8\n8.5\n9\n9.5\n10\nClear rating\nProgress\n\nUnit\nNo unit\nPages\nPercent\nHours\n\nNote (optional)\n\nSave changes\nState\nWant to read\nAnticipating\nReading\nRead\nPaused\nDropped\n\nTags\n\nPress Enter to add a tag. Backspace removes the last one.\n\nAnticipation\nFavorite\nRemove from library",
+      "hasHalf": true
+    },
+    "mediaHalfClick": {
+      "clicked": true,
+      "checked": "true"
+    },
+    "mediaLibrary390": {
+      "dockTop": 787,
+      "rows": [
+        {
+          "text": "S\nSynthetic book 179",
+          "y": 452,
+          "bottom": 536,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 179",
+          "y": 477,
+          "bottom": 521,
+          "shearedDock": false
+        },
+        {
+          "text": "S\nSynthetic book 178",
+          "y": 570,
+          "bottom": 654,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 178",
+          "y": 595,
+          "bottom": 639,
+          "shearedDock": false
+        },
+        {
+          "text": "S\nSynthetic book 177",
+          "y": 688,
+          "bottom": 772,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 177",
+          "y": 714,
+          "bottom": 758,
+          "shearedDock": false
+        },
+        {
+          "text": "S\nSynthetic book 176",
+          "y": 807,
+          "bottom": 891,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 176",
+          "y": 832,
+          "bottom": 876,
+          "shearedDock": false
+        },
+        {
+          "text": "S\nSynthetic book 175",
+          "y": 925,
+          "bottom": 1009,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 175",
+          "y": 950,
+          "bottom": 994,
+          "shearedDock": false
+        },
+        {
+          "text": "S\nSynthetic book 174",
+          "y": 1043,
+          "bottom": 1127,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 174",
+          "y": 1068,
+          "bottom": 1112,
+          "shearedDock": false
+        }
+      ]
+    },
+    "mediaRating390": {
+      "dockTop": 787,
+      "radios": [
+        {
+          "aria": "0 out of 10",
+          "y": 447,
+          "bottom": 491,
+          "shearedDock": false
+        },
+        {
+          "aria": "0.5 out of 10",
+          "y": 447,
+          "bottom": 491,
+          "shearedDock": false
+        },
+        {
+          "aria": "1 out of 10",
+          "y": 447,
+          "bottom": 491,
+          "shearedDock": false
+        },
+        {
+          "aria": "1.5 out of 10",
+          "y": 447,
+          "bottom": 491,
+          "shearedDock": false
+        },
+        {
+          "aria": "2 out of 10",
+          "y": 447,
+          "bottom": 491,
+          "shearedDock": false
+        },
+        {
+          "aria": "2.5 out of 10",
+          "y": 447,
+          "bottom": 491,
+          "shearedDock": false
+        },
+        {
+          "aria": "3 out of 10",
+          "y": 495,
+          "bottom": 539,
+          "shearedDock": false
+        },
+        {
+          "aria": "3.5 out of 10",
+          "y": 495,
+          "bottom": 539,
+          "shearedDock": false
+        },
+        {
+          "aria": "4 out of 10",
+          "y": 495,
+          "bottom": 539,
+          "shearedDock": false
+        },
+        {
+          "aria": "4.5 out of 10",
+          "y": 495,
+          "bottom": 539,
+          "shearedDock": false
+        },
+        {
+          "aria": "5 out of 10",
+          "y": 495,
+          "bottom": 539,
+          "shearedDock": false
+        },
+        {
+          "aria": "5.5 out of 10",
+          "y": 495,
+          "bottom": 539,
+          "shearedDock": false
+        },
+        {
+          "aria": "6 out of 10",
+          "y": 543,
+          "bottom": 587,
+          "shearedDock": false
+        },
+        {
+          "aria": "6.5 out of 10",
+          "y": 543,
+          "bottom": 587,
+          "shearedDock": false
+        },
+        {
+          "aria": "7 out of 10",
+          "y": 543,
+          "bottom": 587,
+          "shearedDock": false
+        },
+        {
+          "aria": "7.5 out of 10",
+          "y": 543,
+          "bottom": 587,
+          "shearedDock": false
+        },
+        {
+          "aria": "8 out of 10",
+          "y": 543,
+          "bottom": 587,
+          "shearedDock": false
+        },
+        {
+          "aria": "8.5 out of 10",
+          "y": 543,
+          "bottom": 587,
+          "shearedDock": false
+        },
+        {
+          "aria": "9 out of 10",
+          "y": 591,
+          "bottom": 635,
+          "shearedDock": false
+        },
+        {
+          "aria": "9.5 out of 10",
+          "y": 591,
+          "bottom": 635,
+          "shearedDock": false
+        },
+        {
+          "aria": "10 out of 10",
+          "y": 591,
+          "bottom": 635,
+          "shearedDock": false
+        }
+      ],
+      "save": [
+        {
+          "text": "Save changes",
+          "y": 368,
+          "bottom": 412,
+          "shearedDock": false
+        },
+        {
+          "text": "Save changes",
+          "y": 368,
+          "bottom": 412,
+          "shearedDock": false
+        }
+      ],
+      "ratingBlock": "Rating\n\n0\n0.5\n1\n1.5\n2\n2.5\n3\n3.5\n4\n4.5\n5\n5.5\n6\n6.5\n7\n7.5\n8\n8.5\n9\n9.5\n10\nClear rating\nProgress\n\nUnit\nNo unit\nPages\nPercent\nHours\n\nNote (optional)\n\nSave changes\nUnsaved changes\nState\nWant to read\nAnticipating\nReading\nRead\nPaused\nDropped\n\nTags\n\nPress Enter to add a tag. Backspace removes the last one.\n\nAnticipation\nFavorite\nRemove from library\nHub\nApps\nAdd\nFind\nSections"
+    },
+    "town1280": {
+      "svgs": [
+        {
+          "w": 856,
+          "h": 300,
+          "y": 221,
+          "bottom": 521
+        },
+        {
+          "w": 132,
+          "h": 60,
+          "y": 238,
+          "bottom": 298
+        },
+        {
+          "w": 132,
+          "h": 60,
+          "y": 240,
+          "bottom": 300
+        },
+        {
+          "w": 135,
+          "h": 60,
+          "y": 235,
+          "bottom": 295
+        },
+        {
+          "w": 142,
+          "h": 60,
+          "y": 264,
+          "bottom": 324
+        },
+        {
+          "w": 130,
+          "h": 60,
+          "y": 309,
+          "bottom": 369
+        },
+        {
+          "w": 137,
+          "h": 60,
+          "y": 304,
+          "bottom": 364
+        },
+        {
+          "w": 130,
+          "h": 60,
+          "y": 342,
+          "bottom": 402
+        },
+        {
+          "w": 134,
+          "h": 60,
+          "y": 339,
+          "bottom": 399
+        },
+        {
+          "w": 130,
+          "h": 60,
+          "y": 336,
+          "bottom": 396
+        },
+        {
+          "w": 128,
+          "h": 60,
+          "y": 373,
+          "bottom": 433
+        },
+        {
+          "w": 128,
+          "h": 51,
+          "y": 446,
+          "bottom": 497
+        },
+        {
+          "w": 128,
+          "h": 51,
+          "y": 453,
+          "bottom": 504
+        },
+        {
+          "w": 128,
+          "h": 51,
+          "y": 446,
+          "bottom": 497
+        },
+        {
+          "w": 128,
+          "h": 51,
+          "y": 453,
+          "bottom": 504
+        },
+        {
+          "w": 128,
+          "h": 51,
+          "y": 446,
+          "bottom": 497
+        },
+        {
+          "w": 128,
+          "h": 51,
+          "y": 453,
+          "bottom": 504
+        }
+      ],
+      "sheared": [
+        {
+          "text": "Music bar\nArtists",
+          "y": 787,
+          "bottom": 832,
+          "sheared": true
+        },
+        {
+          "text": "Music bar\nArtists",
+          "y": 787,
+          "bottom": 832,
+          "sheared": true
+        },
+        {
+          "text": "Arcade\nGames",
+          "y": 787,
+          "bottom": 832,
+          "sheared": true
+        },
+        {
+          "text": "Arcade\nGames",
+          "y": 787,
+          "bottom": 832,
+          "sheared": true
+        }
+      ],
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n3-day streak\nCheck in\nSynthetic habit 1\nGarden\n5-day streak\nUndo\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 3-day streak\nSynthetic habit 1\nLv 5 · 5-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptiona"
+    },
+    "town390": {
+      "dockTop": 787,
+      "map": {
+        "w": 366,
+        "h": 176,
+        "y": 296
+      },
+      "sheared": [],
+      "snippet": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 0\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections"
+    },
+    "clinic1280": {
+      "h1": "Clinic",
+      "h1Font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif 26px 650 32px",
+      "dateValue": "2026-10-29",
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup",
+      "labels": [
+        {
+          "text": "Weight (lb)",
+          "gap": 12,
+          "labelBottom": 379,
+          "fieldTop": 391
+        },
+        {
+          "text": "Measured on",
+          "gap": 12,
+          "labelBottom": 493,
+          "fieldTop": 505
+        }
+      ]
+    },
+    "clinicWeight1280": {
+      "inputs": [
+        {
+          "type": "text",
+          "value": "",
+          "aria": null,
+          "id": "health-clinic-weight"
+        },
+        {
+          "type": "date",
+          "value": "2026-10-29",
+          "aria": null,
+          "id": "health-clinic-date"
+        },
+        {
+          "type": "date",
+          "value": "2026-10-29",
+          "aria": null,
+          "id": "health-measured-on"
+        },
+        {
+          "type": "text",
+          "value": "",
+          "aria": null,
+          "id": "health-weight"
+        }
+      ],
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nAdd weight\n\nSaved values stay in canonical units. This choice only changes how they are shown.\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nLogged on 2026-10-29\n\nWeight (lb)\n(required)\n\nSave\nCancel"
+    },
+    "loginLand": {
+      "url": "http://127.0.0.1:4210/auth/login",
+      "h1": "Sign in"
+    },
+    "loginTab1": {
+      "url": "http://127.0.0.1:4210/auth/login",
+      "tag": "A",
+      "text": "Skip to content",
+      "href": "#login-main",
+      "box": {
+        "x": 40,
+        "y": 8,
+        "w": 133,
+        "h": 60
+      }
+    },
+    "loginSkipEnter": {
+      "url": "http://127.0.0.1:4210/#login-main",
+      "hash": "#login-main",
+      "activeId": "",
+      "activeTag": "BODY",
+      "h1": "Vivek Panchagnula",
+      "body": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nSoftware Engineer · SpaceX · Aug 2025–Present\n\nVivek Panchagnula\n\nSoftware, infrastructure, and AI.\n\nEmail\nGitHub\n(opens in"
+    },
+    "loginTab390": {
+      "url": "http://127.0.0.1:4210/auth/login",
+      "text": "Skip to content",
+      "href": "#login-main"
+    }
+  },
+  "fatal": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: /^Cancel$/ }).first()\n    - locator resolved to <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--md ui-btn--secondary\">Cancel</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <app-health-entry-dialog _nghost-ng-c3594157668=\"\" _ngcontent-ng-c3118853868=\"\">…</app-health-entry-dialog> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <app-health-entry-dialog _nghost-ng-c3594157668=\"\" _ngcontent-ng-c3118853868=\"\">…</app-health-entry-dialog> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div role=\"presentation\" class=\"ui-dialog-backdrop\" _ngcontent-ng-c4002867915=\"\">…</div> from <app-health-entry-dialog _nghost-ng-c3594157668=\"\" _ngcontent-ng-c3118853868=\"\">…</app-health-entry-dialog> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n\n    at /tmp/strict-c-recapture.mjs:449:42"
+}

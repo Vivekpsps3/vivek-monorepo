@@ -48,6 +48,7 @@ test.describe('transaction delete undo (F21)', () => {
     await vault.open('/spending');
     await deleteSeeded(page);
     await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeVisible();
+    await page.mouse.move(0, 0);
     await page.clock.fastForward(9000);
     await expect(page.getByRole('button', { name: 'Undo', exact: true })).toHaveCount(0);
     await expect.poll(() => vault.data('transactions')).toHaveLength(0);

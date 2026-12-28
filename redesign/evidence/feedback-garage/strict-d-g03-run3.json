@@ -1,0 +1,48 @@
+{
+  "startedAt": "2026-12-27T04:09:17.725Z",
+  "rows": {
+    "wagonFacts": "Distance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nAcquired\n2024-06-15",
+    "archiveDateHint": {
+      "value": "2026-12-20",
+      "hint": "Sunday, Dec 20",
+      "archiveText": "Archive\n\nThese reminders will leave the active schedule. History stays in the book.\n\nTire rotation\nArchive date\n(required)\n\nSunday, Dec 20\n\nConfirm archive\nKeep active"
+    },
+    "latestVisit": "Latest visit Saturday, Dec 12 · Tire rotation",
+    "afterUndo": "Schedule\n\nTire rotation\n\nTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 180 mi past your target, 64 days remaining.\n\nSource reading Saturday, Dec 12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+    "hatchWritable": 1,
+    "endRegister": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nChoose a vehicle."
+  },
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-d-wagon-acquired-iso-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_gV8QORxjg8Ys5a1tcFOSDA",
+      "at": "2026-12-27T04:09:18.676Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-archive-date-civil-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "at": "2026-12-27T04:09:19.541Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-latest-visit-line-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog",
+      "at": "2026-12-27T04:09:21.095Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-end-hatch-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_h204_DMY-leo58VEflkIog&tab=schedule",
+      "at": "2026-12-27T04:09:22.346Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-d-end-register-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "at": "2026-12-27T04:09:22.688Z"
+    }
+  ],
+  "finishedAt": "2026-12-27T04:09:22.688Z"
+}

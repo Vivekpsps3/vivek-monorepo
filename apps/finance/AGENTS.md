@@ -8,7 +8,7 @@ Use the owning component or service.
 - [Recovery export](frontend/src/app/crypto/recovery-export.ts),
   [restore](frontend/src/app/crypto/recovery-restore.ts) and their
   [bundle codec](frontend/src/app/crypto/recovery-bundle.ts) own portable recovery;
-  membership comes from the server collection policy, never a second app list.
+  membership comes from server policy; Finance foreign names are Health plus Garage.
   Restore stages are temporary ciphertext; only atomic activation changes active
   records. Successful activation locks participating tabs before normal reload.
   [Lock service](frontend/src/app/core/finance-lock.service.ts) owns validated

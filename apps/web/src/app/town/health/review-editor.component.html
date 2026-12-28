@@ -9,17 +9,20 @@
       <ui-skeleton variant="lines" [lines]="3" />
     </div>
   } @else if (phase() === 'locked') {
-    <div class="gate" role="status">
+    <div class="gate" data-review-gate="locked" role="status">
+      <h2>Vault locked</h2>
       <p>Finance is locked. The review stays encrypted.</p>
-      <a class="btn btn-primary" routerLink="/finance/vault/unlock" [queryParams]="returnQuery()" [state]="unlockReturn()">Unlock</a>
+      <ui-button href="/finance/vault/unlock" [queryParams]="returnQuery()" [state]="unlockReturn()" label="Unlock" />
     </div>
   } @else if (phase() === 'setup') {
-    <div class="gate" role="status">
+    <div class="gate" data-review-gate="setup" role="status">
+      <h2>Vault setup</h2>
       <p>Set up Finance before this review can open.</p>
-      <a class="btn btn-primary" routerLink="/finance/vault/setup" [queryParams]="returnQuery()" [state]="unlockReturn()">Set up Finance</a>
+      <ui-button href="/finance/vault/setup" [queryParams]="returnQuery()" [state]="unlockReturn()" label="Set up Finance" />
     </div>
   } @else if (phase() === 'unavailable') {
-    <div class="gate" role="status">
+    <div class="gate" data-review-gate="unavailable" role="status">
+      <h2>Weekly review unavailable</h2>
       <p>This review is unavailable right now.</p>
       <ui-button variant="secondary" (clicked)="retry()">Retry</ui-button>
     </div>

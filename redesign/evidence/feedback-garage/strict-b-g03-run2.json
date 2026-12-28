@@ -1,0 +1,741 @@
+{
+  "startedAt": "2026-12-26T02:31:20.146Z",
+  "display": "",
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Remove this reading?"
+    }
+  ],
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-b-wagon-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:21.462Z"
+    },
+    {
+      "step": "wagonFirstPaint",
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 3,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "12,450 mi 2026-12-25 Edit Remove",
+        "top": 706,
+        "bottom": 775,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 69,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "12,450 mi 2026-12-25 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 718,
+        "bottom": 762,
+        "left": 198,
+        "right": 259.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 718,
+        "bottom": 762,
+        "left": 267.45,
+        "right": 357,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "millimetreText": false,
+      "at": "2026-12-26T02:31:21.463Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-wagon-last-reading-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:21.980Z"
+    },
+    {
+      "step": "wagonAfterScroll",
+      "scrollY": 3,
+      "innerHeight": 844,
+      "readingCount": 3,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "12,450 mi 2026-12-25 Edit Remove",
+        "top": 703,
+        "bottom": 772,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 69,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "12,450 mi 2026-12-25 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 715,
+        "bottom": 759,
+        "left": 198,
+        "right": 259.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 715,
+        "bottom": 759,
+        "left": 267.45,
+        "right": 357,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "millimetreText": false,
+      "at": "2026-12-26T02:31:21.981Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-wagon-edit-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:22.595Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Remove this reading?",
+      "at": "2026-12-26T02:31:23.072Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-wagon-remove-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:23.752Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-keyboard-probe-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:24.114Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-hatch-open-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:25.325Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-mixed-decrease-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:26.989Z"
+    },
+    {
+      "step": "mixedDecrease",
+      "formOpen": 1,
+      "errors": [
+        "Reading date (required)",
+        "Odometer (required)\n\nKilometres\n\n⚠ This reading is lower than 1 mi on 2026-08-31.",
+        "Unit (required)\nMiles\nKilometres"
+      ],
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-08-31\n\n1 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 1 mi.\n\nAdd reading\n\nStrict G03 hatch\n\nLast reading 1 mi on 2026-08-31. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date (required)\n\nOdometer (required)\n\nKilometres\n\n⚠ This reading is lower than 1 mi on 2026-08-31.\n\nChange the date\nCorrect the prior reading\nRecord a meter replacement\nUnit (required)\nMiles\nKilometres\n\nCancel\nSave reading\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n1 mi\n\n2026-08-31\n\nEdit\nRemove\nSchedule\n\nNo reminders yet. Intervals stay unset until you enter them.\n\nArchive\nArchive vehicle",
+      "at": "2026-12-26T02:31:26.989Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-mixed-increase-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:28.017Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-reminder-blank-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:29.148Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-reminder-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:29.823Z"
+    },
+    {
+      "step": "reminderPreview",
+      "notices": [
+        "Tire rotation: due 2027-02-28, at 42,000 mi, 5,000 mi remaining, 65 days remaining."
+      ],
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name (required)\n\nRepeat (required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due 2027-02-28, at 42,000 mi, 5,000 mi remaining, 65 days remaining.\n\nCancel\nSave reminder",
+      "at": "2026-12-26T02:31:29.823Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-reminder-saved-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:30.927Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-before-visit-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:32.020Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-visit-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:32.785Z"
+    },
+    {
+      "step": "visitPreview",
+      "defaultVisitDate": "2026-12-25",
+      "notices": [
+        "Tire rotation: due 2027-06-12, at 47,180 mi, 5,000 mi remaining, 169 days remaining."
+      ],
+      "formText": "Log service\n\nToday in this vehicle’s time zone is 2026-12-25. Choose the work that was done.\n\nVisit date (required)\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCustom work (optional)\n\nShop or DIY (required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nTire rotation: due 2027-06-12, at 47,180 mi, 5,000 mi remaining, 169 days remaining.\n\nCancel\nSave visit",
+      "at": "2026-12-26T02:31:32.785Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-after-visit-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:34.012Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-history-undo-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A&tab=history",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:34.369Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-after-undo-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A&tab=schedule",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:35.630Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-archive-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:36.336Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-archived-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:37.548Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-register-after-archive-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:38.005Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-restore-preview-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:38.904Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-restored-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:40.116Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-hatch-firstpaint-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:41.258Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-hatch-last-reading-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "title": "Garage",
+      "at": "2026-12-26T02:31:41.544Z"
+    }
+  ],
+  "rows": {
+    "wagonFirstPaint": {
+      "name": "Synthetic wagon",
+      "url": "http://127.0.0.1:4210/garage?v=gar_vIvxg0C-LpFRdDp-1zPFAw",
+      "firstPaint": {
+        "scrollY": 0,
+        "innerHeight": 844,
+        "readingCount": 3,
+        "readingValues": [
+          "12,453 mi",
+          "12,452 mi",
+          "12,450 mi"
+        ],
+        "dock": {
+          "text": "Hub Apps Add Find Sections",
+          "top": 787,
+          "bottom": 844,
+          "left": 0,
+          "right": 390,
+          "width": 390,
+          "height": 57,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitTag": "BUTTON",
+          "hitText": "Add"
+        },
+        "lastRow": {
+          "text": "12,450 mi 2026-12-25 Edit Remove",
+          "top": 706,
+          "bottom": 775,
+          "left": 33,
+          "right": 357,
+          "width": 324,
+          "height": 69,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitTag": "LI",
+          "hitText": "12,450 mi 2026-12-25 Edit Remove"
+        },
+        "edit": {
+          "text": "Edit",
+          "top": 718,
+          "bottom": 762,
+          "left": 198,
+          "right": 259.45,
+          "width": 61.45,
+          "height": 44,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitTag": "BUTTON",
+          "hitText": "Edit"
+        },
+        "remove": {
+          "text": "Remove",
+          "top": 718,
+          "bottom": 762,
+          "left": 267.45,
+          "right": 357,
+          "width": 89.55,
+          "height": 44,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitTag": "BUTTON",
+          "hitText": "Remove"
+        },
+        "lastRowClearsDock": true,
+        "editClearsDock": true,
+        "removeClearsDock": true,
+        "millimetreText": false
+      }
+    },
+    "wagonAfterScroll": {
+      "scrollY": 3,
+      "innerHeight": 844,
+      "readingCount": 3,
+      "readingValues": [
+        "12,453 mi",
+        "12,452 mi",
+        "12,450 mi"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "12,450 mi 2026-12-25 Edit Remove",
+        "top": 703,
+        "bottom": 772,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 69,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "12,450 mi 2026-12-25 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 715,
+        "bottom": 759,
+        "left": 198,
+        "right": 259.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 715,
+        "bottom": 759,
+        "left": 267.45,
+        "right": 357,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "millimetreText": false
+    },
+    "wagonEdit": {
+      "heading": [
+        "Odometer",
+        "Edit reading",
+        "Readings",
+        "Coming up",
+        "Schedule",
+        "Archive"
+      ],
+      "value": "12450",
+      "date": "2026-12-25"
+    },
+    "wagonRemove": {
+      "dialogs": [
+        {
+          "type": "confirm",
+          "message": "Remove this reading?"
+        }
+      ],
+      "stillHasRemove": 1
+    },
+    "millimetreUi": {
+      "mentions": false,
+      "snippets": []
+    },
+    "keyboardProbe": {
+      "visualViewportHeight": 844,
+      "innerHeight": 844,
+      "keyboardInset": "0px",
+      "active": "garage-reading-value",
+      "display": ""
+    },
+    "hatchAfterOneMile": {
+      "odometer": "Odometer\n\n2026-08-31\n\n1 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 1 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "readings": [
+        "1 mi"
+      ]
+    },
+    "mixedDecrease": {
+      "formOpen": 1,
+      "errors": [
+        "Reading date (required)",
+        "Odometer (required)\n\nKilometres\n\n⚠ This reading is lower than 1 mi on 2026-08-31.",
+        "Unit (required)\nMiles\nKilometres"
+      ],
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-08-31\n\n1 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 1 mi.\n\nAdd reading\n\nStrict G03 hatch\n\nLast reading 1 mi on 2026-08-31. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date (required)\n\nOdometer (required)\n\nKilometres\n\n⚠ This reading is lower than 1 mi on 2026-08-31.\n\nChange the date\nCorrect the prior reading\nRecord a meter replacement\nUnit (required)\nMiles\nKilometres\n\nCancel\nSave reading\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n1 mi\n\n2026-08-31\n\nEdit\nRemove\nSchedule\n\nNo reminders yet. Intervals stay unset until you enter them.\n\nArchive\nArchive vehicle"
+    },
+    "mixedIncrease": {
+      "odometer": "Odometer\n\n2026-09-01\n\n1.610 km\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 1 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "readings": [
+        "1.610 km\n\n2026-09-01\n\nEdit\nRemove",
+        "1 mi\n\n2026-08-31\n\nEdit\nRemove"
+      ],
+      "formOpen": 0
+    },
+    "beforeReminder": {
+      "odometer": "Odometer\n\n2026-12-12\n\n37,000 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 37,000 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "readings": [
+        "37,000 mi",
+        "1.610 km",
+        "1 mi"
+      ],
+      "schedule": "Schedule\n\nNo reminders yet. Intervals stay unset until you enter them.\n\nAdd reminder"
+    },
+    "blankReminder": {
+      "name": "",
+      "months": "",
+      "distance": "",
+      "baselineOn": "",
+      "baselineValue": "",
+      "firstOn": "",
+      "firstValue": "",
+      "preview": [],
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name (required)\n\nRepeat (required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nCancel\nSave reminder"
+    },
+    "reminderPreview": {
+      "notices": [
+        "Tire rotation: due 2027-02-28, at 42,000 mi, 5,000 mi remaining, 65 days remaining."
+      ],
+      "formText": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name (required)\n\nRepeat (required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nTire rotation: due 2027-02-28, at 42,000 mi, 5,000 mi remaining, 65 days remaining.\n\nCancel\nSave reminder"
+    },
+    "afterReminderSave": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 5,000 mi remaining, 65 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+    "beforeVisit": {
+      "odometer": "Odometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder"
+    },
+    "visitPreview": {
+      "defaultVisitDate": "2026-12-25",
+      "notices": [
+        "Tire rotation: due 2027-06-12, at 47,180 mi, 5,000 mi remaining, 169 days remaining."
+      ],
+      "formText": "Log service\n\nToday in this vehicle’s time zone is 2026-12-25. Choose the work that was done.\n\nVisit date (required)\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCustom work (optional)\n\nShop or DIY (required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nTire rotation: due 2027-06-12, at 47,180 mi, 5,000 mi remaining, 169 days remaining.\n\nCancel\nSave visit"
+    },
+    "afterVisit": {
+      "odometer": "Odometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement",
+      "schedule": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-06-12, at 47,180 mi, 5,000 mi remaining, 169 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+      "vehicle": "VEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\n2026-12-12\n\nEdit\nRemove\n\n42,180 mi\n\n2026-12-12\n\nEdit\nRemove\n\n37,000 mi\n\n2026-12-12\n\nEdit\nRemove\n\n1.610 km\n\n2026-09-01\n\nEdit\nRemove\n\n1 mi\n\n2026-08-31\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-06-12, at 47,180 mi, 5,000 mi remaining, 169 days remaining.\n\nLatest visit 2026-12-12 · Tire rotation\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-06-12, at 47,180 mi, 5,000 mi remaining, 169 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle"
+    },
+    "historyBeforeUndo": {
+      "text": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nTire rotation\nReading\n\nFind in history (optional)\n\n2026-12-12\n\nService · Tire rotation\n\nRemove Tire rotation\nRemove visit\n\n2026-12-12\n\nReading · 42,180 mi\n\n2026-12-12\n\nReading · 42,180 mi\n\n2026-12-12\n\nReading · 37,000 mi\n\n2026-09-01\n\nReading · 1.610 km\n\n2026-08-31\n\nReading · 1 mi\n\nUndo last visit",
+      "undoVisible": 1
+    },
+    "afterUndoHistory": "History\nYear (optional)\nAll years\n2026\n\nKind (optional)\nAll records\nReadings\nService\n\nCategory (optional)\nAll categories\nReading\n\nFind in history (optional)\n\n2026-12-12\n\nReading · 42,180 mi\n\n2026-12-12\n\nReading · 37,000 mi\n\n2026-09-01\n\nReading · 1.610 km\n\n2026-08-31\n\nReading · 1 mi",
+    "scheduleAfterUndo": "Schedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder",
+    "archiveBefore": "Archive\nArchive vehicle",
+    "archivePreview": {
+      "text": "Archive\n\nThese reminders will leave the active schedule. History stays in the book.\n\nTire rotation\nConfirm archive\nKeep active",
+      "dateInputs": 0,
+      "allDateInputs": 0
+    },
+    "afterArchive": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on 2026-12-25. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\n2026-12-12\n\n37,000 mi\n\n2026-12-12\n\n1.610 km\n\n2026-09-01\n\n1 mi\n\n2026-08-31\n\nSchedule\n\nArchived vehicles leave the active schedule. History stays in the book.\n\nArchived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it (required)\n\nPermanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+      "editCount": 0,
+      "logService": 0,
+      "updateReading": 0
+    },
+    "registerAfterArchive": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,453 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,452 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 29,547 mi remaining, 65 days remaining.\n\nSource reading 2026-12-25.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle",
+    "restoreBefore": "Archived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it (required)\n\nPermanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+    "restorePreview": "Archived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nConfirm restore\nKeep archived\nType the vehicle name to remove it (required)\n\nPermanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+    "afterRestore": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\n\nNo readable vehicles are available. Unreadable books were kept.\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\n2026-12-12\n\nEdit\nRemove\n\n37,000 mi\n\n2026-12-12\n\nEdit\nRemove\n\n1.610 km\n\n2026-09-01\n\nEdit\nRemove\n\n1 mi\n\n2026-08-31\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle",
+      "logService": 1,
+      "updateReading": 1
+    },
+    "hatchFirstPaint": {
+      "scrollY": 0,
+      "innerHeight": 844,
+      "readingCount": 4,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi",
+        "1.610 km",
+        "1 mi"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "1 mi 2026-08-31 Edit Remove",
+        "top": 775,
+        "bottom": 844,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 69,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 787,
+        "bottom": 831,
+        "left": 198,
+        "right": 259.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 787,
+        "bottom": 831,
+        "left": 267.45,
+        "right": 357,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitTag": "BUTTON",
+        "hitText": "Sections"
+      },
+      "lastRowClearsDock": false,
+      "editClearsDock": false,
+      "removeClearsDock": false,
+      "millimetreText": false
+    },
+    "hatchAfterScroll": {
+      "scrollY": 72,
+      "innerHeight": 844,
+      "readingCount": 4,
+      "readingValues": [
+        "42,180 mi",
+        "37,000 mi",
+        "1.610 km",
+        "1 mi"
+      ],
+      "dock": {
+        "text": "Hub Apps Add Find Sections",
+        "top": 787,
+        "bottom": 844,
+        "left": 0,
+        "right": 390,
+        "width": 390,
+        "height": 57,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Add"
+      },
+      "lastRow": {
+        "text": "1 mi 2026-08-31 Edit Remove",
+        "top": 703,
+        "bottom": 772,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 69,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "LI",
+        "hitText": "1 mi 2026-08-31 Edit Remove"
+      },
+      "edit": {
+        "text": "Edit",
+        "top": 715,
+        "bottom": 759,
+        "left": 198,
+        "right": 259.45,
+        "width": 61.45,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Edit"
+      },
+      "remove": {
+        "text": "Remove",
+        "top": 715,
+        "bottom": 759,
+        "left": 267.45,
+        "right": 357,
+        "width": 89.55,
+        "height": 44,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitTag": "BUTTON",
+        "hitText": "Remove"
+      },
+      "lastRowClearsDock": true,
+      "editClearsDock": true,
+      "removeClearsDock": true,
+      "millimetreText": false
+    }
+  },
+  "finishedAt": "2026-12-26T02:31:41.547Z"
+}

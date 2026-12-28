@@ -1,0 +1,89 @@
+{
+  "theme": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "h1": "Thursday, October 29",
+  "cutCount": 1,
+  "name": "hub-390-dark",
+  "url": "http://127.0.0.1:4210/hub",
+  "vw": 390,
+  "vh": 844,
+  "dockTop": 787,
+  "townMap": [
+    {
+      "text": "",
+      "tag": "img",
+      "cls": "",
+      "top": 227,
+      "bottom": 291,
+      "left": 16,
+      "right": 374,
+      "w": 358,
+      "h": 64,
+      "overflow": "clip",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "src": "/hub/shoreline-night.svg"
+    }
+  ],
+  "covers": [],
+  "monthDays": [],
+  "yearGrid": null,
+  "scheduled": [
+    {
+      "text": "Up next Explore agenda Filter Travel Media No Travel or Media events in the next 14 days. Plan a trip Nothing scheduled through Friday",
+      "tag": "div",
+      "cls": "lead",
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "w": 0,
+      "h": 0,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "text": "Nothing scheduled through Friday",
+      "tag": "p",
+      "cls": "free-day",
+      "top": 769,
+      "bottom": 793,
+      "left": 16,
+      "right": 243,
+      "w": 227,
+      "h": 24,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "notesRow": [],
+  "username": null,
+  "pass": null,
+  "lastLibrary": [],
+  "rating": [],
+  "legend": [],
+  "cuts": [
+    {
+      "text": "",
+      "tag": "span",
+      "cls": "soundings-cut",
+      "top": 324,
+      "bottom": 335,
+      "left": 190,
+      "right": 200,
+      "w": 10,
+      "h": 11,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "parent": "29 Thu"
+    }
+  ],
+  "text": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Friday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account\nHub\nApps"
+}

@@ -1,7 +1,7 @@
 import { deflateSync, inflateSync, crc32 } from 'node:zlib';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { openUserMenu } from '../../../tests/e2e/user-menu.mjs';
+import { chooseColorTheme } from '../../../tests/e2e/user-menu.mjs';
 import { expect, test } from '../../../tests/e2e/fixtures';
 const tile = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==', 'base64');
 const tileUrl = 'https://tile.openstreetmap.org/**';
@@ -142,20 +142,14 @@ async function createTrip(request) {
 }
 
 async function chooseAppearance(page, theme) {
-  await (await openUserMenu(page)).getByRole('link', { name: 'Settings', exact: true }).click();
-  await page.getByRole('link', { name: 'Appearance', exact: true }).click();
-  const radio = page.locator(`input[name="color-theme"][value="${theme}"]`);
-  if (!(await radio.isChecked())) await radio.click();
-  await expect(radio).toBeChecked();
-  await page.goBack();
-  await page.goBack();
+  await chooseColorTheme(page, theme);
 }
 
 async function showMap(page) {
   const opener = page.getByRole('button', { name: 'Show map', exact: true });
   const map = page.getByRole('region', { name: 'Trip map', exact: true });
   // mapOpen is component state, so a reload returns to the closed map.
-  await expect(opener.or(map)).toBeVisible();
+  await expect(opener.or(map).or(page.getByRole('button', { name: 'Map', exact: true }))).toBeVisible();
   if (await opener.isVisible()) await opener.click();
   const canvas = map.locator('.map-canvas');
   await expect(map.getByRole('status')).toContainText('Map ready');
@@ -237,7 +231,9 @@ function readRing(element) {
 // Exercise keyboard modality directly; forced programmatic focus does not
 // consistently invalidate :focus-visible styles across Chromium versions.
 async function focusRing(page, element) {
-  await page.getByRole('button', { name: 'Hide map', exact: true }).focus();
+  const hide = page.getByRole('button', { name: 'Hide map', exact: true });
+  if (await hide.isVisible()) await hide.focus();
+  else await page.getByRole('button', { name: 'List', exact: true }).focus();
   for (let step = 0; step < 12; step += 1) {
     const ring = await readRing(element);
     if (ring.active) break;
@@ -262,16 +258,21 @@ test('map renders in the Appearance theme after returning to the trip', async ({
   const created = await request.post('/travel/api/trips', { data: { title: 'Theme map trip', start_date: '2026-11-01', end_date: '2026-11-04', stays: [{ city: 'Zero Island', arrive_on: '2026-11-01', leave_on: '2026-11-04', lat: 0, lng: 0 }] } });
   expect(created.ok(), await created.text()).toBeTruthy(); const trip = await created.json();
   await page.route('https://tile.openstreetmap.org/**', route => route.fulfill({ contentType: 'image/png', body: tile })); await page.goto('/travel/trips/' + trip.id);
-  await (await openUserMenu(page)).getByRole('link', { name: 'Settings', exact: true }).click(); await page.getByRole('link', { name: 'Appearance', exact: true }).click();
-  const radio = page.locator('input[name="color-theme"][value="dark"]');
-  if (!(await radio.isChecked())) await radio.click(); await expect(radio).toBeChecked();
-  await page.goBack(); await page.goBack(); await expect(page).toHaveURL(new RegExp(`/travel/trips/${trip.id}$`));
-  await page.getByRole('button', { name: 'Show map', exact: true }).click();
+  await chooseColorTheme(page, 'dark');
+  await expect(page).toHaveURL(new RegExp(`/travel/trips/${trip.id}$`));
+  const mapReady = page.getByRole('region', { name: 'Trip map', exact: true });
+  const show = page.getByRole('button', { name: 'Show map', exact: true });
+  const phoneMap = page.getByRole('button', { name: 'Map', exact: true });
+  await mapReady.or(show).or(phoneMap).first().waitFor();
+  if (await show.isVisible()) await show.click();
+  else if (!(await mapReady.isVisible())) {
+    await phoneMap.click();
+  }
   const map = page.getByRole('region', { name: 'Trip map', exact: true }); const canvas = map.locator('.map-canvas');
   await expect(map.getByRole('status')).toContainText('Map ready');
   expect(await page.locator('html').evaluate(node => [node.getAttribute('data-theme'), node.getAttribute('data-theme-choice')])).toEqual(['dark', 'dark']);
   await expect(canvas.locator('.leaflet-tile')).not.toHaveCount(0);
-  expect(await canvas.evaluate(node => { const pin = node.querySelector('.leaflet-interactive'); const tiles = node.querySelector('.leaflet-tile-pane'); return [node.isConnected, getComputedStyle(node).backgroundColor, tiles ? getComputedStyle(tiles).backgroundColor : '', pin ? getComputedStyle(pin).fill : '']; })).toEqual([true, 'rgb(29, 50, 61)', 'rgb(29, 50, 61)', 'rgb(145, 208, 195)']);
+  expect(await canvas.evaluate(node => { const pin = node.querySelector('.leaflet-interactive'); const tiles = node.querySelector('.leaflet-tile-pane'); return [node.isConnected, getComputedStyle(node).backgroundColor, tiles ? getComputedStyle(tiles).backgroundColor : '', pin ? getComputedStyle(pin).fill : '']; })).toEqual([true, 'rgb(32, 55, 70)', 'rgb(32, 55, 70)', 'rgb(155, 193, 255)']);
 });
 
 test('map keeps the light pin and does not filter tiles', async ({ page, request }) => {

@@ -1,0 +1,27 @@
+=== garage recheck after live book appeared 2026-12-28T01:33:57Z ===
+----- unauth garage_books -----
+HTTP/1.1 401 Unauthorized
+{"detail":"Login required"}
+----- session garage_books -----
+count 1
+id gar_RU0WdWgaCBDZ49VT1JPaIw schema 2 cipher_len 1648
+ plaintext Strict F wagon False
+ plaintext VIN False
+ plaintext plate False
+ plaintext 42,180 False
+ plaintext 42180 False
+ plaintext wagon False
+ json? False
+----- search Strict F wagon session -----
+{"q":"Strict F wagon","results":[],"truncated":false}
+----- search gar_RU0 session -----
+{"q":"gar_RU0","results":[],"truncated":false}
+----- 404 rescan -----
+'Garage' False
+'VIN' False
+'plate' False
+'gar_' False
+'garage_books' False
+'Strict F wagon' False
+'gar_RU0WdWgaCBDZ49VT1JPaIw' False
+'42,180' False

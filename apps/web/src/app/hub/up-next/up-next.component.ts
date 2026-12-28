@@ -10,8 +10,6 @@ import type { MediaHubSummary, TravelReminder, TravelSummary } from '../hub-deco
 import { rowDateLabel, shiftDay, upNextRows, type AgendaSource, type UpNextRow } from './up-next';
 import { browserTimeZone, isoDateInZone } from '@vivek/browser';
 
-const compactLimit = 3;
-
 @Component({
   selector: 'app-up-next',
   standalone: true,
@@ -26,6 +24,8 @@ export class UpNextComponent {
   unlockTarget = input('/hub');
   windowStart = input('');
   windowEnd = input('');
+  agendaDate = input('');
+  focusAgendaDate = input(false);
   selectedSources = input<readonly AgendaSource[]>(['travel', 'media']);
   windowChange = output<string>();
   sourcesChange = output<readonly AgendaSource[]>();
@@ -78,6 +78,7 @@ export class UpNextComponent {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly edits = new Subject<void>();
   private epoch = 0;
+  private focusedAgenda = '';
   readonly pending = new Map<number, { reminder: TravelReminder; before: boolean }>();
   readonly filters = signal<readonly AgendaSource[]>(['travel', 'media']);
   readonly skeleton = signal(false);
@@ -94,10 +95,16 @@ export class UpNextComponent {
     this.expanded() ? this.windowEnd() : undefined, this.expanded()).filter(row => this.filters().includes(row.source)));
   readonly groups = computed(() => {
     const rows = this.rows();
-    if (!this.expanded()) return rows.length ? [{ date: null, rows: rows.slice(0, compactLimit) }] : [];
+    if (!this.expanded()) return rows.length ? [{ date: null, rows }] : [];
     return [...new Set(rows.map(row => row.date))].sort().map(date => ({ date, rows: rows.filter(row => row.date === date) }));
   });
-  readonly moreSources = computed(() => new Set(this.rows().slice(compactLimit).map(row => row.source)));
+  readonly moreSources = computed(() => new Set(this.rows().map(row => row.source)));
+  readonly agendaLoading = computed(() => this.selected().some(source => source.state === 'loading' || source.pending));
+  readonly emptyAgendaDate = computed(() => {
+    const date = this.agendaDate();
+    return this.expanded() && this.focusAgendaDate() && date && !this.agendaLoading()
+      && !this.groups().some(group => group.date === date) ? date : '';
+  });
   readonly clearSources = computed(() => this.selected().filter(source =>
     (source.state === 'ready' || source.state === 'empty') && !source.pending
     && !this.rows().some(row => row.source === source.id)));
@@ -120,6 +127,16 @@ export class UpNextComponent {
 
   constructor() {
     effect(() => this.filters.set(this.selectedSources()));
+    effect(() => {
+      const date = this.agendaDate();
+      if (!this.expanded() || !this.focusAgendaDate() || !date || this.agendaLoading()) {
+        this.focusedAgenda = '';
+        return;
+      }
+      if (this.focusedAgenda === date) return;
+      this.focusedAgenda = date;
+      queueMicrotask(() => this.focusDate(date));
+    });
     // A reload, owner switch or disposal invalidates pending writes and any toast Undo closure.
     effect(() => {
       this.ownerId(); this.travel(); this.travelPending(); this.travelState();

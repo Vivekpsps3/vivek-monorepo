@@ -19,10 +19,18 @@ export const NETWORK_MESSAGE = "Can't reach Finance. Check your connection and t
   template: `
     <main class="page vault-page">
       <ui-page-header [title]="'Unlock your vault'" />
+      <svg class="vault-page__art" viewBox="0 0 160 72" aria-hidden="true">
+        <rect x="46" y="30" width="68" height="34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M58 30v-8a22 22 0 0 1 44 0v8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="80" cy="44" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M80 48.5v8" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="78" y="60" width="4" height="4" fill="var(--mark)"/>
+      </svg>
       <ui-card>
         @if (username) {
-          <p class="vault-unlock__who">Signed in as <strong>{{ username }}</strong>. <button type="button" class="vault-unlock__link" (click)="signOut()">Not you? Sign out</button></p>
+          <p class="vault-unlock__who">Signed in as <strong>{{ username }}</strong>. This session is still open. <button type="button" class="vault-unlock__link" (click)="signOut()">Not you? Sign out</button></p>
         }
+        <p class="vault-unlock__session">Finance is locked in this browser. The vault passphrase decrypts your records here. It does not start a new session.</p>
         @if (lockNotice) { <p class="vault-unlock__notice" role="status">{{ lockNotice }}</p> }
         <form (submit)="submit($event)" novalidate>
           <ui-input
@@ -41,7 +49,7 @@ export const NETWORK_MESSAGE = "Can't reach Finance. Check your connection and t
             <ui-button type="submit" [disabled]="busy">{{ busy ? (slow ? 'Unlocking… this can take a few seconds on a phone.' : 'Unlocking…') : 'Unlock' }}</ui-button>
           </div>
         </form>
-        <p class="vault-unlock__recovery">Forgot it? A lost passphrase can't be reset. Your encrypted data can't be recovered.</p>
+        <p class="vault-unlock__recovery">Forgot it? Nobody can reset a lost passphrase. Your encrypted data can't be recovered.</p>
       </ui-card>
     </main>
   `,

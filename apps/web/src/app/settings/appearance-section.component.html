@@ -1,65 +1,112 @@
 <h1>Appearance</h1>
-<ui-card title="Town appearance" [headingLevel]="2">
-  <div class="scene-panel" data-town-season>
-    @if (scene.owner() === null) {
-      <p>Sign in to save Town appearance on this device.</p>
-    } @else {
-      <div class="scene-choices">
-        <div class="season-choice">
-          <label for="town-season">Town season</label>
-          <select id="town-season" #seasonControl (change)="previewSeason(seasonControl.value)">
-            @for (choice of seasonChoices; track choice.value) {
-              <option [value]="choice.value" [selected]="scene.effective().season === choice.value">{{ choice.label }}</option>
-            }
-          </select>
+<div class="appearance-register">
+  <div class="appearance-editor">
+    <ui-card title="Town appearance" [headingLevel]="2">
+      <div class="scene-panel" data-town-season>
+        @if (scene.owner() === null) {
+          <p>Sign in to save Town appearance on this device.</p>
+        } @else {
+          <div class="scene-choices">
+            <div class="season-choice">
+              <label for="town-season">Town season</label>
+              <select id="town-season" #seasonControl (change)="previewSeason(seasonControl.value)">
+                @for (choice of seasonChoices; track choice.value) {
+                  <option [value]="choice.value" [selected]="scene.effective().season === choice.value">{{ choice.label }}</option>
+                }
+              </select>
+            </div>
+            <label class="theme-choice">
+              <input
+                type="checkbox"
+                name="town-sound"
+                [checked]="scene.effective().sound"
+                (change)="previewSoundFrom($event)" />
+              <span>Town sound</span>
+            </label>
+          </div>
+        }
+        <div class="scene-preview" aria-live="polite">
+          @if (scene.dirty()) {
+            <strong>Unsaved preview</strong>
+          }
+          <p data-season-preview>{{ scene.presentation().label }}</p>
         </div>
-        <label class="theme-choice">
-          <input
-            type="checkbox"
-            name="town-sound"
-            [checked]="scene.effective().sound"
-            (change)="previewSoundFrom($event)" />
-          <span>Town sound</span>
-        </label>
+        <p #savedNote tabindex="-1" role="status" [hidden]="!notice()">{{ notice() }}</p>
+        <p #saveError tabindex="-1" [attr.role]="scene.saveError() ? 'alert' : null" [hidden]="!scene.saveError()">{{ scene.saveError() }}</p>
+        <div class="scene-actions">
+          <ui-button (clicked)="save()" [disabled]="scene.owner() === null || !scene.dirty()">Apply appearance</ui-button>
+          <ui-button variant="secondary" (clicked)="discard()" [disabled]="!scene.dirty()">Discard preview</ui-button>
+          <ui-button variant="ghost" href="/town" label="See on Town" />
+        </div>
+        <details class="scene-help">
+          <summary>How season and sound work</summary>
+          <p>Automatic uses this device’s month. Spring is March through May, summer June through August, autumn September through November, and winter December through February. Seasons do not change today’s Town date.</p>
+          <p>Town sound plays only when you choose to play it.</p>
+        </details>
       </div>
-    }
-    <div class="scene-preview" aria-live="polite">
-      @if (scene.dirty()) {
-        <strong>Unsaved preview</strong>
-      }
-      <p data-season-preview>{{ scene.presentation().label }}</p>
-    </div>
-    <p #savedNote tabindex="-1" role="status" [hidden]="!notice()">{{ notice() }}</p>
-    <p #saveError tabindex="-1" [attr.role]="scene.saveError() ? 'alert' : null" [hidden]="!scene.saveError()">{{ scene.saveError() }}</p>
-    <div class="scene-actions">
-      <ui-button (clicked)="save()" [disabled]="scene.owner() === null || !scene.dirty()">Apply appearance</ui-button>
-      <ui-button variant="secondary" (clicked)="discard()" [disabled]="!scene.dirty()">Discard preview</ui-button>
-      <ui-button variant="ghost" href="/town" label="See on Town" />
-    </div>
-    <details class="scene-help">
-      <summary>How season and sound work</summary>
-      <p>Automatic uses this device’s month. Spring is March through May, summer June through August, autumn September through November, and winter December through February. Seasons do not change today’s Town date.</p>
-      <p>Town sound plays only when you choose to play it.</p>
-    </details>
+    </ui-card>
+    <ui-card>
+      <fieldset class="theme-choices">
+        <legend>Color theme</legend>
+        @for (choice of choices; track choice.value) {
+          <label class="theme-choice">
+            <input
+              type="radio"
+              name="color-theme"
+              [value]="choice.value"
+              [checked]="theme.current === choice.value"
+              (change)="choose(choice.value)" />
+            <span class="theme-swatch" aria-hidden="true" [attr.data-theme]="choice.preview">
+              <span class="theme-swatch__sample">Aa</span>
+              <span class="theme-swatch__accent"></span>
+            </span>
+            <span>{{ choice.label }}</span>
+          </label>
+        }
+      </fieldset>
+    </ui-card>
   </div>
-</ui-card>
-<ui-card>
-  <fieldset class="theme-choices">
-    <legend>Color theme</legend>
-    @for (choice of choices; track choice.value) {
-      <label class="theme-choice">
-        <input
-          type="radio"
-          name="color-theme"
-          [value]="choice.value"
-          [checked]="theme.current === choice.value"
-          (change)="choose(choice.value)" />
-        <span class="theme-swatch" aria-hidden="true" [attr.data-theme]="choice.preview">
-          <span class="theme-swatch__sample">Aa</span>
-          <span class="theme-swatch__accent"></span>
-        </span>
-        <span>{{ choice.label }}</span>
-      </label>
-    }
-  </fieldset>
-</ui-card>
+  <div class="appearance-preview">
+    <figure class="town-crop" data-town-crop [attr.data-season]="scene.presentation().season" [attr.data-day]="scene.presentation().dayPart">
+      <svg viewBox="90 140 620 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <use href="/town/exterior/coast.svg#town" />
+      </svg>
+      <figcaption>Town crop. Authored coast, no personal records.</figcaption>
+    </figure>
+    <ui-card title="Interface preview" [headingLevel]="2">
+      <p class="preview-help">A sample table and field show how type, rules, and controls read in the current theme. The rows are fixtures.</p>
+      <ui-input
+        label="Sample field"
+        inputId="appearance-sample-field"
+        hint="Permanent label, 44px target, work-surface fill."
+        [value]="sampleField"
+        [disabled]="true" />
+      <ui-data-table caption="Sample ledger" ariaLabel="Sample ledger">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Day</th>
+            <th scope="col">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Harbor fare</th>
+            <td>12 Mar</td>
+            <td class="preview-amount">12.40</td>
+          </tr>
+          <tr>
+            <th scope="row">Reading lamp</th>
+            <td>18 Mar</td>
+            <td class="preview-amount">8.00</td>
+          </tr>
+          <tr>
+            <th scope="row">Zero balance</th>
+            <td>21 Mar</td>
+            <td class="preview-amount">0.00</td>
+          </tr>
+        </tbody>
+      </ui-data-table>
+    </ui-card>
+  </div>
+</div>

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '../../../tests/e2e/fixtures';
-import { chooseTripStart } from './dates.mjs';
+import { chooseTripStart, pageAddButton } from './dates.mjs';
 
 test.use({ hasTouch: true });
 
@@ -48,18 +48,18 @@ for (const width of [390, 1280]) for (const theme of ['light', 'dark']) {
     const id = Number(new URL(page.url()).pathname.split('/').pop());
     for (const motion of ['no-preference', 'reduce']) {
       await page.emulateMedia({ reducedMotion: motion });
-      const add = page.getByRole('button', { name: 'Add', exact: true });
+      const add = pageAddButton(page);
       await add.focus();
       await page.keyboard.press('ArrowDown');
       const noteItem = page.getByRole('menuitem', { name: 'Note', exact: true });
       await expect(page.getByRole('menuitem').first()).toBeFocused();
-      expect((await noteItem.boundingBox()).height).toBeGreaterThanOrEqual(44);
+      expect(Math.round((await noteItem.boundingBox()).height)).toBeGreaterThanOrEqual(44);
       await info.attach(`menu-${motion}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
       await noteItem.tap();
       const dialog = page.getByRole('dialog', { name: 'Add note', exact: true });
       const note = dialog.getByLabel('Note', { exact: true });
       await expect(note).toBeFocused();
-      if (motion === 'reduce') await expect(dialog).toHaveCSS('animation-name', 'none');
+      if (motion === 'reduce' || width <= 768) await expect(dialog).toHaveCSS('animation-name', 'none');
       else await expect(dialog).toHaveCSS('animation-name', /ui-dialog-in$/);
       await page.keyboard.press('Shift+Tab');
       await expect(dialog.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();

@@ -32,9 +32,28 @@
   display: inline-flex;
   align-items: center;
   width: auto;
+  min-width: 44px;
   min-height: 44px;
   color: var(--text-secondary);
   text-decoration: none;
+  transition:
+    color var(--motion-hover) var(--ease-settle),
+    background-color var(--motion-hover) var(--ease-settle),
+    transform var(--motion-fast) var(--ease-settle);
+}
+
+.ui-page-header__back:hover {
+  color: var(--text);
+  background: var(--selection);
+}
+
+.ui-page-header__back:active {
+  transform: translateY(1px);
+}
+
+.ui-page-header__back:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .ui-page-header__eyebrow {
@@ -65,12 +84,20 @@
 
 .ui-page-header__title {
   margin: 0;
-  font-size: var(--text-display);
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--font-sans);
+  font-size: var(--text-page);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-page);
   overflow-wrap: anywhere;
   color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--tracking-display);
+}
+
+.ui-page-header--title .ui-page-header__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  font-weight: 550;
+  line-height: var(--leading-title);
 }
 
 /* Clipped from view, still in the accessibility tree, still focusable. */
@@ -127,12 +154,27 @@
     gap: var(--space-3);
   }
 
-  .ui-page-header__title {
-    font-size: var(--text-2xl);
+  .ui-page-header--title .ui-page-header__title {
+    font-size: 1.875rem;
+    line-height: 2.125rem;
   }
 
   .ui-page-header__actions {
     width: auto;
     max-width: 100%;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-page-header__back,
+  .ui-page-header__back:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .ui-page-header__back,
+:host-context(html[data-motion="reduce"]) .ui-page-header__back:active {
+  transition: none;
+  transform: none;
 }

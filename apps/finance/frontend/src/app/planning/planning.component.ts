@@ -76,6 +76,7 @@ import {
 } from './planning-session';
 import {
   dateWarnings as dateWarningsFor,
+  formatPlanningPct,
   planningFactsCopy,
   planningSourceLabel,
   spendingBasisSentence as spendingBasisSentenceFor,
@@ -1073,8 +1074,7 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
 
   formatPct(n: number | undefined | null, source: 'decimal' | 'percent' = 'decimal'): string {
     if (n == null || Number.isNaN(n)) return '-';
-    const value = source === 'decimal' ? n * 100 : n;
-    return `${value.toFixed(value >= 10 ? 0 : 1)}%`;
+    return formatPlanningPct(n, source);
   }
 
   trackByIndex(index: number): number {
@@ -1185,6 +1185,10 @@ export class PlanningComponent implements OnInit, OnChanges, OnDestroy {
 
   private cleanedCheckpoints(): PlanningCheckpoint[] {
     return cleanPlanningCheckpoints(this.assumptions.checkpoints);
+  }
+
+  get comparisonEvents(): PlanningCashflowEvent[] {
+    return this.cleanedEvents();
   }
 
   private cleanedEvents(): PlanningCashflowEvent[] {

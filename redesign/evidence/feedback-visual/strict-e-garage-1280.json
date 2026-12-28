@@ -1,0 +1,51 @@
+{
+  "url": "http://127.0.0.1:4210/garage",
+  "h1": "Garage",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nChoose a vehicle.",
+  "cuts": [
+    {
+      "w": 10,
+      "h": 11,
+      "top": 232,
+      "parent": "Strict G03 hatch Miles · USD · UTC · Tire rotation"
+    }
+  ],
+  "rows": [
+    {
+      "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+      "top": 232,
+      "bottom": 312,
+      "w": 256,
+      "wrap": "normal",
+      "wordBreak": "normal"
+    },
+    {
+      "text": "Strict G03 hatch Miles · USD · UTC · Tire rotation",
+      "top": 247,
+      "bottom": 312,
+      "w": 256,
+      "wrap": "normal",
+      "wordBreak": "normal"
+    },
+    {
+      "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+      "top": 345,
+      "bottom": 410,
+      "w": 256,
+      "wrap": "normal",
+      "wordBreak": "normal"
+    },
+    {
+      "text": "Synthetic wagon Miles · USD · UTC · Tire rotation",
+      "top": 345,
+      "bottom": 410,
+      "w": 256,
+      "wrap": "normal",
+      "wordBreak": "normal"
+    }
+  ],
+  "filled": [
+    "Skip to content",
+    "Add vehicle"
+  ]
+}

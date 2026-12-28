@@ -6,6 +6,7 @@
     [backLink]="hallBack()"
     [backSource]="hallBack()"
     [title]="data()?.title ?? (missing ? 'Trip unavailable' : 'Trip')"
+    titleRole="title"
   >
     @if (data(); as trip) {
       <p>{{ trip.status }} · {{ trip.phase }}</p>
@@ -21,9 +22,15 @@
     </ng-container>
   </ui-page-header>
   @if (missing) {
-    <a class="btn btn-primary" [uiReturnLink]="hallBack()">{{ hallBackLabel() }}</a>
+    <ui-button
+      class="trip-missing-back"
+      variant="primary"
+      [returnLink]="hallBack()"
+      [label]="hallBackLabel()"
+    />
   } @else if (!data() && state === "loading") {
     <p class="trip-load" role="status" aria-label="Loading trip…">Loading trip…</p>
+    <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
   }
   @if (!editor) {
     @if (state === "failed" || state === "stalled") {
@@ -49,6 +56,49 @@
     <p class="save-status" role="status">{{ message() }}</p>
   }
   @if (data(); as trip) {
+    @if (phone()) {
+      @if (nextStop(); as stop) {
+        <section class="next-stop" aria-labelledby="next-stop-heading">
+          <h2 id="next-stop-heading">Next stop</h2>
+          @if (stop.time || stop.date) {
+            <p class="next-stop__when">
+              {{ stop.date ? formatDay(stop.date) : "" }}
+              @if (stop.time) {
+                · {{ stop.time }}
+              }
+            </p>
+          }
+          @if (stop.label) {
+            <p>{{ stop.label }}</p>
+          }
+          @if (stop.address) {
+            <p class="next-stop__address">{{ stop.address }}</p>
+            <ui-button variant="secondary" type="button" (click)="copyAddress(stop.address)">
+              Copy address
+            </ui-button>
+            @if (copiedAddress === stop.address) {
+              <p role="status">Address copied.</p>
+            }
+          }
+        </section>
+      }
+      <div class="trip-pane-toggle" role="group" aria-label="Trip view">
+        <ui-button
+          variant="secondary"
+          [pressed]="phonePane === 'list'"
+          (clicked)="showPhonePane('list')"
+        >
+          List
+        </ui-button>
+        <ui-button
+          variant="secondary"
+          [pressed]="phonePane === 'map'"
+          (clicked)="showPhonePane('map')"
+        >
+          Map
+        </ui-button>
+      </div>
+    }
     <div class="button-row">
       <ui-menu label="Add" icon="plus" align="start">
         <button type="button" uiMenuItem (select)="open('transport')">
@@ -70,14 +120,25 @@
         <button type="button" uiMenuItem (select)="open('budget')">Cost</button>
       </ui-menu>
     </div>
-    <ui-card>
+    <div class="trip-section" [class.trip-section--map]="phone() && phonePane === 'map'" [class.trip-section--list]="phone() && phonePane === 'list'">
+    <ui-card class="trip-section__list">
       <h2>Destinations</h2>
       @for (stay of trip.stays; track stay.id) {
-        <article class="trip-row">
+        <article
+          class="trip-row"
+          [class.is-selected]="selectedStayId === stay.id"
+        >
           <div>
             <p class="place-kind">City</p>
-            <h3>{{ stay.city }}</h3>
+            <h3>
+              <button type="button" class="stop-select" (click)="selectStay(stay)">
+                {{ stay.city }}
+              </button>
+            </h3>
             <p>{{ showRange(stay.arrive_on, stay.leave_on) }}</p>
+            @if (selectedStayId === stay.id && incomingLeg(stay); as leg) {
+              <p class="incoming-leg">Incoming leg: {{ leg }}</p>
+            }
             @if (stay.lodging_name) {
               <p><span class="place-kind">Lodging</span> {{ stay.lodging_name }}</p>
             }
@@ -136,20 +197,22 @@
           <p><span class="place-kind">Airport</span> {{ place.label }}</p>
         }
       }
-      <ui-button
-        variant="ghost"
-        (click)="mapOpen = !mapOpen"
-        [ariaExpanded]="mapOpen"
-        ariaControls="trip-map"
-      >
-        {{ mapOpen ? "Hide map" : "Show map" }}
-      </ui-button>
-      @if (mapOpen) {
-        <div id="trip-map"><travel-map [places]="mapPlaces()" /></div>
+      @if (!phone()) {
+        <ui-button
+          variant="ghost"
+          (click)="toggleMap()"
+          [ariaExpanded]="mapOpen"
+          ariaControls="trip-map"
+        >
+          {{ mapOpen ? "Hide map" : "Show map" }}
+        </ui-button>
       }
     </ui-card>
+    @if (mapVisible()) {
+      <div id="trip-map" class="trip-section__map"><travel-map [places]="mapPlaces()" /></div>
+    }
     @if (itinerary(); as projected) {
-      <ui-card>
+      <ui-card class="trip-section__strip">
         <h2>Itinerary</h2>
         <p class="muted">Choose a date to add a plan. Empty days stay open.</p>
         @if (trip.notes) {
@@ -358,6 +421,7 @@
         </ng-template>
       </ui-card>
     }
+    </div>
     <ui-card>
       <section class="pto-allocation" aria-labelledby="pto-allocation-title">
         <h2 id="pto-allocation-title">{{ ptoText(trip.pto) }}</h2>
@@ -457,14 +521,14 @@
                 maxlength="200"
             /></ui-field>
             <div class="form-row">
-              <ui-field label="Departure date" [required]="true" [error]="field('start')"
+              <ui-field label="Departure date" [required]="true" [error]="field('start')" [hint]="meta.start_date ? showDay(meta.start_date) : ''"
                 ><input
                   uiFieldControl
                   required
                   type="date"
                   name="start"
                   [(ngModel)]="meta.start_date" /></ui-field
-              ><ui-field label="Return date" [required]="true" [error]="field('end')"
+              ><ui-field label="Return date" [required]="true" [error]="field('end')" [hint]="meta.end_date ? showDay(meta.end_date) : ''"
                 ><input
                   uiFieldControl
                   required

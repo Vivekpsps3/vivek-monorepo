@@ -4,6 +4,7 @@
   }
   <section
     class="day-detail"
+    [class.compact]="compact() && !pageMode()"
     [attr.data-score-vector]="scoreVector()"
     [attr.data-origin]="coordinates()?.from ?? null"
     [attr.data-origin-year]="coordinates()?.year ?? null"
@@ -38,7 +39,7 @@
       }
     }
     @if (pageMode() && noRecords()) {
-      <p>No saved records for this day.</p>
+      <p class="empty-state">No saved records for this day.</p>
     }
     @if (memory(); as memory) {
       @for (slot of memory.slots; track slot.id) {

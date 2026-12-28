@@ -1,0 +1,109 @@
+{
+  "startedAt": "2026-12-26T02:32:23.645Z",
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-b-reminder-preview-visible-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "at": "2026-12-26T02:32:25.099Z"
+    },
+    {
+      "step": "dialog",
+      "message": "Discard this reminder draft?",
+      "at": "2026-12-26T02:32:25.132Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-visit-preview-visible-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "at": "2026-12-26T02:32:26.116Z"
+    },
+    {
+      "step": "dialog",
+      "message": "Discard this visit draft?",
+      "at": "2026-12-26T02:32:26.147Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-archive-nodate-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "at": "2026-12-26T02:32:26.930Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-archived-top-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "at": "2026-12-26T02:32:27.987Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-restored-top-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "at": "2026-12-26T02:32:29.317Z"
+    },
+    {
+      "step": "restoredTop",
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\n2026-12-12\n\nEdit\nRemove\n\n37,000 mi\n\n2026-12-12\n\nEdit\nRemove\n\n1.610 km\n\n2026-09-01\n\nEdit\nRemove\n\n1 mi\n\n2026-08-31\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle",
+      "unreadableClaim": false,
+      "vehicleIndex": "Vehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation",
+      "listCount": 2,
+      "at": "2026-12-26T02:32:29.318Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-b-no-active-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "at": "2026-12-26T02:32:31.863Z"
+    },
+    {
+      "step": "lastActiveEmpty",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\n\nNo active vehicles remain.\n\nView archived\nView archived\n\nChoose a vehicle.",
+      "viewArchived": 2,
+      "addVehicle": 1,
+      "at": "2026-12-26T02:32:31.863Z"
+    },
+    {
+      "step": "crash",
+      "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'View archived' }) resolved to 2 elements:\n    1) <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--md ui-btn--secondary\">View archived</button> aka getByRole('button', { name: 'View archived' }).first()\n    2) <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--ghost ui-btn--md\">View archived</button> aka getByRole('button', { name: 'View archived' }).nth(1)\n\nCall log:\n  - waiting for getByRole('button', { name: 'View archived' })\n",
+      "stack": "locator.click: Error: strict mode violation: getByRole('button', { name: 'View archived' }) resolved to 2 elements:\n    1) <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--md ui-btn--secondary\">View archived</button> aka getByRole('button', { name: 'View archived' }).first()\n    2) <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--ghost ui-btn--md\">View archived</button> aka getByRole('button', { name: 'View archived' }).nth(1)\n\nCall log:\n  - waiting for getByRole('button', { name: 'View archived' })\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-b3.mjs:176:65",
+      "at": "2026-12-26T02:32:31.876Z"
+    }
+  ],
+  "rows": {
+    "reminderPreviewVisible": "Add reminder\n\nEnter only the intervals you want. Nothing is filled in for you.\n\nReminder name (required)\n\nRepeat (required)\nOnce\nRepeat\n\nCalendar months (optional)\n\nDistance interval (optional)\n\nMiles\n\nLast service date (optional)\n\nLast service reading (optional)\n\nFirst due date (optional)\n\nFirst due reading (optional)\n\nDate warning lead (optional)\n\nDays\n\nDistance warning lead (optional)\n\nMiles\n\nOil change: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nCancel\nSave reminder",
+    "visitPreviewVisible": "Log service\n\nToday in this vehicle’s time zone is 2026-12-25. Choose the work that was done.\n\nVisit date (required)\n\nVisit reading\n\nMiles\n\nReading unknown\nWork done\nTire rotation\nCustom work (optional)\n\nShop or DIY (required)\nShop\nDIY\n\nShop (optional)\n\nInvoice (optional)\n\nAmount (optional)\n\nUSD\n\nNotes (optional)\n\nTire rotation: due 2027-06-12, at 47,180 mi, 5,000 mi remaining, 169 days remaining.\n\nCancel\nSave visit",
+    "archivePreviewNoDate": {
+      "text": "Archive\n\nThese reminders will leave the active schedule. History stays in the book.\n\nTire rotation\nConfirm archive\nKeep active",
+      "dateInputs": 0
+    },
+    "archivedTop": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nView archived\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nArchived on 2026-12-25. History is read-only.\n\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\n2026-12-12\n\n37,000 mi\n\n2026-12-12\n\n1.610 km\n\n2026-09-01\n\n1 mi\n\n2026-08-31\n\nSchedule\n\nArchived vehicles leave the active schedule. History stays in the book.\n\nArchived vehicle\n\nRestore preview uses today’s thresholds from the saved book.\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nRestore vehicle\nType the vehicle name to remove it (required)\n\nPermanent removal cannot be undone. Export a backup first if you may need this history.\n\nRemove permanently",
+    "restoredTop": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_64zBvrboqi-yVCksRXdP3A",
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nStrict G03 hatch\nOverview\nSchedule\nHistory\nOdometer\n\n2026-12-12\n\n42,180 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 42,180 mi.\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n42,180 mi\n\n2026-12-12\n\nEdit\nRemove\n\n37,000 mi\n\n2026-12-12\n\nEdit\nRemove\n\n1.610 km\n\n2026-09-01\n\nEdit\nRemove\n\n1 mi\n\n2026-08-31\n\nEdit\nRemove\nComing up\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSchedule\n\nTire rotation\n\nTire rotation: due 2027-02-28, at 42,000 mi, 180 mi past your target, 65 days remaining.\n\nSource reading 2026-12-12.\n\nEdit\nDefer\nPause\nArchive\nAdd reminder\nArchive\nArchive vehicle",
+      "unreadableClaim": false,
+      "vehicleIndex": "Vehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation",
+      "listCount": 2
+    },
+    "lastActiveEmpty": {
+      "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\n\nNo active vehicles remain.\n\nView archived\nView archived\n\nChoose a vehicle.",
+      "viewArchived": 2,
+      "addVehicle": 1
+    }
+  },
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Discard this reminder draft?"
+    },
+    {
+      "type": "confirm",
+      "message": "Discard this visit draft?"
+    }
+  ],
+  "crash": {
+    "message": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'View archived' }) resolved to 2 elements:\n    1) <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--md ui-btn--secondary\">View archived</button> aka getByRole('button', { name: 'View archived' }).first()\n    2) <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--ghost ui-btn--md\">View archived</button> aka getByRole('button', { name: 'View archived' }).nth(1)\n\nCall log:\n  - waiting for getByRole('button', { name: 'View archived' })\n",
+    "stack": "locator.click: Error: strict mode violation: getByRole('button', { name: 'View archived' }) resolved to 2 elements:\n    1) <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--md ui-btn--secondary\">View archived</button> aka getByRole('button', { name: 'View archived' }).first()\n    2) <button type=\"button\" _ngcontent-ng-c2131410743=\"\" class=\"ui-btn ui-btn--ghost ui-btn--md\">View archived</button> aka getByRole('button', { name: 'View archived' }).nth(1)\n\nCall log:\n  - waiting for getByRole('button', { name: 'View archived' })\n\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-garage/_strict-g03-2026-12-26-b3.mjs:176:65"
+  },
+  "finishedAt": "2026-12-26T02:32:31.876Z"
+}

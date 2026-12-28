@@ -1,0 +1,694 @@
+{
+  "url": "http://127.0.0.1:4210/media/library",
+  "title": "Media · Library",
+  "h1": "Library",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Library",
+    "clip": "auto",
+    "box": {
+      "w": 78,
+      "h": 32,
+      "top": 122
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Library",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 122,
+        "w": 78,
+        "h": 32,
+        "top": 122,
+        "bottom": 154
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 179",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 479,
+        "w": 1132,
+        "h": 44,
+        "top": 479,
+        "bottom": 523
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 178",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 597,
+        "w": 1132,
+        "h": 44,
+        "top": 597,
+        "bottom": 641
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 177",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 716,
+        "w": 1132,
+        "h": 44,
+        "top": 716,
+        "bottom": 760
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 176",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 834,
+        "w": 1132,
+        "h": 44,
+        "top": 834,
+        "bottom": 878
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 175",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 952,
+        "w": 1132,
+        "h": 44,
+        "top": 952,
+        "bottom": 996
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 174",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 1070,
+        "w": 1132,
+        "h": 44,
+        "top": 1070,
+        "bottom": 1114
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 173",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 1188,
+        "w": 1132,
+        "h": 44,
+        "top": 1188,
+        "bottom": 1232
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 172",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 1307,
+        "w": 1132,
+        "h": 44,
+        "top": 1307,
+        "bottom": 1351
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 171",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 1425,
+        "w": 1132,
+        "h": 44,
+        "top": 1425,
+        "bottom": 1469
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 170",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 1543,
+        "w": 1132,
+        "h": 44,
+        "top": 1543,
+        "bottom": 1587
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 169",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 1661,
+        "w": 1132,
+        "h": 44,
+        "top": 1661,
+        "bottom": 1705
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 168",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 1779,
+        "w": 1132,
+        "h": 44,
+        "top": 1779,
+        "bottom": 1823
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 167",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 1897,
+        "w": 1132,
+        "h": 44,
+        "top": 1897,
+        "bottom": 1941
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 166",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 2016,
+        "w": 1132,
+        "h": 44,
+        "top": 2016,
+        "bottom": 2060
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Synthetic book 165",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "17.6px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 108,
+        "y": 2134,
+        "w": 1132,
+        "h": 44,
+        "top": 2134,
+        "bottom": 2178
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Library pages",
+    "box": {
+      "top": 3311,
+      "bottom": 3355,
+      "h": 44
+    }
+  },
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Media",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Filters",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 293,
+      "bottom": 337,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Library",
+      "box": {
+        "top": 64,
+        "bottom": 108,
+        "left": 91,
+        "right": 158,
+        "w": 67,
+        "h": 44
+      }
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "All items",
+      "box": {
+        "top": 186,
+        "bottom": 230,
+        "left": 40,
+        "right": 123,
+        "w": 83,
+        "h": 44
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Hub",
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "w": 52,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Health",
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Finance",
+      "top": 6,
+      "bottom": 50,
+      "left": 216,
+      "right": 293,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel",
+      "top": 6,
+      "bottom": 50,
+      "left": 293,
+      "right": 357,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Media",
+      "top": 6,
+      "bottom": 50,
+      "left": 357,
+      "right": 422,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Town",
+      "top": 6,
+      "bottom": 50,
+      "left": 422,
+      "right": 482,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pixels",
+      "top": 6,
+      "bottom": 50,
+      "left": 482,
+      "right": 545,
+      "w": 63,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Garage",
+      "top": 6,
+      "bottom": 50,
+      "left": 545,
+      "right": 616,
+      "w": 71,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Settings",
+      "top": 6,
+      "bottom": 50,
+      "left": 616,
+      "right": 694,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Now",
+      "top": 64,
+      "bottom": 108,
+      "left": 40,
+      "right": 91,
+      "w": 51,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Library",
+      "top": 64,
+      "bottom": 108,
+      "left": 91,
+      "right": 158,
+      "w": 67,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Discover",
+      "top": 64,
+      "bottom": 108,
+      "left": 158,
+      "right": 234,
+      "w": 75,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar",
+      "top": 64,
+      "bottom": 108,
+      "left": 234,
+      "right": 312,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "All items",
+      "top": 186,
+      "bottom": 230,
+      "left": 40,
+      "right": 123,
+      "w": 83,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Movies",
+      "top": 186,
+      "bottom": 230,
+      "left": 131,
+      "right": 203,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Series",
+      "top": 186,
+      "bottom": 230,
+      "left": 211,
+      "right": 278,
+      "w": 67,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Books",
+      "top": 186,
+      "bottom": 230,
+      "left": 286,
+      "right": 353,
+      "w": 67,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Games",
+      "top": 186,
+      "bottom": 230,
+      "left": 361,
+      "right": 433,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Music",
+      "top": 186,
+      "bottom": 230,
+      "left": 441,
+      "right": 506,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 3419
+  },
+  "qty": [],
+  "mastheadText": "V Hub Health Finance Travel Media Town Pixels Garage Settings Library Add Lock synthetic",
+  "lockInfo": {
+    "display": "flex",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 66,
+      "h": 44,
+      "top": 6
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 18,
+    "bottom": 38
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSynthetic book 170\n\nCompleted\n\nS\nSynthetic book 169\nbook\nSynthetic book 169\n\nCompleted\n\nS\nSynthetic book 168\nbook\nSynthetic book 168\n\nCompleted\n\nS\nSynthetic book 167\nbook\nSynthetic book 167\n\nCompleted\n\nS\nSynthetic book 166\nbook\nSynthetic book 166\n\nCompleted\n\nS\nSynthetic book 165\nbook\nSynthetic book 165\n\nCompleted\n\nS\nSynthetic book 164\nbook\nSynthetic book 164\n\nCompleted\n\nS\nSynthetic book 163\nbook\nSynthetic book 163\n\nCompleted\n\nS\nSynthetic book 162\nbook\nSynthetic book 162\n\nCompleted\n\nS\nSynthetic book 161\nbook\nSynthetic book 161\n\nCompleted\n\nS\nSynthetic book 160\nbook\nSynthetic book 160\n\nCompleted\n\nS\nSynthetic book 159\nbook\nSynthetic book 159\n\nCompleted\n\nS\nSynthetic book 158\nbook\nSynthetic book 158\n\nCompleted\n\nS\nSynthetic book 157\nbook\nSynthetic book 157\n\nCompleted\n\nS\nSynthetic book 156\nbook\nSynthetic book 156\n\nCompleted\n\nPrevious items\n1–24 of 180\nNext items",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

@@ -65,7 +65,7 @@ ui-button {
   min-width: 0;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-control);
   background: var(--card-bg);
   color: var(--text-secondary);
 }
@@ -230,8 +230,10 @@ ui-button {
   display: block;
   margin: var(--space-2) 0;
   overflow-wrap: anywhere;
-  font-size: var(--text-2xl);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-sans);
+  font-size: var(--text-quantity);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .comparison-strip p,
@@ -333,4 +335,12 @@ ui-button {
   font-size: var(--text-lg);
   font-weight: 620;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 390px) {
+  :host,
+  .stock-error {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
 }

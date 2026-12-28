@@ -1,0 +1,98 @@
+=== owner isolation live 2026-12-28T01:32:28Z ===
+----- unauth search q=OTHER%20OWNER%20MARKER -----
+HTTP/1.1 200 OK
+{"q":"OTHER OWNER MARKER","results":[],"truncated":false}
+----- session search q=OTHER%20OWNER%20MARKER -----
+HTTP/1.1 200 OK
+{"q":"OTHER OWNER MARKER","results":[],"truncated":false}
+----- unauth search q=Other%20trip -----
+HTTP/1.1 200 OK
+{"q":"Other trip","results":[],"truncated":false}
+----- session search q=Other%20trip -----
+HTTP/1.1 200 OK
+{"q":"Other trip","results":[],"truncated":false}
+----- unauth search q=Foreign%20concept -----
+HTTP/1.1 200 OK
+{"q":"Foreign concept","results":[],"truncated":false}
+----- session search q=Foreign%20concept -----
+HTTP/1.1 200 OK
+{"q":"Foreign concept","results":[],"truncated":false}
+----- unauth search q=Synthetic%20journey -----
+HTTP/1.1 200 OK
+{"q":"Synthetic journey","results":[{"app":"travel","kind":"trip","id":1,"title":"Synthetic journey 0","detail":null,"date":"2023-01-01","matched":"title","href":"/travel/trips/1","media_kind":null},{"app":"travel","kind":"trip","id":2,"title":"Synthetic journey 1","detail":null,"date":"2023-03-17","matched":"title","href":"/travel/trips/2","media_kind":null},{"app":"travel","kind":"trip","id":11,"title":"Synthetic journey 10","detail":null,"date":"2025-01-20","matched":"title","href":"/travel/trips/11","media_kind":null},{"app":"travel","kind":"trip","id":12,"title":"Synthetic journey 11","detail":null,"date":"2025-04-05","matched":"title","href":"/travel/trips/12","media_kind":null},{"app":"travel","kind":"trip","id":13,"title":"Synthetic journey 12","detail":null,"date":"2025-06-19","matched":"title","href":"/travel/trips/13","media_kind":null},{"app":"travel","kind":"trip","id":14,"title":"Synthetic journey 13","detail":null,"date":"2025-09-02","matched":"title","href":"/travel/trips/14","media_kind":null},{"app":"travel","kind":"trip","id":15,"title":"Synthetic journey 14","detail":null,"date":"2025-11-16","matched":"title","href":"/travel/trips/15","media_kind":null},{"app":"travel","kind":"trip","id":16,"title":"Synthetic journey 15","detail":null,"date":"2026-01-30","matched":"title","href":"/travel/trips/16","media_kind":null},{"app":"travel","kind":"trip","id":17,"title":"Synthetic journey 16","detail":null,"date":"2026-04-15","matched":"title","href":"/travel/trips/17","media_kind":null},{"app":"travel","kind":"trip","id":18,"title":"Synthetic journey 17","detail":null,"date":"2026-06-29","matched":"title","href":"/travel/trips/18","media_kind":null},{"app":"travel","kind":"trip","id":3,"title":"Synthetic journey 2","detail":null,"date":"2023-05-31","matched":"title","href":"/travel/trips/3","media_kind":null},{"app":"travel","kind":"trip","id":4,"title":"Synthetic journey 3","detail":null,"date":"2023-08-14","matched":"title","href":"/travel/trips/4","media_kind":null},{"app":"travel","kind":"trip","id":5,"title":"Synthetic journey 4","detail":null,"date":"2023-10-28","matched":"title","href":"/travel/trips/5","media_kind":null},{"app":"travel","kind":"trip","id":6,"title":"Synthetic journey 5","detail":null,"date":"2024-01-11","matched":"title","href":"/travel/trips/6","media_kind":null},{"app":"travel","kind":"trip","id":7,"title":"Synthetic journey 6","detail":null,"date":"2024-03-26","matched":"title","href":"/travel/trips/7","media_kind":null},{"app":"travel","kind":"trip","id":8,"title":"Synthetic journey 7","detail":null,"date":"2024-06-09","matched":"title","href":"/travel/trips/8","media_kind":null},{"app":"travel","kind":"trip","id":9,"title":"Synthetic journey 8","detail":null,"date":"2024-08-23","matched":"title","href":"/travel/trips/9","media_kind":null},{"app":"travel","kind":"trip","id":10,"title":"Synthetic journey 9","detail":null,"date":"2024-11-06","matched":"title","href":"/travel/trips/10","media_kind":null}],"truncated":false}
+----- session search q=Synthetic%20journey -----
+HTTP/1.1 200 OK
+{"q":"Synthetic journey","results":[{"app":"travel","kind":"trip","id":1,"title":"Synthetic journey 0","detail":null,"date":"2023-01-01","matched":"title","href":"/travel/trips/1","media_kind":null},{"app":"travel","kind":"trip","id":2,"title":"Synthetic journey 1","detail":null,"date":"2023-03-17","matched":"title","href":"/travel/trips/2","media_kind":null},{"app":"travel","kind":"trip","id":11,"title":"Synthetic journey 10","detail":null,"date":"2025-01-20","matched":"title","href":"/travel/trips/11","media_kind":null},{"app":"travel","kind":"trip","id":12,"title":"Synthetic journey 11","detail":null,"date":"2025-04-05","matched":"title","href":"/travel/trips/12","media_kind":null},{"app":"travel","kind":"trip","id":13,"title":"Synthetic journey 12","detail":null,"date":"2025-06-19","matched":"title","href":"/travel/trips/13","media_kind":null},{"app":"travel","kind":"trip","id":14,"title":"Synthetic journey 13","detail":null,"date":"2025-09-02","matched":"title","href":"/travel/trips/14","media_kind":null},{"app":"travel","kind":"trip","id":15,"title":"Synthetic journey 14","detail":null,"date":"2025-11-16","matched":"title","href":"/travel/trips/15","media_kind":null},{"app":"travel","kind":"trip","id":16,"title":"Synthetic journey 15","detail":null,"date":"2026-01-30","matched":"title","href":"/travel/trips/16","media_kind":null},{"app":"travel","kind":"trip","id":17,"title":"Synthetic journey 16","detail":null,"date":"2026-04-15","matched":"title","href":"/travel/trips/17","media_kind":null},{"app":"travel","kind":"trip","id":18,"title":"Synthetic journey 17","detail":null,"date":"2026-06-29","matched":"title","href":"/travel/trips/18","media_kind":null},{"app":"travel","kind":"trip","id":3,"title":"Synthetic journey 2","detail":null,"date":"2023-05-31","matched":"title","href":"/travel/trips/3","media_kind":null},{"app":"travel","kind":"trip","id":4,"title":"Synthetic journey 3","detail":null,"date":"2023-08-14","matched":"title","href":"/travel/trips/4","media_kind":null},{"app":"travel","kind":"trip","id":5,"title":"Synthetic journey 4","detail":null,"date":"2023-10-28","matched":"title","href":"/travel/trips/5","media_kind":null},{"app":"travel","kind":"trip","id":6,"title":"Synthetic journey 5","detail":null,"date":"2024-01-11","matched":"title","href":"/travel/trips/6","media_kind":null},{"app":"travel","kind":"trip","id":7,"title":"Synthetic journey 6","detail":null,"date":"2024-03-26","matched":"title","href":"/travel/trips/7","media_kind":null},{"app":"travel","kind":"trip","id":8,"title":"Synthetic journey 7","detail":null,"date":"2024-06-09","matched":"title","href":"/travel/trips/8","media_kind":null},{"app":"travel","kind":"trip","id":9,"title":"Synthetic journey 8","detail":null,"date":"2024-08-23","matched":"title","href":"/travel/trips/9","media_kind":null},{"app":"travel","kind":"trip","id":10,"title":"Synthetic journey 9","detail":null,"date":"2024-11-06","matched":"title","href":"/travel/trips/10","media_kind":null}],"truncated":false}
+----- unauth search q=Synthetic%20book -----
+HTTP/1.1 200 OK
+{"q":"Synthetic book","results":[{"app":"media","kind":"media","id":1,"title":"Synthetic book 000","detail":null,"date":null,"matched":"title","href":"/media/item/1","media_kind":"book"},{"app":"media","kind":"media","id":2,"title":"Synthetic book 001","detail":null,"date":null,"matched":"title","href":"/media/item/2","media_kind":"book"},{"app":"media","kind":"media","id":3,"title":"Synthetic book 002","detail":null,"date":null,"matched":"title","href":"/media/item/3","media_kind":"book"},{"app":"media","kind":"media","id":4,"title":"Synthetic book 003","detail":null,"date":null,"matched":"title","href":"/media/item/4","media_kind":"book"},{"app":"media","kind":"media","id":5,"title":"Synthetic book 004","detail":null,"date":null,"matched":"title","href":"/media/item/5","media_kind":"book"},{"app":"media","kind":"media","id":6,"title":"Synthetic book 005","detail":null,"date":null,"matched":"title","href":"/media/item/6","media_kind":"book"},{"app":"media","kind":"media","id":7,"title":"Synthetic book 006","detail":null,"date":null,"matched":"title","href":"/media/item/7","media_kind":"book"},{"app":"media","kind":"media","id":8,"title":"Synthetic book 007","detail":null,"date":null,"matched":"title","href":"/media/item/8","media_kind":"book"},{"app":"media","kind":"media","id":9,"title":"Synthetic book 008","detail":null,"date":null,"matched":"title","href":"/media/item/9","media_kind":"book"},{"app":"media","kind":"media","id":10,"title":"Synthetic book 009","detail":null,"date":null,"matched":"title","href":"/media/item/10","media_kind":"book"},{"app":"media","kind":"media","id":11,"title":"Synthetic book 010","detail":null,"date":null,"matched":"title","href":"/media/item/11","media_kind":"book"},{"app":"media","kind":"media","id":12,"title":"Synthetic book 011","detail":null,"date":null,"matched":"title","href":"/media/item/12","media_kind":"book"},{"app":"media","kind":"media","id":13,"title":"Synthetic book 012","detail":null,"date":null,"matched":"title","href":"/media/item/13","media_kind":"book"},{"app":"media","kind":"media","id":14,"title":"Synthetic book 013","detail":null,"date":null,"matched":"title","href":"/media/item/14","media_kind":"book"},{"app":"media","kind":"media","id":15,"title":"Synthetic book 014","detail":null,"date":null,"matched":"title","href":"/media/item/15","media_kind":"book"},{"app":"media","kind":"media","id":16,"title":"Synthetic book 015","detail":null,"date":null,"matched":"title","href":"/media/item/16","media_kind":"book"},{"app":"media","kind":"media","id":17,"title":"Synthetic book 016","detail":null,"date":null,"matched":"title","href":"/media/item/17","media_kind":"book"},{"app":"media","kind":"media","id":18,"title":"Synthetic book 017","detail":null,"date":null,"matched":"title","href":"/media/item/18","media_kind":"book"},{"app":"media","kind":"media","id":19,"title":"Synthetic book 018","detail":null,"date":null,"matched":"title","href":"/media/item/19","media_kind":"book"},{"app":"media","kind":"media","id":20,"title":"Synthetic book 019","detail":null,"date":null,"matched":"title","href":"/media/item/20","media_kind":"book"}],"truncated":true}
+----- session search q=Synthetic%20book -----
+HTTP/1.1 200 OK
+{"q":"Synthetic book","results":[{"app":"media","kind":"media","id":1,"title":"Synthetic book 000","detail":null,"date":null,"matched":"title","href":"/media/item/1","media_kind":"book"},{"app":"media","kind":"media","id":2,"title":"Synthetic book 001","detail":null,"date":null,"matched":"title","href":"/media/item/2","media_kind":"book"},{"app":"media","kind":"media","id":3,"title":"Synthetic book 002","detail":null,"date":null,"matched":"title","href":"/media/item/3","media_kind":"book"},{"app":"media","kind":"media","id":4,"title":"Synthetic book 003","detail":null,"date":null,"matched":"title","href":"/media/item/4","media_kind":"book"},{"app":"media","kind":"media","id":5,"title":"Synthetic book 004","detail":null,"date":null,"matched":"title","href":"/media/item/5","media_kind":"book"},{"app":"media","kind":"media","id":6,"title":"Synthetic book 005","detail":null,"date":null,"matched":"title","href":"/media/item/6","media_kind":"book"},{"app":"media","kind":"media","id":7,"title":"Synthetic book 006","detail":null,"date":null,"matched":"title","href":"/media/item/7","media_kind":"book"},{"app":"media","kind":"media","id":8,"title":"Synthetic book 007","detail":null,"date":null,"matched":"title","href":"/media/item/8","media_kind":"book"},{"app":"media","kind":"media","id":9,"title":"Synthetic book 008","detail":null,"date":null,"matched":"title","href":"/media/item/9","media_kind":"book"},{"app":"media","kind":"media","id":10,"title":"Synthetic book 009","detail":null,"date":null,"matched":"title","href":"/media/item/10","media_kind":"book"},{"app":"media","kind":"media","id":11,"title":"Synthetic book 010","detail":null,"date":null,"matched":"title","href":"/media/item/11","media_kind":"book"},{"app":"media","kind":"media","id":12,"title":"Synthetic book 011","detail":null,"date":null,"matched":"title","href":"/media/item/12","media_kind":"book"},{"app":"media","kind":"media","id":13,"title":"Synthetic book 012","detail":null,"date":null,"matched":"title","href":"/media/item/13","media_kind":"book"},{"app":"media","kind":"media","id":14,"title":"Synthetic book 013","detail":null,"date":null,"matched":"title","href":"/media/item/14","media_kind":"book"},{"app":"media","kind":"media","id":15,"title":"Synthetic book 014","detail":null,"date":null,"matched":"title","href":"/media/item/15","media_kind":"book"},{"app":"media","kind":"media","id":16,"title":"Synthetic book 015","detail":null,"date":null,"matched":"title","href":"/media/item/16","media_kind":"book"},{"app":"media","kind":"media","id":17,"title":"Synthetic book 016","detail":null,"date":null,"matched":"title","href":"/media/item/17","media_kind":"book"},{"app":"media","kind":"media","id":18,"title":"Synthetic book 017","detail":null,"date":null,"matched":"title","href":"/media/item/18","media_kind":"book"},{"app":"media","kind":"media","id":19,"title":"Synthetic book 018","detail":null,"date":null,"matched":"title","href":"/media/item/19","media_kind":"book"},{"app":"media","kind":"media","id":20,"title":"Synthetic book 019","detail":null,"date":null,"matched":"title","href":"/media/item/20","media_kind":"book"}],"truncated":true}
+----- unauth search q=Dune -----
+HTTP/1.1 200 OK
+{"q":"Dune","results":[],"truncated":false}
+----- session search q=Dune -----
+HTTP/1.1 200 OK
+{"q":"Dune","results":[],"truncated":false}
+----- unauth search q=Portland -----
+HTTP/1.1 200 OK
+{"q":"Portland","results":[],"truncated":false}
+----- session search q=Portland -----
+HTTP/1.1 200 OK
+{"q":"Portland","results":[],"truncated":false}
+----- unauth town marker scan -----
+OTHER OWNER MARKER False
+Other's habit False
+Other User False
+other@example False
+habit names snippet ok True
+----- session town marker scan -----
+OTHER OWNER MARKER False
+Other's habit False
+Other User False
+----- unauth world marker scan -----
+OTHER OWNER MARKER False
+Foreign concept False
+foreign private note False
+Other trip False
+Synthetic concept 0 False
+----- unauth travel home other titles -----
+Other trip False
+OTHER OWNER False
+Synthetic overlap or planned 2 True
+Synthetic journey 0 True
+----- session pixels range -----
+HTTP/1.1 200 OK
+{"from":"2026-10-01","to":"2026-10-29","days":[{"date":"2026-10-01","town":4},{"date":"2026-10-02","town":4},{"date":"2026-10-03","town":4},{"date":"2026-10-04","town":4},{"date":"2026-10-05","town":4},{"date":"2026-10-06","town":4},{"date":"2026-10-07","town":4},{"date":"2026-10-08","town":4},{"date":"2026-10-09","town":4},{"date":"2026-10-10","town":4},{"date":"2026-10-11","town":4},{"date":"202
+OTHER False
+----- unauth pixels -----
+401
+{"detail":"Login required"}
+----- vault records all session -----
+count 2
+assets ass_tHick5xgb9lh95QjcmFgV2 2 cipher_len 236
+transactions tra_BSbJyEny7ndqXSu38sPgLu 2 cipher_len 280
+----- 404 garage body scan -----
+'Garage' False
+'VIN' False
+'plate' False
+'gar_' False
+'garage_books' False
+'Synthetic wagon' False
+'Strict G03 hatch' False
+'SYNTHETICVIN000E1' False
+'SYN-E-PLATE' False
+'12,450' False
+'OTHER OWNER' False
+heading True
+unsafe-eval False
+----- public / CSP -----
+HTTP/1.1 200 OK
+cache-control: no-store
+content-security-policy: default-src 'self'; script-src 'nonce-4WGOMyGiI8wupH-tY-TiAKL9' 'strict-dynamic' 'self'; script-src-attr 'none'; style-src 'self' 'nonce-4WGOMyGiI8wupH-tY-TiAKL9'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types angular angular#bundler; upgrade-insecure-requests; report-uri /csp-report; report-to csp-endpoint
+----- CSP unsafe-eval scan private -----
+unsafe-eval False
+unsafe-inline script False
+connect-src self True
+trusted types True

@@ -1,0 +1,3440 @@
+[
+  {
+    "name": "finance-unlock-ready-1280",
+    "url": "http://127.0.0.1:4210/finance",
+    "title": "Home · Finance",
+    "h1": "Home",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Home"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "box": {
+          "x": 40,
+          "y": 186,
+          "w": 1200,
+          "h": 70,
+          "top": 186,
+          "bottom": 256,
+          "left": 40,
+          "right": 1240
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "action": "Turn off automatic checks",
+        "actionBox": {
+          "x": 990,
+          "y": 199,
+          "w": 181,
+          "h": 44,
+          "top": 199,
+          "bottom": 243,
+          "left": 990,
+          "right": 1171
+        }
+      },
+      {
+        "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "action": "OK",
+        "actionBox": {
+          "x": 1179,
+          "y": 199,
+          "w": 44,
+          "h": 44,
+          "top": 199,
+          "bottom": 243,
+          "left": 1179,
+          "right": 1223
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAd"
+  },
+  {
+    "name": "hub-1280",
+    "url": "http://127.0.0.1:4210/hub",
+    "title": "Workspace",
+    "h1": "Thursday, October 29",
+    "fonts": {
+      "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "40px",
+      "weight": "550",
+      "line": "44px",
+      "text": "Thursday, October 29"
+    },
+    "cutCount": 1,
+    "shoreline": {
+      "box": {
+        "x": 40,
+        "y": 153,
+        "w": 1200,
+        "h": 64,
+        "top": 153,
+        "bottom": 217,
+        "left": 40,
+        "right": 1240
+      },
+      "cls": "shoreline"
+    },
+    "dock": {
+      "label": "Shortcuts",
+      "box": {
+        "top": 976,
+        "bottom": 1293,
+        "h": 317
+      }
+    },
+    "toasts": [
+      {
+        "text": "No Travel or Media events in the next 14 days.\nPlan a trip",
+        "box": {
+          "x": 40,
+          "y": 368,
+          "w": 784,
+          "h": 44,
+          "top": 368,
+          "bottom": 412,
+          "left": 40,
+          "right": 824
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "No Travel or Media events in the next 14 days.\nPlan a trip",
+        "action": "Plan a trip",
+        "actionBox": {
+          "x": 312,
+          "y": 368,
+          "w": 88,
+          "h": 44,
+          "top": 368,
+          "bottom": 412,
+          "left": 312,
+          "right": 400
+        }
+      },
+      {
+        "toast": "",
+        "action": "Holdings",
+        "actionBox": {
+          "x": 861,
+          "y": 69,
+          "w": 61,
+          "h": 44,
+          "top": 69,
+          "bottom": 113,
+          "left": 861,
+          "right": 922
+        }
+      },
+      {
+        "toast": "",
+        "action": "Trips",
+        "actionBox": {
+          "x": 938,
+          "y": 69,
+          "w": 34,
+          "h": 44,
+          "top": 69,
+          "bottom": 113,
+          "left": 938,
+          "right": 972
+        }
+      },
+      {
+        "toast": "",
+        "action": "Library",
+        "actionBox": {
+          "x": 988,
+          "y": 69,
+          "w": 49,
+          "h": 44,
+          "top": 69,
+          "bottom": 113,
+          "left": 988,
+          "right": 1037
+        }
+      },
+      {
+        "toast": "",
+        "action": "Quick add",
+        "actionBox": {
+          "x": 1053,
+          "y": 69,
+          "w": 127,
+          "h": 44,
+          "top": 69,
+          "bottom": 113,
+          "left": 1053,
+          "right": 1180
+        }
+      },
+      {
+        "toast": "",
+        "action": "?",
+        "actionBox": {
+          "x": 1188,
+          "y": 69,
+          "w": 44,
+          "h": 44,
+          "top": 69,
+          "bottom": 113,
+          "left": 1188,
+          "right": 1232
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\n\nGOOD AFTERNOON, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Thursday\n\nToday’s habits\nOpen Town\nSynthetic habit 0\nUndo\nSynthetic habit 1\nCheck in\nSynthetic habit 2\nUndo\nSynthetic habit 3\nUndo\n"
+  },
+  {
+    "name": "finance-1280",
+    "url": "http://127.0.0.1:4210/finance",
+    "title": "Home · Finance",
+    "h1": "Home",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Home"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "box": {
+          "x": 40,
+          "y": 186,
+          "w": 1200,
+          "h": 70,
+          "top": 186,
+          "bottom": 256,
+          "left": 40,
+          "right": 1240
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "action": "Turn off automatic checks",
+        "actionBox": {
+          "x": 990,
+          "y": 199,
+          "w": 181,
+          "h": 44,
+          "top": 199,
+          "bottom": 243,
+          "left": 990,
+          "right": 1171
+        }
+      },
+      {
+        "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "action": "OK",
+        "actionBox": {
+          "x": 1179,
+          "y": 199,
+          "w": 44,
+          "h": 44,
+          "top": 199,
+          "bottom": 243,
+          "left": 1179,
+          "right": 1223
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAd"
+  },
+  {
+    "name": "garage-1280",
+    "url": "http://127.0.0.1:4210/garage",
+    "title": "Garage",
+    "h1": "Garage",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Garage"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Add vehicle",
+        "actionBox": {
+          "x": 1127,
+          "y": 77,
+          "w": 113,
+          "h": 44,
+          "top": 77,
+          "bottom": 121,
+          "left": 1127,
+          "right": 1240
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\nNo odometer reading yet.\n\nAdd reading\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles"
+  },
+  {
+    "name": "town-1280",
+    "url": "http://127.0.0.1:4210/town",
+    "title": "Town",
+    "h1": "Terraria-on-Sea",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Terraria-on-Sea"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "More in Town",
+      "box": {
+        "top": 1227,
+        "bottom": 1296,
+        "h": 69
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 41,
+          "y": 638,
+          "w": 854,
+          "h": 24,
+          "top": 638,
+          "bottom": 662,
+          "left": 41,
+          "right": 895
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Home\nResidential",
+        "actionBox": {
+          "x": 49,
+          "y": 596,
+          "w": 119,
+          "h": 52,
+          "top": 596,
+          "bottom": 648,
+          "left": 49,
+          "right": 168
+        }
+      },
+      {
+        "toast": "",
+        "action": "Treasury\nNo spending plan",
+        "actionBox": {
+          "x": 472,
+          "y": 596,
+          "w": 151,
+          "h": 52,
+          "top": 596,
+          "bottom": 648,
+          "left": 472,
+          "right": 623
+        }
+      },
+      {
+        "toast": "",
+        "action": "Hall\nCivic hall",
+        "actionBox": {
+          "x": 49,
+          "y": 656,
+          "w": 108,
+          "h": 52,
+          "top": 656,
+          "bottom": 708,
+          "left": 49,
+          "right": 157
+        }
+      },
+      {
+        "toast": "",
+        "action": "Terminal\nLv 1 · Travel",
+        "actionBox": {
+          "x": 472,
+          "y": 656,
+          "w": 123,
+          "h": 52,
+          "top": 656,
+          "bottom": 708,
+          "left": 472,
+          "right": 595
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Music bar\nArtists",
+        "box": {
+          "x": 49,
+          "y": 776,
+          "w": 128,
+          "h": 52,
+          "top": 776,
+          "bottom": 828,
+          "left": 49,
+          "right": 177
+        }
+      },
+      {
+        "text": "Arcade\nGames",
+        "box": {
+          "x": 472,
+          "y": 776,
+          "w": 109,
+          "h": 52,
+          "top": 776,
+          "bottom": 828,
+          "left": 472,
+          "right": 581
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week"
+  },
+  {
+    "name": "clinic-1280",
+    "url": "http://127.0.0.1:4210/town/clinic",
+    "title": "Town · Clinic",
+    "h1": "Clinic",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Clinic"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nMeasured on\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nLast observation · Weight · 168.4 lb · 2026-12-25\n\nMeasured on 2026-12-25\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nW"
+  },
+  {
+    "name": "pixels-1280",
+    "url": "http://127.0.0.1:4210/pixels",
+    "title": "Pixels",
+    "h1": "Pixels",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Pixels"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nSelected day\n\nChoose a day to see its records.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n"
+  },
+  {
+    "name": "travel-1280",
+    "url": "http://127.0.0.1:4210/travel",
+    "title": "Travel · Trips",
+    "h1": "Trips",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Trips"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [],
+    "clipped": [
+      {
+        "text": "Oct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSyn",
+        "box": {
+          "x": 40,
+          "y": 719,
+          "w": 1200,
+          "h": 155,
+          "top": 719,
+          "bottom": 874,
+          "left": 40,
+          "right": 1240
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nPTO off\n\nOpen this trip"
+  },
+  {
+    "name": "media-1280",
+    "url": "http://127.0.0.1:4210/media",
+    "title": "Media · Now",
+    "h1": "Now",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Now"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nNow\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit"
+  },
+  {
+    "name": "settings-1280",
+    "url": "http://127.0.0.1:4210/settings",
+    "title": "Settings",
+    "h1": "Settings",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Settings"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected"
+  },
+  {
+    "name": "garage-vehicle-1280",
+    "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+    "title": "Garage",
+    "h1": "Garage",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Garage"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Add vehicle",
+        "actionBox": {
+          "x": 1127,
+          "y": 77,
+          "w": 113,
+          "h": 44,
+          "top": 77,
+          "bottom": 121,
+          "left": 1127,
+          "right": 1240
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,450 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,450 mi.\n\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove"
+  },
+  {
+    "name": "garage-reading-1280",
+    "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+    "title": "Garage",
+    "h1": "Garage",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Garage"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,450 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,450 mi.\n\nAdd reading\n\nSynthetic wagon\n\nLast reading 12,450 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nO"
+  },
+  {
+    "name": "hub-390",
+    "url": "http://127.0.0.1:4210/hub",
+    "title": "Workspace",
+    "h1": "Thursday, October 29",
+    "fonts": {
+      "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "30px",
+      "weight": "550",
+      "line": "34px",
+      "text": "Thursday, October 29"
+    },
+    "cutCount": 1,
+    "shoreline": {
+      "box": {
+        "x": 16,
+        "y": 195,
+        "w": 358,
+        "h": 64,
+        "top": 195,
+        "bottom": 259,
+        "left": 16,
+        "right": 374
+      },
+      "cls": "shoreline"
+    },
+    "dock": {
+      "label": "Shortcuts",
+      "box": {
+        "top": 1135,
+        "bottom": 1452,
+        "h": 317
+      }
+    },
+    "toasts": [
+      {
+        "text": "No Travel or Media events in the next 14 days.\nPlan a trip",
+        "box": {
+          "x": 16,
+          "y": 700,
+          "w": 358,
+          "h": 73,
+          "top": 700,
+          "bottom": 773,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "No Travel or Media events in the next 14 days.\nPlan a trip",
+        "action": "Plan a trip",
+        "actionBox": {
+          "x": 16,
+          "y": 729,
+          "w": 88,
+          "h": 44,
+          "top": 729,
+          "bottom": 773,
+          "left": 16,
+          "right": 104
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHub\nsynthetic\n\nGOOD AFTERNOON, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Thursday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day s"
+  },
+  {
+    "name": "finance-390",
+    "url": "http://127.0.0.1:4210/finance",
+    "title": "Home · Finance",
+    "h1": "Home",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Home"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Phone",
+      "box": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57
+      }
+    },
+    "toasts": [
+      {
+        "text": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "box": {
+          "x": 16,
+          "y": 210,
+          "w": 358,
+          "h": 90,
+          "top": 210,
+          "bottom": 300,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "toastCovered": [
+      {
+        "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "action": "Turn off automatic checks",
+        "actionBox": {
+          "x": 29,
+          "y": 247,
+          "w": 181,
+          "h": 44,
+          "top": 247,
+          "bottom": 291,
+          "left": 29,
+          "right": 210
+        }
+      },
+      {
+        "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+        "action": "OK",
+        "actionBox": {
+          "x": 218,
+          "y": 247,
+          "w": 44,
+          "h": 44,
+          "top": 247,
+          "bottom": 291,
+          "left": 218,
+          "right": 262
+        }
+      },
+      {
+        "toast": "",
+        "action": "Home",
+        "actionBox": {
+          "x": 16,
+          "y": 60,
+          "w": 61,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 16,
+          "right": 77
+        }
+      },
+      {
+        "toast": "",
+        "action": "Accounts",
+        "actionBox": {
+          "x": 77,
+          "y": 60,
+          "w": 77,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 77,
+          "right": 154
+        }
+      },
+      {
+        "toast": "",
+        "action": "Holdings",
+        "actionBox": {
+          "x": 154,
+          "y": 60,
+          "w": 76,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 154,
+          "right": 230
+        }
+      },
+      {
+        "toast": "",
+        "action": "Activity",
+        "actionBox": {
+          "x": 230,
+          "y": 60,
+          "w": 67,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 230,
+          "right": 297
+        }
+      },
+      {
+        "toast": "",
+        "action": "Calendar",
+        "actionBox": {
+          "x": 297,
+          "y": 60,
+          "w": 77,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 297,
+          "right": 374
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nHub\nApps\nAdd\nF"
+  },
+  {
+    "name": "garage-390",
+    "url": "http://127.0.0.1:4210/garage",
+    "title": "Garage",
+    "h1": "Garage",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Garage"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Vehicles",
+      "box": {
+        "top": 980,
+        "bottom": 1078,
+        "h": 98
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Add vehicle",
+        "actionBox": {
+          "x": 261,
+          "y": 69,
+          "w": 113,
+          "h": 44,
+          "top": 69,
+          "bottom": 113,
+          "left": 261,
+          "right": 374
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Edit",
+        "box": {
+          "x": 198,
+          "y": 830,
+          "w": 61,
+          "h": 44,
+          "top": 830,
+          "bottom": 874,
+          "left": 198,
+          "right": 259
+        }
+      },
+      {
+        "text": "Remove",
+        "box": {
+          "x": 267,
+          "y": 830,
+          "w": 90,
+          "h": 44,
+          "top": 830,
+          "bottom": 874,
+          "left": 267,
+          "right": 357
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,453 mi\n\n2026-12-25\n\nEdit\nRemove\nHub\nApps\nAdd\nFind\nSections"
+  },
+  {
+    "name": "town-390",
+    "url": "http://127.0.0.1:4210/town",
+    "title": "Town",
+    "h1": "Terraria-on-Sea",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Terraria-on-Sea"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "More in Town",
+      "box": {
+        "top": 1505,
+        "bottom": 1730,
+        "h": 225
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 13,
+          "y": 669,
+          "w": 364,
+          "h": 24,
+          "top": 669,
+          "bottom": 693,
+          "left": 13,
+          "right": 377
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Library\nLv 2 · Media",
+        "actionBox": {
+          "x": 21,
+          "y": 671,
+          "w": 120,
+          "h": 52,
+          "top": 671,
+          "bottom": 723,
+          "left": 21,
+          "right": 141
+        }
+      },
+      {
+        "toast": "",
+        "action": "Theater\nMovies",
+        "actionBox": {
+          "x": 149,
+          "y": 671,
+          "w": 115,
+          "h": 52,
+          "top": 671,
+          "bottom": 723,
+          "left": 149,
+          "right": 265
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Clinic\nOpen",
+        "box": {
+          "x": 21,
+          "y": 791,
+          "w": 100,
+          "h": 52,
+          "top": 791,
+          "bottom": 843,
+          "left": 21,
+          "right": 121
+        }
+      },
+      {
+        "text": "Gym\nOpen",
+        "box": {
+          "x": 129,
+          "y": 791,
+          "w": 93,
+          "h": 52,
+          "top": 791,
+          "bottom": 843,
+          "left": 129,
+          "right": 223
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic hab"
+  },
+  {
+    "name": "clinic-390",
+    "url": "http://127.0.0.1:4210/town/clinic",
+    "title": "Town · Clinic",
+    "h1": "Clinic",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Clinic"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Phone",
+      "box": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [
+      {
+        "text": "Reception",
+        "box": {
+          "x": 28,
+          "y": 822,
+          "w": 122,
+          "h": 64,
+          "top": 822,
+          "bottom": 886,
+          "left": 28,
+          "right": 150
+        }
+      },
+      {
+        "text": "Weight station",
+        "box": {
+          "x": 134,
+          "y": 830,
+          "w": 85,
+          "h": 71,
+          "top": 830,
+          "bottom": 901,
+          "left": 134,
+          "right": 219
+        }
+      },
+      {
+        "text": "Heart rate station",
+        "box": {
+          "x": 222,
+          "y": 819,
+          "w": 85,
+          "h": 66,
+          "top": 819,
+          "bottom": 885,
+          "left": 222,
+          "right": 307
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Hub",
+        "actionBox": {
+          "x": 12,
+          "y": 65,
+          "w": 44,
+          "h": 44,
+          "top": 65,
+          "bottom": 109,
+          "left": 12,
+          "right": 56
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Reception",
+        "box": {
+          "x": 28,
+          "y": 822,
+          "w": 122,
+          "h": 64,
+          "top": 822,
+          "bottom": 886,
+          "left": 28,
+          "right": 150
+        }
+      },
+      {
+        "text": "Weight station",
+        "box": {
+          "x": 134,
+          "y": 830,
+          "w": 85,
+          "h": 71,
+          "top": 830,
+          "bottom": 901,
+          "left": 134,
+          "right": 219
+        }
+      },
+      {
+        "text": "Heart rate station",
+        "box": {
+          "x": 222,
+          "y": 819,
+          "w": 85,
+          "h": 66,
+          "top": 819,
+          "bottom": 885,
+          "left": 222,
+          "right": 307
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nMeasured on\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nLast observation · Weight · 168.4 lb · 2026-12-25\n\nMeasured on 2026-12-25\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep "
+  },
+  {
+    "name": "pixels-390",
+    "url": "http://127.0.0.1:4210/pixels",
+    "title": "Pixels",
+    "h1": "Pixels",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Pixels"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Phone",
+      "box": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "toastCovered": [],
+    "clipped": [
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after"
+  },
+  {
+    "name": "travel-390",
+    "url": "http://127.0.0.1:4210/travel",
+    "title": "Travel · Trips",
+    "h1": "Trips",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Trips"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Phone",
+      "box": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [
+      {
+        "text": "Apr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSy",
+        "box": {
+          "x": 16,
+          "y": 627,
+          "w": 358,
+          "h": 389,
+          "top": 627,
+          "bottom": 1017,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Trips",
+        "actionBox": {
+          "x": 16,
+          "y": 60,
+          "w": 55,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 16,
+          "right": 71
+        }
+      },
+      {
+        "toast": "",
+        "action": "Terminal",
+        "actionBox": {
+          "x": 71,
+          "y": 60,
+          "w": 82,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 71,
+          "right": 153
+        }
+      },
+      {
+        "toast": "",
+        "action": "Memories",
+        "actionBox": {
+          "x": 153,
+          "y": 60,
+          "w": 89,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 153,
+          "right": 242
+        }
+      },
+      {
+        "toast": "",
+        "action": "Calendar",
+        "actionBox": {
+          "x": 242,
+          "y": 60,
+          "w": 83,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 242,
+          "right": 325
+        }
+      },
+      {
+        "toast": "",
+        "action": "PTO",
+        "actionBox": {
+          "x": 325,
+          "y": 60,
+          "w": 49,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 325,
+          "right": 374
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Apr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSy",
+        "box": {
+          "x": 16,
+          "y": 627,
+          "w": 358,
+          "h": 389,
+          "top": 627,
+          "bottom": 1017,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nJan 30 – Feb 4, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nApr 15 – 20, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 1"
+  },
+  {
+    "name": "media-390",
+    "url": "http://127.0.0.1:4210/media",
+    "title": "Media · Now",
+    "h1": "Now",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Now"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Phone",
+      "box": {
+        "top": 787,
+        "bottom": 844,
+        "h": 57
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Now",
+        "actionBox": {
+          "x": 16,
+          "y": 60,
+          "w": 70,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 16,
+          "right": 86
+        }
+      },
+      {
+        "toast": "",
+        "action": "Library",
+        "actionBox": {
+          "x": 86,
+          "y": 60,
+          "w": 88,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 86,
+          "right": 175
+        }
+      },
+      {
+        "toast": "",
+        "action": "Discover",
+        "actionBox": {
+          "x": 175,
+          "y": 60,
+          "w": 98,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 175,
+          "right": 273
+        }
+      },
+      {
+        "toast": "",
+        "action": "Calendar",
+        "actionBox": {
+          "x": 273,
+          "y": 60,
+          "w": 101,
+          "h": 44,
+          "top": 60,
+          "bottom": 104,
+          "left": 273,
+          "right": 374
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit\n\nHub\nApps\nAdd\nFind\nSections"
+  },
+  {
+    "name": "settings-390",
+    "url": "http://127.0.0.1:4210/settings",
+    "title": "Settings",
+    "h1": "Settings",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Settings"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Settings",
+      "box": {
+        "top": 205,
+        "bottom": 1042,
+        "h": 837
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [
+      {
+        "text": "Account\nSynthetic User · synthetic",
+        "box": {
+          "x": 16,
+          "y": 246,
+          "w": 358,
+          "h": 64,
+          "top": 246,
+          "bottom": 310,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Profile\nNot set",
+        "box": {
+          "x": 16,
+          "y": 311,
+          "w": 358,
+          "h": 64,
+          "top": 311,
+          "bottom": 375,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Finance\nUnlocked · Auto-lock 15 min",
+        "box": {
+          "x": 16,
+          "y": 376,
+          "w": 358,
+          "h": 64,
+          "top": 376,
+          "bottom": 440,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Appearance\nSystem · Automatic, Winter",
+        "box": {
+          "x": 16,
+          "y": 514,
+          "w": 358,
+          "h": 64,
+          "top": 514,
+          "bottom": 578,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Game\nMuted · Follow this device",
+        "box": {
+          "x": 16,
+          "y": 579,
+          "w": 358,
+          "h": 64,
+          "top": 579,
+          "bottom": 643,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Travel time off\n8 hours in a workday",
+        "box": {
+          "x": 16,
+          "y": 644,
+          "w": 358,
+          "h": 64,
+          "top": 644,
+          "bottom": 708,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Flight schedules\nNo key configured",
+        "box": {
+          "x": 16,
+          "y": 782,
+          "w": 358,
+          "h": 64,
+          "top": 782,
+          "bottom": 846,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "toastCovered": [],
+    "clipped": [
+      {
+        "text": "Account\nSynthetic User · synthetic",
+        "box": {
+          "x": 16,
+          "y": 246,
+          "w": 358,
+          "h": 64,
+          "top": 246,
+          "bottom": 310,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Profile\nNot set",
+        "box": {
+          "x": 16,
+          "y": 311,
+          "w": 358,
+          "h": 64,
+          "top": 311,
+          "bottom": 375,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Finance\nUnlocked · Auto-lock 15 min",
+        "box": {
+          "x": 16,
+          "y": 376,
+          "w": 358,
+          "h": 64,
+          "top": 376,
+          "bottom": 440,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Appearance\nSystem · Automatic, Winter",
+        "box": {
+          "x": 16,
+          "y": 514,
+          "w": 358,
+          "h": 64,
+          "top": 514,
+          "bottom": 578,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Game\nMuted · Follow this device",
+        "box": {
+          "x": 16,
+          "y": 579,
+          "w": 358,
+          "h": 64,
+          "top": 579,
+          "bottom": 643,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Travel time off\n8 hours in a workday",
+        "box": {
+          "x": 16,
+          "y": 644,
+          "w": 358,
+          "h": 64,
+          "top": 644,
+          "bottom": 708,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Flight schedules\nNo key configured",
+        "box": {
+          "x": 16,
+          "y": 782,
+          "w": 358,
+          "h": 64,
+          "top": 782,
+          "bottom": 846,
+          "left": 16,
+          "right": 374
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nApps\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections"
+  },
+  {
+    "name": "garage-vehicle-390",
+    "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+    "title": "Garage",
+    "h1": "Garage",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Garage"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Vehicles",
+      "box": {
+        "top": 980,
+        "bottom": 1078,
+        "h": 98
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Add vehicle",
+        "actionBox": {
+          "x": 261,
+          "y": 69,
+          "w": 113,
+          "h": 44,
+          "top": 69,
+          "bottom": 113,
+          "left": 261,
+          "right": 374
+        }
+      }
+    ],
+    "clipped": [
+      {
+        "text": "Edit",
+        "box": {
+          "x": 198,
+          "y": 830,
+          "w": 61,
+          "h": 44,
+          "top": 830,
+          "bottom": 874,
+          "left": 198,
+          "right": 259
+        }
+      },
+      {
+        "text": "Remove",
+        "box": {
+          "x": 267,
+          "y": 830,
+          "w": 90,
+          "h": 44,
+          "top": 830,
+          "bottom": 874,
+          "left": 267,
+          "right": 357
+        }
+      },
+      {
+        "text": "Hub",
+        "box": {
+          "x": 8,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 8,
+          "right": 83
+        }
+      },
+      {
+        "text": "Apps",
+        "box": {
+          "x": 83,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 83,
+          "right": 158
+        }
+      },
+      {
+        "text": "Add",
+        "box": {
+          "x": 158,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 158,
+          "right": 232
+        }
+      },
+      {
+        "text": "Find",
+        "box": {
+          "x": 232,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 232,
+          "right": 307
+        }
+      },
+      {
+        "text": "Sections",
+        "box": {
+          "x": 307,
+          "y": 788,
+          "w": 75,
+          "h": 56,
+          "top": 788,
+          "bottom": 844,
+          "left": 307,
+          "right": 382
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nUpdate reading\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmerica/Los_Angeles\nReadings\n\n12,450 mi\n\n2026-12-25\n\nEdit\nRemove\n\n12,453 mi\n\n2026-12-25\n\nEdit\nRemove\nHub\nApps\nAdd\nFind\nSections"
+  },
+  {
+    "name": "garage-reading-390",
+    "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+    "title": "Garage",
+    "h1": "Garage",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Garage"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Vehicles",
+      "box": {
+        "top": 1090,
+        "bottom": 1188,
+        "h": 98
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Save reading",
+        "actionBox": {
+          "x": 32,
+          "y": 52,
+          "w": 44,
+          "h": 46,
+          "top": 52,
+          "bottom": 98,
+          "left": 32,
+          "right": 76
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nAdd reading\n\nSynthetic wagon\n\nLast reading 12,453 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilo"
+  },
+  {
+    "name": "garage-reading-focus-390",
+    "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+    "title": "Garage",
+    "h1": "Garage",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Garage"
+    },
+    "cutCount": 0,
+    "shoreline": null,
+    "dock": {
+      "label": "Vehicles",
+      "box": {
+        "top": 1090,
+        "bottom": 1188,
+        "h": 98
+      }
+    },
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Save reading",
+        "actionBox": {
+          "x": 32,
+          "y": 52,
+          "w": 44,
+          "h": 46,
+          "top": 52,
+          "bottom": 98,
+          "left": 32,
+          "right": 76
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n1 vehicle\n\nAdd vehicle\nVehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles\n\nVEHICLE\n\nSynthetic wagon\nOdometer\n\n2026-12-25\n\n12,453 mi\n\nThis is the last recorded measurement, not a new observation.\n\nComparable distance 12,453 mi.\n\nAdd reading\n\nSynthetic wagon\n\nLast reading 12,453 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilo"
+  },
+  {
+    "name": "public-home-1280",
+    "url": "http://127.0.0.1:4210/",
+    "title": "Vivek Panchagnula · Software, infrastructure, and AI",
+    "h1": "Vivek Panchagnula",
+    "fonts": {
+      "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "56px",
+      "weight": "600",
+      "line": "56px",
+      "text": "Vivek Panchagnula"
+    },
+    "cutCount": 1,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "Both stations ready. This demonstration is fictional.",
+        "box": {
+          "x": 551,
+          "y": 78,
+          "w": 1,
+          "h": 1,
+          "top": 78,
+          "bottom": 79,
+          "left": 551,
+          "right": 552
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [],
+    "clipped": [
+      {
+        "text": "Explore\n→",
+        "box": {
+          "x": 446,
+          "y": 779,
+          "w": 61,
+          "h": 44,
+          "top": 779,
+          "bottom": 823,
+          "left": 446,
+          "right": 507
+        }
+      }
+    ],
+    "overflowX": false,
+    "vermilion": 7,
+    "textHead": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nSoftware Engineer · SpaceX · Aug 2025–Present\n\nVivek Panchagnula\n\nSoftware, infrastructure, and AI.\n\nEmail\nGitHub\n(opens in a new tab)\nLinkedIn\n(opens in a new tab)\nAbout\nThe Signal House\n\nFictional cutaway of two mechanical dispatch stations. Not an employer system, and not a live session.\n\nArrow keys step the demonstration. Home resets it.\n\n·\n·\n·\n·\nWest bank\nQueue\nEast bank\n\nBoth stations ready. This demonstration is "
+  },
+  {
+    "name": "login-1280",
+    "url": "http://127.0.0.1:4210/auth/login",
+    "title": "Sign in",
+    "h1": "Sign in",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Sign in"
+    },
+    "cutCount": 1,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 705,
+          "y": 345,
+          "w": 350,
+          "h": 8,
+          "top": 345,
+          "bottom": 353,
+          "left": 705,
+          "right": 1055
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 856,
+          "y": 72,
+          "w": 400,
+          "h": 8,
+          "top": 72,
+          "bottom": 80,
+          "left": 856,
+          "right": 1256
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nAccount\nThe username names this workspace account.\nSession\nSign-in opens the session. The passphrase is also the vault key.\nRecovery\nA lost passphrase cannot be reset. Encrypted records stay unreadable.\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+  },
+  {
+    "name": "public-home-390",
+    "url": "http://127.0.0.1:4210/",
+    "title": "Vivek Panchagnula · Software, infrastructure, and AI",
+    "h1": "Vivek Panchagnula",
+    "fonts": {
+      "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "38px",
+      "weight": "600",
+      "line": "40px",
+      "text": "Vivek Panchagnula"
+    },
+    "cutCount": 1,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "Both stations ready. This demonstration is fictional.",
+        "box": {
+          "x": 17,
+          "y": 337,
+          "w": 1,
+          "h": 1,
+          "top": 337,
+          "bottom": 338,
+          "left": 17,
+          "right": 18
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Home",
+        "actionBox": {
+          "x": 27,
+          "y": 62,
+          "w": 44,
+          "h": 44,
+          "top": 62,
+          "bottom": 106,
+          "left": 27,
+          "right": 71
+        }
+      },
+      {
+        "toast": "",
+        "action": "Work",
+        "actionBox": {
+          "x": 92,
+          "y": 62,
+          "w": 44,
+          "h": 44,
+          "top": 62,
+          "bottom": 106,
+          "left": 92,
+          "right": 136
+        }
+      },
+      {
+        "toast": "",
+        "action": "About",
+        "actionBox": {
+          "x": 158,
+          "y": 62,
+          "w": 44,
+          "h": 44,
+          "top": 62,
+          "bottom": 106,
+          "left": 158,
+          "right": 202
+        }
+      },
+      {
+        "toast": "",
+        "action": "Workspace",
+        "actionBox": {
+          "x": 224,
+          "y": 62,
+          "w": 74,
+          "h": 44,
+          "top": 62,
+          "bottom": 106,
+          "left": 224,
+          "right": 298
+        }
+      },
+      {
+        "toast": "",
+        "action": "Demo",
+        "actionBox": {
+          "x": 319,
+          "y": 62,
+          "w": 44,
+          "h": 44,
+          "top": 62,
+          "bottom": 106,
+          "left": 319,
+          "right": 363
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 7,
+    "textHead": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nSoftware Engineer · SpaceX · Aug 2025–Present\n\nVivek Panchagnula\n\nSoftware, infrastructure, and AI.\n\nEmail\nGitHub\n(opens in a new tab)\nLinkedIn\n(opens in a new tab)\nAbout\nThe Signal House\n\nFictional cutaway of two mechanical dispatch stations. Not an employer system, and not a live session.\n\nArrow keys step the demonstration. Home resets it.\n\nWest bank\n\n·\n·\n·\n·\n\nReady\n\nEast bank\n\nQueue\n\nReady\n\nBoth stations ready. This "
+  },
+  {
+    "name": "login-390",
+    "url": "http://127.0.0.1:4210/auth/login",
+    "title": "Sign in",
+    "h1": "Sign in",
+    "fonts": {
+      "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "text": "Sign in"
+    },
+    "cutCount": 1,
+    "shoreline": null,
+    "dock": null,
+    "toasts": [
+      {
+        "text": "",
+        "box": {
+          "x": 37,
+          "y": 548,
+          "w": 316,
+          "h": 8,
+          "top": 548,
+          "bottom": 556,
+          "left": 37,
+          "right": 353
+        }
+      },
+      {
+        "text": "",
+        "box": {
+          "x": 16,
+          "y": 64,
+          "w": 358,
+          "h": 8,
+          "top": 64,
+          "bottom": 72,
+          "left": 16,
+          "right": 374
+        }
+      }
+    ],
+    "dockCovered": [],
+    "toastCovered": [
+      {
+        "toast": "",
+        "action": "Account",
+        "actionBox": {
+          "x": 16,
+          "y": 24,
+          "w": 48,
+          "h": 44,
+          "top": 24,
+          "bottom": 68,
+          "left": 16,
+          "right": 64
+        }
+      }
+    ],
+    "clipped": [],
+    "overflowX": false,
+    "vermilion": 0,
+    "textHead": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+  }
+]

@@ -65,6 +65,7 @@ interface Settings {
         <ui-button variant="secondary" type="button" (clicked)="load()">Retry</ui-button>
       } @else if (!data()) {
         <p role="status">{{ connectionOnly() ? "Checking FlightAware settings…" : "Loading workday hours…" }}</p>
+        <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
       } @else if (connectionOnly()) {
         @if (data()?.flightaware; as flight) {
           <p>
@@ -148,6 +149,17 @@ interface Settings {
         align-items: center;
         min-height: 44px;
         margin-top: 0.75rem;
+      }
+      .load-skel {
+        display: grid;
+        gap: var(--space-3);
+        margin: var(--space-4) 0;
+      }
+      .load-skel span {
+        display: block;
+        height: 4.5rem;
+        border: 1px solid var(--rule);
+        background: var(--work);
       }
     `,
   ],

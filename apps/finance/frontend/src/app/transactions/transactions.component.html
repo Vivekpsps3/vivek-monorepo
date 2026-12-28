@@ -4,6 +4,11 @@
     [title]="typeFilter === 'income' ? 'Income' : typeFilter === 'expense' ? 'Spending' : 'Activity'">
 
     @if (!historyOnly && ledgerEmpty) {
+      <svg class="activity-empty__art" viewBox="0 0 160 72" aria-hidden="true">
+        <path d="M16 20h128M16 36h96M16 52h112" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M72 40l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="78" y="52" width="4" height="4" fill="var(--mark)"/>
+      </svg>
       <h2 #emptyHeading tabindex="-1" class="empty-ledger">No transactions yet</h2>
       @if (hasNarrowingFilters) {
         <ui-button variant="ghost" size="sm" (clicked)="clearFilters()">Clear filters</ui-button>
@@ -357,7 +362,7 @@
             @let classification = tx.kind === 'ambiguous_credit';
             @let amountClass = transactionAmountClass(tx);
             <tr class="tx-row">
-              <td class="tx-date">{{ tx.date | appDate }}</td>
+              <td class="tx-date" data-label="Date">{{ tx.date | appDate }}</td>
               <th scope="row" class="tx-summary">
                 <div class="tx-desc">
                   <span class="tx-desc__name">{{ name }}</span>
@@ -389,10 +394,10 @@
                   }
                 </div>
               </th>
-              <td class="amount-col tx-amount" [class.positive]="amountClass === 'positive'" [class.negative]="amountClass === 'negative'">
+              <td class="amount-col tx-amount" data-label="Amount" [class.positive]="amountClass === 'positive'" [class.negative]="amountClass === 'negative'">
                 {{ transactionAmountPrefix(tx) }}{{ tx.amount | money }}
               </td>
-              <td class="tx-actions">
+              <td class="tx-actions" data-label="Actions">
                 <div class="row-actions">
                   <ui-button variant="ghost" size="sm" [disabled]="isDeleting(tx.id)" (clicked)="editTransaction(tx)">Edit</ui-button>
                   <ui-button variant="ghost" size="sm" [disabled]="isDeleting(tx.id)" (clicked)="deleteTransaction(tx)">Delete</ui-button>
@@ -687,7 +692,7 @@
         <ui-button variant="ghost" size="sm" [disabled]="importWorkflow.importCommitting" (clicked)="importWorkflow.clearImportSelection()">Clear selection</ui-button>
       </div>
       @for (entry of importWorkflow.importPreviews; track entry.id) {
-        <section class="import-file-preview" [attr.aria-label]="entry.filename + ' preview'">
+        <section class="import-file-preview" [class.import-file-preview--failed]="!!entry.error" [attr.aria-label]="entry.filename + ' preview'">
           <h4>{{ entry.filename }} · {{ importWorkflow.importBank(entry.bank_slug)?.name }}</h4>
           @if (entry.error) {
             <p class="import-error" role="alert">{{ importWorkflow.importFileError(entry.error) }}</p>

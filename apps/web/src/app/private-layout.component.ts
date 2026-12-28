@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, HostListener, Injector, ViewChild, inject, isDevMode, signal } from '@angular/core';
+import { AfterViewChecked, AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, HostBinding, HostListener, Injector, ViewChild, inject, isDevMode, signal } from '@angular/core';
 import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationSkipped, NavigationStart, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ReturnContext, UiIconComponent, UiStateComponent, UserMenuContent, currentSectionNavLink, safeNextPathFrom, type UiSectionNavItem } from '@vivek/ui';
-import { financeImportsPath, financeSections, startFinanceTripSpend } from '../../../finance/frontend/src/public-api';
+import { todayIsoDate } from '@vivek/browser';
+import { ReturnContext, UiButtonComponent, UiIconComponent, UiStateComponent, UserMenuContent, beginOverlayPrivacyCut, currentSectionNavLink, cutOpenOverlays, endOverlayPrivacyCut, safeNextPathFrom, type UiSectionNavItem } from '@vivek/ui';
+import { FinanceLockService, financeImportsPath, financeSections, financeVaultPresent, startFinanceTripSpend } from '../../../finance/frontend/src/public-api';
 import { mediaSections } from '../../../media/frontend/src/public-api';
 import { travelSections } from '../../../travel/frontend/src/public-api';
 import { SessionService } from './platform/session.service';
@@ -11,20 +12,31 @@ import { HealthChipComponent } from './hub/health-chip.component';
 import { SearchDialogComponent } from './search/search-dialog.component';
 import { MemoryGalleryComponent } from './town/memory-gallery.component';
 import { galleryPlaceFor } from './town/memory-gallery';
+import { activateEditingControl, bindEditingChrome, editingDockControls, type EditingChrome } from './editing-chrome';
+import { bindKeyboardInset } from './platform/auth/keyboard-inset';
 
 @Component({
   selector: 'suite-private-layout',
   standalone: true,
-  imports: [RouterLink, RouterOutlet, AsyncPipe, NgTemplateOutlet, UiIconComponent, SearchDialogComponent, UiStateComponent, HealthChipComponent, MemoryGalleryComponent],
+  imports: [RouterLink, RouterOutlet, AsyncPipe, NgTemplateOutlet, UiButtonComponent, UiIconComponent, SearchDialogComponent, UiStateComponent, HealthChipComponent, MemoryGalleryComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './private-layout.component.html',
   styleUrl: './private-layout.component.css',
 })
-export class PrivateLayoutComponent {
+export class PrivateLayoutComponent implements AfterViewInit, AfterViewChecked {
   readonly session = inject(SessionService);
   readonly featureMenu = inject(UserMenuContent);
   readonly menuOpen = signal(false);
   readonly searchOpen = signal(false);
+  readonly addOpen = signal(false);
+  readonly phoneSheet = signal<'apps' | 'sections' | null>(null);
+  readonly vaultPresent = signal(false);
+  readonly editing = signal<EditingChrome | null>(null);
+
+  @HostBinding('class.is-editing')
+  get editingChrome(): boolean {
+    return this.editing() !== null;
+  }
 
   @ViewChild(SearchDialogComponent) private searchDialog?: SearchDialogComponent;
 
@@ -34,7 +46,7 @@ export class PrivateLayoutComponent {
   @HostListener('document:keydown', ['$event'])
   onSearchShortcut(event: KeyboardEvent): void {
     if (event.defaultPrevented || event.repeat || !this.session.currentUser ||
-      document.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [role="menu"]:not([hidden]), #user-dropdown, #app-switcher-menu')) return;
+      document.querySelector('dialog[open], [role="dialog"][aria-modal="true"], [role="menu"]:not([hidden]):not([data-exiting]), #user-dropdown, #app-switcher-menu')) return;
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       this.openSearch();
@@ -49,17 +61,47 @@ export class PrivateLayoutComponent {
   openSearch(): void {
     this.closeMenu(false);
     this.closeSwitcher(false);
+    this.addOpen.set(false);
     this.searchOpen.set(true);
     this.searchDialog?.onOpened();
+  }
+
+  toggleAdd(): void {
+    this.closeMenu(false);
+    this.closeSwitcher(false);
+    this.addOpen.update(open => !open);
+  }
+
+  closeAdd(): void {
+    this.addOpen.set(false);
+  }
+
+  transactionHref(): string {
+    return `/finance/spending?t=activity&date=${todayIsoDate()}&add=1`;
+  }
+
+  healthAddState(): Record<string, unknown> {
+    return { ...this.returns.link(this.router.url), healthQuickAdd: true };
   }
 
   closeSearch(): void {
     this.searchOpen.set(false);
   }
   @ViewChild('userMenu') private userMenu?: ElementRef<HTMLElement>;
-  @ViewChild('userButton') private userButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('userButton') private userButton?: ElementRef<HTMLElement>;
   @ViewChild('switcher') private switcher?: ElementRef<HTMLElement>;
   @ViewChild('switcherButton') private switcherButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('phoneDock') private phoneDock?: ElementRef<HTMLElement>;
+  @ViewChild('addMenu') private addMenu?: ElementRef<HTMLElement>;
+  @ViewChild('appsDock') private appsDock?: ElementRef<HTMLButtonElement>;
+  @ViewChild('sectionsDock') private sectionsDock?: ElementRef<HTMLButtonElement>;
+  @ViewChild('addDock') private addDock?: ElementRef<HTMLButtonElement>;
+  @ViewChild('workspace') private workspace?: ElementRef<HTMLElement>;
+  private switcherOpener: HTMLElement | null = null;
+  private stopKeyboard?: () => void;
+  private stopEditing?: () => void;
+  private editingWorkspace: HTMLElement | null = null;
+  private concealedEditControls: HTMLElement[] = [];
 
   private readonly router = inject(Router);
   protected readonly galleryPlace = signal(galleryPlaceFor(this.router.url));
@@ -81,7 +123,14 @@ export class PrivateLayoutComponent {
       { label: 'Memory Shelves', link: '/town/memory' },
       { label: 'Harbor Rhythm', link: '/town/rhythm' },
     ] },
-    { label: 'Pixels', href: '/pixels', sections: [{ label: 'Life', link: '/pixels/life' }] },
+    { label: 'Pixels', href: '/pixels', sections: [
+      { label: 'Day', link: '/pixels/day' },
+      { label: 'Year', link: '/pixels' },
+      { label: 'Life', link: '/pixels/life' },
+      { label: 'Photos', link: '/pixels/photos' },
+    ] },
+    { label: 'Garage', href: '/garage', sections: [] },
+    { label: 'Settings', href: '/settings', sections: [] },
   ].map((app: { label: string; href: string; sections: readonly UiSectionNavItem[] }) => ({
     ...app,
     destinations: app.sections
@@ -91,6 +140,7 @@ export class PrivateLayoutComponent {
   protected readonly switcherApp = signal<(typeof this.apps)[number] | null>(null);
   protected readonly activeDestination = signal<string | undefined>(undefined);
   private readonly change = inject(ChangeDetectorRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private lastFocusedPlace = '';
   /** Drops a heading-focus retry when a newer navigation starts. */
   private focusAttempt = 0;
@@ -99,30 +149,59 @@ export class PrivateLayoutComponent {
   private stopSettingsScroll?: () => void;
   private popstate = false;
 
-  private readonly tripSpend = startFinanceTripSpend(inject(Injector));
+  private readonly injector = inject(Injector);
+  private readonly tripSpend = startFinanceTripSpend(this.injector);
+  private phoneEditingQuery: MediaQueryList | null = null;
+  private readonly onPhoneEditingChange = (): void => {
+    this.concealFormEditControls(this.editing());
+  };
+
+  private readonly financeLock = inject(FinanceLockService);
 
   constructor() {
     const destroy = inject(DestroyRef);
     destroy.onDestroy(() => {
       this.cancelArrivalFocus();
       this.stopSettingsScroll?.();
+      this.stopKeyboard?.();
+      this.phoneEditingQuery?.removeEventListener('change', this.onPhoneEditingChange);
+      this.stopEditing?.();
+      this.editingWorkspace = null;
+      this.concealFormEditControls(null);
       this.tripSpend.stop();
     });
     this.session.cleared$?.pipe(takeUntilDestroyed(destroy)).subscribe(() => {
+      beginOverlayPrivacyCut();
+      cutOpenOverlays();
+      endOverlayPrivacyCut();
       this.settingsReturn = null;
       this.returns.consumeSettingsExit();
       this.stopSettingsScroll?.();
+      this.closeSearch();
     });
-    this.session.user$.pipe(takeUntilDestroyed(destroy)).subscribe(() => {
+    let ownerId = this.session.currentUser?.id ?? null;
+    this.session.user$.pipe(takeUntilDestroyed(destroy)).subscribe(user => {
+      const next = user?.id ?? null;
+      if (ownerId !== next) {
+        beginOverlayPrivacyCut();
+        cutOpenOverlays();
+        endOverlayPrivacyCut();
+        this.closeSearch();
+      }
+      ownerId = next;
       this.closeMenu(false);
       this.closeSwitcher(false);
+      this.closeAdd();
       this.tripSpend.sync();
+      this.vaultPresent.set(financeVaultPresent());
     });
+    this.vaultPresent.set(financeVaultPresent());
     if (typeof document === 'undefined') return;
     this.router.events.pipe(takeUntilDestroyed(destroy)).subscribe(event => {
       if (event instanceof NavigationStart) {
         this.settingsReturn = null;
         this.stopSettingsScroll?.();
+        this.editing.set(null);
         this.popstate = event.navigationTrigger === 'popstate';
         if (!this.popstate) this.returns.consumeSettingsExit();
         return;
@@ -142,7 +221,10 @@ export class PrivateLayoutComponent {
       this.galleryPlace.set(galleryPlaceFor(event.urlAfterRedirects));
       this.closeMenu(false);
       this.closeSwitcher(false);
+      this.closeAdd();
+      this.editing.set(null);
       this.tripSpend.sync();
+      this.vaultPresent.set(financeVaultPresent());
       this.change.markForCheck();
       const app = this.currentApp;
       const destination = app && currentSectionNavLink(this.router, app.sections);
@@ -157,6 +239,80 @@ export class PrivateLayoutComponent {
       if (view) this.settingsReturn = { navigation: event.id, path, top: view.top };
       this.focusArrivedPlace(place, path, explicitReturn ? view : null);
     });
+  }
+
+  ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+    this.stopKeyboard = bindKeyboardInset(this.host.nativeElement, () => undefined);
+    if (typeof matchMedia === 'function') {
+      this.phoneEditingQuery = matchMedia('(max-width: 759px)');
+      this.phoneEditingQuery.addEventListener('change', this.onPhoneEditingChange);
+    }
+    this.bindWorkspaceEditing();
+  }
+
+  ngAfterViewChecked(): void {
+    if (typeof window === 'undefined') return;
+    this.bindWorkspaceEditing();
+  }
+
+  private bindWorkspaceEditing(): void {
+    const workspace = this.workspace?.nativeElement ?? null;
+    if (workspace === this.editingWorkspace) return;
+    this.stopEditing?.();
+    this.editingWorkspace = workspace;
+    if (!workspace) {
+      this.stopEditing = undefined;
+      return;
+    }
+    this.stopEditing = bindEditingChrome(workspace, chrome => {
+      const current = this.editing();
+      if (chrome?.root === current?.root
+        && chrome?.cancelLabel === current?.cancelLabel
+        && chrome?.commitLabel === current?.commitLabel
+        && chrome?.commitDisabled === current?.commitDisabled
+        && chrome?.extras.map(extra => extra.label + extra.disabled).join() === current?.extras.map(extra => extra.label + extra.disabled).join()) return;
+      this.editing.set(chrome);
+      this.concealFormEditControls(chrome);
+      if (chrome) {
+        this.closeMenu(false);
+        this.closeSwitcher(false);
+        this.closeAdd();
+      }
+      this.change.markForCheck();
+    });
+  }
+
+  private concealFormEditControls(chrome: EditingChrome | null): void {
+    for (const control of this.concealedEditControls) {
+      control.removeAttribute('aria-hidden');
+      control.removeAttribute('tabindex');
+      control.classList.remove('is-dock-owned');
+    }
+    this.concealedEditControls = [];
+    if (!chrome) return;
+    const phoneDockOwnsActions = typeof matchMedia === 'function' && matchMedia('(max-width: 759px)').matches;
+    if (!phoneDockOwnsActions) return;
+    for (const control of editingDockControls(chrome.root)) {
+      control.tabIndex = -1;
+      control.setAttribute('aria-hidden', 'true');
+      control.classList.add('is-dock-owned');
+      this.concealedEditControls.push(control);
+    }
+  }
+
+  cancelEditing(): void {
+    const chrome = this.editing();
+    if (chrome) activateEditingControl(chrome.cancel);
+  }
+
+  commitEditing(): void {
+    const chrome = this.editing();
+    if (chrome) activateEditingControl(chrome.commit);
+  }
+
+  commitExtra(control: HTMLElement): void {
+    activateEditingControl(control);
   }
 
   protected get skipLinkHref(): string {
@@ -225,7 +381,11 @@ export class PrivateLayoutComponent {
     const started = performance.now();
     let placed: HTMLElement | null = null;
     const shellToggle = (node: EventTarget | null): boolean =>
-      node === this.switcherButton?.nativeElement || node === this.userButton?.nativeElement;
+      node === this.switcherButton?.nativeElement
+      || node === this.accountToggle()
+      || node === this.appsDock?.nativeElement
+      || node === this.sectionsDock?.nativeElement
+      || node === this.addDock?.nativeElement;
     const pageControl = (node: EventTarget | null): boolean =>
       node instanceof HTMLElement
       && !!node.closest('#workspace-content')
@@ -244,7 +404,7 @@ export class PrivateLayoutComponent {
       const dialogOpen = !!document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]');
       const opener = settings?.focus && path === financeImportsPath
         ? document.getElementById('settings-opener-' + settings.focus)
-        : this.userButton?.nativeElement;
+        : this.accountToggle();
       const target = settings ? opener : document.querySelector<HTMLElement>('#workspace-content main h1');
       // This heading was already placed. A queued tick must not call focus().
       if (placed && placed.isConnected && target === placed) return;
@@ -291,8 +451,61 @@ export class PrivateLayoutComponent {
 
   toggleSwitcher(): void {
     this.closeMenu(false);
+    this.closeAdd();
+    this.switcherOpener = this.switcherButton?.nativeElement ?? null;
+    this.phoneSheet.set(this.switcherApp() ? null : 'apps');
     this.switcherApp.update(open => open ? null : this.currentApp ?? this.apps[0]);
     this.paintMenus();
+  }
+
+  openApps(): void {
+    this.closeMenu(false);
+    this.closeAdd();
+    if (this.phoneSheet() === 'apps' && this.switcherApp()) {
+      this.closeSwitcher();
+      return;
+    }
+    this.switcherOpener = this.appsDock?.nativeElement ?? this.switcherButton?.nativeElement ?? null;
+    this.phoneSheet.set('apps');
+    this.switcherApp.set(this.currentApp ?? this.apps[0]);
+    this.paintMenus();
+  }
+
+  openSections(): void {
+    this.closeMenu(false);
+    this.closeAdd();
+    if (this.phoneSheet() === 'sections' && this.switcherApp()) {
+      this.closeSwitcher();
+      return;
+    }
+    this.switcherOpener = this.sectionsDock?.nativeElement ?? this.switcherButton?.nativeElement ?? null;
+    this.phoneSheet.set('sections');
+    this.switcherApp.set(this.currentApp ?? this.apps[0]);
+    this.paintMenus();
+    queueMicrotask(() => {
+      this.switcher?.nativeElement.querySelector<HTMLElement>('.app-switcher__sections a[aria-current="page"]')
+        ?.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  pinnedLinks(): readonly { id: string; label: string; path: string }[] {
+    const owner = this.session.currentUser?.id;
+    if (!owner) return [];
+    try {
+      const raw = localStorage.getItem(`hub.pins.v1.${owner}`);
+      if (!raw || raw.length > 128) return [];
+      const ids: unknown = JSON.parse(raw);
+      if (!Array.isArray(ids)) return [];
+      return [...new Set(ids)]
+        .flatMap(id => PINNED_DESTINATIONS.filter(pin => pin.id === id))
+        .slice(0, 3);
+    } catch {
+      return [];
+    }
+  }
+
+  lockVault(): void {
+    void this.financeLock.lockNow().then(() => this.vaultPresent.set(financeVaultPresent()));
   }
 
   protected showSections(index: number): void {
@@ -300,9 +513,15 @@ export class PrivateLayoutComponent {
     this.paintMenus();
   }
 
+  private accountToggle(): HTMLButtonElement | null {
+    const host = this.userButton?.nativeElement;
+    if (!host) return null;
+    return host.matches('button') ? host as HTMLButtonElement : host.querySelector('button');
+  }
+
   closeMenu(restoreFocus = true): void {
     this.menuOpen.set(false);
-    if (restoreFocus) this.userButton?.nativeElement.focus();
+    if (restoreFocus) this.accountToggle()?.focus();
   }
 
   /**
@@ -324,14 +543,17 @@ export class PrivateLayoutComponent {
 
   closeSwitcher(restoreFocus = true): void {
     this.switcherApp.set(null);
+    this.phoneSheet.set(null);
     if (restoreFocus) {
       this.paintMenus();
-      this.switcherButton?.nativeElement.focus({ preventScroll: true });
+      (this.switcherOpener ?? this.switcherButton?.nativeElement)?.focus({ preventScroll: true });
     }
+    this.switcherOpener = null;
   }
 
   openSettings(event: MouseEvent): void {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // ui-button preventDefault()s type=button clicks before emitting clicked.
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     void this.router.navigateByUrl('/settings', { state: this.returns.startSettings(this.router.url) });
   }
@@ -369,8 +591,11 @@ export class PrivateLayoutComponent {
   @HostListener('document:focusin', ['$event'])
   onOutside(event: Event): void {
     if (!(event.target instanceof Node)) return;
+    if (this.phoneDock?.nativeElement.contains(event.target)) return;
     if (this.menuOpen() && !this.userMenu?.nativeElement.contains(event.target)) this.closeMenu(false);
     if (this.switcherApp() && !this.switcher?.nativeElement.contains(event.target)) this.closeSwitcher(false);
+    if (this.addOpen() && !this.addMenu?.nativeElement.contains(event.target)
+      && !(event.target instanceof Element && event.target.closest('.add-toggle'))) this.closeAdd();
   }
 
   @HostListener('document:keydown.escape', ['$event'])
@@ -379,6 +604,13 @@ export class PrivateLayoutComponent {
       event.preventDefault();
       event.stopPropagation();
       this.closeSwitcher();
+      return;
+    }
+    if (this.addOpen()) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.closeAdd();
+      this.addDock?.nativeElement.focus({ preventScroll: true });
       return;
     }
     if (!this.menuOpen()) return;
@@ -398,6 +630,14 @@ export class PrivateLayoutComponent {
     return this.currentApp?.label ?? 'Apps';
   }
 
+  get currentSectionLabel(): string {
+    const app = this.currentApp;
+    if (!app) return '';
+    const destination = this.activeDestination();
+    const label = app.sections.find(section => section.link === destination)?.label ?? app.label;
+    return label === app.label ? '' : label;
+  }
+
   get switcherLabel(): string {
     return this.currentApp
       ? `Switch apps and destinations. Current app ${this.appName}`
@@ -413,3 +653,14 @@ export class PrivateLayoutComponent {
     return safeNextPathFrom(this.router.url) ?? '/hub';
   }
 }
+
+const PINNED_DESTINATIONS = [
+  { id: 'finance', label: 'Holdings', path: '/finance/have?t=holdings' },
+  { id: 'travel', label: 'Trips', path: '/travel' },
+  { id: 'media', label: 'Library', path: '/media/library' },
+  { id: 'health', label: 'Health', path: '/town/clinic' },
+  { id: 'pixels', label: 'Pixels', path: '/pixels' },
+  { id: 'town', label: 'Town', path: '/town' },
+  { id: 'review', label: 'Weekly review', path: '/town/review' },
+  { id: 'garage', label: 'Garage', path: '/garage' },
+] as const;

@@ -58,7 +58,7 @@ test.describe('Game preferences at 1280', () => {
     await page.keyboard.press('Space');
     await game.getByRole('radio', { name: 'Reduce motion' }).focus();
     await page.keyboard.press('Space');
-    await expect(game.getByRole('status')).toContainText('Saved on this device.');
+    await expect(game.getByRole('status').filter({ hasText: 'Saved on this device.' })).toContainText('Saved on this device.');
     expect(await audioCreated(page)).toBe(0);
     await page.reload();
     await expect(mute).toBeChecked();
@@ -138,7 +138,7 @@ test.describe('Today with blocked storage at 390', () => {
     await expect(page.locator('.viewport')).toHaveAttribute('data-day', 'night');
     await expect(page.locator('.viewport')).toHaveAttribute('data-motion', 'reduce');
     await expect(page.locator('.viewport')).toHaveAttribute('data-ambience', 'still');
-    const today = page.getByRole('button', { name: 'Today', exact: true });
+    const today = page.getByRole('button', { name: /^Today/ });
     await today.focus();
     await page.keyboard.press('Enter');
     await expect(today).toHaveAttribute('aria-expanded', 'true');

@@ -42,6 +42,11 @@ test.describe('Town landmarks', () => {
   }
 });
 
+function studySave(page: Page, study: Locator): Locator {
+  return page.getByRole('navigation', { name: 'Editing' }).getByRole('button', { name: 'Save', exact: true })
+    .or(study.getByRole('button', { name: 'Save', exact: true }));
+}
+
 async function showShell(page: Page, width: number, theme: 'light' | 'dark'): Promise<void> {
   await page.setViewportSize({ width, height: width === 390 ? 844 : 800 });
   await page.addInitScript(value => localStorage.setItem('suite-theme', value), theme);
@@ -55,9 +60,13 @@ async function keyboardOpenApp(page: Page, name: string, width: number): Promise
     const toggle = page.locator('.app-switcher__toggle');
     await toggle.focus();
     await page.keyboard.press('Enter');
-    const link = page.locator('#app-switcher-menu').getByRole('link', { name, exact: true });
+    const menu = page.locator('#app-switcher-menu');
+    await expect(menu).toBeVisible();
+    const link = menu.getByRole('group', { name: 'App home pages' }).getByRole('link', { name, exact: true });
     await link.focus();
+    await expect(link).toBeFocused();
     await page.keyboard.press('Enter');
+    await expect(menu).toBeHidden();
     return;
   }
   const link = page.locator('nav.app-switcher__bar').getByRole('link', { name, exact: true });
@@ -146,7 +155,7 @@ test('study learning saves and undo retracts the dated annotation', async ({ pag
   await study.getByLabel('Name', { exact: true }).fill('A tide worth remembering');
   await study.getByLabel('Note', { exact: true }).fill('A learning note saved through the real source.');
   await study.locator('#concept-understood').fill(today);
-  await study.getByRole('button', { name: 'Save', exact: true }).click();
+  await studySave(page, study).click();
   await expect(study.locator('form')).toHaveCount(0);
   await study.getByRole('tab', { name: 'Understood', exact: true }).click();
   const created = study.locator('article').filter({ has: page.getByRole('heading', { name: 'A tide worth remembering', exact: true }) });
@@ -164,7 +173,7 @@ test('study learning saves and undo retracts the dated annotation', async ({ pag
   await expect(page.getByRole('heading', { level: 1, name: 'Study' })).toBeFocused();
   await card.getByRole('button', { name: 'Edit', exact: true }).click();
   await study.getByLabel('Name', { exact: true }).fill('Understanding the tide');
-  await study.getByRole('button', { name: 'Save', exact: true }).click();
+  await studySave(page, study).click();
   await expect(card).toBeFocused();
   await expect(card.getByRole('heading', { name: 'Understanding the tide', exact: true })).toBeVisible();
   await page.goto(`/pixels/day?date=${today}`);
@@ -237,7 +246,7 @@ test.describe('Library study', () => {
     await page.keyboard.press('Enter');
     await study.getByLabel('Note', { exact: true }).fill('A dated annotation kept after editing.');
     await study.getByLabel('Source', { exact: true }).fill('margin note');
-    const save = study.getByRole('button', { name: 'Save', exact: true });
+    const save = studySave(page, study);
     await atLeast44(save);
     await save.focus();
     await page.keyboard.press('Enter');
@@ -469,7 +478,7 @@ test.describe('Library study on a phone', () => {
     await edit.tap();
     await study.getByLabel('Note', { exact: true }).fill('A dated annotation kept after a touch edit.');
     await study.getByLabel('Source', { exact: true }).fill('phone margin');
-    const save = study.getByRole('button', { name: 'Save', exact: true });
+    const save = studySave(page, study);
     await atLeast44(save);
     await save.tap();
     await expect(card).toContainText('A dated annotation kept after a touch edit.');

@@ -38,6 +38,7 @@ describe('History dialog', () => {
   let api: { getCheckins: jasmine.Spy; checkin: jasmine.Spy };
 
   beforeEach(() => {
+    document.documentElement.setAttribute('data-motion', 'reduce');
     checks = new Subject();
     checkin = new Subject();
     api = {
@@ -177,4 +178,7 @@ describe('History dialog', () => {
     expect(closed).toHaveBeenCalledWith(true);
   });
 
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-motion');
+  });
 });

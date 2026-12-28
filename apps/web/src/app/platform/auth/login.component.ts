@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, inject, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, DestroyRef, ElementRef, inject, OnInit, ViewChild } from '@angular/core';
 import { usernameForStorage } from '@vivek/auth';
 import { accountErrorField, accountErrorMessage, PASSPHRASE_HINT, USERNAME_HINT } from './account-error';
 import { FormsModule } from '@angular/forms';
@@ -6,6 +6,8 @@ import { Router } from '@angular/router';
 import { authPath, continueAfterAuth } from '@vivek/ui';
 import { AuthService } from './auth.service';
 import { takeSessionEndedCopy } from './session-ended';
+import { bindKeyboardInset } from './keyboard-inset';
+import { authSkipHref, skipToAuthLandmark } from './auth-skip';
 import { ToastService, UiButtonComponent, UiCardComponent, UiInputComponent } from '@vivek/ui';
 
 @Component({
@@ -16,12 +18,13 @@ import { ToastService, UiButtonComponent, UiCardComponent, UiInputComponent } fr
   styleUrl: './login.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LoginComponent implements OnInit {
+export class LoginComponent implements OnInit, AfterViewInit {
   private auth = inject(AuthService);
   private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
   private toast = inject(ToastService);
+  private readonly host = inject(ElementRef<HTMLElement>);
 
   username = '';
   displayName = '';
@@ -31,6 +34,7 @@ export class LoginComponent implements OnInit {
   loading = false;
   error = '';
   invalidField = '';
+  activeField: 'username' | 'name' | 'password' | null = null;
   readonly usernameHint = USERNAME_HINT;
   @ViewChild('usernameField') private usernameField?: UiInputComponent;
   @ViewChild('nameField') private nameField?: UiInputComponent;
@@ -38,6 +42,16 @@ export class LoginComponent implements OnInit {
 
   clearFieldError(field: string): void {
     if (this.invalidField === field) { this.error = ''; this.invalidField = ''; }
+  }
+
+  markActive(event: FocusEvent): void {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    const auto = target.getAttribute('autocomplete') || '';
+    if (auto === 'username') this.activeField = 'username';
+    else if (auto === 'name') this.activeField = 'name';
+    else if (auto === 'current-password' || auto === 'new-password') this.activeField = 'password';
+    this.cdr.detectChanges();
   }
 
   private showError(message: string, field = ''): void {
@@ -52,6 +66,19 @@ export class LoginComponent implements OnInit {
 
   pageHref(page: 'login' | 'signup'): string {
     return authPath(page);
+  }
+
+  skipHref(): string {
+    return authSkipHref(this.router.url, 'login-main');
+  }
+
+  skipToMain(event: MouseEvent): void {
+    skipToAuthLandmark(event, 'login-main');
+  }
+
+  ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return;
+    this.destroyRef.onDestroy(bindKeyboardInset(this.host.nativeElement, () => undefined));
   }
 
   ngOnInit(): void {

@@ -32,8 +32,8 @@ async function seed(request: Parameters<typeof addItem>[0]) {
 }
 
 async function enter(page: Page, name: string, kind: string) {
-  await page.goto('/media');
-  await page.getByRole('navigation', { name: 'Media sections' }).getByRole('link', { name, exact: true }).click();
+  await page.goto('/media/library');
+  await page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name, exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`kind=${kind}`));
   await page.evaluate(() => window.scrollTo(0, 0));
   expect(await page.evaluate(() => window.scrollY)).toBe(0);

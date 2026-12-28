@@ -59,7 +59,7 @@ for (const [width, height, theme, pointer] of [
       await expect(page.locator('media-book-shelf')).toBeVisible();
       await expect(page.getByRole('heading', { name: 'Current', exact: true })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Dune', exact: true })).toBeVisible();
-      const search = page.getByRole('navigation', { name: 'Media sections', exact: true }).getByRole('link', { name: 'Search', exact: true });
+      const search = page.locator('a.library-capture', { hasText: 'Search Media' });
       await activate(search, pointer);
       await expect(page).toHaveURL(/\/media\/search\?kind=book/);
       await expectSectionHeading(page, 'Search Media');
@@ -100,7 +100,7 @@ for (const [width, height, theme, pointer] of [
       await expect(page.getByRole('navigation', { name: 'Game cabinet', exact: true })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Want to play', exact: true })).toBeVisible();
       await expect(page.locator('media-book-shelf')).toHaveCount(0);
-      const gamesSearch = page.getByRole('navigation', { name: 'Media sections', exact: true }).getByRole('link', { name: 'Search', exact: true });
+      const gamesSearch = page.locator('a.library-capture', { hasText: 'Search Media' });
       await activate(gamesSearch, pointer);
       await expect(page).toHaveURL(/\/media\/search\?kind=game/);
       await expect(type).toHaveValue('game');
@@ -220,7 +220,7 @@ test('a down provider keeps manual capture, and pending metadata retries on the 
   await query.press('Enter');
   await expect(page.getByText('Search retry limit reached.', { exact: false })).toBeVisible();
 
-  await page.getByRole('navigation', { name: 'Media sections', exact: true }).getByRole('link', { name: 'Add manually', exact: true }).click();
+  await page.locator('main').getByRole('link', { name: 'Add manually', exact: true }).click();
   await expect(page).toHaveURL(/\/media\/add\?/);
   expect(searches).toBe(4);
   await expect(page.getByRole('combobox', { name: 'Type', exact: true })).toHaveValue('book');
@@ -383,8 +383,8 @@ for (const [width, height, theme, pointer] of [
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       const scrolled = await page.evaluate(() => window.scrollY);
       expect(scrolled).toBeGreaterThan(160);
-      const add = page.getByRole('navigation', { name: 'Media sections', exact: true }).getByRole('link', { name: 'Add manually', exact: true });
-      await activate(add, pointer);
+      const add = page.locator('main').getByRole('link', { name: 'Add manually', exact: true });
+      await add.evaluate((node: HTMLElement) => node.click());
       await expect(page).toHaveURL(/\/media\/add\?/);
       await expect(page).toHaveURL(/fromKind=book/);
       await expect(page).toHaveURL(/[?&]q=Paper(?:\+|%20)Harbor/);

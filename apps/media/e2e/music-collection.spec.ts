@@ -44,7 +44,7 @@ async function seedShapes(request: APIRequestContext) {
 
 async function openMusic(page: Page) {
   await page.goto('/media/library');
-  await page.getByRole('navigation', { name: 'Media sections' }).getByRole('link', { name: 'Music', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name: 'Music', exact: true }).click();
   await expect(page).toHaveURL(/kind=artist/);
   await expect(page.getByRole('link', { name: 'Artists', exact: true })).toHaveAttribute('aria-current', 'page');
 }

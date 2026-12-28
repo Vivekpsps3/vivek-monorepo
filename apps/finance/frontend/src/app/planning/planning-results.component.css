@@ -15,6 +15,89 @@
   font-size: 0.875rem;
 }
 
+.planning-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.planning-compare__col,
+.planning-compare__delta {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--work);
+}
+
+.planning-compare__col--alt {
+  border-color: var(--hypothesis);
+}
+
+.planning-compare span,
+.planning-compare small {
+  display: block;
+  color: var(--ink-secondary);
+  font-size: var(--text-caption);
+}
+
+.planning-compare strong {
+  display: block;
+  margin: var(--space-2) 0;
+  color: var(--ink);
+  font-size: var(--text-quantity);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.planning-compare__delta {
+  grid-column: 1 / -1;
+  position: sticky;
+  bottom: calc(var(--phone-nav-h, 0px) + var(--space-2));
+  background: var(--selection);
+}
+
+.planning-compare__phone {
+  display: none;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.planning-compare__phone button,
+.planning-year {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--work);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.planning-compare__phone button[aria-pressed="true"] {
+  background: var(--selection);
+  border-color: var(--action);
+}
+
+.planning-compare__changes {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.1rem;
+  color: var(--ink);
+}
+
+.planning-year-detail td {
+  color: var(--ink-secondary);
+  white-space: normal;
+}
+
+.planning-compare__phone button:focus-visible,
+.planning-year:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
 .mc-empty-state {
   display: grid;
   place-items: center;
@@ -23,9 +106,9 @@
   min-height: 8rem;
   padding: var(--space-6);
   text-align: center;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
+  background: var(--work);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
 }
 
 .mc-empty-state h2 {
@@ -46,7 +129,7 @@
   color: var(--warning);
   background: color-mix(in srgb, var(--warning) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--warning) 40%, var(--border));
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-control);
 }
 
 .tool-results-grid {
@@ -60,9 +143,9 @@
 .tool-results-grid > div {
   min-width: 0;
   padding: var(--space-4);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: var(--work);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
 }
 
 .tool-results-grid span {
@@ -94,10 +177,10 @@
 
 .mc-kpi {
   min-width: 0;
-  padding: var(--space-4);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  background: var(--work);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
 }
 
 .mc-kpi span {
@@ -117,7 +200,8 @@
   overflow-wrap: anywhere;
   font-size: 1.35rem;
   line-height: 1.15;
-  color: var(--text);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .mc-kpi small {
@@ -162,7 +246,7 @@
   text-align: left;
   overflow-wrap: anywhere;
   border-bottom: 1px solid var(--border);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .mc-results th {
@@ -178,9 +262,44 @@
   color: var(--text);
 }
 
+@media (max-width: 390px) {
+  .mc-results,
+  .planning-compare {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+@media (max-width: 759px) {
+  .planning-compare__phone {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .planning-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .planning-compare__col.is-phone-hidden {
+    display: none;
+  }
+}
+
 @media (min-width: 769px) {
   .mc-results th,
   .mc-results td {
     white-space: nowrap;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planning-compare__phone button,
+  .planning-year {
+    transition: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .planning-compare__phone button,
+:host-context(html[data-motion="reduce"]) .planning-year {
+  transition: none;
 }

@@ -17,8 +17,9 @@
       <path d="m4-28-12 16 2 5" fill="none" stroke="#e2d9b3" opacity=".3"/>
     </g>
     <g id="lamp">
-      <path d="M0-19v22m-4 0h8" stroke="var(--cliff,#9d8465)" stroke-width="2.4" fill="none"/>
-      <path d="m-5-22 5-5 5 5-2 8h-6z" fill="var(--window,#f0d89b)" stroke="var(--stone-line,#625b53)" stroke-width="1.4"/>
+      <path d="M0-22v26m-5 0h10" stroke="var(--cliff,#9d8465)" stroke-width="2.6" fill="none"/>
+      <path d="m-6-24 6-6 6 6-2 9h-8z" fill="var(--window,#f0d89b)" stroke="var(--stone-line,#625b53)" stroke-width="1.4"/>
+      <path d="M-3-8h6" stroke="var(--stone-line,#625b53)" stroke-width="1.2"/>
     </g>
   </defs>
   <symbol id="town" viewBox="0 0 1000 640" preserveAspectRatio="none">
@@ -35,8 +36,12 @@
       <path d="m40 259 44-38 74 19-22 43-46 29-41-12zm113-147 89-52 36 5-21 64-65 33-51-14zm385-64 68 13 76 61-36 40-76-21-30-39zm-166 179 60-30-8 65-34 24-38-20zm166 159 65-3 21 40-37 32-74-8-14-32zm167 26 46-13 65 20 31 35-99-11zm-561 96 83-28 60 23-1 42-47 25-76-12-28-18zm188 36 71-28 112 30 8 38-103 6-72-13zm250-25 93-39 71 31 21 47-99 22-73-28z"/>
       <path d="M70 545c95 30 184 43 272 46 67 3 83-5 125-3 101 4 181-1 264-5 86-4 136-24 192-55l-11 32-76 36-119-7-63 23-136-16-53 15-134-8-109 1-98-27z"/>
     </g>
-    <use href="#street" fill="none" stroke="var(--road-edge,#a49170)" stroke-width="29" stroke-linejoin="round" stroke-linecap="round"/>
-    <use href="#street" fill="none" stroke="var(--road,#e6d8b6)" stroke-width="23" stroke-linejoin="round" stroke-linecap="round"/>
+    <g class="stepped-seawall" fill="var(--rim,#d4bd90)" stroke="var(--cliff,#9d8465)" stroke-width="1.2">
+      <path d="M78 548h22v10H78zm22-8h22v18h-22zm22-8h24v26h-24zm24-8h26v34h-26z"/>
+      <path d="M168 572h20v8h-20zm20-6h20v14h-20zm20-6h22v20h-22z"/>
+    </g>
+    <use href="#street" fill="none" stroke="var(--road-edge,#a49170)" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/>
+    <use href="#street" fill="none" stroke="var(--road,#e6d8b6)" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
     <use href="#street" fill="none" stroke="var(--stone,#c8bea2)" stroke-width="1.5" stroke-dasharray="3 9" stroke-linecap="round"/>
     <g fill="none" stroke="var(--road,#e6d8b6)" stroke-width="11" stroke-linecap="round">
       <path d="m154 159 16 13m188-8 1 18m185-26 12 11m291 47 18 10m-668 89 16 22m113-39 61 41m-63 44 7-28m167 26 8-15m240-2 4 14m123 61 10-16"/>
@@ -52,9 +57,38 @@
       <path d="m-34 0 16-9 112 45-15 10z" fill="var(--rim,#d4bd90)" stroke="var(--cliff,#9d8465)" stroke-width="2"/>
       <path d="m-13-6-14 10m35-2-14 10m35-2-14 10m35-2-14 10m35-2-14 10m32-3-14 10" stroke="var(--cliff,#9d8465)" fill="none" opacity=".6"/>
       <path d="m30 29 27 17 7 11-29 2-26-12z" fill="var(--wave,#d0e5dc)" opacity=".4"/>
-      <path d="m27 23 32 20 5 6-27 3-25-11z" fill="var(--coral-shadow,#8a4d4b)"/>
-      <path d="m27 20 32 20 5 6-27 2-25-10z" fill="var(--masonry,#e6d4b0)"/>
+      <path d="m27 23 32 20 5 6-27 3-25-11z" fill="#7a2e1c"/>
+      <path d="m27 20 32 20 5 6-27 2-25-10z" fill="#a34221"/>
       <path d="M34 34V4l-13 24zm3-27 14 36-14-9z" fill="var(--water-reflection,#dce7c8)" stroke="var(--stone-line,#625b53)" stroke-width="1"/>
+      <g class="pier-nets" fill="none" stroke="var(--stone-line,#625b53)" stroke-width="1.1" opacity=".85">
+        <path d="m-8 18q18 16 38 6 16 14 36 4 14 12 30 2"/>
+        <path d="m-4 22q16 18 34 8 18 14 34 6"/>
+        <path d="m2 16 6 22m10-20 5 24m12-22 4 22m12-20 5 22m12-18 4 20"/>
+      </g>
+      <g class="pier-floats">
+        <circle cx="-2" cy="28" r="3.2" fill="var(--coral,#b46e5d)" stroke="var(--stone-line,#625b53)" stroke-width=".8"/>
+        <circle cx="16" cy="34" r="2.8" fill="var(--window,#f0d89b)" stroke="var(--stone-line,#625b53)" stroke-width=".8"/>
+        <circle cx="34" cy="30" r="3" fill="var(--coral,#b46e5d)" stroke="var(--stone-line,#625b53)" stroke-width=".8"/>
+        <circle cx="52" cy="36" r="2.6" fill="var(--window,#f0d89b)" stroke="var(--stone-line,#625b53)" stroke-width=".8"/>
+        <circle cx="68" cy="31" r="2.9" fill="var(--coral,#b46e5d)" stroke="var(--stone-line,#625b53)" stroke-width=".8"/>
+      </g>
+    </g>
+    <g class="signal-arms" transform="translate(900 78)" stroke-linejoin="round">
+      <path d="M0 52V10" stroke="var(--stone-line,#625b53)" stroke-width="2.6"/>
+      <path d="M28 52V10" stroke="var(--stone-line,#625b53)" stroke-width="2.6"/>
+      <path d="M-8 10h16l-8-10zm28 0h16l-8-10z" fill="var(--ink,#182935)"/>
+      <path d="M0 20h28" stroke="var(--stone-line,#625b53)" stroke-width="1.4"/>
+      <path d="M0 28h28" stroke="var(--stone-line,#625b53)" stroke-width="1.1"/>
+      <path d="M-3 52h6m22 0h6" stroke="var(--cliff,#9d8465)" stroke-width="3"/>
+    </g>
+    <g class="sawtooth-roofs" transform="translate(548 168)" fill="var(--masonry,#e6d4b0)" stroke="var(--stone-line,#625b53)" stroke-width="1.1">
+      <path d="M0 18h10l6-12 6 12h10l6-14 6 14h10l6-11 6 11h12v12H0z"/>
+      <path d="M8 22h16v8H8zm28 0h18v8H28z" fill="var(--shade,#bba180)"/>
+    </g>
+    <g class="reading-room-window" transform="translate(214 168)" stroke-linejoin="round">
+      <path d="M0 78V8h18v70z" fill="var(--glass,#527e7d)" stroke="var(--stone-line,#625b53)" stroke-width="1.4"/>
+      <path d="M3 74V12h12v62z" fill="var(--window,#f0d89b)"/>
+      <path d="M9 12v62M3 28h12M3 44h12M3 60h12" stroke="var(--masonry,#e6d4b0)" stroke-width="1"/>
     </g>
     <g fill="none" stroke="var(--rim,#d4bd90)" stroke-width="2" opacity=".75">
       <path d="m91 117 38-20m7-3 22-11m467-10 33 18m12 6 34 16M40 331l7 17m894 86 7 29m-16 28-14 12m-201 80 35-3m14-2 48-11M87 535l22 19m74 36 30 8"/>
@@ -70,6 +104,14 @@
     <use href="#tree" transform="translate(616 258) scale(1.18)"/>
     <use href="#tree" transform="translate(642 274) scale(.88)"/>
     <use href="#tree" transform="translate(618 287) scale(.63)"/>
+    <g transform="translate(704 292)">
+      <path d="m-18 8 22-10 28 10-22 12z" fill="var(--lawn,#a7bc92)" stroke="var(--grove,#648478)" stroke-width="1.1"/>
+      <path d="m-6 6 5-10 6 7 6-11 7 9" fill="var(--leaf,#8ea48a)"/>
+    </g>
+    <g transform="translate(868 368)">
+      <path d="M0 0h22v14H0z" fill="var(--roof-shadow,#466b65)" stroke="var(--stone-line,#625b53)" stroke-width="1.1"/>
+      <path d="M4 4h14M4 8h10" stroke="var(--window,#f0d89b)" stroke-width="1.2"/>
+    </g>
     <use href="#tree" transform="translate(929 499) scale(.96)"/>
     <use href="#tree" transform="translate(900 528) scale(1.1)"/>
     <use href="#tree" transform="translate(871 556) scale(.74)"/>

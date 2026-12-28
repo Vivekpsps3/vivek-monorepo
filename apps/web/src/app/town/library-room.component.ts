@@ -1,9 +1,10 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, catchError, distinctUntilChanged, map, of, startWith, switchMap } from 'rxjs';
 import { ThemeService, UiButtonComponent } from '@vivek/ui';
+import { focusControl } from './town-clock.service';
 import { SessionService } from '../platform/session.service';
 import { readingRoom, readingRoomObjects, type ReadingRoomAsset } from './library-room.assets';
 import {
@@ -18,6 +19,7 @@ import {
   sameCamera,
   sceneQuery,
   screenToRoom,
+  visibleSceneId,
   zoomToward,
   type SceneCamera,
 } from './library-room.scene';
@@ -35,7 +37,7 @@ interface SceneGesture {
 
 @Component({
   selector: 'app-town-library-room',
-  imports: [NgTemplateOutlet, RouterLink, UiButtonComponent, TownPlaceComponent],
+  imports: [NgTemplateOutlet, UiButtonComponent, TownPlaceComponent],
   templateUrl: './library-room.component.html',
   styleUrl: './library-room.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -225,7 +227,15 @@ export class LibraryRoomComponent {
       { width: rect.width, height: rect.height },
       readingRoom.bounds,
     );
-    const visible = this.objects.filter(object => this.painted().includes(object.asset.id));
+    const painted = visibleSceneId(element, event.clientX, event.clientY, 'data-scene-object');
+    if (painted) {
+      this.selectObject(painted);
+      return;
+    }
+    const loaded = this.painted();
+    const visible = loaded.length
+      ? this.objects.filter(object => loaded.includes(object.asset.id))
+      : this.objects;
     const hit = frontObject(visible, point);
     if (hit) this.selectObject(hit.asset.id);
   }
@@ -310,7 +320,7 @@ export class LibraryRoomComponent {
   private focusObject(id: string | null): void {
     const link = id ? [...this.host.nativeElement.querySelectorAll<HTMLElement>('.objects [data-object]')]
       .find(item => item.dataset['object'] === id) : null;
-    (link ?? this.host.nativeElement.querySelector<HTMLElement>('.objects a'))?.focus();
+    focusControl(link ?? this.host.nativeElement.querySelector<HTMLElement>('.objects ui-button, .objects a'));
   }
 
   private selectObject(id: string): void {

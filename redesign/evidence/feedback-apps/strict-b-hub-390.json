@@ -1,0 +1,132 @@
+{
+  "url": "http://127.0.0.1:4210/hub",
+  "title": "Workspace",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 1867,
+  "overflowX": false,
+  "h1": {
+    "text": "Thursday, October 29",
+    "font": "Source Serif 4",
+    "size": "30px",
+    "weight": "550",
+    "line": "34px"
+  },
+  "dock": {
+    "top": 1137,
+    "bottom": 1454,
+    "h": 317,
+    "label": "Shortcuts"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Hub",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "help",
+      "text": "Keyboard shortcuts",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "more",
+      "text": "Show all 6 habits",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 11,
+  "uiBtnCount": 12,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "text": "Thursday, October 29",
+      "font": "Source Serif 4",
+      "size": "30px",
+      "weight": "550",
+      "line": "34px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Up next",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Today’s habits",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Terraria-on-Sea",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Shortcuts",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Net worth",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    }
+  ],
+  "emptyFields": [],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Thursday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account\nHub\nApps\nAdd\nFind\nSections"
+}

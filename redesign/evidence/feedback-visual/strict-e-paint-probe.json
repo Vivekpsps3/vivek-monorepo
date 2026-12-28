@@ -1,0 +1,210 @@
+{
+  "pixels": {
+    "hits": [
+      {
+        "text": "1 more named records",
+        "top": 632,
+        "bottom": 653,
+        "painted": true
+      },
+      {
+        "text": "Days after today are ahead of the calendar. They are not a predicted end.",
+        "top": 751,
+        "bottom": 772,
+        "painted": true
+      },
+      {
+        "text": "How activity colors work",
+        "top": 780,
+        "bottom": 824,
+        "painted": true
+      }
+    ],
+    "fact": {
+      "top": 686,
+      "bottom": 804,
+      "painted": false,
+      "hit": "Less\nMore\nTrip day\nPlanned trip\nFuture"
+    }
+  },
+  "library1280spine": [
+    {
+      "text": "Synthetic book 179",
+      "html": "Synthetic book 179",
+      "top": 533,
+      "h": 21,
+      "w": 51,
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal"
+    },
+    {
+      "text": "Synthetic book 178",
+      "html": "Synthetic book 178",
+      "top": 643,
+      "h": 21,
+      "w": 51,
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal"
+    },
+    {
+      "text": "Synthetic book 177",
+      "html": "Synthetic book 177",
+      "top": 753,
+      "h": 21,
+      "w": 51,
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal"
+    },
+    {
+      "text": "Synthetic book 176",
+      "html": "Synthetic book 176",
+      "top": 863,
+      "h": 21,
+      "w": 51,
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal"
+    }
+  ],
+  "town390": [
+    {
+      "label": "Music bar",
+      "top": 661,
+      "bottom": 705,
+      "painted": false,
+      "hit": "Discoveries"
+    },
+    {
+      "label": "Arcade",
+      "top": 661,
+      "bottom": 705,
+      "painted": false,
+      "hit": "Discoveries"
+    },
+    {
+      "label": "Clinic",
+      "top": 709,
+      "bottom": 753,
+      "painted": false,
+      "hit": "Synthetic archived habit"
+    },
+    {
+      "label": "Gym",
+      "top": 709,
+      "bottom": 753,
+      "painted": false,
+      "hit": "Synthetic archived habit"
+    },
+    {
+      "label": "Synthetic habit 0",
+      "top": 757,
+      "bottom": 803,
+      "painted": false,
+      "hit": "Residential\nCivic\nHarbor\nCulture\nWellness\nGarden\nR"
+    },
+    {
+      "label": "Synthetic habit 1",
+      "top": 757,
+      "bottom": 803,
+      "painted": false,
+      "hit": "Residential\nCivic\nHarbor\nCulture\nWellness\nGarden\nR"
+    },
+    {
+      "label": "Synthetic habit 2",
+      "top": 807,
+      "bottom": 853,
+      "painted": false,
+      "hit": "Apps"
+    },
+    {
+      "label": "Library",
+      "top": 613,
+      "bottom": 657,
+      "painted": true,
+      "hit": "Library"
+    },
+    {
+      "label": "Theater",
+      "top": 613,
+      "bottom": 657,
+      "painted": true,
+      "hit": "Theater"
+    },
+    {
+      "label": "Discoveries",
+      "top": 1034,
+      "bottom": 1078,
+      "painted": false,
+      "hit": "Find"
+    },
+    {
+      "label": "Synthetic archived habit",
+      "top": 712,
+      "bottom": 758,
+      "painted": true,
+      "hit": "Synthetic archived habit"
+    }
+  ],
+  "detail390": {
+    "rating": {
+      "text": "0 out of 10",
+      "top": 816,
+      "bottom": 860,
+      "painted": false,
+      "hit": "Hub"
+    },
+    "pages": {
+      "text": "Unit",
+      "top": 627,
+      "bottom": 647,
+      "painted": true,
+      "hit": "Unit"
+    }
+  },
+  "library390spine": [
+    {
+      "text": "Synthetic book 179",
+      "html": "Synthetic book 179",
+      "w": 75,
+      "h": 21,
+      "wrap": "normal",
+      "wordBreak": "normal"
+    },
+    {
+      "text": "Synthetic book 178",
+      "html": "Synthetic book 178",
+      "w": 75,
+      "h": 21,
+      "wrap": "normal",
+      "wordBreak": "normal"
+    },
+    {
+      "text": "Synthetic book 177",
+      "html": "Synthetic book 177",
+      "w": 75,
+      "h": 21,
+      "wrap": "normal",
+      "wordBreak": "normal"
+    },
+    {
+      "text": "Synthetic book 176",
+      "html": "Synthetic book 176",
+      "w": 75,
+      "h": 21,
+      "wrap": "normal",
+      "wordBreak": "normal"
+    }
+  ],
+  "garage390coming": {
+    "row": {
+      "text": "Tire rotation Tire rotation: due Sunday, Feb 28, 2027, at 17,000 mi, 4,550 mi remaining, 62 days remaining.",
+      "top": 734,
+      "bottom": 799,
+      "painted": true
+    },
+    "dockTop": 787
+  }
+}

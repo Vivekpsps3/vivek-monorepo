@@ -1,0 +1,9 @@
+{
+  "theme": "dark",
+  "choice": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "stored": "dark",
+  "h1": "Settings",
+  "url": "http://127.0.0.1:4210/settings",
+  "cutCount": 0
+}

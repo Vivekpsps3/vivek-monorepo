@@ -17,13 +17,30 @@
   gap: var(--space-3);
 }
 
+.gallery-locked {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--work);
+}
+
+.gallery-locked__art {
+  width: 10rem;
+  height: 4.5rem;
+  color: var(--ink-secondary);
+}
+
+.gallery-locked p { margin: 0; }
+
 .readout,
 .plaques,
 .desk {
-  padding: var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-elevated);
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--work);
 }
 
 .readout h2,
@@ -39,6 +56,10 @@
 .plaques h2,
 .desk h2 {
   margin-bottom: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: var(--leading-section);
 }
 
 .plaque,
@@ -52,17 +73,18 @@
   min-height: 44px;
   box-sizing: border-box;
   padding: var(--space-3);
-  border: 2px solid var(--brass);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--ground);
+  color: var(--ink);
   font: inherit;
   text-align: start;
 }
 
 .plaque.opened,
 .ledger-line.opened {
-  border-color: var(--accent);
+  border-color: var(--action);
+  background: var(--selection);
 }
 
 .record {
@@ -70,7 +92,7 @@
   gap: var(--space-1);
   margin-top: var(--space-2);
   padding: var(--space-3);
-  border-inline-start: 3px solid var(--brass);
+  border-inline-start: 3px solid var(--action);
 }
 
 .record-actions,
@@ -90,8 +112,8 @@
   gap: var(--space-1);
   flex: 1 1 12rem;
   min-width: 0;
-  color: var(--text);
-  font-size: var(--text-sm);
+  color: var(--ink);
+  font-size: var(--text-index);
 }
 
 .activity-filters {
@@ -111,11 +133,21 @@
   overflow-wrap: anywhere;
 }
 
+.line-title {
+  font-weight: 600;
+}
+
 .line-meta,
 .readout p,
 .desk > p {
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  font-size: var(--text-index);
+}
+
+.plaque .money,
+.ledger-line .money,
+.readout .money {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .plaque-list,
@@ -143,8 +175,8 @@
   display: grid;
   gap: var(--space-1);
   min-width: 0;
-  color: var(--text);
-  font-size: var(--text-sm);
+  color: var(--ink);
+  font-size: var(--text-index);
 }
 
 .desk-actions input,
@@ -155,10 +187,10 @@
   width: 100%;
   box-sizing: border-box;
   padding: 0 var(--space-2);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-control);
+  background: var(--work);
+  color: var(--ink);
   font: inherit;
 }
 
@@ -168,7 +200,7 @@
 .desk-actions input:focus-visible,
 .filters input:focus-visible,
 .filters select:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -178,7 +210,7 @@
   align-items: center;
   gap: var(--space-2) var(--space-3);
   margin-bottom: var(--space-3);
-  color: var(--danger);
+  color: var(--error);
 }
 
 .plaques,
@@ -191,6 +223,15 @@
   .ledger-list,
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 390px) {
+  .room-layout,
+  .plaques,
+  .desk {
+    max-width: 100%;
+    overflow-x: hidden;
   }
 }
 

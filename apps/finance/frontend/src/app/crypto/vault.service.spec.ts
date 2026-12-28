@@ -176,6 +176,24 @@ describe('VaultService atomic credential changes', () => {
     expect(toast).not.toHaveBeenCalled(); http.expectNone(req => req.method !== 'GET');
   });
 
+  it('skips a background KDF upgrade when credential wraps are not enrolled', async () => {
+    const pending = service.upgradeKdfIfNeeded(current);
+    (await request('GET', endpoint)).flush({ detail: 'Credential wraps are not enrolled' }, { status: 404, statusText: 'Not Found' });
+    await pending;
+    expect(service.kdfUpgradeFailures).toBe(0);
+    expect(toast).not.toHaveBeenCalled();
+    http.expectNone(req => req.method !== 'GET');
+  });
+
+  it('treats an unexpected credential 404 as a failed background KDF upgrade', async () => {
+    const pending = service.upgradeKdfIfNeeded(current);
+    (await request('GET', endpoint)).flush({ detail: 'Not Found' }, { status: 404, statusText: 'Not Found' });
+    await pending;
+    expect(service.kdfUpgradeFailures).toBe(1);
+    expect(toast).toHaveBeenCalled();
+    http.expectNone(req => req.method !== 'GET');
+  });
+
   it('uses coherent fresh wraps for an uncached session and skips a current-floor upgrade', async () => {
     service['authWrap'] = null;
     const pending = service.upgradeKdfIfNeeded(current);

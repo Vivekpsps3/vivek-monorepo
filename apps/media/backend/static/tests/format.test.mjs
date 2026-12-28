@@ -168,7 +168,8 @@ test("empty state escapes its copy and route errors are one panel", () => {
   });
   assert.match(html, /class="empty(?:\s|")/);
   assert.match(html, /Nothing &lt;here&gt;/);
-  assert.match(html, /class="btn btn-primary"/);
+  assert.match(html, /<a href="#\/search">Find something<\/a>/);
+  assert.doesNotMatch(html, /class="btn/);
   assert.match(emptyState({ icon: "<star>" }), /class="empty-icon" aria-hidden="true">&lt;star&gt;/);
   assert.deepEqual(routeErrorCopy("item", { status: 404, message: "That item is not in your library." }), {
     title: "This item isn't in your library",

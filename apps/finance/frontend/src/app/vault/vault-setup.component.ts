@@ -14,10 +14,20 @@ import {
   template: `
     <main class="page vault-page">
       <ui-page-header [title]="'Create your vault'" />
+      <svg class="vault-page__art" viewBox="0 0 160 72" aria-hidden="true">
+        <rect x="46" y="30" width="68" height="34" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M58 30v-8a22 22 0 0 1 44 0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="80" cy="44" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M80 48.5v8" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="78" y="60" width="4" height="4" fill="var(--mark)"/>
+      </svg>
       <ui-card>
+        @if (username) {
+          <p class="vault-unlock__who">Signed in as <strong>{{ username }}</strong>. This session is already open.</p>
+        }
         <p class="muted" id="vault-setup-help">
           Choose a strong passphrase of at least 12 characters to unlock your encrypted data in this browser.
-          Keep it safe. If you lose it, administrators can’t reset it or recover your data.
+          Keep it safe. Nobody can reset a lost passphrase or recover your data.
         </p>
         <form (submit)="submit($event)">
           <ui-input
@@ -55,6 +65,7 @@ export class VaultSetupComponent implements OnInit {
   confirm = '';
   error = '';
   busy = false;
+  username = '';
   private readonly destroy = inject(DestroyRef);
   private readonly session = inject(SESSION_CONTEXT);
   private readonly source = inject(ReturnContext);
@@ -80,6 +91,7 @@ export class VaultSetupComponent implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
+    this.username = this.session.currentUser?.username || this.session.currentUser?.email || '';
     const status = await this.vault.refreshStatus();
     if (this.active && status.exists) {
       const next = currentVaultReturn() ?? '';

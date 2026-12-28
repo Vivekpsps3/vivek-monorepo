@@ -25,13 +25,22 @@ import {
   acceptMemoryLoad,
   browserZone,
   clearMemoryDraft,
+  compareVisits,
+  memoriesInYear,
   memoryCredit,
   memoryDates,
   memoryLoggedDay,
   memoryOverlapNames,
   memoryPlace,
+  memoryVisitDays,
+  memoryYears,
+  repeatPlaces,
+  returnPostcard,
   settleMemoryWrite,
+  toggleCompareIds,
   type MemoryList,
+  type MemoryVisitDay,
+  type ReturnPostcard,
   type TripMemory,
 } from "./memories.mjs";
 import { travelError } from "./travel.models";
@@ -66,9 +75,54 @@ import { travelError } from "./travel.models";
       }
       <section id="trip-memories" tabindex="-1" aria-labelledby="saved-trips-heading">
         <h2 id="saved-trips-heading" class="visually-hidden">Saved trips</h2>
-        @if (list.memories.length) {
+        @if (years(list).length) {
+          <div class="memory-year">
+            <label for="memory-year">Year {{ year() || years(list)[years(list).length - 1] }}</label>
+            <input
+              id="memory-year"
+              type="range"
+              [min]="years(list)[0]"
+              [max]="years(list)[years(list).length - 1]"
+              [value]="year() || years(list)[years(list).length - 1]"
+              (input)="setYear($event)"
+            />
+            @if (repeats(list).length) {
+              <p class="muted">
+                Places visited more than once:
+                {{ repeatText(list) }}
+              </p>
+            }
+          </div>
+        }
+        @if (compared(list); as pair) {
+          <section class="memory-compare" aria-labelledby="memory-compare-heading">
+            <h2 id="memory-compare-heading">Compare visits</h2>
+            <div class="memory-compare__grid">
+              @for (visit of comparePair(list); track visit.trip_id) {
+                <article class="memory-compare__visit">
+                  <h3>{{ visit.title }}</h3>
+                  <p>{{ datesLabel(visit) }}</p>
+                  <p>{{ placeLabel(visit) }}</p>
+                  <p>{{ creditLabel(visit) }}</p>
+                  <div class="button-row">
+                    @for (day of visitDays(visit); track day.iso) {
+                      <ui-button
+                        variant="secondary"
+                        [href]="day.href"
+                        [label]="'Open ' + day.label + ' in Pixels'"
+                      />
+                    }
+                  </div>
+                </article>
+              }
+            </div>
+          </section>
+        } @else if (compareIds().length === 1) {
+          <p class="muted">Choose one more visit to compare days side by side.</p>
+        }
+        @if (visibleMemories(list).length) {
           <div class="memory-list">
-            @for (memory of list.memories; track memory.id) {
+            @for (memory of visibleMemories(list); track memory.id) {
               <article
                 class="memory-card"
                 [id]="'memory-' + memory.trip_id"
@@ -82,6 +136,15 @@ import { travelError } from "./travel.models";
                   </div>
                   <ui-button variant="primary" [href]="memory.route" [label]="'Open ' + memory.title" />
                 </div>
+                @if (postcard(memory); as card) {
+                  <aside class="memory-postcard" [attr.aria-label]="'Return postcard for ' + card.title">
+                    <p class="eyebrow">Return postcard</p>
+                    <p class="memory-postcard__title">{{ card.title }}</p>
+                    <p>{{ card.dates }}</p>
+                    <p>{{ card.place }}</p>
+                    <p>{{ card.credit }}</p>
+                  </aside>
+                }
                 <dl class="memory-facts">
                   <div>
                     <dt>Dates</dt>
@@ -108,6 +171,38 @@ import { travelError } from "./travel.models";
                     </div>
                   }
                 </dl>
+                <label class="memory-compare-pick">
+                  <input
+                    type="checkbox"
+                    [checked]="isCompared(memory.trip_id)"
+                    (change)="toggleCompare(memory.trip_id)"
+                  />
+                  Compare {{ memory.title }}
+                </label>
+                <div class="memory-photo">
+                  @if (photoTripId() === memory.trip_id) {
+                    <p class="muted">
+                      Pixels shows a private photo for these dates only after you unlock viewing.
+                    </p>
+                    <div class="button-row">
+                      @for (day of visitDays(memory); track day.iso) {
+                        <ui-button
+                          variant="secondary"
+                          [href]="day.href"
+                          [label]="'Open ' + day.label + ' in Pixels'"
+                        />
+                      }
+                    </div>
+                  } @else {
+                    <ui-button
+                      variant="ghost"
+                      type="button"
+                      (click)="viewPrivatePhoto(memory.trip_id)"
+                    >
+                      View private photo for {{ memory.title }}
+                    </ui-button>
+                  }
+                </div>
                 <details class="memory-manage">
                   <summary>Manage {{ memory.title }}</summary>
                   <div class="button-row">
@@ -142,10 +237,12 @@ import { travelError } from "./travel.models";
               </article>
             }
           </div>
-        } @else {
+        } @else if (!list.memories.length) {
           <ui-empty-state title="No saved trips yet">
             <ui-button variant="primary" href="/travel/trips/new" label="Plan a trip" />
           </ui-empty-state>
+        } @else {
+          <p class="muted">No saved trips in this year.</p>
         }
       </section>
       <details class="memory-rules">
@@ -158,6 +255,7 @@ import { travelError } from "./travel.models";
       </details>
     } @else if (!error()) {
       <p role="status">Loading trip memories…</p>
+      <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
     }
     <ui-dialog [open]="editingId() !== null" labelledBy="memory-redate-title" (closed)="closeRedate()">
       <h2 id="memory-redate-title">Redate {{ editingTitle() }}</h2>
@@ -228,6 +326,9 @@ export class MemoriesComponent {
   readonly draftStart = signal("");
   readonly draftEnd = signal("");
   readonly draftNote = signal("");
+  readonly year = signal(0);
+  readonly compareIds = signal<number[]>([]);
+  readonly photoTripId = signal<number | null>(null);
 
   constructor() {
     merge(
@@ -259,6 +360,7 @@ export class MemoriesComponent {
             return;
           }
           this.data.set(body);
+          this.pruneCompare(body);
           this.restoreFocus();
         },
         error: () => {
@@ -279,6 +381,31 @@ export class MemoriesComponent {
     return memoryDates(memory);
   }
 
+  years(list: MemoryList): number[] {
+    return memoryYears(list.memories);
+  }
+
+  visibleMemories(list: MemoryList): TripMemory[] {
+    const years = this.years(list);
+    const selected = this.year() || years[years.length - 1] || 0;
+    return memoriesInYear(list.memories, selected) as TripMemory[];
+  }
+
+  repeats(list: MemoryList) {
+    return repeatPlaces(this.visibleMemories(list));
+  }
+
+  repeatText(list: MemoryList): string {
+    return this.repeats(list)
+      .map((item) => `${item.label} · ${item.count}`)
+      .join(", ");
+  }
+
+  setYear(event: Event): void {
+    const value = Number((event.target as HTMLInputElement).value);
+    if (Number.isInteger(value)) this.year.set(value);
+  }
+
   placeLabel(memory: TripMemory): string {
     return memoryPlace(memory);
   }
@@ -293,6 +420,39 @@ export class MemoriesComponent {
 
   overlapLabel(memory: TripMemory): string {
     return memoryOverlapNames(memory);
+  }
+
+  postcard(memory: TripMemory): ReturnPostcard | null {
+    return returnPostcard(memory);
+  }
+
+  visitDays(memory: TripMemory): MemoryVisitDay[] {
+    return memoryVisitDays(memory);
+  }
+
+  isCompared(tripId: number): boolean {
+    return this.compareIds().includes(tripId);
+  }
+
+  toggleCompare(tripId: number): void {
+    if (!this.ownsSession) return;
+    this.compareIds.set(toggleCompareIds(this.compareIds(), tripId));
+  }
+
+  viewPrivatePhoto(tripId: number): void {
+    if (!this.ownsSession) return;
+    this.photoTripId.set(tripId);
+  }
+
+  compared(list: MemoryList): { left: TripMemory; right: TripMemory } | null {
+    const pair = compareVisits(list.memories, this.compareIds());
+    if (!pair) return null;
+    return { left: pair.left as TripMemory, right: pair.right as TripMemory };
+  }
+
+  comparePair(list: MemoryList): TripMemory[] {
+    const pair = this.compared(list);
+    return pair ? [pair.left, pair.right] : [];
   }
 
   openRedate(memory: TripMemory): void {
@@ -360,6 +520,8 @@ export class MemoriesComponent {
             this.editingId.set(null);
             this.formError.set("");
             this.applyDraft(clearMemoryDraft());
+            const nextYear = Number(String(sentStart).slice(0, 4));
+            if (Number.isInteger(nextYear) && nextYear > 0) this.year.set(nextYear);
             this.pendingFocus = "memory-" + tripId;
           }
           this.load();
@@ -482,6 +644,13 @@ export class MemoriesComponent {
     this.error.set("");
     this.formError.set("");
     this.data.set(null);
+    this.compareIds.set([]);
+    this.photoTripId.set(null);
     this.applyDraft(clearMemoryDraft());
+  }
+
+  private pruneCompare(list: MemoryList): void {
+    const ids = new Set(list.memories.map((item) => item.trip_id));
+    this.compareIds.update((selected) => selected.filter((id) => ids.has(id)));
   }
 }

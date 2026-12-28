@@ -1,6 +1,8 @@
 <div class="settings-shell" [class.is-section]="sectionActive()">
   <main class="settings-main">
-    @if (!sectionActive()) { <h1>Settings</h1> }
+    @if (!sectionActive()) {
+      <h1>Settings</h1>
+    }
     <div class="settings-return">
       <a [uiReturnLink]="exit().path" uiReturnFallback="/hub">{{ exit().label }}</a>
       @if (sectionActive()) {
@@ -15,13 +17,21 @@
         <h2>{{ group.label }}</h2>
         <ul>
           @for (section of group.sections; track section.path) {
-            <li>
+            <li class="settings-register-row">
               <a
                 [routerLink]="['/settings', section.path]"
                 [state]="returns.continueSettings()"
                 routerLinkActive="is-active"
+                [attr.aria-label]="section.label"
                 ariaCurrentWhenActive="page"
-                [routerLinkActiveOptions]="activeLinkOptions">{{ section.label }}</a>
+                [routerLinkActiveOptions]="activeLinkOptions">
+                <span class="settings-label">{{ section.label }}</span>
+                <span class="settings-value">{{ currentValue(section.path) }}</span>
+                <span class="settings-open" aria-hidden="true"></span>
+              </a>
+              @if (cutPath() === section.path) {
+                <span class="soundings-cut settings-cut" aria-hidden="true"></span>
+              }
             </li>
           }
         </ul>

@@ -50,7 +50,7 @@ function asOfPhrase(iso: string, now: Date): string {
 }
 
 /**
- * "Balances Oct 22 · Prices as of 7:38 AM PT"; '' when there's nothing to date.
+ * "Balances Oct 22 · Quote date · Prices as of 7:38 AM PT"; always includes a quote-date part.
  *
  * F7 seam: the spec reads F7's `quoteBook(holdings)` for the prices part.
  * The book is derived from the holdings themselves (a symbol counts as
@@ -83,11 +83,14 @@ export function homeAsOfLine(
       .filter((value): value is string => !!value && !Number.isNaN(Date.parse(value)))
       .sort();
     if (priceDates.length) {
-      parts.push(`Prices ${asOfPhrase(priceDates[priceDates.length - 1], now)}`);
+      parts.push(`Quote date · Prices ${asOfPhrase(priceDates[priceDates.length - 1], now)}`);
     } else if (!priced.length) {
       parts.push('Holdings at purchase price');
+    } else {
+      parts.push('Quote date unavailable');
     }
-    // Priced but undated holdings add no part: the line never guesses a date.
+  } else {
+    parts.push('Quote date: none');
   }
   return parts.join(' · ');
 }
@@ -125,6 +128,40 @@ export function firstSteps(s: {
     { id: 'activity', label: s.transactions ? 'Activity' : 'Import card activity', done: s.transactions > 0 },
     { id: 'recurring', label: 'Add pay and bills', done: s.jobIncomes + s.fixed + s.subs > 0 },
   ];
+}
+
+const SWEEP_SYMBOLS = new Set(['SPAXX', 'SWVXX', 'VMFXX', 'FDRXX', 'SPRXX', 'FZFXX', 'FDLXX']);
+
+/**
+ * Review flag only. Net worth still sums manual cash and brokerage sweeps
+ * separately; this never changes a published figure.
+ */
+export function potentialSweepDuplication(
+  assets: readonly Asset[],
+  holdings: readonly Holding[],
+): boolean {
+  const cashLike = assets.some(asset =>
+    asset.category === 'cash' || /cash|sweep|money market/i.test(asset.name || ''),
+  );
+  const sweepHolding = holdings.some(holding => {
+    const symbol = (holding.symbol || '').trim().toUpperCase();
+    const name = `${holding.company_name || ''} ${holding.symbol || ''}`;
+    return SWEEP_SYMBOLS.has(symbol) || /sweep|money market/i.test(name);
+  });
+  return cashLike && sweepHolding;
+}
+
+export function firstStepFigure(id: FirstStep['id']): string {
+  switch (id) {
+    case 'balance':
+      return 'Changes net worth';
+    case 'holdings':
+      return 'Changes holdings and net worth';
+    case 'activity':
+      return 'Changes activity';
+    case 'recurring':
+      return 'Changes scheduled cashflow';
+  }
 }
 
 /** Date-only arithmetic in UTC, so DST never shifts the day. */

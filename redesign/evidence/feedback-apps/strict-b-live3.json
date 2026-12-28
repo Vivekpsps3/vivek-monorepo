@@ -1,0 +1,54 @@
+{
+  "travel-1280": {
+    "windowScroll": 0,
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollTop": 0,
+        "scrollHeight": 1374,
+        "clientHeight": 800
+      }
+    ],
+    "bodyStart": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nPTO off\n\nOpen "
+  },
+  "plan-click-1280": {
+    "url": "http://127.0.0.1:4210/travel/trips/new",
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unk"
+  },
+  "plan-filled-1280": {
+    "url": "http://127.0.0.1:4210/travel/trips/new",
+    "snippets": [
+      "Oct 29 – Nov 2 · 4 nights",
+      "Oct 29 – Nov 2, 2026",
+      "Thu, Oct 29",
+      "Mon, Nov 2"
+    ]
+  },
+  "travel-390": {
+    "windowScroll": 0,
+    "panes": [
+      {
+        "tag": "HTML",
+        "cls": "",
+        "scrollTop": 0,
+        "scrollHeight": 1025,
+        "clientHeight": 844
+      }
+    ],
+    "bodyStart": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "plan-click-390": {
+    "url": "http://127.0.0.1:4210/travel/trips/new",
+    "body": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nHub\nA"
+  },
+  "plan-filled-390": {
+    "url": "http://127.0.0.1:4210/travel/trips/new",
+    "snippets": [
+      "Oct 29 – Nov 2 · 4 nights",
+      "Oct 29 – Nov 2, 2026",
+      "Thu, Oct 29",
+      "Mon, Nov 2"
+    ]
+  }
+}

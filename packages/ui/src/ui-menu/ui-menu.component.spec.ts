@@ -99,9 +99,37 @@ describe("ui-menu", () => {
     await openAndSettle();
     expect(panel(0).hidden).toBeFalse();
     items(0)[0].dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true, cancelable: true}));
+    expect(trigger(0).getAttribute("aria-expanded")).toBe("false");
+    expect(panel(0).getAttribute("aria-hidden")).toBe("true");
+    expect(document.activeElement).toBe(trigger(0));
+    await new Promise(resolve => setTimeout(resolve, 160));
+    fixture.detectChanges();
+    expect(panel(0).hidden).toBeTrue();
+  });
+
+  it("cuts an exiting menu immediately", async () => {
+    const { beginOverlayPrivacyCut, endOverlayPrivacyCut } = await import("../overlay-motion");
+    await openAndSettle();
+    menus[0].close();
+    expect(panel(0).hidden).toBeFalse();
+    beginOverlayPrivacyCut();
+    fixture.detectChanges();
     expect(panel(0).hidden).toBeTrue();
     expect(trigger(0).getAttribute("aria-expanded")).toBe("false");
-    expect(document.activeElement).toBe(trigger(0));
+    endOverlayPrivacyCut();
+  });
+
+  it("resolves rapid open and close to the final open state", async () => {
+    await openAndSettle();
+    menus[0].close();
+    trigger(0).click();
+    fixture.detectChanges();
+    await nextFrame();
+    expect(trigger(0).getAttribute("aria-expanded")).toBe("true");
+    expect(panel(0).hidden).toBeFalse();
+    await new Promise(resolve => setTimeout(resolve, 160));
+    fixture.detectChanges();
+    expect(panel(0).hidden).toBeFalse();
   });
 
   it("aria-haspopup, aria-expanded and aria-controls are correct; panel has role=menu and items role=menuitem", async () => {
@@ -109,7 +137,7 @@ describe("ui-menu", () => {
     expect(t.getAttribute("aria-haspopup")).toBe("menu");
     expect(t.getAttribute("aria-expanded")).toBe("false");
     expect(t.getAttribute("aria-controls")).toBe(menus[0].panelId);
-    expect(panel(0).getAttribute("role")).toBe("menu");
+    expect(panel(0).getAttribute("role")).toBeNull();
     expect(panel(0).getAttribute("aria-labelledby")).toBe(menus[0].triggerId);
     expect(items(0).map((i) => i.getAttribute("role"))).toEqual([
       "menuitem",
@@ -120,6 +148,54 @@ describe("ui-menu", () => {
     await openAndSettle(0, "Enter");
     expect(t.getAttribute("aria-expanded")).toBe("true");
     expect(panel(0).hidden).toBeFalse();
+    expect(panel(0).getAttribute("role")).toBe("menu");
   });
 
+});
+
+describe("ui-menu motion", () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute("data-motion");
+  });
+
+  async function ready(): Promise<{
+    fixture: import("@angular/core/testing").ComponentFixture<MenuHost>;
+    root: HTMLElement;
+  }> {
+    await TestBed.configureTestingModule({ imports: [MenuHost] }).compileComponents();
+    const fixture = TestBed.createComponent(MenuHost);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+    return { fixture, root: fixture.nativeElement as HTMLElement };
+  }
+
+  it("keeps labels opaque and finishes a user exit after the close", async () => {
+    const { fixture, root } = await ready();
+    const trigger = root.querySelector<HTMLButtonElement>("ui-menu > button")!;
+    const panel = root.querySelector<HTMLElement>("ui-menu > .ui-menu__panel")!;
+    trigger.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    trigger.click();
+    fixture.detectChanges();
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(panel.hidden).toBeFalse();
+    expect(getComputedStyle(panel).opacity).toBe("1");
+    await new Promise((resolve) => setTimeout(resolve, 140));
+    fixture.detectChanges();
+    expect(panel.hidden).toBeTrue();
+    fixture.nativeElement.remove();
+  });
+
+  it("unmounts immediately when motion is reduced", async () => {
+    document.documentElement.setAttribute("data-motion", "reduce");
+    const { fixture, root } = await ready();
+    const trigger = root.querySelector<HTMLButtonElement>("ui-menu > button")!;
+    const panel = root.querySelector<HTMLElement>("ui-menu > .ui-menu__panel")!;
+    trigger.click();
+    fixture.detectChanges();
+    trigger.click();
+    fixture.detectChanges();
+    expect(panel.hidden).toBeTrue();
+    fixture.nativeElement.remove();
+  });
 });

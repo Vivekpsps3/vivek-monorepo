@@ -1,0 +1,54 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "title": "Town · Clinic",
+  "h1": "Clinic",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Clinic"
+  },
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "On this page",
+    "box": {
+      "top": 813.5,
+      "bottom": 857.5,
+      "h": 44
+    }
+  },
+  "toasts": [],
+  "dockCovered": [],
+  "toastCovered": [],
+  "clipped": [],
+  "overflowX": false,
+  "vermilion": 0,
+  "vermilionHits": [],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Clinic",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "text": "Clinic",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\n\nMeasured on (required)\n\nFriday, 25 December 2026\n\nPounds\nKilograms\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nSave\nCancel\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

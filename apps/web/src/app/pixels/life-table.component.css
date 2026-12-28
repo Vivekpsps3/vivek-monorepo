@@ -14,14 +14,14 @@
 .life-table-wrap caption {
   text-align: left;
   margin-bottom: var(--space-2);
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
 }
 
 .life-table-wrap th,
 .life-table-wrap td {
   text-align: left;
   padding: var(--space-2) var(--space-1);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule);
   overflow-wrap: anywhere;
 }
 
@@ -31,7 +31,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--action);
   font: inherit;
   font-weight: 650;
   text-align: left;
@@ -43,5 +43,5 @@
 }
 
 .life-table-wrap .is-selected {
-  background: var(--surface-2);
+  background: var(--selection);
 }

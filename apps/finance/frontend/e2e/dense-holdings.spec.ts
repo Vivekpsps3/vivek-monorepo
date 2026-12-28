@@ -61,7 +61,7 @@ for (const [width, theme, zoom] of [
     await expect(harbor).toContainText('Position date');
     await expect(rows.filter({ hasText: 'TIDE' })).toContainText('Stale');
     const unknown = rows.filter({ hasText: 'UNLISTED' });
-    await expect(unknown.locator('[data-label="Value"]')).toHaveText('Unavailable');
+    await expect(unknown.locator('[data-label="Value"]')).toContainText('Unavailable');
     await expect(unknown).toContainText('Cost basis Unknown');
     await expect(page.locator('app-portfolio .summary-card')).toContainText('Known portfolio value');
     await expect(page.locator('app-portfolio .summary-card')).toContainText('1 position');

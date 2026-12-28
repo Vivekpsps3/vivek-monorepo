@@ -1,12 +1,14 @@
 """Town Hub summary: shape, owner scope, empty state, and streak reduction."""
 
 from datetime import UTC, date, datetime
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
 
 from apps.server.auth import Principal
 from apps.server.database import open_database
+from apps.server.identity.session import get_current_user
 from apps.server.main import Dependencies, Settings, create_app
 from apps.server.town.clock import get_town_clock
 from apps.server.town.models import Habit, HabitCheckin, TownBase
@@ -118,10 +120,11 @@ def test_summary_shape_counts_and_streak(world):
     assert body["founded_on"] == "2026-10-20"
     assert body["today_done"] == 1
     assert body["today_total"] == 2
+    town = client.get("/api/town", params={"tz": "America/Los_Angeles"}).json()["town"]
+    assert body["today"] == town["today"]
     assert body["longest_streak"] == 3
     assert body["longest_streak_unit"] == "days"
     # The card can never disagree with the town page's own progress numbers.
-    town = client.get("/api/town", params={"tz": "America/Los_Angeles"}).json()["town"]
     assert body["level"] == town["level"]
     assert body["xp"] == town["xp"]
     assert body["level_xp_start"] == town["level_xp_start"]
@@ -201,5 +204,53 @@ def test_summary_weekly_streak_wins_in_its_own_unit(tmp_path, monkeypatch):
         assert body["longest_streak_unit"] == "weeks"
         assert body["today_done"] == 2
         assert body["today_total"] == 2
+    finally:
+        database.engine.dispose()
+
+
+def test_summary_undo_restores_today_count_and_longest_current_streak(tmp_path, monkeypatch):
+    monkeypatch.setenv("LOCAL_DEV_AUTH", "0")
+    application, database = _open(tmp_path, Principal(1, "ada", "Ada"))
+    application.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=1)
+    db = database.sessionmaker()
+    habit = _add(
+        db,
+        1,
+        "Read 20 pages",
+        0,
+        7,
+        date(2026, 10, 20),
+        [date(2026, 10, 25), date(2026, 10, 26), date(2026, 10, 27), date(2026, 10, 28)],
+    )
+    habit_id = habit.id
+    db.commit()
+    db.close()
+    try:
+        with TestClient(application) as client:
+            before = client.get("/api/town/summary", params={"tz": "America/Los_Angeles"}).json()
+            assert before["today_done"] == 0
+            assert before["longest_streak"] == 4
+            checked = client.post(
+                f"/api/town/habits/{habit_id}/checkins",
+                params={"tz": "America/Los_Angeles"},
+                json={"day": "2026-10-29"},
+            )
+            assert checked.status_code == 201
+            after_check = client.get(
+                "/api/town/summary", params={"tz": "America/Los_Angeles"}
+            ).json()
+            assert after_check["today_done"] == 1
+            assert after_check["longest_streak"] == 5
+            undone = client.delete(
+                f"/api/town/habits/{habit_id}/checkins/2026-10-29",
+                params={"tz": "America/Los_Angeles"},
+            )
+            assert undone.status_code == 200 and undone.json()["checked"] is False
+            restored = client.get("/api/town/summary", params={"tz": "America/Los_Angeles"}).json()
+            assert restored["today_done"] == 0
+            assert restored["longest_streak"] == 4
+            town = client.get("/api/town", params={"tz": "America/Los_Angeles"}).json()
+            assert town["habits"][0]["checked_today"] is False
+            assert town["habits"][0]["streak"]["current"] == 4
     finally:
         database.engine.dispose()

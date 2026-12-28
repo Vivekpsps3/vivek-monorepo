@@ -91,8 +91,8 @@ for (const [width, theme, reducedMotion] of [
       await expect(page).toHaveURL(/\/travel$/);
       await expect(menu.getByRole('link', { name: 'Calendar in Travel' })).toHaveCount(0);
       const media = menu.getByRole('group', { name: 'Media', exact: true });
-      const books = media.getByRole('link', { name: 'Books in Media', exact: true });
-      for (const target of [toggle, picker, books]) {
+      const library = media.getByRole('link', { name: 'Library in Media', exact: true });
+      for (const target of [toggle, picker, library]) {
         const box = (await target.boundingBox())!;
         expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
       }
@@ -100,27 +100,36 @@ for (const [width, theme, reducedMotion] of [
       await info.attach('app-destinations', { body: await page.screenshot(), contentType: 'image/png' });
 
       if (width === 390) {
+        await library.tap();
+      } else {
+        await library.focus();
+        await page.keyboard.press('Enter');
+      }
+      await expect(page).toHaveURL(/\/media\/library$/);
+      await expect(menu).toHaveCount(0);
+      const books = page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name: 'Books', exact: true });
+      if (width === 390) {
         await books.tap();
       } else {
         await books.focus();
         await page.keyboard.press('Enter');
       }
       await expect(page).toHaveURL(/\/media\/library\?kind=book$/);
-      await expect(menu).toHaveCount(0);
       await expect(page.getByRole('heading', { level: 1, name: 'Books', exact: true })).toBeFocused();
       await expect(page.getByRole('link', { name: 'Harbor Guide', exact: true })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Harbor Matinee', exact: true })).toHaveCount(0);
       const sections = page.getByRole('navigation', { name: 'Media sections' });
       const current = sections.locator('[aria-current="page"]');
-      await expect(current).toHaveText('Books');
+      await expect(current).toHaveText('Library');
       await expect(current).toBeInViewport({ ratio: 1 });
+      await expect(books).toHaveAttribute('aria-current', 'page');
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
       const mediaToggle = apps.getByRole('button', { name: /Switch apps and destinations.*Media/ });
       await mediaToggle.focus();
       await page.keyboard.press('Enter');
-      await expect(books).toHaveAttribute('aria-current', 'page');
-      await books.focus();
+      await expect(library).toHaveAttribute('aria-current', 'page');
+      await library.focus();
       await page.keyboard.press('Escape');
       await expect(menu).toHaveCount(0);
       await expect(mediaToggle).toHaveAttribute('aria-expanded', 'false');
@@ -129,7 +138,7 @@ for (const [width, theme, reducedMotion] of [
       await page.goBack();
       await expect(page.getByRole('navigation', { name: 'Travel sections' }).locator('[aria-current="page"]')).toHaveText('Trips');
       await page.goForward();
-      await expect(current).toHaveText('Books');
+      await expect(current).toHaveText('Library');
     });
   });
 }
@@ -145,7 +154,7 @@ test('app switcher and Search have separate targets at the tablet transition', a
   for (const width of [641, 768, 840, 841, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     if (width <= 840) await expect(appsOverview).toHaveCount(0);
-    else await expect(appsOverview).toHaveText(['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels']);
+    else await expect(appsOverview).toHaveText(['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage']);
     const toggleBox = (await toggle.boundingBox())!;
     const searchBox = (await search.boundingBox())!;
     expect(toggleBox.x + toggleBox.width).toBeLessThanOrEqual(searchBox.x);
@@ -177,7 +186,7 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
       const home = menu.getByRole('group', { name: 'App home pages' });
       const destinations = [
         ['Hub', '/hub'], ['Health', '/town/clinic'], ['Finance', '/finance'], ['Travel', '/travel'],
-        ['Media', '/media'], ['Town', '/town'], ['Pixels', '/pixels'],
+        ['Media', '/media'], ['Town', '/town'], ['Pixels', '/pixels'], ['Garage', '/garage'],
       ] as const;
       let current = 'Travel';
       for (const [label, path] of destinations) {
@@ -187,7 +196,9 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
         await expect(home.getByRole('link')).toHaveText(destinations.map(([name]) => name));
         await expect(home.locator('[aria-current="location"]')).toHaveText(current);
         await expect(menu.getByRole('combobox', { name: 'Sections in' })).toHaveValue(current);
-        await expect(menu.getByRole('link').nth(7)).toHaveAccessibleName(new RegExp(` in ${current}$`));
+        if (current !== 'Garage') {
+          await expect(menu.getByRole('link').nth(destinations.length)).toHaveAccessibleName(new RegExp(` in ${current}$`));
+        }
         await expect(menu).toBeInViewport({ ratio: 1 });
         expect(await menu.evaluate(element => element.scrollTop)).toBe(0);
         for (const [name, href] of destinations) {
@@ -205,6 +216,9 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
         if (label === 'Finance') {
           await expect(page).toHaveURL(url => url.pathname === '/finance/vault/setup' && url.searchParams.get('next') === path);
           await expect(page.getByRole('heading', { name: 'Create your vault' })).toBeVisible();
+        } else if (label === 'Garage') {
+          await expect(page).toHaveURL(url => url.pathname === '/garage' || url.pathname === '/finance/vault/setup' || url.pathname === '/finance/vault/unlock');
+          await expect(page.locator('#workspace-content main h1').first()).toBeVisible();
         } else {
           await expect(page).toHaveURL(url => url.pathname === path);
           await expect(page.locator('#workspace-content main h1').first()).toBeVisible();
@@ -213,13 +227,13 @@ for (const [width, theme, textSize] of [[390, 'light', '100%'], [320, 'dark', '1
         current = label;
       }
       await toggle.tap();
-      await expect(home.locator('[aria-current="location"]')).toHaveText('Pixels');
+      await expect(home.locator('[aria-current="location"]')).toHaveText('Garage');
       await page.keyboard.press('Escape');
       await expect(toggle).toBeFocused();
       await page.goBack();
-      await expect(toggle).toHaveAccessibleName(/Current app Town$/);
-      await page.goForward();
       await expect(toggle).toHaveAccessibleName(/Current app Pixels$/);
+      await page.goForward();
+      await expect(toggle).toHaveAccessibleName(/Current app Garage$/);
     });
   });
 }

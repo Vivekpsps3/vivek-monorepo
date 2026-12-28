@@ -151,7 +151,7 @@ for (const view of views) {
       await expect(ptoOption(page, '2026-12-14', 'Half')).toBeChecked();
       await expect(page.locator('main .save-status')).toHaveCount(0);
       await page.getByRole('button', { name: 'Save PTO dates' }).click();
-      await expect(page.locator('main [role=status]')).toContainText('Saved');
+      await expect(page.locator('main .save-status')).toContainText('Saved');
       const saved = await (await request.get('/travel/api/trips/' + trip.id)).json();
       const amounts = Object.fromEntries(saved.pto_dates.map((row) => [row.on_date, row.amount]));
       expect(amounts['2026-12-12']).toBe('0.5');
@@ -263,7 +263,7 @@ test('a late PTO save keeps the newer choice', async ({ page, request }) => {
   expect(firstAmounts['2026-12-13']).toBe('0');
   await held.done();
   await page.getByRole('button', { name: 'Save PTO dates' }).click();
-  await expect(page.locator('main [role=status]')).toContainText('Saved');
+  await expect(page.locator('main .save-status')).toContainText('Saved');
   await expect(section.getByRole('heading')).toHaveText('PTO · 1.5 days');
   await expect(section).not.toContainText('Unsaved selections');
   const second = await (await request.get('/travel/api/trips/' + trip.id)).json();

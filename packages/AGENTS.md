@@ -15,11 +15,10 @@ do not copy component rules into the global kit. Keep global tokens and native
 control utilities separate from component presentation.
 
 For UI changes, preserve accessible names, linked errors, keyboard/focus return,
-dialog scroll, 44px targets at every size and theme tokens. Keep overlay labels
-opaque during motion and use the shared frame-shadow tokens. Resolve cascade
-ownership instead of stacking specificity overrides. Migrate consumers and remove their old selectors.
-Menus fit the viewport and hide before restoring focus. The next keyboard
-command must see the updated expanded state.
+dialog scroll, 44px targets and theme tokens. Keep overlay labels opaque during
+motion. Resolve cascade ownership instead of stacking specificity overrides.
+Menus fit the viewport; the next keyboard command sees the closed state. Lock
+and owner change cut overlays immediately. Search stays open on vault lock.
 Phone section links wrap five per row at most and scroll away on short screens.
 Prefer matching query-backed views over defaults and ignore unrelated parameters.
 ReturnContext validates owner-bound history and allowlisted vault destinations,

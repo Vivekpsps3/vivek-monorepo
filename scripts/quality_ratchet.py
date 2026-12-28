@@ -68,6 +68,7 @@ ESLINT_SCOPES = {
         "apps/finance/frontend/src",
         "apps/finance/frontend/e2e",
         "apps/web/src",
+        "apps/gallery/src",
         "apps/travel/frontend/src",
         "apps/media/frontend/src",
     ),

@@ -52,6 +52,23 @@ describe('UiConfirmDialogComponent (K2)', () => {
     fixture.detectChanges();
     await expectAsync(result).toBeResolvedTo(false);
     fixture.detectChanges();
+    expect(host.querySelector('.ui-dialog-panel')).not.toBeNull();
+    expect(host.querySelector('.ui-dialog-panel')?.getAttribute('aria-modal')).toBe('false');
+    await new Promise(resolve => setTimeout(resolve, 160));
+    fixture.detectChanges();
     expect(host.querySelector('.ui-dialog-panel')).toBeNull();
+  });
+
+  it('cuts immediately when a privacy cut starts during exit', async () => {
+    const { beginOverlayPrivacyCut, endOverlayPrivacyCut } = await import('../overlay-motion');
+    const result = confirm.confirmAction({ title: 'Erase', message: 'Sure?', run: () => Promise.resolve() });
+    await open();
+    confirm.close(false);
+    fixture.detectChanges();
+    await expectAsync(result).toBeResolvedTo(false);
+    beginOverlayPrivacyCut();
+    fixture.detectChanges();
+    expect(host.querySelector('.ui-dialog-panel')).toBeNull();
+    endOverlayPrivacyCut();
   });
 });

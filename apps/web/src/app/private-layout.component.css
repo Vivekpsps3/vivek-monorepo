@@ -1,14 +1,19 @@
 :host {
   display: block;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  --phone-chrome-h: var(--phone-nav-h);
 }
 
 .suite-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  border-top: 3px solid var(--brass);
-  border-bottom: 1px solid var(--border);
-  background: var(--card-bg);
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--rule);
+  background: var(--work);
 }
 
 .suite-header__inner {
@@ -20,15 +25,69 @@
   padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.suite-monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  text-decoration: none;
+}
+
+.suite-monogram:focus-visible,
+.app-switcher__toggle:focus-visible,
+.phone-dock a:focus-visible,
+.phone-dock button:focus-visible,
+.phone-add a:focus-visible,
+.add-toggle:focus-visible,
+.lock-toggle:focus-visible,
+.search-toggle:focus-visible,
+.user-menu-toggle:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.suite-section {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-secondary);
+  font-size: var(--text-index);
+  font-weight: 600;
+  line-height: var(--leading-index);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .suite-header__end {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin-left: auto;
   min-width: 0;
+  flex: 0 0 auto;
+}
+
+.lock-toggle {
+  flex: 0 0 auto;
+}
+
+.add-toggle,
+.lock-toggle,
+.search-toggle {
+  min-width: 44px;
+  min-height: 44px;
 }
 
 suite-health-chip:empty {
@@ -37,6 +96,7 @@ suite-health-chip:empty {
 
 .suite-account {
   position: relative;
+  flex: 0 1 auto;
   min-width: 0;
   max-width: min(18rem, 42vw);
 }
@@ -57,17 +117,18 @@ suite-health-chip:empty {
   position: absolute;
   top: calc(100% + var(--space-2));
   box-sizing: border-box;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--card-bg);
-  box-shadow: var(--shadow-lg);
-  animation: suite-menu-in var(--motion-base) var(--ease-emphasized);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-overlay);
+  background: var(--work);
+  box-shadow: var(--shadow-overlay);
+  animation: suite-menu-in var(--motion-reveal) var(--ease-settle);
 }
 
 .user-dropdown {
   right: 0;
   width: min(18rem, calc(100vw - var(--gutter) * 2));
   max-height: calc(100dvh - var(--header-h) - var(--space-8));
+  overflow-x: hidden;
   overflow-y: auto;
   padding: var(--space-2);
   display: grid;
@@ -75,6 +136,11 @@ suite-health-chip:empty {
 }
 
 .user-menu-item {
+  display: block;
+  width: 100%;
+}
+
+.user-menu-item .ui-btn {
   justify-content: flex-start;
   text-align: left;
   width: 100%;
@@ -84,7 +150,7 @@ suite-health-chip:empty {
 }
 
 .user-menu-feature {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--rule);
   padding-top: var(--space-1);
 }
 
@@ -113,7 +179,7 @@ suite-health-chip:empty {
   min-width: 44px;
   min-height: 44px;
   padding: 0 var(--space-3);
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
   text-decoration: none;
 }
 
@@ -122,8 +188,8 @@ suite-health-chip:empty {
 }
 
 .app-switcher__overview a.is-current {
-  color: var(--text);
-  border-bottom-color: var(--coral);
+  color: var(--ink);
+  border-bottom-color: var(--action);
 }
 
 .app-switcher__toggle {
@@ -135,9 +201,9 @@ suite-health-chip:empty {
   min-height: 44px;
   padding: 0 var(--space-2);
   border: 0;
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
-  color: var(--text);
+  border-radius: var(--radius-control);
+  background: var(--selection);
+  color: var(--ink);
   font: inherit;
   font-weight: var(--weight-strong);
   cursor: pointer;
@@ -149,7 +215,7 @@ suite-health-chip:empty {
 
 .app-switcher__menu {
   left: 0;
-  width: min(48rem, calc(100vw - var(--gutter) * 2));
+  width: min(48rem, calc(100% - var(--gutter) * 2));
   max-height: calc(100dvh - var(--header-h) - var(--space-8));
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -157,15 +223,16 @@ suite-health-chip:empty {
   padding: var(--space-3);
   display: grid;
   gap: var(--space-3);
-  border-top: 2px solid var(--brass);
+  border-top: 1px solid var(--rule);
 }
 
+.app-switcher__pins,
 .app-switcher__primary {
   display: grid;
   gap: var(--space-2);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule);
 }
 
 .app-switcher__picker {
@@ -173,12 +240,14 @@ suite-health-chip:empty {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  color: var(--text);
+  color: var(--ink);
   font-weight: var(--weight-strong);
 }
 
 .app-switcher__picker select {
   width: min(100%, 9rem);
+  min-width: 44px;
+  min-height: 44px;
   font-size: 1rem;
 }
 
@@ -186,47 +255,265 @@ suite-health-chip:empty {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
+  max-width: 100%;
 }
 
 .app-switcher__menu a {
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   overflow-wrap: anywhere;
   max-width: 100%;
 }
 
+.app-switcher__pins a,
 .app-switcher__primary a {
   justify-content: center;
   padding-inline: var(--space-1);
-  background: var(--surface-2);
-  color: var(--text);
+  background: var(--selection);
+  color: var(--ink);
   font-weight: var(--weight-strong);
 }
 
 .app-switcher__menu a[aria-current],
 .app-switcher__menu a:hover {
-  color: var(--text);
-  background: var(--surface-2);
+  color: var(--ink);
+  background: var(--selection);
 }
 
+.app-switcher__pins a:hover,
 .app-switcher__primary a[aria-current],
 .app-switcher__primary a:hover {
   background: var(--surface-hover);
 }
 
 .app-switcher__menu a[aria-current] {
-  box-shadow: inset 0 -2px var(--accent);
+  box-shadow: inset 0 -2px var(--action);
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  .suite-header {
-    background: color-mix(in srgb, var(--card-bg) 94%, transparent);
-    backdrop-filter: blur(18px) saturate(1.2);
+.app-switcher__menu.is-sections .app-switcher__sections {
+  order: -1;
+}
+
+.app-switcher__menu.is-sections .app-switcher__picker {
+  order: 0;
+}
+
+.phone-dock,
+.phone-add {
+  display: none;
+}
+
+.phone-add {
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-overlay);
+  background: var(--work);
+  box-shadow: var(--shadow-overlay);
+}
+
+.phone-add a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (min-width: 760px) {
+  .phone-add {
+    display: grid;
+    position: fixed;
+    top: calc(var(--header-h) + var(--space-2));
+    right: max(var(--gutter), env(safe-area-inset-right));
+    z-index: 46;
+    width: min(18rem, calc(100% - var(--gutter) * 2));
+  }
+}
+
+@media (max-width: 759px) {
+  .suite-section,
+  .add-toggle,
+  .search-toggle,
+  .lock-toggle {
+    display: none;
+  }
+
+  .phone-dock {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(3.85rem, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--keyboard-inset, 0px);
+    z-index: 45;
+    min-height: calc(var(--phone-nav-h) + env(safe-area-inset-bottom));
+    height: auto;
+    padding: 0 max(var(--space-2), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--space-2), env(safe-area-inset-left));
+    border-top: 1px solid var(--rule);
+    background: var(--work);
+  }
+
+  .phone-dock.is-editing {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+    padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom));
+    z-index: 2600;
+  }
+
+  .phone-dock.is-editing.has-extra {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .phone-dock.is-covered {
+    display: none;
+  }
+
+  .phone-dock a,
+  .phone-dock button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--ink-secondary);
+    font: inherit;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: visible;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    padding-inline: 2px;
+  }
+
+  .phone-dock a[aria-current="page"],
+  .phone-dock button[aria-expanded="true"] {
+    color: var(--ink);
+    box-shadow: inset 0 2px 0 var(--action);
+  }
+
+  .phone-dock.is-editing button {
+    color: var(--ink);
+    border: 1px solid var(--edge);
+    border-radius: var(--radius-control);
+    background: var(--work);
+    font-size: var(--text-working);
+    white-space: nowrap;
+    min-height: 44px;
+    max-height: 56px;
+  }
+
+  .phone-dock.is-editing .phone-dock__commit {
+    border-color: var(--action);
+    background: var(--action);
+    color: var(--ground);
+  }
+
+  .phone-dock.is-editing .phone-dock__commit:disabled {
+    opacity: 0.6;
+  }
+
+  .phone-add {
+    display: grid;
+    position: fixed;
+    left: max(var(--space-3), env(safe-area-inset-left));
+    right: max(var(--space-3), env(safe-area-inset-right));
+    bottom: calc(var(--phone-nav-h) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px) + var(--space-2));
+    z-index: 46;
+    animation: suite-sheet-in var(--motion-sheet) var(--ease-settle);
+  }
+
+  .app-switcher__menu {
+    position: fixed;
+    left: max(var(--space-3), env(safe-area-inset-left));
+    right: max(var(--space-3), env(safe-area-inset-right));
+    top: auto;
+    bottom: calc(var(--phone-nav-h) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px) + var(--space-2));
+    width: auto;
+    max-width: none;
+    max-height: min(70dvh, calc(100dvh - var(--header-h) - var(--phone-nav-h) - env(safe-area-inset-bottom) - env(safe-area-inset-top) - var(--keyboard-inset, 0px) - var(--space-6)));
+    animation: suite-sheet-in var(--motion-sheet) var(--ease-settle);
+  }
+
+  #workspace-content {
+    --suite-header-height: calc(var(--header-h) + var(--phone-chrome-h) + env(safe-area-inset-bottom) + var(--space-2));
+    --phone-sticky-actions-h: 4.5rem;
+    padding-bottom: calc(var(--phone-chrome-h) + var(--phone-sticky-actions-h) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px) + var(--space-8));
+    scroll-padding-bottom: calc(var(--phone-chrome-h) + var(--phone-sticky-actions-h) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px) + var(--space-8));
+  }
+
+  :host.is-editing #workspace-content {
+    --phone-sticky-actions-h: 0px;
+  }
+
+  :host ::ng-deep #workspace-content .main-content {
+    padding-bottom: calc(var(--phone-chrome-h) + env(safe-area-inset-bottom) + var(--space-8));
+    scroll-padding-bottom: calc(var(--phone-chrome-h) + env(safe-area-inset-bottom) + var(--space-8));
+  }
+
+  :host ::ng-deep #workspace-content :is(input, textarea, select, [contenteditable="true"]) {
+    scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top) + var(--space-2));
+    scroll-margin-bottom: calc(var(--phone-chrome-h) + var(--phone-sticky-actions-h, 4.5rem) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px) + var(--space-8));
+  }
+
+  :host ::ng-deep #workspace-content :is(form .actions, .form-actions, .button-row, .modal-actions, .garage-actions, .garage-commit, .add-actions):not([data-tracking-save]) {
+    position: sticky;
+    bottom: calc(var(--phone-chrome-h) + env(safe-area-inset-bottom) + var(--keyboard-inset, 0px));
+    z-index: 2;
+    padding-block: var(--space-2);
+    background: var(--work);
+  }
+
+  :host.is-editing ::ng-deep #workspace-content :is(form .actions, .form-actions, .button-row, .modal-actions, .garage-actions, .garage-actions--commit, .garage-commit, .add-actions) {
+    position: static;
+    bottom: auto;
+    z-index: auto;
+  }
+
+  :host ::ng-deep #workspace-content .ui-dialog-panel .dialog-actions,
+  :host ::ng-deep .ui-dialog-panel .dialog-actions,
+  :host ::ng-deep #workspace-content .ui-dialog-panel div.button-row,
+  :host ::ng-deep .ui-dialog-panel div.button-row,
+  :host ::ng-deep #workspace-content .ui-dialog-panel .form-actions,
+  :host ::ng-deep .ui-dialog-panel .form-actions {
+    position: static;
+    bottom: auto;
+    z-index: auto;
+  }
+
+  /* Dock owns Cancel/commit. Keep the form controls mounted and discoverable. */
+  :host.is-editing ::ng-deep #workspace-content .garage-commit,
+  :host.is-editing ::ng-deep #workspace-content .is-dock-owned {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }
 
 @keyframes suite-menu-in {
   from {
     transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes suite-sheet-in {
+  from {
+    transform: translateY(24px);
   }
   to {
     transform: translateY(0);
@@ -262,8 +549,20 @@ suite-health-chip:empty {
     gap: var(--space-1);
   }
 
-  .user-menu-toggle,
-  .search-toggle {
+  .suite-account {
+    max-width: min(6.75rem, 30vw);
+  }
+
+  .user-menu-toggle {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  :host ::ng-deep .user-menu-toggle .ui-btn {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding-inline: var(--space-2);
     font-size: var(--text-sm);
   }
@@ -271,9 +570,16 @@ suite-health-chip:empty {
 
 @media (prefers-reduced-motion: reduce) {
   .user-dropdown,
-  .app-switcher__menu {
+  .app-switcher__menu,
+  .phone-add {
     animation: none;
   }
+}
+
+:host-context(html[data-motion="reduce"]) .user-dropdown,
+:host-context(html[data-motion="reduce"]) .app-switcher__menu,
+:host-context(html[data-motion="reduce"]) .phone-add {
+  animation: none;
 }
 
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {

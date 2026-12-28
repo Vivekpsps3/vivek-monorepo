@@ -1,0 +1,776 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "h1": "Home",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Home",
+    "clip": "auto",
+    "box": {
+      "w": 65,
+      "h": 32,
+      "top": 118
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Home",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 118,
+        "w": 65,
+        "h": 32,
+        "top": 118,
+        "bottom": 150
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Where did the month go?",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 53,
+        "y": 395,
+        "w": 203,
+        "h": 24,
+        "top": 395,
+        "bottom": 419
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Dec 25",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 849,
+        "y": 438,
+        "w": 369,
+        "h": 24,
+        "top": 438,
+        "bottom": 462
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "First steps",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 1059,
+        "w": 83,
+        "h": 24,
+        "top": 1059,
+        "bottom": 1083
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Spending and holdings",
+      "cls": "charts-month-heading",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 1499,
+        "w": 1200,
+        "h": 24,
+        "top": 1499,
+        "bottom": 1523
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut",
+      "text": "",
+      "box": {
+        "x": 656,
+        "y": 574,
+        "w": 10,
+        "h": 11,
+        "top": 574,
+        "bottom": 585
+      },
+      "parent": {
+        "tag": "button",
+        "cls": "month-plot__day is-selected is-empty",
+        "text": "25"
+      },
+      "prev": {
+        "tag": "span",
+        "cls": "month-plot__tick",
+        "text": "25"
+      },
+      "next": null
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Finance",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Refresh prices",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 294,
+      "bottom": 338,
+      "h": 44
+    },
+    {
+      "text": "Dec 1, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 2, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 3, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 4, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 5, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 6, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 7, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 8, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 9, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 10, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 11, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 12, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 13, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 14, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 15, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 16, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 17, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 18, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 19, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 20, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 21, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 22, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 23, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 24, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 25, in 0, spent 0",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 26, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 27, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 28, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 29, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 30, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Dec 31, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 504,
+      "bottom": 585,
+      "h": 81
+    },
+    {
+      "text": "Previous day",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 466,
+      "bottom": 510,
+      "h": 44
+    },
+    {
+      "text": "Next day",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 466,
+      "bottom": 510,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Home",
+      "box": {
+        "top": 64,
+        "bottom": 108,
+        "left": 40,
+        "right": 100,
+        "w": 60,
+        "h": 44
+      }
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-selected is-empty",
+      "text": "25",
+      "box": {
+        "top": 504,
+        "bottom": 585,
+        "left": 648,
+        "right": 672,
+        "w": 24,
+        "h": 81
+      }
+    },
+    {
+      "tag": "div",
+      "cls": "month-plot__sched-day is-selected is-empty",
+      "text": "",
+      "box": {
+        "top": 615,
+        "bottom": 640,
+        "left": 648,
+        "right": 672,
+        "w": 24,
+        "h": 25
+      }
+    },
+    {
+      "tag": "tr",
+      "cls": "is-selected",
+      "text": "Dec 25$⁠0.00$⁠0.00$⁠0.00",
+      "box": {
+        "top": 889,
+        "bottom": 942,
+        "left": 53,
+        "right": 1227,
+        "w": 1174,
+        "h": 53
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Hub",
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "w": 52,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Health",
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Finance",
+      "top": 6,
+      "bottom": 50,
+      "left": 216,
+      "right": 293,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel",
+      "top": 6,
+      "bottom": 50,
+      "left": 293,
+      "right": 357,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Media",
+      "top": 6,
+      "bottom": 50,
+      "left": 357,
+      "right": 422,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Town",
+      "top": 6,
+      "bottom": 50,
+      "left": 422,
+      "right": 482,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pixels",
+      "top": 6,
+      "bottom": 50,
+      "left": 482,
+      "right": 545,
+      "w": 63,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Garage",
+      "top": 6,
+      "bottom": 50,
+      "left": 545,
+      "right": 616,
+      "w": 71,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Settings",
+      "top": 6,
+      "bottom": 50,
+      "left": 616,
+      "right": 694,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Home",
+      "top": 64,
+      "bottom": 108,
+      "left": 40,
+      "right": 100,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Accounts",
+      "top": 64,
+      "bottom": 108,
+      "left": 100,
+      "right": 178,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Holdings",
+      "top": 64,
+      "bottom": 108,
+      "left": 178,
+      "right": 256,
+      "w": 77,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Activity",
+      "top": 64,
+      "bottom": 108,
+      "left": 256,
+      "right": 325,
+      "w": 69,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar",
+      "top": 64,
+      "bottom": 108,
+      "left": 325,
+      "right": 404,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Bills",
+      "top": 64,
+      "bottom": 108,
+      "left": 404,
+      "right": 453,
+      "w": 50,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pay",
+      "top": 64,
+      "bottom": 108,
+      "left": 453,
+      "right": 499,
+      "w": 46,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Planning",
+      "top": 64,
+      "bottom": 108,
+      "left": 499,
+      "right": 577,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Imports",
+      "top": 64,
+      "bottom": 108,
+      "left": 577,
+      "right": 648,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Net worth →$⁠0.00",
+      "top": 189,
+      "bottom": 246,
+      "left": 53,
+      "right": 189,
+      "w": 136,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Add a transaction",
+      "top": 213,
+      "bottom": 257,
+      "left": 753,
+      "right": 855,
+      "w": 102,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 2175
+  },
+  "qty": [
+    {
+      "text": "$⁠0.00",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "32px",
+      "weight": "600"
+    }
+  ],
+  "mastheadText": "V Hub Health Finance Travel Media Town Pixels Garage Settings Home Add Lock synthetic",
+  "lockInfo": {
+    "display": "flex",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 66,
+      "h": 44,
+      "top": 6
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 18,
+    "bottom": 38
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nPosted inflows sit above zero and spending below. Scheduled bills and pay use the same dates. Balances are not derived from these flows.\n\nNo posted activity or scheduled items this month. Due work still appears when a bill or paycheck is on the calendar.\n\nFrom\nThrough\nOpen this range in Activity\n\nSpending rose $⁠0.00 vs Nov 1–25.\n\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation.",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

@@ -4,12 +4,14 @@ import { ReturnContext, UiButtonComponent, UiDialogComponent, UiIconComponent, t
 
 const destinations = [
   { id: 'finance', label: 'Holdings', path: '/finance/have?t=holdings', icon: 'wallet' },
+  { id: 'activity', label: 'Activity', path: '/finance/spending', icon: 'transactions' },
   { id: 'travel', label: 'Trips', path: '/travel', icon: 'calendar' },
   { id: 'media', label: 'Library', path: '/media/library', icon: 'book' },
   { id: 'health', label: 'Health', path: '/town/clinic', icon: 'trending' },
   { id: 'pixels', label: 'Pixels', path: '/pixels', icon: 'grid' },
   { id: 'town', label: 'Town', path: '/town', icon: 'building' },
   { id: 'review', label: 'Weekly review', path: '/town/review', icon: 'document' },
+  { id: 'garage', label: 'Garage', path: '/garage', icon: 'dashboard' },
 ] as const satisfies readonly { id: string; label: string; path: string; icon: UiIconName }[];
 type DestinationId = typeof destinations[number]['id'];
 
@@ -34,7 +36,14 @@ function readPins(ownerId: number | null): readonly DestinationId[] {
   standalone: true,
   imports: [RouterLink, UiButtonComponent, UiDialogComponent, UiIconComponent],
   template: `
-    <nav aria-labelledby="hub-destinations-heading">
+    @if (variant() === 'pins') {
+      <nav class="pin-strip" aria-label="Pinned links">
+        @for (tile of pinnedTiles(); track tile.id) {
+          <a [routerLink]="tile.url" [state]="tile.id === 'review' ? reviewSource() : undefined">{{ tile.label }}</a>
+        }
+      </nav>
+    } @else {
+    <nav aria-label="Shortcuts" aria-labelledby="hub-destinations-heading">
       <div class="heading">
         <h2 id="hub-destinations-heading">Shortcuts</h2>
         <ui-button variant="ghost" [disabled]="ownerId() === null" (clicked)="edit()">Edit pins</ui-button>
@@ -51,7 +60,9 @@ function readPins(ownerId: number | null): readonly DestinationId[] {
         }
       </ul>
     </nav>
+    }
 
+    @if (variant() !== 'pins') {
     <ui-dialog [open]="editing()" labelledBy="hub-pins-title" describedBy="hub-pins-help" (closed)="close()">
       <h2 id="hub-pins-title">Edit pins</h2>
       <p id="hub-pins-help">Pin up to {{ maxPins }} shortcuts to the front on this device.</p>
@@ -67,12 +78,14 @@ function readPins(ownerId: number | null): readonly DestinationId[] {
         <ui-button (clicked)="close()">Done</ui-button>
       </div>
     </ui-dialog>
+    }
   `,
   styleUrl: './hub-destinations.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HubDestinationsComponent {
   readonly ownerId = input.required<number | null>();
+  readonly variant = input<'directory' | 'pins'>('directory');
   private readonly router = inject(Router);
   private readonly returns = inject(ReturnContext);
   protected readonly options = destinations;
@@ -88,6 +101,10 @@ export class HubDestinationsComponent {
     const pins = this.pins();
     const pinned = pins.flatMap(id => this.links.filter(tile => tile.id === id));
     return [...pinned, ...this.links.filter(tile => !pins.includes(tile.id))];
+  });
+  protected readonly pinnedTiles = computed(() => {
+    const ids = this.pins().length ? this.pins() : (['finance', 'travel', 'media'] as const);
+    return ids.flatMap(id => this.links.filter(tile => tile.id === id)).slice(0, maxPins);
   });
 
   protected reviewSource(): Record<string, unknown> {

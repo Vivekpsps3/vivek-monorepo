@@ -82,24 +82,29 @@ Planning separates fixed, variable, and irregular annual spending, identifies th
 
 ## Visual Style
 
-- Light mode is a warm paper surface (`#F6F3EE`), warm-white cards, ink text
-  (`#1C1916`), and a deep teal accent (`#0F6E6A`). Dark mode is a separate
-  warm ink panel: `#141311` canvas, `#1E1C19` cards, luminous text, and a soft
-  teal accent (`#8FD0C8`). Do not invert one palette to invent the other.
+- Soundings is the shared art direction. Day uses ground `#F6F5EE`, work
+  `#FFFEF8`, ink `#182935`, and action `#174BB3`. Night uses ground `#10191F`,
+  work `#19262D`, ink `#EEF2E9`, and action `#9BC1FF`. Vermilion `#A34221` /
+  `#FF9B71` marks the cut only. Do not invert one palette to invent the other.
+- Self-host Source Sans 3 for controls, money, charts and instructions, and
+  Source Serif 4 for dates, trip titles, journal passages and the public byline.
 - Theme choices are System, Light, and Dark. System follows the operating
   system and stays selected when the OS theme changes. The choice is stored
   in the shared `suite-theme` preference and applied before first paint. Legacy app keys are read only for migration.
-- Keep content width near 72rem. Use alignment, type, spacing, and thin dividers
+- Keep content width near 1440px. Use alignment, type, spacing, and thin dividers
   to establish hierarchy. Reserve bordered surfaces for related content and
   shadows for overlays.
-- Use 8–20px radii. Phone controls can be slightly rounder than dense desktop
-  tables. Reserve strong shadows for overlays; cards use a soft shadow.
+- Fields and buttons use 3px corners. Overlays use 6px. Sheets use 12px top
+  corners. Resting content has no shadow. Menus and dialogs use a 1px edge, a
+  2px contact shadow and a diffuse overlay shadow. Modal scrim is near-black
+  without blur.
 - Group Home's net worth and this month's cashflow in one section with a fine
   divider. Label source dates near the balance figures.
 - Keep forms focused and concise. State the passphrase recovery limit beside
   the sign-in fields. Use content-first rows for trips and portfolio work.
 - Cards group real data. Avoid decorative icon badges, nested card layouts,
-  oversized hero panels, generic bento grids, and repeated copy. Use restrained glass on navigation/overlays and subtle background gradients; keep content surfaces opaque and readable. Reduced transparency uses a solid fallback.
+  oversized hero panels, generic bento grids, and repeated copy. Keep content
+  surfaces opaque and readable.
 - Keep focus states visible, charts accessible, and table values available for
   people who need precise numbers.
 

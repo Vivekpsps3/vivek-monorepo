@@ -1,0 +1,124 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "h1": "Terraria-on-Sea",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Terraria-on-Sea"
+  },
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "More in Town",
+    "box": {
+      "top": 1360.5,
+      "bottom": 1585.5,
+      "h": 225
+    }
+  },
+  "toasts": [
+    {
+      "text": "Town sound is off until you turn it on in Appearance.",
+      "box": {
+        "x": 13,
+        "y": 637,
+        "w": 364,
+        "h": 24,
+        "top": 637,
+        "bottom": 661
+      }
+    }
+  ],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "Town sound is off until you turn it on in Appearance.",
+      "action": "LibraryLv 2 · Media",
+      "actionBox": {
+        "text": "LibraryLv 2 · Media",
+        "tag": "a",
+        "x": 21,
+        "y": 639,
+        "w": 170,
+        "h": 52,
+        "top": 639,
+        "bottom": 691
+      }
+    },
+    {
+      "toast": "Town sound is off until you turn it on in Appearance.",
+      "action": "TheaterMovies",
+      "actionBox": {
+        "text": "TheaterMovies",
+        "tag": "a",
+        "x": 199,
+        "y": 639,
+        "w": 170,
+        "h": 52,
+        "top": 639,
+        "bottom": 691
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Synthetic habit 0Lv 5 · 4-day streak",
+      "tag": "button",
+      "x": 21,
+      "y": 819,
+      "w": 170,
+      "h": 76,
+      "top": 819,
+      "bottom": 895
+    },
+    {
+      "text": "Synthetic habit 1Lv 5 · 4-day streak",
+      "tag": "button",
+      "x": 199,
+      "y": 819,
+      "w": 170,
+      "h": 76,
+      "top": 819,
+      "bottom": 895
+    }
+  ],
+  "overflowX": false,
+  "vermilion": 0,
+  "vermilionHits": [],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Terraria-on-Sea",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "text": "Today",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "24px",
+      "weight": "700",
+      "line": "36px"
+    },
+    {
+      "tag": "h2",
+      "text": "Town",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "url": "http://127.0.0.1:4210/pixels/day?date=2026-10-29",
+  "title": "Day in Pixels",
+  "h1": "Pixels",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nDay\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\nThu, Oct 29, 2026\nBack to 2026\nPhotos\n\nPhotos are not connected.\n\nNotes\n\nNotes are not connected.\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nOpen the keepsake shelf",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 5,
+      "h": 46
+    }
+  ],
+  "nativeBareVisible": [
+    {
+      "tag": "a",
+      "cls": "suite-monogram",
+      "text": "Open Hub",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Hub",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Health",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Finance",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Travel",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Media",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Town",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "is-current",
+      "text": "Pixels",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Garage",
+      "y": 6
+    },
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Pixels",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "is-current",
+      "text": "Day",
+      "y": 133
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Year",
+      "y": 133
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Life",
+      "y": 133
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Photos",
+      "y": 133
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Birthday",
+      "y": 133
+    },
+    {
+      "tag": "a",
+      "cls": "back",
+      "text": "Back to 2026",
+      "y": 225
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Open Town check-in · Synthetic habit 2",
+      "y": 496
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Open Town check-in · Synthetic habit 3",
+      "y": 642
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Open Town check-in · Synthetic habit 5",
+      "y": 788
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 0,
+  "uiButtonHosts": [],
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [
+    {
+      "text": "Open Town check-in · Synthetic habit 5",
+      "tag": "a",
+      "cls": "",
+      "x": 74,
+      "y": 788,
+      "w": 138,
+      "h": 44,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": false,
+      "shortTarget": false
+    }
+  ],
+  "shortTargets": [],
+  "cut": false,
+  "leaflet": {
+    "container": false,
+    "tiles": 0,
+    "loaded": 0
+  },
+  "fonts": [
+    {
+      "t": "Pixels",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Thu, Oct 29, 2026",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "40px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

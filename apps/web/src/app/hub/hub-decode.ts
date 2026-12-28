@@ -168,6 +168,31 @@ export function decodeMediaSummary(value: unknown): MediaSummary | null {
   return { currently, recent_reviews: recent, upcoming, next_episodes: episodes };
 }
 
+/** Hub check-in needs identity, name, and today's mark. Extra Town fields stay unused. */
+export interface HubHabit {
+  id: number;
+  name: string;
+  slot: number | null;
+  checked_today: boolean;
+}
+
+export function decodeHubHabits(value: unknown): HubHabit[] | null {
+  const body = record(value);
+  if (!body || !Array.isArray(body['items'])) return null;
+  const habits: HubHabit[] = [];
+  for (const entry of body['items']) {
+    const row = record(entry);
+    if (!row) return null;
+    const id = requiredId(row, 'id');
+    const name = requiredString(row, 'name');
+    const slot = optionalNullableNumber(row, 'slot');
+    if (id === undefined || name === undefined || slot === invalid || typeof row['checked_today'] !== 'boolean') return null;
+    if (slot !== undefined && slot !== null && !Number.isSafeInteger(slot)) return null;
+    habits.push({ id, name, slot: slot ?? null, checked_today: row['checked_today'] });
+  }
+  return habits;
+}
+
 export function decodeTownSummary(value: unknown): TownSummary | null {
   const body = record(value);
   if (!body) return null;
@@ -177,13 +202,14 @@ export function decodeTownSummary(value: unknown): TownSummary | null {
   const xp = requiredNumber(body, 'xp');
   const levelStart = requiredNumber(body, 'level_xp_start');
   const nextXp = requiredNullableNumber(body, 'next_level_xp');
+  const today = requiredDate(body, 'today');
   const todayDone = requiredNumber(body, 'today_done');
   const todayTotal = requiredNumber(body, 'today_total');
   const streak = requiredNumber(body, 'longest_streak');
   const unit = streakUnit(body);
   if (
     name === undefined || founded === undefined || level === undefined || xp === undefined
-    || levelStart === undefined || nextXp === undefined || todayDone === undefined
+    || levelStart === undefined || nextXp === undefined || today === undefined || todayDone === undefined
     || todayTotal === undefined || streak === undefined || unit === undefined
   ) return null;
   return {
@@ -193,6 +219,7 @@ export function decodeTownSummary(value: unknown): TownSummary | null {
     xp,
     level_xp_start: levelStart,
     next_level_xp: nextXp,
+    today,
     today_done: todayDone,
     today_total: todayTotal,
     longest_streak: streak,

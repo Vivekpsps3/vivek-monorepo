@@ -1,0 +1,55 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "h1": "Terraria-on-Sea",
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps",
+  "nativeBtnVisible": [
+    {
+      "text": "Add",
+      "cls": "btn btn-ghost add-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Search",
+      "cls": "btn btn-ghost search-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "Lock",
+      "cls": "btn btn-ghost lock-toggle",
+      "visible": true,
+      "y": 5
+    },
+    {
+      "text": "synthetic",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "visible": true,
+      "y": 5
+    }
+  ],
+  "localActionCount": 40,
+  "overlay": false,
+  "dock": {
+    "y": 1222,
+    "h": 69
+  },
+  "clippedPrimary": [
+    {
+      "text": "ClinicOpen",
+      "y": 776,
+      "h": 52,
+      "underDock": false,
+      "clippedY": true
+    },
+    {
+      "text": "GymOpen",
+      "y": 776,
+      "h": 52,
+      "underDock": false,
+      "clippedY": true
+    }
+  ],
+  "leafletTiles": 0,
+  "uiButtons": 9
+}

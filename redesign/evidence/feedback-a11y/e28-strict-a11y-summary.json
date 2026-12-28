@@ -1,0 +1,59 @@
+{
+  "review": "STRICT-A11Y-2026-12-28-e",
+  "verdict": "FAIL",
+  "display": "",
+  "softwareKeyboard": "unproven",
+  "session": 200,
+  "vault": "unlocked with #vault-passphrase",
+  "textZoomMethod": "document.documentElement.style.fontSize = \"200%\"; computed html/body font-size 16px -> 32px; CSS zoom unused; deviceScaleFactor 1",
+  "dDefectRecheck": {
+    "pixelsYearCells1280": "FAIL 24.8x11.2",
+    "pixelsYearCells390": "orientation 28.6x2.9; month cells 48.8x52 PASS",
+    "financeActivity": "PASS 173.7x44",
+    "financeClose": "PASS 84.5x44",
+    "financeDay1280": "FAIL 24.8x103",
+    "hubWeekLabels200": "FAIL Mon/Wed fractured",
+    "mastheadLock200": "PASS Lock fully visible at x=971.7 right=1070.4",
+    "townDistricts1280_200": "PASS one line, unclipped",
+    "clinicPieceOverlap": "PASS overlaps []"
+  },
+  "confirmedDefects": [
+    {
+      "id": 1,
+      "screen": "Pixels Year",
+      "viewport": "1280x800",
+      "selector": "#pixel-day-2026-01-01",
+      "measure": { "w": 24.8, "h": 11.2 },
+      "need": "44x44 interactive year cells"
+    },
+    {
+      "id": 2,
+      "screen": "Finance Home",
+      "viewport": "1280x800",
+      "selector": "button.month-plot__day",
+      "measure": { "w": 24.8, "h": 103 },
+      "need": "44px width"
+    },
+    {
+      "id": 3,
+      "screen": "Hub",
+      "viewport": "390x844 at 200% text",
+      "defect": "seven-day labels fracture: 26 Mon -> 26 / Mo / n; 28 Wed -> 28 / We / d"
+    },
+    {
+      "id": 4,
+      "screen": "Hub and Town phone dock",
+      "viewport": "390x844 at 200% text",
+      "defect": "Sections label overflows its 74.8px target (text 95.3px) and visually runs into Find"
+    },
+    {
+      "id": 5,
+      "screen": "Town",
+      "viewport": "390x844 at 200% text",
+      "defect": "Residential clipped to esidential; Wellness overflows into Garden"
+    }
+  ],
+  "incomplete": [
+    "DISPLAY empty; real software keyboard unproven"
+  ]
+}

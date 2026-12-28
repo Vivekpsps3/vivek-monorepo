@@ -25,6 +25,7 @@ export type HealthEntryValue = HealthStat | HealthPr;
 })
 export class HealthEntryDialogComponent {
   readonly open = input(false);
+  readonly cut = input(false);
   readonly room = input.required<'clinic' | 'gym'>();
   readonly kind = input<HealthEditorKind>('weight');
   readonly today = input.required<string>();
@@ -91,6 +92,15 @@ export class HealthEntryDialogComponent {
 
   protected loggedOn(): string {
     return this.local().loggedOn || this.today();
+  }
+
+  protected measuredDay(): string {
+    const iso = this.local().measuredOn;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    const [year, month, day] = iso.split('-').map(Number);
+    return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-GB', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+    });
   }
 
   protected weightLabel(): string {

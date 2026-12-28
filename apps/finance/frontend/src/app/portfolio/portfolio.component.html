@@ -108,20 +108,28 @@
 
       <ng-template #holdingsTable let-rows="rows" let-label="label">
         <ui-data-table [ariaLabel]="label" [compact]="true">
+          <colgroup>
+            <col class="col-symbol" />
+            <col class="col-num" />
+            <col class="col-num" />
+            <col class="col-num" />
+            <col class="col-price" />
+            <col class="col-actions" />
+          </colgroup>
           <thead>
             <tr>
               <th scope="col">Symbol</th>
               <th scope="col" class="num">Value</th>
               <th scope="col" class="num">Shares</th>
               <th scope="col" class="num">Gain</th>
-              <th scope="col">Price</th>
+              <th scope="col" class="num">Price</th>
               <th scope="col">Actions</th>
             </tr>
           </thead>
           <tbody>
             @for (h of rows; track h.id) {
               <tr>
-                <td class="symbol">
+                <td class="symbol" data-label="Symbol">
                   <strong>{{ h.symbol }}</strong>
                   @if (h.company_name) {
                     <small class="company-sub">{{ h.company_name }}</small>
@@ -132,22 +140,32 @@
                     · Position date {{ dateLabel(h.position_as_of) }} · {{ holdingSource(h) }}
                   </small>
                 </td>
-                <td class="num position-value">{{ h.value == null ? 'Unavailable' : (h.value | money) }}</td>
-                <td class="num">{{ h.shares }}</td>
-                <td class="num" [class.positive]="gainIsPositive(h)" [class.negative]="gainIsNegative(h)">
-                  {{ gainDisplay(h) }}
-                  <small class="gain-pct" [class.positive]="gainPercentIsPositive(h)" [class.negative]="gainPercentIsNegative(h)">{{ gainPercentDisplay(h) }}</small>
+                <td class="num position-value" data-label="Value">
+                  <span class="holding-figure">{{ h.value == null ? 'Unavailable' : (h.value | money) }}</span>
+                  <small class="holding-freshness">{{ h.value === null || h.value === undefined ? 'Value unavailable' : 'Market value' }}</small>
                 </td>
-                <td class="price-cell">
-                  <span>{{ h.current_price == null ? 'Unavailable' : (h.current_price | money) }}</span>
-                  @if (h.price_as_of) { <span class="as-of-small">{{ asOfText(h) }}</span> }
-                  <ui-badge [variant]="priceSourceBadgeVariant(h)">{{ priceFreshness(h) }}</ui-badge>
-                  <span class="as-of-small">{{ quoteDateLabel(h) }}</span>
-                  @if (priceSourceHint(h); as hint) {
-                    <span class="price-hint">{{ hint }}</span>
-                  }
+                <td class="num quantity-cell" data-label="Shares">
+                  <span class="holding-figure">{{ h.shares }}</span>
+                  <small class="holding-freshness">Shares</small>
                 </td>
-                <td class="actions">
+                <td class="num gain-cell" data-label="Gain" [class.positive]="gainIsPositive(h)" [class.negative]="gainIsNegative(h)">
+                  <span class="holding-figure">{{ gainDisplay(h) }}</span>
+                  <small class="holding-freshness gain-pct" [class.positive]="gainPercentIsPositive(h)" [class.negative]="gainPercentIsNegative(h)">{{ gainPercentDisplay(h) }}</small>
+                </td>
+                <td class="num price-cell" data-label="Price">
+                  <span class="holding-stack">
+                    <span class="price-cell__value holding-figure">{{ h.current_price == null ? 'Unavailable' : (h.current_price | money) }}</span>
+                    <span class="price-cell__freshness holding-freshness">
+                      <ui-badge [variant]="priceSourceBadgeVariant(h)">{{ priceFreshness(h) }}</ui-badge>
+                      <span class="as-of-small">Quote {{ quoteDateLabel(h) }}</span>
+                      @if (h.price_as_of) { <span class="as-of-small">{{ asOfText(h) }}</span> }
+                      @if (priceSourceHint(h); as hint) {
+                        <span class="price-hint">{{ hint }}</span>
+                      }
+                    </span>
+                  </span>
+                </td>
+                <td class="actions" data-label="Actions">
                   <div class="actions--row">
                     <ui-button variant="ghost" size="sm" [ariaLabel]="'Refresh price for ' + h.symbol" (clicked)="refreshHoldingPrice(h)">↻</ui-button>
                     <ui-button variant="ghost" size="sm" [ariaLabel]="'Edit ' + h.symbol" (clicked)="editHolding(h)">Edit</ui-button>
@@ -192,6 +210,12 @@
         @if (holdings.length) {
           <ui-empty-state title="No matching holdings" message="Search by symbol, company name, or account." />
         } @else {
+          <svg class="holdings-empty__art" viewBox="0 0 160 72" aria-hidden="true">
+            <rect x="18" y="16" width="124" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M18 32h124M50 16v40M86 16v40" stroke="currentColor" stroke-width="1"/>
+            <path d="M72 40l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="78" y="52" width="4" height="4" fill="var(--mark)"/>
+          </svg>
           <ui-empty-state title="No holdings yet" message="Add a position by hand or import a Fidelity positions file." />
         }
       }

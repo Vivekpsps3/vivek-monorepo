@@ -61,6 +61,7 @@ export const routes: Routes = [
       },
     ] },
     { path: 'pixels', loadChildren: () => import('./pixels/pixels.routes').then(m => m.PIXELS_ROUTES) },
+    { path: 'garage', loadChildren: () => import('./garage/garage.routes').then(m => m.GARAGE_ROUTES) },
   { path: 'finance', loadChildren: () => import('../../../finance/frontend/src/public-api').then(m => m.loadFinanceRoutes()) },
   { path: 'travel', canActivate: [authGuard], loadChildren: () => import('../../../travel/frontend/src/public-api').then(m => m.routes) },
   { path: 'media', canActivate: [authGuard], loadChildren: () => import('../../../media/frontend/src/public-api').then(m => m.routes) },

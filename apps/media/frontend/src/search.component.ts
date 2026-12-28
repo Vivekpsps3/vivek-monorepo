@@ -12,7 +12,7 @@ import { HttpClient } from "@angular/common/http";
 import { FormsModule } from "@angular/forms";
 import { ActivatedRoute, ParamMap, Router, RouterLink } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { catchError, of, switchMap, tap, Subject, debounceTime } from "rxjs";
+import { catchError, of, switchMap, tap, Subject, debounceTime, forkJoin } from "rxjs";
 import {
   SESSION_CONTEXT,
   ConfirmService,
@@ -32,7 +32,15 @@ import {
   Detail,
   Kind,
   SourceState,
+  LibraryResponse,
+  MediaCard,
 } from "./media.models";
+import { MediaArtComponent } from "./media-art.component";
+import {
+  mergeLibraryItems,
+  runtimeLabel,
+  tonightBuckets,
+} from "./tonight.mjs";
 import { PopularMoviesService } from "./popular-movies.service";
 import { popularFocus, safeArt } from "./popular.mjs";
 import {
@@ -63,6 +71,7 @@ import {
     UiPageHeaderComponent,
     UiEmptyStateComponent,
     UiBadgeComponent,
+    MediaArtComponent,
   ],
   styles: `
     .media-form ui-field {
@@ -79,7 +88,7 @@ import {
     }
     .search-feedback {
       flex-basis: 100%;
-      font-size: var(--text-sm);
+      font-size: var(--text-index);
     }
     .search-feedback:empty {
       display: none;
@@ -88,14 +97,26 @@ import {
   template: `<main
     class="page media-page"
     [attr.data-capture]="manualEntry ? 'manual' : 'search'"
+    [attr.data-place]="manualEntry ? 'add' : discoverEntry ? 'discover' : 'search'"
   >
     @if (manualEntry) {
       <a class="capture-back" routerLink="/media/search" [queryParams]="searchReturn()"
         >← Search</a
       >
-      <ui-page-header title="Add manually" [concealTitle]="true" />
+      <ui-page-header title="Add manually" />
+    } @else if (discoverEntry) {
+      <ui-page-header title="Discover" />
     } @else {
-      <ui-page-header title="Search Media" [concealTitle]="true" />
+      <ui-page-header title="Search Media" />
+    }
+    @if (!manualEntry) {
+      <p class="capture-actions">
+        <a
+          routerLink="/media/add"
+          [queryParams]="manualAddParams()"
+          >Add manually</a
+        >
+      </p>
     }
     @if (!manualEntry) {
       <form class="media-filters" (ngSubmit)="search()">
@@ -136,6 +157,130 @@ import {
           }
         </span>
       </form>
+    }
+    @if (discoverEntry) {
+      <section class="tonight" aria-labelledby="tonight-heading">
+        <h2 id="tonight-heading">Find something for tonight</h2>
+        <p class="muted">
+          Saved works still unfinished. Runtime is unknown unless you recorded it.
+        </p>
+        @if (tonightTags().length) {
+          <div class="tonight-tags">
+            <ui-button
+              variant="secondary"
+              [pressed]="tonightTag() === ''"
+              (clicked)="chooseTonightTag('')"
+            >
+              Any mood
+            </ui-button>
+            @for (tag of tonightTags(); track tag) {
+              <ui-button
+                variant="secondary"
+                [pressed]="tonightTag() === tag"
+                (clicked)="chooseTonightTag(tag)"
+              >
+                {{ tag }}
+              </ui-button>
+            }
+          </div>
+        }
+        @if (tonightHasKnownRuntime()) {
+          <div class="tonight-tags" role="group" aria-label="Available time">
+            <ui-button
+              variant="secondary"
+              [pressed]="tonightAvailable() === 0"
+              (clicked)="chooseTonightAvailable(0)"
+            >
+              Any length
+            </ui-button>
+            <ui-button
+              variant="secondary"
+              [pressed]="tonightAvailable() === 30"
+              (clicked)="chooseTonightAvailable(30)"
+            >
+              30 minutes
+            </ui-button>
+            <ui-button
+              variant="secondary"
+              [pressed]="tonightAvailable() === 60"
+              (clicked)="chooseTonightAvailable(60)"
+            >
+              1 hour
+            </ui-button>
+            <ui-button
+              variant="secondary"
+              [pressed]="tonightAvailable() === 120"
+              (clicked)="chooseTonightAvailable(120)"
+            >
+              2 hours
+            </ui-button>
+          </div>
+        }
+        @if (tonightError()) {
+          <p class="local-error" role="alert">{{ tonightError() }}</p>
+          <ui-button variant="ghost" (click)="loadTonight()">Retry tonight</ui-button>
+        } @else if (tonightLoading()) {
+          <p role="status">Looking through unfinished saved works…</p>
+          <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
+        } @else if (!tonightUnfinished().length) {
+          <p class="muted">No unfinished saved works match this mood.</p>
+        } @else {
+          @if (tonightKnown().length) {
+            <ul class="tonight-list">
+              @for (item of tonightKnown(); track item.id) {
+                <li>
+                  <media-art [title]="item.title" [kind]="item.kind" [url]="item.artwork_url" [identity]="item" />
+                  <div>
+                    <a [routerLink]="['/media/item', item.id]">{{ item.title }}</a>
+                    <p class="muted">{{ item.kind }} · {{ runtimeCopy(item) }}</p>
+                  </div>
+                </li>
+              }
+            </ul>
+          } @else if (tonightHasKnownRuntime()) {
+            <p class="muted">No unfinished saved work with a recorded runtime fits this time.</p>
+          } @else {
+            <p class="muted">No unfinished saved work has a recorded runtime.</p>
+          }
+          @if (unknownRuntime().length) {
+            <h3>Unknown runtimes</h3>
+            <p class="muted">These unfinished saved works have no recorded duration.</p>
+            <ul class="tonight-list">
+              @for (item of unknownRuntime(); track item.id) {
+                <li>
+                  <media-art [title]="item.title" [kind]="item.kind" [url]="item.artwork_url" [identity]="item" />
+                  <div>
+                    <a [routerLink]="['/media/item', item.id]">{{ item.title }}</a>
+                    <p class="muted">{{ item.kind }} · runtime unknown</p>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        }
+        @if (rediscover().length) {
+          <h3>Rediscover</h3>
+          <p class="muted">Finished works, with the note as written then when one was saved.</p>
+          <ul class="rediscover-list" data-rediscover="saved">
+            @for (item of rediscover(); track item.id) {
+              <li>
+                <media-art [title]="item.title" [kind]="item.kind" [url]="item.artwork_url" [identity]="item" />
+                <div>
+                  <a [routerLink]="['/media/item', item.id]">{{ item.title }}</a>
+                  @if (item.note) {
+                    <p>{{ item.note }}</p>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+    @if (!manualEntry) {
+      @if (loading() && !result()) {
+        <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
+      }
       @if (error()) {
         <div class="local-error" role="alert">
           {{ error() }}
@@ -170,16 +315,12 @@ import {
           ) {
             <article class="media-card">
               <div class="media-art">
-                @if (item.artwork_url) {
-                  <img
-                    [src]="item.artwork_url"
-                    alt=""
-                    loading="lazy"
-                    (error)="item.artwork_url = null"
-                  />
-                } @else {
-                  <span>{{ item.title.slice(0, 2).toUpperCase() }}</span>
-                }
+                <media-art
+                  [title]="item.title"
+                  [kind]="item.kind"
+                  [url]="item.artwork_url"
+                  [identity]="item"
+                />
               </div>
               <div class="media-card-copy">
                 <ui-badge>
@@ -315,16 +456,12 @@ import {
               ) {
                 <article class="media-card popular-card">
                   <div class="media-art">
-                    @if (art(item.artwork_url); as src) {
-                      <img
-                        [src]="src"
-                        alt=""
-                        loading="lazy"
-                        (error)="clearArt(item)"
-                      />
-                    } @else {
-                      <span>{{ item.title.slice(0, 2).toUpperCase() }}</span>
-                    }
+                    <media-art
+                      [title]="item.title"
+                      kind="movie"
+                      [url]="art(item.artwork_url)"
+                      [identity]="item"
+                    />
                   </div>
                   <div class="media-card-copy">
                     <h3>{{ item.title }}</h3>
@@ -488,6 +625,7 @@ export class SearchComponent {
   readonly shortQueryHint = "Enter at least 2 characters.";
   readonly typed = new Subject<void>();
   readonly manualEntry = this.route.snapshot.routeConfig?.path === "add";
+  readonly discoverEntry = this.route.snapshot.routeConfig?.path === "discover";
   readonly fromSearch = this.route.snapshot.queryParamMap.has("fromKind") ||
     this.route.snapshot.queryParamMap.has("q");
   readonly libraryReturn = captureParams(this.route.snapshot.queryParamMap.get("kind") || "");
@@ -529,6 +667,13 @@ export class SearchComponent {
   readonly popularErrors = signal<Record<string, string>>({});
   readonly popularSkeleton = [1, 2, 3, 4];
   readonly art = safeArt;
+  readonly tonightSaved = signal<MediaCard[]>([]);
+  readonly rediscover = signal<MediaCard[]>([]);
+  readonly tonightTags = signal<string[]>([]);
+  readonly tonightTag = signal("");
+  readonly tonightAvailable = signal(0);
+  readonly tonightLoading = signal(false);
+  readonly tonightError = signal("");
   private readonly popularInflight = new Set<string>();
   private readonly popularAttempt = new Map<string, number>();
   private readonly saveInflight = new Set<string>();
@@ -579,7 +724,14 @@ export class SearchComponent {
       window.clearTimeout(this.focusTimer);
       window.clearTimeout(this.scrollTimer);
     });
-    this.session.cleared$.pipe(takeUntilDestroyed()).subscribe(() => this.clearDraft());
+    this.session.cleared$.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.clearDraft();
+      this.tonightSaved.set([]);
+      this.rediscover.set([]);
+      this.tonightTags.set([]);
+      this.tonightAvailable.set(0);
+    });
+    if (this.discoverEntry) this.loadTonight();
     this.typed
       .pipe(debounceTime(350), takeUntilDestroyed())
       .subscribe(() => this.search());
@@ -622,6 +774,66 @@ export class SearchComponent {
   get queryLength(): number {
     return [...this.q.trim()].length;
   }
+  chooseTonightTag(tag: string): void {
+    this.tonightTag.set(tag);
+    this.loadTonight();
+  }
+  chooseTonightAvailable(minutes: number): void {
+    this.tonightAvailable.set(minutes);
+  }
+  tonightUnfinished(): MediaCard[] {
+    return tonightBuckets(this.tonightSaved(), null).unfinished as MediaCard[];
+  }
+  tonightKnown(): MediaCard[] {
+    const available = this.tonightAvailable();
+    return tonightBuckets(this.tonightSaved(), available > 0 ? available : null).known as MediaCard[];
+  }
+  unknownRuntime(): MediaCard[] {
+    return tonightBuckets(this.tonightSaved(), null).unknown as MediaCard[];
+  }
+  tonightHasKnownRuntime(): boolean {
+    return tonightBuckets(this.tonightSaved(), null).known.length > 0;
+  }
+  runtimeCopy(item: MediaCard): string {
+    return runtimeLabel(item);
+  }
+  loadTonight(): void {
+    if (this.manualEntry || !this.ownsSession) return;
+    this.tonightLoading.set(true);
+    this.tonightError.set("");
+    const tag = this.tonightTag();
+    const unfinishedParams = (status: string): Record<string, string> => {
+      const params: Record<string, string> = { status, limit: "100", sort: "activity" };
+      if (tag) params["tags"] = tag;
+      return params;
+    };
+    forkJoin({
+      progress: this.http.get<LibraryResponse>("/media/api/library", {
+        params: unfinishedParams("in_progress"),
+      }),
+      paused: this.http.get<LibraryResponse>("/media/api/library", {
+        params: unfinishedParams("paused"),
+      }),
+      completed: this.http.get<LibraryResponse>("/media/api/library", {
+        params: { status: "completed", limit: "8", sort: "activity" },
+      }),
+    })
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe({
+        next: ({ progress, paused, completed }) => {
+          if (!this.ownsSession) return;
+          this.tonightSaved.set(mergeLibraryItems([progress, paused]) as MediaCard[]);
+          this.rediscover.set(completed.items.slice(0, 8));
+          this.tonightTags.set(progress.available_tags ?? paused.available_tags ?? []);
+          this.tonightLoading.set(false);
+        },
+        error: (failure: unknown) => {
+          if (!this.ownsSession) return;
+          this.tonightError.set(errorCopy(failure));
+          this.tonightLoading.set(false);
+        },
+      });
+  }
   searchReturn(): { q?: string; kind?: string; scroll?: string } {
     return searchReturnParams(this.originQuery, this.originKind, this.originScroll);
   }
@@ -660,6 +872,9 @@ export class SearchComponent {
         retry: retry ? Date.now() : null,
       },
     });
+  }
+  manualAddParams() {
+    return manualRouteParams(this.q, this.kind, window.scrollY);
   }
   page(delta: number): void {
     this.router.navigate([], {
@@ -855,8 +1070,9 @@ export class SearchComponent {
     this.loadCoverage(nextKind || "all");
   }
   private noteReturnScroll(params: ParamMap): void {
-    const top = Number(params.get("scroll") || 0);
-    this.pendingScroll = Number.isFinite(top) && top > 0 ? Math.round(top) : null;
+    const raw = params.get("scroll");
+    const top = raw === null ? NaN : Number(raw);
+    this.pendingScroll = Number.isFinite(top) && top >= 0 ? Math.round(top) : null;
     if (this.pendingScroll !== null && this.queryLength < 2) this.restoreScrollSoon(true);
   }
   private restoreScrollSoon(focusQuery: boolean): void {

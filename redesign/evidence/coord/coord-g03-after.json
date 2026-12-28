@@ -1,0 +1,62 @@
+{
+  "firstPaint": {
+    "dockTop": 787,
+    "lastBottom": 698,
+    "editBottom": 681,
+    "removeBottom": 681,
+    "dateBottom": 681,
+    "lastFully": true,
+    "editFully": true,
+    "removeFully": true,
+    "dateFully": true
+  },
+  "zoomPhone": {
+    "field": {
+      "top": 248,
+      "bottom": 348
+    },
+    "dock": {
+      "top": 698,
+      "height": 146
+    },
+    "save": {
+      "top": 716,
+      "bottom": 828,
+      "height": 112
+    },
+    "fieldFully": true,
+    "saveFully": true,
+    "fieldAboveDock": true
+  },
+  "keyboard": {
+    "inset": "280px",
+    "field": {
+      "top": 243,
+      "bottom": 293
+    },
+    "dock": {
+      "top": 491,
+      "bottom": 564
+    },
+    "fieldAboveDock": true,
+    "dockAboveInset": true
+  },
+  "zoomDesktop": {
+    "field": {
+      "top": 230,
+      "bottom": 330
+    },
+    "save": {
+      "top": 688,
+      "bottom": 780
+    },
+    "cancel": {
+      "top": 688,
+      "bottom": 780
+    },
+    "fieldFully": true,
+    "saveFully": true,
+    "cancelFully": true,
+    "vh": 800
+  }
+}

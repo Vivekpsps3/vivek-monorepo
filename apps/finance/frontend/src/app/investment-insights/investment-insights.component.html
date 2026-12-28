@@ -127,7 +127,7 @@
             }
           </div>
 
-          <ui-button variant="ghost" size="sm" [attr.aria-expanded]="tableOpen" (clicked)="toggleTable()">Show as table</ui-button>
+          <ui-button variant="ghost" size="sm" [ariaExpanded]="tableOpen" (clicked)="toggleTable()">Show as table</ui-button>
           @if (tableOpen) {
             <div class="chart-fallback">
               <ui-data-table ariaLabel="Projection by year">

@@ -66,6 +66,7 @@ def test_disposable_private_record_round_trip_then_unregister(monkeypatch):
     registered = store.CollectionPolicy(
         finance=original_policy.finance,
         health=original_policy.health | {PROBE},
+        garage=original_policy.garage,
     )
     monkeypatch.setattr(store, "COLLECTION_POLICY", registered)
     monkeypatch.setattr(store, "ALLOWED_COLLECTIONS", registered.recovery)

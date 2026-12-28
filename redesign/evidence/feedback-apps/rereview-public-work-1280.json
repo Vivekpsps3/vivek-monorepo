@@ -1,0 +1,151 @@
+{
+  "url": "http://127.0.0.1:4210/work",
+  "title": "Work · Vivek Panchagnula",
+  "h1": "Selected work",
+  "text": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nWork\n\nSelected work\n\nProduction infrastructure, alerting, and AI tools for engineering and operations.\n\nExperience\n\n01\n\nMulti-region operations infrastructure\n\nSpaceX · Software Engineer\n\nAug 2025–Present\n\nConstraint\n\nProduction users and global operational data processing had to keep running through a single-to-multi-region change.\n\nIntervention\n\nPersonally led a single-to-multi-region Kubernetes migration supporting production users and global operational data processing. The work covered deployment configuration and Helm, worker sizing, authentication, CockroachDB, and Celery.\n\nEvidence\n\nDuring a data center outage, critical jobs resumed in under 10 minutes through operator-initiated failover.\n\n02\n\nReviewed alert routing\n\nSpaceX · Software Engineer\n\nOne of two primary technical owners company-wide\n\nConstraint\n\nRepetitive triage and routing definitions that lived in UI and database records limited bulk change and required review.\n\nIntervention\n\nBuilt alert throttling, deduplication, and monitoring to reduce repetitive triage. Moved UI and database routing definitions into reviewed code and a build pipeline, supporting bulk changes and required review.\n\nRemaining tradeoff\n\nRouting improvements have shipped; the broader pipeline migration remains in progress.\n\n03\n\nAI code review\n\nSpaceX · Software Engineer\n\nConstraint\n\nFindings had to stay actionable, with attention to false positives.\n\nIntervention\n\nBuilt a multi-agent code reviewer with supporting tools and custom evaluations. Refined prompts, tools, and custom evaluations using engineer feedback, with attention to false positives and actionable findings.\n\nEvidence\n\nThe team uses the reviewer to catch frontend behavior, API, and database-contract issues.\n\n04\n\nOperator-reviewed AI triage\n\nSpaceX · Software Engineer\n\nConstraint\n\nThe tools prepare hypotheses and draft fixes for review. Prometheus and Grafana are examples of observability tools used with this work.\n\nIntervention\n\nCombines metrics, logs, and source-code analysis to prepare hypotheses and draft fixes for review.\n\nRemaining tradeoff\n\nIt does not remediate automatically. Resource recommendations are applied only after operator approval.\n\n05\n\nIterative retrieval and analytics\n\nExxonMobil · Machine Learning Researcher Intern\n\nMay–Aug 2025\n\nConstraint\n\nQueries that needed more than one pass over more than one million internal records.\n\nIntervention\n\nBuilt a Python and Hugging Face retrieval-augmented application over more than one million internal records. Iterative tool calls and generated database filters handled queries that needed more than one pass; time-series algorithms calculated results for an LLM to summarize.\n\nEvidence\n\nThe application was later adopted in",
+  "nativeBtn": [],
+  "nativeBtnVisible": [],
+  "nativeBareVisible": [
+    {
+      "tag": "a",
+      "cls": "vivek-nav__logo",
+      "text": "Vivek Panchagnula home",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Home",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "on",
+      "text": "Work",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "About",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "vivek-nav__workspace",
+      "text": "Workspace",
+      "y": 6
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Encryption demo",
+      "y": 6
+    },
+    {
+      "tag": "button",
+      "cls": "on",
+      "text": "Use the system color theme",
+      "y": 10
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Use light theme",
+      "y": 10
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Use dark theme",
+      "y": 10
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Open the Signal House →",
+      "y": 727
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Explore the encryption demo ↗",
+      "y": 795
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 0,
+  "uiButtonHosts": [],
+  "overflowX": false,
+  "dock": null,
+  "clippedPrimary": [],
+  "shortTargets": [
+    {
+      "text": "Use the system color theme",
+      "tag": "button",
+      "cls": "on",
+      "x": 1083,
+      "y": 10,
+      "w": 61,
+      "h": 36,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": false,
+      "shortTarget": true
+    },
+    {
+      "text": "Use light theme",
+      "tag": "button",
+      "cls": "",
+      "x": 1144,
+      "y": 10,
+      "w": 49,
+      "h": 36,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": false,
+      "shortTarget": true
+    },
+    {
+      "text": "Use dark theme",
+      "tag": "button",
+      "cls": "",
+      "x": 1193,
+      "y": 10,
+      "w": 46,
+      "h": 36,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": false,
+      "shortTarget": true
+    }
+  ],
+  "cut": true,
+  "leaflet": {
+    "container": false,
+    "tiles": 0,
+    "loaded": 0
+  },
+  "fonts": [
+    {
+      "t": "Selected work",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Experience",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px"
+    },
+    {
+      "t": "Selected projects",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px"
+    }
+  ],
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

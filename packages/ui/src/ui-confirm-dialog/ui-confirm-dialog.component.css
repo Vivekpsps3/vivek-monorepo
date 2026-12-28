@@ -1,5 +1,5 @@
 :host ::ng-deep .ui-confirm-dialog__panel {
-  max-width: min(420px, 100%);
+  max-width: min(440px, 100%);
 }
 
 .confirm-title {
@@ -29,8 +29,27 @@
   width: 100%;
   box-sizing: border-box;
   min-height: 44px;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--card-bg);
+  color: var(--text);
   font: inherit;
+  transition: border-color var(--motion-hover) var(--ease-settle);
+}
+
+.confirm-phrase__input:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.confirm-phrase__input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.confirm-phrase__input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .confirm-phrase__helper {
@@ -41,7 +60,7 @@
 
 .confirm-error {
   margin: 0 0 var(--space-6);
-  color: var(--danger, #b3261e);
+  color: var(--danger);
   font-size: var(--text-sm);
   line-height: 1.5;
 }
@@ -72,4 +91,14 @@
     width: 100%;
     min-height: 44px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirm-phrase__input {
+    transition: none;
+  }
+}
+
+:host-context(html[data-motion="reduce"]) .confirm-phrase__input {
+  transition: none;
 }

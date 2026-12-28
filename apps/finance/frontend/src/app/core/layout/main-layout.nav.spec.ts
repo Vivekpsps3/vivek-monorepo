@@ -73,21 +73,22 @@ describe('MainLayoutComponent navigation (F6)', () => {
     view.detectChanges();
     const host = document.createElement('div');
     for (const node of view.rootNodes) host.appendChild(node);
-    const toggle = host.querySelector('[role="menuitemcheckbox"]') as HTMLButtonElement;
-    expect(toggle.textContent).toContain('Check prices when I unlock');
-    expect(toggle.getAttribute('aria-checked')).toBe('true');
-    expect(toggle.querySelector('ui-icon')).not.toBeNull();
+    const toggleHost = [...host.querySelectorAll('ui-button')].find(button => button.textContent?.includes('Check prices when I unlock')) as HTMLElement;
+    const toggle = toggleHost.querySelector('button') as HTMLButtonElement;
+    expect(toggleHost.textContent).toContain('Check prices when I unlock');
+    expect(toggle.classList.contains('ui-btn')).toBeTrue();
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
+    expect(toggleHost.querySelector('ui-icon')).not.toBeNull();
 
     toggle.click();
     view.detectChanges();
-    expect(toggle.getAttribute('aria-checked')).toBe('false');
-    expect(toggle.querySelector('ui-icon')).toBeNull();
+    expect(toggle.getAttribute('aria-pressed')).toBe('false');
+    expect(toggleHost.querySelector('ui-icon')).toBeNull();
     expect(localStorage.getItem('finance-auto-price-check:7')).toBe('off');
-    expect(host.querySelector('[role="menuitemcheckbox"]')).not.toBeNull();
 
     toggle.click();
     view.detectChanges();
-    expect(toggle.getAttribute('aria-checked')).toBe('true');
+    expect(toggle.getAttribute('aria-pressed')).toBe('true');
     expect(localStorage.getItem('finance-auto-price-check:7')).toBe('on');
 
     const about = [...host.querySelectorAll('button')].find(button => button.textContent?.trim() === 'About price checks');

@@ -39,6 +39,7 @@ import {
   sameCamera,
   sceneQuery,
   screenToRoom,
+  visibleSceneId,
   zoomToward,
   type SceneCamera,
 } from './library-room.scene';
@@ -730,7 +731,18 @@ export class HomeRoomComponent {
       return;
     }
     if (this.draft()) return;
-    const visible = this.objects().filter(object => this.painted().includes(object.id));
+    const viewport = this.viewport()?.nativeElement;
+    const painted = viewport
+      ? visibleSceneId(viewport, event.clientX, event.clientY, 'data-scene-object')
+      : undefined;
+    if (painted) {
+      this.selectObject(painted);
+      return;
+    }
+    const loaded = this.painted();
+    const visible = loaded.length
+      ? this.objects().filter(object => loaded.includes(object.id))
+      : this.objects();
     const hit = frontObject(visible, point);
     if (hit) this.selectObject(hit.asset.id);
   }

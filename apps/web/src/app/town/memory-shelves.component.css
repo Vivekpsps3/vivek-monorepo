@@ -20,7 +20,7 @@ p {
 
 .sound-status,
 details {
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
 }
 
 summary {
@@ -56,11 +56,11 @@ details p + p {
   min-width: 44px;
   min-height: 72px;
   padding: 0 0 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: 12px 12px 6px 6px;
-  background: var(--surface-2);
-  color: var(--text);
-  box-shadow: 0 8px 0 color-mix(in srgb, var(--text) 16%, transparent);
+  background: var(--selection);
+  color: var(--ink);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--ink) 16%, transparent);
   font: inherit;
   font-weight: 650;
   cursor: pointer;
@@ -68,11 +68,11 @@ details p + p {
 
 .shelf[data-face="up"],
 .shelf[data-face="matched"] {
-  background: var(--card-bg);
+  background: var(--work);
 }
 
 .shelf[data-face="matched"] {
-  box-shadow: inset 0 0 0 2px var(--accent);
+  box-shadow: inset 0 0 0 2px var(--action);
 }
 
 .shelf:focus-visible {
@@ -89,7 +89,7 @@ details p + p {
   height: 10px;
   margin-bottom: 8px;
   border-radius: 12px 12px 0 0;
-  background: color-mix(in srgb, var(--accent) 32%, var(--surface-2));
+  background: color-mix(in srgb, var(--action) 32%, var(--selection));
 }
 
 .shelf-face {

@@ -1,0 +1,28 @@
+{
+  "startedAt": "2026-12-28T00:58:24.494Z",
+  "display": "",
+  "inventory": {
+    "state": "ready",
+    "url": "http://127.0.0.1:4210/garage",
+    "title": "Garage",
+    "heading": null,
+    "links": [
+      {
+        "href": "/garage?v=gar_R10gcPI5f20GnQ3n7gUweg",
+        "name": "Strict G03 hatch",
+        "meta": "Miles · USD · UTC · Tire rotation"
+      },
+      {
+        "href": "/garage?v=gar_94Vje5YRI7dwCxzOVPRC5g",
+        "name": "Synthetic wagon",
+        "meta": "Miles · USD · UTC · Tire rotation"
+      }
+    ],
+    "viewArchived": 0,
+    "addVehicle": 1,
+    "body": "Garage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict G03 hatch\nMiles · USD · UTC · Tire rotation\nlater\nSynthetic wagon\nMiles · USD · UTC · Tire rotation\n\nChoose a vehicle.",
+    "iso": [],
+    "facts": null
+  },
+  "finishedAt": "2026-12-28T00:59:05.184Z"
+}

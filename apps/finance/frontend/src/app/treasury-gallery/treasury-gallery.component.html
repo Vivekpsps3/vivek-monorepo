@@ -7,7 +7,15 @@
 </ui-page-header>
 
 @if (!exposed()) {
-  <p role="status">Finance is locked. Tickers stay hidden.</p>
+  <div class="gallery-locked" role="status">
+    <svg class="gallery-locked__art" viewBox="0 0 160 72" aria-hidden="true">
+      <rect x="24" y="18" width="112" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M24 38h112" stroke="currentColor" stroke-width="1"/>
+      <path d="M72 38l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="78" y="50" width="4" height="4" fill="var(--mark)"/>
+    </svg>
+    <p>Finance is locked. Tickers stay hidden.</p>
+  </div>
 } @else {
   @if (loadFailed()) {
     <div class="load-error">

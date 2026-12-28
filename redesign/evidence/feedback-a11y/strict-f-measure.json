@@ -1,0 +1,6710 @@
+{
+  "startedAt": "2026-12-28T01:32:49.614Z",
+  "display": "",
+  "softwareKeyboard": "unproven: DISPLAY is empty",
+  "textZoomMethod": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+  "errors": [],
+  "session": {
+    "status": 200,
+    "body": {
+      "user": {
+        "email": "synthetic@example.test",
+        "id": 1,
+        "username": "synthetic",
+        "display_name": "Synthetic User",
+        "role": "user",
+        "is_active": true,
+        "must_change_password": false,
+        "created_at": "2026-12-28T01:22:04.668276",
+        "updated_at": "2026-12-28T01:22:04.668279",
+        "last_login_at": null
+      },
+      "csrf_token": null,
+      "local_dev": false
+    }
+  },
+  "unlockedUrl": "http://127.0.0.1:4210/finance",
+  "hub1280": {
+    "overflow": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "id": "",
+        "name": "Skip to content",
+        "href": "/hub#workspace-content",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 133.2,
+          "h": 60,
+          "x": 40,
+          "y": 8
+        }
+      },
+      {
+        "tag": "A",
+        "className": "suite-monogram",
+        "id": "",
+        "name": "Open Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 44,
+          "h": 44,
+          "x": 40,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "is-current",
+        "id": "",
+        "name": "Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 52,
+          "h": 44,
+          "x": 96,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Health",
+        "href": "/town/clinic",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 68.4,
+          "h": 44,
+          "x": 148,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Finance",
+        "href": "/finance",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 76.3,
+          "h": 44,
+          "x": 216.4,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Travel",
+        "href": "/travel",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 292.7,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Media",
+        "href": "/media",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 357.2,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Town",
+        "href": "/town",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 60.4,
+          "h": 44,
+          "x": 421.7,
+          "y": 6
+        }
+      }
+    ],
+    "names": {
+      "namedCount": 53,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "is-current",
+          "name": "Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Health",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Finance",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Travel",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Media",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Town",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Pixels",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Garage",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Settings",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Hub",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 53,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 0,
+      "overlaps": []
+    }
+  },
+  "hub1280SkipShot": true,
+  "axeHub1280": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "finance1280": {
+    "overflow": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "days": {
+      "count": 31,
+      "minW": 44,
+      "minH": 103,
+      "maxW": 44,
+      "first": {
+        "name": "Dec 1, in 0, spent 0",
+        "w": 44,
+        "h": 103,
+        "x": -540,
+        "minWidth": "44px",
+        "minHeight": "44px"
+      },
+      "last": {
+        "name": "Dec 31, in 0, spent 0",
+        "w": 44,
+        "h": 103,
+        "x": 780,
+        "minWidth": "44px",
+        "minHeight": "44px"
+      },
+      "under44": [],
+      "tracks": {
+        "clientW": 770,
+        "scrollW": 1364,
+        "scrollLeft": 594,
+        "overflowX": "auto",
+        "canScroll": true
+      },
+      "posted": {
+        "clientW": 770,
+        "scrollW": 1364,
+        "cols": "minmax(44px, 1fr)"
+      },
+      "activity": {
+        "w": 173.7,
+        "h": 44,
+        "text": "Open this range in Activity"
+      },
+      "close": {
+        "w": 84.5,
+        "h": 44,
+        "text": "Close month"
+      }
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "id": "",
+        "name": "Skip to content",
+        "href": "/finance#workspace-content",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 133.2,
+          "h": 60,
+          "x": 40,
+          "y": 8
+        }
+      },
+      {
+        "tag": "A",
+        "className": "suite-monogram",
+        "id": "",
+        "name": "Open Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 44,
+          "h": 44,
+          "x": 40,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 52,
+          "h": 44,
+          "x": 96,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Health",
+        "href": "/town/clinic",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 68.4,
+          "h": 44,
+          "x": 148,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "is-current",
+        "id": "",
+        "name": "Finance",
+        "href": "/finance",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 76.3,
+          "h": 44,
+          "x": 216.4,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Travel",
+        "href": "/travel",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 292.7,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Media",
+        "href": "/media",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 357.2,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Town",
+        "href": "/town",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 60.4,
+          "h": 44,
+          "x": 421.7,
+          "y": 6
+        }
+      }
+    ],
+    "names": {
+      "namedCount": 80,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Health",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "is-current",
+          "name": "Finance",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Travel",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Media",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Town",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Pixels",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Garage",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Settings",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Finance",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 79,
+      "undersizedCount": 2,
+      "undersized": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Harbor Ferry",
+          "w": 90.8,
+          "h": 22,
+          "x": 53,
+          "y": 871.5,
+          "under44": true,
+          "yearCell": false
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Food",
+          "w": 29.7,
+          "h": 20,
+          "x": 73,
+          "y": 1970.2,
+          "under44": true,
+          "yearCell": false
+        }
+      ],
+      "overlapCount": 0,
+      "overlaps": []
+    },
+    "daysAfterScroll": {
+      "count": 31,
+      "minW": 44,
+      "minH": 103,
+      "maxW": 44,
+      "first": {
+        "name": "Dec 1, in 0, spent 0",
+        "w": 44,
+        "h": 103,
+        "x": -540,
+        "minWidth": "44px",
+        "minHeight": "44px"
+      },
+      "last": {
+        "name": "Dec 31, in 0, spent 0",
+        "w": 44,
+        "h": 103,
+        "x": 780,
+        "minWidth": "44px",
+        "minHeight": "44px"
+      },
+      "under44": [],
+      "tracks": {
+        "clientW": 770,
+        "scrollW": 1364,
+        "scrollLeft": 594,
+        "overflowX": "auto",
+        "canScroll": true
+      },
+      "posted": {
+        "clientW": 770,
+        "scrollW": 1364,
+        "cols": "minmax(44px, 1fr)"
+      },
+      "activity": {
+        "w": 173.7,
+        "h": 44,
+        "text": "Open this range in Activity"
+      },
+      "close": {
+        "w": 84.5,
+        "h": 44,
+        "text": "Close month"
+      }
+    }
+  },
+  "axeFinance1280": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "pixels1280": {
+    "overflow": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "year": {
+      "count": 365,
+      "sample": {
+        "id": "pixel-day-2026-01-01",
+        "name": "Thursday, Jan 1, 2026, level 2",
+        "w": 44,
+        "h": 44,
+        "x": 61.6,
+        "y": 281
+      },
+      "min": {
+        "w": 44,
+        "h": 44
+      },
+      "max": {
+        "w": 44,
+        "h": 44
+      },
+      "under44": 0,
+      "underSample": [],
+      "spacing": {
+        "dx": 46,
+        "gapX": 2,
+        "dy": 46,
+        "gapY": 2
+      },
+      "scroller": {
+        "clientW": 828,
+        "clientH": 570,
+        "scrollW": 1424,
+        "scrollH": 570,
+        "overflowX": "auto",
+        "overflowY": "auto",
+        "maxWidth": "828px",
+        "box": {
+          "w": 828,
+          "h": 570
+        }
+      },
+      "frameOverflow": "hidden",
+      "monthCells": {
+        "count": 0,
+        "min": null,
+        "under44": 0
+      }
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "id": "",
+        "name": "Skip to content",
+        "href": "/pixels?year=2026&day=2026-10-29#workspace-content",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 133.2,
+          "h": 60,
+          "x": 40,
+          "y": 8
+        }
+      },
+      {
+        "tag": "A",
+        "className": "suite-monogram",
+        "id": "",
+        "name": "Open Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 44,
+          "h": 44,
+          "x": 40,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 52,
+          "h": 44,
+          "x": 96,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Health",
+        "href": "/town/clinic",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 68.4,
+          "h": 44,
+          "x": 148,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Finance",
+        "href": "/finance",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 76.3,
+          "h": 44,
+          "x": 216.4,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Travel",
+        "href": "/travel",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 292.7,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Media",
+        "href": "/media",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 357.2,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Town",
+        "href": "/town",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 60.4,
+          "h": 44,
+          "x": 421.7,
+          "y": 6
+        }
+      }
+    ],
+    "names": {
+      "namedCount": 404,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Health",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Finance",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Travel",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Media",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Town",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "is-current",
+          "name": "Pixels",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Garage",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Settings",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Pixels",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 405,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 52,
+      "overlaps": [
+        {
+          "a": "Monday, Jan 19, 2026, level 2",
+          "b": "Close",
+          "ix": 16.6,
+          "iy": 5
+        },
+        {
+          "a": "Tuesday, Jan 20, 2026, level 2",
+          "b": "Close",
+          "ix": 44,
+          "iy": 5
+        },
+        {
+          "a": "Thursday, Feb 19, 2026, level 2",
+          "b": "Close",
+          "ix": 16.6,
+          "iy": 37
+        },
+        {
+          "a": "Friday, Feb 20, 2026, level 2",
+          "b": "Close",
+          "ix": 44,
+          "iy": 37
+        },
+        {
+          "a": "Thursday, Mar 19, 2026, level 2",
+          "b": "Open this day",
+          "ix": 16.6,
+          "iy": 44
+        },
+        {
+          "a": "Friday, Mar 20, 2026, level 2",
+          "b": "Open this day",
+          "ix": 44,
+          "iy": 44
+        },
+        {
+          "a": "Saturday, Mar 21, 2026, level 2",
+          "b": "Open this day",
+          "ix": 44,
+          "iy": 44
+        },
+        {
+          "a": "Sunday, Mar 22, 2026, level 2",
+          "b": "Open this day",
+          "ix": 9.7,
+          "iy": 44
+        },
+        {
+          "a": "Tuesday, May 19, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 3.6,
+          "iy": 29
+        },
+        {
+          "a": "Wednesday, May 20, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 44,
+          "iy": 29
+        },
+        {
+          "a": "Thursday, May 21, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 44,
+          "iy": 29
+        },
+        {
+          "a": "Friday, May 22, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 44,
+          "iy": 29
+        },
+        {
+          "a": "Saturday, May 23, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 44,
+          "iy": 29
+        },
+        {
+          "a": "Sunday, May 24, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 38.4,
+          "iy": 29
+        },
+        {
+          "a": "Friday, Jun 19, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 3.6,
+          "iy": 13
+        },
+        {
+          "a": "Friday, Jun 19, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 3",
+          "ix": 3.6,
+          "iy": 27
+        },
+        {
+          "a": "Saturday, Jun 20, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 44,
+          "iy": 13
+        },
+        {
+          "a": "Saturday, Jun 20, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 3",
+          "ix": 44,
+          "iy": 27
+        },
+        {
+          "a": "Sunday, Jun 21, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 2",
+          "ix": 44,
+          "iy": 13
+        },
+        {
+          "a": "Sunday, Jun 21, 2026, level 2",
+          "b": "Town check-in · Synthetic habit 3",
+          "ix": 44,
+          "iy": 27
+        }
+      ]
+    }
+  },
+  "axePixels1280": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "town1280": {
+    "overflow": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "districts": {
+      "found": true,
+      "items": [
+        {
+          "text": "Residential",
+          "name": "Residential",
+          "w": 115.4,
+          "h": 44,
+          "x": 40,
+          "right": 155.4,
+          "y": 173,
+          "textW": 77.2,
+          "textX": 59.1,
+          "textRight": 136.3,
+          "scrollW": 113,
+          "clientW": 113,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Residential"
+          ]
+        },
+        {
+          "text": "Civic",
+          "name": "Civic",
+          "w": 115.4,
+          "h": 44,
+          "x": 163.4,
+          "right": 278.9,
+          "y": 173,
+          "textW": 32.9,
+          "textX": 204.7,
+          "textRight": 237.6,
+          "scrollW": 113,
+          "clientW": 113,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Civic"
+          ]
+        },
+        {
+          "text": "Harbor",
+          "name": "Harbor",
+          "w": 115.4,
+          "h": 44,
+          "x": 286.9,
+          "right": 402.3,
+          "y": 173,
+          "textW": 48.6,
+          "textX": 320.3,
+          "textRight": 368.9,
+          "scrollW": 113,
+          "clientW": 113,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Harbor"
+          ]
+        },
+        {
+          "text": "Culture",
+          "name": "Culture",
+          "w": 115.4,
+          "h": 44,
+          "x": 410.3,
+          "right": 525.7,
+          "y": 173,
+          "textW": 50.9,
+          "textX": 442.5,
+          "textRight": 493.4,
+          "scrollW": 113,
+          "clientW": 113,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Culture"
+          ]
+        },
+        {
+          "text": "Wellness",
+          "name": "Wellness",
+          "w": 115.4,
+          "h": 44,
+          "x": 533.7,
+          "right": 649.1,
+          "y": 173,
+          "textW": 60.5,
+          "textX": 561.2,
+          "textRight": 621.7,
+          "scrollW": 113,
+          "clientW": 113,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Wellness"
+          ]
+        },
+        {
+          "text": "Garden",
+          "name": "Garden",
+          "w": 115.4,
+          "h": 44,
+          "x": 657.1,
+          "right": 772.6,
+          "y": 173,
+          "textW": 50.2,
+          "textX": 689.8,
+          "textRight": 740,
+          "scrollW": 113,
+          "clientW": 113,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Garden"
+          ]
+        },
+        {
+          "text": "Reset view",
+          "name": "Reset view",
+          "w": 115.4,
+          "h": 44,
+          "x": 780.6,
+          "right": 896,
+          "y": 173,
+          "textW": 73.4,
+          "textX": 801.6,
+          "textRight": 875,
+          "scrollW": 113,
+          "clientW": 113,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Reset view"
+          ]
+        }
+      ],
+      "collisions": []
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "id": "",
+        "name": "Skip to content",
+        "href": "/town#workspace-content",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 133.2,
+          "h": 60,
+          "x": 40,
+          "y": 8
+        }
+      },
+      {
+        "tag": "A",
+        "className": "suite-monogram",
+        "id": "",
+        "name": "Open Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 44,
+          "h": 44,
+          "x": 40,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 52,
+          "h": 44,
+          "x": 96,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Health",
+        "href": "/town/clinic",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 68.4,
+          "h": 44,
+          "x": 148,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Finance",
+        "href": "/finance",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 76.3,
+          "h": 44,
+          "x": 216.4,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Travel",
+        "href": "/travel",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 292.7,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Media",
+        "href": "/media",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 357.2,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "is-current",
+        "id": "",
+        "name": "Town",
+        "href": "/town",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 60.4,
+          "h": 44,
+          "x": 421.7,
+          "y": 6
+        }
+      }
+    ],
+    "names": {
+      "namedCount": 75,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Health",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Finance",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Travel",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Media",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "is-current",
+          "name": "Town",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Pixels",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Garage",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Settings",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Town",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 77,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 31,
+      "overlaps": [
+        {
+          "a": "Zoom in",
+          "b": "Buildings",
+          "ix": 89.8,
+          "iy": 6
+        },
+        {
+          "a": "Zoom in",
+          "b": "HomeResidential",
+          "ix": 81.8,
+          "iy": 38
+        },
+        {
+          "a": "Zoom out",
+          "b": "Buildings",
+          "ix": 100.1,
+          "iy": 6
+        },
+        {
+          "a": "Zoom out",
+          "b": "HomeResidential",
+          "ix": 100.1,
+          "iy": 38
+        },
+        {
+          "a": "Town season",
+          "b": "Buildings",
+          "ix": 122.1,
+          "iy": 6
+        },
+        {
+          "a": "Town season",
+          "b": "HomeResidential",
+          "ix": 122.1,
+          "iy": 38
+        },
+        {
+          "a": "Play Town sound",
+          "b": "Buildings",
+          "ix": 150,
+          "iy": 6
+        },
+        {
+          "a": "Play Town sound",
+          "b": "HomeResidential",
+          "ix": 90,
+          "iy": 38
+        },
+        {
+          "a": "Play Town sound",
+          "b": "TreasuryNo spending plan",
+          "ix": 58,
+          "iy": 38
+        },
+        {
+          "a": "Tidepool shellsharbor",
+          "b": "Synthetic archived habitArchived",
+          "ix": 192.7,
+          "iy": 32
+        },
+        {
+          "a": "Library globeculture",
+          "b": "Synthetic archived habitArchived",
+          "ix": 192.7,
+          "iy": 31
+        },
+        {
+          "a": "Clinic gardenwellness",
+          "b": "Keepsake shelf",
+          "ix": 90.5,
+          "iy": 21.5
+        },
+        {
+          "a": "Clinic gardenwellness",
+          "b": "Visit Home",
+          "ix": 71.7,
+          "iy": 21.5
+        },
+        {
+          "a": "Clinic gardenwellness",
+          "b": "Visit the Hall",
+          "ix": 83.3,
+          "iy": 21.5
+        },
+        {
+          "a": "Clinic gardenwellness",
+          "b": "Optional quests",
+          "ix": 105.2,
+          "iy": 21.5
+        },
+        {
+          "a": "Clinic gardenwellness",
+          "b": "Residents",
+          "ix": 19.2,
+          "iy": 21.5
+        },
+        {
+          "a": "Hall sundialcivic",
+          "b": "Residents",
+          "ix": 43.8,
+          "iy": 21.5
+        },
+        {
+          "a": "Hall sundialcivic",
+          "b": "Discoveries",
+          "ix": 75.5,
+          "iy": 21.5
+        },
+        {
+          "a": "Hall sundialcivic",
+          "b": "Memory Shelves",
+          "ix": 109.5,
+          "iy": 21.5
+        },
+        {
+          "a": "Hall sundialcivic",
+          "b": "Harbor Rhythm",
+          "ix": 103,
+          "iy": 21.5
+        }
+      ]
+    }
+  },
+  "axeTown1280": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "clinic1280": {
+    "overflow": {
+      "innerWidth": 1280,
+      "innerHeight": 800,
+      "docScrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "weight": {
+      "found": true,
+      "selector": "#health-clinic-weight",
+      "id": "health-clinic-weight",
+      "tag": "input",
+      "type": "text",
+      "name": "weight",
+      "ariaLabel": null,
+      "labelledBy": null,
+      "labelText": "Weight (lb)",
+      "required": true,
+      "box": {
+        "w": 414,
+        "h": 50,
+        "x": 70,
+        "y": 390.5
+      },
+      "visible": true
+    },
+    "date": {
+      "found": true,
+      "selector": "#health-clinic-date",
+      "id": "health-clinic-date",
+      "tag": "input",
+      "type": "date",
+      "name": "measured_on",
+      "ariaLabel": null,
+      "labelledBy": null,
+      "labelText": "Measured on",
+      "required": "true",
+      "box": {
+        "w": 414,
+        "h": 52,
+        "x": 70,
+        "y": 504.5
+      },
+      "visible": true
+    },
+    "names": {
+      "namedCount": 50,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "is-current",
+          "name": "Health",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Finance",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Travel",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Media",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Town",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Pixels",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Garage",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Settings",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Health",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 49,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 0,
+      "overlaps": []
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "id": "",
+        "name": "Skip to content",
+        "href": "/town/clinic#workspace-content",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 133.2,
+          "h": 60,
+          "x": 40,
+          "y": 8
+        }
+      },
+      {
+        "tag": "A",
+        "className": "suite-monogram",
+        "id": "",
+        "name": "Open Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 44,
+          "h": 44,
+          "x": 40,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 52,
+          "h": 44,
+          "x": 96,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "is-current",
+        "id": "",
+        "name": "Health",
+        "href": "/town/clinic",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 68.4,
+          "h": 44,
+          "x": 148,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Finance",
+        "href": "/finance",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 76.3,
+          "h": 44,
+          "x": 216.4,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Travel",
+        "href": "/travel",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 292.7,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Media",
+        "href": "/media",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 64.5,
+          "h": 44,
+          "x": 357.2,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Town",
+        "href": "/town",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 60.4,
+          "h": 44,
+          "x": 421.7,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Pixels",
+        "href": "/pixels",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 62.6,
+          "h": 44,
+          "x": 482.1,
+          "y": 6
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Garage",
+        "href": "/garage",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 71,
+          "h": 44,
+          "x": 544.6,
+          "y": 6
+        }
+      }
+    ],
+    "weightFocused": {
+      "id": "health-clinic-weight",
+      "outline": "solid 2px",
+      "name": null
+    }
+  },
+  "axeClinic1280": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "mediaLibrary1280": {
+    "url": "http://127.0.0.1:4210/media/library",
+    "body": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Settings Library Add Lock synthetic Now Library Discover Calendar Library All items Movies Series Books Games Music Search your library Filters Search Media Add manually 180 saved items S Synthetic book 179 book Synthetic book 179 Completed S Synthetic book 178 book Synthetic book 178 Completed S Synthetic book 177 book Synthetic",
+    "links": [
+      {
+        "href": "/media/item/180",
+        "text": "SSynthetic book 179"
+      },
+      {
+        "href": "/media/item/180",
+        "text": "Synthetic book 179"
+      },
+      {
+        "href": "/media/item/179",
+        "text": "SSynthetic book 178"
+      },
+      {
+        "href": "/media/item/179",
+        "text": "Synthetic book 178"
+      },
+      {
+        "href": "/media/item/178",
+        "text": "SSynthetic book 177"
+      },
+      {
+        "href": "/media/item/178",
+        "text": "Synthetic book 177"
+      },
+      {
+        "href": "/media/item/177",
+        "text": "SSynthetic book 176"
+      },
+      {
+        "href": "/media/item/177",
+        "text": "Synthetic book 176"
+      },
+      {
+        "href": "/media/item/176",
+        "text": "SSynthetic book 175"
+      },
+      {
+        "href": "/media/item/176",
+        "text": "Synthetic book 175"
+      },
+      {
+        "href": "/media/item/175",
+        "text": "SSynthetic book 174"
+      },
+      {
+        "href": "/media/item/175",
+        "text": "Synthetic book 174"
+      }
+    ]
+  },
+  "mediaDetail1280": {
+    "url": "http://127.0.0.1:4210/media/item/180",
+    "progress": {
+      "found": true,
+      "selector": "input[name=\"progress\"]",
+      "id": "ui-field-6",
+      "tag": "input",
+      "type": "number",
+      "name": "progress",
+      "ariaLabel": null,
+      "labelledBy": null,
+      "labelText": "Progress",
+      "required": null,
+      "box": {
+        "w": 583,
+        "h": 50,
+        "x": 53,
+        "y": 471.2
+      },
+      "visible": true
+    },
+    "names": {
+      "namedCount": 53,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Health",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Finance",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Travel",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "is-current",
+          "name": "Media",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Town",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Pixels",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Garage",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Settings",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Media",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 53,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 1,
+      "overlaps": [
+        {
+          "a": "ng-untouched ng-pristine ng-valid",
+          "b": "ng-untouched ng-pristine ng-valid",
+          "ix": 44,
+          "iy": 28
+        }
+      ]
+    }
+  },
+  "axeMedia1280": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "hub1280Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": ""
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "devicePixelRatio": 1
+    }
+  },
+  "hub1280Week200": [
+    {
+      "aria": "26 Mon, Monday, October 26",
+      "text": "26 Mon",
+      "box": {
+        "w": 135.8,
+        "h": 72.4,
+        "x": 40,
+        "right": 175.8
+      },
+      "textBox": {
+        "w": 51.9,
+        "x": 81.9,
+        "right": 133.9
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "26",
+          "lineCount": 1,
+          "lines": [
+            "26"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 93.5,
+            "right": 122.3
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Mon",
+          "lineCount": 1,
+          "lines": [
+            "Mon"
+          ],
+          "box": {
+            "w": 51.9,
+            "h": 32.2,
+            "x": 81.9,
+            "right": 133.9
+          },
+          "scrollW": 52,
+          "clientW": 52
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "27 Tue, Tuesday, October 27",
+      "text": "27 Tue",
+      "box": {
+        "w": 135.8,
+        "h": 72.4,
+        "x": 183.8,
+        "right": 319.6
+      },
+      "textBox": {
+        "w": 43.8,
+        "x": 229.8,
+        "right": 273.6
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "27",
+          "lineCount": 1,
+          "lines": [
+            "27"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 237.4,
+            "right": 266.1
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Tue",
+          "lineCount": 1,
+          "lines": [
+            "Tue"
+          ],
+          "box": {
+            "w": 43.8,
+            "h": 32.2,
+            "x": 229.8,
+            "right": 273.6
+          },
+          "scrollW": 44,
+          "clientW": 44
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "28 Wed, Wednesday, October 28, yesterday",
+      "text": "28 Wed",
+      "box": {
+        "w": 135.8,
+        "h": 72.4,
+        "x": 327.6,
+        "right": 463.5
+      },
+      "textBox": {
+        "w": 52.4,
+        "x": 369.3,
+        "right": 421.7
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "28",
+          "lineCount": 1,
+          "lines": [
+            "28"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 381.2,
+            "right": 409.9
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Wed",
+          "lineCount": 1,
+          "lines": [
+            "Wed"
+          ],
+          "box": {
+            "w": 52.4,
+            "h": 32.2,
+            "x": 369.3,
+            "right": 421.7
+          },
+          "scrollW": 52,
+          "clientW": 52
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "29 Thu, Thursday, October 29, today",
+      "text": "29 Thu",
+      "box": {
+        "w": 135.8,
+        "h": 72.4,
+        "x": 471.5,
+        "right": 607.3
+      },
+      "textBox": {
+        "w": 47.5,
+        "x": 515.6,
+        "right": 563.1
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "29",
+          "lineCount": 1,
+          "lines": [
+            "29"
+          ],
+          "box": {
+            "w": 29.6,
+            "h": 32.2,
+            "x": 524.6,
+            "right": 554.2
+          },
+          "scrollW": 30,
+          "clientW": 30
+        },
+        {
+          "text": "Thu",
+          "lineCount": 1,
+          "lines": [
+            "Thu"
+          ],
+          "box": {
+            "w": 47.5,
+            "h": 32.2,
+            "x": 515.6,
+            "right": 563.1
+          },
+          "scrollW": 47,
+          "clientW": 47
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "30 Fri, Friday, October 30",
+      "text": "30 Fri",
+      "box": {
+        "w": 135.8,
+        "h": 72.4,
+        "x": 615.3,
+        "right": 751.1
+      },
+      "textBox": {
+        "w": 31.5,
+        "x": 667.4,
+        "right": 698.9
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "30",
+          "lineCount": 1,
+          "lines": [
+            "30"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 668.8,
+            "right": 697.5
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Fri",
+          "lineCount": 1,
+          "lines": [
+            "Fri"
+          ],
+          "box": {
+            "w": 31.5,
+            "h": 32.2,
+            "x": 667.4,
+            "right": 698.9
+          },
+          "scrollW": 32,
+          "clientW": 32
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "31 Sat, Saturday, October 31",
+      "text": "31 Sat",
+      "box": {
+        "w": 135.8,
+        "h": 72.4,
+        "x": 759.1,
+        "right": 894.9
+      },
+      "textBox": {
+        "w": 39.4,
+        "x": 807.3,
+        "right": 846.7
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "31",
+          "lineCount": 1,
+          "lines": [
+            "31"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 812.6,
+            "right": 841.4
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Sat",
+          "lineCount": 1,
+          "lines": [
+            "Sat"
+          ],
+          "box": {
+            "w": 39.4,
+            "h": 32.2,
+            "x": 807.3,
+            "right": 846.7
+          },
+          "scrollW": 39,
+          "clientW": 39
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "1 Sun, Sunday, November 1",
+      "text": "1 Sun",
+      "box": {
+        "w": 135.8,
+        "h": 72.4,
+        "x": 902.9,
+        "right": 1038.7
+      },
+      "textBox": {
+        "w": 46.5,
+        "x": 947.6,
+        "right": 994.1
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "1",
+          "lineCount": 1,
+          "lines": [
+            "1"
+          ],
+          "box": {
+            "w": 14.4,
+            "h": 32.2,
+            "x": 963.6,
+            "right": 978
+          },
+          "scrollW": 14,
+          "clientW": 14
+        },
+        {
+          "text": "Sun",
+          "lineCount": 1,
+          "lines": [
+            "Sun"
+          ],
+          "box": {
+            "w": 46.5,
+            "h": 32.2,
+            "x": 947.6,
+            "right": 994.1
+          },
+          "scrollW": 47,
+          "clientW": 47
+        }
+      ],
+      "fractured": false
+    }
+  ],
+  "hub1280Overflow200": {
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "docScrollWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "overflowX": false,
+    "htmlFont": "32px"
+  },
+  "town1280Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": ""
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "devicePixelRatio": 1
+    }
+  },
+  "town1280Districts200": {
+    "found": true,
+    "items": [
+      {
+        "text": "Residential",
+        "name": "Residential",
+        "w": 208,
+        "h": 44,
+        "x": 40,
+        "right": 248,
+        "y": 266,
+        "textW": 154.3,
+        "textX": 66.8,
+        "textRight": 221.2,
+        "scrollW": 206,
+        "clientW": 206,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Residential"
+        ]
+      },
+      {
+        "text": "Civic",
+        "name": "Civic",
+        "w": 208,
+        "h": 44,
+        "x": 256,
+        "right": 464,
+        "y": 266,
+        "textW": 65.8,
+        "textX": 327.1,
+        "textRight": 392.9,
+        "scrollW": 206,
+        "clientW": 206,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Civic"
+        ]
+      },
+      {
+        "text": "Harbor",
+        "name": "Harbor",
+        "w": 208,
+        "h": 44,
+        "x": 472,
+        "right": 680,
+        "y": 266,
+        "textW": 97.2,
+        "textX": 527.4,
+        "textRight": 624.6,
+        "scrollW": 206,
+        "clientW": 206,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Harbor"
+        ]
+      },
+      {
+        "text": "Culture",
+        "name": "Culture",
+        "w": 208,
+        "h": 44,
+        "x": 688,
+        "right": 896,
+        "y": 266,
+        "textW": 101.8,
+        "textX": 741.1,
+        "textRight": 842.9,
+        "scrollW": 206,
+        "clientW": 206,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Culture"
+        ]
+      },
+      {
+        "text": "Wellness",
+        "name": "Wellness",
+        "w": 280,
+        "h": 44,
+        "x": 40,
+        "right": 320,
+        "y": 318,
+        "textW": 120.9,
+        "textX": 119.5,
+        "textRight": 240.5,
+        "scrollW": 278,
+        "clientW": 278,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Wellness"
+        ]
+      },
+      {
+        "text": "Garden",
+        "name": "Garden",
+        "w": 280,
+        "h": 44,
+        "x": 328,
+        "right": 608,
+        "y": 318,
+        "textW": 100.4,
+        "textX": 417.8,
+        "textRight": 518.2,
+        "scrollW": 278,
+        "clientW": 278,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Garden"
+        ]
+      },
+      {
+        "text": "Reset view",
+        "name": "Reset view",
+        "w": 280,
+        "h": 44,
+        "x": 616,
+        "right": 896,
+        "y": 318,
+        "textW": 146.9,
+        "textX": 682.6,
+        "textRight": 829.4,
+        "scrollW": 278,
+        "clientW": 278,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Reset view"
+        ]
+      }
+    ],
+    "collisions": []
+  },
+  "hub390": {
+    "overflow": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "dock": {
+      "phone": {
+        "display": "grid",
+        "visibility": "visible",
+        "labels": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "items": [
+          {
+            "text": "Hub",
+            "w": 74.8,
+            "h": 56,
+            "x": 8,
+            "right": 82.8,
+            "y": 788,
+            "textW": 19.6,
+            "textX": 35.6,
+            "textRight": 55.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Apps",
+            "w": 74.8,
+            "h": 56,
+            "x": 82.8,
+            "right": 157.6,
+            "y": 788,
+            "textW": 23.3,
+            "textX": 108.6,
+            "textRight": 131.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Add",
+            "w": 74.8,
+            "h": 56,
+            "x": 157.6,
+            "right": 232.4,
+            "y": 788,
+            "textW": 18.5,
+            "textX": 185.7,
+            "textRight": 204.3,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Find",
+            "w": 74.8,
+            "h": 56,
+            "x": 232.4,
+            "right": 307.2,
+            "y": 788,
+            "textW": 20.9,
+            "textX": 259.4,
+            "textRight": 280.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Sections",
+            "w": 74.8,
+            "h": 56,
+            "x": 307.2,
+            "right": 382,
+            "y": 788,
+            "textW": 40.3,
+            "textX": 324.4,
+            "textRight": 364.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          }
+        ],
+        "collisions": [],
+        "box": {
+          "w": 390,
+          "h": 57,
+          "y": 787,
+          "top": 787
+        },
+        "visible": true
+      },
+      "editing": null
+    },
+    "week": [
+      {
+        "aria": "26 Mon, Monday, October 26",
+        "text": "26 Mon",
+        "box": {
+          "w": 49.4,
+          "h": 44,
+          "x": 16,
+          "right": 65.4
+        },
+        "textBox": {
+          "w": 26,
+          "x": 27.7,
+          "right": 53.7
+        },
+        "textOverflows": false,
+        "parts": [
+          {
+            "text": "26",
+            "lineCount": 1,
+            "lines": [
+              "26"
+            ],
+            "box": {
+              "w": 14.4,
+              "h": 16.1,
+              "x": 33.5,
+              "right": 47.9
+            },
+            "scrollW": 14,
+            "clientW": 14
+          },
+          {
+            "text": "Mon",
+            "lineCount": 1,
+            "lines": [
+              "Mon"
+            ],
+            "box": {
+              "w": 26,
+              "h": 16.1,
+              "x": 27.7,
+              "right": 53.7
+            },
+            "scrollW": 26,
+            "clientW": 26
+          }
+        ],
+        "fractured": false
+      },
+      {
+        "aria": "27 Tue, Tuesday, October 27",
+        "text": "27 Tue",
+        "box": {
+          "w": 49.4,
+          "h": 44,
+          "x": 67.4,
+          "right": 116.8
+        },
+        "textBox": {
+          "w": 21.9,
+          "x": 81.2,
+          "right": 103.1
+        },
+        "textOverflows": false,
+        "parts": [
+          {
+            "text": "27",
+            "lineCount": 1,
+            "lines": [
+              "27"
+            ],
+            "box": {
+              "w": 14.4,
+              "h": 16.1,
+              "x": 84.9,
+              "right": 99.3
+            },
+            "scrollW": 14,
+            "clientW": 14
+          },
+          {
+            "text": "Tue",
+            "lineCount": 1,
+            "lines": [
+              "Tue"
+            ],
+            "box": {
+              "w": 21.9,
+              "h": 16.1,
+              "x": 81.2,
+              "right": 103.1
+            },
+            "scrollW": 22,
+            "clientW": 22
+          }
+        ],
+        "fractured": false
+      },
+      {
+        "aria": "28 Wed, Wednesday, October 28, yesterday",
+        "text": "28 Wed",
+        "box": {
+          "w": 49.4,
+          "h": 44,
+          "x": 118.8,
+          "right": 168.3
+        },
+        "textBox": {
+          "w": 26.2,
+          "x": 130.5,
+          "right": 156.7
+        },
+        "textOverflows": false,
+        "parts": [
+          {
+            "text": "28",
+            "lineCount": 1,
+            "lines": [
+              "28"
+            ],
+            "box": {
+              "w": 14.4,
+              "h": 16.1,
+              "x": 136.4,
+              "right": 150.8
+            },
+            "scrollW": 14,
+            "clientW": 14
+          },
+          {
+            "text": "Wed",
+            "lineCount": 1,
+            "lines": [
+              "Wed"
+            ],
+            "box": {
+              "w": 26.2,
+              "h": 16.1,
+              "x": 130.5,
+              "right": 156.7
+            },
+            "scrollW": 26,
+            "clientW": 26
+          }
+        ],
+        "fractured": false
+      },
+      {
+        "aria": "29 Thu, Thursday, October 29, today",
+        "text": "29 Thu",
+        "box": {
+          "w": 49.4,
+          "h": 44,
+          "x": 170.3,
+          "right": 219.7
+        },
+        "textBox": {
+          "w": 23.7,
+          "x": 183.1,
+          "right": 206.9
+        },
+        "textOverflows": false,
+        "parts": [
+          {
+            "text": "29",
+            "lineCount": 1,
+            "lines": [
+              "29"
+            ],
+            "box": {
+              "w": 14.8,
+              "h": 16.1,
+              "x": 187.6,
+              "right": 202.4
+            },
+            "scrollW": 15,
+            "clientW": 15
+          },
+          {
+            "text": "Thu",
+            "lineCount": 1,
+            "lines": [
+              "Thu"
+            ],
+            "box": {
+              "w": 23.7,
+              "h": 16.1,
+              "x": 183.1,
+              "right": 206.9
+            },
+            "scrollW": 24,
+            "clientW": 24
+          }
+        ],
+        "fractured": false
+      },
+      {
+        "aria": "30 Fri, Friday, October 30",
+        "text": "30 Fri",
+        "box": {
+          "w": 49.4,
+          "h": 44,
+          "x": 221.7,
+          "right": 271.1
+        },
+        "textBox": {
+          "w": 15.8,
+          "x": 238.5,
+          "right": 254.3
+        },
+        "textOverflows": false,
+        "parts": [
+          {
+            "text": "30",
+            "lineCount": 1,
+            "lines": [
+              "30"
+            ],
+            "box": {
+              "w": 14.4,
+              "h": 16.1,
+              "x": 239.2,
+              "right": 253.6
+            },
+            "scrollW": 14,
+            "clientW": 14
+          },
+          {
+            "text": "Fri",
+            "lineCount": 1,
+            "lines": [
+              "Fri"
+            ],
+            "box": {
+              "w": 15.8,
+              "h": 16.1,
+              "x": 238.5,
+              "right": 254.3
+            },
+            "scrollW": 16,
+            "clientW": 16
+          }
+        ],
+        "fractured": false
+      },
+      {
+        "aria": "31 Sat, Saturday, October 31",
+        "text": "31 Sat",
+        "box": {
+          "w": 49.4,
+          "h": 44,
+          "x": 273.1,
+          "right": 322.6
+        },
+        "textBox": {
+          "w": 19.7,
+          "x": 288,
+          "right": 307.7
+        },
+        "textOverflows": false,
+        "parts": [
+          {
+            "text": "31",
+            "lineCount": 1,
+            "lines": [
+              "31"
+            ],
+            "box": {
+              "w": 14.4,
+              "h": 16.1,
+              "x": 290.7,
+              "right": 305
+            },
+            "scrollW": 14,
+            "clientW": 14
+          },
+          {
+            "text": "Sat",
+            "lineCount": 1,
+            "lines": [
+              "Sat"
+            ],
+            "box": {
+              "w": 19.7,
+              "h": 16.1,
+              "x": 288,
+              "right": 307.7
+            },
+            "scrollW": 20,
+            "clientW": 20
+          }
+        ],
+        "fractured": false
+      },
+      {
+        "aria": "1 Sun, Sunday, November 1",
+        "text": "1 Sun",
+        "box": {
+          "w": 49.4,
+          "h": 44,
+          "x": 324.6,
+          "right": 374
+        },
+        "textBox": {
+          "w": 23.3,
+          "x": 337.6,
+          "right": 360.9
+        },
+        "textOverflows": false,
+        "parts": [
+          {
+            "text": "1",
+            "lineCount": 1,
+            "lines": [
+              "1"
+            ],
+            "box": {
+              "w": 7.2,
+              "h": 16.1,
+              "x": 345.7,
+              "right": 352.9
+            },
+            "scrollW": 7,
+            "clientW": 7
+          },
+          {
+            "text": "Sun",
+            "lineCount": 1,
+            "lines": [
+              "Sun"
+            ],
+            "box": {
+              "w": 23.3,
+              "h": 16.1,
+              "x": 337.6,
+              "right": 360.9
+            },
+            "scrollW": 23,
+            "clientW": 23
+          }
+        ],
+        "fractured": false
+      }
+    ],
+    "tabs": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "id": "",
+        "name": "Skip to content",
+        "href": "/hub#workspace-content",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 133.2,
+          "h": 60,
+          "x": 16,
+          "y": 8
+        }
+      },
+      {
+        "tag": "A",
+        "className": "suite-monogram",
+        "id": "",
+        "name": "Open Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 44,
+          "h": 44,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "app-switcher__toggle",
+        "id": "",
+        "name": "Switch apps and destinations. Current app Hub",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 100.8,
+          "h": 44,
+          "x": 68,
+          "y": 4
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "ui-btn ui-btn--ghost ui-btn--md",
+        "id": "",
+        "name": "synthetic",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 73.8,
+          "h": 44,
+          "x": 300.2,
+          "y": 4
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Holdings",
+        "href": "/finance/have?t=holdings",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 77.1,
+          "h": 44,
+          "x": 16,
+          "y": 126.5
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Trips",
+        "href": "/travel",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 50.1,
+          "h": 44,
+          "x": 105.1,
+          "y": 126.5
+        }
+      },
+      {
+        "tag": "A",
+        "className": "",
+        "id": "",
+        "name": "Library",
+        "href": "/media/library",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 65.2,
+          "h": 44,
+          "x": 167.2,
+          "y": 126.5
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "ui-btn ui-btn--md ui-btn--secondary",
+        "id": "ui-menu-trigger-1",
+        "name": "Quick add",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 127.1,
+          "h": 44,
+          "x": 16,
+          "y": 178.5
+        }
+      }
+    ],
+    "names": {
+      "namedCount": 43,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--ghost ui-btn--md",
+          "name": "synthetic",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Holdings",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Trips",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Library",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "ui-menu-trigger-1",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Quick add",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "help",
+          "name": "Keyboard shortcuts",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "week-day",
+          "name": "26 Mon, Monday, October 26",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "week-day",
+          "name": "27 Tue, Tuesday, October 27",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "week-day yesterday",
+          "name": "28 Wed, Wednesday, October 28, yesterday",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 43,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 0,
+      "overlaps": []
+    }
+  },
+  "axeHub390": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "hub390Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": ""
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "devicePixelRatio": 1
+    }
+  },
+  "hub390Week200": [
+    {
+      "aria": "26 Mon, Monday, October 26",
+      "text": "26 Mon",
+      "box": {
+        "w": 49.4,
+        "h": 72.4,
+        "x": 16,
+        "right": 65.4
+      },
+      "textBox": {
+        "w": 51.9,
+        "x": 14.8,
+        "right": 66.7
+      },
+      "textOverflows": true,
+      "parts": [
+        {
+          "text": "26",
+          "lineCount": 1,
+          "lines": [
+            "26"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 26.3,
+            "right": 55.1
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Mon",
+          "lineCount": 1,
+          "lines": [
+            "Mon"
+          ],
+          "box": {
+            "w": 51.9,
+            "h": 32.2,
+            "x": 14.8,
+            "right": 66.7
+          },
+          "scrollW": 52,
+          "clientW": 52
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "27 Tue, Tuesday, October 27",
+      "text": "27 Tue",
+      "box": {
+        "w": 49.4,
+        "h": 72.4,
+        "x": 67.4,
+        "right": 116.8
+      },
+      "textBox": {
+        "w": 43.8,
+        "x": 70.2,
+        "right": 114
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "27",
+          "lineCount": 1,
+          "lines": [
+            "27"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 77.8,
+            "right": 106.5
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Tue",
+          "lineCount": 1,
+          "lines": [
+            "Tue"
+          ],
+          "box": {
+            "w": 43.8,
+            "h": 32.2,
+            "x": 70.2,
+            "right": 114
+          },
+          "scrollW": 44,
+          "clientW": 44
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "28 Wed, Wednesday, October 28, yesterday",
+      "text": "28 Wed",
+      "box": {
+        "w": 49.4,
+        "h": 72.4,
+        "x": 118.8,
+        "right": 168.3
+      },
+      "textBox": {
+        "w": 52.4,
+        "x": 117.4,
+        "right": 169.8
+      },
+      "textOverflows": true,
+      "parts": [
+        {
+          "text": "28",
+          "lineCount": 1,
+          "lines": [
+            "28"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 129.2,
+            "right": 157.9
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Wed",
+          "lineCount": 1,
+          "lines": [
+            "Wed"
+          ],
+          "box": {
+            "w": 52.4,
+            "h": 32.2,
+            "x": 117.4,
+            "right": 169.8
+          },
+          "scrollW": 52,
+          "clientW": 52
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "29 Thu, Thursday, October 29, today",
+      "text": "29 Thu",
+      "box": {
+        "w": 49.4,
+        "h": 72.4,
+        "x": 170.3,
+        "right": 219.7
+      },
+      "textBox": {
+        "w": 47.5,
+        "x": 171.3,
+        "right": 218.7
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "29",
+          "lineCount": 1,
+          "lines": [
+            "29"
+          ],
+          "box": {
+            "w": 29.6,
+            "h": 32.2,
+            "x": 180.2,
+            "right": 209.8
+          },
+          "scrollW": 30,
+          "clientW": 30
+        },
+        {
+          "text": "Thu",
+          "lineCount": 1,
+          "lines": [
+            "Thu"
+          ],
+          "box": {
+            "w": 47.5,
+            "h": 32.2,
+            "x": 171.3,
+            "right": 218.7
+          },
+          "scrollW": 47,
+          "clientW": 47
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "30 Fri, Friday, October 30",
+      "text": "30 Fri",
+      "box": {
+        "w": 49.4,
+        "h": 72.4,
+        "x": 221.7,
+        "right": 271.1
+      },
+      "textBox": {
+        "w": 31.5,
+        "x": 230.7,
+        "right": 262.2
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "30",
+          "lineCount": 1,
+          "lines": [
+            "30"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 232,
+            "right": 260.8
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Fri",
+          "lineCount": 1,
+          "lines": [
+            "Fri"
+          ],
+          "box": {
+            "w": 31.5,
+            "h": 32.2,
+            "x": 230.7,
+            "right": 262.2
+          },
+          "scrollW": 32,
+          "clientW": 32
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "31 Sat, Saturday, October 31",
+      "text": "31 Sat",
+      "box": {
+        "w": 49.4,
+        "h": 72.4,
+        "x": 273.1,
+        "right": 322.6
+      },
+      "textBox": {
+        "w": 39.4,
+        "x": 278.2,
+        "right": 317.5
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "31",
+          "lineCount": 1,
+          "lines": [
+            "31"
+          ],
+          "box": {
+            "w": 28.7,
+            "h": 32.2,
+            "x": 283.5,
+            "right": 312.2
+          },
+          "scrollW": 29,
+          "clientW": 29
+        },
+        {
+          "text": "Sat",
+          "lineCount": 1,
+          "lines": [
+            "Sat"
+          ],
+          "box": {
+            "w": 39.4,
+            "h": 32.2,
+            "x": 278.2,
+            "right": 317.5
+          },
+          "scrollW": 39,
+          "clientW": 39
+        }
+      ],
+      "fractured": false
+    },
+    {
+      "aria": "1 Sun, Sunday, November 1",
+      "text": "1 Sun",
+      "box": {
+        "w": 49.4,
+        "h": 72.4,
+        "x": 324.6,
+        "right": 374
+      },
+      "textBox": {
+        "w": 46.5,
+        "x": 326,
+        "right": 372.5
+      },
+      "textOverflows": false,
+      "parts": [
+        {
+          "text": "1",
+          "lineCount": 1,
+          "lines": [
+            "1"
+          ],
+          "box": {
+            "w": 14.4,
+            "h": 32.2,
+            "x": 342.1,
+            "right": 356.5
+          },
+          "scrollW": 14,
+          "clientW": 14
+        },
+        {
+          "text": "Sun",
+          "lineCount": 1,
+          "lines": [
+            "Sun"
+          ],
+          "box": {
+            "w": 46.5,
+            "h": 32.2,
+            "x": 326,
+            "right": 372.5
+          },
+          "scrollW": 47,
+          "clientW": 47
+        }
+      ],
+      "fractured": false
+    }
+  ],
+  "hub390Dock200": {
+    "phone": {
+      "display": "grid",
+      "visibility": "visible",
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "items": [
+        {
+          "text": "Hub",
+          "w": 124.7,
+          "h": 44,
+          "x": 8,
+          "right": 132.7,
+          "y": 756,
+          "textW": 39.2,
+          "textX": 50.7,
+          "textRight": 89.9,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Apps",
+          "w": 124.7,
+          "h": 44,
+          "x": 132.7,
+          "right": 257.3,
+          "y": 756,
+          "textW": 46.5,
+          "textX": 171.7,
+          "textRight": 218.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Add",
+          "w": 124.7,
+          "h": 44,
+          "x": 257.3,
+          "right": 382,
+          "y": 756,
+          "textW": 37.1,
+          "textX": 301.1,
+          "textRight": 338.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Find",
+          "w": 124.7,
+          "h": 44,
+          "x": 8,
+          "right": 132.7,
+          "y": 800,
+          "textW": 41.7,
+          "textX": 49.5,
+          "textRight": 91.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Sections",
+          "w": 124.7,
+          "h": 44,
+          "x": 132.7,
+          "right": 257.3,
+          "y": 800,
+          "textW": 80.7,
+          "textX": 154.6,
+          "textRight": 235.3,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        }
+      ],
+      "collisions": [
+        {
+          "a": "Hub",
+          "b": "Find",
+          "textOverlap": 39.2
+        },
+        {
+          "a": "Hub",
+          "b": "Find",
+          "boxOverlap": 124.7
+        },
+        {
+          "a": "Apps",
+          "b": "Sections",
+          "textOverlap": 46.5
+        },
+        {
+          "a": "Apps",
+          "b": "Sections",
+          "boxOverlap": 124.6
+        }
+      ],
+      "box": {
+        "w": 390,
+        "h": 89,
+        "y": 755,
+        "top": 755
+      },
+      "visible": true
+    },
+    "editing": null
+  },
+  "hub390Overflow200": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "docScrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflowX": false,
+    "htmlFont": "32px"
+  },
+  "hub390Targets200": {
+    "count": 43,
+    "undersizedCount": 0,
+    "undersized": [],
+    "overlapCount": 3,
+    "overlaps": [
+      {
+        "a": "Check in Synthetic habit 1",
+        "b": "Apps",
+        "ix": 8.9,
+        "iy": 25.6
+      },
+      {
+        "a": "Check in Synthetic habit 1",
+        "b": "Add",
+        "ix": 116.7,
+        "iy": 25.6
+      },
+      {
+        "a": "Check in Synthetic habit 1",
+        "b": "Sections",
+        "ix": 8.9,
+        "iy": 44
+      }
+    ]
+  },
+  "town390": {
+    "overflow": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "dock": {
+      "phone": {
+        "display": "grid",
+        "visibility": "visible",
+        "labels": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "items": [
+          {
+            "text": "Hub",
+            "w": 74.8,
+            "h": 56,
+            "x": 8,
+            "right": 82.8,
+            "y": 788,
+            "textW": 19.6,
+            "textX": 35.6,
+            "textRight": 55.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Apps",
+            "w": 74.8,
+            "h": 56,
+            "x": 82.8,
+            "right": 157.6,
+            "y": 788,
+            "textW": 23.3,
+            "textX": 108.6,
+            "textRight": 131.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Add",
+            "w": 74.8,
+            "h": 56,
+            "x": 157.6,
+            "right": 232.4,
+            "y": 788,
+            "textW": 18.5,
+            "textX": 185.7,
+            "textRight": 204.3,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Find",
+            "w": 74.8,
+            "h": 56,
+            "x": 232.4,
+            "right": 307.2,
+            "y": 788,
+            "textW": 20.9,
+            "textX": 259.4,
+            "textRight": 280.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Sections",
+            "w": 74.8,
+            "h": 56,
+            "x": 307.2,
+            "right": 382,
+            "y": 788,
+            "textW": 40.3,
+            "textX": 324.4,
+            "textRight": 364.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          }
+        ],
+        "collisions": [],
+        "box": {
+          "w": 390,
+          "h": 57,
+          "y": 787,
+          "top": 787
+        },
+        "visible": true
+      },
+      "editing": null
+    },
+    "districts": {
+      "found": true,
+      "items": [
+        {
+          "text": "Residential",
+          "name": "Residential",
+          "w": 180,
+          "h": 44,
+          "x": 12,
+          "right": 192,
+          "y": 190,
+          "textW": 67.5,
+          "textX": 68.2,
+          "textRight": 135.8,
+          "scrollW": 178,
+          "clientW": 178,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Residential"
+          ]
+        },
+        {
+          "text": "Civic",
+          "name": "Civic",
+          "w": 180,
+          "h": 44,
+          "x": 198,
+          "right": 378,
+          "y": 190,
+          "textW": 28.8,
+          "textX": 273.6,
+          "textRight": 302.4,
+          "scrollW": 178,
+          "clientW": 178,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Civic"
+          ]
+        },
+        {
+          "text": "Harbor",
+          "name": "Harbor",
+          "w": 180,
+          "h": 44,
+          "x": 12,
+          "right": 192,
+          "y": 240,
+          "textW": 42.5,
+          "textX": 80.7,
+          "textRight": 123.3,
+          "scrollW": 178,
+          "clientW": 178,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Harbor"
+          ]
+        },
+        {
+          "text": "Culture",
+          "name": "Culture",
+          "w": 180,
+          "h": 44,
+          "x": 198,
+          "right": 378,
+          "y": 240,
+          "textW": 44.5,
+          "textX": 265.7,
+          "textRight": 310.3,
+          "scrollW": 178,
+          "clientW": 178,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Culture"
+          ]
+        },
+        {
+          "text": "Wellness",
+          "name": "Wellness",
+          "w": 180,
+          "h": 44,
+          "x": 12,
+          "right": 192,
+          "y": 290,
+          "textW": 52.9,
+          "textX": 75.5,
+          "textRight": 128.5,
+          "scrollW": 178,
+          "clientW": 178,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Wellness"
+          ]
+        },
+        {
+          "text": "Garden",
+          "name": "Garden",
+          "w": 180,
+          "h": 44,
+          "x": 198,
+          "right": 378,
+          "y": 290,
+          "textW": 43.9,
+          "textX": 266,
+          "textRight": 310,
+          "scrollW": 178,
+          "clientW": 178,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Garden"
+          ]
+        },
+        {
+          "text": "Reset view",
+          "name": "Reset view",
+          "w": 180,
+          "h": 44,
+          "x": 12,
+          "right": 192,
+          "y": 340,
+          "textW": 64.3,
+          "textX": 69.9,
+          "textRight": 134.1,
+          "scrollW": 178,
+          "clientW": 178,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "clipped": false,
+          "lineCount": 1,
+          "lines": [
+            "Reset view"
+          ]
+        }
+      ],
+      "collisions": []
+    },
+    "tabs": [
+      {
+        "tag": "A",
+        "className": "skip-link",
+        "id": "",
+        "name": "Skip to content",
+        "href": "/town#workspace-content",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 133.2,
+          "h": 60,
+          "x": 16,
+          "y": 8
+        }
+      },
+      {
+        "tag": "A",
+        "className": "suite-monogram",
+        "id": "",
+        "name": "Open Hub",
+        "href": "/hub",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 44,
+          "h": 44,
+          "x": 16,
+          "y": 4
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "app-switcher__toggle",
+        "id": "",
+        "name": "Switch apps and destinations. Current app Town",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 109.6,
+          "h": 44,
+          "x": 68,
+          "y": 4
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "ui-btn ui-btn--ghost ui-btn--md",
+        "id": "",
+        "name": "synthetic",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 73.8,
+          "h": 44,
+          "x": 300.2,
+          "y": 4
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "today-toggle",
+        "id": "",
+        "name": "Today 4 of 6 checked Next: Synthetic habit 1 +",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 265.6,
+          "h": 81,
+          "x": 12,
+          "y": 97
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "ui-btn ui-btn--md ui-btn--primary",
+        "id": "",
+        "name": "Check in",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 92.4,
+          "h": 81,
+          "x": 285.6,
+          "y": 97
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "ui-btn ui-btn--md ui-btn--secondary",
+        "id": "",
+        "name": "Residential",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 180,
+          "h": 44,
+          "x": 12,
+          "y": 190
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "className": "ui-btn ui-btn--md ui-btn--secondary",
+        "id": "",
+        "name": "Civic",
+        "href": "",
+        "outline": "solid 2px rgb(23, 75, 179)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "visible": true,
+        "box": {
+          "w": 180,
+          "h": 44,
+          "x": 198,
+          "y": 190
+        }
+      }
+    ],
+    "names": {
+      "namedCount": 61,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Town",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--ghost ui-btn--md",
+          "name": "synthetic",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "today-toggle",
+          "name": "Today 4 of 6 checked Next: Synthetic habit 1 +",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--primary",
+          "name": "Check in",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Residential",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Civic",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Harbor",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Culture",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Wellness",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Garden",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 63,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 51,
+      "overlaps": [
+        {
+          "a": "Zoom in",
+          "b": "HomeResidential",
+          "ix": 81.8,
+          "iy": 30
+        },
+        {
+          "a": "Zoom in",
+          "b": "HallCivic hall",
+          "ix": 81.8,
+          "iy": 10
+        },
+        {
+          "a": "Zoom out",
+          "b": "HomeResidential",
+          "ix": 82.2,
+          "iy": 30
+        },
+        {
+          "a": "Zoom out",
+          "b": "TreasuryNo spending plan",
+          "ix": 13.9,
+          "iy": 30
+        },
+        {
+          "a": "Zoom out",
+          "b": "HallCivic hall",
+          "ix": 82.2,
+          "iy": 10
+        },
+        {
+          "a": "Zoom out",
+          "b": "TerminalLv 1 · Travel",
+          "ix": 13.9,
+          "iy": 10
+        },
+        {
+          "a": "Town season",
+          "b": "TreasuryNo spending plan",
+          "ix": 122.1,
+          "iy": 30
+        },
+        {
+          "a": "Town season",
+          "b": "TerminalLv 1 · Travel",
+          "ix": 122.1,
+          "iy": 10
+        },
+        {
+          "a": "Play Town sound",
+          "b": "HallCivic hall",
+          "ix": 142,
+          "iy": 26
+        },
+        {
+          "a": "Play Town sound",
+          "b": "LibraryLv 2 · Media",
+          "ix": 142,
+          "iy": 14
+        },
+        {
+          "a": "Music barArtists",
+          "b": "Discoveries",
+          "ix": 172,
+          "iy": 2
+        },
+        {
+          "a": "Music barArtists",
+          "b": "Hub",
+          "ix": 61.8,
+          "iy": 17
+        },
+        {
+          "a": "Music barArtists",
+          "b": "Apps",
+          "ix": 74.8,
+          "iy": 17
+        },
+        {
+          "a": "Music barArtists",
+          "b": "Add",
+          "ix": 35.4,
+          "iy": 17
+        },
+        {
+          "a": "ArcadeGames",
+          "b": "Discoveries",
+          "ix": 172,
+          "iy": 2
+        },
+        {
+          "a": "ArcadeGames",
+          "b": "Add",
+          "ix": 35.4,
+          "iy": 17
+        },
+        {
+          "a": "ArcadeGames",
+          "b": "Find",
+          "ix": 74.8,
+          "iy": 17
+        },
+        {
+          "a": "ArcadeGames",
+          "b": "Sections",
+          "ix": 61.8,
+          "iy": 17
+        },
+        {
+          "a": "ClinicOpen",
+          "b": "Discoveries",
+          "ix": 172,
+          "iy": 38
+        },
+        {
+          "a": "ClinicOpen",
+          "b": "Tidepool shellsharbor",
+          "ix": 172,
+          "iy": 6
+        }
+      ]
+    }
+  },
+  "axeTown390": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "town390Text200": {
+    "method": "document.documentElement.style.fontSize = \"200%\" (html font-size 200%; not CSS zoom, not deviceScaleFactor)",
+    "before": {
+      "htmlFont": "16px",
+      "bodyFont": "16px",
+      "zoom": ""
+    },
+    "after": {
+      "htmlFont": "32px",
+      "bodyFont": "32px",
+      "inline": "200%",
+      "zoom": "",
+      "devicePixelRatio": 1
+    }
+  },
+  "town390Districts200": {
+    "found": true,
+    "items": [
+      {
+        "text": "Residential",
+        "name": "Residential",
+        "w": 366,
+        "h": 44,
+        "x": 12,
+        "right": 378,
+        "y": 457,
+        "textW": 135,
+        "textX": 127.5,
+        "textRight": 262.5,
+        "scrollW": 364,
+        "clientW": 364,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Residential"
+        ]
+      },
+      {
+        "text": "Civic",
+        "name": "Civic",
+        "w": 366,
+        "h": 44,
+        "x": 12,
+        "right": 378,
+        "y": 507,
+        "textW": 57.6,
+        "textX": 166.2,
+        "textRight": 223.8,
+        "scrollW": 364,
+        "clientW": 364,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Civic"
+        ]
+      },
+      {
+        "text": "Harbor",
+        "name": "Harbor",
+        "w": 366,
+        "h": 44,
+        "x": 12,
+        "right": 378,
+        "y": 557,
+        "textW": 85,
+        "textX": 152.5,
+        "textRight": 237.5,
+        "scrollW": 364,
+        "clientW": 364,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Harbor"
+        ]
+      },
+      {
+        "text": "Culture",
+        "name": "Culture",
+        "w": 366,
+        "h": 44,
+        "x": 12,
+        "right": 378,
+        "y": 607,
+        "textW": 89,
+        "textX": 150.5,
+        "textRight": 239.5,
+        "scrollW": 364,
+        "clientW": 364,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Culture"
+        ]
+      },
+      {
+        "text": "Wellness",
+        "name": "Wellness",
+        "w": 366,
+        "h": 44,
+        "x": 12,
+        "right": 378,
+        "y": 657,
+        "textW": 105.8,
+        "textX": 142.1,
+        "textRight": 247.9,
+        "scrollW": 364,
+        "clientW": 364,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Wellness"
+        ]
+      },
+      {
+        "text": "Garden",
+        "name": "Garden",
+        "w": 366,
+        "h": 44,
+        "x": 12,
+        "right": 378,
+        "y": 707,
+        "textW": 87.9,
+        "textX": 151.1,
+        "textRight": 238.9,
+        "scrollW": 364,
+        "clientW": 364,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Garden"
+        ]
+      },
+      {
+        "text": "Reset view",
+        "name": "Reset view",
+        "w": 366,
+        "h": 44,
+        "x": 12,
+        "right": 378,
+        "y": 757,
+        "textW": 128.5,
+        "textX": 130.7,
+        "textRight": 259.3,
+        "scrollW": 364,
+        "clientW": 364,
+        "overflow": "visible",
+        "whiteSpace": "nowrap",
+        "clipped": false,
+        "lineCount": 1,
+        "lines": [
+          "Reset view"
+        ]
+      }
+    ],
+    "collisions": []
+  },
+  "town390Dock200": {
+    "phone": {
+      "display": "grid",
+      "visibility": "visible",
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "items": [
+        {
+          "text": "Hub",
+          "w": 124.7,
+          "h": 44,
+          "x": 8,
+          "right": 132.7,
+          "y": 756,
+          "textW": 39.2,
+          "textX": 50.7,
+          "textRight": 89.9,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Apps",
+          "w": 124.7,
+          "h": 44,
+          "x": 132.7,
+          "right": 257.3,
+          "y": 756,
+          "textW": 46.5,
+          "textX": 171.7,
+          "textRight": 218.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Add",
+          "w": 124.7,
+          "h": 44,
+          "x": 257.3,
+          "right": 382,
+          "y": 756,
+          "textW": 37.1,
+          "textX": 301.1,
+          "textRight": 338.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Find",
+          "w": 124.7,
+          "h": 44,
+          "x": 8,
+          "right": 132.7,
+          "y": 800,
+          "textW": 41.7,
+          "textX": 49.5,
+          "textRight": 91.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Sections",
+          "w": 124.7,
+          "h": 44,
+          "x": 132.7,
+          "right": 257.3,
+          "y": 800,
+          "textW": 80.7,
+          "textX": 154.6,
+          "textRight": 235.3,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        }
+      ],
+      "collisions": [
+        {
+          "a": "Hub",
+          "b": "Find",
+          "textOverlap": 39.2
+        },
+        {
+          "a": "Hub",
+          "b": "Find",
+          "boxOverlap": 124.7
+        },
+        {
+          "a": "Apps",
+          "b": "Sections",
+          "textOverlap": 46.5
+        },
+        {
+          "a": "Apps",
+          "b": "Sections",
+          "boxOverlap": 124.6
+        }
+      ],
+      "box": {
+        "w": 390,
+        "h": 89,
+        "y": 755,
+        "top": 755
+      },
+      "visible": true
+    },
+    "editing": null
+  },
+  "town390Overflow200": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "docScrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflowX": false,
+    "htmlFont": "32px"
+  },
+  "finance390": {
+    "overflow": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "days": {
+      "count": 7,
+      "minW": 46.8,
+      "minH": 77,
+      "maxW": 46.9,
+      "first": {
+        "name": "Dec 22, in 0, spent 0",
+        "w": 46.8,
+        "h": 77,
+        "x": 25,
+        "minWidth": "44px",
+        "minHeight": "44px"
+      },
+      "last": {
+        "name": "Dec 28, in 0, spent 0",
+        "w": 46.9,
+        "h": 77,
+        "x": 318.1,
+        "minWidth": "44px",
+        "minHeight": "44px"
+      },
+      "under44": [],
+      "tracks": {
+        "clientW": 340,
+        "scrollW": 340,
+        "scrollLeft": 0,
+        "overflowX": "auto",
+        "canScroll": false
+      },
+      "posted": {
+        "clientW": 340,
+        "scrollW": 340,
+        "cols": "minmax(44px, 1fr)"
+      },
+      "activity": {
+        "w": 173.7,
+        "h": 44,
+        "text": "Open this range in Activity"
+      },
+      "close": {
+        "w": 84.5,
+        "h": 44,
+        "text": "Close month"
+      }
+    },
+    "dock": {
+      "phone": {
+        "display": "grid",
+        "visibility": "visible",
+        "labels": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "items": [
+          {
+            "text": "Hub",
+            "w": 74.8,
+            "h": 56,
+            "x": 8,
+            "right": 82.8,
+            "y": 788,
+            "textW": 19.6,
+            "textX": 35.6,
+            "textRight": 55.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Apps",
+            "w": 74.8,
+            "h": 56,
+            "x": 82.8,
+            "right": 157.6,
+            "y": 788,
+            "textW": 23.3,
+            "textX": 108.6,
+            "textRight": 131.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Add",
+            "w": 74.8,
+            "h": 56,
+            "x": 157.6,
+            "right": 232.4,
+            "y": 788,
+            "textW": 18.5,
+            "textX": 185.7,
+            "textRight": 204.3,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Find",
+            "w": 74.8,
+            "h": 56,
+            "x": 232.4,
+            "right": 307.2,
+            "y": 788,
+            "textW": 20.9,
+            "textX": 259.4,
+            "textRight": 280.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Sections",
+            "w": 74.8,
+            "h": 56,
+            "x": 307.2,
+            "right": 382,
+            "y": 788,
+            "textW": 40.3,
+            "textX": 324.4,
+            "textRight": 364.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          }
+        ],
+        "collisions": [],
+        "box": {
+          "w": 390,
+          "h": 57,
+          "y": 787,
+          "top": 787
+        },
+        "visible": true
+      },
+      "editing": null
+    },
+    "names": {
+      "namedCount": 50,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Finance",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--ghost ui-btn--md",
+          "name": "synthetic",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link is-current",
+          "name": "Home",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Accounts",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Holdings",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Activity",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Calendar",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Bills",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Pay",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Planning",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 49,
+      "undersizedCount": 1,
+      "undersized": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Food",
+          "w": 29.7,
+          "h": 20,
+          "x": 45,
+          "y": 2418.6,
+          "under44": true,
+          "yearCell": false
+        }
+      ],
+      "overlapCount": 0,
+      "overlaps": []
+    }
+  },
+  "axeFinance390": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "pixels390": {
+    "overflow": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "year": {
+      "count": 365,
+      "sample": {
+        "id": "pixel-day-2026-01-01",
+        "name": "Thursday, Jan 1, 2026, level 2",
+        "w": 28.6,
+        "h": 2.9,
+        "x": 23.4,
+        "y": 159.2
+      },
+      "min": {
+        "w": 28.6,
+        "h": 2.9
+      },
+      "max": {
+        "w": 28.6,
+        "h": 2.9
+      },
+      "under44": 365,
+      "underSample": [
+        {
+          "id": "pixel-day-2026-01-01",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-02-01",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-03-01",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-04-01",
+          "w": 28.6,
+          "h": 2.9
+        },
+        {
+          "id": "pixel-day-2026-05-01",
+          "w": 28.6,
+          "h": 2.9
+        }
+      ],
+      "spacing": {
+        "dx": 0,
+        "gapX": -28.6,
+        "dy": 0,
+        "gapY": -2.9
+      },
+      "scroller": {
+        "clientW": 366,
+        "clientH": 139,
+        "scrollW": 366,
+        "scrollH": 142,
+        "overflowX": "visible",
+        "overflowY": "visible",
+        "maxWidth": "",
+        "box": {
+          "w": 366,
+          "h": 139
+        }
+      },
+      "frameOverflow": "visible",
+      "monthCells": {
+        "count": 31,
+        "min": {
+          "w": 48.8,
+          "h": 52
+        },
+        "under44": 0
+      }
+    },
+    "names": {
+      "namedCount": 419,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Pixels",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--ghost ui-btn--md",
+          "name": "synthetic",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Day",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "is-current",
+          "name": "Year",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Life",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Photos",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "",
+          "name": "Birthday",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--secondary ui-btn--sm",
+          "name": "Previous year",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--secondary ui-btn--sm",
+          "name": "Next year",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--secondary ui-btn--sm",
+          "name": "View as table",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targetsOrientation": {
+      "count": 54,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 0,
+      "overlaps": []
+    },
+    "targetsAll": {
+      "count": 419,
+      "undersizedCount": 365,
+      "undersized": [
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-01-01",
+          "className": "l2 pixel",
+          "name": "Thursday, Jan 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 23.4,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-02-01",
+          "className": "l3 pixel trip",
+          "name": "Sunday, Feb 1, 2026, Synthetic journey 15, level 3",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 53,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-03-01",
+          "className": "l2 pixel",
+          "name": "Sunday, Mar 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 82.6,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-04-01",
+          "className": "l2 pixel",
+          "name": "Wednesday, Apr 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 112.3,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-05-01",
+          "className": "l2 pixel",
+          "name": "Friday, May 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 141.9,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-06-01",
+          "className": "l2 pixel",
+          "name": "Monday, Jun 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 171.5,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-07-01",
+          "className": "l3 pixel trip",
+          "name": "Wednesday, Jul 1, 2026, Synthetic journey 17, level 3",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 201.2,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-08-01",
+          "className": "l2 pixel",
+          "name": "Saturday, Aug 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 230.8,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-09-01",
+          "className": "l2 pixel",
+          "name": "Tuesday, Sep 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 260.5,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-10-01",
+          "className": "l2 pixel",
+          "name": "Thursday, Oct 1, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 290.1,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-11-01",
+          "className": "pixel",
+          "name": "Sunday, Nov 1, 2026",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 319.7,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-12-01",
+          "className": "pixel",
+          "name": "Tuesday, Dec 1, 2026",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 349.4,
+          "y": 159.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-01-02",
+          "className": "l2 pixel",
+          "name": "Friday, Jan 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 23.4,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-02-02",
+          "className": "l3 pixel trip",
+          "name": "Monday, Feb 2, 2026, Synthetic journey 15, level 3",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 53,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-03-02",
+          "className": "l2 pixel",
+          "name": "Monday, Mar 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 82.6,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-04-02",
+          "className": "l2 pixel",
+          "name": "Thursday, Apr 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 112.3,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-05-02",
+          "className": "l2 pixel",
+          "name": "Saturday, May 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 141.9,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-06-02",
+          "className": "l2 pixel",
+          "name": "Tuesday, Jun 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 171.5,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-07-02",
+          "className": "l3 pixel trip",
+          "name": "Thursday, Jul 2, 2026, Synthetic journey 17, level 3",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 201.2,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-08-02",
+          "className": "l2 pixel",
+          "name": "Sunday, Aug 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 230.8,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-09-02",
+          "className": "l2 pixel",
+          "name": "Wednesday, Sep 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 260.5,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-10-02",
+          "className": "l2 pixel",
+          "name": "Friday, Oct 2, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 290.1,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-11-02",
+          "className": "pixel",
+          "name": "Monday, Nov 2, 2026",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 319.7,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-12-02",
+          "className": "pixel",
+          "name": "Wednesday, Dec 2, 2026",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 349.4,
+          "y": 163.7,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-01-03",
+          "className": "l2 pixel",
+          "name": "Saturday, Jan 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 23.4,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-02-03",
+          "className": "l3 pixel trip",
+          "name": "Tuesday, Feb 3, 2026, Synthetic journey 15, level 3",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 53,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-03-03",
+          "className": "l2 pixel",
+          "name": "Tuesday, Mar 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 82.6,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-04-03",
+          "className": "l2 pixel",
+          "name": "Friday, Apr 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 112.3,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-05-03",
+          "className": "l2 pixel",
+          "name": "Sunday, May 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 141.9,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-06-03",
+          "className": "l2 pixel",
+          "name": "Wednesday, Jun 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 171.5,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-07-03",
+          "className": "l3 pixel trip",
+          "name": "Friday, Jul 3, 2026, Synthetic journey 17, level 3",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 201.2,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-08-03",
+          "className": "l2 pixel",
+          "name": "Monday, Aug 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 230.8,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-09-03",
+          "className": "l2 pixel",
+          "name": "Thursday, Sep 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 260.5,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-10-03",
+          "className": "l2 pixel",
+          "name": "Saturday, Oct 3, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 290.1,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-11-03",
+          "className": "pixel",
+          "name": "Tuesday, Nov 3, 2026",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 319.7,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-12-03",
+          "className": "pixel",
+          "name": "Thursday, Dec 3, 2026",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 349.4,
+          "y": 168.2,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-01-04",
+          "className": "l2 pixel",
+          "name": "Sunday, Jan 4, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 23.4,
+          "y": 172.8,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-02-04",
+          "className": "l3 pixel trip",
+          "name": "Wednesday, Feb 4, 2026, Synthetic journey 15, level 3",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 53,
+          "y": 172.8,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-03-04",
+          "className": "l2 pixel",
+          "name": "Wednesday, Mar 4, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 82.6,
+          "y": 172.8,
+          "under44": true,
+          "yearCell": true
+        },
+        {
+          "tag": "button",
+          "id": "pixel-day-2026-04-04",
+          "className": "l2 pixel",
+          "name": "Saturday, Apr 4, 2026, level 2",
+          "w": 28.6,
+          "h": 2.9,
+          "x": 112.3,
+          "y": 172.8,
+          "under44": true,
+          "yearCell": true
+        }
+      ],
+      "overlapCount": 0,
+      "overlaps": []
+    }
+  },
+  "pixels390October": {
+    "count": 365,
+    "sample": {
+      "id": "pixel-day-2026-01-01",
+      "name": "Thursday, Jan 1, 2026, level 2",
+      "w": 28.6,
+      "h": 2.9,
+      "x": 23.4,
+      "y": 159.2
+    },
+    "min": {
+      "w": 28.6,
+      "h": 2.9
+    },
+    "max": {
+      "w": 28.6,
+      "h": 2.9
+    },
+    "under44": 365,
+    "underSample": [
+      {
+        "id": "pixel-day-2026-01-01",
+        "w": 28.6,
+        "h": 2.9
+      },
+      {
+        "id": "pixel-day-2026-02-01",
+        "w": 28.6,
+        "h": 2.9
+      },
+      {
+        "id": "pixel-day-2026-03-01",
+        "w": 28.6,
+        "h": 2.9
+      },
+      {
+        "id": "pixel-day-2026-04-01",
+        "w": 28.6,
+        "h": 2.9
+      },
+      {
+        "id": "pixel-day-2026-05-01",
+        "w": 28.6,
+        "h": 2.9
+      }
+    ],
+    "spacing": {
+      "dx": 0,
+      "gapX": -28.6,
+      "dy": 0,
+      "gapY": -2.9
+    },
+    "scroller": {
+      "clientW": 366,
+      "clientH": 139,
+      "scrollW": 366,
+      "scrollH": 142,
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "maxWidth": "",
+      "box": {
+        "w": 366,
+        "h": 139
+      }
+    },
+    "frameOverflow": "visible",
+    "monthCells": {
+      "count": 31,
+      "min": {
+        "w": 48.8,
+        "h": 52
+      },
+      "under44": 0
+    }
+  },
+  "pixels390OctoberTargets": {
+    "count": 54,
+    "undersizedCount": 0,
+    "undersized": [],
+    "overlapCount": 0,
+    "overlaps": []
+  },
+  "axePixels390": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "clinic390": {
+    "overflow": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "overflowX": false,
+      "htmlFont": "16px"
+    },
+    "weight": {
+      "found": true,
+      "selector": "#health-clinic-weight",
+      "id": "health-clinic-weight",
+      "tag": "input",
+      "type": "text",
+      "name": "weight",
+      "ariaLabel": null,
+      "labelledBy": null,
+      "labelText": "Weight (lb)",
+      "required": true,
+      "box": {
+        "w": 332,
+        "h": 50,
+        "x": 42,
+        "y": 350.5
+      },
+      "visible": true
+    },
+    "date": {
+      "found": true,
+      "selector": "#health-clinic-date",
+      "id": "health-clinic-date",
+      "tag": "input",
+      "type": "date",
+      "name": "measured_on",
+      "ariaLabel": null,
+      "labelledBy": null,
+      "labelText": "Measured on",
+      "required": "true",
+      "box": {
+        "w": 332,
+        "h": 52,
+        "x": 42,
+        "y": 440.5
+      },
+      "visible": true
+    },
+    "dockBefore": {
+      "phone": {
+        "display": "grid",
+        "visibility": "visible",
+        "labels": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "items": [
+          {
+            "text": "Hub",
+            "w": 74.8,
+            "h": 56,
+            "x": 8,
+            "right": 82.8,
+            "y": 788,
+            "textW": 19.6,
+            "textX": 35.6,
+            "textRight": 55.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Apps",
+            "w": 74.8,
+            "h": 56,
+            "x": 82.8,
+            "right": 157.6,
+            "y": 788,
+            "textW": 23.3,
+            "textX": 108.6,
+            "textRight": 131.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Add",
+            "w": 74.8,
+            "h": 56,
+            "x": 157.6,
+            "right": 232.4,
+            "y": 788,
+            "textW": 18.5,
+            "textX": 185.7,
+            "textRight": 204.3,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Find",
+            "w": 74.8,
+            "h": 56,
+            "x": 232.4,
+            "right": 307.2,
+            "y": 788,
+            "textW": 20.9,
+            "textX": 259.4,
+            "textRight": 280.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Sections",
+            "w": 74.8,
+            "h": 56,
+            "x": 307.2,
+            "right": 382,
+            "y": 788,
+            "textW": 40.3,
+            "textX": 324.4,
+            "textRight": 364.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          }
+        ],
+        "collisions": [],
+        "box": {
+          "w": 390,
+          "h": 57,
+          "y": 787,
+          "top": 787
+        },
+        "visible": true
+      },
+      "editing": null
+    },
+    "names": {
+      "namedCount": 43,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Health",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--ghost ui-btn--md",
+          "name": "synthetic",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-page-header__back",
+          "name": "Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--primary",
+          "name": "Clinic",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Gym",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--md ui-btn--secondary",
+          "name": "Add weight",
+          "placeholder": ""
+        },
+        {
+          "tag": "input",
+          "id": "health-clinic-weight",
+          "className": "",
+          "name": "Weight (lb)",
+          "placeholder": ""
+        },
+        {
+          "tag": "input",
+          "id": "health-clinic-date",
+          "className": "",
+          "name": "Measured on",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-segmented__option ui-segmented__option--checked",
+          "name": "Pounds",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-segmented__option",
+          "name": "Kilograms",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 42,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 0,
+      "overlaps": []
+    },
+    "weightFocused": {
+      "activeId": "health-clinic-weight",
+      "outline": "solid 2px"
+    },
+    "dockAfterWeight": {
+      "phone": null,
+      "editing": {
+        "display": "grid",
+        "visibility": "visible",
+        "labels": [
+          "Cancel",
+          "Save"
+        ],
+        "items": [
+          {
+            "text": "Cancel",
+            "w": 152.5,
+            "h": 56,
+            "x": 8,
+            "right": 160.5,
+            "y": 780,
+            "textW": 45.9,
+            "textX": 61.3,
+            "textRight": 107.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "16px",
+            "scrollW": 151,
+            "clientW": 151,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Save",
+            "w": 213.5,
+            "h": 56,
+            "x": 168.5,
+            "right": 382,
+            "y": 780,
+            "textW": 32.9,
+            "textX": 258.8,
+            "textRight": 291.7,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "16px",
+            "scrollW": 212,
+            "clientW": 212,
+            "textOverflowsControl": false
+          }
+        ],
+        "collisions": [],
+        "box": {
+          "w": 390,
+          "h": 73,
+          "y": 771,
+          "top": 771
+        },
+        "visible": true
+      }
+    }
+  },
+  "axeClinic390": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "mediaLibrary390": {
+    "url": "http://127.0.0.1:4210/media/library",
+    "links": [
+      {
+        "href": "/media/item/180",
+        "text": "SSynthetic book 179"
+      },
+      {
+        "href": "/media/item/180",
+        "text": "Synthetic book 179"
+      },
+      {
+        "href": "/media/item/179",
+        "text": "SSynthetic book 178"
+      },
+      {
+        "href": "/media/item/179",
+        "text": "Synthetic book 178"
+      },
+      {
+        "href": "/media/item/178",
+        "text": "SSynthetic book 177"
+      },
+      {
+        "href": "/media/item/178",
+        "text": "Synthetic book 177"
+      },
+      {
+        "href": "/media/item/177",
+        "text": "SSynthetic book 176"
+      },
+      {
+        "href": "/media/item/177",
+        "text": "Synthetic book 176"
+      },
+      {
+        "href": "/media/item/176",
+        "text": "SSynthetic book 175"
+      },
+      {
+        "href": "/media/item/176",
+        "text": "Synthetic book 175"
+      },
+      {
+        "href": "/media/item/175",
+        "text": "SSynthetic book 174"
+      },
+      {
+        "href": "/media/item/175",
+        "text": "Synthetic book 174"
+      }
+    ],
+    "body": "Skip to content V Media synthetic Now Library Discover Calendar Library All items Movies Series Books Games Music Search your library Filters Search Media Add manually 180 saved items S Synthetic book 179 book Synthetic book 179 Completed S Synthetic book 178 book Synthetic book 178 Completed S Synthetic book 177 book Synthetic book 177 Completed S Synthetic book 176 book Synthetic book 176 Comple"
+  },
+  "mediaDetail390": {
+    "url": "http://127.0.0.1:4210/media/item/180",
+    "progress": {
+      "found": true,
+      "selector": "input[name=\"progress\"]",
+      "id": "ui-field-6",
+      "tag": "input",
+      "type": "number",
+      "name": "progress",
+      "ariaLabel": null,
+      "labelledBy": null,
+      "labelText": "Progress",
+      "required": null,
+      "box": {
+        "w": 316,
+        "h": 50,
+        "x": 37,
+        "y": 537.2
+      },
+      "visible": true
+    },
+    "dockBefore": {
+      "phone": {
+        "display": "grid",
+        "visibility": "visible",
+        "labels": [
+          "Hub",
+          "Apps",
+          "Add",
+          "Find",
+          "Sections"
+        ],
+        "items": [
+          {
+            "text": "Hub",
+            "w": 74.8,
+            "h": 56,
+            "x": 8,
+            "right": 82.8,
+            "y": 788,
+            "textW": 19.6,
+            "textX": 35.6,
+            "textRight": 55.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Apps",
+            "w": 74.8,
+            "h": 56,
+            "x": 82.8,
+            "right": 157.6,
+            "y": 788,
+            "textW": 23.3,
+            "textX": 108.6,
+            "textRight": 131.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Add",
+            "w": 74.8,
+            "h": 56,
+            "x": 157.6,
+            "right": 232.4,
+            "y": 788,
+            "textW": 18.5,
+            "textX": 185.7,
+            "textRight": 204.3,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Find",
+            "w": 74.8,
+            "h": 56,
+            "x": 232.4,
+            "right": 307.2,
+            "y": 788,
+            "textW": 20.9,
+            "textX": 259.4,
+            "textRight": 280.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Sections",
+            "w": 74.8,
+            "h": 56,
+            "x": 307.2,
+            "right": 382,
+            "y": 788,
+            "textW": 40.3,
+            "textX": 324.4,
+            "textRight": 364.8,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "11px",
+            "scrollW": 75,
+            "clientW": 75,
+            "textOverflowsControl": false
+          }
+        ],
+        "collisions": [],
+        "box": {
+          "w": 390,
+          "h": 57,
+          "y": 787,
+          "top": 787
+        },
+        "visible": true
+      },
+      "editing": null
+    },
+    "names": {
+      "namedCount": 46,
+      "unnamedCount": 0,
+      "unnamed": [],
+      "sample": [
+        {
+          "tag": "a",
+          "id": "",
+          "className": "skip-link",
+          "name": "Skip to content",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "suite-monogram",
+          "name": "Open Hub",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "app-switcher__toggle",
+          "name": "Switch apps and destinations. Current app Media",
+          "placeholder": ""
+        },
+        {
+          "tag": "button",
+          "id": "",
+          "className": "ui-btn ui-btn--ghost ui-btn--md",
+          "name": "synthetic",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Now",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link is-current",
+          "name": "Library",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Discover",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-section-nav__link",
+          "name": "Calendar",
+          "placeholder": ""
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "className": "ui-page-header__back",
+          "name": "← Library",
+          "placeholder": ""
+        },
+        {
+          "tag": "textarea",
+          "id": "ui-field-3",
+          "className": "ng-untouched ng-pristine ng-valid",
+          "name": "Note (optional)",
+          "placeholder": "What stayed with you?"
+        },
+        {
+          "tag": "input",
+          "id": "ui-field-6",
+          "className": "ng-untouched ng-pristine ng-valid",
+          "name": "Progress",
+          "placeholder": ""
+        },
+        {
+          "tag": "select",
+          "id": "ui-field-7",
+          "className": "ng-untouched ng-pristine ng-valid",
+          "name": "Unit",
+          "placeholder": ""
+        }
+      ]
+    },
+    "targets": {
+      "count": 46,
+      "undersizedCount": 0,
+      "undersized": [],
+      "overlapCount": 11,
+      "overlaps": [
+        {
+          "a": "0 out of 10",
+          "b": "Hub",
+          "ix": 45.8,
+          "iy": 28.2
+        },
+        {
+          "a": "0 out of 10",
+          "b": "Apps",
+          "ix": 3.5,
+          "iy": 28.2
+        },
+        {
+          "a": "0.5 out of 10",
+          "b": "Apps",
+          "ix": 49.3,
+          "iy": 28.2
+        },
+        {
+          "a": "1 out of 10",
+          "b": "Apps",
+          "ix": 13.9,
+          "iy": 28.2
+        },
+        {
+          "a": "1 out of 10",
+          "b": "Add",
+          "ix": 35.4,
+          "iy": 28.2
+        },
+        {
+          "a": "1.5 out of 10",
+          "b": "Add",
+          "ix": 35.4,
+          "iy": 28.2
+        },
+        {
+          "a": "1.5 out of 10",
+          "b": "Find",
+          "ix": 13.9,
+          "iy": 28.2
+        },
+        {
+          "a": "2 out of 10",
+          "b": "Find",
+          "ix": 49.3,
+          "iy": 28.2
+        },
+        {
+          "a": "2.5 out of 10",
+          "b": "Find",
+          "ix": 3.5,
+          "iy": 28.2
+        },
+        {
+          "a": "2.5 out of 10",
+          "b": "Sections",
+          "ix": 45.8,
+          "iy": 28.2
+        },
+        {
+          "a": "ng-untouched ng-pristine ng-valid",
+          "b": "ng-untouched ng-pristine ng-valid",
+          "ix": 44,
+          "iy": 28
+        }
+      ]
+    },
+    "progressFocused": {
+      "activeName": "progress",
+      "activeId": "ui-field-6",
+      "tag": "INPUT"
+    },
+    "dockAfterProgress": {
+      "phone": null,
+      "editing": {
+        "display": "grid",
+        "visibility": "visible",
+        "labels": [
+          "Cancel",
+          "Save changes"
+        ],
+        "items": [
+          {
+            "text": "Cancel",
+            "w": 152.5,
+            "h": 56,
+            "x": 8,
+            "right": 160.5,
+            "y": 780,
+            "textW": 45.9,
+            "textX": 61.3,
+            "textRight": 107.2,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "16px",
+            "scrollW": 151,
+            "clientW": 151,
+            "textOverflowsControl": false
+          },
+          {
+            "text": "Save changes",
+            "w": 213.5,
+            "h": 56,
+            "x": 168.5,
+            "right": 382,
+            "y": 780,
+            "textW": 92.7,
+            "textX": 228.9,
+            "textRight": 321.6,
+            "overflow": "visible",
+            "whiteSpace": "nowrap",
+            "fontSize": "16px",
+            "scrollW": 212,
+            "clientW": 212,
+            "textOverflowsControl": false
+          }
+        ],
+        "collisions": [],
+        "box": {
+          "w": 390,
+          "h": 73,
+          "y": 771,
+          "top": 771
+        },
+        "visible": true
+      }
+    }
+  },
+  "axeMedia390": {
+    "violationCount": 0,
+    "seriousCritical": [],
+    "other": []
+  },
+  "finance390Dock200": {
+    "phone": {
+      "display": "grid",
+      "visibility": "visible",
+      "labels": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "items": [
+        {
+          "text": "Hub",
+          "w": 124.7,
+          "h": 44,
+          "x": 8,
+          "right": 132.7,
+          "y": 756,
+          "textW": 39.2,
+          "textX": 50.7,
+          "textRight": 89.9,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Apps",
+          "w": 124.7,
+          "h": 44,
+          "x": 132.7,
+          "right": 257.3,
+          "y": 756,
+          "textW": 46.5,
+          "textX": 171.7,
+          "textRight": 218.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Add",
+          "w": 124.7,
+          "h": 44,
+          "x": 257.3,
+          "right": 382,
+          "y": 756,
+          "textW": 37.1,
+          "textX": 301.1,
+          "textRight": 338.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Find",
+          "w": 124.7,
+          "h": 44,
+          "x": 8,
+          "right": 132.7,
+          "y": 800,
+          "textW": 41.7,
+          "textX": 49.5,
+          "textRight": 91.2,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        },
+        {
+          "text": "Sections",
+          "w": 124.7,
+          "h": 44,
+          "x": 132.7,
+          "right": 257.3,
+          "y": 800,
+          "textW": 80.7,
+          "textX": 154.6,
+          "textRight": 235.3,
+          "overflow": "visible",
+          "whiteSpace": "nowrap",
+          "fontSize": "22px",
+          "scrollW": 125,
+          "clientW": 125,
+          "textOverflowsControl": false
+        }
+      ],
+      "collisions": [
+        {
+          "a": "Hub",
+          "b": "Find",
+          "textOverlap": 39.2
+        },
+        {
+          "a": "Hub",
+          "b": "Find",
+          "boxOverlap": 124.7
+        },
+        {
+          "a": "Apps",
+          "b": "Sections",
+          "textOverlap": 46.5
+        },
+        {
+          "a": "Apps",
+          "b": "Sections",
+          "boxOverlap": 124.6
+        }
+      ],
+      "box": {
+        "w": 390,
+        "h": 89,
+        "y": 755,
+        "top": 755
+      },
+      "visible": true
+    },
+    "editing": null
+  },
+  "finishedAt": "2026-12-28T01:33:38.887Z"
+}

@@ -16,22 +16,22 @@
   display: flex;
   justify-content: center;
   margin-bottom: var(--space-3);
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
 }
 
 .ui-empty__title {
   margin: 0 0 var(--space-2);
-  font-size: var(--text-lg);
+  font-size: var(--text-section);
   font-weight: 600;
+  line-height: var(--leading-section);
   color: var(--text);
 }
 
 .ui-empty__message {
-  margin: 0 0 var(--space-4);
-  font-size: var(--text-sm);
+  margin: 0 auto var(--space-4);
+  font-size: var(--text-working);
+  line-height: var(--leading-working);
   max-width: 36ch;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .ui-empty__action:empty {

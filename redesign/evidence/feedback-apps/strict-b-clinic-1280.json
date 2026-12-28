@@ -1,0 +1,136 @@
+{
+  "url": "http://127.0.0.1:4210/town/clinic",
+  "title": "Town · Clinic",
+  "vw": 1280,
+  "vh": 800,
+  "scrollH": 1690,
+  "overflowX": false,
+  "h1": {
+    "text": "Clinic",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 814,
+    "bottom": 858,
+    "h": 44,
+    "label": "On this page"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Health",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "ui-segmented__option ui-segmented__option--checked",
+      "text": "Pounds",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "ui-segmented__option",
+      "text": "Kilograms",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 26,
+  "uiBtnCount": 26,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "text": "Clinic",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Clinic",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "input",
+      "type": "text",
+      "label": "Weight (lb) (required)",
+      "value": "",
+      "empty": true,
+      "y": 379,
+      "bottom": 429,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "date",
+      "label": "Measured on (required)",
+      "value": "2026-10-29",
+      "empty": false,
+      "y": 493,
+      "bottom": 545,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [
+    {
+      "tag": "ui-button",
+      "text": "Explore room",
+      "y": 814,
+      "bottom": 858,
+      "h": 44,
+      "underDock": true,
+      "shearedDock": true,
+      "shearedFrame": false
+    },
+    {
+      "tag": "button",
+      "text": "Explore room",
+      "y": 814,
+      "bottom": 858,
+      "h": 44,
+      "underDock": true,
+      "shearedDock": true,
+      "shearedFrame": false
+    },
+    {
+      "tag": "ui-button",
+      "text": "Clinic records",
+      "y": 814,
+      "bottom": 858,
+      "h": 44,
+      "underDock": true,
+      "shearedDock": true,
+      "shearedFrame": false
+    },
+    {
+      "tag": "button",
+      "text": "Clinic records",
+      "y": 814,
+      "bottom": 858,
+      "h": 44,
+      "underDock": true,
+      "shearedDock": true,
+      "shearedFrame": false
+    }
+  ],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb) (required)\n\nMeasured on (required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup"
+}

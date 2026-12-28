@@ -8,6 +8,7 @@ import { PlanningService } from '../services/planning.service';
 import { VaultService } from '../crypto/vault.service';
 import { PlanningStudyComponent } from '../planning-study/planning-study.component';
 import { PortfolioComponent } from '../portfolio/portfolio.component';
+import { UiButtonComponent } from '@vivek/ui';
 import { HaveHubComponent } from './have-hub.component';
 
 describe('canonical tab links', () => {
@@ -35,7 +36,7 @@ describe('canonical tab links', () => {
     });
     TestBed.overrideComponent(HaveHubComponent, {
       remove: { imports: [PortfolioComponent] },
-      add: { schemas: [NO_ERRORS_SCHEMA] },
+      add: { imports: [UiButtonComponent], schemas: [NO_ERRORS_SCHEMA] },
     });
     await TestBed.compileComponents();
     harness = await RouterTestingHarness.create();
@@ -55,5 +56,12 @@ describe('canonical tab links', () => {
       expect(harness.routeNativeElement!.querySelector('h1')?.textContent?.trim()).toBe(title);
       expect(harness.routeNativeElement!.querySelector(view)).not.toBeNull();
     }
+  });
+
+  it('marks the current Treasury room for Town entry', async () => {
+    await harness.navigateByUrl('/finance/have?t=hall&entry=town', HaveHubComponent);
+    harness.detectChanges();
+    const current = harness.routeNativeElement!.querySelector('.treasury-rooms a[aria-current="page"]');
+    expect(current?.textContent?.trim()).toBe('Accounts hall');
   });
 });

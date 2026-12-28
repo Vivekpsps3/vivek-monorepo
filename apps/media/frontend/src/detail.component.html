@@ -6,8 +6,10 @@
     [backSource]="returnSource()"
     [title]="entry?.title ?? 'Saved item'"
     [subtitle]="entry ? resumeFact(entry) : undefined"
+    titleRole="title"
   >
     @if (entry) {
+      <span class="soundings-cut detail-cut" aria-hidden="true"></span>
       <ul class="meta-chips" aria-label="Item details">
         @for (chip of chips(entry); track $index) {
           <li>{{ chip }}</li>
@@ -18,7 +20,7 @@
       <div
         uiPageArt
         class="media-art hero-art"
-        [style.aspect-ratio]="ratio()"
+        [style.aspect-ratio]="ratioFor(entry.kind)"
       >
         @if (entry.artwork_url && !broken()) {
           <img
@@ -35,16 +37,28 @@
             "
           />
         } @else {
-          <span
-            class="art-fallback"
-            data-art-fallback
-            [attr.data-kind-icon]="artIcon(entry.kind)"
-          >
-            <ui-icon [name]="artIcon(entry.kind)" size="lg" />
-            <span class="art-letter">{{ letter(entry.title) }}</span>
-          </span>
+          <media-art
+            [title]="entry.title"
+            [kind]="entry.kind"
+            [url]="null"
+            [identity]="entry"
+          />
         }
       </div>
+    }
+    @if (entry && (entry.kind !== "tv" || seriesEditing)) {
+      <ui-field class="detail-note-field" label="Note (optional)">
+        <textarea
+          uiFieldControl
+          name="review"
+          [(ngModel)]="review"
+          rows="2"
+          maxlength="20000"
+          placeholder="What stayed with you?"
+        ></textarea>
+      </ui-field>
+    } @else if (entry?.review) {
+      <p class="detail-note">{{ entry!.review }}</p>
     }
     @if (entry && resume(entry); as next) {
       <div uiPageActions class="series-resume">
@@ -65,13 +79,14 @@
     }
   </ui-page-header>
   @if (loading()) {
-    <ui-card role="status">Loading saved item…</ui-card>
+    <p role="status">Loading saved item…</p>
+    <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
   }
   @if (loadFailure(); as failure) {
     @if (failure === "missing") {
       <p role="status">This item isn’t in your library.</p>
       <div class="button-row">
-        <a class="btn btn-primary" uiReturnLink="/media/library">Open library</a>
+        <ui-button variant="primary" returnLink="/media/library" label="Open library" />
         <ui-button variant="ghost" href="/media/search" label="Search Media" />
       </div>
     } @else if (failure === "session") {
@@ -156,63 +171,21 @@
             >Clear rating</ui-button
           >
         </div>
-        <ui-field label="Note (optional)">
-          <textarea
-            uiFieldControl
-            name="review"
-            [(ngModel)]="review"
-            rows="3"
-            maxlength="20000"
-            placeholder="What stayed with you?"
-          ></textarea>
-        </ui-field>
-        <div class="button-row" data-tracking-save>
-          <ui-button variant="primary" type="submit" [disabled]="busy()">
-            {{ busy() ? "Saving…" : "Save changes" }}
-          </ui-button>
-          @if (canUndo) {
-            <ui-button variant="ghost" (clicked)="undoSave()">Undo</ui-button>
-          }
-          @if (dirty) {
-            <span class="muted">Unsaved changes</span>
-          }
-        </div>
-        <div class="form-row">
-          <ui-field [label]="stateField(entry.kind)"
-            ><select uiFieldControl name="status" [(ngModel)]="status">
-              @for (choice of choices(entry.kind); track choice.value) {
-                <option [value]="choice.value">{{ choice.label }}</option>
-              }
-            </select></ui-field
-          >
-          @if (entry.kind === "movie") {
-            <ui-field
-              label="Watched on"
-              hint="Leave this blank unless you remember the day. Saving does not invent a date."
-            >
-              <input
-                uiFieldControl
-                type="date"
-                name="viewedOn"
-                [(ngModel)]="viewedOn"
-              />
-            </ui-field>
-          }
-        </div>
         <div class="tag-editor">
           @if (tags.length) {
             <ul class="tag-chips" aria-label="Current tags">
               @for (tag of tags; track tag; let i = $index) {
                 <li class="tag-chip">
                   <span class="tag-chip-text">{{ tag }}</span>
-                  <button
+                  <ui-button
+                    variant="ghost"
+                    size="sm"
                     type="button"
-                    class="tag-chip-remove"
-                    [attr.aria-label]="'Remove tag ' + tag"
-                    (click)="removeTagAt(i, true)"
+                    [ariaLabel]="'Remove tag ' + tag"
+                    (clicked)="removeTagAt(i, true)"
                   >
                     <span aria-hidden="true">×</span>
-                  </button>
+                  </ui-button>
                 </li>
               }
             </ul>
@@ -236,30 +209,66 @@
             />
           </ui-field>
         </div>
-        @if (showMore(entry.kind)) {
-          <details
-            class="detail-more"
-            [open]="moreOpen"
-            (toggle)="syncMore($event)"
-          >
-            <summary>{{ moreLabel(entry.kind) }}</summary>
-            @if (anticipatedFor(entry.kind)) {
-              <label class="check-label"
-                ><input
-                  type="checkbox"
-                  name="anticipated"
-                  [(ngModel)]="anticipated"
-                />
-                Anticipated</label
+        <div class="detail-history">
+          <div class="form-row">
+            <ui-field [label]="stateField(entry.kind)"
+              ><select uiFieldControl name="status" [(ngModel)]="status">
+                @for (choice of choices(entry.kind); track choice.value) {
+                  <option [value]="choice.value">{{ choice.label }}</option>
+                }
+              </select></ui-field
+            >
+            @if (entry.kind === "movie") {
+              <ui-field
+                label="Watched on"
+                hint="Leave this blank unless you remember the day. Saving does not invent a date."
               >
+                <input
+                  uiFieldControl
+                  type="date"
+                  name="viewedOn"
+                  [(ngModel)]="viewedOn"
+                />
+              </ui-field>
             }
-          </details>
-        }
-        <div class="button-row">
-          <label class="check-label"
-            ><input type="checkbox" name="favorite" [(ngModel)]="favorite" />
-            Favorite</label
-          >
+          </div>
+          @if (showMore(entry.kind)) {
+            <details
+              class="detail-more"
+              [open]="moreOpen"
+              (toggle)="syncMore($event)"
+            >
+              <summary>{{ moreLabel(entry.kind) }}</summary>
+              @if (anticipatedFor(entry.kind)) {
+                <label class="check-label"
+                  ><input
+                    type="checkbox"
+                    name="anticipated"
+                    [(ngModel)]="anticipated"
+                  />
+                  Anticipated</label
+                >
+              }
+            </details>
+          }
+          <div class="check-row">
+            <label class="check-label"
+              ><input type="checkbox" name="favorite" [(ngModel)]="favorite" />
+              Favorite</label
+            >
+          </div>
+        </div>
+        <div class="button-row" data-tracking-save>
+          <ui-button variant="ghost" type="button" (clicked)="cancelEdit()">Cancel</ui-button>
+          <ui-button variant="primary" type="submit" [disabled]="busy()">
+            {{ busy() ? "Saving…" : "Save changes" }}
+          </ui-button>
+          @if (canUndo) {
+            <ui-button variant="ghost" (clicked)="undoSave()">Undo</ui-button>
+          }
+          @if (dirty) {
+            <span class="muted">Unsaved changes</span>
+          }
         </div>
       </form></ui-card
     >

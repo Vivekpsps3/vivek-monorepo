@@ -1,0 +1,6029 @@
+{
+  "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+  "title": "Pixels",
+  "h1": "Pixels",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Pixels",
+    "clip": "auto",
+    "box": {
+      "w": 1200,
+      "h": 32,
+      "top": 73
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Pixels",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 73,
+        "w": 1200,
+        "h": 32,
+        "top": 73,
+        "bottom": 105
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "2026",
+      "cls": "year-toolbar__year",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "22px",
+      "weight": "650",
+      "line": "33px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 92,
+        "y": 182,
+        "w": 51,
+        "h": 33,
+        "top": 182,
+        "bottom": 215
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Thu, Oct 29, 2026",
+      "cls": "is-today",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "30px",
+      "weight": "550",
+      "line": "34px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 921,
+        "y": 306,
+        "w": 302,
+        "h": 34,
+        "top": 306,
+        "bottom": 340
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Town check-in · Synthetic habit 2",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "700",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 934,
+        "y": 731,
+        "w": 231,
+        "h": 24,
+        "top": 731,
+        "bottom": 755
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Town check-in · Synthetic habit 3",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "700",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 934,
+        "y": 877,
+        "w": 231,
+        "h": 24,
+        "top": 877,
+        "bottom": 901
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Town check-in · Synthetic habit 5",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "700",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 934,
+        "y": 1023,
+        "w": 231,
+        "h": 24,
+        "top": 1023,
+        "bottom": 1047
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Town check-in · Synthetic habit 0",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "700",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 934,
+        "y": 1169,
+        "w": 231,
+        "h": 24,
+        "top": 1169,
+        "bottom": 1193
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Learning annotations",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "18.72px",
+      "weight": "700",
+      "line": "28.08px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 921,
+        "y": 1310,
+        "w": 302,
+        "h": 28,
+        "top": 1310,
+        "bottom": 1338
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut",
+      "text": "",
+      "box": {
+        "x": 817,
+        "y": 431,
+        "w": 10,
+        "h": 11,
+        "top": 431,
+        "bottom": 442
+      },
+      "parent": {
+        "tag": "button",
+        "cls": "l2 pixel selected",
+        "text": ""
+      },
+      "prev": null,
+      "next": null
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [
+    {
+      "text": "Thursday, Jan 1, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 2, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 3, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jan 4, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jan 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jan 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jan 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jan 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jan 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jan 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jan 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jan 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jan 15, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 16, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 17, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jan 18, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jan 19, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jan 20, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jan 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jan 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jan 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jan 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jan 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jan 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jan 29, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 30, 2026, Synthetic journey 15, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 31, 2026, Synthetic journey 15, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 301,
+      "bottom": 312,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Feb 1, 2026, Synthetic journey 15, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Feb 2, 2026, Synthetic journey 15, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Feb 3, 2026, Synthetic journey 15, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Feb 4, 2026, Synthetic journey 15, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Feb 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Feb 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Feb 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Feb 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Feb 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Feb 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Feb 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Feb 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Feb 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Feb 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Feb 15, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Feb 16, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Feb 17, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Feb 18, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Feb 19, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Feb 20, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Feb 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Feb 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Feb 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Feb 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Feb 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Feb 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Feb 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Feb 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 1, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 2, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 3, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Mar 4, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Mar 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Mar 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Mar 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Mar 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Mar 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Mar 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Mar 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 15, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 16, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 17, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Mar 18, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Mar 19, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Mar 20, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Mar 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Mar 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Mar 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Mar 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Mar 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 29, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 30, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 31, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 1, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 2, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Apr 3, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Apr 4, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Apr 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Apr 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Apr 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Apr 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Apr 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Apr 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Apr 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Apr 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 15, 2026, Synthetic journey 16, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 16, 2026, Synthetic journey 16, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Apr 17, 2026, Synthetic journey 16, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Apr 18, 2026, Synthetic journey 16, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Apr 19, 2026, Synthetic journey 16, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Apr 20, 2026, Synthetic journey 16, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Apr 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Apr 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Apr 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Apr 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Apr 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Apr 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 29, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 30, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 1, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 2, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 3, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, May 4, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, May 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, May 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, May 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, May 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, May 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, May 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, May 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 15, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 16, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 17, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, May 18, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, May 19, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, May 20, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, May 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, May 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, May 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, May 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, May 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 29, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 30, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 31, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 1, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 2, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jun 3, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jun 4, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jun 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jun 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jun 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jun 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jun 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jun 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jun 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jun 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 15, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 16, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jun 17, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jun 18, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jun 19, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jun 20, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jun 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jun 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jun 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jun 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jun 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jun 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 29, 2026, Synthetic journey 17, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 30, 2026, Synthetic journey 17, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 367,
+      "bottom": 378,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 1, 2026, Synthetic journey 17, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 2, 2026, Synthetic journey 17, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 3, 2026, Synthetic journey 17, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jul 4, 2026, Synthetic journey 17, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jul 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jul 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jul 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jul 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jul 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jul 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jul 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 15, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 16, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 17, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jul 18, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jul 19, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jul 20, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jul 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jul 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jul 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jul 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jul 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 29, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 30, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 31, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 1, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 2, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 3, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Aug 4, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Aug 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Aug 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Aug 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Aug 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Aug 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Aug 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Aug 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 15, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 16, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 17, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Aug 18, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Aug 19, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Aug 20, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Aug 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Aug 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Aug 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Aug 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Aug 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 29, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 30, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 31, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 1, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 2, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Sep 3, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Sep 4, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Sep 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Sep 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Sep 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Sep 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Sep 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Sep 12, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Sep 13, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Sep 14, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 15, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 16, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Sep 17, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Sep 18, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Sep 19, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Sep 20, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Sep 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Sep 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Sep 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Sep 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Sep 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Sep 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 29, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 30, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 1, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 2, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 3, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Oct 4, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Oct 5, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Oct 6, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Oct 7, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 8, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 9, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 10, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Oct 11, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Oct 12, 2026, Synthetic overlap or planned 0, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Oct 13, 2026, Synthetic overlap or planned 0, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Oct 14, 2026, Synthetic overlap or planned 0, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 15, 2026, Synthetic overlap or planned 1, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 16, 2026, Synthetic overlap or planned 1, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 17, 2026, Synthetic overlap or planned 1, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Oct 18, 2026, Synthetic overlap or planned 1, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Oct 19, 2026, Synthetic overlap or planned 0, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Oct 20, 2026, Synthetic overlap or planned 0, level 3",
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Oct 21, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 22, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 23, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 24, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Oct 25, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Oct 26, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Oct 27, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Oct 28, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 29, 2026, level 2",
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Nov 5, 2026, Synthetic overlap or planned 2, level 1",
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Friday, Nov 6, 2026, Synthetic overlap or planned 2, level 1",
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Nov 7, 2026, Synthetic overlap or planned 2, level 1",
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Nov 8, 2026, Synthetic overlap or planned 2, level 1",
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Monday, Nov 9, 2026, Synthetic overlap or planned 2, level 1",
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "w": 25,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Nov 10, 2026, Synthetic overlap or planned 2, level 1",
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "w": 25,
+      "h": 11
+    }
+  ],
+  "filledCount": 308,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Pixels",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Previous year",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 176,
+      "bottom": 220,
+      "h": 44
+    },
+    {
+      "text": "Next year",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 176,
+      "bottom": 220,
+      "h": 44
+    },
+    {
+      "text": "View as table",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 176,
+      "bottom": 220,
+      "h": 44
+    },
+    {
+      "text": "Show day",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 176,
+      "bottom": 220,
+      "h": 44
+    },
+    {
+      "text": "Activity",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 237,
+      "bottom": 281,
+      "h": 44
+    },
+    {
+      "text": "By app",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 237,
+      "bottom": 281,
+      "h": 44
+    },
+    {
+      "text": "Thursday, Jan 1, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 2, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 3, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jan 4, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jan 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jan 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jan 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jan 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jan 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jan 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jan 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jan 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jan 15, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 16, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 17, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jan 18, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jan 19, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jan 20, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jan 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jan 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jan 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jan 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jan 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jan 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jan 29, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jan 30, 2026, Synthetic journey 15, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jan 31, 2026, Synthetic journey 15, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 301,
+      "bottom": 312,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Feb 1, 2026, Synthetic journey 15, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Monday, Feb 2, 2026, Synthetic journey 15, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Feb 3, 2026, Synthetic journey 15, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Feb 4, 2026, Synthetic journey 15, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Feb 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Friday, Feb 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Feb 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Feb 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Monday, Feb 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Feb 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Feb 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Feb 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Friday, Feb 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Feb 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Feb 15, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Monday, Feb 16, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Feb 17, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Feb 18, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Feb 19, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Friday, Feb 20, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Feb 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Feb 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Monday, Feb 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Feb 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Feb 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Feb 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Friday, Feb 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Feb 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 314,
+      "bottom": 325,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 1, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 2, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 3, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Mar 4, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Mar 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Friday, Mar 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Mar 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Mar 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Mar 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Friday, Mar 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Mar 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 15, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 16, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 17, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Mar 18, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Mar 19, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Friday, Mar 20, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Mar 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Mar 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Mar 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Friday, Mar 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Mar 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Mar 29, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Monday, Mar 30, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Mar 31, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 327,
+      "bottom": 339,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 1, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 2, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Friday, Apr 3, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Apr 4, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Apr 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Monday, Apr 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Apr 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Friday, Apr 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Apr 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Apr 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Monday, Apr 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Apr 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 15, 2026, Synthetic journey 16, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 16, 2026, Synthetic journey 16, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Friday, Apr 17, 2026, Synthetic journey 16, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Apr 18, 2026, Synthetic journey 16, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Apr 19, 2026, Synthetic journey 16, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Monday, Apr 20, 2026, Synthetic journey 16, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Apr 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Friday, Apr 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Apr 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Apr 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Monday, Apr 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Apr 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Apr 29, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Apr 30, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 341,
+      "bottom": 352,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 1, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 2, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 3, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Monday, May 4, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, May 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, May 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Thursday, May 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Monday, May 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, May 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, May 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Thursday, May 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 15, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 16, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 17, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Monday, May 18, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, May 19, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, May 20, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Thursday, May 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Monday, May 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, May 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, May 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Thursday, May 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Friday, May 29, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Saturday, May 30, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Sunday, May 31, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 354,
+      "bottom": 365,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 1, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 2, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jun 3, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jun 4, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jun 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jun 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jun 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jun 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jun 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jun 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jun 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jun 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 15, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 16, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jun 17, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jun 18, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jun 19, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jun 20, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jun 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jun 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jun 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jun 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jun 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jun 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jun 29, 2026, Synthetic journey 17, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jun 30, 2026, Synthetic journey 17, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 367,
+      "bottom": 378,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 1, 2026, Synthetic journey 17, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 2, 2026, Synthetic journey 17, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 3, 2026, Synthetic journey 17, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jul 4, 2026, Synthetic journey 17, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jul 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jul 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jul 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jul 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jul 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jul 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jul 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 15, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 16, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 17, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jul 18, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jul 19, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jul 20, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jul 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Jul 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Jul 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Monday, Jul 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Jul 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Jul 29, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Jul 30, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Friday, Jul 31, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 380,
+      "bottom": 391,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 1, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 2, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 3, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Aug 4, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Aug 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Aug 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Friday, Aug 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Aug 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Aug 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Aug 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Friday, Aug 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 15, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 16, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 17, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Aug 18, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Aug 19, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Aug 20, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Friday, Aug 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Aug 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Aug 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Aug 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Friday, Aug 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Aug 29, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Aug 30, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Monday, Aug 31, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 393,
+      "bottom": 405,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 1, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 2, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Sep 3, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Friday, Sep 4, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Sep 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Sep 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Monday, Sep 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Sep 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Friday, Sep 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Sep 12, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Sep 13, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Monday, Sep 14, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 15, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 16, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Sep 17, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Friday, Sep 18, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Sep 19, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Sep 20, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Monday, Sep 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Sep 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Friday, Sep 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Sep 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Sep 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Monday, Sep 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Sep 29, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Sep 30, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 407,
+      "bottom": 418,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 1, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 2, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 3, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Oct 4, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Monday, Oct 5, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Oct 6, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Oct 7, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 8, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 9, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 10, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Oct 11, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Monday, Oct 12, 2026, Synthetic overlap or planned 0, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Oct 13, 2026, Synthetic overlap or planned 0, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Oct 14, 2026, Synthetic overlap or planned 0, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 15, 2026, Synthetic overlap or planned 1, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 16, 2026, Synthetic overlap or planned 1, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 17, 2026, Synthetic overlap or planned 1, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Oct 18, 2026, Synthetic overlap or planned 1, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Monday, Oct 19, 2026, Synthetic overlap or planned 0, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Oct 20, 2026, Synthetic overlap or planned 0, level 3",
+      "filled": true,
+      "bg": "rgb(20, 101, 96)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Oct 21, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 22, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 23, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 24, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Oct 25, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Monday, Oct 26, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Oct 27, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Oct 28, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Oct 29, 2026, level 2",
+      "filled": true,
+      "bg": "rgb(47, 128, 122)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Friday, Oct 30, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Oct 31, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 420,
+      "bottom": 431,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Nov 1, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Monday, Nov 2, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Nov 3, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Nov 4, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Nov 5, 2026, Synthetic overlap or planned 2, level 1",
+      "filled": true,
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Friday, Nov 6, 2026, Synthetic overlap or planned 2, level 1",
+      "filled": true,
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Nov 7, 2026, Synthetic overlap or planned 2, level 1",
+      "filled": true,
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Nov 8, 2026, Synthetic overlap or planned 2, level 1",
+      "filled": true,
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Monday, Nov 9, 2026, Synthetic overlap or planned 2, level 1",
+      "filled": true,
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Nov 10, 2026, Synthetic overlap or planned 2, level 1",
+      "filled": true,
+      "bg": "rgb(95, 158, 152)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Nov 11, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Nov 12, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Friday, Nov 13, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Nov 14, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Nov 15, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Monday, Nov 16, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Nov 17, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Nov 18, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Nov 19, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Friday, Nov 20, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Nov 21, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Nov 22, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Monday, Nov 23, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Nov 24, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Nov 25, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Nov 26, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Friday, Nov 27, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Nov 28, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Nov 29, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Monday, Nov 30, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 433,
+      "bottom": 444,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Dec 1, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Dec 2, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Dec 3, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Friday, Dec 4, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Dec 5, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Dec 6, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Monday, Dec 7, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Dec 8, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Dec 9, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Dec 10, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Friday, Dec 11, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Dec 12, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Dec 13, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Monday, Dec 14, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Dec 15, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Dec 16, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Dec 17, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Friday, Dec 18, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Dec 19, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Dec 20, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Monday, Dec 21, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Dec 22, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Dec 23, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Dec 24, 2026",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Friday, Dec 25, 2026, today",
+      "filled": false,
+      "bg": "rgb(213, 235, 227)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Saturday, Dec 26, 2026, future",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Sunday, Dec 27, 2026, future",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Monday, Dec 28, 2026, future",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Tuesday, Dec 29, 2026, future",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Wednesday, Dec 30, 2026, future",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Thursday, Dec 31, 2026, future",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 446,
+      "bottom": 457,
+      "h": 11
+    },
+    {
+      "text": "Close",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 352,
+      "bottom": 396,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [
+    {
+      "text": "Open Town check-in · Synthetic habit 2",
+      "tag": "a",
+      "x": 934,
+      "y": 795,
+      "w": 138,
+      "h": 44,
+      "top": 795,
+      "bottom": 839,
+      "left": 934,
+      "right": 1072
+    }
+  ],
+  "clippedX": [],
+  "clippedRows": [
+    {
+      "tag": "article",
+      "cls": "fact",
+      "text": "Town check-in · Synthetic habit 2Checked in 2026-10-29Open Town check-in",
+      "top": 718,
+      "bottom": 852,
+      "left": 921,
+      "right": 1223,
+      "h": 134,
+      "w": 302
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Open Town check-in",
+      "top": 795,
+      "bottom": 839,
+      "left": 934,
+      "right": 1072,
+      "h": 44,
+      "w": 138
+    },
+    {
+      "tag": "li",
+      "cls": "pixels-legend__ramp",
+      "text": "LessMore",
+      "top": 793,
+      "bottom": 814,
+      "left": 40,
+      "right": 213,
+      "h": 21,
+      "w": 173
+    },
+    {
+      "tag": "li",
+      "cls": "",
+      "text": "Trip day",
+      "top": 793,
+      "bottom": 814,
+      "left": 229,
+      "right": 298,
+      "h": 21,
+      "w": 69
+    },
+    {
+      "tag": "li",
+      "cls": "",
+      "text": "Planned trip",
+      "top": 793,
+      "bottom": 814,
+      "left": 314,
+      "right": 408,
+      "h": 21,
+      "w": 94
+    },
+    {
+      "tag": "li",
+      "cls": "",
+      "text": "Future",
+      "top": 793,
+      "bottom": 814,
+      "left": 424,
+      "right": 484,
+      "h": 21,
+      "w": 60
+    }
+  ],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "is-current",
+      "text": "Year",
+      "box": {
+        "top": 113,
+        "bottom": 159,
+        "left": 116,
+        "right": 188,
+        "w": 72,
+        "h": 46
+      }
+    },
+    {
+      "tag": "button",
+      "cls": "l2 pixel selected",
+      "text": "",
+      "box": {
+        "top": 420,
+        "bottom": 431,
+        "left": 810,
+        "right": 835,
+        "w": 25,
+        "h": 11
+      }
+    },
+    {
+      "tag": "button",
+      "cls": "pixel today",
+      "text": "",
+      "box": {
+        "top": 446,
+        "bottom": 457,
+        "left": 703,
+        "right": 728,
+        "w": 25,
+        "h": 11
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Hub",
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "w": 52,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Health",
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Finance",
+      "top": 6,
+      "bottom": 50,
+      "left": 216,
+      "right": 293,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel",
+      "top": 6,
+      "bottom": 50,
+      "left": 293,
+      "right": 357,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Media",
+      "top": 6,
+      "bottom": 50,
+      "left": 357,
+      "right": 422,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Town",
+      "top": 6,
+      "bottom": 50,
+      "left": 422,
+      "right": 482,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pixels",
+      "top": 6,
+      "bottom": 50,
+      "left": 482,
+      "right": 545,
+      "w": 63,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Garage",
+      "top": 6,
+      "bottom": 50,
+      "left": 545,
+      "right": 616,
+      "w": 71,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Settings",
+      "top": 6,
+      "bottom": 50,
+      "left": 616,
+      "right": 694,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Day",
+      "top": 113,
+      "bottom": 159,
+      "left": 40,
+      "right": 112,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Year",
+      "top": 113,
+      "bottom": 159,
+      "left": 116,
+      "right": 188,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Life",
+      "top": 113,
+      "bottom": 159,
+      "left": 192,
+      "right": 264,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Photos",
+      "top": 113,
+      "bottom": 159,
+      "left": 268,
+      "right": 340,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Birthday",
+      "top": 113,
+      "bottom": 159,
+      "left": 1161,
+      "right": 1240,
+      "w": 79,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 964
+  },
+  "qty": [],
+  "mastheadText": "V Hub Health Finance Travel Media Town Pixels Garage Settings Year Add Lock synthetic",
+  "lockInfo": {
+    "display": "flex",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 66,
+      "h": 44,
+      "top": 6
+    }
+  },
+  "yearGridBox": {
+    "w": 826,
+    "h": 156,
+    "top": 301,
+    "bottom": 457
+  },
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 18,
+    "bottom": 38
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [
+    {
+      "bg": "rgba(0, 0, 0, 0)",
+      "cls": "pixels"
+    },
+    {
+      "bg": "rgba(0, 0, 0, 0)",
+      "cls": "pixels-tabs"
+    },
+    {
+      "bg": "rgb(47, 128, 122)",
+      "cls": "l2 pixel"
+    },
+    {
+      "bg": "rgb(47, 128, 122)",
+      "cls": "l2 pixel"
+    }
+  ],
+  "covers": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

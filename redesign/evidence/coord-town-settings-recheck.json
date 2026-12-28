@@ -1,0 +1,39 @@
+{
+  "town": {
+    "dock": 787,
+    "sheared": [
+      {
+        "text": "ClinicHealth locked",
+        "y": 779,
+        "bottom": 823,
+        "h": 44
+      },
+      {
+        "text": "ClinicHealth locked",
+        "y": 779,
+        "bottom": 823,
+        "h": 44
+      },
+      {
+        "text": "GymHealth locked",
+        "y": 779,
+        "bottom": 823,
+        "h": 44
+      },
+      {
+        "text": "GymHealth locked",
+        "y": 779,
+        "bottom": 823,
+        "h": 44
+      }
+    ]
+  },
+  "settings": {
+    "dock": 787,
+    "sheared": []
+  },
+  "media": {
+    "dock": 787,
+    "sheared": []
+  }
+}

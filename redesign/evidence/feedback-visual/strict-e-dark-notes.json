@@ -1,0 +1,205 @@
+{
+  "dark": [
+    {
+      "name": "login-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Sign in",
+      "url": "http://127.0.0.1:4210/auth/login",
+      "cutCount": 0
+    },
+    {
+      "name": "login-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Sign in",
+      "url": "http://127.0.0.1:4210/auth/login",
+      "cutCount": 0
+    },
+    {
+      "name": "hub-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Thursday, October 29",
+      "url": "http://127.0.0.1:4210/hub",
+      "cutCount": 1
+    },
+    {
+      "name": "finance-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Home",
+      "url": "http://127.0.0.1:4210/finance",
+      "cutCount": 1
+    },
+    {
+      "name": "media-now-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Now",
+      "url": "http://127.0.0.1:4210/media",
+      "cutCount": 0
+    },
+    {
+      "name": "media-library-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Library",
+      "url": "http://127.0.0.1:4210/media/library",
+      "cutCount": 1
+    },
+    {
+      "name": "media-detail-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Synthetic book 179",
+      "url": "http://127.0.0.1:4210/media/item/180",
+      "cutCount": 1
+    },
+    {
+      "name": "town-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Terraria-on-Sea",
+      "url": "http://127.0.0.1:4210/town",
+      "cutCount": 0
+    },
+    {
+      "name": "pixels-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Pixels",
+      "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+      "cutCount": 1
+    },
+    {
+      "name": "garage-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Garage",
+      "url": "http://127.0.0.1:4210/garage",
+      "cutCount": 1
+    },
+    {
+      "name": "settings-1280-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Settings",
+      "url": "http://127.0.0.1:4210/settings",
+      "cutCount": 0
+    },
+    {
+      "name": "hub-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Thursday, October 29",
+      "url": "http://127.0.0.1:4210/hub",
+      "cutCount": 1
+    },
+    {
+      "name": "finance-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Home",
+      "url": "http://127.0.0.1:4210/finance",
+      "cutCount": 1
+    },
+    {
+      "name": "media-now-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Now",
+      "url": "http://127.0.0.1:4210/media",
+      "cutCount": 0
+    },
+    {
+      "name": "media-library-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Library",
+      "url": "http://127.0.0.1:4210/media/library",
+      "cutCount": 1
+    },
+    {
+      "name": "media-detail-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Synthetic book 179",
+      "url": "http://127.0.0.1:4210/media/item/180",
+      "cutCount": 1
+    },
+    {
+      "name": "town-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Terraria-on-Sea",
+      "url": "http://127.0.0.1:4210/town",
+      "cutCount": 0
+    },
+    {
+      "name": "pixels-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Pixels",
+      "url": "http://127.0.0.1:4210/pixels?year=2026&day=2026-10-29",
+      "cutCount": 1
+    },
+    {
+      "name": "garage-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Garage",
+      "url": "http://127.0.0.1:4210/garage",
+      "cutCount": 1
+    },
+    {
+      "name": "settings-390-dark",
+      "theme": "dark",
+      "choice": "dark",
+      "ground": "rgb(16, 25, 31)",
+      "stored": "dark",
+      "h1": "Settings",
+      "url": "http://127.0.0.1:4210/settings",
+      "cutCount": 0
+    }
+  ],
+  "themeChecks": []
+}

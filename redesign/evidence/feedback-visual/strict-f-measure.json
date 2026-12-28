@@ -1,0 +1,123 @@
+{
+  "garage": {
+    "url": "http://127.0.0.1:4210/garage",
+    "dockTop": 787,
+    "rows": [
+      {
+        "text": "Strict F wagon Miles · USD · UTC · Tire rotation",
+        "top": 224,
+        "bottom": 289,
+        "painted": true,
+        "hit": "Strict F wagon"
+      }
+    ],
+    "text": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict F wagon\nMiles · USD · UTC · Tire rotation\nupcoming\nStrict F hatch\nKilometres · CAD · UTC · Inspection\n\nChoose a vehicle.\n\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "plan": {
+    "helper": [
+      {
+        "text": "Weekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.",
+        "top": 742,
+        "bottom": 784
+      }
+    ],
+    "weekdays": [
+      {
+        "text": "Select weekdays",
+        "top": 796,
+        "bottom": 840
+      }
+    ],
+    "clear": [
+      {
+        "text": "Clear PTO",
+        "top": 796,
+        "bottom": 840
+      }
+    ],
+    "timeOff": [
+      {
+        "text": "Time off",
+        "top": 669,
+        "bottom": 693
+      }
+    ]
+  },
+  "town": [
+    {
+      "label": "Music bar",
+      "top": 561,
+      "bottom": 606
+    },
+    {
+      "label": "Arcade",
+      "top": 561,
+      "bottom": 606
+    },
+    {
+      "label": "Clinic",
+      "top": 608,
+      "bottom": 653
+    },
+    {
+      "label": "Gym",
+      "top": 608,
+      "bottom": 653
+    },
+    {
+      "label": "Synthetic habit 4",
+      "top": 469,
+      "bottom": 543
+    },
+    {
+      "label": "Synthetic habit 5",
+      "top": 543,
+      "bottom": 617
+    }
+  ],
+  "hub": {
+    "dockTop": 787,
+    "plan": [
+      {
+        "text": "Plan a trip",
+        "top": 0,
+        "bottom": 0
+      },
+      {
+        "text": "Plan a trip",
+        "top": 693,
+        "bottom": 737
+      }
+    ],
+    "free": [
+      {
+        "text": "Nothing scheduled through Saturday",
+        "top": 753,
+        "bottom": 785
+      }
+    ]
+  },
+  "travel": {
+    "showAll": {
+      "text": "Show all 21 past trips",
+      "top": 580,
+      "bottom": 624
+    },
+    "cut": {
+      "top": 248,
+      "w": 10,
+      "h": 11
+    }
+  },
+  "detail": {
+    "save": {
+      "top": 1189,
+      "bottom": 1233
+    },
+    "tags": {
+      "top": 772,
+      "bottom": 792
+    }
+  },
+  "garageText": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict F wagon\nMiles · USD · UTC · Tire rotation\nupcoming\nStrict F hatch\nKilometres · CAD · UTC · Inspection\n\nChoose a vehicle.\n\nHub\nApps\nAdd\nFind\nSections"
+}

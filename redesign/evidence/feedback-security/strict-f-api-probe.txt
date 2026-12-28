@@ -1,0 +1,361 @@
+=== unauthenticated private APIs 2026-12-28T01:31:30Z ===
+----- GET http://127.0.0.1:8000/api/auth/me -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:4210/api/auth/me -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:8000/api/vault/status -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:4210/api/vault/status -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:8000/api/vault/records?collection=garage_books -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:8000/api/vault/records?collection=accounts -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:8000/api/vault/records?collection=health_stats -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:8000/api/vault/recovery-snapshot -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:4210/api/vault/records?collection=garage_books -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:8000/api/auth/passwordless/credentials -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:4210/api/auth/passwordless/credentials -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:8000/api/search?q=Savings -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"q":"Savings","results":[],"truncated":false}
+[len=46]
+
+----- GET http://127.0.0.1:4210/api/search?q=Savings -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"q":"Savings","results":[],"truncated":false}
+[len=46]
+
+----- GET http://127.0.0.1:8000/api/search?q=gar_ -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"q":"gar_","results":[],"truncated":false}
+[len=43]
+
+----- GET http://127.0.0.1:8000/api/town -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"town":{"name":"Terraria-on-Sea","founded_on":"2023-01-01","today":"2026-10-29","tz":"UTC","xp":56990,"level":10,"level_xp_start":5000,"next_level_xp":null},"buildings":{"library":{"xp":70,"level":2,"stage":2,"level_xp_start":50,"next_level_xp":150,"today_xp":0,"today_cap":10,"source":"ok"},"inn":{"xp":0,"level":1,"stage":1,"level_xp_start":0,"next_level_xp":50,"today_xp":0,"today_cap":15,"source":"ok"}},"lots":[{"slot":0,"unlock_level":1,"state":"occupied","habit_id":1},{"slot":1,"unlock_level":1,"state":"occupied","habit_id":2},{"slot":2,"unlock_level":3,"state":"occupied","habit_id":3},{"slot":3,"unlock_level":5,"state":"occupied","habit_id":4},{"slot":4,"unlock_level":7,"state":"occupied","habit_id":5},{"slot":5,"unlock_level":9,"state":"occupied","habit_id":6}],"habits":[{"id":1,"nam
+[len=4120]
+
+----- GET http://127.0.0.1:4210/api/town -----
+HTTP/1.1 200 OK
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"town":{"name":"Terraria-on-Sea","founded_on":"2023-01-01","today":"2026-10-29","tz":"UTC","xp":56990,"level":10,"level_xp_start":5000,"next_level_xp":null},"buildings":{"library":{"xp":70,"level":2,"stage":2,"level_xp_start":50,"next_level_xp":150,"today_xp":0,"today_cap":10,"source":"ok"},"inn":{"xp":0,"level":1,"stage":1,"level_xp_start":0,"next_level_xp":50,"today_xp":0,"today_cap":15,"source":"ok"}},"lots":[{"slot":0,"unlock_level":1,"state":"occupied","habit_id":1},{"slot":1,"unlock_level":1,"state":"occupied","habit_id":2},{"slot":2,"unlock_level":3,"state":"occupied","habit_id":3},{"slot":3,"unlock_level":5,"state":"occupied","habit_id":4},{"slot":4,"unlock_level":7,"state":"occupied","habit_id":5},{"slot":5,"unlock_level":9,"state":"occupied","habit_id":6}],"habits":[{"id":1,"nam
+[len=4120]
+
+----- GET http://127.0.0.1:8000/api/travel/trips -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET http://127.0.0.1:8000/api/media/library -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET http://127.0.0.1:8000/api/pixels -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+
+----- GET http://127.0.0.1:8000/api/hub -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET http://127.0.0.1:8000/api/calendar -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET http://127.0.0.1:8000/api/finance/accounts -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET http://127.0.0.1:8000/api/auth/sessions -----
+HTTP/1.1 404 Not Found
+cache-control: no-store, private
+content-type: application/json
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Not found"}
+[len=22]
+
+----- GET http://127.0.0.1:8000/api/admin/users -----
+HTTP/1.1 401 Unauthorized
+content-type: application/json
+cache-control: no-store, private
+content-security-policy: default-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'none'; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; manifest-src 'none'; worker-src 'none'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; report-uri /csp-report; report-to csp-endpoint
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+permissions-policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), usb=(), browsing-topics=()
+BODY:
+{"detail":"Login required"}
+[len=27]
+

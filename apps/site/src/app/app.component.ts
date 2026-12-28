@@ -4,12 +4,12 @@ import { Meta } from '@angular/platform-browser';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import { bindSystemTheme, readThemeChoice, setThemePreference, type ThemeChoice } from '@vivek/ui';
+import { bindSystemTheme, readThemeChoice, setThemePreference, UiButtonComponent, type ThemeChoice } from '@vivek/ui';
 
 @Component({
   selector: 'site-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, UiButtonComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css'],
 })

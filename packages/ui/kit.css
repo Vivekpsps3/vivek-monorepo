@@ -1,8 +1,10 @@
+@import "./fonts.css";
 @import "./tokens.css";
+@import "./motion.css";
+@import "./layout.css";
 
 .vivek-nav {
   background: var(--navbar-bg);
-  backdrop-filter: blur(var(--backdrop-blur)) saturate(1.35);
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
@@ -33,12 +35,18 @@
 }
 .vivek-nav__tabs a,
 .vivek-nav__ext {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text-secondary);
   text-decoration: none;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   font-weight: 600;
+  transition:
+    color var(--motion-hover) var(--ease-settle),
+    background-color var(--motion-hover) var(--ease-settle);
 }
 .vivek-nav__tabs a.on,
 .vivek-nav__tabs a:hover,
@@ -66,11 +74,33 @@
   border: 0;
   background: transparent;
   color: var(--text-secondary);
+  min-width: 44px;
+  min-height: 44px;
   padding: var(--space-1) var(--space-3);
   font: inherit;
   font-size: var(--text-xs);
   font-weight: 650;
   cursor: pointer;
+  transition:
+    color var(--motion-hover) var(--ease-settle),
+    background-color var(--motion-hover) var(--ease-settle),
+    transform var(--motion-fast) var(--ease-settle);
+}
+
+.vivek-nav__theme button:hover {
+  background: var(--selection);
+  color: var(--text);
+}
+
+.vivek-nav__theme button:active {
+  transform: translateY(1px);
+}
+
+.vivek-nav__theme button:focus-visible,
+.vivek-nav__tabs a:focus-visible,
+.vivek-nav__ext:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 .vivek-nav__theme button.on {
   background: var(--surface-2);
@@ -81,6 +111,7 @@
   display: inline-flex;
   align-items: center;
   width: auto;
+  min-width: 44px;
   min-height: 44px;
   color: var(--text-secondary);
   text-decoration: none;
@@ -114,4 +145,22 @@ label:has(> input[type="radio"]) {
     display: inline-flex;
     align-items: center;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivek-nav__tabs a,
+  .vivek-nav__ext,
+  .vivek-nav__theme button,
+  .vivek-nav__theme button:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+html[data-motion="reduce"] .vivek-nav__tabs a,
+html[data-motion="reduce"] .vivek-nav__ext,
+html[data-motion="reduce"] .vivek-nav__theme button,
+html[data-motion="reduce"] .vivek-nav__theme button:active {
+  transition: none;
+  transform: none;
 }

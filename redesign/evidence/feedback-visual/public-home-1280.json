@@ -1,0 +1,186 @@
+{
+  "url": "http://127.0.0.1:4210/",
+  "title": "Vivek Panchagnula · Software, infrastructure, and AI",
+  "h1": "Vivek Panchagnula",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "56px",
+    "weight": "600",
+    "line": "56px",
+    "text": "Vivek Panchagnula"
+  },
+  "text": "Skip to main content\nVivek\nHome\nWork\nAbout\nWorkspace\nDemo\nSystem\nLight\nDark\n\nSoftware Engineer · SpaceX · Aug 2025–Present\n\nVivek Panchagnula\n\nSoftware, infrastructure, and AI.\n\nEmail\nGitHub\n(opens in a new tab)\nLinkedIn\n(opens in a new tab)\nAbout\nThe Signal House\n\nFictional cutaway of two mechanical dispatch stations. Not an employer system, and not a live session.\n\nArrow keys step the demonstration. Home resets it.\n\n·\n·\n·\n·\nWest bank\nQueue\nEast bank\n\nBoth stations ready. This demonstration is fictional.\n\nSend dispatch\nInterrupt East\nSwitch banks\nPrevious\nNext\nReset\nDispatch\n—\nWheel\n00\nWest semaphore\nReady\nEast semaphore\nReady\nActive bank\nWest\nSurviving queue\n· · · ·\n00\nBoth stations ready. This demonstration is fictional.\nSelected work\nAll work\n→\n\n01\n\nSpaceX · Infrastructure\n\nMulti-region operations infrastructure\n\nLed a multi-region Kubernetes migration supporting production users and global operations.\n\nExplore\n→\n\n02\n\nSpaceX · AI tools\n\nCode review and operations support\n\nBuilt AI code review and operator-reviewed triage tools.\n\nExplore\n→\n\n03\n\nExxonMobil · Applied machine learning\n\nMay–Aug 2025\n\nIterative retrieval and analytics\n\nBuilt retrieval and analytics over 1M+ internal records; later adopted in production.\n\nExplore\n→",
+  "cutCount": 1,
+  "cuts": [
+    {
+      "box": {
+        "x": 40,
+        "y": 274,
+        "w": 72,
+        "h": 16,
+        "top": 274,
+        "bottom": 290,
+        "left": 40,
+        "right": 112
+      },
+      "html": "<span aria-hidden=\"true\" class=\"soundings-cut\"><svg viewBox=\"0 0 72 16\" width=\"72\" height=\"16\" focusable=\"false\"><path d=\"M0 4h26l5 5 5-5h36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"></path>"
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "toasts": [
+    {
+      "text": "Both stations ready. This demonstration is fictional.",
+      "box": {
+        "x": 551,
+        "y": 78,
+        "w": 1,
+        "h": 1,
+        "top": 78,
+        "bottom": 79,
+        "left": 551,
+        "right": 552
+      }
+    },
+    {
+      "text": "",
+      "box": {
+        "x": 856,
+        "y": 72,
+        "w": 400,
+        "h": 8,
+        "top": 72,
+        "bottom": 80,
+        "left": 856,
+        "right": 1256
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Explore\n→",
+      "box": {
+        "x": 446,
+        "y": 779,
+        "w": 61,
+        "h": 44,
+        "top": 779,
+        "bottom": 823,
+        "left": 446,
+        "right": 507
+      }
+    }
+  ],
+  "dockCovered": [],
+  "toastCovered": [],
+  "vermilionHits": [
+    {
+      "tag": "rect",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 69,
+        "y": 286,
+        "w": 2,
+        "h": 2,
+        "top": 286,
+        "bottom": 288,
+        "left": 69,
+        "right": 71
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 1069,
+        "y": 189,
+        "w": 42,
+        "h": 10,
+        "top": 189,
+        "bottom": 199,
+        "left": 1069,
+        "right": 1111
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 1151,
+        "y": 254,
+        "w": 25,
+        "h": 8,
+        "top": 254,
+        "bottom": 262,
+        "left": 1151,
+        "right": 1176
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 626,
+        "y": 228,
+        "w": 30,
+        "h": 16,
+        "top": 228,
+        "bottom": 244,
+        "left": 626,
+        "right": 656
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 648,
+        "y": 236,
+        "w": 16,
+        "h": 16,
+        "top": 236,
+        "bottom": 252,
+        "left": 648,
+        "right": 664
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 1134,
+        "y": 212,
+        "w": 30,
+        "h": 16,
+        "top": 212,
+        "bottom": 228,
+        "left": 1134,
+        "right": 1164
+      }
+    },
+    {
+      "tag": "path",
+      "cls": "[object SVGAnimatedString]",
+      "text": "",
+      "box": {
+        "x": 1126,
+        "y": 204,
+        "w": 16,
+        "h": 16,
+        "top": 204,
+        "bottom": 219,
+        "left": 1126,
+        "right": 1142
+      }
+    }
+  ],
+  "overflowX": false,
+  "vw": 1280,
+  "vh": 800
+}

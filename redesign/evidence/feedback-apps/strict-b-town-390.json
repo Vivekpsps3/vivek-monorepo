@@ -1,0 +1,160 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 1628,
+  "overflowX": false,
+  "h1": {
+    "text": "Terraria-on-Sea",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": {
+    "top": 1155,
+    "bottom": 1380,
+    "h": 225,
+    "label": "More in Town"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Town",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "today-toggle",
+      "text": "Today",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 53,
+  "uiBtnCount": 53,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "",
+      "text": "Terraria-on-Sea",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Today",
+      "font": "Source Sans 3",
+      "size": "24px",
+      "weight": "700",
+      "line": "36px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Town",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px"
+    }
+  ],
+  "emptyFields": [],
+  "lastRows": [
+    {
+      "tag": "li",
+      "text": "Synthetic habit 4Lv 5 · 4-day streak",
+      "y": 841,
+      "bottom": 887,
+      "h": 46,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    },
+    {
+      "tag": "ui-button",
+      "text": "Synthetic habit 4Lv 5 · 4-day streak",
+      "y": 841,
+      "bottom": 887,
+      "h": 46,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    },
+    {
+      "tag": "button",
+      "text": "Synthetic habit 4Lv 5 · 4-day streak",
+      "y": 841,
+      "bottom": 887,
+      "h": 46,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    },
+    {
+      "tag": "li",
+      "text": "Synthetic habit 5Lv 5 · 3-day streak",
+      "y": 841,
+      "bottom": 887,
+      "h": 46,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    },
+    {
+      "tag": "ui-button",
+      "text": "Synthetic habit 5Lv 5 · 3-day streak",
+      "y": 841,
+      "bottom": 887,
+      "h": 46,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    },
+    {
+      "tag": "button",
+      "text": "Synthetic habit 5Lv 5 · 3-day streak",
+      "y": 841,
+      "bottom": 887,
+      "h": 46,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    }
+  ],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections"
+}

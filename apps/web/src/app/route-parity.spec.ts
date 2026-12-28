@@ -6,6 +6,7 @@ import { routes as siteRoutes } from '../../../site/src/public-api';
 import { routes as travelRoutes } from '../../../travel/frontend/src/public-api';
 import routeExamples from '../../route-examples.json';
 import routeManifest from '../../routes.json';
+import { GARAGE_ROUTES } from './garage/garage.routes';
 import { PIXELS_ROUTES } from './pixels/pixels.routes';
 import { PrivateLayoutComponent } from './private-layout.component';
 import { routes } from './routes';
@@ -125,6 +126,7 @@ describe('route parity', () => {
         walk(stitch(route.children, {
           settings: SETTINGS_ROUTES,
           pixels: PIXELS_ROUTES,
+          garage: GARAGE_ROUTES,
           finance: financeRoutes,
           travel: travelRoutes,
           media: mediaRoutes,

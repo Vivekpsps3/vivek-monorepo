@@ -13,7 +13,7 @@ test('activity keeps Finance unlocked', async ({ page }) => {
   const vault = await syntheticVault(page);
   await vault.open('/have');
   await page.clock.fastForward('10:00');
-  await page.mouse.move(40, 40);
+  await page.mouse.move(200, 240);
   await page.mouse.down();
   await page.mouse.up();
   await page.clock.fastForward('10:00');

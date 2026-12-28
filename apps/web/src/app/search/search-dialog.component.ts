@@ -237,7 +237,10 @@ export class SearchDialogComponent implements AfterViewChecked {
       this.status.set('idle');
       void this.loadRecents();
     }
-    queueMicrotask(() => this.applyComboboxAttrs());
+    queueMicrotask(() => {
+      this.applyComboboxAttrs();
+      this.searchInput()?.focus();
+    });
   }
 
   onQueryChange(value: string): void {
@@ -409,21 +412,16 @@ export class SearchDialogComponent implements AfterViewChecked {
     };
   }
 
-  /** Drop finance names immediately. A search still in flight cannot publish them. */
+  /** Drop finance names and the typed query immediately. Search stays open. */
   private onVaultLock(): void {
     if (this.ownerId === null || this.status() === 'expired' || this.financeStatus() === 'locked') return;
-    const selectedFinance = this.activeOption()?.group === 'Finance';
-    const q = this.query().trim();
     this.observedLock = true;
     this.cancelPendingSearch();
-    this.results.update(options => options.filter(option => option.ref?.app !== 'finance'));
-    if (q.length >= 2) {
-      const locked = this.lockedFinanceOption();
-      this.financeStatus.set('locked');
-      this.results.update(options => [...options, locked]);
-      if (selectedFinance) this.activeKey.set(locked.key);
-      if (this.status() === 'loading') void this.loadServerResults(q, this.generation);
-    }
+    this.query.set('');
+    this.financeStatus.set('locked');
+    const locked = this.lockedFinanceOption();
+    this.results.set([locked]);
+    this.activeKey.set(locked.key);
     this.applyComboboxAttrs();
   }
 
@@ -510,6 +508,7 @@ export class SearchDialogComponent implements AfterViewChecked {
   private applyComboboxAttrs(): void {
     const input = this.searchInput();
     if (!input) return;
+    input.setAttribute('data-dialog-initial-focus', '');
     input.setAttribute('role', 'combobox');
     const active = this.activeOption();
     input.setAttribute('aria-expanded', active ? 'true' : 'false');

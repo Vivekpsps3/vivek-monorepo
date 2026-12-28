@@ -6,7 +6,7 @@ Use the root workflow in [Development](DEVELOPMENT.md). There is one service and
 
 ## Trips and forms
 
-A trip spans departure through return, inclusive. Plan a trip offers Flight/date, Calendar booking, or Manual, and opens only that form. A terminal booking that already accepted a flight opens Manual with that leg and an empty return. Add destination changes on the first date at the next city; keep one optional trip-name editor. Every destination needs a name. Reversed dates cannot save. Same-day and one-night trips have explicit wording.
+A trip spans departure through return, inclusive. Plan a trip offers Flight/date, Calendar booking, or Manual, opens on Manual, and keeps destination and dates ready to type. Choosing another start still opens only that form. A terminal booking that already accepted a flight opens Manual with that leg and an empty return. Add destination changes on the first date at the next city; keep one optional trip-name editor. Every destination needs a name. Reversed dates cannot save. Same-day and one-night trips have explicit wording.
 
 Save draft on Plan a trip stores one confirmed outbound leg when the return is still unknown. The draft keeps the departure date, that leg, and a return date or destination city only when those fields were typed. An arrival time does not become the return date, and the draft does not create a PTO charge. Saving a complete trip still requires the return date and still allocates PTO. A failed or late draft save leaves the current form in place. Signing out clears the private in-memory draft.
 
@@ -20,9 +20,9 @@ Trip detail reads transport, lodging, activities, parking, notes, and reminders 
 
 Costs on transport, plan and parking rows roll up automatically. Extra budget lines represent other costs. Totals stay separate by currency. A booked cost can be linked, in this session, to one posted Finance transaction already tagged to the trip. The counted-once amount is that payment once. Locking Finance or deleting the transaction clears the private spend and leaves the Travel cost. Linking does not write a Finance record. Parking records whether it is necessary and booked. Home lists open reminders, needed unbooked parking and PTO overlaps.
 
-Trips keeps Plan a trip available with or without a leave policy. A past-only list leads with recent history. An unconfigured time-off link follows the trips.
+Trips keeps Plan a trip available with or without a leave policy. The current journey leads, otherwise the next upcoming journey. A past-only list stays a chronological index and does not invent a next journey. An unconfigured time-off link follows the trips.
 
-Upcoming and past trips are ticket postcards. A card states the saved date span and a status of Away now, Upcoming, or Past, plus one next action from that phase. It names a city, an airport, or lodging only from saved stays and flight records. The trip title is not a destination. An empty itinerary, missing coordinates, or failed map tiles still leave that text on the trip.
+Upcoming and past trips are ticket postcards. A card states the saved date span and a status of Away now, Upcoming, or Past, plus one next action from that phase. It names a city, an airport, or lodging only from saved stays and flight records. The trip title is not a destination. Saved stay coordinates draw a route print with labelled endpoints, or a local crop for one point. Missing coordinates typeset the dates and destination instead. An empty itinerary, missing coordinates, or failed map tiles still leave that text on the trip.
 
 ## Trip memories
 

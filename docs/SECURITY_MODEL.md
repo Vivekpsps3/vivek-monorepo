@@ -123,9 +123,11 @@ Finance Settings downloads `.vvr` recovery files independently of CSV exports.
 The authenticated `/api/vault/recovery-snapshot` returns only the current owner's
 ciphertext and collection/schema/count descriptors derived from `COLLECTION_POLICY`.
 One ordered database cursor covers every allowed collection, including empty
-collections and Health. Unknown rows or unsupported versions fail the entire
+collections, Health and Garage. Unknown rows or unsupported versions fail the entire
 snapshot. A later private collection joins recovery through that same owner
-contract; no separate recovery membership list exists.
+contract; no separate recovery membership list exists. Pre-Garage backups that
+omit `garage_books` still restore: merge keeps current books, and replace names
+those removals in the preview.
 
 The browser verifies the current passphrase against fresh vault wraps and the
 held DEK without replacing or persisting either key. A separate 12–1,024-character
@@ -323,7 +325,7 @@ policy without `'unsafe-inline'` refuses.
 
 | Document | Policy |
 | --- | --- |
-| All private routes (`/auth`, `/hub`, `/finance`, `/travel`, `/media`) | One strict nonce/Trusted Types policy with Angular's required named policies, `connect-src 'self'`, `frame-ancestors 'none'` and an explicit image-host allowlist for tiles/artwork. SPA navigation keeps the same policy. No blanket `https:` or HTML/script bypass. |
+| All private routes (`/auth`, `/hub`, `/finance`, `/travel`, `/media`, `/garage`, `/town`, `/pixels`) | One strict nonce/Trusted Types policy with Angular's required named policies, `connect-src 'self'`, `frame-ancestors 'none'` and an explicit image-host allowlist for tiles/artwork. SPA navigation keeps the same policy. No blanket `https:` or HTML/script bypass. |
 | Public prerenders | Nonce/strict-dynamic scripts, no private API loading and no remote artwork/tile capability. Public/private transitions use document navigation where policy changes. |
 | API/health/metrics | `default-src 'none'`, no scripts, framing, images or outbound browser connections. |
 

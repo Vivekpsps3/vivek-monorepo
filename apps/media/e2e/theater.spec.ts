@@ -393,7 +393,7 @@ test('a newer ticket note survives the late save, and leaving drops a losing res
   await note.fill('Leaving aisle note');
   const pending = page.getByRole('button', { name: 'Save ticket', exact: true }).click();
   await lost.promise;
-  await page.getByRole('navigation', { name: 'Media sections' }).getByRole('link', { name: 'Series', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Library kinds' }).getByRole('link', { name: 'Series', exact: true }).click();
   drop.resolve();
   await pending.catch(() => undefined);
   await expect(page.locator('media-theater')).toHaveCount(0);

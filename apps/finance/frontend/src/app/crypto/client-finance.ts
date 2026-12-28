@@ -393,7 +393,7 @@ interface ScheduledExpenseMatch<T extends CashflowOccurrence> {
  * Pair each scheduled occurrence with at most one posted payment.
  * The window and the amount rule are the cashflow owner's. Each posted row matches once.
  */
-function matchScheduledExpenses<T extends CashflowOccurrence>(
+export function matchScheduledExpenses<T extends CashflowOccurrence>(
   transactions: Transaction[],
   occurrences: readonly T[],
   start: string,

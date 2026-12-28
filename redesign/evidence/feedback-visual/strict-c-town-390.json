@@ -1,0 +1,457 @@
+{
+  "url": "http://127.0.0.1:4210/town",
+  "title": "Town",
+  "h1": "Terraria-on-Sea",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Terraria-on-Sea",
+    "clip": "auto",
+    "box": {
+      "w": 168,
+      "h": 32,
+      "top": 61
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Terraria-on-Sea",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 12,
+        "y": 61,
+        "w": 168,
+        "h": 32,
+        "top": 61,
+        "bottom": 93
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Today",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "24px",
+      "weight": "700",
+      "line": "36px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "inset(50%)",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "visuallyHidden": true
+    },
+    {
+      "tag": "h2",
+      "text": "Town",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "700",
+      "line": "28.5px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 29,
+        "y": 1131,
+        "w": 332,
+        "h": 29,
+        "top": 1131,
+        "bottom": 1160
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut",
+      "text": "",
+      "box": {
+        "x": 119,
+        "y": 553,
+        "w": 10,
+        "h": 11,
+        "top": 553,
+        "bottom": 564
+      },
+      "parent": {
+        "tag": "summary",
+        "cls": "",
+        "text": "Buildings"
+      },
+      "prev": null,
+      "next": null
+    }
+  ],
+  "shoreline": null,
+  "dock": {
+    "label": "More in Town",
+    "box": {
+      "top": 1261,
+      "bottom": 1486,
+      "h": 225
+    }
+  },
+  "filledInView": [
+    {
+      "text": "Check in",
+      "bg": "rgb(23, 75, 179)",
+      "top": 105,
+      "bottom": 186,
+      "w": 92,
+      "h": 81
+    }
+  ],
+  "filledCount": 1,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Town",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "Today",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 105,
+      "bottom": 186,
+      "h": 81
+    },
+    {
+      "text": "Check in",
+      "filled": true,
+      "bg": "rgb(23, 75, 179)",
+      "top": 105,
+      "bottom": 186,
+      "h": 81
+    },
+    {
+      "text": "Residential",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 198,
+      "bottom": 242,
+      "h": 44
+    },
+    {
+      "text": "Civic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 198,
+      "bottom": 242,
+      "h": 44
+    },
+    {
+      "text": "Harbor",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 198,
+      "bottom": 242,
+      "h": 44
+    },
+    {
+      "text": "Culture",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 198,
+      "bottom": 242,
+      "h": 44
+    },
+    {
+      "text": "Wellness",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 248,
+      "bottom": 292,
+      "h": 44
+    },
+    {
+      "text": "Garden",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 248,
+      "bottom": 292,
+      "h": 44
+    },
+    {
+      "text": "Reset view",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 248,
+      "bottom": 292,
+      "h": 44
+    },
+    {
+      "text": "Zoom in",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 593,
+      "bottom": 637,
+      "h": 44
+    },
+    {
+      "text": "Zoom out",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 593,
+      "bottom": 637,
+      "h": 44
+    },
+    {
+      "text": "Play Town sound",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 645,
+      "bottom": 689,
+      "h": 44
+    },
+    {
+      "text": "Synthetic habit 0Lv 5 · 4-day streak",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 839,
+      "bottom": 885,
+      "h": 46
+    },
+    {
+      "text": "Synthetic habit 1Lv 5 · 4-day streak",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 839,
+      "bottom": 885,
+      "h": 46
+    },
+    {
+      "text": "Apps",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Find",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Sections",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [
+    {
+      "text": "Synthetic habit 0Lv 5 · 4-day streak",
+      "tag": "button",
+      "x": 21,
+      "y": 839,
+      "w": 170,
+      "h": 46,
+      "top": 839,
+      "bottom": 885,
+      "left": 21,
+      "right": 191
+    },
+    {
+      "text": "Synthetic habit 1Lv 5 · 4-day streak",
+      "tag": "button",
+      "x": 199,
+      "y": 839,
+      "w": 170,
+      "h": 46,
+      "top": 839,
+      "bottom": 885,
+      "left": 199,
+      "right": 369
+    }
+  ],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [],
+  "navLabels": [
+    {
+      "text": "Keepsake shelf",
+      "top": 1274,
+      "bottom": 1318,
+      "left": 12,
+      "right": 112,
+      "w": 100,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Visit Home",
+      "top": 1274,
+      "bottom": 1318,
+      "left": 124,
+      "right": 195,
+      "w": 72,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Visit the Hall",
+      "top": 1274,
+      "bottom": 1318,
+      "left": 207,
+      "right": 291,
+      "w": 83,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Optional quests",
+      "top": 1326,
+      "bottom": 1370,
+      "left": 12,
+      "right": 117,
+      "w": 105,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Residents",
+      "top": 1326,
+      "bottom": 1370,
+      "left": 129,
+      "right": 194,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Discoveries",
+      "top": 1326,
+      "bottom": 1370,
+      "left": 206,
+      "right": 282,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Memory Shelves",
+      "top": 1378,
+      "bottom": 1422,
+      "left": 12,
+      "right": 121,
+      "w": 109,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Harbor Rhythm",
+      "top": 1378,
+      "bottom": 1422,
+      "left": 133,
+      "right": 236,
+      "w": 103,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Workshop",
+      "top": 1378,
+      "bottom": 1422,
+      "left": 248,
+      "right": 316,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Hub",
+      "top": 788,
+      "bottom": 844,
+      "left": 8,
+      "right": 83,
+      "w": 75,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 1734
+  },
+  "qty": [],
+  "mastheadText": "V Town synthetic",
+  "lockInfo": {
+    "display": "none",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 0,
+      "h": 0,
+      "top": 0
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 16,
+    "bottom": 36
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings \nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

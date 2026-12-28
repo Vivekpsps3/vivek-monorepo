@@ -1,0 +1,166 @@
+{
+  "url": "http://127.0.0.1:4210/hub",
+  "title": "Workspace",
+  "h1": "Thursday, October 29",
+  "fonts": {
+    "family": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+    "size": "30px",
+    "weight": "550",
+    "line": "34px",
+    "text": "Thursday, October 29"
+  },
+  "text": "Skip to content\nV\nHub\nsynthetic\n\nGOOD AFTERNOON, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Thursday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account\nHub\nApps\nAdd\nFind\nSections",
+  "cutCount": 1,
+  "cuts": [
+    {
+      "box": {
+        "x": 190,
+        "y": 313,
+        "w": 10,
+        "h": 11,
+        "top": 313,
+        "bottom": 324,
+        "left": 190,
+        "right": 200
+      },
+      "html": "<span _ngcontent-ng-c1184094829=\"\" aria-hidden=\"true\" class=\"soundings-cut\"></span>"
+    }
+  ],
+  "shoreline": {
+    "box": {
+      "x": 16,
+      "y": 195,
+      "w": 358,
+      "h": 64,
+      "top": 195,
+      "bottom": 259,
+      "left": 16,
+      "right": 374
+    },
+    "cls": "shoreline"
+  },
+  "dock": {
+    "label": "Shortcuts",
+    "box": {
+      "top": 1135,
+      "bottom": 1452,
+      "h": 317
+    }
+  },
+  "toasts": [
+    {
+      "text": "No Travel or Media events in the next 14 days.\nPlan a trip",
+      "box": {
+        "x": 16,
+        "y": 700,
+        "w": 358,
+        "h": 73,
+        "top": 700,
+        "bottom": 773,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "dockCovered": [],
+  "toastCovered": [
+    {
+      "toast": "No Travel or Media events in the next 14 days.\nPlan a trip",
+      "action": "Plan a trip",
+      "actionBox": {
+        "x": 16,
+        "y": 729,
+        "w": 88,
+        "h": 44,
+        "top": 729,
+        "bottom": 773,
+        "left": 16,
+        "right": 104
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

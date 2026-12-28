@@ -1,9 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, Injectable, Injector } from '@angular/core';
+import { Component, Injectable, Injector, signal } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, flushMicrotasks, tick } from '@angular/core/testing';
 import { provideRouter, ActivatedRoute, convertToParamMap } from '@angular/router';
 import { localTodayIso } from '@vivek/browser';
-import { UiConfirmDialogComponent } from '@vivek/ui';
+import { SESSION_CONTEXT, UiConfirmDialogComponent } from '@vivek/ui';
 import { BehaviorSubject, Observable, Subject, of, throwError } from 'rxjs';
 import {
   DEK_STORE,
@@ -20,6 +20,7 @@ import { e1RM } from './health-math';
 import { displayWeight, lbToKg, milesToMetres } from './health-units';
 import { bestHistory, type WorkoutSession } from './workout';
 import { HEALTH_VAULT_EXISTS, HealthRoomComponent } from './health-room.component';
+import { TownClockService } from '../town-clock.service';
 import {
   HEALTH_CONFLICT_MESSAGE,
   HEALTH_LOAD_DEADLINE_MS,
@@ -261,9 +262,13 @@ function seed(): void {
 }
 
 function button(el: HTMLElement, name: string): HTMLButtonElement {
-  const found = [...el.querySelectorAll('button')].find(item => item.textContent?.includes(name));
-  if (!(found instanceof HTMLButtonElement)) throw new Error(`missing ${name}`);
-  return found;
+  const dialog = document.querySelector('.ui-dialog-panel');
+  const scopes: ParentNode[] = dialog ? [dialog, el] : [el];
+  for (const scope of scopes) {
+    const found = [...scope.querySelectorAll('button')].find(item => item.textContent?.includes(name));
+    if (found instanceof HTMLButtonElement) return found;
+  }
+  throw new Error(`missing ${name}`);
 }
 
 function showGym(fixture: ComponentFixture<unknown>, el: HTMLElement, name: string): void {
@@ -273,22 +278,22 @@ function showGym(fixture: ComponentFixture<unknown>, el: HTMLElement, name: stri
   expect(control.getAttribute('aria-pressed')).toBe('true');
 }
 
-function floorButton(el: HTMLElement, id: string): HTMLButtonElement {
-  const found = el.querySelector(`.objects [data-gym-object="${id}"]`);
-  if (!(found instanceof HTMLButtonElement)) throw new Error(`missing floor ${id}`);
+function innerButton(host: Element | null, label: string): HTMLButtonElement {
+  const found = host instanceof HTMLButtonElement ? host : host?.querySelector('button');
+  if (!(found instanceof HTMLButtonElement)) throw new Error(label);
   return found;
+}
+
+function floorButton(el: HTMLElement, id: string): HTMLButtonElement {
+  return innerButton(el.querySelector(`.objects [data-gym-object="${id}"]`), `missing floor ${id}`);
 }
 
 function upButton(el: HTMLElement, id: string): HTMLButtonElement {
-  const found = el.querySelector(`.up-objects [data-gym-up="${id}"]`);
-  if (!(found instanceof HTMLButtonElement)) throw new Error(`missing upstairs ${id}`);
-  return found;
+  return innerButton(el.querySelector(`.up-objects [data-gym-up="${id}"]`), `missing upstairs ${id}`);
 }
 
 function clinicButton(el: HTMLElement, id: string): HTMLButtonElement {
-  const found = el.querySelector(`.clinic-objects [data-clinic-object="${id}"]`);
-  if (!(found instanceof HTMLButtonElement)) throw new Error(`missing clinic ${id}`);
-  return found;
+  return innerButton(el.querySelector(`.clinic-objects [data-clinic-object="${id}"]`), `missing clinic ${id}`);
 }
 
 function storageText(): string {
@@ -374,6 +379,18 @@ async function until(ready: () => boolean): Promise<void> {
   if (!ready()) throw new Error('timed out waiting for the health shell');
 }
 
+/** User dismiss keeps the overlay for --motion-exit (120ms). Start exit, then wait until the panel unmounts. Lock and owner change cut immediately. */
+async function afterOverlayExit(fixture: { detectChanges(): void }): Promise<void> {
+  fixture.detectChanges();
+  const deadline = Date.now() + 400;
+  while (Date.now() < deadline && document.querySelector('.ui-dialog-panel')) {
+    await new Promise(resolve => setTimeout(resolve, 20));
+    fixture.detectChanges();
+  }
+  await new Promise(resolve => setTimeout(resolve, 80));
+  fixture.detectChanges();
+}
+
 async function settle(fixture: { detectChanges(): void; whenStable(): Promise<unknown> }): Promise<void> {
   for (let attempt = 0; attempt < 30; attempt += 1) {
     fixture.detectChanges();
@@ -417,8 +434,10 @@ describe('Health room shell', () => {
         provideRouter([]),
         { provide: ActivatedRoute, useValue: route },
         { provide: SessionService, useValue: session as unknown as SessionService },
+        { provide: SESSION_CONTEXT, useValue: session },
         { provide: HealthStoreService, useClass: TestStore },
         { provide: HEALTH_VAULT_EXISTS, useValue: () => Promise.resolve(gate.exists) },
+        { provide: TownClockService, useValue: { today: signal(localTodayIso()) } },
       ],
     });
   });
@@ -501,6 +520,15 @@ describe('Health room shell', () => {
     expect(el.getAttribute('data-health-state')).toBe('ready');
     expect(vaultCalls).toBe(1);
     expect(el.textContent).toContain('176.4 lb');
+    expect(el.querySelector('[data-clinic-lead="weight"]')?.textContent).toContain('176.4 lb');
+    expect(el.querySelector('[data-clinic-lead-date="weight"]')?.textContent).toContain(DAY);
+    expect(el.querySelector('#health-clinic-date')).not.toBeNull();
+    expect(el.querySelector('#health-clinic-weight')).not.toBeNull();
+    expect(el.querySelector('label[for="health-clinic-weight"]')?.textContent).toContain('Weight (lb)');
+    expect(el.querySelector('#health-clinic-save')).not.toBeNull();
+    expect(el.querySelector('[data-clinic-resolved-date]')?.textContent?.trim()).toBeTruthy();
+    expect(el.querySelector('[data-clinic-unit="weight"]')?.textContent).toMatch(/pound/i);
+    expect(el.querySelector('#health-scene')).not.toBeNull();
     expect(el.textContent).toContain('1 saved entry could not be read. It stays in the vault.');
     expect(el.textContent).not.toContain('64.25');
     expect(el.textContent).not.toContain('Squat');
@@ -520,6 +548,114 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     expect(el.textContent).toContain('That entry is not in this room.');
     expect(el.textContent).not.toContain(MISSING_ID);
+  });
+
+  it('records a landing weight with the existing date, unit, and last observation', async () => {
+    unlock();
+    seed();
+    const { fixture, el } = await show();
+    const weight = el.querySelector<HTMLInputElement>('#health-clinic-weight');
+    const date = el.querySelector<HTMLInputElement>('#health-clinic-date');
+    const save = el.querySelector<HTMLButtonElement>('#health-clinic-save button');
+    if (!weight || !date || !save) throw new Error('missing landing capture');
+    expect(el.querySelector('label[for="health-clinic-weight"]')?.textContent).toContain('Weight (lb)');
+    expect(el.querySelector('[data-clinic-lead="weight"]')?.textContent).toContain('176.4 lb');
+    expect(weight.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    expect(date.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    expect(save.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    expect(el.querySelector('app-clinic-room')).not.toBeNull();
+
+    typeInto(el, '#health-clinic-date', localTodayIso());
+    typeInto(el, '#health-clinic-weight', '1');
+    fixture.detectChanges();
+    save.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(document.activeElement).toBe(el.querySelector('#health-clinic-weight'));
+    expect(el.querySelector<HTMLInputElement>('#health-clinic-weight')?.value).toBe('1');
+    expect(el.querySelector('#health-clinic-weight')?.getAttribute('aria-invalid')).toBe('true');
+    expect(el.textContent).toContain('That value is outside the allowed range.');
+    expect(fake.upserted).toEqual([]);
+
+    typeInto(el, '#health-clinic-weight', '200');
+    fixture.detectChanges();
+    button(el, 'Kilograms').click();
+    fixture.detectChanges();
+    expect(el.querySelector('label[for="health-clinic-weight"]')?.textContent).toContain('Weight (kg)');
+    expect(el.querySelector<HTMLInputElement>('#health-clinic-weight')?.value).toBe(displayWeight(lbToKg(200), 'kg'));
+    button(el, 'Pounds').click();
+    fixture.detectChanges();
+    expect(el.querySelector<HTMLInputElement>('#health-clinic-weight')?.value).toBe('200.0');
+
+    save.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const stored = lbToKg(200);
+    expect(fake.encryptCalls).toEqual([jasmine.objectContaining({
+      kind: 'weight', kg: stored, measured_on: localTodayIso(), logged_on: localTodayIso(),
+    })]);
+    const created = fake.upserted.at(-1) as Array<{ expected_revision: number | null }>;
+    expect(created[0].expected_revision).toBeNull();
+    expect(el.querySelector('[data-clinic-lead="weight"]')?.textContent).toContain(`${displayWeight(stored, 'lb')} lb`);
+    expect(el.querySelector<HTMLInputElement>('#health-clinic-weight')?.value).toBe('');
+    expect(el.querySelector('#health-weight')).toBeNull();
+
+    typeInto(el, '#health-clinic-weight', '155.5');
+    fixture.detectChanges();
+    fake.failUpsert = true;
+    save.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.textContent).toContain('Could not save this entry. Try again.');
+    expect(el.querySelector<HTMLInputElement>('#health-clinic-weight')?.value).toBe('155.5');
+
+    fake.failUpsert = false;
+    button(el, 'Cancel').click();
+    fixture.detectChanges();
+    expect(el.querySelector<HTMLInputElement>('#health-clinic-weight')?.value).toBe('');
+
+    button(el, 'Add weight').click();
+    fixture.detectChanges();
+    expect(el.querySelector('#health-weight')).not.toBeNull();
+    expect(el.textContent).toContain('Add weight');
+    button(el, 'Cancel').click();
+    fixture.detectChanges();
+    await afterOverlayExit(fixture);
+    expect(el.querySelector('#health-weight')).toBeNull();
+    expect(el.querySelector('#health-clinic-weight')).not.toBeNull();
+  });
+
+  it('clears a landing weight draft when the vault locks', async () => {
+    unlock();
+    seed();
+    const { fixture, el } = await show();
+    typeInto(el, '#health-clinic-weight', '155.5');
+    fixture.detectChanges();
+    fake.holdUpsert = true;
+    const save = el.querySelector<HTMLButtonElement>('#health-clinic-save button');
+    if (!save) throw new Error('missing landing save');
+    typeInto(el, '#health-clinic-date', localTodayIso());
+    save.click();
+    fixture.detectChanges();
+    await until(() => fake.upsertRelease.length === 1);
+    const locking = lockFinance(TestBed.inject(Injector));
+    for (let attempt = 0; attempt < 50; attempt += 1) {
+      fixture.detectChanges();
+      if (fake.upsertCancelled > 0 && el.getAttribute('data-health-state') === 'locked') break;
+      await Promise.resolve();
+    }
+    expect(fake.upsertCancelled).toBeGreaterThan(0);
+    fake.upsertRelease.shift()?.();
+    await locking.catch(() => undefined);
+    fixture.detectChanges();
+    expect(el.getAttribute('data-health-state')).toBe('locked');
+    expect(visible(el)).not.toContain('155.5');
+    expect(visible(el)).not.toContain('176.4');
+    expect(el.querySelector('#health-clinic-weight')).toBeNull();
+    expect(fake.upserted).toEqual([]);
   });
 
   it('focuses the invalid weight and keeps the same-session draft', async () => {
@@ -548,6 +684,7 @@ describe('Health room shell', () => {
 
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     expect(el.querySelector('#health-weight')).toBeNull();
     button(el, 'Add weight').click();
     fixture.detectChanges();
@@ -603,6 +740,7 @@ describe('Health room shell', () => {
     const stored = lbToKg(200);
     expect(fake.encryptCalls).toEqual([jasmine.objectContaining({ kind: 'weight', kg: stored, logged_on: localTodayIso() })]);
     expect(el.textContent).toContain(`${displayWeight(stored, 'lb')} lb`);
+    await afterOverlayExit(fixture);
     expect(el.querySelector('#health-weight')).toBeNull();
     expect(stored).not.toBe(200);
   });
@@ -653,6 +791,7 @@ describe('Health room shell', () => {
     expect(el.textContent).toContain('220.5 lb');
     expect(el.textContent).not.toContain('176.4');
     expect(visible(el)).not.toContain('155.5');
+    await afterOverlayExit(fixture);
     expect(el.querySelector('#health-weight')).toBeNull();
   });
 
@@ -831,6 +970,7 @@ describe('Health room shell', () => {
     expect(el.querySelector<HTMLInputElement>('#health-measured-on')?.value).toBe(today);
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
 
     button(el, 'Kilograms').click();
     fixture.detectChanges();
@@ -969,7 +1109,7 @@ describe('Health room shell', () => {
     if (!(kept instanceof HTMLButtonElement)) throw new Error('missing keep');
     kept.click();
     fixture.detectChanges();
-    await Promise.resolve();
+    await afterOverlayExit(fixture);
     expect(fixture.nativeElement.querySelector('#confirm-phrase-field')).toBeNull();
     expect(el.textContent).toContain('176.4 lb');
 
@@ -995,7 +1135,7 @@ describe('Health room shell', () => {
     const deleted = fake.deleted[0] as Array<{ client_id: string; expected_revision: number }>;
     expect(deleted[0]).toEqual(jasmine.objectContaining({ client_id: WEIGHT_ID, expected_revision: 9 }));
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(document.activeElement).toBe(el.querySelector('#health-add-weight button'));
   });
 
@@ -1165,6 +1305,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     expect(el.querySelector('#health-lab-name')).toBeNull();
     expect(el.querySelector(`[data-clinic-lab="${noneId}"] [data-field="value"]`)?.textContent?.trim()).toBe('5');
     expect(el.querySelector(`#health-edit-${noneId} button`)?.getAttribute('aria-label')).toBe(`Edit Lab · Ω-other · 5 u · no range · ${DAY}`);
@@ -1203,7 +1344,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     expect(el.textContent).not.toContain('Synthetic visit note');
     expect(el.textContent).toContain('Second synthetic note');
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(document.activeElement).toBe(el.querySelector('#health-add-checkup button'));
   });
 
@@ -1432,6 +1573,7 @@ describe('Health room shell', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(el.textContent).toContain('Exercise · Synthetic press · Load and reps');
+    await afterOverlayExit(fixture);
     expect(el.querySelector('#health-workout-name')).toBeNull();
 
     button(el, 'Add routine').click();
@@ -1445,6 +1587,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     expect(el.textContent).toContain('Routine · Synthetic plan · 1 exercise');
 
     el.querySelector<HTMLButtonElement>('#health-add-session button')!.click();
@@ -1457,6 +1600,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     expect(el.textContent).toContain(`Session · Synthetic press · ${today} · ${displayWeight(storedKg, 'lb')} lb · 5 reps`);
     const workoutCipher = fake.rows.filter(item => item.collection === 'health_workouts').map(item => item.ciphertext_b64);
     expect(workoutCipher).toHaveSize(3);
@@ -1503,7 +1647,7 @@ describe('Health room shell', () => {
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
     await fixture.whenStable();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(el.querySelector('#health-workout-name')).toBeNull();
     expect(document.activeElement).toBe(el.querySelector('#health-add-session button'));
     el.querySelector<HTMLButtonElement>('#health-add-session button')!.click();
@@ -1631,6 +1775,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     const row = el.querySelector('[data-workout-state="draft"]');
     expect(row?.getAttribute('data-set-count')).toBe('1');
     expect(el.textContent).toContain(`Draft session · Synthetic press · ${today}`);
@@ -1665,7 +1810,7 @@ describe('Health room shell', () => {
     button(el, 'Cancel').click();
     fixture.detectChanges();
     await fixture.whenStable();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(document.activeElement).toBe(el.querySelector(`#health-resume-${stored.client_id} button`));
 
     resume.click();
@@ -1897,7 +2042,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(el.querySelector('#health-workout-name')).toBeNull();
     expect(document.activeElement).toBe(el.querySelector('#health-add-session button'));
     const sessionRow = el.querySelector('[data-workout-kind="session"]');
@@ -1957,7 +2102,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     const editedRow = fake.rows.find(item => item.client_id === stored.client_id);
     if (!editedRow) throw new Error('missing edited session');
     const edited = decode(editedRow.ciphertext_b64) as typeof decoded;
@@ -1995,7 +2140,7 @@ describe('Health room shell', () => {
     clickConfirm(fixture, 'DELETE SESSION', 'Delete session');
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(el.textContent).not.toContain('Synthetic floor');
     expect(el.textContent).not.toContain('Synthetic press');
     expect(fake.rows.some(item => item.client_id === stored.client_id)).toBeFalse();
@@ -2127,7 +2272,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     const completed = el.querySelector('[data-workout-state="completed"]');
     if (!(completed instanceof HTMLElement)) throw new Error('missing completed session');
     const sessionId = clientId(completed);
@@ -2188,11 +2333,11 @@ describe('Health room shell', () => {
     expect(el.querySelector('app-health-workout-dialog')?.textContent).not.toContain('Synthetic plan edited');
     button(el, 'Cancel').click();
     fixture.detectChanges();
-    await Promise.resolve();
+    await afterOverlayExit(fixture);
     const remove = el.querySelector<HTMLButtonElement>(`#health-delete-${sessionId} button`);
     if (!remove) throw new Error('missing delete');
     remove.focus();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(document.activeElement).toBe(remove);
 
     const again = el.querySelector<HTMLButtonElement>(`#health-again-${sessionId} button`);
@@ -2210,7 +2355,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     const sessions = [...el.querySelectorAll('[data-workout-kind="session"]')];
     expect(sessions).toHaveSize(2);
     const draft = el.querySelector('[data-workout-state="draft"]');
@@ -2246,6 +2391,7 @@ describe('Health room shell', () => {
     expect(el.querySelector('[data-canonical-preview]')?.textContent).toContain(`${storedKg.toFixed(2)} kg`);
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
 
     rowAction(workoutRow(el, 'exercise'), 'Archive').click();
     fixture.detectChanges();
@@ -2269,7 +2415,7 @@ describe('Health room shell', () => {
     clickConfirm(fixture, 'ARCHIVE EXERCISE', 'Archive exercise');
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(workoutRow(el, 'exercise').textContent).toContain('Archived exercise · Synthetic push · Load and reps');
     expect(workoutRow(el, 'exercise').getAttribute('data-workout-archived')).toBe('true');
     expect(storedRow(sessionId)).toEqual(session);
@@ -2283,12 +2429,14 @@ describe('Health room shell', () => {
     expect(el.querySelector('[data-canonical-preview]')?.textContent).toContain(`${storedKg.toFixed(2)} kg`);
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
 
     button(el, 'New session').click();
     fixture.detectChanges();
     expect(el.querySelector('#health-workout-definition')).toBeNull();
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     expect(el.scrollWidth).toBeLessThanOrEqual(el.clientWidth + 1);
   });
 
@@ -2342,6 +2490,7 @@ describe('Health room shell', () => {
     fake.failUpsert = false;
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
 
     rowAction(workoutRow(el, 'exercise'), 'Archive').click();
     fixture.detectChanges();
@@ -2486,7 +2635,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     const savedLift = fake.rows.find(item => item.client_id === LIFT_ID);
     if (!savedLift) throw new Error('missing edited lift');
     const edited = decode(savedLift.ciphertext_b64) as { kg: number; reps: number; logged_on: string; kind: string };
@@ -2511,6 +2660,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     const sessionRow = fake.rows.find(item => item.client_id === sessionId);
     const sessionValue = decode(sessionRow?.ciphertext_b64 ?? '') as {
       exercises: Array<{ sets: Array<{ id: string; completed: boolean }> }>;
@@ -2542,7 +2692,7 @@ describe('Health room shell', () => {
     clickConfirm(fixture, healthPrDeletePhrase('lift'), 'Delete lift');
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(prRows()).toHaveSize(1);
     expect(document.activeElement).toBe(el.querySelector('#health-add-lift button'));
     showGym(fixture, el, 'Progress');
@@ -2854,6 +3004,7 @@ describe('Health room shell', () => {
     expect(enteredRows(el)).toHaveSize(2);
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     expect(el.querySelector('#health-workout-load')).toBeNull();
 
     floorButton(el, 'station').click();
@@ -2865,6 +3016,7 @@ describe('Health room shell', () => {
     expect(el.querySelector<HTMLInputElement>('#health-workout-load')?.value).toBe('');
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
 
     floorButton(el, 'bench').click();
     fixture.detectChanges();
@@ -3035,6 +3187,7 @@ describe('Health room shell', () => {
     fixture.detectChanges();
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     fake.failUpsert = true;
     floorButton(el, 'bench').click();
     fixture.detectChanges();
@@ -3054,6 +3207,7 @@ describe('Health room shell', () => {
     expect(el.querySelector<HTMLInputElement>('#health-workout-name')?.value).toBe('Synthetic press');
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     fake.failUpsert = false;
     floorButton(el, 'bench').click();
     fixture.detectChanges();
@@ -3198,6 +3352,7 @@ describe('Health room shell', () => {
     fake.failUpsert = false;
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
 
     const remove = el.querySelector<HTMLButtonElement>('[data-progress-kind="lift"] [id^="health-progress-delete-"] button');
     if (!remove) throw new Error('missing delete');
@@ -3208,7 +3363,7 @@ describe('Health room shell', () => {
     clickConfirm(fixture, healthPrDeletePhrase('lift'), 'Delete lift');
     await fixture.whenStable();
     fixture.detectChanges();
-    await new Promise(resolve => setTimeout(resolve));
+    await afterOverlayExit(fixture);
     expect(el.textContent).toContain(`Current · Squat · ${displayWeight(90, 'lb')} lb × 1`);
     expect(el.textContent).not.toContain(`${displayWeight(100, 'lb')} lb`);
     button(el, 'Clear dates').click();
@@ -3335,11 +3490,13 @@ describe('Health room shell', () => {
     expect(el.querySelector('#health-workout-title')?.textContent).toContain('Add session');
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     el.querySelector<HTMLButtonElement>('#health-add-session button')!.click();
     fixture.detectChanges();
     expect(el.querySelector('#health-workout-title')?.textContent).toContain('Add session');
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
     showGym(fixture, el, 'Workouts');
     route.query.next(convertToParamMap({ object: 'desk' }));
     fixture.detectChanges();
@@ -3540,6 +3697,7 @@ describe('Health room shell', () => {
     fake.failUpsert = false;
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
 
     clinicButton(el, 'weight').click();
     fixture.detectChanges();
@@ -3680,6 +3838,7 @@ describe('Health room shell', () => {
     fake.failUpsert = false;
     button(el, 'Cancel').click();
     fixture.detectChanges();
+    await afterOverlayExit(fixture);
 
     el.querySelector<HTMLButtonElement>(`#health-edit-${noneId} button`)?.click();
     fixture.detectChanges();
@@ -3767,11 +3926,13 @@ describe('Health room shell', () => {
       expect(el.querySelector('#health-rest-start')).toBeNull();
       button(el, 'Cancel').click();
       fixture.detectChanges();
+      await afterOverlayExit(fixture);
       button(el, 'Add routine').click();
       fixture.detectChanges();
       expect(el.querySelector('#health-rest-start')).toBeNull();
       button(el, 'Cancel').click();
       fixture.detectChanges();
+      await afterOverlayExit(fixture);
 
       el.querySelector<HTMLButtonElement>('#health-add-session button')!.click();
       fixture.detectChanges();
@@ -3847,7 +4008,7 @@ describe('Health room shell', () => {
       fixture.detectChanges();
       button(el, 'Cancel').click();
       fixture.detectChanges();
-      await fixture.whenStable();
+      await afterOverlayExit(fixture);
       expect(el.querySelector('#health-rest-clock')).toBeNull();
       expect(stored.ciphertext_b64).toBe(cipher);
       button(el, 'Resume').click();
@@ -3868,6 +4029,7 @@ describe('Health room shell', () => {
       expect(constructed).toBe(0);
       route.routeData.next({ healthRoom: 'clinic' });
       sounding.fixture.detectChanges();
+      await afterOverlayExit(sounding.fixture);
       expect(sounding.el.querySelector('#health-rest-clock')).toBeNull();
       expect(visible(sounding.el)).not.toContain('Synthetic press');
       expect(visible(sounding.el)).not.toContain('Synthetic kept');

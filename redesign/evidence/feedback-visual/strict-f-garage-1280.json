@@ -1,0 +1,29 @@
+{
+  "url": "http://127.0.0.1:4210/garage",
+  "h1": "Garage",
+  "cutCount": 0,
+  "cuts": [],
+  "dockTop": 0,
+  "filled": [
+    "Skip to content",
+    "Add vehicle"
+  ],
+  "coming": [
+    {
+      "text": "Strict F wagon Miles · USD · UTC · Tire rotation",
+      "top": 232,
+      "bottom": 297,
+      "painted": true,
+      "hit": "Strict F wagon"
+    },
+    {
+      "text": "Strict F hatch Kilometres · CAD · UTC · Inspection",
+      "top": 330,
+      "bottom": 395,
+      "painted": true,
+      "hit": "Strict F hatch"
+    }
+  ],
+  "readings": [],
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\npast\nStrict F wagon\nMiles · USD · UTC · Tire rotation\nupcoming\nStrict F hatch\nKilometres · CAD · UTC · Inspection\n\nChoose a vehicle."
+}

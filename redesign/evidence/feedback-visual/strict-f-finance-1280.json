@@ -1,0 +1,848 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "theme": "light",
+  "h1": "Home",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Home",
+    "box": {
+      "text": "Home",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 110,
+      "bottom": 142,
+      "left": 40,
+      "right": 105,
+      "w": 65,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 65,
+      "scrollH": 34,
+      "clientW": 65,
+      "clientH": 32
+    }
+  },
+  "headings": [
+    {
+      "text": "Home",
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "top": 110,
+      "bottom": 142,
+      "left": 40,
+      "right": 105,
+      "w": 65,
+      "h": 32,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 65,
+      "scrollH": 34,
+      "clientW": 65,
+      "clientH": 32,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Where did the month go?",
+      "tag": "h2",
+      "cls": "",
+      "top": 349,
+      "bottom": 373,
+      "left": 45,
+      "right": 248,
+      "w": 203,
+      "h": 24,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 203,
+      "scrollH": 25,
+      "clientW": 203,
+      "clientH": 24,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Dec 27",
+      "tag": "h3",
+      "cls": "",
+      "top": 388,
+      "bottom": 412,
+      "left": 850,
+      "right": 1226,
+      "w": 376,
+      "h": 24,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 376,
+      "scrollH": 24,
+      "clientW": 376,
+      "clientH": 24,
+      "visuallyHidden": false
+    },
+    {
+      "text": "Spending and holdings",
+      "tag": "h2",
+      "cls": "charts-month-heading",
+      "top": 1240,
+      "bottom": 1264,
+      "left": 40,
+      "right": 1240,
+      "w": 1200,
+      "h": 24,
+      "display": "block",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 1200,
+      "scrollH": 25,
+      "clientW": 1200,
+      "clientH": 24,
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut",
+      "box": {
+        "x": 622,
+        "y": 534,
+        "w": 10,
+        "h": 11,
+        "top": 534,
+        "bottom": 545,
+        "left": 622,
+        "right": 632
+      },
+      "parent": {
+        "tag": "button",
+        "cls": "month-plot__day is-selected is-empty",
+        "text": "27"
+      },
+      "prev": {
+        "tag": "span",
+        "cls": "month-plot__tick",
+        "text": "27"
+      },
+      "next": null,
+      "selectedAncestor": {
+        "tag": "button",
+        "cls": "month-plot__day is-selected is-empty",
+        "text": "27"
+      }
+    }
+  ],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Finance",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Refresh prices",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 262,
+      "bottom": 306,
+      "h": 44
+    },
+    {
+      "text": "Dec 1, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 2, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 3, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 4, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 5, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 6, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 7, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 8, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 9, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 10, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 11, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 12, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 13, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 14, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 15, in 0, spent 18.4",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 16, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 17, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 18, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 19, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 20, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 21, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 22, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 23, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 24, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 25, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 26, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 27, in 0, spent 0",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 28, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 29, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 30, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Dec 31, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 442,
+      "bottom": 545,
+      "h": 103
+    },
+    {
+      "text": "Previous day",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 416,
+      "bottom": 460,
+      "h": 44
+    },
+    {
+      "text": "Next day",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 416,
+      "bottom": 460,
+      "h": 44
+    },
+    {
+      "text": "Food",
+      "filled": false,
+      "bg": "rgb(255, 254, 248)",
+      "top": 732,
+      "bottom": 776,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "lastUseful": [
+    {
+      "text": "Spending rose $⁠18.40 vs Nov 1–27.",
+      "tag": "p",
+      "x": 45,
+      "y": 778,
+      "w": 1190,
+      "h": 18,
+      "top": 778,
+      "bottom": 796,
+      "left": 45,
+      "right": 1235,
+      "painted": true,
+      "hit": "Spending rose $⁠18.40 vs Nov 1–27.",
+      "sample": {
+        "x": 640,
+        "y": 787
+      }
+    },
+    {
+      "text": "Food",
+      "tag": "button",
+      "x": 45,
+      "y": 732,
+      "w": 60,
+      "h": 44,
+      "top": 732,
+      "bottom": 776,
+      "left": 45,
+      "right": 105,
+      "painted": true,
+      "hit": "Food",
+      "sample": {
+        "x": 75,
+        "y": 744
+      }
+    },
+    {
+      "text": "Open this range in Activity",
+      "tag": "a",
+      "x": 391,
+      "y": 686,
+      "w": 174,
+      "h": 44,
+      "top": 686,
+      "bottom": 730,
+      "left": 391,
+      "right": 565,
+      "painted": true,
+      "hit": "Open this range in Activity",
+      "sample": {
+        "x": 478,
+        "y": 698
+      }
+    },
+    {
+      "text": "From Tuesday, 1 December 2026",
+      "tag": "label",
+      "x": 45,
+      "y": 629,
+      "w": 165,
+      "h": 93,
+      "top": 629,
+      "bottom": 722,
+      "left": 45,
+      "right": 210,
+      "painted": true,
+      "hit": "From",
+      "sample": {
+        "x": 128,
+        "y": 641
+      }
+    },
+    {
+      "text": "Through Thursday, 31 December 2026",
+      "tag": "label",
+      "x": 218,
+      "y": 629,
+      "w": 165,
+      "h": 93,
+      "top": 629,
+      "bottom": 722,
+      "left": 218,
+      "right": 383,
+      "painted": true,
+      "hit": "Through",
+      "sample": {
+        "x": 301,
+        "y": 641
+      }
+    },
+    {
+      "text": "Posted inflows sit above zero and spending below. Scheduled bills and pay use the same dat",
+      "tag": "p",
+      "x": 45,
+      "y": 609,
+      "w": 1190,
+      "h": 18,
+      "top": 609,
+      "bottom": 627,
+      "left": 45,
+      "right": 1235,
+      "painted": true,
+      "hit": "Posted inflows sit above zero and spending below. Scheduled bills and pay use th",
+      "sample": {
+        "x": 640,
+        "y": 618
+      }
+    },
+    {
+      "text": "Scheduled bills and pay",
+      "tag": "p",
+      "x": -540,
+      "y": 553,
+      "w": 770,
+      "h": 18,
+      "top": 553,
+      "bottom": 571,
+      "left": -540,
+      "right": 230,
+      "painted": true,
+      "hit": "Home TODAY’S BALANCE SHEET Net worth → $⁠4,200.00 Holdings $⁠0.00 Other assets $",
+      "sample": {
+        "x": 2,
+        "y": 562
+      }
+    },
+    {
+      "text": "Dec 1, in 0, spent 0",
+      "tag": "button",
+      "x": -540,
+      "y": 442,
+      "w": 44,
+      "h": 103,
+      "top": 442,
+      "bottom": 545,
+      "left": -540,
+      "right": -496,
+      "painted": true,
+      "hit": "Home TODAY’S BALANCE SHEET Net worth → $⁠4,200.00 Holdings $⁠0.00 Other assets $",
+      "sample": {
+        "x": 2,
+        "y": 454
+      }
+    },
+    {
+      "text": "Dec 2, in 0, spent 0",
+      "tag": "button",
+      "x": -496,
+      "y": 442,
+      "w": 44,
+      "h": 103,
+      "top": 442,
+      "bottom": 545,
+      "left": -496,
+      "right": -452,
+      "painted": true,
+      "hit": "Home TODAY’S BALANCE SHEET Net worth → $⁠4,200.00 Holdings $⁠0.00 Other assets $",
+      "sample": {
+        "x": 2,
+        "y": 454
+      }
+    },
+    {
+      "text": "Dec 3, in 0, spent 0",
+      "tag": "button",
+      "x": -452,
+      "y": 442,
+      "w": 44,
+      "h": 103,
+      "top": 442,
+      "bottom": 545,
+      "left": -452,
+      "right": -408,
+      "painted": true,
+      "hit": "Home TODAY’S BALANCE SHEET Net worth → $⁠4,200.00 Holdings $⁠0.00 Other assets $",
+      "sample": {
+        "x": 2,
+        "y": 454
+      }
+    },
+    {
+      "text": "Dec 4, in 0, spent 0",
+      "tag": "button",
+      "x": -408,
+      "y": 442,
+      "w": 44,
+      "h": 103,
+      "top": 442,
+      "bottom": 545,
+      "left": -408,
+      "right": -364,
+      "painted": true,
+      "hit": "Home TODAY’S BALANCE SHEET Net worth → $⁠4,200.00 Holdings $⁠0.00 Other assets $",
+      "sample": {
+        "x": 2,
+        "y": 454
+      }
+    },
+    {
+      "text": "Dec 5, in 0, spent 0",
+      "tag": "button",
+      "x": -364,
+      "y": 442,
+      "w": 44,
+      "h": 103,
+      "top": 442,
+      "bottom": 545,
+      "left": -364,
+      "right": -320,
+      "painted": true,
+      "hit": "Home TODAY’S BALANCE SHEET Net worth → $⁠4,200.00 Holdings $⁠0.00 Other assets $",
+      "sample": {
+        "x": 2,
+        "y": 454
+      }
+    }
+  ],
+  "shearedUseful": [],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 2125
+  },
+  "tokens": {
+    "pixel0": "#d7f3ea",
+    "pixel2": "#4ec9a4",
+    "theme": "light",
+    "ground": "rgb(246, 245, 238)",
+    "htmlFont": "16px"
+  },
+  "artTitles": [],
+  "libraryCards": [],
+  "buildings": [
+    {
+      "text": "Home",
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "top": 64,
+      "bottom": 108,
+      "left": 40,
+      "right": 100,
+      "w": 60,
+      "h": 44,
+      "display": "flex",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px",
+      "weight": "600",
+      "line": "20px",
+      "bg": "rgb(226, 235, 238)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "anywhere",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 60,
+      "scrollH": 42,
+      "clientW": 60,
+      "clientH": 42,
+      "painted": true,
+      "hit": "Home",
+      "sample": {
+        "x": 70,
+        "y": 76
+      }
+    }
+  ],
+  "pixelSelected": [
+    {
+      "text": "27",
+      "tag": "button",
+      "cls": "month-plot__day is-selected is-empty",
+      "top": 442,
+      "bottom": 545,
+      "left": 604,
+      "right": 648,
+      "w": 44,
+      "h": 103,
+      "display": "grid",
+      "visibility": "visible",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "font": "Arial",
+      "size": "13.3333px",
+      "weight": "400",
+      "line": "normal",
+      "bg": "rgb(226, 235, 238)",
+      "color": "rgb(24, 41, 53)",
+      "wrap": "normal",
+      "wordBreak": "normal",
+      "whiteSpace": "normal",
+      "scrollW": 43,
+      "scrollH": 103,
+      "clientW": 43,
+      "clientH": 103,
+      "label": "Dec 27, in 0, spent 0",
+      "painted": true,
+      "hit": "27",
+      "sample": {
+        "x": 626,
+        "y": 454
+      }
+    }
+  ],
+  "planATrip": [],
+  "showAllPast": [],
+  "comingUp": [],
+  "saveChanges": [],
+  "timeOff": [],
+  "helpColors": [],
+  "moreRecords": [],
+  "addWeight": [],
+  "discoveries": [],
+  "theater": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠4,200.00\nHoldings\n$⁠0.00\nOther assets\n$⁠4,200.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠4,200.00 other assets − $⁠0.00 debts = $⁠4,200.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nBalances Dec 25 · Quote date: none\nRefresh prices\nDecember\n→\n−⁠$⁠18.40\nIncome\n$⁠0.00\nSpent\n$⁠18.40\nScheduled\n$⁠0.00\n+$⁠18.40 vs Nov 1–27\nWhere did the month go?\nClose month\nDec 27\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 27\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nPosted inflows sit above zero and spending below. Scheduled bills and pay use the same dates. Balances are not derived from these flows.\n\nFrom\nTuesday, 1 December 2026\nThrough\nThursday, 31 December 2026\nOpen this range in Activity\nFood\n\nSpending rose $⁠18.40 vs Nov 1–27.\n\nMerchants that explain the change\nMerchant\tThis window\tSame days last month\tChange\nHarbor Ferry\t$⁠18.40\t$⁠0.00\t$⁠18.40\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 15\t$⁠0.00\t$⁠18.40\t$⁠0.00\nDec 27\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\n\nFirst steps\n\nSpending and holdings\nMonthly cashflow\nHide\nShow as table\nIncome\nSpending\nNet\n\nIncome $⁠0.00 · Spending $⁠18.40 · Net −⁠$⁠18.40\nCard activity and repeating pay and bills, counted once.\n\nSpending by category\nHide\n\nFood · 100.0% · $⁠18.40\n\nCategory\tAmount\t%\nFood\t$⁠18.40\t100%\nHoldings mix\nHide\n\nAdd holdings to see allocation.",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  },
+  "limit": 800
+}

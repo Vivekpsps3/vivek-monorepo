@@ -1,0 +1,124 @@
+{
+  "url": "http://127.0.0.1:4210/travel",
+  "title": "Travel · Trips",
+  "h1": "Trips",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Trips"
+  },
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "toasts": [],
+  "dockCovered": [
+    {
+      "text": "Apr 15 – 20, 2026No destination saved.Past254 days agoSynthetic journey 16Apr 15",
+      "tag": "a",
+      "x": 16,
+      "y": 627,
+      "w": 358,
+      "h": 389,
+      "top": 627,
+      "bottom": 1017
+    }
+  ],
+  "toastCovered": [],
+  "clipped": [
+    {
+      "text": "Apr 15 – 20, 2026No destination saved.Past254 days agoSynthetic journey 16Apr 15",
+      "tag": "a",
+      "x": 16,
+      "y": 627,
+      "w": 358,
+      "h": 389,
+      "top": 627,
+      "bottom": 1017
+    }
+  ],
+  "overflowX": false,
+  "vermilion": 0,
+  "vermilionHits": [],
+  "qty": [],
+  "serifNodes": [
+    {
+      "tag": "h1",
+      "text": "Trips",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "text": "Past",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h3",
+      "text": "Synthetic journey 15",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px",
+      "weight": "550",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h3",
+      "text": "Synthetic journey 16",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px",
+      "weight": "550",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h3",
+      "text": "Synthetic journey 17",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px",
+      "weight": "550",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h3",
+      "text": "Synthetic overlap or planned 0",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px",
+      "weight": "550",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h3",
+      "text": "Synthetic overlap or planned 1",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px",
+      "weight": "550",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h3",
+      "text": "Synthetic overlap or planned 2",
+      "font": "\"Source Serif 4\", \"Source Serif 4 Fallback\", \"Iowan Old Style\", Palatino, Georgia, serif",
+      "size": "19px",
+      "weight": "550",
+      "line": "28.5px"
+    }
+  ],
+  "textHead": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 30 – Feb 4, 2026\nNo destination saved.\nPast\n329 days ago\nSynthetic journey 15\n\nJan 30 – Feb 4, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nApr 15 – 20, 2026\nNo destination saved.\nPast\n254 days ago\nSynthetic journey 16\n\nApr 15 – 20, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nJun 29 – Jul 4, 2026\nNo destination saved.\nPast\n179 days ago\nSynthetic journey 17\n\nJun 29 – Jul 4, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nOct 12 – 20, 2026\nNo destination saved.\nPast\n74 days ago\nSynthetic overlap or planned 0\n\nOct 12 – 20, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nOct 15 – 18, 2026\nNo destination saved.\nPast\n71 days ago\nSynthetic overlap or planned 1\n\nOct 15 – 18, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nNov 5 – 10, 2026\nNo destination saved.\nPast\n50 days ago\nSynthetic overlap or planned 2\n\nNov 5 – 10, 2026\n\nNo destination saved.\n\nPTO off\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

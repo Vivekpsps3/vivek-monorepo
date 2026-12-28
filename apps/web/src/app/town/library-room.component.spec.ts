@@ -205,7 +205,7 @@ describe('Reading Hall load ownership', () => {
     expect(TestBed.inject(Router).url).not.toContain('object=');
     expect(TestBed.inject(Router).url).toContain('scale=1.5');
     expect(stage.style.transform).toBe(kept);
-    expect(document.activeElement).toBe(host.querySelector('[data-object="shelves"]'));
+    expect(document.activeElement).toBe(host.querySelector('[data-object="shelves"] a'));
     expect(host.querySelector('.inspector.sheet')).toBeNull();
     expect(host.textContent).not.toContain('Choose an object to explore your Media library.');
     expect(host.querySelector('.place a')?.textContent).not.toContain('Town');

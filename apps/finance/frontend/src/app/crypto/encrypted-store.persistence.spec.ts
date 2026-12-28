@@ -85,6 +85,15 @@ describe('foreign health collections', () => {
       revision: 1,
       updated_at: '2026-01-01T00:00:00Z',
     },
+    {
+      collection: 'garage_books',
+      client_id: 'gar_AAAAAAAAAAAAAAAAAAAAAA',
+      ciphertext_b64: 'opaque-garage',
+      schema_version: 2,
+      key_version: 1,
+      revision: 1,
+      updated_at: '2026-01-01T00:00:00Z',
+    },
   ];
 
   it('decrypts Finance rows only and keeps health data out of every bag', async () => {
@@ -112,6 +121,7 @@ describe('foreign health collections', () => {
     expect(bags['health_prs']).toBeUndefined();
     expect(bags['health_workouts']).toBeUndefined();
     expect(bags['town_reviews']).toBeUndefined();
+    expect(bags['garage_books']).toBeUndefined();
     const stored = JSON.stringify(Object.values(bags).map(bag => Array.from(bag.values())));
     expect(stored).not.toContain('opaque-stats');
     expect(stored).not.toContain('opaque-prs');
@@ -121,11 +131,13 @@ describe('foreign health collections', () => {
     expect(stored).not.toContain('health_prs');
     expect(stored).not.toContain('health_workouts');
     expect(stored).not.toContain('town_reviews');
+    expect(stored).not.toContain('opaque-garage');
+    expect(stored).not.toContain('garage_books');
   });
 
-  it('names exactly the health owner subset', () => {
+  it('names exactly the health and garage owner subsets', () => {
     expect(Array.from(FINANCE_FOREIGN_COLLECTIONS).sort()).toEqual([
-      'health_prs', 'health_stats', 'health_workouts', 'town_reviews',
+      'garage_books', 'health_prs', 'health_stats', 'health_workouts', 'town_reviews',
     ]);
   });
 

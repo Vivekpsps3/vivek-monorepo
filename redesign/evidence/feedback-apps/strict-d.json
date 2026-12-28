@@ -1,0 +1,1965 @@
+{
+  "capturedAt": "2026-12-27T04:12:06.043Z",
+  "timezone": "UTC",
+  "hostDate": "Sun Dec 27 2026 04:12:06 GMT+0000 (Coordinated Universal Time)",
+  "seedApplied": false,
+  "vault": "unlocked",
+  "namedHabit": "Synthetic habit 1",
+  "browserDate": {
+    "tz": "UTC",
+    "local": "Sun Dec 27 2026 04:12:06 GMT+0000 (Coordinated Universal Time)",
+    "iso": "2026-12-27"
+  },
+  "townSummaryBefore": {
+    "name": "Terraria-on-Sea",
+    "founded_on": "2023-01-01",
+    "level": 10,
+    "xp": 56990,
+    "level_xp_start": 5000,
+    "next_level_xp": null,
+    "today": "2026-10-29",
+    "today_done": 4,
+    "today_total": 6,
+    "longest_streak": 4,
+    "longest_streak_unit": "days"
+  },
+  "townToday": "2026-10-29",
+  "hubSettle1280": {
+    "ms": 343,
+    "h1": "Thursday, October 29",
+    "samples": [
+      {
+        "t": 83,
+        "h1": "Checking dates…"
+      },
+      {
+        "t": 135,
+        "h1": "Checking dates…"
+      },
+      {
+        "t": 188,
+        "h1": "Checking dates…"
+      },
+      {
+        "t": 240,
+        "h1": "Checking dates…"
+      },
+      {
+        "t": 291,
+        "h1": "Checking dates…"
+      },
+      {
+        "t": 343,
+        "h1": "Thursday, October 29"
+      }
+    ],
+    "navMs": 435
+  },
+  "hub1280": {
+    "meta": {
+      "url": "/hub",
+      "title": "Workspace",
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": 874,
+      "h1": "Thursday, October 29",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Saturday\n\nToday’s habits\nOpen Town\nSynthetic habit 0\nUndo\nSynthetic habit 1\nCheck in\nSynthetic habit 2\nUndo\nSynthetic habit 3\nUndo\nSynthetic habit 4\nCheck in\nSynthetic habit 5\nUndo\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:12:08 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "shoreline": {
+        "text": "Town shoreline, night light",
+        "x": 40,
+        "y": 149,
+        "w": 1200,
+        "h": 64,
+        "bottom": 213,
+        "shearedFrame": false
+      },
+      "cut": {
+        "text": "",
+        "x": 583,
+        "y": 262,
+        "w": 10,
+        "h": 11,
+        "bottom": 273,
+        "shearedFrame": false
+      },
+      "openInPixels": {
+        "text": "Open in Pixels",
+        "x": 1143,
+        "y": 229,
+        "w": 97,
+        "h": 44,
+        "bottom": 273,
+        "shearedFrame": false,
+        "href": "/pixels/day?date=2026-10-28"
+      },
+      "terraria": {
+        "text": "Terraria-on-Sea",
+        "x": 40,
+        "y": 673,
+        "w": 126,
+        "h": 29,
+        "bottom": 702,
+        "shearedFrame": false
+      },
+      "lvMax": {
+        "text": "Lv 10 · Max",
+        "x": 40,
+        "y": 718,
+        "w": 590,
+        "h": 24,
+        "bottom": 742,
+        "shearedFrame": false
+      },
+      "habitsDone": {
+        "text": "4 of 6 habits done today",
+        "x": 40,
+        "y": 742,
+        "w": 590,
+        "h": 24,
+        "bottom": 766,
+        "shearedFrame": false
+      },
+      "streak": {
+        "text": "Longest streak: 4-day streak",
+        "x": 40,
+        "y": 766,
+        "w": 590,
+        "h": 24,
+        "bottom": 790,
+        "shearedFrame": false
+      },
+      "plan": [
+        {
+          "text": "Plan a trip",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0,
+          "shearedFrame": false
+        },
+        {
+          "text": "Plan a trip",
+          "x": 312,
+          "y": 346,
+          "w": 88,
+          "h": 44,
+          "bottom": 390,
+          "shearedFrame": false
+        },
+        {
+          "text": "Plan a trip",
+          "x": 312,
+          "y": 346,
+          "w": 88,
+          "h": 44,
+          "bottom": 390,
+          "shearedFrame": false
+        }
+      ],
+      "h1": {
+        "text": "Thursday, October 29",
+        "x": 40,
+        "y": 89,
+        "w": 392,
+        "h": 44,
+        "bottom": 133,
+        "shearedFrame": false
+      },
+      "pins": [
+        {
+          "text": "Holdings",
+          "x": 813,
+          "y": 65,
+          "w": 77,
+          "h": 44,
+          "bottom": 109,
+          "shearedFrame": false
+        },
+        {
+          "text": "Trips",
+          "x": 906,
+          "y": 65,
+          "w": 50,
+          "h": 44,
+          "bottom": 109,
+          "shearedFrame": false
+        },
+        {
+          "text": "Library",
+          "x": 972,
+          "y": 65,
+          "w": 65,
+          "h": 44,
+          "bottom": 109,
+          "shearedFrame": false
+        },
+        {
+          "text": "Plan a trip",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0,
+          "shearedFrame": false
+        },
+        {
+          "text": "Add media",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0,
+          "shearedFrame": false
+        },
+        {
+          "text": "Add transaction",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0,
+          "shearedFrame": false
+        },
+        {
+          "text": "Record a measurement",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0,
+          "shearedFrame": false
+        },
+        {
+          "text": "Start or resume a workout",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0,
+          "shearedFrame": false
+        }
+      ]
+    }
+  },
+  "undo": {
+    "namedHabit": "Synthetic habit 1",
+    "before": {
+      "textHabits": [
+        "4 of 6 habits done today"
+      ],
+      "textStreak": [
+        "Longest streak: 4-day streak"
+      ],
+      "summary": {
+        "name": "Terraria-on-Sea",
+        "founded_on": "2023-01-01",
+        "level": 10,
+        "xp": 56990,
+        "level_xp_start": 5000,
+        "next_level_xp": null,
+        "today": "2026-10-29",
+        "today_done": 4,
+        "today_total": 6,
+        "longest_streak": 4,
+        "longest_streak_unit": "days"
+      }
+    },
+    "checkFound": 1,
+    "afterCheck": {
+      "textHabits": [
+        "5 of 6 habits done today"
+      ],
+      "textStreak": [
+        "Longest streak: 5-day streak"
+      ],
+      "undoLabels": [
+        "Undo Synthetic habit 0",
+        "Undo Synthetic habit 1",
+        "Undo Synthetic habit 2",
+        "Undo Synthetic habit 3",
+        "Undo Synthetic habit 5"
+      ],
+      "summary": {
+        "name": "Terraria-on-Sea",
+        "founded_on": "2023-01-01",
+        "level": 10,
+        "xp": 57000,
+        "level_xp_start": 5000,
+        "next_level_xp": null,
+        "today": "2026-10-29",
+        "today_done": 5,
+        "today_total": 6,
+        "longest_streak": 5,
+        "longest_streak_unit": "days"
+      }
+    },
+    "undoFound": 1,
+    "undoLabel": "Undo Synthetic habit 1",
+    "afterUndo": {
+      "textHabits": [
+        "4 of 6 habits done today"
+      ],
+      "textStreak": [
+        "Longest streak: 4-day streak"
+      ],
+      "checkLabels": [
+        "Check in Synthetic habit 1",
+        "Check in Synthetic habit 4"
+      ],
+      "summary": {
+        "name": "Terraria-on-Sea",
+        "founded_on": "2023-01-01",
+        "level": 10,
+        "xp": 56990,
+        "level_xp_start": 5000,
+        "next_level_xp": null,
+        "today": "2026-10-29",
+        "today_done": 4,
+        "today_total": 6,
+        "longest_streak": 4,
+        "longest_streak_unit": "days"
+      }
+    }
+  },
+  "hubSettle390": {
+    "ms": 214,
+    "h1": "Thursday, October 29",
+    "samples": [
+      {
+        "t": 57,
+        "h1": "Checking dates…"
+      },
+      {
+        "t": 109,
+        "h1": "Checking dates…"
+      },
+      {
+        "t": 161,
+        "h1": "Checking dates…"
+      },
+      {
+        "t": 214,
+        "h1": "Thursday, October 29"
+      }
+    ],
+    "navMs": 256
+  },
+  "hub390": {
+    "meta": {
+      "url": "/hub",
+      "title": "Workspace",
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 1095,
+      "h1": "Thursday, October 29",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Saturday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nNo accounts yet. Add an account to see net worth here.\n\nAdd an account\nHub\nApps\nAdd\nFind\nSections",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:12:10 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "dockTop": 1095,
+      "dockLabels": [
+        "Edit pins",
+        "Holdings",
+        "Activity",
+        "Trips",
+        "Library",
+        "Health",
+        "Pixels",
+        "Town",
+        "Weekly review",
+        "Garage"
+      ],
+      "plan": [
+        {
+          "text": "Plan a trip",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "bottom": 0,
+          "shearedFrame": false,
+          "shearedDock": false
+        },
+        {
+          "text": "Plan a trip",
+          "x": 16,
+          "y": 709,
+          "w": 88,
+          "h": 44,
+          "bottom": 753,
+          "shearedFrame": false,
+          "shearedDock": false
+        },
+        {
+          "text": "Plan a trip",
+          "x": 16,
+          "y": 709,
+          "w": 88,
+          "h": 44,
+          "bottom": 753,
+          "shearedFrame": false,
+          "shearedDock": false
+        }
+      ],
+      "habitsY": 406,
+      "upNextY": 595
+    }
+  },
+  "finance1280": {
+    "meta": {
+      "url": "/finance",
+      "title": "Home · Finance",
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": null,
+      "h1": "Home",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 27\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 27\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nPosted inflows sit above zero and spending below. Scheduled bills and pay use the same dates. Balances are not derived from these flows.\n\nNo posted activity or scheduled items this month. Due work still appears when a bill or paycheck is on the calendar.\n\nFrom\nTuesday, 1 December 2026\nThrough\nThursday, 31 December 2026\nOpen this range in Activity\n\nSpending rose $⁠0.00 vs Nov 1–27.\n\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 27\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdi",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:13:10 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\nDec 27\nIn $⁠0.00\nSpent $⁠0.00\n\nPosted · inflows above zero, spending below\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n\nScheduled bills and pay\n\nDec 27\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nPosted inflows sit above zero and spending below. Scheduled bills and pay use the same dates. Balances are not derived from these flows.\n\nNo posted activity or scheduled items this month. Due work still appears when a bill or paycheck is on the calendar.\n\nFrom\nTuesday, 1 December 2026\nThrough\nThursday, 31 December 2026\nOpen this range in Activity\n\nSpending rose $⁠0.00 vs Nov 1–27.\n\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 27\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time",
+      "netWorthLine": "Net worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$",
+      "equation": null,
+      "month": "December",
+      "selectedDay": "Dec 27",
+      "week": null,
+      "comparison": "Spending rose $⁠0.00 vs Nov 1–27.",
+      "resolved": [
+        "Tuesday, 1 December 2026",
+        "Thursday, 31 December 2026"
+      ],
+      "dateInputs": [
+        {
+          "value": "2026-12-01",
+          "name": "plotFrom",
+          "id": "",
+          "label": "FromTuesday, 1 December 2026",
+          "y": 653,
+          "nearby": "From Tuesday, 1 December 2026"
+        },
+        {
+          "value": "2026-12-31",
+          "name": "plotThrough",
+          "id": "",
+          "label": "ThroughThursday, 31 December 2026",
+          "y": 653,
+          "nearby": "Through Thursday, 31 December 2026"
+        }
+      ],
+      "refresh": true,
+      "quote": "Quote date: none"
+    }
+  },
+  "finance390": {
+    "meta": {
+      "url": "/finance",
+      "title": "Home · Finance",
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 787,
+      "h1": "Home",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 27\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nDec 27\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nFrom\nTuesday, 1 December 2026\nThrough\nThursday, 31 December 2026\nOpen this range in Activity\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 27\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation.\n\nHub\nApps\nAdd\nFind\nSections",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:10 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "dockTop": 787,
+      "controls": [
+        {
+          "text": "Calendar",
+          "y": 104,
+          "bottom": 148,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Previous week",
+          "y": 501,
+          "bottom": 545,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Previous week",
+          "y": 501,
+          "bottom": 545,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Next week",
+          "y": 501,
+          "bottom": 545,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Next week",
+          "y": 501,
+          "bottom": 545,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Previous day",
+          "y": 683,
+          "bottom": 727,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Previous day",
+          "y": 683,
+          "bottom": 727,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Next day",
+          "y": 683,
+          "bottom": 727,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Next day",
+          "y": 683,
+          "bottom": 727,
+          "shearedDock": false,
+          "shearedFrame": false
+        }
+      ],
+      "noPosted": {
+        "text": "No posted rows on this day.",
+        "y": 727,
+        "bottom": 745,
+        "shearedDock": false,
+        "shearedFrame": false
+      },
+      "tabs": [
+        {
+          "text": "Home",
+          "y": 60,
+          "bottom": 104,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Accounts",
+          "y": 60,
+          "bottom": 104,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Holdings",
+          "y": 60,
+          "bottom": 104,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Activity",
+          "y": 60,
+          "bottom": 104,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Calendar",
+          "y": 104,
+          "bottom": 148,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Bills",
+          "y": 104,
+          "bottom": 148,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Pay",
+          "y": 104,
+          "bottom": 148,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Planning",
+          "y": 104,
+          "bottom": 148,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        {
+          "text": "Imports",
+          "y": 104,
+          "bottom": 148,
+          "shearedDock": false,
+          "shearedFrame": false
+        }
+      ]
+    }
+  },
+  "travel1280": {
+    "meta": {
+      "url": "/travel",
+      "title": "Travel · Trips",
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": null,
+      "h1": "Trips",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 1 – 6, 2023\nNo destination saved.\nPast\n1456 days ago\nSynthetic journey 0\n\nPTO off\n\nOpen this trip →\n\nMar 17 – 22, 2023\nNo destination saved.\nPast\n1381 days ago\nSynthetic journey 1\n\nPTO off\n\nOpen this trip →\n\nMay 31 – Jun 5, 2023\nNo destination saved.\nPast\n1306 days ago\nSynthetic journey 2\n\nPTO off\n\nOpen this trip →\n\nAug 14 – 19, 2023\nNo destination saved.\nPast\n1231 days ago\nSynthetic journey 3\n\nPTO off\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:11 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "showAll": [
+        {
+          "text": "Show all 21 past trips",
+          "y": 580,
+          "bottom": 624,
+          "h": 44,
+          "shearedFrame": false
+        },
+        {
+          "text": "Show all 21 past trips",
+          "y": 580,
+          "bottom": 624,
+          "h": 44,
+          "shearedFrame": false
+        }
+      ],
+      "dates": [
+        "Jun 5, 2023"
+      ],
+      "ages": [
+        "1456 days ago",
+        "1381 days ago",
+        "1306 days ago",
+        "1231 days ago"
+      ],
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 1 – 6, 2023\nNo destination saved.\nPast\n1456 days ago\nSynthetic journey 0\n\nPTO off\n\nOpen this trip →\n\nMar 17 – 22, 2023\nNo destination saved.\nPast\n1381 days ago\nSynthetic journey 1\n\nPTO off\n\nOpen this trip →\n\nMay 31 – Jun 5, 2023\nNo destination saved.\nPast\n1306 days ago\nSynthetic journey 2\n\nPTO off\n\nOpen this trip →\n\nAug 14 – 19, 2023\nNo destination saved.\nPast\n1231 days ago\nSynthetic journey 3\n\nPTO off\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO"
+    }
+  },
+  "travel390": {
+    "meta": {
+      "url": "/travel",
+      "title": "Travel · Trips",
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 787,
+      "h1": "Trips",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 1 – 6, 2023\nNo destination saved.\nPast\n1456 days ago\nSynthetic journey 0\n\nOpen this trip →\n\nMar 17 – 22, 2023\nNo destination saved.\nPast\n1381 days ago\nSynthetic journey 1\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:12 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "dates": [],
+      "ages": [
+        "1456 days ago",
+        "1381 days ago"
+      ],
+      "snippet": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 1 – 6, 2023\nNo destination saved.\nPast\n1456 days ago\nSynthetic journey 0\n\nOpen this trip →\n\nMar 17 – 22, 2023\nNo destination saved.\nPast\n1381 days ago\nSynthetic journey 1\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections"
+    }
+  },
+  "planOpen1280": {
+    "destReady": false,
+    "startReady": false,
+    "endReady": false,
+    "radios": [
+      {
+        "text": "Flight/date",
+        "checked": "false"
+      },
+      {
+        "text": "Calendar booking",
+        "checked": "false"
+      },
+      {
+        "text": "Manual",
+        "checked": "false"
+      }
+    ],
+    "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nChoose a flight and date, a calendar booking, or dates you already know."
+  },
+  "planManual1280": {
+    "destReady": true,
+    "startReady": true,
+    "endReady": true,
+    "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel"
+  },
+  "planOpen390": {
+    "destReady": false,
+    "startReady": false,
+    "endReady": false,
+    "radios": [
+      {
+        "text": "Flight/date",
+        "checked": "false"
+      },
+      {
+        "text": "Calendar booking",
+        "checked": "false"
+      },
+      {
+        "text": "Manual",
+        "checked": "false"
+      }
+    ],
+    "snippet": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nChoose a flight and date, a calendar booking, or dates you already know.\n\nHub\nApps\nAdd\nFind\nSections"
+  },
+  "planManual390": {
+    "dockTop": 771,
+    "dest": {
+      "label": {
+        "text": "Destination city",
+        "x": 37,
+        "y": 376,
+        "w": 93,
+        "h": 20,
+        "bottom": 396,
+        "right": 130
+      },
+      "input": {
+        "text": "",
+        "x": 37,
+        "y": 408,
+        "w": 316,
+        "h": 50,
+        "bottom": 458,
+        "right": 353
+      }
+    },
+    "departure": {
+      "label": {
+        "text": "Departure date",
+        "x": 37,
+        "y": 507,
+        "w": 89,
+        "h": 20,
+        "bottom": 527,
+        "right": 126
+      },
+      "input": {
+        "text": "",
+        "x": 37,
+        "y": 539,
+        "w": 154,
+        "h": 52,
+        "bottom": 591,
+        "right": 191
+      }
+    },
+    "returnDate": {
+      "label": {
+        "text": "Return date",
+        "x": 199,
+        "y": 507,
+        "w": 70,
+        "h": 20,
+        "bottom": 527,
+        "right": 269
+      },
+      "input": {
+        "text": "",
+        "x": 199,
+        "y": 539,
+        "w": 154,
+        "h": 52,
+        "bottom": 591,
+        "right": 353
+      }
+    },
+    "actions": [
+      {
+        "text": "Save trip",
+        "x": 37,
+        "y": 1153,
+        "w": 0,
+        "h": 0,
+        "bottom": 1153,
+        "right": 37
+      },
+      {
+        "text": "Save trip",
+        "x": 36,
+        "y": 1152,
+        "w": 44,
+        "h": 44,
+        "bottom": 1196,
+        "right": 80
+      },
+      {
+        "text": "Save draft",
+        "x": 47,
+        "y": 1153,
+        "w": 0,
+        "h": 0,
+        "bottom": 1153,
+        "right": 47
+      },
+      {
+        "text": "Save draft",
+        "x": 46,
+        "y": 1152,
+        "w": 44,
+        "h": 44,
+        "bottom": 1196,
+        "right": 90
+      },
+      {
+        "text": "Cancel",
+        "x": 36,
+        "y": 1131,
+        "w": 1,
+        "h": 44,
+        "bottom": 1175,
+        "right": 37
+      },
+      {
+        "text": "Cancel",
+        "x": 8,
+        "y": 780,
+        "w": 105,
+        "h": 56,
+        "bottom": 836,
+        "right": 113
+      },
+      {
+        "text": "Save draft",
+        "x": 121,
+        "y": 780,
+        "w": 105,
+        "h": 56,
+        "bottom": 836,
+        "right": 227
+      },
+      {
+        "text": "Save trip",
+        "x": 235,
+        "y": 780,
+        "w": 147,
+        "h": 56,
+        "bottom": 836,
+        "right": 382
+      }
+    ],
+    "returnCoveredByActions": false,
+    "snippet": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\n\n0 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nCancel\nSave draft\nSave trip"
+  },
+  "planFilled": {
+    "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nLock\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nThu, Oct 29\n\nReturn date\n(required)\n\nMon, Nov 2\n\nOct 29 – Nov 2 · 4 nights\n\nAdd destination\n\nTrip: Lisbon\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\nThu, Oct 29\nFull\nHalf\nNone\nFri, Oct 30\nFull\nHalf\nNone\nSat, Oct 31\nWEEKEND\nFull\nHalf\nNone\nSun, Nov 1\nWEEKEND\nFull\nHalf\nNone\nMon, Nov 2\nFull\nHalf\nNone\n\n3 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel",
+    "civil": [
+      "Thu, Oct 29",
+      "Mon, Nov 2",
+      "Thu, Oct 29",
+      "Fri, Oct 30",
+      "Sat, Oct 31",
+      "Sun, Nov 1",
+      "Mon, Nov 2"
+    ],
+    "range": [
+      "Oct 29 – Nov 2 · 4 nights"
+    ]
+  },
+  "mediaNow1280": {
+    "url": "/media",
+    "title": "Media · Now",
+    "vw": 1280,
+    "vh": 800,
+    "dockTop": null,
+    "h1": "Now",
+    "nativeBtn": 0,
+    "overflowX": false,
+    "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nNow\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit",
+    "isoDate": "2026-12-27",
+    "localDate": "Sun Dec 27 2026 04:14:15 GMT+0000 (Coordinated Universal Time)"
+  },
+  "mediaLibrary1280": {
+    "meta": {
+      "url": "/media/library",
+      "title": "Media · Library",
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": 3474,
+      "h1": "Library",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nLock\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSynthetic book 170\n\nCompleted\n\nS\nSynthetic book 169\nbook\nSynthetic book 169\n\nCompleted\n\nS\nSynthetic book 168\nbook\nSynthetic book 168\n\nCompleted\n\nS\nSynthetic book 167\nbook\nSynthetic book 167\n\nCompleted\n\nS\nSynthetic book 166\nbook\nSynthetic book 166\n\nCompleted\n\nS\nSynthetic book 165\nbook\nSynthetic book 165\n\nCompleted\n\nS\nSynthetic book 164\nbook\nSynthetic book 164\n\nCompleted\n\nS\nSynthetic book 163\nbook\nSynthetic book 163\n\nCompleted\n\nS\nSynthetic book 162\nbook\nSynthetic book 162\n\nCompleted\n\nS\nSynthetic book 161\nbook\nSynthetic book 161\n\nCompleted\n\nS\nSynthetic book 160\nbook\nSynthetic book 160\n\nCompleted\n\nS\nSynthetic book 159\nbook\nSynthetic book 159\n\nCompleted\n\nS\nSynthetic book 158\nbook\nSynthetic book 158\n\nCompleted\n\nS\nSynthetic book 157\nbook\nSynthetic book 157\n\nCompleted\n\nS\nSynthetic book 156\nbook\nSynt",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:16 GMT+0000 (Coordinated Universal Time)"
+    },
+    "spines": {
+      "spines": [
+        {
+          "text": "Synthetic book 179",
+          "inner": "Synthetic book 179",
+          "w": 67,
+          "h": 21,
+          "y": 538,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 178",
+          "inner": "Synthetic book 178",
+          "w": 67,
+          "h": 21,
+          "y": 663,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 177",
+          "inner": "Synthetic book 177",
+          "w": 67,
+          "h": 21,
+          "y": 788,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 176",
+          "inner": "Synthetic book 176",
+          "w": 67,
+          "h": 21,
+          "y": 913,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 175",
+          "inner": "Synthetic book 175",
+          "w": 67,
+          "h": 21,
+          "y": 1038,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 174",
+          "inner": "Synthetic book 174",
+          "w": 67,
+          "h": 21,
+          "y": 1163,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 173",
+          "inner": "Synthetic book 173",
+          "w": 67,
+          "h": 21,
+          "y": 1288,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 172",
+          "inner": "Synthetic book 172",
+          "w": 67,
+          "h": 21,
+          "y": 1413,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 171",
+          "inner": "Synthetic book 171",
+          "w": 67,
+          "h": 21,
+          "y": 1538,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 170",
+          "inner": "Synthetic book 170",
+          "w": 67,
+          "h": 21,
+          "y": 1663,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 169",
+          "inner": "Synthetic book 169",
+          "w": 67,
+          "h": 21,
+          "y": 1788,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 168",
+          "inner": "Synthetic book 168",
+          "w": 67,
+          "h": 21,
+          "y": 1913,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 167",
+          "inner": "Synthetic book 167",
+          "w": 67,
+          "h": 21,
+          "y": 2038,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 166",
+          "inner": "Synthetic book 166",
+          "w": 67,
+          "h": 21,
+          "y": 2163,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 165",
+          "inner": "Synthetic book 165",
+          "w": 67,
+          "h": 21,
+          "y": 2288,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        },
+        {
+          "text": "Synthetic book 164",
+          "inner": "Synthetic book 164",
+          "w": 67,
+          "h": 21,
+          "y": 2413,
+          "scrollH": 21,
+          "clientH": 21,
+          "scrollW": 67,
+          "clientW": 67,
+          "midWord": true,
+          "wrapped": false
+        }
+      ],
+      "lastVisible": {
+        "text": "SSynthetic book 177 book Synthetic book 177 Comple",
+        "y": 696,
+        "bottom": 821
+      }
+    }
+  },
+  "mediaNow390": {
+    "url": "/media",
+    "title": "Media · Now",
+    "vw": 390,
+    "vh": 844,
+    "dockTop": 787,
+    "h1": "Now",
+    "nativeBtn": 0,
+    "overflowX": false,
+    "bodyHead": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nLoading releases…\n\nHub\nApps\nAdd\nFind\nSections",
+    "isoDate": "2026-12-27",
+    "localDate": "Sun Dec 27 2026 04:14:16 GMT+0000 (Coordinated Universal Time)"
+  },
+  "mediaLibrary390": {
+    "meta": {
+      "url": "/media/library",
+      "title": "Media · Library",
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 3472,
+      "h1": "Library",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nMedia\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthetic book 177\n\nCompleted\n\nS\nSynthetic book 176\nbook\nSynthetic book 176\n\nCompleted\n\nS\nSynthetic book 175\nbook\nSynthetic book 175\n\nCompleted\n\nS\nSynthetic book 174\nbook\nSynthetic book 174\n\nCompleted\n\nS\nSynthetic book 173\nbook\nSynthetic book 173\n\nCompleted\n\nS\nSynthetic book 172\nbook\nSynthetic book 172\n\nCompleted\n\nS\nSynthetic book 171\nbook\nSynthetic book 171\n\nCompleted\n\nS\nSynthetic book 170\nbook\nSynthetic book 170\n\nCompleted\n\nS\nSynthetic book 169\nbook\nSynthetic book 169\n\nCompleted\n\nS\nSynthetic book 168\nbook\nSynthetic book 168\n\nCompleted\n\nS\nSynthetic book 167\nbook\nSynthetic book 167\n\nCompleted\n\nS\nSynthetic book 166\nbook\nSynthetic book 166\n\nCompleted\n\nS\nSynthetic book 165\nbook\nSynthetic book 165\n\nCompleted\n\nS\nSynthetic book 164\nbook\nSynthetic book 164\n\nCompleted\n\nS\nSynthetic book 163\nbook\nSynthetic book 163\n\nCompleted\n\nS\nSynthetic book 162\nbook\nSynthetic book 162\n\nCompleted\n\nS\nSynthetic book 161\nbook\nSynthetic book 161\n\nCompleted\n\nS\nSynthetic book 160\nbook\nSynthetic book 160\n\nCompleted\n\nS\nSynthetic book 159\nbook\nSynthetic book 159\n\nCompleted\n\nS\nSynthetic book 158\nbook\nSynthetic book 158\n\nCompleted\n\nS\nSynthetic book 157\nbook\nSynthetic book 157\n\nCompleted\n\nS\nSynthetic book 156\nbook\nSynthetic book 156\n\nCompleted\n\nPrevious items\n1–24 of 180\nNext items\nHub\nApps",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:16 GMT+0000 (Coordinated Universal Time)"
+    },
+    "spines": {
+      "dockTop": 3472,
+      "spines": [
+        {
+          "text": "SSynthetic book 179",
+          "inner": "S\nSynthetic book 179",
+          "w": 72,
+          "h": 108,
+          "y": 452,
+          "bottom": 560,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 179",
+          "inner": "S\nSynthetic book 179",
+          "w": 88,
+          "h": 108,
+          "y": 452,
+          "bottom": 560,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 179",
+          "inner": "S\nSynthetic book 179",
+          "w": 80,
+          "h": 108,
+          "y": 452,
+          "bottom": 560,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 179",
+          "inner": "Synthetic book 179",
+          "w": 75,
+          "h": 21,
+          "y": 536,
+          "bottom": 557,
+          "scrollH": 21,
+          "clientH": 21,
+          "midWord": true,
+          "wrapped": false,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 178",
+          "inner": "S\nSynthetic book 178",
+          "w": 72,
+          "h": 108,
+          "y": 577,
+          "bottom": 685,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 178",
+          "inner": "S\nSynthetic book 178",
+          "w": 88,
+          "h": 108,
+          "y": 577,
+          "bottom": 685,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 178",
+          "inner": "S\nSynthetic book 178",
+          "w": 80,
+          "h": 108,
+          "y": 577,
+          "bottom": 685,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 178",
+          "inner": "Synthetic book 178",
+          "w": 75,
+          "h": 21,
+          "y": 661,
+          "bottom": 682,
+          "scrollH": 21,
+          "clientH": 21,
+          "midWord": true,
+          "wrapped": false,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 177",
+          "inner": "S\nSynthetic book 177",
+          "w": 72,
+          "h": 108,
+          "y": 702,
+          "bottom": 810,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 177",
+          "inner": "S\nSynthetic book 177",
+          "w": 88,
+          "h": 108,
+          "y": 702,
+          "bottom": 810,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 177",
+          "inner": "S\nSynthetic book 177",
+          "w": 80,
+          "h": 108,
+          "y": 702,
+          "bottom": 810,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 177",
+          "inner": "Synthetic book 177",
+          "w": 75,
+          "h": 21,
+          "y": 786,
+          "bottom": 807,
+          "scrollH": 21,
+          "clientH": 21,
+          "midWord": true,
+          "wrapped": false,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 176",
+          "inner": "S\nSynthetic book 176",
+          "w": 72,
+          "h": 108,
+          "y": 827,
+          "bottom": 935,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 176",
+          "inner": "S\nSynthetic book 176",
+          "w": 88,
+          "h": 108,
+          "y": 827,
+          "bottom": 935,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "SSynthetic book 176",
+          "inner": "S\nSynthetic book 176",
+          "w": 80,
+          "h": 108,
+          "y": 827,
+          "bottom": 935,
+          "scrollH": 108,
+          "clientH": 108,
+          "midWord": true,
+          "wrapped": true,
+          "shearedDock": false
+        },
+        {
+          "text": "Synthetic book 176",
+          "inner": "Synthetic book 176",
+          "w": 75,
+          "h": 21,
+          "y": 911,
+          "bottom": 932,
+          "scrollH": 21,
+          "clientH": 21,
+          "midWord": true,
+          "wrapped": false,
+          "shearedDock": false
+        }
+      ],
+      "lastRow": {
+        "text": "SSynthetic book 176 book Synthetic book 176 Comple",
+        "y": 819,
+        "bottom": 944,
+        "shearedDock": false
+      }
+    }
+  },
+  "mediaDetail1280": {
+    "h1": "Synthetic book 179",
+    "ratings": [
+      "0 out of 10",
+      "0.5 out of 10",
+      "1 out of 10",
+      "10 out of 10"
+    ],
+    "save": {
+      "text": "Save changes",
+      "y": 1225,
+      "bottom": 1269,
+      "inView": false
+    },
+    "vh": 800
+  },
+  "mediaDetailHalf1280": {
+    "checked": "0.5 out of 10",
+    "unsaved": true,
+    "save": {
+      "y": 1225,
+      "bottom": 1269,
+      "inView": false
+    }
+  },
+  "mediaDetail390": {
+    "dockTop": 787,
+    "save": {
+      "text": "Save changes",
+      "y": 1450,
+      "bottom": 1494,
+      "shearedDock": false,
+      "inView": false
+    },
+    "rating": {
+      "text": "Rating",
+      "y": 773,
+      "bottom": 794,
+      "shearedDock": true,
+      "inView": true
+    },
+    "h1": "Synthetic book 179"
+  },
+  "town1280": {
+    "meta": {
+      "url": "/town",
+      "title": "Town",
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": 932,
+      "h1": "Terraria-on-Sea",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym\nOpen\nSynthetic habit 0\nLv 5 · 4-day streak\nSynthetic habit 1\nLv 5 · 4-day streak\nSynthetic habit 2\nLv 5 · 3-day streak\nSynthetic habit 3\nLv 5 · 4-day streak\nSynthetic habit 4\nLv 5 · 4-day streak\nSynthetic habit 5\nLv 5 · 3-day streak\nDiscoveries\nSynthetic archived habit\nArchived\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:19 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "rows": {
+        "Music bar": {
+          "text": "Music bar",
+          "y": 548,
+          "bottom": 568,
+          "h": 20,
+          "w": 66,
+          "shearedFrame": false
+        },
+        "Arcade": {
+          "text": "Arcade",
+          "y": 548,
+          "bottom": 568,
+          "h": 20,
+          "w": 47,
+          "shearedFrame": false
+        },
+        "Clinic": {
+          "text": "Clinic",
+          "y": 597,
+          "bottom": 617,
+          "h": 20,
+          "w": 38,
+          "shearedFrame": false
+        },
+        "Gym": {
+          "text": "Gym",
+          "y": 597,
+          "bottom": 617,
+          "h": 20,
+          "w": 31,
+          "shearedFrame": false
+        },
+        "Library": {
+          "text": "Library",
+          "y": 499,
+          "bottom": 519,
+          "h": 20,
+          "w": 58,
+          "shearedFrame": false
+        },
+        "Home": {
+          "text": "Home",
+          "y": 401,
+          "bottom": 421,
+          "h": 20,
+          "w": 57,
+          "shearedFrame": false
+        },
+        "Synthetic habit 4": {
+          "text": "Synthetic habit 4",
+          "y": 744,
+          "bottom": 764,
+          "h": 20,
+          "w": 116,
+          "shearedFrame": false
+        },
+        "Synthetic habit 5": {
+          "text": "Synthetic habit 5",
+          "y": 744,
+          "bottom": 764,
+          "h": 20,
+          "w": 116,
+          "shearedFrame": false
+        }
+      },
+      "map": {
+        "w": 856,
+        "h": 44,
+        "y": 101
+      },
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n4-day streak\nUndo\nSynthetic habit 1\nGarden\n4-day streak\nCheck in\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia · +0/10 XP today\nMedia\nTravel · +0/15 XP today\nTravel\nTreasury\nNo spending plan\n\nRest day used this week\n\n+ New habit\nHistory\nAll lots are built.\n\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nResidential\nTreasury\nNo spending plan\nHall\nCivic hall\nTerminal\nLv 1 · Travel\nLibrary\nLv 2 · Media\nTheater\nMovies\nMusic bar\nArtists\nArcade\nGames\nClinic\nOpen\nGym"
+    }
+  },
+  "town390": {
+    "meta": {
+      "url": "/town",
+      "title": "Town",
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 1105,
+      "h1": "Terraria-on-Sea",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:20 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "dockTop": 1105,
+      "rows": {
+        "Clinic": {
+          "text": "Clinic",
+          "y": 655,
+          "bottom": 675,
+          "h": 20,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        "Gym": {
+          "text": "Gym",
+          "y": 655,
+          "bottom": 675,
+          "h": 20,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        "Music bar": {
+          "text": "Music bar",
+          "y": 607,
+          "bottom": 627,
+          "h": 20,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        "Arcade": {
+          "text": "Arcade",
+          "y": 607,
+          "bottom": 627,
+          "h": 20,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        "Synthetic habit 2": {
+          "text": "Synthetic habit 2",
+          "y": 744,
+          "bottom": 784,
+          "h": 40,
+          "shearedDock": false,
+          "shearedFrame": false
+        },
+        "Synthetic habit 3": {
+          "text": "Synthetic habit 3",
+          "y": 744,
+          "bottom": 784,
+          "h": 40,
+          "shearedDock": false,
+          "shearedFrame": false
+        }
+      },
+      "map": {
+        "w": 366,
+        "h": 94
+      },
+      "snippet": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 1\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynthetic archived habit\nTown\n\nChoose a lot to inspect it. Today stays available for check-in.\n\nKeepsake shelf\nVisit Home\nVisit the Hall\nOptional quests\nResidents\nDiscoveries\nMemory Shelves\nHarbor Rhythm\nWorkshop\nStamps\nHub\nApps\nAdd\nFind\nSections"
+    }
+  },
+  "clinic1280": {
+    "meta": {
+      "url": "/town/clinic",
+      "title": "Town · Clinic",
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": null,
+      "h1": "Clinic",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:20 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nClinic\n\nAdd\nLock\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup",
+      "date": [
+        "2026-10-29"
+      ],
+      "civil": [
+        "Measured on",
+        "Thursday, 29 October 2026"
+      ],
+      "noWeight": true
+    }
+  },
+  "clinicWeight1280": {
+    "dialog": true,
+    "snippet": "Add weight\n\nSaved values stay in canonical units. This choice only changes how they are shown.\n\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nLogged on 2026-10-29\n\nWeight (lb)\n(required)\n\nSave\nCancel"
+  },
+  "clinic390": {
+    "meta": {
+      "url": "/town/clinic",
+      "title": "Town · Clinic",
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 738,
+      "h1": "Clinic",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:22 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "dockTop": 738,
+      "items": [
+        {
+          "text": "Add weight",
+          "y": 267,
+          "bottom": 311,
+          "shearedDock": false
+        },
+        {
+          "text": "Add weight",
+          "y": 267,
+          "bottom": 311,
+          "shearedDock": false
+        },
+        {
+          "text": "Save",
+          "y": 593,
+          "bottom": 637,
+          "shearedDock": false
+        },
+        {
+          "text": "Save",
+          "y": 593,
+          "bottom": 637,
+          "shearedDock": false
+        },
+        {
+          "text": "Cancel",
+          "y": 593,
+          "bottom": 637,
+          "shearedDock": false
+        },
+        {
+          "text": "Cancel",
+          "y": 593,
+          "bottom": 637,
+          "shearedDock": false
+        },
+        {
+          "text": "Explore room",
+          "y": 738,
+          "bottom": 782,
+          "shearedDock": true
+        },
+        {
+          "text": "Explore room",
+          "y": 738,
+          "bottom": 782,
+          "shearedDock": true
+        },
+        {
+          "text": "Clinic records",
+          "y": 738,
+          "bottom": 782,
+          "shearedDock": true
+        },
+        {
+          "text": "Clinic records",
+          "y": 738,
+          "bottom": 782,
+          "shearedDock": true
+        }
+      ],
+      "snippet": "Skip to content\nV\nHealth\nsynthetic\nHub\n\nHEALTH\n\nClinic\nClinic\nGym\nAdd weight\nWeight (lb)\n(required)\nMeasured on\n(required)\n\nThursday, 29 October 2026\n\nPounds\nKilograms\nSave\nCancel\n\nNo weight yet.\n\nShown in pounds. Stored in kilograms.\n\nExplore room\nClinic records\n\nDrag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.\n\nZoom in\nZoom out\nReset view\nReception\nWeight station\nHeart rate station\nBlood pressure station\nSleep station\nLab folders\nCheckup book\nClinic\n\nReception, the vital stations, the lab folders, and the checkup book open the same records.\n\nNo entries yet.\n\nAdd resting heart rate\nAdd blood pressure\nAdd sleep\nAdd lab result\nAdd checkup\nHub\nApps\nAdd\nFind\nSections"
+    }
+  },
+  "clinicWeight390": {
+    "dialog": true,
+    "actions": [
+      {
+        "text": "Save",
+        "y": 659,
+        "bottom": 703,
+        "visible": true
+      },
+      {
+        "text": "Save",
+        "y": 659,
+        "bottom": 703,
+        "visible": true
+      },
+      {
+        "text": "Cancel",
+        "y": 711,
+        "bottom": 755,
+        "visible": true
+      },
+      {
+        "text": "Cancel",
+        "y": 711,
+        "bottom": 755,
+        "visible": true
+      }
+    ]
+  },
+  "pixels1280": {
+    "meta": {
+      "url": "/pixels?year=2026&day=2026-10-29",
+      "title": "Pixels",
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": null,
+      "h1": "Pixels",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:23 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "openTown": [
+        {
+          "text": "Open Town check-in · Synthetic habit 2",
+          "x": 926,
+          "y": 751,
+          "w": 138,
+          "h": 44,
+          "bottom": 795,
+          "shearedFrame": false
+        },
+        {
+          "text": "Open Town check-in · Synthetic habit 3",
+          "x": 926,
+          "y": 877,
+          "w": 138,
+          "h": 44,
+          "bottom": 921,
+          "shearedFrame": false
+        },
+        {
+          "text": "Open Town check-in · Synthetic habit 5",
+          "x": 926,
+          "y": 1003,
+          "w": 138,
+          "h": 44,
+          "bottom": 1047,
+          "shearedFrame": false
+        },
+        {
+          "text": "Open Town check-in · Synthetic habit 0",
+          "x": 926,
+          "y": 1129,
+          "w": 138,
+          "h": 44,
+          "bottom": 1173,
+          "shearedFrame": false
+        }
+      ],
+      "less": {
+        "text": "Less",
+        "x": 40,
+        "y": 737,
+        "w": 25,
+        "h": 21,
+        "bottom": 758,
+        "shearedFrame": false
+      },
+      "more": {
+        "text": "More",
+        "x": 183,
+        "y": 737,
+        "w": 29,
+        "h": 21,
+        "bottom": 758,
+        "shearedFrame": false
+      },
+      "tripDay": {
+        "text": "Trip day",
+        "x": 229,
+        "y": 737,
+        "w": 69,
+        "h": 21,
+        "bottom": 758,
+        "shearedFrame": false
+      },
+      "selected": [
+        {
+          "text": "Thu, Oct 29, 2026Close",
+          "x": 917,
+          "y": 278,
+          "w": 310,
+          "h": 90,
+          "bottom": 368,
+          "shearedFrame": false
+        },
+        {
+          "text": "Thu, Oct 29, 2026",
+          "x": 917,
+          "y": 278,
+          "w": 310,
+          "h": 34,
+          "bottom": 312,
+          "shearedFrame": false
+        }
+      ],
+      "year": {
+        "text": "2026",
+        "x": 62,
+        "y": 277,
+        "w": 830,
+        "h": 156,
+        "bottom": 433,
+        "shearedFrame": false
+      },
+      "snippet": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nYear\n\nAdd\nLock\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 activities\n\nTown check-in · Synthetic habit 2\nTown check-in · Synthetic habit 3\nTown check-in · Synthetic habit 5\n\n1 more named records\n\nTown check-in · Synthetic habit 2\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 3\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 5\n\nChecked in 2026-10-29\n\nOpen Town check-in\nTown check-in · Synthetic habit 0\n\nChecked in 2026-10-29\n\nOpen Town check-in\nLearning annotations\n\nNo learning annotation on this day.\n\nVisit this day\n\nFinance has no budget plan.\n\nOpen Finance Activity\nSources and score\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work"
+    }
+  },
+  "pixels390": {
+    "meta": {
+      "url": "/pixels?year=2026&day=2026-10-29",
+      "title": "Pixels",
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 787,
+      "h1": "Pixels",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work\nHub\nApps\nAdd\nFind\nSections",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:24 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "days": [
+        {
+          "text": "Thursday, Oct 29, 2026, level 2",
+          "w": 29,
+          "h": 3,
+          "y": 286,
+          "selected": "true"
+        }
+      ],
+      "snippet": "Skip to content\nV\nPixels\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nno plan\nActivity\nBy app\nMonth view\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\n\nMonths across, days down. Use arrow keys to move, then Enter or Space to select.\n\nLess\nMore\nTrip day\nPlanned trip\nFuture\n\nRecorded since Jan 1, 2023. Earlier days are lived time with no suite data.\n\nDays after today are ahead of the calendar. They are not a predicted end.\n\nHow activity colors work\nHub\nApps\nAdd\nFind\nSections"
+    }
+  },
+  "settings1280": {
+    "meta": {
+      "url": "/settings",
+      "title": "Settings",
+      "vw": 1280,
+      "vh": 800,
+      "dockTop": null,
+      "h1": "Settings",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:24 GMT+0000 (Coordinated Universal Time)"
+    }
+  },
+  "settings390": {
+    "meta": {
+      "url": "/settings",
+      "title": "Settings",
+      "vw": 390,
+      "vh": 844,
+      "dockTop": 161,
+      "h1": "Settings",
+      "nativeBtn": 0,
+      "overflowX": false,
+      "bodyHead": "Skip to content\nV\nSettings\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections",
+      "isoDate": "2026-12-27",
+      "localDate": "Sun Dec 27 2026 04:14:24 GMT+0000 (Coordinated Universal Time)"
+    },
+    "geom": {
+      "dockTop": 161,
+      "notes": null,
+      "snippet": "Skip to content\nV\nSettings\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected\nHub\nApps\nAdd\nFind\nSections"
+    }
+  },
+  "account390": "Skip to content\nV\nHub\nsynthetic\nSettings\nLock\nSign out\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\n\nNothing scheduled through Saturday\n\nToday’s habits\nOpen Town\nSynthetic habit 1\nCheck in\nSynthetic habit 4\nCheck in\nShow all 6 habits\n\nTerraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLo",
+  "townSummaryAfter": {
+    "name": "Terraria-on-Sea",
+    "founded_on": "2023-01-01",
+    "level": 10,
+    "xp": 56990,
+    "level_xp_start": 5000,
+    "next_level_xp": null,
+    "today": "2026-10-29",
+    "today_done": 4,
+    "today_total": 6,
+    "longest_streak": 4,
+    "longest_streak_unit": "days"
+  },
+  "login1280": {
+    "url": "http://127.0.0.1:4210/auth/login",
+    "h1": "Sign in",
+    "layout": {
+      "w": 400,
+      "h": 956,
+      "x": 440,
+      "y": 72,
+      "cls": "auth-layout"
+    },
+    "panel": {
+      "w": 400,
+      "h": 441,
+      "x": 440,
+      "y": 587,
+      "cls": "login-panel"
+    },
+    "intro": {
+      "w": 400,
+      "h": 495,
+      "x": 440,
+      "y": 72,
+      "cls": "auth-intro"
+    },
+    "snippet": "Skip to content\nAccount\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nAccount\nThe username names this workspace account.\nSession\nSign-in opens the session. The passphrase is also the vault key.\nRecovery\nA lost passphrase cannot be reset. Encrypted records stay unreadable.\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+  },
+  "loginSkipFocus": {
+    "tag": "A",
+    "text": "Skip to content",
+    "href": "/auth/login#login-main",
+    "y": 8,
+    "w": 133,
+    "h": 60,
+    "outline": "rgb(23, 75, 179) solid 2px",
+    "outlineWidth": "2px"
+  },
+  "loginSkipEnter": {
+    "url": "http://127.0.0.1:4210/auth/login",
+    "path": "/auth/login",
+    "h1": "Sign in",
+    "activeId": "login-main",
+    "activeTag": "MAIN",
+    "snippet": "Skip to content\nAccount\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nAccount\nThe username names this workspace account.\nSession\nSign-in opens the session. The passphrase is also the vault key.\nRecovery\nA lost passphrase cannot be reset. Encrypted records stay unreadable.\nUs"
+  },
+  "login390": {
+    "h1": "Sign in",
+    "layoutW": 358,
+    "panelW": 358,
+    "skip": {
+      "text": "Skip to content",
+      "href": "/auth/login#login-main"
+    }
+  }
+}

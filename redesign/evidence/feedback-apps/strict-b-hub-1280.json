@@ -1,0 +1,131 @@
+{
+  "url": "http://127.0.0.1:4210/hub",
+  "title": "Workspace",
+  "vw": 1280,
+  "vh": 800,
+  "scrollH": 1350,
+  "overflowX": false,
+  "h1": {
+    "text": "Friday, December 25",
+    "font": "Source Serif 4",
+    "size": "40px",
+    "weight": "550",
+    "line": "44px"
+  },
+  "dock": {
+    "top": 861,
+    "bottom": 1178,
+    "h": 317,
+    "label": "Shortcuts"
+  },
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Hub",
+      "inUi": false
+    },
+    {
+      "tag": "button",
+      "cls": "help",
+      "text": "Keyboard shortcuts",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 7,
+  "uiBtnCount": 8,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "ui-page-header__title",
+      "text": "Friday, December 25",
+      "font": "Source Serif 4",
+      "size": "40px",
+      "weight": "550",
+      "line": "44px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Next trip",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Up next",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Today’s habits",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "In progress",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Your town",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Shortcuts",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Net worth",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "28.5px"
+    }
+  ],
+  "emptyFields": [],
+  "lastRows": [
+    {
+      "tag": "a",
+      "text": "Weekly review",
+      "y": 797,
+      "bottom": 841,
+      "h": 44,
+      "underDock": false,
+      "shearedDock": false,
+      "shearedFrame": true
+    }
+  ],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nFriday, December 25\nHoldings\nTrips\nLibrary\nQuick add\n?\n22 Tue\n23 Wed\n24 Thu\n25 Fri\n26 Sat\n27 Sun\n28 Mon\nOpen in Pixels\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth"
+}

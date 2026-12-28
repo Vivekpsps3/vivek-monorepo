@@ -200,7 +200,7 @@ async function focusRingMisses(page: Page): Promise<string[]> {
 
 test('phone section links stay compact and reflow with the focused destination', async ({ page }) => {
   for (const [path, name, current, count, maxRows] of [
-    ['/media/library', 'Media sections', 'All items', 10, 2],
+    ['/media/library', 'Media sections', 'Library', 4, 1],
     ['/travel/pto', 'Travel sections', 'PTO', 5, 1],
     ['/finance/spending?t=calendar', 'Finance sections', 'Calendar', 9, 2],
   ] as const) {
@@ -338,7 +338,7 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await page.goto('/hub');
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   const bar = page.locator('.app-switcher__bar');
-  for (const name of ['Hub', 'Finance', 'Travel', 'Media', 'Town', 'Pixels']) {
+  for (const name of ['Hub', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage']) {
     await expect(bar.getByRole('link', { name, exact: true })).toBeVisible();
   }
   await expect(bar.getByRole('button', { name: /Switch apps and destinations/ })).toBeVisible();
@@ -351,7 +351,7 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await page.keyboard.press('Enter');
   const menu = page.locator('#app-switcher-menu');
   await expect(menu).toBeVisible();
-  for (const name of ['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels']) {
+  for (const name of ['Hub', 'Health', 'Finance', 'Travel', 'Media', 'Town', 'Pixels', 'Garage']) {
     await expect(menu.getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
   await page.keyboard.press('ArrowDown');
@@ -362,14 +362,15 @@ test('app switcher lists every app and supports the keyboard', async ({ page }) 
   await expect(menu.getByRole('link', { name: 'Hub', exact: true })).toBeFocused();
   await page.keyboard.press('End');
   await expect(menu.getByRole('link', { name: 'Agenda in Hub', exact: true })).toBeFocused();
-  await expect(menu.getByRole('link')).toHaveCount(8);
+  await expect(menu.getByRole('link')).toHaveCount(9);
   await page.keyboard.press('Shift+Tab');
   const picker = menu.getByRole('combobox', { name: 'Sections in' });
   await expect(picker).toBeFocused();
   await page.keyboard.press('End');
-  await expect(picker).toHaveValue('Pixels');
+  await expect(picker).toHaveValue('Garage');
+  await picker.selectOption('Pixels');
   await page.keyboard.press('Tab');
-  await expect(menu.getByRole('link', { name: 'Life in Pixels', exact: true })).toBeFocused();
+  await expect(menu.getByRole('link', { name: 'Day in Pixels', exact: true })).toBeFocused();
   await page.keyboard.press('Home');
   await expect(menu.getByRole('link', { name: 'Hub', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');

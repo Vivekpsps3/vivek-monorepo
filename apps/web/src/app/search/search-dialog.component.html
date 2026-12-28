@@ -1,6 +1,9 @@
-<ui-dialog [open]="open()" labelledBy="search-title" (closed)="onClosed()">
+<ui-dialog [open]="open()" labelledBy="search-title" [cutOnLock]="false" (closed)="onClosed()">
   <div class="search-dialog">
-    <h2 id="search-title" class="visually-hidden">Search</h2>
+    <div class="search-dialog__head">
+      <h2 id="search-title">Search</h2>
+      <button class="search-dialog__close" type="button" (click)="onClosed()">Close</button>
+    </div>
     <ui-input
       label="Search"
       type="search"
@@ -34,13 +37,20 @@
                   [class.search-dialog__option--active]="optionIndex(option) === activeIndex()"
                   (click)="activate(option)"
                   (mouseenter)="highlight(option)">
-                  <span class="search-dialog__title">{{ option.title }}</span>
-                  @if (option.detail) {
-                    <span class="search-dialog__detail">{{ option.detail }}</span>
-                  }
-                  @if (option.date) {
-                    <span class="search-dialog__date">{{ formatDay(option.date) }}</span>
-                  }
+                  <span class="search-dialog__copy">
+                    <span class="search-dialog__title">{{ option.title }}</span>
+                    @if (option.detail) {
+                      <span class="search-dialog__detail">{{ option.detail }}</span>
+                    }
+                    @if (option.date) {
+                      <span class="search-dialog__date">{{ formatDay(option.date) }}</span>
+                    }
+                  </span>
+                  <button
+                    class="search-dialog__open"
+                    type="button"
+                    [attr.aria-label]="'Open ' + option.title"
+                    (click)="activate(option); $event.stopPropagation()">Open</button>
                 </div>
               }
             </div>

@@ -1,0 +1,245 @@
+{
+  "hub390": {
+    "heading": "Thursday, October 29",
+    "plan": [
+      {
+        "top": 0,
+        "bottom": 0,
+        "text": "Plan a trip"
+      },
+      {
+        "top": 713,
+        "bottom": 757,
+        "text": "Plan a trip"
+      },
+      {
+        "top": 713,
+        "bottom": 757,
+        "text": "Plan a trip"
+      }
+    ],
+    "dockTop": 787
+  },
+  "finance": {
+    "from": [
+      {
+        "top": 709,
+        "bottom": 722,
+        "text": "Tuesday, 1 December 2026"
+      }
+    ],
+    "through": [
+      {
+        "top": 709,
+        "bottom": 722,
+        "text": "Thursday, 31 December 2026"
+      }
+    ]
+  },
+  "garage390": {
+    "readings": [
+      {
+        "top": 468,
+        "bottom": 529,
+        "text": "12,453 miFriday, Dec 25EditRemove"
+      },
+      {
+        "top": 529,
+        "bottom": 590,
+        "text": "12,452 miFriday, Dec 25EditRemove"
+      }
+    ],
+    "upcoming": [
+      {
+        "top": 658,
+        "bottom": 731,
+        "text": "Coming upTire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,"
+      },
+      {
+        "top": 686,
+        "bottom": 731,
+        "text": "Tire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi re"
+      },
+      {
+        "top": 710,
+        "bottom": 730,
+        "text": "Tire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi remaining, 65 d"
+      }
+    ],
+    "dockTop": 787
+  },
+  "town1280": {
+    "buildings": [
+      {
+        "top": 396,
+        "bottom": 441,
+        "text": "HomeResidential"
+      },
+      {
+        "top": 396,
+        "bottom": 441,
+        "text": "TreasuryFinance vault locked"
+      },
+      {
+        "top": 445,
+        "bottom": 490,
+        "text": "HallCivic hall"
+      },
+      {
+        "top": 445,
+        "bottom": 490,
+        "text": "TerminalLv 1 · Travel"
+      },
+      {
+        "top": 494,
+        "bottom": 539,
+        "text": "LibraryLv 2 · Media"
+      },
+      {
+        "top": 494,
+        "bottom": 539,
+        "text": "TheaterMovies"
+      },
+      {
+        "top": 543,
+        "bottom": 588,
+        "text": "Music barArtists"
+      },
+      {
+        "top": 543,
+        "bottom": 588,
+        "text": "ArcadeGames"
+      },
+      {
+        "top": 592,
+        "bottom": 637,
+        "text": "ClinicHealth locked"
+      },
+      {
+        "top": 592,
+        "bottom": 637,
+        "text": "GymHealth locked"
+      },
+      {
+        "top": 641,
+        "bottom": 686,
+        "text": "Synthetic habit 0Lv 5 · 4-day streak"
+      },
+      {
+        "top": 641,
+        "bottom": 686,
+        "text": "Synthetic habit 1Lv 5 · 4-day streak"
+      },
+      {
+        "top": 690,
+        "bottom": 735,
+        "text": "Synthetic habit 2Lv 5 · 3-day streak"
+      },
+      {
+        "top": 690,
+        "bottom": 735,
+        "text": "Synthetic habit 3Lv 5 · 4-day streak"
+      },
+      {
+        "top": 739,
+        "bottom": 784,
+        "text": "Synthetic habit 4Lv 5 · 4-day streak"
+      },
+      {
+        "top": 739,
+        "bottom": 784,
+        "text": "Synthetic habit 5Lv 5 · 3-day streak"
+      }
+    ],
+    "viewport": {
+      "top": 149,
+      "bottom": 297,
+      "height": 148
+    }
+  },
+  "town390": {
+    "buildings": [
+      {
+        "top": 467,
+        "bottom": 511,
+        "text": "HomeResidential"
+      },
+      {
+        "top": 467,
+        "bottom": 511,
+        "text": "TreasuryFinance vault locked"
+      },
+      {
+        "top": 515,
+        "bottom": 559,
+        "text": "HallCivic hall"
+      },
+      {
+        "top": 515,
+        "bottom": 559,
+        "text": "TerminalLv 1 · Travel"
+      },
+      {
+        "top": 563,
+        "bottom": 607,
+        "text": "LibraryLv 2 · Media"
+      },
+      {
+        "top": 563,
+        "bottom": 607,
+        "text": "TheaterMovies"
+      },
+      {
+        "top": 611,
+        "bottom": 655,
+        "text": "Music barArtists"
+      },
+      {
+        "top": 611,
+        "bottom": 655,
+        "text": "ArcadeGames"
+      },
+      {
+        "top": 659,
+        "bottom": 703,
+        "text": "ClinicHealth locked"
+      },
+      {
+        "top": 659,
+        "bottom": 703,
+        "text": "GymHealth locked"
+      },
+      {
+        "top": 707,
+        "bottom": 753,
+        "text": "Synthetic habit 0Lv 5 · 4-day streak"
+      },
+      {
+        "top": 707,
+        "bottom": 753,
+        "text": "Synthetic habit 1Lv 5 · 4-day streak"
+      },
+      {
+        "top": 757,
+        "bottom": 803,
+        "text": "Synthetic habit 2Lv 5 · 3-day streak"
+      },
+      {
+        "top": 757,
+        "bottom": 803,
+        "text": "Synthetic habit 3Lv 5 · 4-day streak"
+      },
+      {
+        "top": 807,
+        "bottom": 853,
+        "text": "Synthetic habit 4Lv 5 · 4-day streak"
+      },
+      {
+        "top": 807,
+        "bottom": 853,
+        "text": "Synthetic habit 5Lv 5 · 3-day streak"
+      }
+    ],
+    "dockTop": 787
+  }
+}

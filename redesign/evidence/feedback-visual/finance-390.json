@@ -1,0 +1,290 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "h1": "Home",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Home"
+  },
+  "text": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nHub\nApps\nAdd\nFind\nSections",
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "toasts": [
+    {
+      "text": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+      "box": {
+        "x": 16,
+        "y": 210,
+        "w": 358,
+        "h": 90,
+        "top": 210,
+        "bottom": 300,
+        "left": 16,
+        "right": 374
+      }
+    },
+    {
+      "text": "",
+      "box": {
+        "x": 16,
+        "y": 64,
+        "w": 358,
+        "h": 8,
+        "top": 64,
+        "bottom": 72,
+        "left": 16,
+        "right": 374
+      }
+    }
+  ],
+  "clipped": [
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "dockCovered": [
+    {
+      "text": "Hub",
+      "box": {
+        "x": 8,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 8,
+        "right": 83
+      }
+    },
+    {
+      "text": "Apps",
+      "box": {
+        "x": 83,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 83,
+        "right": 158
+      }
+    },
+    {
+      "text": "Add",
+      "box": {
+        "x": 158,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 158,
+        "right": 232
+      }
+    },
+    {
+      "text": "Find",
+      "box": {
+        "x": 232,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 232,
+        "right": 307
+      }
+    },
+    {
+      "text": "Sections",
+      "box": {
+        "x": 307,
+        "y": 788,
+        "w": 75,
+        "h": 56,
+        "top": 788,
+        "bottom": 844,
+        "left": 307,
+        "right": 382
+      }
+    }
+  ],
+  "toastCovered": [
+    {
+      "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+      "action": "Turn off automatic checks",
+      "actionBox": {
+        "x": 29,
+        "y": 247,
+        "w": 181,
+        "h": 44,
+        "top": 247,
+        "bottom": 291,
+        "left": 29,
+        "right": 210
+      }
+    },
+    {
+      "toast": "Prices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK",
+      "action": "OK",
+      "actionBox": {
+        "x": 218,
+        "y": 247,
+        "w": 44,
+        "h": 44,
+        "top": 247,
+        "bottom": 291,
+        "left": 218,
+        "right": 262
+      }
+    },
+    {
+      "toast": "",
+      "action": "Home",
+      "actionBox": {
+        "x": 16,
+        "y": 60,
+        "w": 61,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 16,
+        "right": 77
+      }
+    },
+    {
+      "toast": "",
+      "action": "Accounts",
+      "actionBox": {
+        "x": 77,
+        "y": 60,
+        "w": 77,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 77,
+        "right": 154
+      }
+    },
+    {
+      "toast": "",
+      "action": "Holdings",
+      "actionBox": {
+        "x": 154,
+        "y": 60,
+        "w": 76,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 154,
+        "right": 230
+      }
+    },
+    {
+      "toast": "",
+      "action": "Activity",
+      "actionBox": {
+        "x": 230,
+        "y": 60,
+        "w": 67,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 230,
+        "right": 297
+      }
+    },
+    {
+      "toast": "",
+      "action": "Calendar",
+      "actionBox": {
+        "x": 297,
+        "y": 60,
+        "w": 77,
+        "h": 44,
+        "top": 60,
+        "bottom": 104,
+        "left": 297,
+        "right": 374
+      }
+    }
+  ],
+  "vermilionHits": [],
+  "overflowX": false,
+  "vw": 390,
+  "vh": 844
+}

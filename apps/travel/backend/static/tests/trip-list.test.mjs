@@ -6,10 +6,17 @@ import {
   cardNextAction,
   cardPlaces,
   cardStatus,
+  chronologicalTrips,
+  destinationText,
+  leadTrip,
+  nextStop,
+  routePrint,
+  routePoints,
   countdownText,
   dayOfTrip,
   isEmpty,
   localToday,
+  pastPreviewTrips,
   pastSlice,
   placeSearchCurrent,
   totals,
@@ -106,6 +113,111 @@ test("cards name saved city, airport, and lodging without inventing a destinatio
   );
   assert.equal(cardPlaces(null).length, 0);
   assert.equal(cardNextAction(null), "");
+});
+
+test("route prints use saved stay coordinates and never invent geography", () => {
+  assert.equal(routePrint({ title: "Harbor week", stays: [{ city: "Paper City" }] }), null);
+  assert.deepEqual(
+    routePoints({
+      title: "Do not plot this title",
+      stays: [
+        { city: "Paper City", lat: 1, lng: 2 },
+        { city: "Second City", lat: null, lng: 4 },
+        { city: "Harbor", lat: 3, lng: 8 },
+      ],
+      transports: [{ mode: "flight", depart_place: "AAA", arrive_place: "BBB" }],
+    }).map((point) => point.label),
+    ["Paper City", "Harbor"],
+  );
+  const crop = routePrint({ stays: [{ city: "Zero Island", lat: 0, lng: 0 }] });
+  assert.equal(crop.kind, "crop");
+  assert.equal(crop.label, "Zero Island");
+  assert.equal(crop.path, "");
+  const route = routePrint({
+    stays: [
+      { city: "West", lat: 10, lng: 0 },
+      { city: "East", lat: 10, lng: 10 },
+    ],
+  });
+  assert.equal(route.kind, "route");
+  assert.equal(route.start.label, "West");
+  assert.equal(route.end.label, "East");
+  assert.match(route.path, /^M/);
+  assert.equal(route.points.length, 2);
+});
+
+test("the lead journey is the current trip, otherwise the next upcoming trip", () => {
+  assert.equal(leadTrip({ in_progress: [{ id: 1 }], upcoming: [{ id: 2 }] }).id, 1);
+  assert.equal(leadTrip({ in_progress: [], upcoming: [{ id: 2 }] }).id, 2);
+  assert.equal(leadTrip({ in_progress: [], upcoming: [], past: [{ id: 3 }] }), null);
+  assert.equal(leadTrip({ in_progress: [], upcoming: [], past: [] }), null);
+});
+
+test("the past preview starts at the earliest chronological trip", () => {
+  const newestFirst = [
+    { id: 3, start_date: "2026-11-05", title: "Latest" },
+    { id: 2, start_date: "2026-10-12", title: "Middle" },
+    { id: 1, start_date: "2026-04-15", title: "Earliest" },
+  ];
+  assert.deepEqual(
+    pastPreviewTrips(newestFirst, false, 2).map((trip) => trip.id),
+    [1, 2],
+  );
+  assert.deepEqual(
+    pastPreviewTrips(newestFirst, false, 5).map((trip) => trip.id),
+    [1, 2, 3],
+  );
+  assert.deepEqual(
+    pastPreviewTrips(newestFirst, true, 2).map((trip) => trip.id),
+    [1, 2, 3],
+  );
+});
+
+test("the past index stays chronological and destination copy never uses the title", () => {
+  assert.deepEqual(
+    chronologicalTrips([
+      { id: 2, start_date: "2026-11-05", title: "Later title" },
+      { id: 1, start_date: "2026-10-12", title: "Earlier title" },
+    ]).map((trip) => trip.id),
+    [1, 2],
+  );
+  assert.equal(
+    destinationText({ title: "Do not use this title", stays: [{ city: "Harbor" }, { city: "Ridge" }] }),
+    "Harbor → Ridge",
+  );
+  assert.equal(destinationText({ title: "Harbor week", stays: [] }), "No destination saved.");
+});
+
+test("next stop reads saved addresses and times without using the trip title", () => {
+  const stop = nextStop(
+    {
+      title: "Ignore this title",
+      stays: [
+        {
+          city: "Paper City",
+          lodging_name: "Paper Inn",
+          lodging_address: "1 Quay",
+          arrive_on: "2026-12-12",
+        },
+      ],
+      transports: [
+        {
+          label: "Flight",
+          depart_place: "Home",
+          arrive_place: "Paper City",
+          depart_at: "2026-12-12T09:00",
+        },
+      ],
+      days: [],
+    },
+    "2026-12-12T08:00",
+  );
+  assert.equal(stop.address, "Paper City");
+  assert.equal(stop.time, "09:00");
+  assert.equal(
+    nextStop({ title: "Only a title", stays: [], transports: [], days: [] }, "2026-12-12T08:00"),
+    null,
+  );
 });
 
 test("a stale home load or place search does not count as current", () => {

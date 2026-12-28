@@ -10,17 +10,36 @@
   min-height: 44px;
   min-width: 44px;
   padding: var(--space-3) var(--space-5);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-weight: 650;
-  font-size: var(--text-sm);
+  font-weight: 600;
+  font-size: var(--text-working);
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--control-shadow);
+  box-shadow: none;
+  transition:
+    background-color var(--motion-hover) var(--ease-settle),
+    border-color var(--motion-hover) var(--ease-settle),
+    color var(--motion-hover) var(--ease-settle),
+    transform var(--motion-fast) var(--ease-settle);
+}
+
+.btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--selection);
+}
+
+.btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(1px);
+  background: color-mix(in srgb, var(--selection) 82%, var(--ink));
+  transition-duration: var(--motion-hover), var(--motion-hover), var(--motion-hover), var(--motion-press);
+}
+
+[data-theme="dark"] .btn:active:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--selection) 78%, white);
 }
 
 .btn:focus-visible {
@@ -28,10 +47,24 @@
   outline-offset: 2px;
 }
 
-.btn:disabled {
+.btn:disabled,
+.btn[aria-disabled="true"] {
   box-shadow: none;
   opacity: 0.55;
   cursor: not-allowed;
+  transform: none;
+}
+
+.btn[aria-pressed="true"]:not(:disabled) {
+  background: var(--selection);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.btn[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
 }
 
 .btn-primary {
@@ -40,21 +73,48 @@
   color: var(--on-accent);
 }
 
-.btn-primary:hover:not(:disabled) {
+.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
   background: var(--accent-fill-hover);
+}
+
+.btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--accent-fill) 86%, var(--ink));
+}
+
+[data-theme="dark"] .btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--accent-fill) 82%, white);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-control);
+}
+
+.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--selection);
 }
 
 .btn-ghost {
   box-shadow: none;
   background: transparent;
+  border-color: transparent;
   color: var(--accent);
 }
 
-.btn-ghost:hover:not(:disabled) {
-  background: var(--surface-2);
+.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--selection);
 }
 
-input:not([type="checkbox"]):not([type="radio"]),
+.btn-ghost:active:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--selection) 82%, var(--ink));
+}
+
+[data-theme="dark"] .btn-ghost:active:not(:disabled):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--selection) 78%, white);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
 select,
 textarea {
   box-sizing: border-box;
@@ -62,17 +122,226 @@ textarea {
   min-height: 44px;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: var(--card-bg);
-  box-shadow: var(--field-shadow);
+  box-shadow: none;
   color: var(--text);
   font: inherit;
   font-size: var(--text-base);
+  transition:
+    border-color var(--motion-hover) var(--ease-settle),
+    background-color var(--motion-hover) var(--ease-settle);
 }
 
 textarea {
   min-height: 96px;
   resize: vertical;
+}
+
+/* Drawn checks for multiple choice. Circles mark a single choice. */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 1.125rem;
+  min-height: 1.125rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-control);
+  background: var(--card-bg);
+  box-shadow: none;
+  color: var(--on-accent);
+  flex-shrink: 0;
+  vertical-align: middle;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-select) var(--ease-settle),
+    border-color var(--motion-select) var(--ease-settle),
+    transform var(--motion-fast) var(--ease-settle);
+}
+
+input[type="checkbox"] {
+  border-radius: var(--radius-control);
+}
+
+input[type="radio"] {
+  border-radius: 50%;
+}
+
+input[type="checkbox"]::before,
+input[type="radio"]::before {
+  content: "";
+  transform: scale(0);
+  transition: transform var(--motion-select) var(--ease-settle);
+}
+
+input[type="checkbox"]::before {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--on-accent);
+  clip-path: polygon(14% 44%, 0 65%, 42% 100%, 100% 18%, 82% 4%, 40% 68%);
+}
+
+input[type="radio"]::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent-fill);
+}
+
+input[type="checkbox"]:hover:not(:disabled),
+input[type="radio"]:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+input[type="checkbox"]:active:not(:disabled),
+input[type="radio"]:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+input[type="checkbox"]:checked {
+  background: var(--accent-fill);
+  border-color: var(--accent);
+}
+
+input[type="checkbox"]:checked::before,
+input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+input[type="checkbox"]:indeterminate {
+  background: var(--accent-fill);
+  border-color: var(--accent);
+}
+
+input[type="checkbox"]:indeterminate::before {
+  width: 0.55rem;
+  height: 2px;
+  clip-path: none;
+  border-radius: 0;
+  transform: scale(1);
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+input[type="checkbox"][aria-invalid="true"],
+input[type="radio"][aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+input[type="checkbox"][data-success="true"],
+input[type="radio"][data-success="true"] {
+  border-color: var(--success);
+}
+
+/* Native range: action thumb on a ruled track, 44px hit area. */
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+input[type="range"]:hover:not(:disabled)::-webkit-slider-thumb {
+  background: var(--accent-fill-hover);
+}
+
+input[type="range"]:active:not(:disabled)::-webkit-slider-thumb {
+  transform: translateY(1px);
+}
+
+input[type="range"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+input[type="range"]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+input[type="range"][aria-invalid="true"]::-webkit-slider-thumb,
+input[type="range"][aria-invalid="true"]::-moz-range-thumb {
+  background: var(--danger);
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-control);
+  background: var(--rule);
+  border: 1px solid var(--border-control);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -9px;
+  border: 2px solid var(--card-bg);
+  border-radius: 50%;
+  background: var(--accent-fill);
+  box-shadow: none;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-control);
+  background: var(--rule);
+  border: 1px solid var(--border-control);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--card-bg);
+  border-radius: 50%;
+  background: var(--accent-fill);
+  box-shadow: none;
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: var(--radius-control);
+  background: var(--accent-fill);
+}
+
+@media (forced-colors: active) {
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"] {
+    appearance: auto;
+    -webkit-appearance: auto;
+    background: Canvas;
+    border-color: ButtonText;
+  }
+
+  input[type="checkbox"]::before,
+  input[type="radio"]::before {
+    content: none;
+  }
 }
 
 /* Opt-in empty state. Travel's `.empty` is the new-trip launcher, so this
@@ -84,26 +353,31 @@ textarea {
   margin-inline: auto;
   padding: var(--space-10);
   text-align: center;
-  border: 1px dashed var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--card-bg);
+  box-shadow: none;
 }
 
 .suite-empty h2 {
   margin: 0 0 var(--space-2);
-  font-family: var(--font-serif);
-  font-size: var(--text-xl);
-  font-weight: 550;
+  font-family: var(--font-sans);
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: var(--leading-section);
 }
 
 .suite-empty p {
   margin: 0 0 var(--space-4);
   color: var(--text-secondary);
+  font-size: var(--text-working);
+  line-height: var(--leading-working);
 }
 
 /* Hover stops at an invalid control so this rule cannot outrank the danger border below. */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover:not(:disabled):not([aria-invalid="true"]),
-select:hover:not(:disabled):not([aria-invalid="true"]),
-textarea:hover:not(:disabled):not([aria-invalid="true"]) {
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):hover:not(:disabled):not([aria-invalid="true"]):not([data-success="true"]),
+select:hover:not(:disabled):not([aria-invalid="true"]):not([data-success="true"]),
+textarea:hover:not(:disabled):not([aria-invalid="true"]):not([data-success="true"]) {
   border-color: var(--accent);
 }
 
@@ -114,10 +388,22 @@ textarea:disabled {
   cursor: not-allowed;
 }
 
-input:not([type="checkbox"]):not([type="radio"])[aria-invalid="true"],
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"])[aria-busy="true"],
+select[aria-busy="true"],
+textarea[aria-busy="true"] {
+  cursor: progress;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"])[aria-invalid="true"],
 select[aria-invalid="true"],
 textarea[aria-invalid="true"] {
   border-color: var(--danger);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"])[data-success="true"],
+select[data-success="true"],
+textarea[data-success="true"] {
+  border-color: var(--success);
 }
 
 @media (max-width: 768px) {
@@ -134,4 +420,42 @@ select:focus-visible,
 textarea:focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:active:not(:disabled):not([aria-disabled="true"]),
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="checkbox"]::before,
+  input[type="radio"]::before,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  select,
+  textarea {
+    transition: none;
+  }
+
+  .btn:active:not(:disabled):not([aria-disabled="true"]),
+  input[type="checkbox"]:active:not(:disabled),
+  input[type="radio"]:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+html[data-motion="reduce"] .btn,
+html[data-motion="reduce"] .btn:active:not(:disabled):not([aria-disabled="true"]),
+html[data-motion="reduce"] input[type="checkbox"],
+html[data-motion="reduce"] input[type="radio"],
+html[data-motion="reduce"] input[type="checkbox"]::before,
+html[data-motion="reduce"] input[type="radio"]::before,
+html[data-motion="reduce"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+html[data-motion="reduce"] select,
+html[data-motion="reduce"] textarea {
+  transition: none;
+}
+
+html[data-motion="reduce"] .btn:active:not(:disabled):not([aria-disabled="true"]),
+html[data-motion="reduce"] input[type="checkbox"]:active:not(:disabled),
+html[data-motion="reduce"] input[type="radio"]:active:not(:disabled) {
+  transform: none;
 }

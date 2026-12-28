@@ -7,14 +7,117 @@
       (pointerup)="endPointer($event)" (pointercancel)="cancelPointer()" (touchcancel)="cancelPointer()">
       <div class="stage" [style.transform]="cameraTransform()">
         <div class="scene">
-          <div class="room-art" [class.cutaway]="selected()" aria-hidden="true"></div>
+          <svg class="room-art" [class.cutaway]="selected()" aria-hidden="true" viewBox="0 0 640 360" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="clinic-wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--selection) 55%, var(--work))" />
+                <stop offset="1" stop-color="var(--work)" />
+              </linearGradient>
+              <linearGradient id="clinic-floor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--confirmed) 10%, var(--work))" />
+                <stop offset="1" stop-color="color-mix(in srgb, var(--ink) 8%, var(--work))" />
+              </linearGradient>
+              <linearGradient id="clinic-rake" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="color-mix(in srgb, var(--window-light) 42%, transparent)" />
+                <stop offset=".45" stop-color="transparent" />
+                <stop offset="1" stop-color="color-mix(in srgb, var(--ink) 12%, transparent)" />
+              </linearGradient>
+            </defs>
+            <rect x="18" y="18" width="604" height="324" fill="url(#clinic-wall)" stroke="var(--edge)" />
+            <path d="M18 18h604v46H18z" fill="color-mix(in srgb, var(--selection) 70%, var(--work))" />
+            <path d="M18 64h604" stroke="var(--rule)" />
+            <path d="M78 28h86v32H78z" fill="var(--window-light)" stroke="var(--edge)" />
+            <path d="M121 28v32M78 44h86" stroke="var(--work)" stroke-width="1.4" />
+            <path d="M176 28h54v32h-54z" fill="color-mix(in srgb, var(--window-light) 70%, var(--work))" stroke="var(--edge)" />
+            <path d="M203 28v32M176 44h54" stroke="var(--work)" stroke-width="1.4" />
+            <rect x="18" y="248" width="604" height="94" fill="url(#clinic-floor)" />
+            <path d="M18 248h604" stroke="var(--rule)" />
+            <path d="M48 268h544M62 292h516M78 316h484" stroke="color-mix(in srgb, var(--rule) 80%, transparent)" />
+            <path d="M468 78h108v62H468z" fill="color-mix(in srgb, var(--selection) 80%, var(--work))" stroke="var(--rule)" />
+            <path d="M476 88h28v18h-28zm36 0h28v18h-28zm-36 26h28v18h-28zm36 0h28v18h-28z" fill="var(--work)" stroke="var(--rule)" />
+            <circle cx="548" cy="52" r="11" fill="var(--work)" stroke="var(--edge)" />
+            <path d="M548 52v-6m0 6 5 3" stroke="var(--ink-secondary)" stroke-width="1.4" />
+            <path d="M34 86c18-22 42-18 46 8-16-6-30 4-46-8z" fill="color-mix(in srgb, var(--confirmed) 55%, var(--work))" />
+            <path d="M42 94v28" stroke="var(--caution)" stroke-width="2" />
+            <rect x="18" y="18" width="604" height="324" fill="url(#clinic-rake)" />
+          </svg>
           @for (frame of frames; track frame.id) {
             <button type="button" class="piece" tabindex="-1" [class.faded]="isFaded(frame.id)"
               [attr.data-clinic-object]="frame.id" [attr.aria-label]="frame.label"
               [attr.aria-current]="selected() === frame.id ? 'true' : null"
               [style.left.%]="frame.left" [style.top.%]="frame.top"
-              [style.width.%]="frame.width" [style.height.%]="frame.height">
-              <span class="prop" [attr.data-clinic-prop]="frame.id" aria-hidden="true"></span>
+              [style.width.%]="frame.width" [style.height.%]="frame.height"
+              [style.z-index]="frame.layer">
+              <span class="prop" [attr.data-clinic-prop]="frame.id" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  @switch (frame.id) {
+                    @case ('reception') {
+                      <ellipse cx="50" cy="90" rx="42" ry="6" fill="color-mix(in srgb, var(--ink) 14%, transparent)" />
+                      <path d="M10 58h80v22H10z" fill="color-mix(in srgb, var(--caution) 28%, var(--work))" stroke="var(--edge)" />
+                      <path d="M8 48h84v14H8z" fill="color-mix(in srgb, var(--caution) 42%, var(--work))" stroke="var(--edge)" />
+                      <path d="M16 54h28v6H16z" fill="var(--work)" stroke="var(--rule)" />
+                      <path d="M52 52h18v8H52z" fill="var(--selection)" stroke="var(--rule)" />
+                      <path d="M74 38h10v14H74z" fill="var(--window-light)" stroke="var(--edge)" />
+                      <path d="M79 38v-8" stroke="var(--ink-secondary)" />
+                      <path d="M22 80h8v12h-8zm48 0h8v12h-8z" fill="var(--ink-secondary)" />
+                      <path d="M28 34h22v14H28z" fill="var(--work)" stroke="var(--rule)" />
+                      <path d="M32 38h14M32 42h10" stroke="var(--ink-secondary)" />
+                    }
+                    @case ('weight') {
+                      <ellipse cx="50" cy="90" rx="36" ry="6" fill="color-mix(in srgb, var(--ink) 14%, transparent)" />
+                      <path d="M22 78h56v8H22z" fill="var(--ink-secondary)" />
+                      <path d="M28 70h44v10H28z" fill="color-mix(in srgb, var(--ink) 18%, var(--work))" stroke="var(--edge)" />
+                      <path d="M46 28h8v44h-8z" fill="var(--action)" />
+                      <path d="M34 22h32v10H34z" fill="var(--work)" stroke="var(--edge)" />
+                      <circle cx="50" cy="27" r="3" fill="var(--action)" />
+                      <path d="M38 27h8m8 0h8" stroke="var(--ink-secondary)" />
+                    }
+                    @case ('rhr') {
+                      <ellipse cx="50" cy="90" rx="40" ry="6" fill="color-mix(in srgb, var(--ink) 14%, transparent)" />
+                      <path d="M14 62h72v16H14z" fill="color-mix(in srgb, var(--selection) 70%, var(--work))" stroke="var(--edge)" />
+                      <path d="M18 48h64v16H18z" fill="var(--work)" stroke="var(--edge)" />
+                      <path d="M22 52h20v8H22z" fill="var(--selection)" />
+                      <path d="M18 78h8v12h-8zm56 0h8v12h-8z" fill="var(--ink-secondary)" />
+                      <path d="M70 28h16v22H70z" fill="var(--work)" stroke="var(--edge)" />
+                      <path d="M74 36h8M74 42h8" stroke="var(--action)" />
+                      <path d="M48 40h18" stroke="var(--action)" stroke-width="2" />
+                    }
+                    @case ('bp') {
+                      <ellipse cx="50" cy="90" rx="40" ry="6" fill="color-mix(in srgb, var(--ink) 14%, transparent)" />
+                      <path d="M18 58h28v22H18z" fill="color-mix(in srgb, var(--caution) 22%, var(--work))" stroke="var(--edge)" />
+                      <path d="M22 48h20v12H22z" fill="var(--work)" stroke="var(--edge)" />
+                      <path d="M54 62h28v8H54z" fill="var(--work)" stroke="var(--edge)" />
+                      <path d="M58 50h22v14H58z" fill="var(--selection)" stroke="var(--edge)" />
+                      <circle cx="69" cy="57" r="5" fill="var(--work)" stroke="var(--action)" />
+                      <path d="M69 57v-3" stroke="var(--action)" />
+                      <path d="M80 57h10" stroke="var(--ink-secondary)" />
+                      <path d="M24 80h8v12h-8zm16 0h8v12h-8z" fill="var(--ink-secondary)" />
+                    }
+                    @case ('sleep') {
+                      <ellipse cx="50" cy="90" rx="42" ry="6" fill="color-mix(in srgb, var(--ink) 14%, transparent)" />
+                      <path d="M12 58h76v18H12z" fill="color-mix(in srgb, var(--selection) 80%, var(--work))" stroke="var(--edge)" />
+                      <path d="M16 46h28v14H16z" fill="var(--work)" stroke="var(--rule)" />
+                      <path d="M48 50h36v10H48z" fill="color-mix(in srgb, var(--window-light) 35%, var(--work))" stroke="var(--rule)" />
+                      <path d="M16 76h8v14h-8zm60 0h8v14h-8z" fill="var(--ink-secondary)" />
+                      <path d="M78 28h10v20H78z" fill="var(--window-light)" stroke="var(--edge)" />
+                    }
+                    @case ('labs') {
+                      <ellipse cx="50" cy="92" rx="34" ry="5" fill="color-mix(in srgb, var(--ink) 14%, transparent)" />
+                      <path d="M16 18h68v70H16z" fill="color-mix(in srgb, var(--caution) 16%, var(--work))" stroke="var(--edge)" />
+                      <path d="M22 26h16v54H22zm20 0h16v54H42zm20 0h16v54H62z" fill="var(--work)" stroke="var(--rule)" />
+                      <path d="M26 34h8M46 34h8M66 34h8" stroke="var(--action)" />
+                      <path d="M16 18h68v8H16z" fill="color-mix(in srgb, var(--ink) 12%, var(--work))" />
+                    }
+                    @case ('checkups') {
+                      <ellipse cx="50" cy="92" rx="36" ry="5" fill="color-mix(in srgb, var(--ink) 14%, transparent)" />
+                      <path d="M18 22h58v62H18z" fill="var(--work)" stroke="var(--edge)" />
+                      <path d="M18 22h10v62H18z" fill="var(--action)" />
+                      <path d="M36 34h30M36 46h30M36 58h22" stroke="var(--ink-secondary)" />
+                      <path d="M70 70h16v14H70z" fill="var(--window-light)" stroke="var(--edge)" />
+                    }
+                  }
+                </svg>
+              </span>
             </button>
           }
         </div>
@@ -23,16 +126,19 @@
     @if (gate() === 'ready') {
       <p id="clinic-room-hint" class="scene-hint">Drag to look around. Choose reception, a vital station, the lab folders, or the checkup book. Dragging does not open it.</p>
       <div class="camera-controls" role="group" aria-label="Clinic view">
-        <button type="button" class="action" (click)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</button>
-        <button type="button" class="action" (click)="zoomOut()" [disabled]="atMinZoom()">Zoom out</button>
-        <button type="button" class="action" (click)="resetView()">Reset view</button>
+        <ui-button variant="secondary" (clicked)="zoomIn()" [disabled]="atMaxZoom()">Zoom in</ui-button>
+        <ui-button variant="secondary" (clicked)="zoomOut()" [disabled]="atMinZoom()">Zoom out</ui-button>
+        <ui-button variant="secondary" (clicked)="resetView()">Reset view</ui-button>
       </div>
       <ul class="clinic-objects" aria-label="Clinic places">
         @for (frame of frames; track frame.id) {
           <li>
-            <button type="button" class="action" [attr.data-clinic-object]="frame.id"
-              [attr.aria-current]="selected() === frame.id ? 'true' : null"
-              (click)="choose(frame.id)">{{ frame.label }}</button>
+            <ui-button variant="secondary" [attr.data-clinic-object]="frame.id"
+              [ariaCurrent]="selected() === frame.id ? 'true' : null"
+              (clicked)="choose(frame.id)">{{ frame.label }}</ui-button>
+            @if (selected() === frame.id) {
+              <span class="soundings-cut" aria-hidden="true"></span>
+            }
           </li>
         }
       </ul>
@@ -41,7 +147,7 @@
   @if (gate() === 'ready') {
     <aside class="inspector" [class.sheet]="sheet()" aria-label="Clinic station details">
       @if (sheet()) {
-        <button type="button" class="action" (click)="choose(null)">Close details</button>
+        <ui-button variant="secondary" (clicked)="choose(null)">Close details</ui-button>
       }
       <h2 id="clinic-object-title" tabindex="-1">{{ heading() }}</h2>
       <p>{{ detail() }}</p>

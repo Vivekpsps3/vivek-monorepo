@@ -13,7 +13,7 @@
   align-items: center;
   min-width: 44px;
   min-height: 44px;
-  color: var(--text);
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
 }

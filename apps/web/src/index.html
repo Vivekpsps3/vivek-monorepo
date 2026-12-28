@@ -4,12 +4,28 @@
   <meta charset="utf-8">
   <title>Vivek Panchagnula</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="description" content="Software, infrastructure, and AI by Vivek Panchagnula.">
   <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/workspace-icon.ico?v=2" data-app-icon="ico">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/workspace-icon.svg?v=2" data-app-icon="svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/workspace-touch-icon.png?v=2" data-app-icon="touch">
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      var choice = null;
+      try { choice = localStorage.getItem('suite-theme') || localStorage.getItem('ft-theme'); } catch (e) {}
+      var t = choice;
+      if (choice !== 'light' && choice !== 'dark') {
+        choice = 'system';
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-theme-choice', choice);
+      document.documentElement.style.colorScheme = t;
+    })();
+  </script>
 </head>
 <body><app-root></app-root></body>
 </html>

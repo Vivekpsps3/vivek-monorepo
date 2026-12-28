@@ -1,0 +1,1767 @@
+{
+  "startedAt": "2026-12-25T21:33:39.568Z",
+  "steps": [
+    {
+      "step": "shot",
+      "name": "strict-g03-pagescale-vehicle-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:41.047Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-lock-1280",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:42.834Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-unlock-after-lock-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:43.328Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-dark-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:44.662Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-dark-decrease-1280",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:45.012Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-vehicle-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:46.272Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-focus-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:47.019Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-decrease-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:48.254Z"
+    },
+    {
+      "step": "dialog",
+      "type": "confirm",
+      "message": "Discard this reading draft?",
+      "at": "2026-12-25T21:33:48.280Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-after-cancel-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:48.954Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-enter-save-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:51.106Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-zoom-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:51.768Z"
+    },
+    {
+      "step": "dialog",
+      "type": "beforeunload",
+      "message": "",
+      "at": "2026-12-25T21:33:51.942Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-lock-390",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:54.301Z"
+    },
+    {
+      "step": "shot",
+      "name": "strict-g03-dark-390",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "at": "2026-12-25T21:33:56.253Z"
+    }
+  ],
+  "rows": {
+    "desktopPageScaleOpen": {
+      "pageScaleError": null,
+      "updateCovered": {
+        "box": {
+          "x": 293,
+          "y": 437,
+          "w": 139.84375,
+          "h": 44,
+          "top": 437,
+          "bottom": 481
+        },
+        "hit": "ui-btn ui-btn--md ui-btn--primary",
+        "covered": false
+      }
+    },
+    "desktopLock": {
+      "beforeLock": {
+        "value": "55555",
+        "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+        "title": "Garage"
+      },
+      "afterClick": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+        "title": "Garage",
+        "state": "locked",
+        "hasDraftField": 0,
+        "body": "Garage\n\nPrivate vehicle books\n\nVault locked\n\nUnlock to open Garage.\n\nUnlock"
+      },
+      "lockedState": "locked",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "hasDraftField": 0,
+      "hasVehicleName": false,
+      "hasDraftValue": false,
+      "body": "Garage\n\nPrivate vehicle books\n\nVault locked\n\nUnlock to open Garage.\n\nUnlock"
+    },
+    "desktopUnlockAfterLock": {
+      "formOpen": 0,
+      "bodyHasDraft": false,
+      "last": "12,450 mi",
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage"
+    },
+    "desktopDark": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "theme": "dark",
+      "zoom": "1",
+      "inner": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": false,
+      "dockLabel": "Editing",
+      "dockEditing": true,
+      "dockButtons": [
+        "Cancel",
+        "Save reading"
+      ],
+      "dockDisplay": "none",
+      "formMounted": true,
+      "fieldValue": "",
+      "activeId": "garage-reading-value",
+      "lastGauge": "12,450 mi",
+      "lastContext": "Last reading 12,450 mi on 2026-12-25. Shown as context only.",
+      "vehicleName": "Synthetic wagon",
+      "formText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,450 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "corrections": [],
+      "saveClass": "btn btn-primary",
+      "saveDisabled": false,
+      "nativeBtns": [
+        "Cancel",
+        "Save reading"
+      ],
+      "uiButtons": [],
+      "commitPosition": "static",
+      "formCancelVisible": true,
+      "headerLockDisplay": "flex",
+      "field": {
+        "selector": "#garage-reading-value",
+        "text": "",
+        "x": 293,
+        "y": 396,
+        "width": 560,
+        "height": 50,
+        "top": 396,
+        "bottom": 446,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "INPUT"
+      },
+      "cancel": {
+        "selector": "form.garage-form--reading [data-edit-cancel]",
+        "text": "Cancel",
+        "x": 293,
+        "y": 644,
+        "width": 87.890625,
+        "height": 46,
+        "top": 644,
+        "bottom": 690,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Cancel"
+      },
+      "save": {
+        "selector": "form.garage-form--reading [data-edit-commit]",
+        "text": "Save reading",
+        "x": 388.890625,
+        "y": 644,
+        "width": 130.59375,
+        "height": 46,
+        "top": 644,
+        "bottom": 690,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "dock": {
+        "selector": ".phone-dock",
+        "text": "CancelSave reading",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "bottom": 0,
+        "inViewport": false,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+      },
+      "dockCancel": {
+        "selector": ".phone-dock.is-editing button:not(.phone-dock__commit)",
+        "text": "Cancel",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "bottom": 0,
+        "inViewport": false,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+      },
+      "dockSave": {
+        "selector": ".phone-dock.is-editing .phone-dock__commit",
+        "text": "Save reading",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "bottom": 0,
+        "inViewport": false,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+      },
+      "fieldCoveredByDock": false,
+      "cancelCoveredByDock": false,
+      "saveCoveredByDock": false,
+      "fieldCoveredByFormActions": false,
+      "fieldCoveredByDockCancel": false,
+      "fieldCoveredByDockSave": false
+    },
+    "desktopDarkTargets": [
+      {
+        "tag": "A",
+        "text": "Synthetic wagonMiles · USD · America/Los",
+        "w": 208,
+        "h": 85,
+        "pass": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 560,
+        "h": 52,
+        "pass": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 560,
+        "h": 50,
+        "pass": true
+      },
+      {
+        "tag": "SELECT",
+        "text": "MilesKilometres",
+        "w": 560,
+        "h": 50,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "w": 87.9,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "w": 130.6,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Edit",
+        "w": 61.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Remove",
+        "w": 89.5,
+        "h": 44,
+        "pass": true
+      }
+    ],
+    "desktopDarkDecrease": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "theme": "dark",
+      "zoom": "1",
+      "inner": {
+        "w": 1280,
+        "h": 800
+      },
+      "overflowX": false,
+      "dockLabel": "Editing",
+      "dockEditing": true,
+      "dockButtons": [
+        "Cancel",
+        "Save reading"
+      ],
+      "dockDisplay": "none",
+      "formMounted": true,
+      "fieldValue": "1",
+      "activeId": "garage-reading-value",
+      "lastGauge": "12,450 mi",
+      "lastContext": "Last reading 12,450 mi on 2026-12-25. Shown as context only.",
+      "vehicleName": "Synthetic wagon",
+      "formText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,450 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\n⚠ This reading is lower than 12,450 mi on 2026-12-25.\n\nChange the date\nCorrect the prior reading\nRecord a meter replacement\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "corrections": [
+        {
+          "text": "Change the date",
+          "w": 145.421875,
+          "h": 44,
+          "top": 506,
+          "bottom": 550,
+          "fullyInViewport": true
+        },
+        {
+          "text": "Correct the prior reading",
+          "w": 203.734375,
+          "h": 44,
+          "top": 506,
+          "bottom": 550,
+          "fullyInViewport": true
+        },
+        {
+          "text": "Record a meter replacement",
+          "w": 227.9375,
+          "h": 44,
+          "top": 558,
+          "bottom": 602,
+          "fullyInViewport": true
+        }
+      ],
+      "saveClass": "btn btn-primary",
+      "saveDisabled": false,
+      "nativeBtns": [
+        "Cancel",
+        "Save reading"
+      ],
+      "uiButtons": [
+        "Change the date",
+        "Correct the prior reading",
+        "Record a meter replacement"
+      ],
+      "commitPosition": "static",
+      "formCancelVisible": true,
+      "headerLockDisplay": "flex",
+      "field": {
+        "selector": "#garage-reading-value",
+        "text": "1",
+        "x": 293,
+        "y": 396,
+        "width": 560,
+        "height": 50,
+        "top": 396,
+        "bottom": 446,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "INPUT"
+      },
+      "cancel": {
+        "selector": "form.garage-form--reading [data-edit-cancel]",
+        "text": "Cancel",
+        "x": 293,
+        "y": 752,
+        "width": 87.890625,
+        "height": 46,
+        "top": 752,
+        "bottom": 798,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Cancel"
+      },
+      "save": {
+        "selector": "form.garage-form--reading [data-edit-commit]",
+        "text": "Save reading",
+        "x": 388.890625,
+        "y": 752,
+        "width": 130.59375,
+        "height": 46,
+        "top": 752,
+        "bottom": 798,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "dock": {
+        "selector": ".phone-dock",
+        "text": "CancelSave reading",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "bottom": 0,
+        "inViewport": false,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+      },
+      "dockCancel": {
+        "selector": ".phone-dock.is-editing button:not(.phone-dock__commit)",
+        "text": "Cancel",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "bottom": 0,
+        "inViewport": false,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+      },
+      "dockSave": {
+        "selector": ".phone-dock.is-editing .phone-dock__commit",
+        "text": "Save reading",
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "bottom": 0,
+        "inViewport": false,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "V Hub Health Finance Travel Media Town Pixels Garage Add Loc"
+      },
+      "fieldCoveredByDock": false,
+      "cancelCoveredByDock": false,
+      "saveCoveredByDock": false,
+      "fieldCoveredByFormActions": false,
+      "fieldCoveredByDockCancel": false,
+      "fieldCoveredByDockSave": false
+    },
+    "phoneOpen": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "leaked": []
+    },
+    "phoneIdle": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "theme": "light",
+      "zoom": "1",
+      "inner": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": false,
+      "dockLabel": "Phone",
+      "dockEditing": false,
+      "dockButtons": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ],
+      "dockDisplay": "grid",
+      "formMounted": false,
+      "fieldValue": null,
+      "activeId": null,
+      "lastGauge": "12,450 mi",
+      "lastContext": null,
+      "vehicleName": "Synthetic wagon",
+      "formText": null,
+      "corrections": [],
+      "saveClass": null,
+      "saveDisabled": null,
+      "nativeBtns": [],
+      "uiButtons": [],
+      "commitPosition": null,
+      "formCancelVisible": false,
+      "headerLockDisplay": "none",
+      "field": null,
+      "cancel": null,
+      "save": null,
+      "dock": {
+        "selector": ".phone-dock",
+        "text": "Hub Apps Add Find Sections",
+        "x": 0,
+        "y": 787,
+        "width": 390,
+        "height": 57,
+        "top": 787,
+        "bottom": 844,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Add"
+      },
+      "dockCancel": null,
+      "dockSave": null,
+      "fieldCoveredByDock": null,
+      "cancelCoveredByDock": null,
+      "saveCoveredByDock": null,
+      "fieldCoveredByFormActions": null,
+      "fieldCoveredByDockCancel": null,
+      "fieldCoveredByDockSave": null
+    },
+    "phoneVehicleTargets": [
+      {
+        "tag": "A",
+        "text": "Synthetic wagonMiles · USD · America/Los",
+        "w": 358,
+        "h": 65,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Update reading",
+        "w": 139.8,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Record meter replacement",
+        "w": 216.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Edit",
+        "w": 61.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Remove",
+        "w": 89.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "A",
+        "text": "Hub",
+        "w": 74.8,
+        "h": 56,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Apps",
+        "w": 74.8,
+        "h": 56,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Add",
+        "w": 74.8,
+        "h": 56,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Find",
+        "w": 74.8,
+        "h": 56,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Sections",
+        "w": 74.8,
+        "h": 56,
+        "pass": true
+      }
+    ],
+    "phoneFocus": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "theme": "light",
+      "zoom": "1",
+      "inner": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": false,
+      "dockLabel": "Editing",
+      "dockEditing": true,
+      "dockButtons": [
+        "Cancel",
+        "Save reading"
+      ],
+      "dockDisplay": "grid",
+      "formMounted": true,
+      "fieldValue": "",
+      "activeId": "garage-reading-value",
+      "lastGauge": "12,450 mi",
+      "lastContext": "Last reading 12,450 mi on 2026-12-25. Shown as context only.",
+      "vehicleName": "Synthetic wagon",
+      "formText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,450 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "corrections": [],
+      "saveClass": "btn btn-primary",
+      "saveDisabled": false,
+      "nativeBtns": [
+        "Cancel",
+        "Save reading"
+      ],
+      "uiButtons": [],
+      "commitPosition": "absolute",
+      "formCancelVisible": true,
+      "headerLockDisplay": "none",
+      "field": {
+        "selector": "#garage-reading-value",
+        "text": "",
+        "x": 33,
+        "y": 347,
+        "width": 324,
+        "height": 50,
+        "top": 347,
+        "bottom": 397,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "INPUT"
+      },
+      "cancel": {
+        "selector": "form.garage-form--reading [data-edit-cancel]",
+        "text": "Cancel",
+        "x": 32,
+        "y": -2,
+        "width": 44,
+        "height": 46,
+        "top": -2,
+        "bottom": 44,
+        "inViewport": true,
+        "fullyInViewport": false,
+        "covered": true,
+        "hitText": "V"
+      },
+      "save": {
+        "selector": "form.garage-form--reading [data-edit-commit]",
+        "text": "Save reading",
+        "x": 32,
+        "y": 52,
+        "width": 44,
+        "height": 46,
+        "top": 52,
+        "bottom": 98,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "Last reading 12,450 mi on 2026-12-25. Shown as context only."
+      },
+      "dock": {
+        "selector": ".phone-dock",
+        "text": "Cancel Save reading",
+        "x": 0,
+        "y": 771,
+        "width": 390,
+        "height": 73,
+        "top": 771,
+        "bottom": 844,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "dockCancel": {
+        "selector": ".phone-dock.is-editing button:not(.phone-dock__commit)",
+        "text": "Cancel",
+        "x": 8,
+        "y": 780,
+        "width": 152.5,
+        "height": 56,
+        "top": 780,
+        "bottom": 836,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Cancel"
+      },
+      "dockSave": {
+        "selector": ".phone-dock.is-editing .phone-dock__commit",
+        "text": "Save reading",
+        "x": 168.5,
+        "y": 780,
+        "width": 213.5,
+        "height": 56,
+        "top": 780,
+        "bottom": 836,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "fieldCoveredByDock": false,
+      "cancelCoveredByDock": false,
+      "saveCoveredByDock": false,
+      "fieldCoveredByFormActions": false,
+      "fieldCoveredByDockCancel": false,
+      "fieldCoveredByDockSave": false
+    },
+    "phoneFocusTargets": [
+      {
+        "tag": "A",
+        "text": "Synthetic wagonMiles · USD · America/Los",
+        "w": 358,
+        "h": 65,
+        "pass": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 324,
+        "h": 52,
+        "pass": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 324,
+        "h": 50,
+        "pass": true
+      },
+      {
+        "tag": "SELECT",
+        "text": "MilesKilometres",
+        "w": 324,
+        "h": 50,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "w": 44,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "w": 44,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Edit",
+        "w": 61.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Remove",
+        "w": 89.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "w": 152.5,
+        "h": 56,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "w": 213.5,
+        "h": 56,
+        "pass": true
+      }
+    ],
+    "phoneTab": [
+      {
+        "id": "garage-reading-date",
+        "tag": "INPUT",
+        "text": "",
+        "dock": "Editing"
+      },
+      {
+        "id": "garage-reading-date",
+        "tag": "INPUT",
+        "text": "",
+        "dock": "Editing"
+      },
+      {
+        "id": "garage-reading-date",
+        "tag": "INPUT",
+        "text": "",
+        "dock": "Editing"
+      },
+      {
+        "id": "garage-reading-date",
+        "tag": "INPUT",
+        "text": "",
+        "dock": "Editing"
+      },
+      {
+        "id": "garage-reading-value",
+        "tag": "INPUT",
+        "text": "",
+        "dock": "Editing"
+      },
+      {
+        "id": "garage-reading-unit",
+        "tag": "SELECT",
+        "text": "Miles Kilometres",
+        "dock": "Editing"
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "dock": "Editing"
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "dock": "Editing"
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Edit",
+        "dock": "Editing"
+      },
+      {
+        "id": "",
+        "tag": "BUTTON",
+        "text": "Remove",
+        "dock": "Editing"
+      }
+    ],
+    "phoneEscape": {
+      "formStillOpen": 1,
+      "dockLabel": "Editing"
+    },
+    "phoneDecrease": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "theme": "light",
+      "zoom": "1",
+      "inner": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": false,
+      "dockLabel": "Editing",
+      "dockEditing": true,
+      "dockButtons": [
+        "Cancel",
+        "Save reading"
+      ],
+      "dockDisplay": "grid",
+      "formMounted": true,
+      "fieldValue": "1",
+      "activeId": "garage-reading-value",
+      "lastGauge": "12,450 mi",
+      "lastContext": "Last reading 12,450 mi on 2026-12-25. Shown as context only.",
+      "vehicleName": "Synthetic wagon",
+      "formText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,450 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\n⚠ This reading is lower than 12,450 mi on 2026-12-25.\n\nChange the date\nCorrect the prior reading\nRecord a meter replacement\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "corrections": [
+        {
+          "text": "Change the date",
+          "w": 145.421875,
+          "h": 44,
+          "top": 493,
+          "bottom": 537,
+          "fullyInViewport": true
+        },
+        {
+          "text": "Correct the prior reading",
+          "w": 203.734375,
+          "h": 44,
+          "top": 545,
+          "bottom": 589,
+          "fullyInViewport": true
+        },
+        {
+          "text": "Record a meter replacement",
+          "w": 227.9375,
+          "h": 44,
+          "top": 597,
+          "bottom": 641,
+          "fullyInViewport": true
+        }
+      ],
+      "saveClass": "btn btn-primary",
+      "saveDisabled": false,
+      "nativeBtns": [
+        "Cancel",
+        "Save reading"
+      ],
+      "uiButtons": [
+        "Change the date",
+        "Correct the prior reading",
+        "Record a meter replacement"
+      ],
+      "commitPosition": "absolute",
+      "formCancelVisible": true,
+      "headerLockDisplay": "none",
+      "field": {
+        "selector": "#garage-reading-value",
+        "text": "1",
+        "x": 33,
+        "y": 383,
+        "width": 324,
+        "height": 50,
+        "top": 383,
+        "bottom": 433,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "INPUT"
+      },
+      "cancel": {
+        "selector": "form.garage-form--reading [data-edit-cancel]",
+        "text": "Cancel",
+        "x": 32,
+        "y": -43,
+        "width": 44,
+        "height": 46,
+        "top": -43,
+        "bottom": 3,
+        "inViewport": true,
+        "fullyInViewport": false,
+        "covered": true,
+        "hitText": "V Garage synthetic"
+      },
+      "save": {
+        "selector": "form.garage-form--reading [data-edit-commit]",
+        "text": "Save reading",
+        "x": 32,
+        "y": 11,
+        "width": 44,
+        "height": 46,
+        "top": 11,
+        "bottom": 57,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "V"
+      },
+      "dock": {
+        "selector": ".phone-dock",
+        "text": "Cancel Save reading",
+        "x": 0,
+        "y": 771,
+        "width": 390,
+        "height": 73,
+        "top": 771,
+        "bottom": 844,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "dockCancel": {
+        "selector": ".phone-dock.is-editing button:not(.phone-dock__commit)",
+        "text": "Cancel",
+        "x": 8,
+        "y": 780,
+        "width": 152.5,
+        "height": 56,
+        "top": 780,
+        "bottom": 836,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Cancel"
+      },
+      "dockSave": {
+        "selector": ".phone-dock.is-editing .phone-dock__commit",
+        "text": "Save reading",
+        "x": 168.5,
+        "y": 780,
+        "width": 213.5,
+        "height": 56,
+        "top": 780,
+        "bottom": 836,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "fieldCoveredByDock": false,
+      "cancelCoveredByDock": false,
+      "saveCoveredByDock": false,
+      "fieldCoveredByFormActions": false,
+      "fieldCoveredByDockCancel": false,
+      "fieldCoveredByDockSave": false
+    },
+    "phoneDecreaseUsedDock": 1,
+    "phoneDecreaseTargets": [
+      {
+        "tag": "A",
+        "text": "Synthetic wagonMiles · USD · America/Los",
+        "w": 358,
+        "h": 65,
+        "pass": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 324,
+        "h": 52,
+        "pass": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 324,
+        "h": 50,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Change the date",
+        "w": 145.4,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Correct the prior reading",
+        "w": 203.7,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Record a meter replacement",
+        "w": 227.9,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "SELECT",
+        "text": "MilesKilometres",
+        "w": 324,
+        "h": 50,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "w": 44,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "w": 44,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Edit",
+        "w": 61.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Remove",
+        "w": 89.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "w": 152.5,
+        "h": 56,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "w": 213.5,
+        "h": 56,
+        "pass": true
+      }
+    ],
+    "phoneCancel": {
+      "formOpen": 0,
+      "dockLabel": "Phone",
+      "dockButtons": [
+        "Hub",
+        "Apps",
+        "Add",
+        "Find",
+        "Sections"
+      ]
+    },
+    "phoneFocusBeforeSave": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "theme": "light",
+      "zoom": "1",
+      "inner": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": false,
+      "dockLabel": "Editing",
+      "dockEditing": true,
+      "dockButtons": [
+        "Cancel",
+        "Save reading"
+      ],
+      "dockDisplay": "grid",
+      "formMounted": true,
+      "fieldValue": "",
+      "activeId": "garage-reading-value",
+      "lastGauge": "12,450 mi",
+      "lastContext": "Last reading 12,450 mi on 2026-12-25. Shown as context only.",
+      "vehicleName": "Synthetic wagon",
+      "formText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,450 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "corrections": [],
+      "saveClass": "btn btn-primary",
+      "saveDisabled": false,
+      "nativeBtns": [
+        "Cancel",
+        "Save reading"
+      ],
+      "uiButtons": [],
+      "commitPosition": "absolute",
+      "formCancelVisible": true,
+      "headerLockDisplay": "none",
+      "field": {
+        "selector": "#garage-reading-value",
+        "text": "",
+        "x": 33,
+        "y": 347,
+        "width": 324,
+        "height": 50,
+        "top": 347,
+        "bottom": 397,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "INPUT"
+      },
+      "cancel": {
+        "selector": "form.garage-form--reading [data-edit-cancel]",
+        "text": "Cancel",
+        "x": 32,
+        "y": -2,
+        "width": 44,
+        "height": 46,
+        "top": -2,
+        "bottom": 44,
+        "inViewport": true,
+        "fullyInViewport": false,
+        "covered": true,
+        "hitText": "V"
+      },
+      "save": {
+        "selector": "form.garage-form--reading [data-edit-commit]",
+        "text": "Save reading",
+        "x": 32,
+        "y": 52,
+        "width": 44,
+        "height": 46,
+        "top": 52,
+        "bottom": 98,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "Last reading 12,450 mi on 2026-12-25. Shown as context only."
+      },
+      "dock": {
+        "selector": ".phone-dock",
+        "text": "Cancel Save reading",
+        "x": 0,
+        "y": 771,
+        "width": 390,
+        "height": 73,
+        "top": 771,
+        "bottom": 844,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "dockCancel": {
+        "selector": ".phone-dock.is-editing button:not(.phone-dock__commit)",
+        "text": "Cancel",
+        "x": 8,
+        "y": 780,
+        "width": 152.5,
+        "height": 56,
+        "top": 780,
+        "bottom": 836,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Cancel"
+      },
+      "dockSave": {
+        "selector": ".phone-dock.is-editing .phone-dock__commit",
+        "text": "Save reading",
+        "x": 168.5,
+        "y": 780,
+        "width": 213.5,
+        "height": 56,
+        "top": 780,
+        "bottom": 836,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "fieldCoveredByDock": false,
+      "cancelCoveredByDock": false,
+      "saveCoveredByDock": false,
+      "fieldCoveredByFormActions": false,
+      "fieldCoveredByDockCancel": false,
+      "fieldCoveredByDockSave": false
+    },
+    "phoneEnterSave": {
+      "formOpen": 0,
+      "last": "12,453 mi",
+      "nextValue": "12453",
+      "lastBefore": "12,450 mi",
+      "dockLabel": "Phone"
+    },
+    "phoneZoom": {
+      "phoneZoom": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+        "title": "Garage",
+        "theme": "light",
+        "zoom": "2",
+        "inner": {
+          "w": 390,
+          "h": 844
+        },
+        "overflowX": false,
+        "dockLabel": "Editing",
+        "dockEditing": true,
+        "dockButtons": [
+          "Cancel",
+          "Save reading"
+        ],
+        "dockDisplay": "grid",
+        "formMounted": true,
+        "fieldValue": "",
+        "activeId": "garage-reading-value",
+        "lastGauge": "12,453 mi",
+        "lastContext": "Last reading 12,453 mi on 2026-12-25. Shown as context only.",
+        "vehicleName": "Synthetic wagon",
+        "formText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,453 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+        "corrections": [],
+        "saveClass": "btn btn-primary",
+        "saveDisabled": false,
+        "nativeBtns": [
+          "Cancel",
+          "Save reading"
+        ],
+        "uiButtons": [],
+        "commitPosition": "absolute",
+        "formCancelVisible": true,
+        "headerLockDisplay": "none",
+        "field": {
+          "selector": "#garage-reading-value",
+          "text": "",
+          "x": 66,
+          "y": 272,
+          "width": 258,
+          "height": 100,
+          "top": 272,
+          "bottom": 372,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "INPUT"
+        },
+        "cancel": {
+          "selector": "form.garage-form--reading [data-edit-cancel]",
+          "text": "Cancel",
+          "x": 64,
+          "y": -618,
+          "width": 88,
+          "height": 92,
+          "top": -618,
+          "bottom": -526,
+          "inViewport": false,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitText": "V Garage synthetic"
+        },
+        "save": {
+          "selector": "form.garage-form--reading [data-edit-commit]",
+          "text": "Save reading",
+          "x": 64,
+          "y": -510,
+          "width": 88,
+          "height": 92,
+          "top": -510,
+          "bottom": -418,
+          "inViewport": false,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitText": "V Garage synthetic"
+        },
+        "dock": {
+          "selector": ".phone-dock",
+          "text": "Cancel Save reading",
+          "x": 0,
+          "y": 698,
+          "width": 390,
+          "height": 146,
+          "top": 698,
+          "bottom": 844,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "Save reading"
+        },
+        "dockCancel": {
+          "selector": ".phone-dock.is-editing button:not(.phone-dock__commit)",
+          "text": "Cancel",
+          "x": 16,
+          "y": 716,
+          "width": 142.5,
+          "height": 112,
+          "top": 716,
+          "bottom": 828,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "Cancel"
+        },
+        "dockSave": {
+          "selector": ".phone-dock.is-editing .phone-dock__commit",
+          "text": "Save reading",
+          "x": 174.5,
+          "y": 716,
+          "width": 199.5,
+          "height": 112,
+          "top": 716,
+          "bottom": 828,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "Save reading"
+        },
+        "fieldCoveredByDock": false,
+        "cancelCoveredByDock": false,
+        "saveCoveredByDock": false,
+        "fieldCoveredByFormActions": false,
+        "fieldCoveredByDockCancel": false,
+        "fieldCoveredByDockSave": false
+      },
+      "phoneZoomField": {
+        "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+        "title": "Garage",
+        "theme": "light",
+        "zoom": "2",
+        "inner": {
+          "w": 390,
+          "h": 844
+        },
+        "overflowX": false,
+        "dockLabel": "Editing",
+        "dockEditing": true,
+        "dockButtons": [
+          "Cancel",
+          "Save reading"
+        ],
+        "dockDisplay": "grid",
+        "formMounted": true,
+        "fieldValue": "",
+        "activeId": "garage-reading-value",
+        "lastGauge": "12,453 mi",
+        "lastContext": "Last reading 12,453 mi on 2026-12-25. Shown as context only.",
+        "vehicleName": "Synthetic wagon",
+        "formText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,453 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+        "corrections": [],
+        "saveClass": "btn btn-primary",
+        "saveDisabled": false,
+        "nativeBtns": [
+          "Cancel",
+          "Save reading"
+        ],
+        "uiButtons": [],
+        "commitPosition": "absolute",
+        "formCancelVisible": true,
+        "headerLockDisplay": "none",
+        "field": {
+          "selector": "#garage-reading-value",
+          "text": "",
+          "x": 66,
+          "y": 272,
+          "width": 258,
+          "height": 100,
+          "top": 272,
+          "bottom": 372,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "INPUT"
+        },
+        "cancel": {
+          "selector": "form.garage-form--reading [data-edit-cancel]",
+          "text": "Cancel",
+          "x": 64,
+          "y": -618,
+          "width": 88,
+          "height": 92,
+          "top": -618,
+          "bottom": -526,
+          "inViewport": false,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitText": "V Garage synthetic"
+        },
+        "save": {
+          "selector": "form.garage-form--reading [data-edit-commit]",
+          "text": "Save reading",
+          "x": 64,
+          "y": -510,
+          "width": 88,
+          "height": 92,
+          "top": -510,
+          "bottom": -418,
+          "inViewport": false,
+          "fullyInViewport": false,
+          "covered": true,
+          "hitText": "V Garage synthetic"
+        },
+        "dock": {
+          "selector": ".phone-dock",
+          "text": "Cancel Save reading",
+          "x": 0,
+          "y": 698,
+          "width": 390,
+          "height": 146,
+          "top": 698,
+          "bottom": 844,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "Save reading"
+        },
+        "dockCancel": {
+          "selector": ".phone-dock.is-editing button:not(.phone-dock__commit)",
+          "text": "Cancel",
+          "x": 16,
+          "y": 716,
+          "width": 142.5,
+          "height": 112,
+          "top": 716,
+          "bottom": 828,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "Cancel"
+        },
+        "dockSave": {
+          "selector": ".phone-dock.is-editing .phone-dock__commit",
+          "text": "Save reading",
+          "x": 174.5,
+          "y": 716,
+          "width": 199.5,
+          "height": 112,
+          "top": 716,
+          "bottom": 828,
+          "inViewport": true,
+          "fullyInViewport": true,
+          "covered": false,
+          "hitText": "Save reading"
+        },
+        "fieldCoveredByDock": false,
+        "cancelCoveredByDock": false,
+        "saveCoveredByDock": false,
+        "fieldCoveredByFormActions": false,
+        "fieldCoveredByDockCancel": false,
+        "fieldCoveredByDockSave": false
+      }
+    },
+    "phoneLock": {
+      "phoneLocked": "locked",
+      "hasDraftField": 0,
+      "hasVehicleName": false,
+      "hasDraftValue": false,
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "body": "Garage\n\nPrivate vehicle books\n\nVault locked\n\nUnlock to open Garage.\n\nUnlock"
+    },
+    "phoneUnlockAfterLock": {
+      "formOpen": 0,
+      "bodyHasDraft": false
+    },
+    "phoneDark": {
+      "url": "http://127.0.0.1:4210/garage?v=gar_3pwgEst8oAhadVgOnFdYIA",
+      "title": "Garage",
+      "theme": "dark",
+      "zoom": "1",
+      "inner": {
+        "w": 390,
+        "h": 844
+      },
+      "overflowX": false,
+      "dockLabel": "Editing",
+      "dockEditing": true,
+      "dockButtons": [
+        "Cancel",
+        "Save reading"
+      ],
+      "dockDisplay": "grid",
+      "formMounted": true,
+      "fieldValue": "",
+      "activeId": "garage-reading-value",
+      "lastGauge": "12,453 mi",
+      "lastContext": "Last reading 12,453 mi on 2026-12-25. Shown as context only.",
+      "vehicleName": "Synthetic wagon",
+      "formText": "Add reading\n\nSynthetic wagon\n\nLast reading 12,453 mi on 2026-12-25. Shown as context only.\n\nToday in this vehicle’s time zone is 2026-12-25.\n\nReading date\n(required)\n\nOdometer\n(required)\n\nMiles\n\nUnit\n(required)\nMiles\nKilometres\n\nCancel\nSave reading",
+      "corrections": [],
+      "saveClass": "btn btn-primary",
+      "saveDisabled": false,
+      "nativeBtns": [
+        "Cancel",
+        "Save reading"
+      ],
+      "uiButtons": [],
+      "commitPosition": "absolute",
+      "formCancelVisible": true,
+      "headerLockDisplay": "none",
+      "field": {
+        "selector": "#garage-reading-value",
+        "text": "",
+        "x": 33,
+        "y": 347,
+        "width": 324,
+        "height": 50,
+        "top": 347,
+        "bottom": 397,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "INPUT"
+      },
+      "cancel": {
+        "selector": "form.garage-form--reading [data-edit-cancel]",
+        "text": "Cancel",
+        "x": 32,
+        "y": -2,
+        "width": 44,
+        "height": 46,
+        "top": -2,
+        "bottom": 44,
+        "inViewport": true,
+        "fullyInViewport": false,
+        "covered": true,
+        "hitText": "V"
+      },
+      "save": {
+        "selector": "form.garage-form--reading [data-edit-commit]",
+        "text": "Save reading",
+        "x": 32,
+        "y": 52,
+        "width": 44,
+        "height": 46,
+        "top": 52,
+        "bottom": 98,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": true,
+        "hitText": "Last reading 12,453 mi on 2026-12-25. Shown as context only."
+      },
+      "dock": {
+        "selector": ".phone-dock",
+        "text": "Cancel Save reading",
+        "x": 0,
+        "y": 771,
+        "width": 390,
+        "height": 73,
+        "top": 771,
+        "bottom": 844,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "dockCancel": {
+        "selector": ".phone-dock.is-editing button:not(.phone-dock__commit)",
+        "text": "Cancel",
+        "x": 8,
+        "y": 780,
+        "width": 152.5,
+        "height": 56,
+        "top": 780,
+        "bottom": 836,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Cancel"
+      },
+      "dockSave": {
+        "selector": ".phone-dock.is-editing .phone-dock__commit",
+        "text": "Save reading",
+        "x": 168.5,
+        "y": 780,
+        "width": 213.5,
+        "height": 56,
+        "top": 780,
+        "bottom": 836,
+        "inViewport": true,
+        "fullyInViewport": true,
+        "covered": false,
+        "hitText": "Save reading"
+      },
+      "fieldCoveredByDock": false,
+      "cancelCoveredByDock": false,
+      "saveCoveredByDock": false,
+      "fieldCoveredByFormActions": false,
+      "fieldCoveredByDockCancel": false,
+      "fieldCoveredByDockSave": false
+    },
+    "phoneDarkTargets": [
+      {
+        "tag": "A",
+        "text": "Synthetic wagonMiles · USD · America/Los",
+        "w": 358,
+        "h": 65,
+        "pass": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 324,
+        "h": 52,
+        "pass": true
+      },
+      {
+        "tag": "INPUT",
+        "text": "",
+        "w": 324,
+        "h": 50,
+        "pass": true
+      },
+      {
+        "tag": "SELECT",
+        "text": "MilesKilometres",
+        "w": 324,
+        "h": 50,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "w": 44,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "w": 44,
+        "h": 46,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Edit",
+        "w": 61.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Remove",
+        "w": 89.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Edit",
+        "w": 61.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Remove",
+        "w": 89.5,
+        "h": 44,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Cancel",
+        "w": 152.5,
+        "h": 56,
+        "pass": true
+      },
+      {
+        "tag": "BUTTON",
+        "text": "Save reading",
+        "w": 213.5,
+        "h": 56,
+        "pass": true
+      }
+    ]
+  },
+  "finishedAt": "2026-12-25T21:33:56.257Z"
+}

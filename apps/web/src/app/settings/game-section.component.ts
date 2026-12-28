@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { ReturnContext, UiButtonComponent, UiCardComponent } from '@vivek/ui';
 import { SceneAppearanceService } from '../platform/scene-appearance.service';
 import type { MotionChoice } from '../platform/scene-appearance';
@@ -7,7 +6,7 @@ import type { MotionChoice } from '../platform/scene-appearance';
 @Component({
   selector: 'app-game-section',
   standalone: true,
-  imports: [RouterLink, UiButtonComponent, UiCardComponent],
+  imports: [UiButtonComponent, UiCardComponent],
   templateUrl: './game-section.component.html',
   styleUrl: './game-section.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

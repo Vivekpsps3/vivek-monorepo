@@ -28,22 +28,27 @@ class CollectionContractError(ValueError):
 
 @dataclass(frozen=True)
 class CollectionPolicy:
-    """Finance bags and Health collections are different owner subsets.
+    """Finance bags, Health collections and Garage books are different owner subsets.
 
     Recovery membership is their union. It is not a third hand-maintained list.
     """
 
     finance: frozenset[str]
     health: frozenset[str]
+    garage: frozenset[str]
 
     @property
     def recovery(self) -> frozenset[str]:
-        return self.finance | self.health
+        return self.finance | self.health | self.garage
+
+    @property
+    def v2_only(self) -> frozenset[str]:
+        return self.health | self.garage
 
 
 # One server policy. Client copies are language-boundary subsets pinned by
 # scripts/check_collection_policy.py. A future DEK rotation must re-encrypt
-# every recovery collection, including Town Health.
+# every recovery collection, including Town Health and Garage.
 FINANCE_OWNER_COLLECTIONS = frozenset(
     {
         "transactions",
@@ -71,11 +76,15 @@ HEALTH_OWNER_COLLECTIONS = frozenset(
         "town_reviews",
     }
 )
+GARAGE_OWNER_COLLECTIONS = frozenset({"garage_books"})
 COLLECTION_POLICY = CollectionPolicy(
     finance=FINANCE_OWNER_COLLECTIONS,
     health=HEALTH_OWNER_COLLECTIONS,
+    garage=GARAGE_OWNER_COLLECTIONS,
 )
 ALLOWED_COLLECTIONS = COLLECTION_POLICY.recovery
+MAX_GARAGE_BOOKS = 12
+GARAGE_CLIENT_ID_RE = re.compile(r"^gar_[A-Za-z0-9_-]{22}$")
 
 
 def assert_collection_contract(
@@ -84,13 +93,14 @@ def assert_collection_contract(
 ) -> None:
     """Fail when an accepted name is outside the owner/recovery policy.
 
-    The subsets must both be non-empty, different, and disjoint. Recovery is
+    The subsets must each be non-empty and pairwise disjoint. Recovery is
     exactly the names the server accepts.
     """
     accepted_names = set(accepted)
     finance = set(policy.finance)
     health = set(policy.health)
-    recovery = finance | health
+    garage = set(policy.garage)
+    recovery = finance | health | garage
     missing = accepted_names - recovery
     if missing:
         names = ", ".join(sorted(missing))
@@ -99,8 +109,12 @@ def assert_collection_contract(
         )
     if finance & health:
         raise CollectionContractError("Finance and Health subsets overlap")
-    if finance == health or not finance or not health:
-        raise CollectionContractError("Finance and Health subsets must differ")
+    if finance & garage:
+        raise CollectionContractError("Finance and Garage subsets overlap")
+    if health & garage:
+        raise CollectionContractError("Health and Garage subsets overlap")
+    if not finance or not health or not garage:
+        raise CollectionContractError("Finance, Health and Garage subsets must differ")
     extra = recovery - accepted_names
     if extra:
         names = ", ".join(sorted(extra))
@@ -115,6 +129,35 @@ CLIENT_ID_RE = re.compile(r"^[A-Za-z0-9_.:-]{8,128}$")
 MAX_CIPHERTEXT_BYTES = 512_000
 MAX_BATCH = 200
 CURRENT_RECORD_SCHEMA_VERSION = 2
+
+
+def requires_current_schema(collection: str) -> bool:
+    return collection in COLLECTION_POLICY.v2_only
+
+
+def schema_versions_for(collection: str) -> tuple[int, ...]:
+    if requires_current_schema(collection):
+        return (CURRENT_RECORD_SCHEMA_VERSION,)
+    return (1, CURRENT_RECORD_SCHEMA_VERSION)
+
+
+def garage_book_count(db: Session, user_id: int) -> int:
+    return (
+        db.query(EncryptedRecord)
+        .filter(
+            EncryptedRecord.user_id == user_id,
+            EncryptedRecord.collection == "garage_books",
+        )
+        .count()
+    )
+
+
+def enforce_garage_book_cap(db: Session, user_id: int) -> None:
+    if garage_book_count(db, user_id) > MAX_GARAGE_BOOKS:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Garage is limited to {MAX_GARAGE_BOOKS} vehicle books.",
+        )
 
 
 def _b64_decode(value: str) -> bytes:
@@ -141,8 +184,10 @@ def validate_collection(collection: str) -> str:
     return collection
 
 
-def validate_client_id(client_id: str) -> str:
+def validate_client_id(client_id: str, collection: str | None = None) -> str:
     if not CLIENT_ID_RE.match(client_id or ""):
+        raise HTTPException(status_code=400, detail="Invalid client_id")
+    if collection in COLLECTION_POLICY.garage and not GARAGE_CLIENT_ID_RE.match(client_id):
         raise HTTPException(status_code=400, detail="Invalid client_id")
     return client_id
 
@@ -239,7 +284,7 @@ def list_records(
 def validate_record(item: dict[str, Any]) -> dict[str, Any]:
     """One wire validator for ordinary writes and inert restore staging."""
     collection = validate_collection(str(item.get("collection", "")))
-    client_id = validate_client_id(str(item.get("client_id", "")))
+    client_id = validate_client_id(str(item.get("client_id", "")), collection)
     ciphertext_b64 = str(item.get("ciphertext_b64", ""))
     if not ciphertext_b64 or _b64_len(ciphertext_b64) > MAX_CIPHERTEXT_BYTES:
         raise HTTPException(status_code=400, detail="Invalid ciphertext")
@@ -247,14 +292,18 @@ def validate_record(item: dict[str, Any]) -> dict[str, Any]:
     key_version = int(item.get("key_version", 1))
     # Security (2026-10-30): Health-owned collections are v2-only; the Health
     # client refuses v1 rows, so never let one be written. Membership is the
-    # Health subset, not a name prefix.
+    # Health subset, not a name prefix. Garage books use the same v2-only rule.
     if collection in COLLECTION_POLICY.health and schema_version != CURRENT_RECORD_SCHEMA_VERSION:
         raise HTTPException(status_code=422, detail="Health records require schema_version 2")
+    if collection in COLLECTION_POLICY.garage and schema_version != CURRENT_RECORD_SCHEMA_VERSION:
+        raise HTTPException(status_code=422, detail="Garage records require schema_version 2")
     if schema_version not in {1, CURRENT_RECORD_SCHEMA_VERSION} or key_version < 1:
         raise HTTPException(status_code=400, detail="Invalid version fields")
     indexes = item.get("indexes") or []
     if not isinstance(indexes, list):
         raise HTTPException(400, "Invalid blind indexes")
+    if collection in COLLECTION_POLICY.garage and indexes:
+        raise HTTPException(status_code=400, detail="Garage records do not use indexes")
     normalized_indexes = []
     for idx in indexes:
         name = str(idx.get("index_name", ""))
@@ -315,6 +364,13 @@ def upsert_records(db: Session, user_id: int, items: list[dict[str, Any]]) -> li
         raise HTTPException(status_code=400, detail="No records provided")
     if len(items) > MAX_BATCH:
         raise HTTPException(status_code=400, detail=f"Batch too large (max {MAX_BATCH})")
+    if any(str(item.get("collection", "")) in COLLECTION_POLICY.garage for item in items):
+        vault = get_vault(db, user_id)
+        if vault:
+            db.query(UserVault).filter(UserVault.id == vault.id).update(
+                {UserVault.updated_at: vault.updated_at},
+                synchronize_session=False,
+            )
     out: list[EncryptedRecord] = []
     for item in items:
         item = validate_record(item)
@@ -377,6 +433,7 @@ def upsert_records(db: Session, user_id: int, items: list[dict[str, Any]]) -> li
             )
         out.append(row)
     db.flush()
+    enforce_garage_book_cap(db, user_id)
     return out
 
 
@@ -392,14 +449,27 @@ def reindex_records(
     skipped: list[str] = []
     for item in items:
         collection = validate_collection(str(item.get("collection", "")))
-        client_id = validate_client_id(str(item.get("client_id", "")))
+        client_id = validate_client_id(str(item.get("client_id", "")), collection)
         ciphertext_b64 = str(item.get("ciphertext_b64", ""))
         if not ciphertext_b64 or _b64_len(ciphertext_b64) > MAX_CIPHERTEXT_BYTES:
             raise HTTPException(status_code=400, detail="Invalid ciphertext")
         schema_version = int(item.get("schema_version", 1))
         key_version = int(item.get("key_version", 1))
+        if (
+            collection in COLLECTION_POLICY.health
+            and schema_version != CURRENT_RECORD_SCHEMA_VERSION
+        ):
+            raise HTTPException(status_code=422, detail="Health records require schema_version 2")
+        if (
+            collection in COLLECTION_POLICY.garage
+            and schema_version != CURRENT_RECORD_SCHEMA_VERSION
+        ):
+            raise HTTPException(status_code=422, detail="Garage records require schema_version 2")
         if schema_version not in {1, CURRENT_RECORD_SCHEMA_VERSION} or key_version < 1:
             raise HTTPException(status_code=400, detail="Invalid version fields")
+        indexes = item.get("indexes") or []
+        if collection in COLLECTION_POLICY.garage and indexes:
+            raise HTTPException(status_code=400, detail="Garage records do not use indexes")
         row = (
             db.query(EncryptedRecord)
             .filter(
@@ -421,7 +491,6 @@ def reindex_records(
                 status_code=409,
                 detail=f"Revision conflict for {collection}/{client_id}",
             )
-        indexes = item.get("indexes") or []
         if not isinstance(indexes, list):
             raise HTTPException(status_code=400, detail="indexes must be a list")
         parsed: list[tuple[str, str]] = []
@@ -476,7 +545,7 @@ def delete_records(db: Session, user_id: int, items: list[dict[str, Any]]) -> in
     deleted = 0
     for item in items:
         collection = validate_collection(str(item.get("collection", "")))
-        client_id = validate_client_id(str(item.get("client_id", "")))
+        client_id = validate_client_id(str(item.get("client_id", "")), collection)
         expected_revision = int(item["expected_revision"])
         deleted_count = (
             db.query(EncryptedRecord)
@@ -543,6 +612,21 @@ def collection_counts(db: Session, user_id: int) -> dict[str, int]:
     return counts
 
 
+def reset_domain_records(db: Session, user_id: int, collections: frozenset[str]) -> None:
+    """Delete one owner subset. Other domains and unknown ciphertext stay."""
+    names = tuple(sorted(collections))
+    if not names:
+        return
+    db.query(EncryptedRecordIndex).filter(
+        EncryptedRecordIndex.user_id == user_id,
+        EncryptedRecordIndex.collection.in_(names),
+    ).delete(synchronize_session=False)
+    db.query(EncryptedRecord).filter(
+        EncryptedRecord.user_id == user_id,
+        EncryptedRecord.collection.in_(names),
+    ).delete(synchronize_session=False)
+
+
 def wipe_encrypted_user_data(db: Session, user_id: int) -> None:
     stage_ids = db.query(VaultRestoreStage.id).filter(VaultRestoreStage.user_id == user_id)
     db.query(VaultRestoreBatch).filter(VaultRestoreBatch.stage_id.in_(stage_ids)).delete(
@@ -581,11 +665,7 @@ def recovery_snapshot(db: Session, user_id: int) -> dict[str, Any]:
             raise HTTPException(
                 422, "Recovery cannot include an unsupported collection. Update the app."
             )
-        versions = (
-            (CURRENT_RECORD_SCHEMA_VERSION,)
-            if row.collection in COLLECTION_POLICY.health
-            else (1, CURRENT_RECORD_SCHEMA_VERSION)
-        )
+        versions = schema_versions_for(row.collection)
         if row.schema_version not in versions or row.key_version < 1:
             raise HTTPException(
                 422, "Recovery cannot include an unsupported record version. Update the app."
@@ -612,9 +692,7 @@ def recovery_snapshot(db: Session, user_id: int) -> dict[str, Any]:
         "collections": [
             {
                 "collection": name,
-                "schema_versions": [CURRENT_RECORD_SCHEMA_VERSION]
-                if name in COLLECTION_POLICY.health
-                else [1, CURRENT_RECORD_SCHEMA_VERSION],
+                "schema_versions": list(schema_versions_for(name)),
                 "count": count,
             }
             for name, count in counts.items()

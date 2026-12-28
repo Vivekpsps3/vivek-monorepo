@@ -25,6 +25,7 @@ import { collectionQuery, type LibraryFilters } from "./library-filters.mjs";
 import { errorCopy, Detail, MediaCard } from "./media.models";
 import { halfNote, ratingOptions } from "./rating-model.mjs";
 import { filmShelf, recordedViewing } from "./theater.mjs";
+import { patternIndex, workKey } from "./artwork.mjs";
 
 interface Desk {
   entryId: number;
@@ -94,7 +95,12 @@ const SCREENS = [
               [attr.data-film]="shelf(item).tone"
               [attr.data-cover]="covered(item) ? 'present' : 'missing'"
             >
-              <div class="poster-face" aria-hidden="true">
+              <div
+                class="poster-face"
+                aria-hidden="true"
+                [attr.data-pattern]="pattern(item)"
+                [attr.data-kind]="item.kind"
+              >
                 @if (covered(item)) {
                   <img [src]="item.artwork_url" alt="" (error)="markBroken(item.id)" />
                 } @else {
@@ -149,6 +155,7 @@ const SCREENS = [
           }
           @if (open.loading) {
             <p role="status">Loading this film…</p>
+            <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
           }
           <ui-button variant="ghost" (click)="close()">Close</ui-button>
         } @else if (!open.removed) {
@@ -277,6 +284,10 @@ export class TheaterComponent {
 
   covered(item: MediaCard): boolean {
     return Boolean(item.artwork_url) && !this.broken().has(item.id);
+  }
+
+  pattern(item: MediaCard): number {
+    return patternIndex(workKey(item));
   }
 
   showing(id: number): boolean {

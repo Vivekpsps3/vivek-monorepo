@@ -1,0 +1,427 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "h1": "Home",
+  "text": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth. Manual assets plus available portfolio value, less liabilities.\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\n\nPosted inflows sit above zero and spending below. Scheduled bills and pay use the same dates. Balances are not derived from these flows.\n\nNo posted activity or scheduled items this month. Due work still appears when a bill or paycheck is on the calendar.\n\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nFrom\nThrough\nOpen this range in Activity\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nSpending rose $⁠0.00 vs Nov 1–25.\n\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation.\n\nHub\nApps\nAdd\nFind\nSections",
+  "nativeBtn": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost add-toggle",
+      "text": "Add",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost search-toggle",
+      "text": "Search",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost lock-toggle",
+      "text": "Lock",
+      "visible": false,
+      "y": 0,
+      "h": 0
+    },
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 4,
+      "h": 44
+    }
+  ],
+  "nativeBtnVisible": [
+    {
+      "tag": "button",
+      "cls": "btn btn-ghost user-menu-toggle",
+      "text": "synthetic",
+      "visible": true,
+      "y": 4,
+      "h": 44
+    }
+  ],
+  "nativeBareVisible": [
+    {
+      "tag": "a",
+      "cls": "suite-monogram",
+      "text": "Open Hub",
+      "y": 4
+    },
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations. Current app Finance",
+      "y": 4
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Home",
+      "y": 60
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Accounts",
+      "y": 60
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Holdings",
+      "y": 60
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Activity",
+      "y": 60
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Calendar",
+      "y": 60
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Bills",
+      "y": 104
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Pay",
+      "y": 104
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Planning",
+      "y": 104
+    },
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link",
+      "text": "Imports",
+      "y": 104
+    },
+    {
+      "tag": "a",
+      "cls": "home-tile__link",
+      "text": "Net worth →$⁠0.00",
+      "y": 343
+    },
+    {
+      "tag": "a",
+      "cls": "month-plot__close",
+      "text": "Close month",
+      "y": 570
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty is-week-start",
+      "text": "Dec 22, in 0, spent 0",
+      "y": 812
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 23, in 0, spent 0",
+      "y": 812
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 24, in 0, spent 0",
+      "y": 812
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-selected is-empty",
+      "text": "Dec 25, in 0, spent 0",
+      "y": 812
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 26, in 0, spent 0",
+      "y": 812
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 27, in 0, spent 0",
+      "y": 812
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "text": "Dec 28, in 0, spent 0",
+      "y": 812
+    },
+    {
+      "tag": "a",
+      "cls": "",
+      "text": "Hub",
+      "y": 788
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Apps",
+      "y": 788
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Add",
+      "y": 788
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Find",
+      "y": 788
+    },
+    {
+      "tag": "button",
+      "cls": "",
+      "text": "Sections",
+      "y": 788
+    }
+  ],
+  "localActionVisible": [],
+  "localActionCount": 0,
+  "uiButtons": 12,
+  "uiButtonHosts": [
+    {
+      "text": "Turn off automatic checks",
+      "y": 247,
+      "h": 44,
+      "visible": true
+    },
+    {
+      "text": "OK",
+      "y": 247,
+      "h": 44,
+      "visible": true
+    },
+    {
+      "text": "Previous week",
+      "y": 722,
+      "h": 44,
+      "visible": true
+    },
+    {
+      "text": "Next week",
+      "y": 722,
+      "h": 44,
+      "visible": true
+    }
+  ],
+  "overflowX": false,
+  "dock": {
+    "y": 787,
+    "h": 57
+  },
+  "clippedPrimary": [
+    {
+      "text": "Dec 22, in 0, spent 0",
+      "tag": "button",
+      "cls": "month-plot__day is-empty is-week-start",
+      "x": 29,
+      "y": 812,
+      "w": 46,
+      "h": 109,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Dec 23, in 0, spent 0",
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "x": 77,
+      "y": 812,
+      "w": 46,
+      "h": 109,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Dec 24, in 0, spent 0",
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "x": 124,
+      "y": 812,
+      "w": 46,
+      "h": 109,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Dec 25, in 0, spent 0",
+      "tag": "button",
+      "cls": "month-plot__day is-selected is-empty",
+      "x": 172,
+      "y": 812,
+      "w": 46,
+      "h": 109,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Dec 26, in 0, spent 0",
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "x": 220,
+      "y": 812,
+      "w": 46,
+      "h": 109,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Dec 27, in 0, spent 0",
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "x": 268,
+      "y": 812,
+      "w": 46,
+      "h": 109,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Dec 28, in 0, spent 0",
+      "tag": "button",
+      "cls": "month-plot__day is-empty",
+      "x": 315,
+      "y": 812,
+      "w": 46,
+      "h": 109,
+      "clippedX": false,
+      "clippedY": true,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Hub",
+      "tag": "a",
+      "cls": "",
+      "x": 8,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Apps",
+      "tag": "button",
+      "cls": "",
+      "x": 83,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Add",
+      "tag": "button",
+      "cls": "",
+      "x": 158,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Find",
+      "tag": "button",
+      "cls": "",
+      "x": 232,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false
+    },
+    {
+      "text": "Sections",
+      "tag": "button",
+      "cls": "",
+      "x": 307,
+      "y": 788,
+      "w": 75,
+      "h": 56,
+      "clippedX": false,
+      "clippedY": false,
+      "underDock": true,
+      "shortTarget": false
+    }
+  ],
+  "shortTargets": [],
+  "cut": false,
+  "leaflet": {
+    "container": false,
+    "tiles": 0,
+    "loaded": 0
+  },
+  "fonts": [
+    {
+      "t": "Home",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px"
+    },
+    {
+      "t": "Where did the month go?",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "First steps",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    },
+    {
+      "t": "Spending and holdings",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px"
+    }
+  ],
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

@@ -50,9 +50,9 @@
 }
 
 .more-options {
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--work);
   padding: var(--space-3) var(--space-4) var(--space-4);
   margin: var(--space-3) 0;
   min-width: 0;

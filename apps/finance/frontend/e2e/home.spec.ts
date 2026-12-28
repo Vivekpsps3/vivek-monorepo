@@ -48,7 +48,7 @@ for (const width of widths) {
         expect((await link.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
       }
       await expect(page.locator('.first-steps a', { hasText: 'Add holdings' })).toBeVisible();
-      await expect(page.locator('.home-tile')).toHaveCount(0);
+      await expect(page.locator('.home-tile')).toHaveCount(2);
       await expect(page.locator('canvas')).toHaveCount(0);
       await expectNoHorizontalScroll(page);
       await page.screenshot({ path: testInfo.outputPath(`home-empty-${width}-${theme}.png`), fullPage: true });
@@ -72,6 +72,7 @@ for (const width of widths) {
       const firstSteps = page.locator('.first-steps');
       await expect(netWorth).toBeVisible();
       await expect(dueSoon).toBeVisible();
+      await page.getByRole('button', { name: 'First steps', exact: true }).click();
       await expect(firstSteps).toBeVisible();
       await expect(firstSteps.locator('li')).toHaveCount(4);
       await expect(firstSteps.locator('li.done')).toHaveCount(3);
@@ -81,6 +82,11 @@ for (const width of widths) {
       await expect(manual).toHaveAttribute('href', /add=1/);
       await expect(manual).toHaveAttribute('href', /date=/);
       await expect(manual).not.toHaveAttribute('href', /imports/);
+      await page.evaluate(() => {
+        window.scrollTo(0, 0);
+        document.getElementById('workspace-content')?.scrollTo(0, 0);
+        document.querySelector('.main-content')?.scrollTo(0, 0);
+      });
       const boxes = await page.evaluate(() => {
         const y = (sel: string) => document.querySelector(sel)?.getBoundingClientRect().top ?? -1;
         return { tile: y('.home-tile--balance'), activity: y('.home-tile--activity'), due: y('.due-soon'), steps: y('.first-steps') };
@@ -124,6 +130,7 @@ for (const width of widths) {
       const vault = await syntheticVault(page, seededSeed());
       vault.setQuote('VOO', { price: 700.81 });
       await vault.open('/');
+      await page.getByRole('button', { name: 'First steps', exact: true }).click();
       await expect(page.locator('.first-steps')).toContainText('3 of 4 done');
       await page.getByRole('button', { name: 'Hide', exact: true }).click();
       await expect(page.locator('.first-steps')).toHaveCount(0);

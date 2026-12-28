@@ -33,6 +33,7 @@ export class UiFieldComponent {
   required = input(false);
   hint = input<string | undefined>(undefined);
   error = input<string | null | undefined>(undefined);
+  success = input(false);
   fieldId = input<string | undefined>(undefined);
 
   private readonly control = contentChild(UiFieldControlDirective);
@@ -55,9 +56,12 @@ export class UiFieldComponent {
       } else {
         control.removeAttribute('aria-invalid');
         control.removeAttribute('data-field-invalid');
+        if (this.success()) control.setAttribute('data-success', 'true');
+        else control.removeAttribute('data-success');
         if (hint) control.setAttribute('aria-describedby', hintId);
         else control.removeAttribute('aria-describedby');
       }
+      if (error) control.removeAttribute('data-success');
       if (this.required()) control.setAttribute('aria-required', 'true');
       else control.removeAttribute('aria-required');
     });

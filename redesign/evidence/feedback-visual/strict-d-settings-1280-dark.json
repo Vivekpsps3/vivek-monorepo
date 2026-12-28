@@ -1,0 +1,72 @@
+{
+  "theme": "dark",
+  "ground": "rgb(16, 25, 31)",
+  "h1": "Settings",
+  "cutCount": 1,
+  "name": "settings-1280-dark",
+  "url": "http://127.0.0.1:4210/settings",
+  "vw": 1280,
+  "vh": 800,
+  "dockTop": null,
+  "townMap": [],
+  "covers": [],
+  "monthDays": [],
+  "yearGrid": null,
+  "scheduled": [],
+  "notesRow": [
+    {
+      "text": "Notes Not connected",
+      "tag": "li",
+      "cls": "settings-register-row",
+      "top": 519,
+      "bottom": 568,
+      "left": 660,
+      "right": 1240,
+      "w": 580,
+      "h": 49,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "text": "Notes Not connected",
+      "tag": "a",
+      "cls": "",
+      "top": 519,
+      "bottom": 567,
+      "left": 660,
+      "right": 1240,
+      "w": 580,
+      "h": 48,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)"
+    }
+  ],
+  "username": null,
+  "pass": null,
+  "lastLibrary": [],
+  "rating": [],
+  "legend": [],
+  "cuts": [
+    {
+      "text": "",
+      "tag": "span",
+      "cls": "soundings-cut settings-cut",
+      "top": 294,
+      "bottom": 304,
+      "left": 586,
+      "right": 597,
+      "w": 11,
+      "h": 10,
+      "overflow": "visible",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "16px",
+      "bg": "rgba(0, 0, 0, 0)",
+      "parent": "Account Synthetic User · synthetic"
+    }
+  ],
+  "text": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nDark · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected"
+}

@@ -16,31 +16,31 @@
   gap: var(--space-3);
   min-width: 0;
   margin: 0;
-  color: var(--text);
+  color: var(--ink);
 }
 
 .poster-corridor,
 .movie-auditorium {
   padding: var(--space-3);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-block-end: 12px solid var(--wood);
-  border-radius: var(--radius-lg) var(--radius-lg) 0.2rem 0.2rem;
-  background: color-mix(in srgb, var(--coral) 8%, var(--surface-2));
-  box-shadow: 0 6px 0 color-mix(in srgb, var(--text) 8%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--caution) 8%, var(--work));
+  box-shadow: none;
 }
 
 .movie-auditorium {
   border-width: 10px;
   border-color: var(--wood);
-  background: var(--card-bg);
+  background: var(--work);
 }
 
 .ticket-desk {
   padding: var(--space-3);
-  border: 1px dashed var(--border);
+  border: 1px dashed var(--rule);
   border-block-start: 8px solid var(--brass);
-  border-radius: var(--radius-md);
-  background: var(--card-bg);
+  border-radius: var(--radius-sm);
+  background: var(--work);
 }
 
 .theater h2,
@@ -66,11 +66,11 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--card-bg);
-  color: var(--text);
-  font-weight: 700;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  background: var(--work);
+  color: var(--ink);
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -101,10 +101,10 @@
   gap: var(--space-2);
   min-width: 0;
   padding: var(--space-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card-bg);
-  box-shadow: 5px 5px 0 color-mix(in srgb, var(--wood) 28%, transparent);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--work);
+  box-shadow: none;
 }
 
 .poster-face {
@@ -117,10 +117,10 @@
   min-height: 0;
   padding: var(--space-1);
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-block-end: 8px solid var(--brass);
-  background: color-mix(in srgb, var(--navy, var(--text)) 12%, var(--surface-2));
-  color: var(--text);
+  border: 1px solid var(--rule);
+  border-block-end: 8px solid var(--caution);
+  background: var(--work);
+  color: var(--ink);
   text-align: center;
 }
 
@@ -150,7 +150,7 @@
 }
 
 .theater-error {
-  color: var(--text);
+  color: var(--ink);
 }
 
 .ticket-actions {

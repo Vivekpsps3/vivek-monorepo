@@ -1,5 +1,5 @@
 import type { Injector } from '@angular/core';
-import { SESSION_CONTEXT, ToastService } from '@vivek/ui';
+import { SESSION_CONTEXT, ToastService, beginOverlayPrivacyCut, endOverlayPrivacyCut } from '@vivek/ui';
 import { financeTabId, wipeDek } from './dek-holder';
 import { VAULT_SYNC_CHANNEL } from './lock-notice';
 
@@ -41,6 +41,7 @@ function postLock(userId: number, originTabId?: string): boolean {
 
 export async function lockFinance(injector: Injector, originTabId?: string): Promise<void> {
   wipeDek();
+  beginOverlayPrivacyCut();
   try {
     clearLockSnapshots();
     const load = lockLoad.modules, userId = injector.get(SESSION_CONTEXT, null, { optional: true })?.currentUser?.id;
@@ -64,5 +65,7 @@ export async function lockFinance(injector: Injector, originTabId?: string): Pro
     injector.get(ToastService).error('Locked here, but other tabs may still be open.', {
       label: 'Try again', run: () => { void lockFinance(injector, originTabId); },
     });
+  } finally {
+    endOverlayPrivacyCut();
   }
 }

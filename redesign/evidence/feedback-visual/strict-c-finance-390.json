@@ -1,0 +1,525 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "h1": "Home",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Home",
+    "clip": "auto",
+    "box": {
+      "w": 65,
+      "h": 32,
+      "top": 158
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Home",
+      "cls": "ui-page-header__title",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 158,
+        "w": 65,
+        "h": 32,
+        "top": 158,
+        "bottom": 190
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Where did the month go?",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 25,
+        "y": 435,
+        "w": 203,
+        "h": 24,
+        "top": 435,
+        "bottom": 459
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h3",
+      "text": "Dec 25",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "14px",
+      "weight": "600",
+      "line": "21px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 34,
+        "y": 658,
+        "w": 322,
+        "h": 21,
+        "top": 658,
+        "bottom": 679
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "First steps",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 1320,
+        "w": 83,
+        "h": 24,
+        "top": 1320,
+        "bottom": 1344
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Spending and holdings",
+      "cls": "charts-month-heading",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 16,
+        "y": 1756,
+        "w": 358,
+        "h": 24,
+        "top": 1756,
+        "bottom": 1780
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 1,
+  "cuts": [
+    {
+      "cls": "soundings-cut",
+      "text": "",
+      "box": {
+        "x": 190,
+        "y": 599,
+        "w": 10,
+        "h": 11,
+        "top": 599,
+        "bottom": 610
+      },
+      "parent": {
+        "tag": "button",
+        "cls": "month-plot__day is-selected is-empty",
+        "text": "25"
+      },
+      "prev": {
+        "tag": "span",
+        "cls": "month-plot__tick",
+        "text": "25"
+      },
+      "next": null
+    }
+  ],
+  "shoreline": null,
+  "dock": {
+    "label": "Phone",
+    "box": {
+      "top": 787,
+      "bottom": 844,
+      "h": 57
+    }
+  },
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Finance",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 4,
+      "bottom": 48,
+      "h": 44
+    },
+    {
+      "text": "Refresh prices",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 359,
+      "bottom": 403,
+      "h": 44
+    },
+    {
+      "text": "Previous week",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 501,
+      "bottom": 545,
+      "h": 44
+    },
+    {
+      "text": "Next week",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 501,
+      "bottom": 545,
+      "h": 44
+    },
+    {
+      "text": "Dec 22, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 557,
+      "bottom": 610,
+      "h": 53
+    },
+    {
+      "text": "Dec 23, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 557,
+      "bottom": 610,
+      "h": 53
+    },
+    {
+      "text": "Dec 24, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 557,
+      "bottom": 610,
+      "h": 53
+    },
+    {
+      "text": "Dec 25, in 0, spent 0",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 557,
+      "bottom": 610,
+      "h": 53
+    },
+    {
+      "text": "Dec 26, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 557,
+      "bottom": 610,
+      "h": 53
+    },
+    {
+      "text": "Dec 27, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 557,
+      "bottom": 610,
+      "h": 53
+    },
+    {
+      "text": "Dec 28, in 0, spent 0",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 557,
+      "bottom": 610,
+      "h": 53
+    },
+    {
+      "text": "Previous day",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 683,
+      "bottom": 727,
+      "h": 44
+    },
+    {
+      "text": "Next day",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 683,
+      "bottom": 727,
+      "h": 44
+    },
+    {
+      "text": "Apps",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Find",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    },
+    {
+      "text": "Sections",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 788,
+      "bottom": 844,
+      "h": 56
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [
+    {
+      "tag": "a",
+      "cls": "ui-section-nav__link is-current",
+      "text": "Home",
+      "box": {
+        "top": 60,
+        "bottom": 104,
+        "left": 16,
+        "right": 92,
+        "w": 76,
+        "h": 44
+      }
+    },
+    {
+      "tag": "button",
+      "cls": "month-plot__day is-selected is-empty",
+      "text": "25",
+      "box": {
+        "top": 557,
+        "bottom": 610,
+        "left": 172,
+        "right": 218,
+        "w": 47,
+        "h": 53
+      }
+    },
+    {
+      "tag": "div",
+      "cls": "month-plot__sched-day is-selected is-empty",
+      "text": "",
+      "box": {
+        "top": 610,
+        "bottom": 635,
+        "left": 172,
+        "right": 218,
+        "w": 47,
+        "h": 25
+      }
+    },
+    {
+      "tag": "tr",
+      "cls": "is-selected",
+      "text": "Dec 25$⁠0.00$⁠0.00$⁠0.00",
+      "box": {
+        "top": 886,
+        "bottom": 953,
+        "left": 25,
+        "right": 365,
+        "w": 340,
+        "h": 67
+      }
+    }
+  ],
+  "navLabels": [
+    {
+      "text": "Home",
+      "top": 60,
+      "bottom": 104,
+      "left": 16,
+      "right": 92,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Accounts",
+      "top": 60,
+      "bottom": 104,
+      "left": 92,
+      "right": 190,
+      "w": 98,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Holdings",
+      "top": 60,
+      "bottom": 104,
+      "left": 190,
+      "right": 287,
+      "w": 97,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Activity",
+      "top": 60,
+      "bottom": 104,
+      "left": 287,
+      "right": 374,
+      "w": 87,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar",
+      "top": 104,
+      "bottom": 148,
+      "left": 16,
+      "right": 98,
+      "w": 82,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Bills",
+      "top": 104,
+      "bottom": 148,
+      "left": 98,
+      "right": 159,
+      "w": 61,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pay",
+      "top": 104,
+      "bottom": 148,
+      "left": 159,
+      "right": 219,
+      "w": 61,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Planning",
+      "top": 104,
+      "bottom": 148,
+      "left": 219,
+      "right": 300,
+      "w": 81,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Imports",
+      "top": 104,
+      "bottom": 148,
+      "left": 300,
+      "right": 374,
+      "w": 74,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Net worth →$⁠0.00",
+      "top": 221,
+      "bottom": 274,
+      "left": 29,
+      "right": 361,
+      "w": 332,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Hub",
+      "top": 788,
+      "bottom": 844,
+      "left": 8,
+      "right": 83,
+      "w": 75,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 844
+  },
+  "qty": [
+    {
+      "text": "$⁠0.00",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "600"
+    }
+  ],
+  "mastheadText": "V Finance synthetic",
+  "lockInfo": {
+    "display": "none",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 0,
+      "h": 0,
+      "top": 0
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 16,
+    "bottom": 36
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nQuote date: none\nRefresh prices\nDecember\nWhere did the month go?\nClose month\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nFrom\nThrough\nOpen this range in Activity\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation.\n\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

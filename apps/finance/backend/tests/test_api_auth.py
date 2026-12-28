@@ -315,7 +315,7 @@ def test_enrollment_link_can_be_replaced_and_reset_confirms_the_username():
     )
     assert reset.status_code == 200
     recent = admin.get("/api/admin/metrics").json()["recent"]
-    assert any("erased finance data" in item["summary"] for item in recent)
+    assert any("erased vault data" in item["summary"] for item in recent)
     ada = next(
         row
         for row in admin.get("/api/admin/metrics").json()["per_user"]

@@ -65,6 +65,12 @@
       "status": "mounted"
     },
     {
+      "id": "garage",
+      "path": "garage",
+      "owner": "garage",
+      "status": "mounted"
+    },
+    {
       "id": "pixels-day",
       "path": "pixels/day",
       "owner": "pixels",

@@ -17,16 +17,19 @@
       </label>
       <p id="town-mute-help">Sound stays off until you unmute. Nothing plays by itself, and changing these controls does not start audio.</p>
       <label class="game-choice" for="town-volume">Volume</label>
-      <input
-        id="town-volume"
-        type="range"
-        name="town-volume"
-        min="0"
-        max="100"
-        step="1"
-        [value]="volumePercent()"
-        aria-describedby="town-volume-help"
-        (change)="volumeFrom($event)" />
+      <div class="game-volume">
+        <input
+          id="town-volume"
+          type="range"
+          name="town-volume"
+          min="0"
+          max="100"
+          step="1"
+          [value]="volumePercent()"
+          aria-describedby="town-volume-help"
+          (change)="volumeFrom($event)" />
+        <output for="town-volume">{{ volumePercent() }}%</output>
+      </div>
       <p id="town-volume-help">Volume is saved for this account on this device. Mute keeps the level for later.</p>
     </fieldset>
     <fieldset class="game-choices">
@@ -63,7 +66,7 @@
   }
   <div class="game-links">
     <ui-button variant="secondary" href="/town/rhythm" label="Harbor Rhythm" />
-    <a class="btn" routerLink="/settings/appearance" [state]="returns.continueSettings()">Color theme</a>
+    <ui-button variant="secondary" href="/settings/appearance" [state]="returns.continueSettings()" label="Color theme" />
     <ui-button variant="ghost" href="/town" label="Open Town" />
   </div>
 </ui-card>

@@ -1,0 +1,38 @@
+{
+  "startedAt": "2026-12-27T04:02:36.541Z",
+  "display": "",
+  "steps": [
+    {
+      "step": "state",
+      "state": "absent",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "at": "2026-12-27T04:02:36.971Z"
+    },
+    {
+      "step": "inventory",
+      "state": "empty",
+      "url": "http://127.0.0.1:4210/garage",
+      "title": "Garage",
+      "heading": null,
+      "links": [],
+      "viewArchived": 0,
+      "addVehicle": 1,
+      "body": "Garage\n\nNo vehicles yet\n\nAdd your first vehicle\n\nA name is enough to start. Mileage can wait.\n\nAdd vehicle",
+      "iso": [],
+      "at": "2026-12-27T04:02:57.653Z"
+    }
+  ],
+  "inventory": {
+    "state": "empty",
+    "url": "http://127.0.0.1:4210/garage",
+    "title": "Garage",
+    "heading": null,
+    "links": [],
+    "viewArchived": 0,
+    "addVehicle": 1,
+    "body": "Garage\n\nNo vehicles yet\n\nAdd your first vehicle\n\nA name is enough to start. Mileage can wait.\n\nAdd vehicle",
+    "iso": []
+  },
+  "finishedAt": "2026-12-27T04:02:57.653Z"
+}

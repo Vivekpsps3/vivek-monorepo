@@ -20,7 +20,7 @@ test('Finance actions live in the username dropdown and preserve clear-data conf
   // F2: the Finance slot's buttons, in order.
   menu = await openUserMenu(page);
   const financeButtons = await menu.locator('.finance-user-actions').getByRole('button').allTextContents();
-  expect(financeButtons.map(text => text.trim())).toEqual(['Guide', 'Lock Finance', 'About price checks', 'Clear data…']);
+  expect(financeButtons.map(text => text.trim())).toEqual(['Guide', 'Lock Finance', 'Check prices when I unlock', 'About price checks', 'Clear data…']);
   await page.keyboard.press('Escape');
 
   const resets: unknown[] = [];
@@ -33,7 +33,7 @@ test('Finance actions live in the username dropdown and preserve clear-data conf
   // Cancel sends nothing and keeps the data.
   menu = await openUserMenu(page);
   await menu.getByRole('button', { name: 'Clear data…', exact: true }).click();
-  const confirm = page.getByRole('dialog', { name: 'Clear all Finance data?', exact: true });
+  const confirm = page.getByRole('dialog', { name: 'Clear all vault data?', exact: true });
   await expect(confirm).toBeVisible();
   await confirm.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(trigger).toBeFocused();
@@ -57,7 +57,7 @@ test('Finance actions live in the username dropdown and preserve clear-data conf
   expect(vault.data('assets')).toHaveLength(1);
   await clearButton.click();
   await expect(confirm).toBeHidden();
-  await expect(page.getByText('Finance data cleared.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Vault data cleared.', { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/\/finance\/?$/);
   expect(resets).toEqual([{ confirm: 'CLEAR MY DATA' }, { confirm: 'CLEAR MY DATA' }]);
 

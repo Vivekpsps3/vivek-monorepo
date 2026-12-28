@@ -7,15 +7,15 @@
   display: grid;
   gap: var(--space-4);
   min-width: 0;
-  max-width: 28rem;
+  max-width: var(--form-max);
 }
 
 .form-error {
   margin: 0;
   min-height: 1.25rem;
-  color: var(--danger);
-  font-size: var(--text-sm);
-  line-height: 1.4;
+  color: var(--error);
+  font-size: var(--text-index);
+  line-height: var(--leading-index);
   overflow-wrap: anywhere;
 }
 
@@ -26,7 +26,7 @@
 
   .username-form ::ng-deep .ui-field__control,
   .username-form ::ng-deep .ui-btn {
-    min-height: 44px;
+    min-height: var(--target-min);
     max-width: 100%;
     font-size: 1rem;
   }
@@ -36,7 +36,7 @@
   }
 
   .username-form ::ng-deep .ui-field__password-toggle {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: var(--target-min);
+    min-height: var(--target-min);
   }
 }

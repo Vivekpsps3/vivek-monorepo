@@ -1,0 +1,388 @@
+{
+  "url": "http://127.0.0.1:4210/settings",
+  "title": "Settings",
+  "h1": "Settings",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px",
+    "text": "Settings",
+    "clip": "auto",
+    "box": {
+      "w": 1200,
+      "h": 32,
+      "top": 77
+    }
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "text": "Settings",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 77,
+        "w": 1200,
+        "h": 32,
+        "top": 77,
+        "bottom": 109
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Account and security",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 209,
+        "w": 580,
+        "h": 33,
+        "top": 209,
+        "bottom": 242
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Preferences",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 660,
+        "y": 209,
+        "w": 580,
+        "h": 33,
+        "top": 209,
+        "bottom": 242
+      },
+      "visuallyHidden": false
+    },
+    {
+      "tag": "h2",
+      "text": "Connections",
+      "cls": "",
+      "font": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px",
+      "display": "block",
+      "visibility": "visible",
+      "clip": "auto",
+      "clipPath": "none",
+      "box": {
+        "x": 40,
+        "y": 429,
+        "w": 1200,
+        "h": 33,
+        "top": 429,
+        "bottom": 462
+      },
+      "visuallyHidden": false
+    }
+  ],
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": null,
+  "filledInView": [],
+  "filledCount": 0,
+  "buttonsInView": [
+    {
+      "text": "Switch apps and destinations. Current app Settings",
+      "filled": false,
+      "bg": "rgb(226, 235, 238)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Add",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Search",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "Lock",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    },
+    {
+      "text": "synthetic",
+      "filled": false,
+      "bg": "rgba(0, 0, 0, 0)",
+      "top": 6,
+      "bottom": 50,
+      "h": 44
+    }
+  ],
+  "dockCovered": [],
+  "clippedFrame": [],
+  "clippedX": [],
+  "clippedRows": [],
+  "selected": [],
+  "navLabels": [
+    {
+      "text": "Hub",
+      "top": 6,
+      "bottom": 50,
+      "left": 96,
+      "right": 148,
+      "w": 52,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Health",
+      "top": 6,
+      "bottom": 50,
+      "left": 148,
+      "right": 216,
+      "w": 68,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Finance",
+      "top": 6,
+      "bottom": 50,
+      "left": 216,
+      "right": 293,
+      "w": 76,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel",
+      "top": 6,
+      "bottom": 50,
+      "left": 293,
+      "right": 357,
+      "w": 65,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Media",
+      "top": 6,
+      "bottom": 50,
+      "left": 357,
+      "right": 422,
+      "w": 64,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Town",
+      "top": 6,
+      "bottom": 50,
+      "left": 422,
+      "right": 482,
+      "w": 60,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Pixels",
+      "top": 6,
+      "bottom": 50,
+      "left": 482,
+      "right": 545,
+      "w": 63,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Garage",
+      "top": 6,
+      "bottom": 50,
+      "left": 545,
+      "right": 616,
+      "w": 71,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Settings",
+      "top": 6,
+      "bottom": 50,
+      "left": 616,
+      "right": 694,
+      "w": 78,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "AccountSynthetic User · synthetic",
+      "top": 250,
+      "bottom": 298,
+      "left": 40,
+      "right": 620,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "ProfileNot set",
+      "top": 299,
+      "bottom": 347,
+      "left": 40,
+      "right": 620,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "FinanceUnlocked · Auto-lock 15 min",
+      "top": 348,
+      "bottom": 396,
+      "left": 40,
+      "right": 620,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "AppearanceSystem · Automatic, Winter",
+      "top": 250,
+      "bottom": 298,
+      "left": 660,
+      "right": 1240,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "GameMuted · Follow this device",
+      "top": 299,
+      "bottom": 347,
+      "left": 660,
+      "right": 1240,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Travel time off8 hours in a workday",
+      "top": 348,
+      "bottom": 396,
+      "left": 660,
+      "right": 1240,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Flight schedulesNo key configured",
+      "top": 470,
+      "bottom": 518,
+      "left": 40,
+      "right": 620,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "Calendar subscriptionsNone",
+      "top": 470,
+      "bottom": 518,
+      "left": 660,
+      "right": 1240,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "PhotosNot connected",
+      "top": 519,
+      "bottom": 567,
+      "left": 40,
+      "right": 620,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    },
+    {
+      "text": "NotesNot connected",
+      "top": 519,
+      "bottom": 567,
+      "left": 660,
+      "right": 1240,
+      "w": 580,
+      "clippedRight": false,
+      "offscreen": false
+    }
+  ],
+  "overflowX": false,
+  "scroll": {
+    "y": 0,
+    "h": 800
+  },
+  "qty": [],
+  "mastheadText": "V Hub Health Finance Travel Media Town Pixels Garage Settings Add Lock synthetic",
+  "lockInfo": {
+    "display": "flex",
+    "visibility": "visible",
+    "text": "Lock",
+    "box": {
+      "w": 66,
+      "h": 44,
+      "top": 6
+    }
+  },
+  "yearGridBox": null,
+  "townMapBox": {
+    "tag": "svg",
+    "cls": "[object SVGAnimatedString]",
+    "w": 20,
+    "h": 20,
+    "top": 18,
+    "bottom": 38
+  },
+  "routePrints": 0,
+  "tripCards": [],
+  "pixelCells": [],
+  "covers": [],
+  "textHead": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nUnlocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscriptions\nNone\nPhotos\nNot connected\nNotes\nNot connected",
+  "inner": {
+    "w": 1280,
+    "h": 800
+  }
+}

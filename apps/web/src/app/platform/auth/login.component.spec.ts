@@ -76,6 +76,32 @@ describe('LoginComponent', () => {
     );
   });
 
+  it('puts Skip to content first in tab order', async () => {
+    const auth = jasmine.createSpyObj('AuthService', ['bootstrapStatus', 'signupPolicy']);
+    auth.bootstrapStatus.and.returnValue(of({ needs_setup: false }));
+    auth.signupPolicy.and.resolveTo({ mode: 'closed', signup_open: false, invite_code_required: false });
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      imports: [LoginComponent],
+      providers: [
+        { provide: AuthService, useValue: auth },
+        provideRouter([]),
+      ],
+    });
+    const fixture: ComponentFixture<LoginComponent> = TestBed.createComponent(LoginComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const skip = fixture.nativeElement.querySelector('.skip-link') as HTMLAnchorElement;
+    expect(skip?.textContent?.trim()).toBe('Skip to content');
+    expect(skip?.getAttribute('href')).toMatch(/#login-main$/);
+    expect(skip?.getAttribute('href')).not.toBe('#login-main');
+    const main = fixture.nativeElement.querySelector('#login-main') as HTMLElement;
+    expect(main).toBeTruthy();
+    skip.click();
+    expect(document.activeElement).toBe(main);
+  });
+
   it('shows the session-ended toast once after an expired session', () => {
     sessionStorage.setItem(SESSION_ENDED_COPY_KEY, SESSION_ENDED_COPY);
     const auth = jasmine.createSpyObj('AuthService', ['bootstrapStatus', 'signupPolicy']);

@@ -26,6 +26,7 @@ interface GymFrame {
   readonly top: number;
   readonly width: number;
   readonly height: number;
+  readonly layer: number;
 }
 
 function piece(
@@ -74,7 +75,7 @@ export function gymFloorDetail(id: GymFloorId | null): string {
 export function gymFrames(): readonly GymFrame[] {
   return GYM_PIECES.map(item => {
     const frame = sceneFrame(roomRect(item), GYM_ROOM);
-    return { id: item.asset.id, label: item.label, ...frame };
+    return { id: item.asset.id, label: item.label, layer: item.asset.layer, ...frame };
   });
 }
 

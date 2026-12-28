@@ -2,7 +2,7 @@ import { Injector } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { BehaviorSubject, firstValueFrom, Observable, of, Subject } from 'rxjs';
-import { ToastService } from '@vivek/ui';
+import { ToastService, endOverlayPrivacyCut, overlayPrivacyCutActive } from '@vivek/ui';
 import { holdDek, wipeDek } from '../crypto/dek-holder';
 import { VAULT_PRESENCE } from '../crypto/dek-store';
 import { lockFinance, lockLoad } from '../crypto/lock-finance';
@@ -63,6 +63,9 @@ describe('FinanceService', () => {
 
   afterEach(() => http.verify());
   afterEach(() => wipeDek());
+  afterEach(() => {
+    while (overlayPrivacyCutActive()) endOverlayPrivacyCut();
+  });
 
   it('refreshes the complete transaction stream after an import instead of truncating it', async () => {
     const transactions = Array.from({ length: 5001 }, (_, id) => ({

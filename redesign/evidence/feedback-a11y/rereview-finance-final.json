@@ -1,0 +1,22 @@
+{
+  "loaded390": true,
+  "bottom390": {
+    "loaded": true,
+    "dockTop": 787,
+    "main": {
+      "top": 2337,
+      "h": 2968,
+      "c": 631
+    },
+    "lastVisible": {
+      "name": "Add holdings to see allocation.",
+      "top": 520.375,
+      "bottom": 544.375
+    },
+    "reachable": true
+  },
+  "loaded1280": {
+    "url": "http://127.0.0.1:4210/finance",
+    "text": "Skip to content V Hub Health Finance Travel Media Town Pixels Garage Home Add Lock synthetic Home Accounts Holdings Activity Calendar Bills Pay Planning Imports Home TODAY’S BALANCE SHEET Net worth → $⁠0.00 Holdings $⁠0.00 Other assets $⁠0.00 Debts $⁠0.00 $⁠0."
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "hub390": {
+    "dockTop": 787,
+    "cuts": [],
+    "heading": "Checking dates…",
+    "found": {
+      "plan": [
+        {
+          "top": -82,
+          "bottom": -22,
+          "text": "Skip to content"
+        },
+        {
+          "top": 4,
+          "bottom": 48,
+          "text": "V"
+        },
+        {
+          "top": 0,
+          "bottom": 0,
+          "text": "Hub"
+        },
+        {
+          "top": 0,
+          "bottom": 0,
+          "text": "Health"
+        },
+        {
+          "top": 0,
+          "bottom": 0,
+          "text": "Finance"
+        },
+        {
+          "top": 0,
+          "bottom": 0,
+          "text": "Travel"
+        },
+        {
+          "top": 0,
+          "bottom": 0,
+          "text": "Media"
+        },
+        {
+          "top": 0,
+          "bottom": 0,
+          "text": "Town"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nHub\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nChecking dates…\nHoldings\nTrips\nLibrary\nQuick add\n?\nNext trip\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nChecking dates…\nBills hidden: Finance is locked\nUnlock\nToday’s habits\nOpen Town\n\nIn progress\nYour town\n\nWeekly review\n\nShortcuts\nEdit pins\nHoldings\nActivity\nTrips\nLibrary\nHealth\nPixels\nTown\nWeekly review\nGarage\nNet worth\n\nFinance is ",
+    "plan": []
+  },
+  "hub1280": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": "29 Thu"
+      }
+    ],
+    "heading": "Thursday, October 29",
+    "found": {
+      "town": [
+        {
+          "top": 657,
+          "bottom": 790,
+          "text": "Terraria-on-SeaLv 10 · Max4 of 6 habits done todayLongest streak: 4-day streak"
+        },
+        {
+          "top": 718,
+          "bottom": 742,
+          "text": "Lv 10 · Max"
+        },
+        {
+          "top": 742,
+          "bottom": 766,
+          "text": "4 of 6 habits done today"
+        },
+        {
+          "top": 766,
+          "bottom": 790,
+          "text": "Longest streak: 4-day streak"
+        },
+        {
+          "top": 1264,
+          "bottom": 1288,
+          "text": "Finance is locked. Unlock to see net worth."
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nsynthetic\n\nGOOD EVENING, SYNTHETIC USER\n\nThursday, October 29\nHoldings\nTrips\nLibrary\nQuick add\n?\n26 Mon\n27 Tue\n28 Wed\n29 Thu\n30 Fri\n31 Sat\n1 Sun\nOpen in Pixels\nUp next\nExplore agenda\nFilter\nTravel\nMedia\nNo Travel or Media events in the next 14 days.\nPlan a trip\nBills hidden: Finance is locked\nUnlock\n\nNothing schedule",
+    "level": [
+      {
+        "top": 718,
+        "bottom": 742,
+        "text": "Lv 10 · Max"
+      },
+      {
+        "top": 742,
+        "bottom": 766,
+        "text": "4 of 6 habits done today"
+      },
+      {
+        "top": 766,
+        "bottom": 790,
+        "text": "Longest streak: 4-day streak"
+      }
+    ]
+  },
+  "streak": {
+    "before": "Terraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 4-day streak",
+    "afterCheck": "Terraria-on-Sea\n\nLv 10 · Max\n\n5 of 6 habits done today\n\nLongest streak: 5-day streak",
+    "afterUndo": "Terraria-on-Sea\n\nLv 10 · Max\n\n4 of 6 habits done today\n\nLongest streak: 5-day streak"
+  },
+  "travel1280": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": "Jan 1 – 6, 2023No destination saved.Past1454 days agoSynthet"
+      }
+    ],
+    "heading": "Trips",
+    "found": {
+      "showAll": [
+        {
+          "top": -82,
+          "bottom": -22,
+          "text": "Skip to content"
+        },
+        {
+          "top": 6,
+          "bottom": 50,
+          "text": "V"
+        },
+        {
+          "top": 6,
+          "bottom": 50,
+          "text": "Hub"
+        },
+        {
+          "top": 6,
+          "bottom": 50,
+          "text": "Health"
+        },
+        {
+          "top": 6,
+          "bottom": 50,
+          "text": "Finance"
+        },
+        {
+          "top": 6,
+          "bottom": 50,
+          "text": "Travel"
+        },
+        {
+          "top": 6,
+          "bottom": 50,
+          "text": "Media"
+        },
+        {
+          "top": 6,
+          "bottom": 50,
+          "text": "Town"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nTrips\n\nAdd\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 1 – 6, 2023\nNo destination saved.\nPast\n1454 days ago\nSynthetic journey 0\n\nPTO off\n\nOpen this trip →\n\nMar 17 – 22, 2023\nNo destination saved.\nPast\n1379 days ago\nSynthetic journey 1\n\nPTO off\n\nOpen this trip →\n\nMay 31 ",
+    "showAll": [
+      {
+        "top": 580,
+        "bottom": 624,
+        "text": "Show all 21 past trips"
+      }
+    ],
+    "cards": [
+      {
+        "top": 246,
+        "bottom": 329,
+        "text": "Jan 1 – 6, 2023No destination saved.Past1454 days agoSynthet"
+      },
+      {
+        "top": 329,
+        "bottom": 413,
+        "text": "Mar 17 – 22, 2023No destination saved.Past1379 days agoSynth"
+      },
+      {
+        "top": 413,
+        "bottom": 496,
+        "text": "May 31 – Jun 5, 2023No destination saved.Past1304 days agoSy"
+      },
+      {
+        "top": 496,
+        "bottom": 580,
+        "text": "Aug 14 – 19, 2023No destination saved.Past1229 days agoSynth"
+      }
+    ]
+  },
+  "travel390": {
+    "dockTop": 787,
+    "cuts": [
+      {
+        "parent": "Jan 1 – 6, 2023No destination saved.Past1454 days agoSynthet"
+      }
+    ],
+    "heading": "Trips",
+    "found": {},
+    "body": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\nTrips\n\nNo upcoming trips.\n\nPlan a trip\nPast\nJan 1 – 6, 2023\nNo destination saved.\nPast\n1454 days ago\nSynthetic journey 0\n\nOpen this trip →\n\nMar 17 – 22, 2023\nNo destination saved.\nPast\n1379 days ago\nSynthetic journey 1\n\nOpen this trip →\n\nShow all 21 past trips\nSet up PTO\nHub\nApps\nAdd\nFind\nSections",
+    "cards": [
+      "Jan 1 – 6, 2023No destination saved.Past1454 days agoSynthetic journey",
+      "Mar 17 – 22, 2023No destination saved.Past1379 days agoSynthetic journ"
+    ]
+  },
+  "plan390": {
+    "dockTop": 771,
+    "cuts": [],
+    "heading": "Plan a trip",
+    "found": {
+      "end": [
+        {
+          "top": 539,
+          "bottom": 591,
+          "text": ""
+        }
+      ],
+      "actions": [
+        {
+          "top": 913,
+          "bottom": 974,
+          "text": "Select weekdays Clear PTO"
+        },
+        {
+          "top": 1124,
+          "bottom": 1141,
+          "text": "Save trip Save draftCancel"
+        },
+        {
+          "top": 771,
+          "bottom": 844,
+          "text": "CancelSave trip"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDestination city\n(required)\n\nDeparture date\n(required)\n\nReturn date\n(required)\n\nPick the day you leave.\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as N",
+    "returnDate": {
+      "top": 539,
+      "bottom": 591,
+      "hit": "<input uifieldcontrol=\"\" required=\"\" type=\"date\" name=\"end\" min=\"\" class=\"ng-unt"
+    }
+  },
+  "town1280": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": "Today4 of 6 checkedNext: Synthetic habit 0"
+      }
+    ],
+    "heading": "Terraria-on-Sea",
+    "found": {
+      "buildings": [
+        {
+          "top": 448,
+          "bottom": 493,
+          "text": "HomeResidential"
+        },
+        {
+          "top": 448,
+          "bottom": 493,
+          "text": "TreasuryFinance vault locked"
+        },
+        {
+          "top": 499,
+          "bottom": 544,
+          "text": "HallCivic hall"
+        },
+        {
+          "top": 499,
+          "bottom": 544,
+          "text": "TerminalLv 1 · Travel"
+        },
+        {
+          "top": 550,
+          "bottom": 595,
+          "text": "LibraryLv 2 · Media"
+        },
+        {
+          "top": 550,
+          "bottom": 595,
+          "text": "TheaterMovies"
+        },
+        {
+          "top": 601,
+          "bottom": 646,
+          "text": "Music barArtists"
+        },
+        {
+          "top": 601,
+          "bottom": 646,
+          "text": "ArcadeGames"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\nSynthetic habit 0\nForge\n3-day streak\nCheck in\nSynthetic habit 1\nGarden\n5-day streak\nUndo\nSynthetic habit 2\nCottage\n3-day streak\nUndo\nSynthetic habit 3\nForge\n4-day streak\nUndo\nSynthetic habit 4\nGarden\n4-day streak\nCheck in\nSynthetic habit 5\nCottage\n3-day streak\nUndo\nMedia ",
+    "silhouettes": {
+      "seawall": false,
+      "window": false,
+      "arms": false,
+      "sawtooth": false
+    }
+  },
+  "town390": {
+    "dockTop": 787,
+    "cuts": [
+      {
+        "parent": "Today4 of 6 checkedNext: Synthetic habit 0"
+      }
+    ],
+    "heading": "Terraria-on-Sea",
+    "found": {
+      "buildings": [
+        {
+          "top": 485,
+          "bottom": 529,
+          "text": "HomeResidential"
+        },
+        {
+          "top": 485,
+          "bottom": 529,
+          "text": "TreasuryFinance vault locked"
+        },
+        {
+          "top": 537,
+          "bottom": 581,
+          "text": "HallCivic hall"
+        },
+        {
+          "top": 537,
+          "bottom": 581,
+          "text": "TerminalLv 1 · Travel"
+        },
+        {
+          "top": 589,
+          "bottom": 633,
+          "text": "LibraryLv 2 · Media"
+        },
+        {
+          "top": 589,
+          "bottom": 633,
+          "text": "TheaterMovies"
+        },
+        {
+          "top": 641,
+          "bottom": 685,
+          "text": "Music barArtists"
+        },
+        {
+          "top": 641,
+          "bottom": 685,
+          "text": "ArcadeGames"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nTown\nsynthetic\nTerraria-on-Sea\n\nLv 10 · Max\n\nToday\n4 of 6 checked\nNext: Synthetic habit 0\n+\nCheck in\nResidential\nCivic\nHarbor\nCulture\nWellness\nGarden\nReset view\nView controls\nBuildings\nHome\nTreasury\nHall\nTerminal\nLibrary\nTheater\nMusic bar\nArcade\nClinic\nGym\nSynthetic habit 0\nSynthetic habit 1\nSynthetic habit 2\nSynthetic habit 3\nSynthetic habit 4\nSynthetic habit 5\nDiscoveries\nSynth"
+  },
+  "pixels1280": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": ""
+      }
+    ],
+    "heading": "Pixels",
+    "found": {
+      "day": [
+        {
+          "top": 276,
+          "bottom": 740,
+          "text": "Thu, Oct 29, 2026CloseOpen this day4 activitiesTown check-in · Synthetic habit 2"
+        },
+        {
+          "top": 276,
+          "bottom": 1630,
+          "text": "Thu, Oct 29, 2026CloseOpen this day4 activitiesTown check-in · Synthetic habit 2"
+        },
+        {
+          "top": 387,
+          "bottom": 433,
+          "text": "Open this day"
+        },
+        {
+          "top": 748,
+          "bottom": 769,
+          "text": "LessMore Trip day Planned trip Future"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nYear\n\nAdd\nsynthetic\nPixels\nDay\nYear\nLife\nPhotos\nBirthday\n2026\nView as table\nFinance locked · Unlock\nFind a date\nShow day\nActive days\n308\nLongest run\n302\nTrip days\n33\nBudget kept\nActivity\nBy app\n\nDays across, months down. Use arrow keys to move, then Enter or Space to select.\n\nThu, Oct 29, 2026\nClose\nOpen this day\n\n4 act",
+    "pixel2": "#4ec9a4",
+    "cell": "rgb(78, 201, 164)"
+  },
+  "finance1280": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": "25"
+      }
+    ],
+    "heading": "Home",
+    "found": {
+      "from": [
+        {
+          "top": 791,
+          "bottom": 805,
+          "text": "Tuesday, 1 December 2026"
+        }
+      ],
+      "through": [
+        {
+          "top": 791,
+          "bottom": 805,
+          "text": "Thursday, 31 December 2026"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nHome\n\nAdd\nLock\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth.\n\nManual assets plus available portfolio value, less liabi"
+  },
+  "garage1280": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": "VehicleSynthetic wagonOverviewScheduleHistoryOdometerFriday,"
+      }
+    ],
+    "heading": "Garage",
+    "found": {
+      "readings": [
+        {
+          "top": 646,
+          "bottom": 699,
+          "text": "12,453 miFriday, Dec 25EditRemove"
+        },
+        {
+          "top": 699,
+          "bottom": 752,
+          "text": "12,452 miFriday, Dec 25EditRemove"
+        },
+        {
+          "top": 874,
+          "bottom": 927,
+          "text": "Tire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi re"
+        },
+        {
+          "top": 971,
+          "bottom": 1044,
+          "text": "Tire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi re"
+        },
+        {
+          "top": 1044,
+          "bottom": 1117,
+          "text": "Tire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi re"
+        },
+        {
+          "top": 1129,
+          "bottom": 1182,
+          "text": "Tire rotationArchived. History is kept.Restore"
+        }
+      ],
+      "upcoming": [
+        {
+          "top": 874,
+          "bottom": 927,
+          "text": "Tire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi re"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nLock\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\n\nVEHICLE\n\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nThis is the last recorded m",
+    "iso": []
+  },
+  "garage390": {
+    "dockTop": 787,
+    "cuts": [
+      {
+        "parent": "VehicleSynthetic wagonOverviewScheduleHistoryOdometerFriday,"
+      }
+    ],
+    "heading": "Garage",
+    "found": {
+      "readings": [
+        {
+          "top": 496,
+          "bottom": 557,
+          "text": "12,453 miFriday, Dec 25EditRemove"
+        },
+        {
+          "top": 557,
+          "bottom": 618,
+          "text": "12,452 miFriday, Dec 25EditRemove"
+        },
+        {
+          "top": 718,
+          "bottom": 763,
+          "text": "Tire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi re"
+        },
+        {
+          "top": 815,
+          "bottom": 1032,
+          "text": "Tire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi re"
+        },
+        {
+          "top": 1032,
+          "bottom": 1249,
+          "text": "Tire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,547 mi re"
+        },
+        {
+          "top": 1261,
+          "bottom": 1322,
+          "text": "Tire rotationArchived. History is kept.Restore"
+        }
+      ],
+      "upcoming": [
+        {
+          "top": 690,
+          "bottom": 763,
+          "text": "Coming upTire rotationTire rotation: due Sunday, Feb 28, 2027, at 42,000 mi, 29,"
+        }
+      ]
+    },
+    "body": "Skip to content\nV\nGarage\nsynthetic\nGarage\n\n2 vehicles\n\nAdd vehicle\nVehicles\nAll vehicles\nSynthetic wagon\nMiles · USD · America/Los_Angeles · Tire rotation\nStrict G03 hatch\nMiles · USD · America/Los_Angeles · Tire rotation\nSynthetic wagon\nOverview\nSchedule\nHistory\nOdometer\n\nFriday, Dec 25\n\n12,453 mi\n\nUpdate reading\nLog service\nRecord meter replacement\nDistance\nMiles\nCurrency\nUSD\nHome time zone\nAmer"
+  },
+  "mediaLibrary": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": "All items"
+      }
+    ],
+    "heading": "Library",
+    "found": {
+      "spine": []
+    },
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nLibrary\n\nAdd\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nLibrary\nAll items\nMovies\nSeries\nBooks\nGames\nMusic\nSearch your library\nFilters\nSearch Media\nAdd manually\n\n180 saved items\n\nS\nSynthetic book 179\nbook\nSynthetic book 179\n\nCompleted\n\nS\nSynthetic book 178\nbook\nSynthetic book 178\n\nCompleted\n\nS\nSynthetic book 177\nbook\nSynthe"
+  },
+  "mediaNow": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": "In progress Nothing in progress. Pick something from your li"
+      }
+    ],
+    "heading": "Now",
+    "found": {},
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\n\nNow\n\nAdd\nsynthetic\nNow\nLibrary\nDiscover\nCalendar\nNow\nRefresh release metadata\nFind something new\nIn progress\n\nNothing in progress. Pick something from your library.\n\nComing out\n\nNothing coming out this month.\n\nSee where these dates sit"
+  },
+  "settings": {
+    "dockTop": 0,
+    "cuts": [
+      {
+        "parent": "AccountSynthetic User · synthetic"
+      }
+    ],
+    "heading": "Settings",
+    "found": {},
+    "body": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nSettings\nAdd\nsynthetic\nSettings\nBack to Hub\nAccount and security\nAccount\nSynthetic User · synthetic\nProfile\nNot set\nFinance\nLocked · Auto-lock 15 min\nPreferences\nAppearance\nSystem · Automatic, Winter\nGame\nMuted · Follow this device\nTravel time off\n8 hours in a workday\nConnections\nFlight schedules\nNo key configured\nCalendar subscr"
+  },
+  "login": {
+    "layoutWidth": 400,
+    "skipHref": "/auth/login#login-main",
+    "cuts": 1
+  }
+}

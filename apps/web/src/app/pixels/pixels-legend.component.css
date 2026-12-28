@@ -10,9 +10,9 @@
   align-items: center;
   gap: var(--space-3) var(--space-4);
   list-style: none;
-  margin: var(--space-4) 0 0;
+  margin: var(--space-2) 0 0;
   padding: 0;
-  color: var(--text-secondary);
+  color: var(--ink-secondary);
   font-size: var(--text-sm);
 }
 
@@ -39,7 +39,7 @@
 
 @media (max-width: 640px) {
   :host {
-    background: var(--bg);
+    background: var(--ground);
   }
 
   .pixels-legend {

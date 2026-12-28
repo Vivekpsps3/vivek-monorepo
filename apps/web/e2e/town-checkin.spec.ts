@@ -18,11 +18,11 @@ test.describe('Town check-in', () => {
 
   test('2: check-in and undo announce, keep focus, and persist', async ({ page }) => {
     const button = page.locator('app-town-today').getByRole('button', { name: /Read 20 pages/ });
-    await expect(button).toHaveAccessibleName('Mark Read 20 pages done for today');
+    await expect(button).toHaveAccessibleName('Check in Read 20 pages');
     await button.click();
     await expect(button).toHaveAttribute('aria-pressed', 'true');
     await expect(button).toBeFocused();
-    await expect(button).toHaveAccessibleName('Read 20 pages, done today. Undo');
+    await expect(button).toHaveAccessibleName('Undo Read 20 pages');
     await expect(page.locator('app-town-today [aria-live="polite"]')).toContainText(/Read 20 pages checked\. \d+-day streak\./);
     await expect(page.locator('[data-scene-object="slot-0"] [data-habit-feedback="smoke"]')).toHaveCount(1);
     await expect(page.locator('[data-scene-object="slot-0"] [data-celebration]')).toHaveCount(1);
@@ -30,10 +30,10 @@ test.describe('Town check-in', () => {
     await button.click();
     await expect(page.locator('app-town-today [aria-live="polite"]')).toContainText('Read 20 pages undone.');
     await expect(page.locator('[data-scene-object="slot-0"] [data-habit-feedback]')).toHaveCount(0);
-    await expect(button).toHaveAccessibleName('Mark Read 20 pages done for today');
+    await expect(button).toHaveAccessibleName('Check in Read 20 pages');
     await expect(button).toHaveAttribute('aria-pressed', 'false');
     await page.reload();
-    await expect(page.locator('app-town-today').getByRole('button', { name: 'Mark Read 20 pages done for today' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('app-town-today').getByRole('button', { name: 'Check in Read 20 pages' })).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('[data-celebration]')).toHaveCount(0);
     await expect(page.locator('[data-habit-feedback="smoke"]')).toHaveCount(0);
   });
@@ -79,8 +79,8 @@ test.describe('Town check-in', () => {
     await page.clock.resume();
     expect(body.town.tz).toBe('America/Los_Angeles');
     expect(body.town.today).toBe('2026-10-30');
-    await expect(page.getByRole('button', { name: 'Mark Read 20 pages done for today' })).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.getByRole('button', { name: 'Mark Walk 30 minutes done for today' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('button', { name: 'Check in Read 20 pages' })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('button', { name: 'Check in Walk 30 minutes' })).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('check-in after the server day moves names the change and stays on this town', async ({ page, request }) => {
@@ -148,7 +148,7 @@ test.describe('Town check-in', () => {
       await page.goto('/town');
       await expect(page.locator('html')).toHaveAttribute('data-theme', item.theme);
       await expect(page.locator('.viewport')).toHaveAttribute('data-day', item.night ? 'night' : 'day');
-      if (item.width === 390) await page.getByRole('button', { name: 'Today', exact: true }).click();
+      if (item.width === 390) await page.getByRole('button', { name: /^Today/ }).click();
       const button = page.locator('app-town-today').getByRole('button', { name: /Walk 30 minutes/ });
       await button.focus();
       await button.press('Enter');
@@ -188,7 +188,7 @@ test.describe('Town check-in', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/town');
     await expect(page.locator('.viewport')).toHaveAttribute('data-day', 'night');
-    await page.getByRole('button', { name: 'Today', exact: true }).click();
+    await page.getByRole('button', { name: /^Today/ }).click();
     const sleep = page.locator('app-town-today').getByRole('button', { name: /Sleep by 12/ });
     await sleep.click();
     await expect(page.locator('[data-scene-object="slot-2"] [data-habit-feedback="light"]')).toHaveCount(1);
@@ -216,7 +216,7 @@ test.describe('Town check-in touch', () => {
     const town: TownResponse = await (await page.request.get('/api/town?tz=America%2FLos_Angeles')).json();
     const walk = town.habits.find(habit => habit.name === 'Walk 30 minutes')!;
     const checkin = '/api/town/habits/' + walk.id + '/checkins';
-    const today = page.getByRole('button', { name: 'Today', exact: true });
+    const today = page.getByRole('button', { name: /^Today/ });
     const button = page.locator('app-town-today').getByRole('button', { name: /Walk 30 minutes/ });
     await expect(button).toBeHidden();
     await today.tap();

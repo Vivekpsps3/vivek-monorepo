@@ -1,4 +1,4 @@
-<ui-dialog [open]="open()" labelledBy="health-entry-title" (closed)="onClosed()">
+<ui-dialog [open]="open()" labelledBy="health-entry-title" [cut]="cut()" (closed)="onClosed()">
   <h2 id="health-entry-title">{{ heading() }}</h2>
   <p id="health-entry-help">{{ help() }}</p>
   <form (submit)="onSubmit($event)" novalidate>
@@ -7,6 +7,9 @@
         min="1900-01-01" [attr.max]="today()" data-dialog-initial-focus
         [value]="local().measuredOn" (input)="onMeasured($event)" />
     </ui-field>
+    @if (measuredDay(); as day) {
+      <p class="logged-on" data-measured-day>{{ day }}</p>
+    }
     <p class="logged-on" id="health-logged-on">Logged on <time [attr.datetime]="loggedOn()">{{ loggedOn() }}</time></p>
     @if (kind() === 'lift') {
       <ui-field label="Exercise" [required]="true" [error]="message(errors()['exercise'])">

@@ -1,0 +1,143 @@
+{
+  "url": "http://127.0.0.1:4210/settings/account",
+  "title": "Account · Settings",
+  "vw": 1280,
+  "vh": 800,
+  "scrollH": 1325,
+  "overflowX": false,
+  "h1": {
+    "text": "Account",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": null,
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [
+    {
+      "tag": "button",
+      "cls": "app-switcher__toggle",
+      "text": "Switch apps and destinations",
+      "inUi": false
+    }
+  ],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 9,
+  "uiBtnCount": 9,
+  "cuts": 0,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "",
+      "text": "Account",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Account settings",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Change username",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Your data",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Sessions",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Account and security",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Preferences",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    },
+    {
+      "tag": "h2",
+      "cls": "",
+      "text": "Connections",
+      "font": "Source Sans 3",
+      "size": "19px",
+      "weight": "600",
+      "line": "24px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "input",
+      "type": "text",
+      "label": "Name",
+      "value": "Synthetic User",
+      "empty": false,
+      "y": 294,
+      "bottom": 344,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "label": "New username",
+      "value": "",
+      "empty": true,
+      "y": 488,
+      "bottom": 538,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "password",
+      "label": "Current passphrase",
+      "value": "",
+      "empty": true,
+      "y": 610,
+      "bottom": 660,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Skip to content\nV\nHub\nHealth\nFinance\nTravel\nMedia\nTown\nPixels\nGarage\nAdd\nLock\nsynthetic\nBack to Hub\nAccount\nAccount settings\nName\nSave name\nChange username\nNew username\n\n3–64 letters, numbers, dots, underscores, or hyphens.\n\nCurrent passphrase\nShow\n\nSave\nYour data\n\nReview the scope in Finance before downloading an unencrypted CSV.\n\nOpen activity export\nOpen holdings export\nSecurity and encrypted backups\nChange your vault passphrase, manage locks, or back up and restore encrypted data\nSessions\n\nSign out of this browser, including its other open tabs, and clear its local vault keys. Other browsers stay signed in.\n\nSign out of this browser\nAccount and security\nAccount\nProfile\nFinance\nPreferences\nAppearance\nGame\nTravel time off\nConnections\nFlight schedules\nCalendar subscriptions\nPhotos\nNotes"
+}

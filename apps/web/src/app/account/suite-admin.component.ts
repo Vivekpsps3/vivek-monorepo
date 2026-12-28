@@ -229,8 +229,8 @@ export class SuiteAdminComponent implements OnInit {
 
   recordsLabel(user: AuthUser): string {
     const count = this.recordsFor(user);
-    if (count === 0) return 'No finance records';
-    return count === 1 ? '1 finance record' : `${count} finance records`;
+    if (count === 0) return 'No vault records';
+    return count === 1 ? '1 vault record' : `${count} vault records`;
   }
 
   signedInLabel(user: AuthUser): string {
@@ -383,7 +383,7 @@ export class SuiteAdminComponent implements OnInit {
     const label = this.handle(user);
     void this.confirm.confirmAction({
       title: `Delete ${label}?`,
-      message: 'Their encrypted finance records go with the account. This cannot be undone.',
+      message: 'Their encrypted Finance records, Town health records and Garage vehicle books go with the account. This cannot be undone.',
       confirmLabel: 'Delete',
       phrase: `DELETE ${label}`,
       errorMessage: "Couldn't delete that account. Nothing was deleted. Try again.",
@@ -402,9 +402,9 @@ export class SuiteAdminComponent implements OnInit {
   resetUser(user: AuthUser): void {
     const expected = `RESET ${user.username || user.email}`;
     void this.confirm.confirmAction({
-      title: `Erase finance data for ${this.handle(user)}?`,
+      title: `Erase vault data for ${this.handle(user)}?`,
       message:
-        'Their encrypted finance records and Town health records are erased, and their sessions are signed out. This cannot be undone.',
+        'Their encrypted Finance records, Town health records and Garage vehicle books are erased, and their sessions are signed out. This cannot be undone.',
       confirmLabel: 'Erase data',
       phrase: expected,
       errorMessage: "Couldn't erase their data. Nothing was deleted. Try again.",
@@ -416,7 +416,7 @@ export class SuiteAdminComponent implements OnInit {
             { context: silentErrorToast() },
           ),
         );
-        this.notice = `Finance data for ${this.handle(user)} was erased, and their sessions were signed out.`;
+        this.notice = `Vault data for ${this.handle(user)} was erased, and their sessions were signed out.`;
         this.cdr.markForCheck();
         this.load();
       },

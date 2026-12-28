@@ -1,0 +1,63 @@
+{
+  "review": "STRICT-G03-2026-12-28-f",
+  "verdict": "FAIL",
+  "testedSha": "303564d4d072f989b2221e316af03af4a895eb29",
+  "windowUtc": "2026-12-28T01:31:55Z/2026-12-28T01:38:14Z",
+  "display": "",
+  "clock": "2026-12-28 UTC",
+  "fixtureStartedEmpty": true,
+  "confirmedDefects": [
+    {
+      "id": "archived-meter-gap-writable",
+      "detail": "Archived Strict F wagon still offered Add closing reading and Reverse replacement. Reverse replacement succeeded while the book stayed archived."
+    },
+    {
+      "id": "coming-up-includes-past",
+      "detail": "Wagon Coming up listed Tire rotation, which is 180 mi past target, ahead of Cabin filter and Wiper blades."
+    },
+    {
+      "id": "390-add-reminder-before-odometer",
+      "detail": "At 390x844, Add reminder sits between the tabs and Odometer. Measured tops: tabs 210, Add reminder 258, Odometer 306."
+    },
+    {
+      "id": "index-cut-missing-when-selected",
+      "detail": "Unselected index has no cut. Selecting a vehicle shows one cut under the vehicle name, not on the vertical index."
+    }
+  ],
+  "heldRows": [
+    "G03 readings, decrease rejection, future-date rejection, mixed units, last reading as context",
+    "G03 meter replacement gap and reverse while active",
+    "G04 intervals unset until owner entry; architecture thresholds with civil dates",
+    "G05 visit preview, save, and Undo",
+    "G07 archive date, restore last, permanent delete counts, backup suggestion, exact phrase",
+    "390 Coming up last row clears the dock after scroll",
+    "civil dates on owner-facing copy including Acquired Saturday, Jun 15, 2024"
+  ],
+  "unproven": [
+    "real software keyboard; DISPLAY empty; visualViewport.height stayed 844; --keyboard-inset stayed 0px"
+  ],
+  "leftoverVehicles": [
+    {
+      "name": "Strict F wagon",
+      "id": "gar_RU0WdWgaCBDZ49VT1JPaIw",
+      "state": "active"
+    },
+    {
+      "name": "Strict F hatch",
+      "id": "gar_MVpt5u_7wenwP7ADmob31w",
+      "state": "active"
+    }
+  ],
+  "removed": [
+    {
+      "name": "Strict F delete probe",
+      "id": "gar_YwQWK1ZxHmqa1Ns3Ff_UCg"
+    }
+  ],
+  "threeJs": {
+    "canvas": 0,
+    "threeScripts": []
+  },
+  "softwareKeyboard": "unproven",
+  "report": "redesign/evidence/feedback-garage/STRICT-G03-2026-12-28-f.md"
+}

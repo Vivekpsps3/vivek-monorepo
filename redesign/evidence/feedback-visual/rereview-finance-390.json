@@ -1,0 +1,75 @@
+{
+  "url": "http://127.0.0.1:4210/finance",
+  "title": "Home · Finance",
+  "h1": "Home",
+  "fonts": {
+    "family": "\"Source Sans 3\", \"Source Sans 3 Fallback\", ui-sans-serif, system-ui, sans-serif",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "cutCount": 0,
+  "cuts": [],
+  "shoreline": null,
+  "dock": {
+    "top": 787,
+    "bottom": 844
+  },
+  "dockCovered": [
+    {
+      "text": "Dec 22, in 0, spent 0",
+      "top": 759,
+      "bottom": 844,
+      "y": 759,
+      "h": 85
+    },
+    {
+      "text": "Dec 23, in 0, spent 0",
+      "top": 759,
+      "bottom": 844,
+      "y": 759,
+      "h": 85
+    },
+    {
+      "text": "Dec 24, in 0, spent 0",
+      "top": 759,
+      "bottom": 844,
+      "y": 759,
+      "h": 85
+    },
+    {
+      "text": "Dec 25, in 0, spent 0",
+      "top": 759,
+      "bottom": 844,
+      "y": 759,
+      "h": 85
+    },
+    {
+      "text": "Dec 26, in 0, spent 0",
+      "top": 759,
+      "bottom": 844,
+      "y": 759,
+      "h": 85
+    },
+    {
+      "text": "Dec 27, in 0, spent 0",
+      "top": 759,
+      "bottom": 844,
+      "y": 759,
+      "h": 85
+    },
+    {
+      "text": "Dec 28, in 0, spent 0",
+      "top": 759,
+      "bottom": 844,
+      "y": 759,
+      "h": 85
+    }
+  ],
+  "clipped": [],
+  "textHead": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠0.00\nHoldings\n$⁠0.00\nOther assets\n$⁠0.00\nDebts\n$⁠0.00\n\n$⁠0.00 holdings + $⁠0.00 other assets − $⁠0.00 debts = $⁠0.00 net worth. Manual assets plus available portfolio value, less liabilities.\n\nQuote date: none\nRefresh prices\n\nNo balances yet.\n\nDecember\n\nNo posted activity in December. Scheduled bills stay on the plot below. Add a transaction\n\nWhere did the month go?\nClose month\n\nNo posted activity or scheduled items this month. Due work still appears when a bill or paycheck is on the calendar.\n\nDec 25\nIn $⁠0.00\nSpent $⁠0.00\nPrevious week\nDec 22 – Dec 28\nNext week\n\nPosted · inflows above zero, spending below\n\n22\n23\n24\n25\n26\n27\n28\n\nScheduled bills and pay\n\nFrom\nThrough\nOpen this range in Activity\nDec 25\nPrevious day\nNext day\n\nNo posted rows on this day.\n\nSpending rose $⁠0.00 vs Nov 1–25.\n\nDaily posted and scheduled amounts\nDate\tPosted in\tPosted spent\tScheduled\nDec 25\t$⁠0.00\t$⁠0.00\t$⁠0.00\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\nFirst steps\n0 of 4 done\n\nAdd an asset, a debt, a holding, or import activity. Each action names the figure it changes.\n\nAdd a balance\n→\nChanges net worth\nAdd holdings\n→\nChanges holdings and net worth\nImport card activity\n→\nChanges activity\nAdd pay and bills\n→\nChanges scheduled cashflow\nSpending and holdings\nMonthly cashflow\nHide\n\nAdd pay or card activity to see cashflow over time.\n\nSpending by category\nHide\n\nAdd expense transactions to see category mix.\n\nHoldings mix\nHide\n\nAdd holdings to see allocation.\n\nHub\nApps\nAdd\nFind\nSections",
+  "inner": {
+    "w": 390,
+    "h": 844
+  }
+}

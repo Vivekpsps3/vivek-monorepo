@@ -4,48 +4,48 @@
     [title]="room() === 'map' ? 'Map room' : room() === 'gallery' ? 'Souvenir gallery' : 'Terminal'"
     titleId="terminal-title">
     @if (room()) {
-      <button uiPageActions class="terminal-exit" type="button" (click)="closeRoom()">← Terminal</button>
+      <ui-button uiPageActions variant="ghost" (clicked)="closeRoom()">← Terminal</ui-button>
     }
   </ui-page-header>
   @if (!room() && !closed()) {
     <nav class="terminal-objects" aria-label="Terminal hall">
-      <button
-        type="button"
-        [attr.aria-pressed]="selection().object === 'board'"
-        (click)="focusObject('board')"
+      <ui-button
+        variant="secondary"
+        [pressed]="selection().object === 'board'"
+        (clicked)="focusObject('board')"
       >
         Departure board
-      </button>
-      <button
-        type="button"
-        [attr.aria-pressed]="selection().object === 'desk'"
-        (click)="focusObject('desk')"
+      </ui-button>
+      <ui-button
+        variant="secondary"
+        [pressed]="selection().object === 'desk'"
+        (clicked)="focusObject('desk')"
       >
         Booking desk
-      </button>
-      <button
-        type="button"
-        [attr.aria-pressed]="selection().object === 'table'"
-        (click)="focusObject('table')"
+      </ui-button>
+      <ui-button
+        variant="secondary"
+        [pressed]="selection().object === 'table'"
+        (clicked)="focusObject('table')"
       >
         Itinerary table
-      </button>
-      <button
+      </ui-button>
+      <ui-button
         id="terminal-map-room"
-        type="button"
-        [attr.aria-pressed]="room() === 'map'"
-        (click)="openRoom('map')"
+        variant="secondary"
+        [pressed]="room() === 'map'"
+        (clicked)="openRoom('map')"
       >
         Map room
-      </button>
-      <button
+      </ui-button>
+      <ui-button
         id="terminal-souvenir-gallery"
-        type="button"
-        [attr.aria-pressed]="room() === 'gallery'"
-        (click)="openRoom('gallery')"
+        variant="secondary"
+        [pressed]="room() === 'gallery'"
+        (clicked)="openRoom('gallery')"
       >
         Souvenir gallery
-      </button>
+      </ui-button>
     </nav>
   }
   @if (closed()) {
@@ -57,10 +57,11 @@
     <div [hidden]="!!room()">
     @if (error()) {
       <p class="local-error" role="alert">{{ error() }}</p>
-      <button id="terminal-retry" type="button" (click)="load()">Retry departures</button>
+      <ui-button id="terminal-retry" variant="secondary" (clicked)="load()">Retry departures</ui-button>
     }
     @if (!home() && !error()) {
       <p role="status">Loading departures…</p>
+      <div class="load-skel" aria-hidden="true"><span></span><span></span></div>
     }
     <section id="terminal-board" tabindex="-1" aria-labelledby="terminal-board-title">
       <h2 id="terminal-board-title">Departure board</h2>
@@ -91,14 +92,14 @@
                   <td>{{ whenText(row) }}</td>
                   <td>{{ row.title }}</td>
                   <td>
-                    <button
-                      type="button"
+                    <ui-button
+                      variant="ghost"
                       [id]="'terminal-leg-' + row.transportId"
-                      [attr.aria-label]="legActionLabel(row)"
-                      (click)="openLeg(row)"
+                      [ariaLabel]="legActionLabel(row)"
+                      (clicked)="openLeg(row)"
                     >
                       Open {{ row.roleLabel.toLowerCase() }}
-                    </button>
+                    </ui-button>
                   </td>
                 </tr>
               }
@@ -139,14 +140,14 @@
                   <td>{{ row.title }}</td>
                   <td>{{ row.city || "No city saved" }}</td>
                   <td>
-                    <button
-                      type="button"
+                    <ui-button
+                      variant="ghost"
                       [id]="'terminal-day-' + row.tripId + '-' + row.day"
-                      [attr.aria-label]="dayActionLabel(row)"
-                      (click)="openDay(row)"
+                      [ariaLabel]="dayActionLabel(row)"
+                      (clicked)="openDay(row)"
                     >
                       Open day
-                    </button>
+                    </ui-button>
                   </td>
                 </tr>
               }

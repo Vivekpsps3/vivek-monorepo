@@ -1,0 +1,184 @@
+{
+  "startedAt": "2026-12-25T21:38:05.545Z",
+  "errors": [
+    "page.evaluate: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /home/vivek/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-cE4Iuq --remote-debugging-pipe --no-startup-window\n<launched> pid=113421\n[pid=113421] <gracefully close start>\n[pid=113421] <forcefully close>\n[pid=113421] <kill>\n[pid=113421] <will force kill>\n    at /home/vivek/Deployments/vivek-visual-redesign/redesign/evidence/feedback-a11y/strict-a11y-lock-theme-motion.mjs:149:41"
+  ],
+  "zoomDock": {
+    "dock": [
+      {
+        "name": "Hub",
+        "x": 8,
+        "w": 74.796875,
+        "h": 56,
+        "right": 82.796875
+      },
+      {
+        "name": "Apps",
+        "x": 82.796875,
+        "w": 74.796875,
+        "h": 56,
+        "right": 157.59375
+      },
+      {
+        "name": "Add",
+        "x": 157.59375,
+        "w": 74.796875,
+        "h": 56,
+        "right": 232.390625
+      },
+      {
+        "name": "Find",
+        "x": 232.390625,
+        "w": 74.796875,
+        "h": 56,
+        "right": 307.1875
+      },
+      {
+        "name": "Sections",
+        "x": 307.1875,
+        "w": 74.8125,
+        "h": 56,
+        "right": 382
+      }
+    ],
+    "overlaps": [],
+    "pins": [
+      {
+        "name": "Holdings",
+        "x": 16,
+        "y": 306,
+        "w": 93.75,
+        "h": 48,
+        "right": 109.75
+      },
+      {
+        "name": "Trips",
+        "x": 121.75,
+        "y": 306,
+        "w": 68.109375,
+        "h": 48,
+        "right": 189.859375
+      },
+      {
+        "name": "Library",
+        "x": 201.859375,
+        "y": 306,
+        "w": 93.75,
+        "h": 48,
+        "right": 295.609375
+      },
+      {
+        "name": "Holdings",
+        "x": 16,
+        "y": 1867,
+        "w": 175,
+        "h": 57,
+        "right": 191
+      },
+      {
+        "name": "Trips",
+        "x": 16,
+        "y": 1932,
+        "w": 175,
+        "h": 57,
+        "right": 191
+      },
+      {
+        "name": "Library",
+        "x": 199,
+        "y": 1932,
+        "w": 175,
+        "h": 57,
+        "right": 374
+      }
+    ]
+  },
+  "financeZoomLoaded": {
+    "overflowX": false,
+    "text": "Skip to content\nV\nFinance\nsynthetic\nHome\nAccounts\nHoldings\nActivity\nCalendar\nBills\nPay\nPlanning\nImports\nHome\n\nPrices checked automatically. No ticker symbols were sent.\n\nTurn off automatic checks\nOK\n\nTODAY’S BALANCE SHEET\n\nNet worth\n→\n$⁠4,200.00\nHold"
+  },
+  "financePlotLast": {
+    "dayCount": 0,
+    "last": null,
+    "close": null,
+    "dockTop": 787
+  },
+  "pixelsMonthLast": {
+    "dockTop": 787,
+    "reachable": null
+  },
+  "lockHome": [
+    {
+      "t": 0,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": true,
+      "locked": false
+    },
+    {
+      "t": 11,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    },
+    {
+      "t": 25,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    },
+    {
+      "t": 42,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    },
+    {
+      "t": 58,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    },
+    {
+      "t": 75,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    },
+    {
+      "t": 92,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    },
+    {
+      "t": 108,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    },
+    {
+      "t": 125,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    },
+    {
+      "t": 142,
+      "dialogs": 0,
+      "exiting": 0,
+      "figures": false,
+      "locked": false
+    }
+  ],
+  "lockHomeBefore": true,
+  "finishedAt": "2026-12-25T21:43:21.115Z"
+}

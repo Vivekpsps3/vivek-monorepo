@@ -1,0 +1,62 @@
+{
+  "url": "http://127.0.0.1:4210/auth/login",
+  "title": "Sign in",
+  "vw": 390,
+  "vh": 844,
+  "scrollH": 844,
+  "overflowX": false,
+  "h1": {
+    "text": "Sign in",
+    "font": "Source Sans 3",
+    "size": "26px",
+    "weight": "650",
+    "line": "32px"
+  },
+  "dock": null,
+  "nativeBtn": [],
+  "nativeButtonsNoUi": [],
+  "localActionCount": 0,
+  "localActionVisible": [],
+  "uiButtonCount": 1,
+  "uiBtnCount": 1,
+  "cuts": 1,
+  "typeSample": [
+    {
+      "tag": "h1",
+      "cls": "",
+      "text": "Sign in",
+      "font": "Source Sans 3",
+      "size": "26px",
+      "weight": "650",
+      "line": "32px"
+    }
+  ],
+  "emptyFields": [
+    {
+      "tag": "input",
+      "type": "text",
+      "label": "Username",
+      "value": "",
+      "empty": true,
+      "y": 324,
+      "bottom": 374,
+      "underDock": false,
+      "clipped": false
+    },
+    {
+      "tag": "input",
+      "type": "password",
+      "label": "Vault passphrase",
+      "value": "",
+      "empty": true,
+      "y": 446,
+      "bottom": 496,
+      "underDock": false,
+      "clipped": false
+    }
+  ],
+  "lastRows": [],
+  "overlayText": "",
+  "errorOverlay": false,
+  "bodyText": "Account\nSign in\n\nEnter the username for this account.\n\nThe vault passphrase starts this session and decrypts Finance records in this browser. Nobody can reset a lost passphrase.\n\nUsername\n\nUse your enrolled username, not your email.\n\nVault passphrase\nShow\n\nSign in\nCreate an account"
+}

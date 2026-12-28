@@ -3,29 +3,32 @@ import { RouterLink } from "@angular/router";
 import { formatDay } from "@vivek/browser";
 import { UiBadgeComponent } from "@vivek/ui";
 import { gameProgressWords, gameStatusWords, unopenedCabinet } from "./games.mjs";
+import { MediaArtComponent } from "./media-art.component";
 import { MediaCard, statusLabel } from "./media.models";
 import { filmShelf, seriesShelf } from "./theater.mjs";
 @Component({
   selector: "media-card",
   standalone: true,
-  imports: [RouterLink, UiBadgeComponent],
+  imports: [RouterLink, UiBadgeComponent, MediaArtComponent],
   styleUrl: "./media-card.component.css",
   template: `<article
       class="media-card"
       [class.media-card--poster]="poster()"
       [class.media-card--box]="box()"
       [class.media-card--record]="layout() === 'record'"
-      [attr.data-tone]="poster() ? tone() : null"
-      [attr.data-film]="poster() && item().kind === 'movie' ? film().tone : null"
-      [attr.data-progress]="poster() && item().kind === 'tv' ? series().progress : null"
-      [attr.data-lifecycle]="poster() && item().kind === 'tv' ? series().lifecycle : null"
+      [class.media-card--now-lead]="layout() === 'now-lead'"
+      [class.media-card--now-row]="layout() === 'now-row'"
+      [attr.data-tone]="poster() || nowCover() ? tone() : null"
+      [attr.data-film]="(poster() || nowCover()) && item().kind === 'movie' ? film().tone : null"
+      [attr.data-progress]="(poster() || nowCover()) && item().kind === 'tv' ? series().progress : null"
+      [attr.data-lifecycle]="(poster() || nowCover()) && item().kind === 'tv' ? series().lifecycle : null"
       [attr.data-game]="box() ? item().id : null"
       [attr.data-art]="box() ? (shownArt() ? 'present' : 'missing') : null"
       [attr.data-status]="box() ? item().status : null"
       [attr.data-opened]="box() ? (unopened() ? 'false' : 'true') : null"
       [attr.aria-busy]="busy() ? 'true' : null"
     >
-      @if (poster()) {
+      @if (poster() || nowCover()) {
         <a
           class="poster-art"
           [routerLink]="['/media/item', item().id]"
@@ -33,16 +36,12 @@ import { filmShelf, seriesShelf } from "./theater.mjs";
           tabindex="-1"
           aria-hidden="true"
         >
-          @if (item().artwork_url && !broken()) {
-            <img
-              [src]="item().artwork_url"
-              alt=""
-              loading="lazy"
-              (error)="broken.set(true)"
-            />
-          } @else {
-            <span>{{ item().title.slice(0, 2).toUpperCase() }}</span>
-          }
+          <media-art
+            [title]="item().title"
+            [kind]="item().kind"
+            [url]="item().artwork_url"
+            [identity]="item()"
+          />
         </a>
         <div class="poster-copy">
           <h2>
@@ -53,12 +52,20 @@ import { filmShelf, seriesShelf } from "./theater.mjs";
               >{{ item().title }}</a
             >
           </h2>
-          <p class="poster-fact">{{ fact() }}</p>
+          @if (nowCover()) {
+            <p class="now-next-fact">{{ nextFact() || fact() }}</p>
+          }
+          @if (!nowCover() || nextFact()) {
+            <p class="poster-fact">{{ fact() }}</p>
+          }
           @if (item().kind === "movie" && film().viewedOn) {
             <p class="poster-date">{{ viewedLabel() }}</p>
           }
           @if (item().kind === "tv") {
             <p class="poster-lifecycle">{{ series().lifecycleLabel }}</p>
+          }
+          @if (item().creator) {
+            <p class="muted">{{ item().creator }}</p>
           }
         </div>
       } @else if (box()) {
@@ -69,16 +76,13 @@ import { filmShelf, seriesShelf } from "./theater.mjs";
           tabindex="-1"
           aria-hidden="true"
         >
-          @if (shownArt()) {
-            <img
-              [src]="item().artwork_url"
-              alt=""
-              loading="lazy"
-              (error)="broken.set(true)"
-            />
-          } @else {
-            <span class="box-title-face">{{ item().title }}</span>
-          }
+          <media-art
+            [title]="item().title"
+            [kind]="item().kind"
+            [url]="shownArt() ? item().artwork_url : null"
+            [identity]="item()"
+            (failed)="broken.set(true)"
+          />
         </a>
         <div class="box-copy">
           <h3>
@@ -116,16 +120,12 @@ import { filmShelf, seriesShelf } from "./theater.mjs";
           tabindex="-1"
           aria-hidden="true"
         >
-          @if (item().artwork_url && !broken()) {
-            <img
-              [src]="item().artwork_url"
-              alt=""
-              loading="lazy"
-              (error)="broken.set(true)"
-            />
-          } @else {
-            <span>{{ item().title.slice(0, 2).toUpperCase() }}</span>
-          }
+          <media-art
+            [title]="item().title"
+            [kind]="item().kind"
+            [url]="item().artwork_url"
+            [identity]="item()"
+          />
         </a>
         <div class="media-card-copy">
           <ui-badge>
@@ -183,7 +183,7 @@ import { filmShelf, seriesShelf } from "./theater.mjs";
 export class MediaCardComponent {
   readonly item = input.required<MediaCard>();
   readonly source = input<Record<string, unknown> | undefined>(undefined);
-  readonly layout = input<"row" | "poster" | "box" | "record">("row");
+  readonly layout = input<"row" | "poster" | "box" | "record" | "now-lead" | "now-row">("row");
   readonly busy = input(false);
   readonly broken = signal(false);
   readonly status = statusLabel;
@@ -192,6 +192,9 @@ export class MediaCardComponent {
   }
   protected box(): boolean {
     return this.layout() === "box";
+  }
+  protected nowCover(): boolean {
+    return this.layout() === "now-lead" || this.layout() === "now-row";
   }
   protected shownArt(): boolean {
     return Boolean(this.item().artwork_url) && !this.broken();
@@ -212,7 +215,21 @@ export class MediaCardComponent {
     return seriesShelf(this.item());
   }
   protected fact(): string {
-    return this.item().kind === "tv" ? this.series().fact : this.film().fact;
+    if (this.item().kind === "tv") return this.series().fact;
+    if (this.item().kind === "movie") return this.film().fact;
+    if (this.item().progress_label) return this.item().progress_label as string;
+    return statusLabel(this.item().status);
+  }
+  protected nextFact(): string {
+    const item = this.item();
+    if (item.kind === "tv" && item.continuation?.title) {
+      return item.continuation.title;
+    }
+    if (item.kind === "tv" && item.continuation) {
+      return `S${item.continuation.season}E${item.continuation.episode}`;
+    }
+    if (item.progress_label) return item.progress_label;
+    return "";
   }
   protected tone(): string {
     if (this.item().kind !== "tv") return this.film().tone;

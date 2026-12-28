@@ -1,0 +1,9 @@
+{
+  "destBox": {
+    "x": 37,
+    "y": 736,
+    "width": 316,
+    "height": 50
+  },
+  "text": "Skip to content\nV\nTravel\nsynthetic\nTrips\nTerminal\nMemories\nCalendar\nPTO\n← Trips\nPlan a trip\nFlight/date\nCalendar booking\nManual\n\nEnter the dates and destination you already know.\n\nDeparture date (required)\n\nReturn date (required)\n\nNov 5 – Nov 10 · 5 nights\n\nDestination city (required)\n\nNov 5 – 10, 2026\n\nAdd destination\n\nTrip: Your next trip\n\nRename trip\nTime off\nCount selected dates as PTO\n\nWeekdays start as Full. Weekends start as None. Turning PTO off keeps your choices. Changing the dates keeps the days that still overlap.\n\nSelect weekdays\nClear PTO\nThu, Nov 5\nFull\nHalf\nNone\nFri, Nov 6\nFull\nHalf\nNone\nSat, Nov 7\nWEEKEND\nFull\nHalf\nNone\nSun, Nov 8\nWEEKEND\nFull\nHalf\nNone\nMon, Nov 9\nFull\nHalf\nNone\nTue, Nov 10\nFull\nHalf\nNone\n\n4 PTO days selected.\n\nAdd transport\n\nSave draft keeps a confirmed outbound leg when the return is still unknown. It does not add a PTO charge.\n\nSave trip\nSave draft\nCancel\nCancel\nSave trip"
+}

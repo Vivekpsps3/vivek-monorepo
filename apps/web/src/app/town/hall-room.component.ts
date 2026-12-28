@@ -21,6 +21,7 @@ import {
   sameCamera,
   sceneQuery,
   screenToRoom,
+  visibleSceneId,
   zoomToward,
   type SceneCamera,
 } from './library-room.scene';
@@ -309,7 +310,15 @@ export class HallRoomComponent {
       { width: rect.width, height: rect.height },
       hallRoom.bounds,
     );
-    const visible = this.objects.filter(object => this.painted().includes(object.asset.id));
+    const painted = visibleSceneId(element, event.clientX, event.clientY, 'data-scene-object');
+    if (painted) {
+      this.selectObject(painted);
+      return;
+    }
+    const loaded = this.painted();
+    const visible = loaded.length
+      ? this.objects.filter(object => loaded.includes(object.asset.id))
+      : this.objects;
     const hit = frontObject(visible, point);
     if (hit) this.selectObject(hit.asset.id);
   }

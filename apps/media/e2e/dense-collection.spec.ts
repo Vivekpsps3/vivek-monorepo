@@ -121,7 +121,7 @@ test('a late category read cannot publish after switching and retry only reads t
 
   await page.goto('/media/library?kind=movie');
   await expect(page.getByRole('link', { name: 'Harbor Matinee', exact: true })).toBeVisible();
-  const sections = page.getByRole('navigation', { name: 'Media sections' });
+  const sections = page.getByRole('navigation', { name: 'Library kinds' });
   const books = sections.getByRole('link', { name: 'Books', exact: true });
   const games = sections.getByRole('link', { name: 'Games', exact: true });
   await books.click();
