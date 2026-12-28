@@ -63,7 +63,6 @@ _PLATFORM = (
     "apps.server.errors",
     "apps.server.path_ids",
     "apps.server.identity",
-    "apps.server.api_key",
     "apps.server.rate_limit",
 )
 _PUBLIC_ENTRIES = {
@@ -123,6 +122,16 @@ REVIEWED: tuple[Reviewed, ...] = (
     Reviewed(
         "apps/server/identity/admin.py",
         "apps/finance/backend/services/encrypted_storage.py",
+        "server-identity",
+    ),
+    Reviewed(
+        "apps/server/identity/admin.py",
+        "apps/finance/backend/services/ledger_crypto.py",
+        "server-identity",
+    ),
+    Reviewed(
+        "apps/server/identity/api_keys.py",
+        "apps/finance/backend/services/ledger_crypto.py",
         "server-identity",
     ),
     Reviewed(

@@ -22,9 +22,9 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
+from apps.server.auth import Principal, require_principal
 from apps.server.database import get_db
 from apps.server.identity.models import User
-from apps.server.identity.session import get_current_user
 from apps.server.pixels.facts import project_day
 from apps.server.pixels.schemas import PixelDay, PixelProfile, PixelSources, PixelsResponse
 
@@ -132,7 +132,7 @@ def _travel_source(db: Session, user_id: int, start: date, end: date):
 def read_pixels(
     request: Request,
     db: Annotated[Session, Depends(get_db, scope="function")],
-    current_user: Annotated[User, Depends(get_current_user)],
+    principal: Annotated[Principal, Depends(require_principal)],
     from_: Annotated[str, Query(alias="from")],
     to: Annotated[str, Query()],
     profile: Annotated[str | None, Query()] = None,
@@ -149,7 +149,7 @@ def read_pixels(
             detail=f"Range is longer than {limit} days.",
         )
 
-    user_id = current_user.id
+    user_id = principal.id
     town_status, town_counts, town_first = _counted_source(
         db, _TOWN_TABLE, "day", user_id, start, end
     )
@@ -177,10 +177,8 @@ def read_pixels(
             "sources": PixelSources(town=town_status, media=media_status, travel=travel_status),
             "first_activity_on": min(firsts) if firsts else None,
             "profile": (
-                PixelProfile(
-                    birthday=current_user.birthday, show_age=bool(current_user.pixels_show_age)
-                )
-                if with_profile
+                PixelProfile(birthday=owner.birthday, show_age=bool(owner.pixels_show_age))
+                if with_profile and (owner := db.get(User, principal.id)) is not None
                 else None
             ),
         }
@@ -199,12 +197,12 @@ def read_pixels(
 def read_pixel_day(
     request: Request,
     db: Annotated[Session, Depends(get_db, scope="function")],
-    current_user: Annotated[User, Depends(get_current_user)],
+    principal: Annotated[Principal, Depends(require_principal)],
     day_raw: Annotated[str, Query(alias="date")],
 ) -> JSONResponse:
     """Occurrence ids for one civil day. Counts match /api/pixels. Scores do not."""
     day = _parse_day(day_raw, "date")
-    user_id = current_user.id
+    user_id = principal.id
     town_status, town_counts, _town_first = _counted_source(
         db, _TOWN_TABLE, "day", user_id, day, day
     )

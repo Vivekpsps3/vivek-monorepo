@@ -1,8 +1,12 @@
 # Security model
 
-This app uses server-blind user data storage for finance data: the browser owns
-finance plaintext, and the backend owns only ciphertext, auth, sync metadata,
-and account administration.
+This app uses server-blind user data storage for finance data until the owner
+enables Finance API access. Before enable, the browser owns finance plaintext
+and the backend owns only ciphertext, auth, sync metadata, and account
+administration. After enable, the server holds a derived ledger key, not the
+master DEK, and `/api/finance/*` can return decrypted ledger JSON to keys with
+`finance:read`. Health, Immich, notes, and frame bindings stay closed.
+`/api/vault/*` stays ciphertext. Locking the vault does not disable the API.
 
 ## Goal
 
@@ -91,9 +95,19 @@ the blind-index progress records in place; deleting the whole
 - Public market quote cache, subject to the holdings privacy decision below.
 - Encrypted record metadata: owner user ID, collection name, client record ID, schema version, key version, timestamps, and sync revision.
 
+## API keys
+
+Identity stores HMAC-SHA256 hashes of `vk_<kind>_<env>_<keyid>_<secret>` keys.
+The pepper is `SITE_API_KEY_PEPPER`, or a file beside the database when that
+variable is unset in development. Lists show metadata and last4 only. Mint and
+rotate require a vault challenge with purpose `api_key_mint` or `api_key_rotate`.
+Login proofs cannot mint. Admin routes, vault ciphertext, key management,
+calendar feed management, FlightAware secret writes, and Town game writes stay
+session-only. Logs redact `Authorization`, `Bearer`, and `vk_` prefixes.
+
 ## Plaintext not allowed on the backend
 
-- Transaction amounts, dates, categories, descriptions, account masks, import filenames if sensitive, and dedupe source material.
+- Transaction amounts, dates, categories, descriptions, account masks, import filenames if sensitive, and dedupe source material, except on `/api/finance/*` after the owner enables Finance API access.
 - Asset and liability names, amounts, dates, and notes.
 - Job income, fixed expense, subscription, and payment-account details.
 - Holdings symbols, shares, purchase prices, brokerage account masks, and nicknames unless the holdings quote decision explicitly accepts symbol leakage.

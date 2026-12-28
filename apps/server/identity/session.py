@@ -289,6 +289,14 @@ def get_current_user(
     request: Request, response: Response, db: Session = Depends(get_db, scope="function")
 ) -> User:
     from apps.finance.backend.local_dev import local_dev_override_active, open_local_dev_session
+    from apps.server.auth import reject_mixed_credentials
+
+    reject_mixed_credentials(request)
+    header = request.headers.get("authorization") or ""
+    if header.lower().startswith("bearer ") and header.split(" ", 1)[-1].strip():
+        from apps.server.errors import APIError
+
+        raise APIError(403, "session_required", "This action requires a signed-in browser session.")
 
     try:
         session, user = _session_from_request(db, request)

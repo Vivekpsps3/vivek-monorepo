@@ -22,9 +22,12 @@ guard confirms they contain no rows and no password-only users remain.
 | Password-only account migration | — | retired; both former endpoints return 404 | auth |
 | Vault ciphertext API | `apps/finance/backend/routers/vault.py` | active | vault |
 | Market quotes / research | `apps/finance/backend/routers/market.py` | active | market |
+| Owner API keys | `apps/server/identity/api_keys.py` | active | auth |
+| Finance API enable | `apps/finance/backend/routers/finance_enable.py` | active | vault |
+| Finance ledger API | `apps/finance/backend/routers/finance_api.py` | active after owner enable | vault |
 | Plaintext Finance migration API | — | retired | — |
 
-Plaintext finance HTTP (transactions, assets, holdings, imports, planning, cashflow) is unmounted.
+Retired `/api/transactions` stays 404. New plaintext ledger routes live under `/api/finance/*` and return `403 finance_api_disabled` until the owner enables Finance API access.
 
 Password-only account migration is retired by explicit owner support decision.
 `/auth/login/migrate` and `/auth/passwordless/enroll` return 404, and the login

@@ -1,0 +1,16 @@
+:host { display: grid; gap: var(--space-5); min-width: 0; }
+form, .revealed { display: grid; gap: var(--space-3); }
+label, .field { display: grid; gap: var(--space-2); }
+label.check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: var(--space-2); background: var(--input-bg, var(--card-bg)); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-md); font: inherit; }
+label.check input { width: auto; min-height: 24px; }
+p { margin: 0; overflow-wrap: anywhere; }
+.status:empty { position: absolute; }
+.error { color: var(--danger); }
+.empty-keys { margin-top: var(--space-4); }
+ul { list-style: none; padding: 0; margin: 0; }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding-block: var(--space-3); }
+li + li { border-top: 1px solid var(--border-subtle); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+summary { box-sizing: border-box; min-height: 44px; padding-block: var(--space-3); cursor: pointer; }
+details p { margin-block: var(--space-2) var(--space-3); }

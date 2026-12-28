@@ -10,6 +10,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 
 from apps.finance.backend.models import Base as FinanceBase
+from apps.server.auth import Principal
 from apps.server.database import open_database
 from apps.server.identity import session as identity_session
 from apps.server.identity.models import User, UserSession
@@ -241,7 +242,7 @@ def test_concurrent_repairs_publish_only_the_committed_token(tmp_path, monkeypat
                     _request(f"finance_session={token}; finance_csrf=stale-token"),
                     response,
                     db,
-                    user,
+                    Principal(user.id, user.username, user.display_name),
                 )
                 responses.append(response)
             finally:

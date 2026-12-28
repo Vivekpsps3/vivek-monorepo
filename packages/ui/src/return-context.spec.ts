@@ -19,6 +19,7 @@ describe('return context', () => {
       '/town/home/bedroom?object=bedroom-frame&date=2024-03-10',
       '/town/home/courtyard?date=2024-03-10',
       '/town/home/living?object=living-frame&date=2024-03-10&trip=4',
+      '/settings/keys',
       '/settings/calendars',
       '/settings/finance?task=backup',
       '/settings/finance?task=restore',

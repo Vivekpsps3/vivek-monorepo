@@ -72,6 +72,22 @@ class EncryptedRecord(Base):
     )
 
 
+class FinanceLedgerKey(Base):
+    """Server-wrapped ledger child key. Present only after the owner enables Finance API access."""
+
+    __tablename__ = "finance_ledger_keys"
+    __table_args__ = (UniqueConstraint("user_id", name="uq_finance_ledger_keys_user"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    wrapped_key_b64: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=utc_now, onupdate=utc_now, nullable=False
+    )
+
+
 class EncryptedRecordIndex(Base):
     """Optional HMAC blind indexes for exact-match checks (e.g. import dedupe)."""
 

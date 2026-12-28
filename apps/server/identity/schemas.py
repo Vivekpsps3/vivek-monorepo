@@ -100,7 +100,13 @@ class PasswordlessSignupRequest(BaseModel):
 class PasswordlessChallengeRequest(BaseModel):
     username: str = Field(..., min_length=3, max_length=64)
     # Omitted by the login client. Rename asks for username_change.
-    purpose: Literal["login", "username_change", "credential_rotation"] = "login"
+    purpose: Literal[
+        "login",
+        "username_change",
+        "credential_rotation",
+        "api_key_mint",
+        "api_key_rotate",
+    ] = "login"
 
 
 class PasswordlessChallengeResponse(BaseModel):

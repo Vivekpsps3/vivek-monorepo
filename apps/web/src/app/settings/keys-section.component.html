@@ -1,0 +1,81 @@
+<h1>API keys</h1>
+<p>Hand a key to an automation. The secret is shown once. Lists keep only the prefix and last four characters.</p>
+<p #errorText class="status error" role="status" tabindex="-1">{{ error() }}</p>
+@if (error()) {
+  <ui-button variant="secondary" [disabled]="busy()" (clicked)="load()">Reload keys</ui-button>
+}
+@if (revealed(); as row) {
+  <ui-card>
+    <div class="revealed">
+      <label>One-time API key
+        <input #tokenField readonly [value]="row.token" aria-describedby="keys-revealed-warning" autocomplete="off" spellcheck="false" />
+      </label>
+      <p id="keys-revealed-warning">Keep this key private. Anyone with it can call the scopes you granted.</p>
+      <label>Example request
+        <input readonly [value]="snippet" autocomplete="off" spellcheck="false" />
+      </label>
+      <div class="actions">
+        <ui-button variant="secondary" (clicked)="copy()">Copy key</ui-button>
+        <ui-button variant="secondary" (clicked)="copySnippet()">Copy example</ui-button>
+        <ui-button variant="ghost" (clicked)="hide()">Hide key</ui-button>
+      </div>
+    </div>
+  </ui-card>
+}
+<p class="status" role="status">{{ notice() }}</p>
+@if (keys().length) {
+  <ui-card title="Your keys" [headingLevel]="2">
+    <ul>
+      @for (row of keys(); track row.id) {
+        <li>
+          <div>
+            <strong>{{ row.name }}</strong>
+            <p>{{ row.prefix }}…{{ row.last4 }} · expires {{ row.expires_at }}</p>
+            <p>{{ row.scopes.join(', ') }}</p>
+          </div>
+          <div class="actions">
+            <ui-button variant="secondary" [disabled]="busy()" [ariaLabel]="'Renew ' + row.name" (clicked)="renew(row)">Renew</ui-button>
+            <ui-button variant="secondary" [disabled]="busy()" [ariaLabel]="'Rotate ' + row.name" (clicked)="rotate(row)">Rotate</ui-button>
+            <ui-button variant="danger-ghost" [disabled]="busy()" [ariaLabel]="'Revoke ' + row.name" (clicked)="revoke(row)">Revoke</ui-button>
+          </div>
+        </li>
+      }
+    </ul>
+  </ui-card>
+} @else if (!busy()) {
+  <p class="empty-keys">No API keys.</p>
+}
+<ui-card title="Create a key" [headingLevel]="2">
+  <form (ngSubmit)="mint(false)">
+    <label>Name
+      <input name="name" [(ngModel)]="name" [disabled]="busy()" maxlength="80" required autocomplete="off" />
+    </label>
+    <label>Expires in days
+      <input name="expires" type="number" [(ngModel)]="expiresInDays" [disabled]="busy()" min="1" max="365" required />
+    </label>
+    <label>Vault passphrase
+      <input name="passphrase" type="password" [(ngModel)]="passphrase" [disabled]="busy()" autocomplete="current-password" required />
+    </label>
+    <label class="check"><input type="checkbox" name="world" [(ngModel)]="includeWorld" [disabled]="busy()" /> Include World</label>
+    <label class="check"><input type="checkbox" name="pixels" [(ngModel)]="includePixels" [disabled]="busy()" /> Include Pixels</label>
+    <ui-button type="submit" [disabled]="busy()" [busy]="busy()">Create key</ui-button>
+    <p>Default keys can write Town habits, Travel, Media, and search, and can read the account. Finance is omitted.</p>
+  </form>
+</ui-card>
+<ui-card title="Finance API access" [headingLevel]="2">
+  <p>Until you enable this, Finance stays server-blind. After enable, the server holds a derived ledger key, not the vault master key. Health, Immich, notes, and frame bindings stay closed. Locking the vault does not disable the API.</p>
+  @if (!financeEnabled()) {
+    <ui-button [disabled]="busy() || !passphrase" (clicked)="enableFinance()">Enable Finance API access</ui-button>
+  } @else {
+    <p>Finance API access is on.</p>
+    <div class="actions">
+      <ui-button [disabled]="busy() || !passphrase" (clicked)="mint(true)">Create Finance read key</ui-button>
+      <ui-button variant="danger-ghost" [disabled]="busy()" (clicked)="disableFinance()">Disable Finance API access</ui-button>
+    </div>
+  }
+</ui-card>
+<details>
+  <summary>API key details</summary>
+  <p>Send <code>Authorization: Bearer</code> and do not also send the session cookie. Cookie writes still need CSRF. Key writes skip CSRF and do not set a session cookie.</p>
+  <p>Renew keeps the same secret and extends expiry. Rotate issues a new secret with a 24-hour overlap. Revoke is immediate. A key cannot mint another key. Admin routes stay browser-only.</p>
+</details>

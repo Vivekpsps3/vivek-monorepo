@@ -18,6 +18,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
+from apps.server.auth import Principal, require_principal
 from apps.server.database import open_database
 from apps.server.identity.admin import delete_user_account
 from apps.server.identity.models import User, UserRole
@@ -57,6 +58,8 @@ def _later_model(diff) -> tuple[set[str], set[str]]:
         "town_discovery_journals",
         "town_discovery_stamps",
         "town_play_receipts",
+        "api_keys",
+        "finance_ledger_keys",
     }
     for item in diff:
         if item[0] == "add_column":
@@ -183,8 +186,8 @@ def test_upgrade_preserves_multi_owner_history_and_is_the_only_head(tmp_path: Pa
     digest = _digest(before)
     _upgrade_to(database, REVISION)
     assert current_revision(database) == REVISION
-    assert head_revision() == "site_town_play_receipts_v1"
-    assert ScriptDirectory.from_config(_cfg(database)).get_heads() == ["site_town_play_receipts_v1"]
+    assert head_revision() == "site_api_keys_v1"
+    assert ScriptDirectory.from_config(_cfg(database)).get_heads() == ["site_api_keys_v1"]
     assert _later_model(model_diff(database)) == (
         {"transports.fa_flight_id"},
         {
@@ -202,6 +205,8 @@ def test_upgrade_preserves_multi_owner_history_and_is_the_only_head(tmp_path: Pa
             "town_discovery_journals",
             "town_discovery_stamps",
             "town_play_receipts",
+            "api_keys",
+            "finance_ledger_keys",
         },
     )
     after = _snapshot(database)
@@ -289,6 +294,8 @@ def test_upgrade_preserves_multi_owner_history_and_is_the_only_head(tmp_path: Pa
             "town_discovery_journals",
             "town_discovery_stamps",
             "town_play_receipts",
+            "api_keys",
+            "finance_ledger_keys",
         },
     )
 
@@ -510,6 +517,7 @@ def test_upgraded_api_stays_scoped_and_keeps_validation_errors(tmp_path: Path, m
     )
     application.dependency_overrides[get_town_clock] = lambda: CLOCK
     application.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=owner)
+    application.dependency_overrides[require_principal] = lambda: Principal(owner, "api", "Api")
     try:
         with TestClient(application) as client:
             created = client.post(
@@ -536,6 +544,9 @@ def test_upgraded_api_stays_scoped_and_keeps_validation_errors(tmp_path: Path, m
             }
             application.dependency_overrides[get_current_user] = lambda: SimpleNamespace(
                 id=owner + 1
+            )
+            application.dependency_overrides[require_principal] = lambda: Principal(
+                owner + 1, "other", "Other"
             )
             foreign = client.post(
                 f"/api/town/habits/{habit_id}/checkins",

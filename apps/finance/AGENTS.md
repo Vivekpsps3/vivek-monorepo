@@ -26,20 +26,19 @@ Use the owning component or service.
   That lookup exposes id, cents, date, and category for one Travel link.
   Travel does not receive descriptions, merchants, accounts, or a second ledger.
 
-Decrypted financial data stays in the browser. Preserve owner/session/collection
+Finance stays server-blind until the owner enables API access. After enable the
+server holds a derived ledger key, not the master DEK. `/api/vault/*` stays
+ciphertext. Lock does not disable the API. Preserve owner/session/collection
 eligibility at publication, immediate lock clearing, expected revisions and encrypted
 format/AAD compatibility. A timeout alone is insufficient.
 Keep one authoritative record store and calculation/import engine. Name search
 and Treasury rooms read published views without a second ledger or live quotes.
-Town enters the guarded Accounts hall with a
-public return coordinate.
 
 Before extracting a service, identify duplicated decisions and actual consumers.
-Delete replaced paths in the same change. Distinct views and revision guards
-are not redundant because their fields match.
+Delete replaced paths in the same change.
 
 Use [DATA_MODEL](../../docs/DATA_MODEL.md) for money/cashflow semantics,
 [SECURITY_MODEL](../../docs/SECURITY_MODEL.md) for vault changes and
 [bank-import guide](../../docs/ADDING_A_BANK_IMPORT.md) for importers.
-Use root test commands for the changed frontend/backend and every affected screen;
+Use root test commands for changed frontend/backend and affected screens;
 held-operation regressions belong beside existing coherence/session/record-queue tests.

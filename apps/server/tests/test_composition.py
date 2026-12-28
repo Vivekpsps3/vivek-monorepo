@@ -212,7 +212,6 @@ def test_middleware_is_registered_once_and_routes_are_explicit(tmp_path):
     names = [middleware.cls.__name__ for middleware in application.user_middleware]
     assert names == [
         "SecurityHeadersMiddleware",
-        "ApiKeyMiddleware",
         "RateLimitMiddleware",
         "CORSMiddleware",
         "BaseHTTPMiddleware",
@@ -247,24 +246,21 @@ def test_health_auth_gate_and_validation(tmp_path, monkeypatch):
         assert "no-store" in travel.headers["cache-control"]
         blocked = client.get("/api/auth/me")
         assert blocked.status_code == 401
-        assert blocked.json()["detail"] == "Invalid or missing API key"
+        assert blocked.json()["detail"] == "Login required"
         signed_out = client.get("/api/auth/me", headers={"X-API-Key": "secret"})
         assert signed_out.json()["detail"] == "Login required"
         first = client.post(
             "/api/auth/passwordless/lookup",
-            headers={"X-API-Key": "secret"},
             json={"username": "nobody"},
         )
         second = client.post(
             "/api/auth/passwordless/lookup",
-            headers={"X-API-Key": "secret"},
             json={"username": "nobody"},
         )
         assert second.status_code == 429
         assert first.status_code != 429
         invalid = client.post(
             "/travel/api/trips",
-            headers={"X-API-Key": "secret"},
             json={
                 "title": "",
                 "start_date": "2026-01-01",
@@ -278,11 +274,12 @@ def test_health_auth_gate_and_validation(tmp_path, monkeypatch):
         clear_limits()  # Validate the next request outside the exhausted login window.
         finance = client.post(
             "/api/auth/passwordless/verify",
-            headers={"X-API-Key": "secret"},
             json={},
         )
         assert finance.status_code == 422
         assert isinstance(finance.json()["detail"], list)
+        retired = client.get("/api/transactions")
+        assert retired.status_code == 404
     clear_limits()
     monkeypatch.delenv("API_KEY", raising=False)
 
@@ -507,6 +504,27 @@ def test_commit_failure_returns_error_instead_of_success(tmp_path):
         assert response.status_code == 500
     with database.engine.connect() as connection:
         assert connection.execute(text("SELECT count(*) FROM trips")).scalar_one() == 0
+
+
+def test_pinned_principal_does_not_keep_auth_me_signed_in_after_logout(tmp_path):
+    from apps.server.auth import Principal
+
+    application, database = _app(tmp_path, principal=Principal(1, "user1", "User 1"))
+    _user(database, 1, "session-token", "csrf-token")
+    with TestClient(application) as client:
+        client.cookies.set("finance_session", "session-token")
+        client.cookies.set("finance_csrf", "csrf-token")
+        assert client.get("/travel/api/home").status_code == 200
+        signed_in = client.get("/api/auth/me")
+        assert signed_in.status_code == 200, signed_in.text
+        ended = client.post("/api/auth/logout", headers={"X-CSRF-Token": "csrf-token"})
+        assert ended.status_code == 200, ended.text
+        client.cookies.set("finance_session", "session-token")
+        expired = client.get("/api/auth/me")
+        assert expired.status_code == 401, expired.text
+        assert expired.json()["detail"] == "Session expired"
+        assert client.get("/travel/api/home").status_code == 200
+    database.engine.dispose()
 
 
 def test_create_app_warms_each_included_route_matcher(tmp_path):

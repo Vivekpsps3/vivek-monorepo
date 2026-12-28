@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
-from apps.server.auth import Principal
+from apps.server.auth import Principal, require_principal
 from apps.server.identity.session import get_current_user
 from apps.server.tests.test_composition import _app, _user
 from apps.server.tests.test_town_api_read import CLOCK, _open
@@ -35,8 +35,9 @@ def _quiet(monkeypatch):
 
 
 def _pin(application, user_id=1):
-    # Writes call get_current_user. Reads keep the pinned require_principal.
+    # Habit writes and reads share require_principal. Game writes stay session-only.
     application.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=user_id)
+    application.dependency_overrides[require_principal] = lambda: Principal(user_id, "ada", "Ada")
 
 
 @pytest.fixture
